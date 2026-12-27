@@ -11,7 +11,8 @@ from ..errors import GameIrValidationError
 from ..model import GameIrDocument
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema" / "game-ir.schema.json"
-SUPPORTED_IR_VERSION_PREFIXES = ("0.8.", "0.9.", "0.10.", "0.11.", "0.12.", "0.13.")
+SCHEMA_V14_PATH = Path(__file__).resolve().parents[1] / "schema" / "game-ir-0.14.schema.json"
+SUPPORTED_IR_VERSION_PREFIXES = ("0.8.", "0.9.", "0.10.", "0.11.", "0.12.", "0.13.", "0.14.")
 SCENE_COLLISION_SENTINEL = "$scene.collision"
 
 
@@ -19,9 +20,23 @@ def schema() -> dict[str, Any]:
     return json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 
 
+def schema_for_document(doc: dict[str, Any]) -> dict[str, Any]:
+    """Return the schema appropriate for *doc*'s declared IR version.
+
+    v0.13.x and earlier use the byte-preserved historical shared schema; the
+    additive v0.14 schema adds the presentation model and
+    ``ppu_patch_queue_tick`` instruction while still accepting all earlier
+    document shapes.
+    """
+    version = str(doc.get("ir_version", ""))
+    if version.startswith("0.14."):
+        return json.loads(SCHEMA_V14_PATH.read_text(encoding="utf-8"))
+    return schema()
+
+
 def validate_game_ir(doc: dict[str, Any], *, schema_obj: dict[str, Any] | None = None) -> list[str]:
     """Return validation error strings; empty list means valid."""
-    sch = schema_obj or schema()
+    sch = schema_obj or schema_for_document(doc)
     validator = jsonschema.Draft202012Validator(sch)
     errs = sorted(validator.iter_errors(doc), key=lambda e: (list(e.absolute_path), e.message))
     out = []
@@ -41,7 +56,7 @@ def load_game_ir(path: str | Path, *, validate: bool = True) -> GameIrDocument:
     version = str(doc.get("ir_version", ""))
     if not any(version.startswith(p) for p in SUPPORTED_IR_VERSION_PREFIXES):
         raise GameIrValidationError(
-            f"unsupported IR version {version!r}; runtime supports 0.8.x, 0.9.x, 0.10.x, 0.11.x, 0.12.x and 0.13.x"
+            f"unsupported IR version {version!r}; runtime supports 0.8.x, 0.9.x, 0.10.x, 0.11.x, 0.12.x, 0.13.x and 0.14.x"
         )
     if validate:
         errors = validate_game_ir(doc)
@@ -482,6 +497,9 @@ def _instr_refs(ins):
     elif op == "ppu_tile_queue_tick":
         for k in ("queue_count_var", "consumed_count_var"):
             add(ins[k])
+    elif op == "ppu_patch_queue_tick":
+        for k in ("queue_count_var", "consumed_count_var"):
+            add(ins[k])
     elif op == "vblank_wait_tick":
         for k in ("popup_var", "cooldown_var"):
             add(ins.get(k))
@@ -529,18 +547,26 @@ def validate_semantic_references(ir: dict[str, Any]) -> list[str]:
                 or not isinstance(ir.get("extensions", {}).get("phase11"), dict)
                 or not isinstance(ir.get("audio", {}).get("driver"), dict)):
             errors.append("v0.12.x document must declare extensions.phase12, extensions.phase11 and audio.driver (earlier-shaped documents are not accepted under the 0.12 version label)")
-    if not str(ir.get("ir_version", "")).startswith(("0.12.", "0.13.")) and isinstance(ir.get("extensions", {}).get("phase12"), dict):
-        errors.append("docs with extensions.phase12 must use a 0.12.x or 0.13.x ir_version (newer features are not accepted under an older version label)")
-    if str(ir.get("ir_version", "")).startswith("0.13."):
+    if not str(ir.get("ir_version", "")).startswith(("0.12.", "0.13.", "0.14.")) and isinstance(ir.get("extensions", {}).get("phase12"), dict):
+        errors.append("docs with extensions.phase12 must use a 0.12.x, 0.13.x or 0.14.x ir_version (newer features are not accepted under an older version label)")
+    if str(ir.get("ir_version", "")).startswith(("0.13.", "0.14.")):
         if (not isinstance(ir.get("extensions", {}).get("phase14"), dict)
                 or not isinstance(ir.get("extensions", {}).get("phase12"), dict)
                 or not isinstance(ir.get("extensions", {}).get("phase11"), dict)
                 or not isinstance(ir.get("audio", {}).get("driver"), dict)):
-            errors.append("v0.13.x document must declare extensions.phase14, extensions.phase12, extensions.phase11 and audio.driver (earlier-shaped documents are not accepted under the 0.13 version label)")
-    if not str(ir.get("ir_version", "")).startswith("0.13.") and isinstance(ir.get("extensions", {}).get("phase14"), dict):
-        errors.append("docs with extensions.phase14 must use a 0.13.x ir_version (newer features are not accepted under an older version label)")
-    if not str(ir.get("ir_version", "")).startswith("0.13.") and isinstance(ir.get("extensions", {}).get("phase13"), dict):
-        errors.append("docs with extensions.phase13 must use a 0.13.x ir_version (newer features are not accepted under an older version label)")
+            errors.append("v0.13.x/v0.14.x document must declare extensions.phase14, extensions.phase12, extensions.phase11 and audio.driver (earlier-shaped documents are not accepted under the 0.13/0.14 version label)")
+    if str(ir.get("ir_version", "")).startswith("0.14."):
+        if (not isinstance(ir.get("extensions", {}).get("phase16_19"), dict)
+                or not isinstance(ir.get("presentation"), dict)):
+            errors.append("v0.14.x document must declare extensions.phase16_19 and presentation (v0.13-shaped documents are not accepted under the 0.14 version label)")
+    if not str(ir.get("ir_version", "")).startswith(("0.13.", "0.14.")) and isinstance(ir.get("extensions", {}).get("phase14"), dict):
+        errors.append("docs with extensions.phase14 must use a 0.13.x or 0.14.x ir_version (newer features are not accepted under an older version label)")
+    if not str(ir.get("ir_version", "")).startswith(("0.13.", "0.14.")) and isinstance(ir.get("extensions", {}).get("phase13"), dict):
+        errors.append("docs with extensions.phase13 must use a 0.13.x or 0.14.x ir_version (newer features are not accepted under an older version label)")
+    if not str(ir.get("ir_version", "")).startswith("0.14.") and isinstance(ir.get("extensions", {}).get("phase16_19"), dict):
+        errors.append("docs with extensions.phase16_19 must use a 0.14.x ir_version (newer features are not accepted under an older version label)")
+    if not str(ir.get("ir_version", "")).startswith("0.14.") and isinstance(ir.get("presentation"), dict):
+        errors.append("docs with presentation must use a 0.14.x ir_version (newer features are not accepted under an older version label)")
     vars_ = {v["id"]: v for v in ir["state"]["variables"]}
     if len(vars_) != len(ir["state"]["variables"]):
         errors.append("duplicate state variable id")
@@ -902,8 +928,78 @@ def validate_semantic_references(ir: dict[str, Any]) -> list[str]:
     for s in au["sfx_events"]:
         if s["resource"] not in audio_ids: errors.append(f"audio: unknown sfx resource {s['resource']}")
     # Phase 14 (v0.13.x) semantic validation additions.
-    if str(ir.get("ir_version", "")).startswith("0.13."):
+    if str(ir.get("ir_version", "")).startswith(("0.13.", "0.14.")):
         errors.extend(_validate_phase14_doc(ir, vars_, table_ids, meta_desc_ids, handler_table_ids))
+    # Phase 16-19 (v0.14.x) presentation semantic validation additions.
+    if str(ir.get("ir_version", "")).startswith("0.14."):
+        errors.extend(_validate_phase16_19_doc(ir, vars_, palette_ids, tilemap_ids, table_ids))
+    return errors
+
+
+def _validate_phase16_19_doc(ir: dict[str, Any], vars_: dict[str, Any], palette_ids: set[str],
+                             tilemap_ids: set[str], table_ids: set[str]) -> list[str]:
+    errors: list[str] = []
+    pres = ir.get("presentation")
+    if not isinstance(pres, dict):
+        errors.append("v0.14.x document requires a presentation object")
+        return errors
+    if pres.get("scope") != "room_0":
+        errors.append("presentation.scope must be 'room_0' for the Room 0 reconstruction")
+    fc = pres.get("frame_counter", {})
+    if not isinstance(fc, dict) or fc.get("ir_var") not in vars_:
+        errors.append("presentation.frame_counter.ir_var must reference a defined state variable")
+    canvas = pres.get("canvas", {})
+    scan = canvas.get("source_ppu_scanlines")
+    if not (isinstance(scan, list) and len(scan) == 2 and scan[0] == 8 and scan[1] == 231):
+        errors.append("presentation.canvas.source_ppu_scanlines must be [8, 231] (reference capture emulator 256x224 viewport)")
+    if canvas.get("width") != 256 or canvas.get("height") != 224:
+        errors.append("presentation.canvas must be 256x224")
+    raster = pres.get("raster", {})
+    for key in ("transition_scanline", "forced_blank", "hud_window", "hud_sprite_window", "sprite0", "palette_state"):
+        if key not in raster:
+            errors.append(f"presentation.raster missing {key}")
+    try:
+        pf = raster.get("playfield", {})
+        for ref_key in ("palette_ref", "sprite_palette_ref"):
+            if pf.get(ref_key) not in palette_ids:
+                errors.append(f"presentation.raster.playfield: unknown {ref_key} {pf.get(ref_key)}")
+        hw = raster.get("hud_window", {})
+        if hw.get("tilemap_ref") not in tilemap_ids:
+            errors.append(f"presentation.raster.hud_window: unknown tilemap_ref {hw.get('tilemap_ref')}")
+        if hw.get("palette_ref") not in palette_ids:
+            errors.append(f"presentation.raster.hud_window: unknown palette_ref {hw.get('palette_ref')}")
+        ps = raster.get("palette_state", {})
+        for ref_key in ("playfield_bg_ref", "playfield_sprites_ref", "hud_bg_ref"):
+            if ps.get(ref_key) not in palette_ids:
+                errors.append(f"presentation.raster.palette_state: unknown {ref_key} {ps.get(ref_key)}")
+        hud = pres.get("hud", {})
+        if hud.get("tilemap_ref") not in tilemap_ids:
+            errors.append(f"presentation.hud: unknown tilemap_ref {hud.get('tilemap_ref')}")
+        if hud.get("palette_ref") not in palette_ids:
+            errors.append(f"presentation.hud: unknown palette_ref {hud.get('palette_ref')}")
+        ig = hud.get("oam_overlay", {}).get("inventory_groups", {})
+        for v in list(ig.get("item_vars", [])) + list(ig.get("x_offset_vars", [])):
+            if v not in vars_:
+                errors.append(f"presentation.hud.oam_overlay: undefined variable {v}")
+        door = pres.get("door_updates", {})
+        if door.get("queue", {}).get("drain_op") != "ppu_patch_queue_tick":
+            errors.append("presentation.door_updates.queue.drain_op must be 'ppu_patch_queue_tick'")
+        patches = door.get("patches", {})
+        for key in ("44", "52"):
+            if key not in patches:
+                errors.append(f"presentation.door_updates.patches missing patch {key}")
+                continue
+            p = patches[key]
+            if len(p.get("columns", [])) != 4 or any(len(c) != 4 for c in p.get("columns", [])):
+                errors.append(f"presentation.door_updates.patches.{key}: columns must be 4x4")
+        aux = pres.get("auxiliary_objects", {}).get("meter_bonus_room0", {})
+        if aux.get("sprite_source") is None:
+            errors.append("presentation.auxiliary_objects.meter_bonus_room0 missing sprite_source")
+        src_ids = {s["id"] for s in ir.get("rendering", {}).get("sprite_sources", [])}
+        if aux.get("sprite_source") and aux["sprite_source"] not in src_ids:
+            errors.append(f"presentation.auxiliary_objects.meter_bonus_room0: unknown sprite_source {aux['sprite_source']}")
+    except Exception as exc:  # pragma: no cover - defensive shape guard
+        errors.append(f"presentation validation failed: {exc}")
     return errors
 
 

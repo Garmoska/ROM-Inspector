@@ -27,11 +27,14 @@ except Exception:  # pragma: no cover
 
 from ..errors import GameIrError
 from .overlay import build_debug_lines, render_overlay
-from .session import DEFAULT_GAME_IR_REL, Room0Session
+from .session import DEFAULT_GAME_IR_REL, PHASE16_19_GAME_IR_REL, Room0Session
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+# Phase 15 legacy default retained as a named constant for historical tests/tools.
 DEFAULT_GAME_IR = REPO_ROOT / DEFAULT_GAME_IR_REL
-WINDOW_CAPTION = "Dizzy Room 0 prototype (Game IR v0.13.0)"
+# Phase 16-19 current interactive default: additive Game IR v0.14.0.
+CURRENT_GAME_IR = REPO_ROOT / PHASE16_19_GAME_IR_REL
+WINDOW_CAPTION = "Dizzy Room 0 prototype (Game IR v0.14.0)"
 CONTROLS_SUMMARY = (
     "Left/Right: move | Z or Space: jump (A) | X: action/interact (B) | "
     "R: restart | F3 or ` : debug overlay | Esc: quit"
@@ -126,7 +129,7 @@ class PrototypeApp:
 
 def resolve_game_ir_path(path: str | Path | None) -> Path:
     if path is None:
-        return DEFAULT_GAME_IR
+        return CURRENT_GAME_IR
     return Path(path)
 
 
@@ -201,14 +204,15 @@ def run_prototype(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Phase 15 interactive Room 0 prototype using the existing Game IR v0.13.0 runtime. "
+            "Interactive Room 0 prototype using the Game IR v0.14.0 runtime "
+            "(v0.13.0 remains loadable with --game-ir). "
             f"Controls: {CONTROLS_SUMMARY}"
         )
     )
     parser.add_argument(
         "--game-ir",
         default=None,
-        help=f"Game IR JSON path (default: {DEFAULT_GAME_IR_REL.as_posix()})",
+        help=f"Game IR JSON path (default: {PHASE16_19_GAME_IR_REL.as_posix()}; legacy v0.13.0: {DEFAULT_GAME_IR_REL.as_posix()})",
     )
     parser.add_argument("--scale", type=int, default=3, help="integer nearest-neighbour display scale (default: 3)")
     parser.add_argument("--debug", action="store_true", help="show the debug overlay at launch")

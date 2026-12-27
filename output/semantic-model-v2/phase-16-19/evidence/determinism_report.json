@@ -1,0 +1,126 @@
+{
+  "checks": {
+    "different_update_chunking_same_result": true,
+    "door_patch_queue_order_and_timing_deterministic": true,
+    "identical_input_sequences_same_engine_state_hash": true,
+    "identical_input_sequences_same_frame_hashes": true,
+    "identical_input_sequences_same_presentation_hash_per_tick": true,
+    "restart_restores_tick0_state_presentation_and_render": true
+  },
+  "chunking": {
+    "120": {
+      "final_frame_hash": "acbfffa2f5d603497068aa79c979eee329d0f0da2c22b5d812f244d243e12835",
+      "final_presentation_hash": "8d81702f5cbc0ab024a2ca30575f0c8f434b8e721acc1e4a06a8b02488ee8963",
+      "final_state_hash": "20ffb45e428e392af9a46acabba7de2c85c61190bb03741ae899b5a3be2213ca",
+      "ticks": 240
+    },
+    "240": {
+      "final_frame_hash": "acbfffa2f5d603497068aa79c979eee329d0f0da2c22b5d812f244d243e12835",
+      "final_presentation_hash": "8d81702f5cbc0ab024a2ca30575f0c8f434b8e721acc1e4a06a8b02488ee8963",
+      "final_state_hash": "20ffb45e428e392af9a46acabba7de2c85c61190bb03741ae899b5a3be2213ca",
+      "ticks": 240
+    },
+    "60": {
+      "final_frame_hash": "acbfffa2f5d603497068aa79c979eee329d0f0da2c22b5d812f244d243e12835",
+      "final_presentation_hash": "8d81702f5cbc0ab024a2ca30575f0c8f434b8e721acc1e4a06a8b02488ee8963",
+      "final_state_hash": "20ffb45e428e392af9a46acabba7de2c85c61190bb03741ae899b5a3be2213ca",
+      "ticks": 240
+    },
+    "600": {
+      "final_frame_hash": "acbfffa2f5d603497068aa79c979eee329d0f0da2c22b5d812f244d243e12835",
+      "final_presentation_hash": "8d81702f5cbc0ab024a2ca30575f0c8f434b8e721acc1e4a06a8b02488ee8963",
+      "final_state_hash": "20ffb45e428e392af9a46acabba7de2c85c61190bb03741ae899b5a3be2213ca",
+      "ticks": 240
+    }
+  },
+  "final_presentation_hash": "0868649458bbafdf75ebadd33dd6a1a892100a0c45d61786dbf7783c22f19ed4",
+  "final_state_hash": "3f7c64ecf303a5ff50767ea53d03d8d9ffb0f638887c1af297c1a73941f736b0",
+  "frame_hashes": {
+    "332": "9bd0afe3a17936cd92e98c73510750d3275872cef09b49c4c3559ecdfc6c3b2e",
+    "400": "1560ae116d2dc68e2e5c46556efcbbb163479e0ccd105b56e6230a00937db796",
+    "576": "de9c72e3f30d66d48695288de17dec9636559562832e28eb2f4f3997a635c80b",
+    "577": "698a20a1342d8e44b96a08d04e523695f1f78f1ee04b55f8f773643488c386e2",
+    "600": "4fd17f41854fcac435d4fac4c4fa07a2e1d07a0d7a30c2d14e9a80391813ea19"
+  },
+  "ir_path": "output/semantic-model-v2/phase-16-19/game_ir.json",
+  "ir_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+  "patch_ticks": {
+    "575": {
+      "applied_patches": [],
+      "frame_hash": "299431d0bdb20ff8e35744a63be65359cc80860ae8b3bab6f20d252cd3e0d5dd",
+      "presentation_hash": "8a8769fad3b2f4553302e51cae2950a61432067a7f71f82063201ba6fda26171"
+    },
+    "576": {
+      "applied_patches": [
+        {
+          "attr_byte": 136,
+          "patch": 44,
+          "x_arg": 13,
+          "y_arg": 4
+        }
+      ],
+      "frame_hash": "de9c72e3f30d66d48695288de17dec9636559562832e28eb2f4f3997a635c80b",
+      "presentation_hash": "486936a8ec9f74852392237494654681f2bc5cb947604ca58b0cfe920ae49ca9"
+    },
+    "577": {
+      "applied_patches": [
+        {
+          "attr_byte": 136,
+          "patch": 44,
+          "x_arg": 13,
+          "y_arg": 4
+        },
+        {
+          "attr_byte": 168,
+          "patch": 52,
+          "x_arg": 13,
+          "y_arg": 5
+        }
+      ],
+      "frame_hash": "698a20a1342d8e44b96a08d04e523695f1f78f1ee04b55f8f773643488c386e2",
+      "presentation_hash": "5435c2f290f310f32e19127f4dc648d309368be937b77c6688cd6414b98c0a01"
+    },
+    "578": {
+      "applied_patches": [
+        {
+          "attr_byte": 136,
+          "patch": 44,
+          "x_arg": 13,
+          "y_arg": 4
+        },
+        {
+          "attr_byte": 168,
+          "patch": 52,
+          "x_arg": 13,
+          "y_arg": 5
+        }
+      ],
+      "frame_hash": "4aea51548244aa25a732fda6970faf59ff70f640f8fd06ae0cbfff70f512a4e9",
+      "presentation_hash": "8181cc5b0df160c0410bab9d4a5b87b247cda81131f4c5307a1c17e943cc2ce5"
+    },
+    "600": {
+      "applied_patches": [
+        {
+          "attr_byte": 136,
+          "patch": 44,
+          "x_arg": 13,
+          "y_arg": 4
+        },
+        {
+          "attr_byte": 168,
+          "patch": 52,
+          "x_arg": 13,
+          "y_arg": 5
+        }
+      ],
+      "frame_hash": "4fd17f41854fcac435d4fac4c4fa07a2e1d07a0d7a30c2d14e9a80391813ea19",
+      "presentation_hash": "0868649458bbafdf75ebadd33dd6a1a892100a0c45d61786dbf7783c22f19ed4"
+    }
+  },
+  "scenario": "s4_key_interaction",
+  "schema": "rom-inspector-phase16-19-determinism/1",
+  "tick0_frame_hash": "3a8f53bbff83d665b14623ad135471994edfcfc01706ef877a48eb74ac1420fa",
+  "tick0_presentation_hash": "8d81702f5cbc0ab024a2ca30575f0c8f434b8e721acc1e4a06a8b02488ee8963",
+  "tick0_state_hash": "51a63e03824a11b2dc36ed67f05f273f44c08060e22df4228251bbc37c68c867",
+  "ticks": 600
+}

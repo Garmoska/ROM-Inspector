@@ -1,0 +1,11 @@
+{
+  "criteria": "Simulation and presentation determinism demonstrated",
+  "evidence": [
+    "evidence/determinism_report.json",
+    "tests/game_ir/test_phase16_19_runtime_integration.py::test_determinism_identical_runs_chunking_and_restart"
+  ],
+  "explanation": "Identical input sequences produce identical engine hashes, per-tick presentation hashes and frame RGB hashes; 60/120/240/600 Hz scheduler chunking identical; restart restores tick-0 state/presentation/render; door patch queue order deterministic.",
+  "id": "QG-19-03",
+  "name": "Determinism",
+  "status": "PASS"
+}

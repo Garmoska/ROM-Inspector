@@ -1,0 +1,117 @@
+{
+  "game_ir_v0.13.0_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+  "game_ir_v0.14.0_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+  "items": [
+    {
+      "description": "HUD raster routine: sprite-0 hit wait (BIT $2002/V flag bit 6), forced blank, HUD palette writes, $2006=$0720 coarse-Y-25 nametable preset, PPUCTRL=$93/$2005=0, HUD OAM build calls, sprites on/off, palette restore.",
+      "id": "E16-01",
+      "kind": "DISASSEMBLY",
+      "refs": [
+        "bank8:$80E7-$82A7",
+        "bank8:$8118-$816E",
+        "bank8:$817B-$819F"
+      ]
+    },
+    {
+      "description": "FCEUX 2.8.1 memory.registerwrite trace of $2000-$2007/$4014 for natural-boot frames 895-910 (66 non-OAM writes per frame, identical steady state) with caller next-PC and values.",
+      "id": "E16-02",
+      "kind": "FCEUX_PPU_TRACE",
+      "refs": [
+        "evidence/ppu_write_trace/ppu_register_writes_frames895_910.txt",
+        "evidence/ppu_write_trace/raster_analysis.json"
+      ]
+    },
+    {
+      "description": "HUD raster tile data rows 25-28 (128 bytes) and attribute rows 6-7 (16 bytes) extracted from ROM fixed bank 15; row 24 solid $D2 from existing v0.13 asset; dynamic score/lives cells supplied by overlays.",
+      "id": "E16-03",
+      "kind": "ROM_DATA",
+      "refs": [
+        "fixed:$D24F-$D2CE",
+        "fixed:$D2D3-$D2E2",
+        "fixed:$C6AC row-24 marker"
+      ]
+    },
+    {
+      "description": "HUD OAM inventory icon generation (four 2x2 groups slots 2..17 from queue.a0..a3/queue.timer0..3) and $C100 x-clamp pass; slot 0 sprite-0 marker.",
+      "id": "E16-04",
+      "kind": "DISASSEMBLY",
+      "refs": [
+        "fixed:$C01A-$C0AE",
+        "fixed:$C100-$C126"
+      ]
+    },
+    {
+      "description": "Door-open deferred update chain: handler reads door table entry 1 bytes 9..12 (0D 04 2C 34), queues patches 44/52 at block coords (13,4)/(13,5); $976C drains one per frame; $96E5/$F3BD emit 4 vertical tile packets + 1 attribute packet from 17-byte bank5 descriptors.",
+      "id": "E16-05",
+      "kind": "ROM_DATA",
+      "refs": [
+        "fixed:$C300/$C400 patch pointer tables",
+        "bank5:$82ED",
+        "bank5:$8375",
+        "bank0:$8C80-$8CF1",
+        "bank0:$9754-$976B",
+        "bank0:$976C-$9792",
+        "bank0:$96E5-$9753",
+        "fixed:$F3BD-$F47A"
+      ]
+    },
+    {
+      "description": "Room 0 $F4E1 meter-bonus objects at world x=408/440 y=88: 2-sprite draw, $0048-driven tile/attr phase, F81A overlap -> $F328 +2 (already executed by engine room_scripts_tick).",
+      "id": "E16-06",
+      "kind": "DISASSEMBLY",
+      "refs": [
+        "bank0:$87E4-$882C",
+        "fixed:$F4E1-$F507",
+        "table.aux_script_stream_room0"
+      ]
+    },
+    {
+      "description": "Natural-input FCEUX 2.8.1 captures for 6 Phase 16-19 scenarios with per-tick 2 KiB RAM dumps, screenshots, $0200 shadow OAM and PPU nametable/palette/CHR snapshots.",
+      "id": "E16-07",
+      "kind": "FCEUX_REFERENCE",
+      "refs": [
+        "evidence/fceux_reference/*"
+      ]
+    },
+    {
+      "description": "6 scenarios PASS: 757 mapped variables per tick, 0 mandatory mismatches; 24/24 OAM and nametable snapshots exact; 22/29 pixel checkpoints exact, 4 checkpoints only classified sprite-0 dot-phase transition-row pixels, 3 post-transition frames out of scope.",
+      "id": "E16-08",
+      "kind": "VALIDATION",
+      "refs": [
+        "evidence/comparison/summary.json",
+        "evidence/comparison/*.json"
+      ]
+    },
+    {
+      "description": "Determinism across repeat runs/chunking/restart; authoritative engine state identical to v0.13.0 every tick in all scenarios; legacy v0.13 renderer output identical to Phase 15 prototype PNG.",
+      "id": "E16-09",
+      "kind": "VALIDATION",
+      "refs": [
+        "evidence/determinism_report.json",
+        "evidence/v013_v014_engine_equivalence.json",
+        "evidence/legacy_renderer_equivalence.json"
+      ]
+    },
+    {
+      "description": "30 new Phase 16-19 tests, 37 Phase 15 tests and safe full regression suite outputs.",
+      "id": "E16-10",
+      "kind": "TEST",
+      "refs": [
+        "evidence/pytest_phase16_19.xml",
+        "evidence/pytest_phase15_recheck.xml",
+        "evidence/pytest_full_safe.log"
+      ]
+    },
+    {
+      "description": "Actual desktop window launch (real SDL video driver) with real OS keyboard events exercising movement, jump, action, overlay toggle, restart and Esc exit; screenshots captured.",
+      "id": "E16-11",
+      "kind": "REAL_WINDOW",
+      "refs": [
+        "evidence/real_window/real_window_result.json",
+        "evidence/real_window/*.png"
+      ]
+    }
+  ],
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase16-19-evidence-index/1"
+}

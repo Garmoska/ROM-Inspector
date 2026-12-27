@@ -1,0 +1,59 @@
+{
+  "anchors": {
+    "game_ir_v0.12.0": {
+      "actual_sha256": "2739015244b3c0df6a62e03babb9e5ae0afb49390a9ca8e3a62a43cc5d42f7f7",
+      "expected_sha256": "2739015244b3c0df6a62e03babb9e5ae0afb49390a9ca8e3a62a43cc5d42f7f7",
+      "path": "output/semantic-model-v2/phase-12/vertical_slice/game_ir.json",
+      "unchanged": true
+    },
+    "game_ir_v0.13.0": {
+      "actual_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+      "expected_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+      "path": "output/semantic-model-v2/phase-14/vertical_slice/game_ir.json",
+      "unchanged": true
+    },
+    "rom": {
+      "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "unchanged": true
+    }
+  },
+  "note": "All historical deliverable artifacts (phase-15 package, phase-14/14.1/12 IR and manifests, ROM) are unchanged. Current shared implementation files explicitly listed in APPROVED shared-file sets (loader/engine/schema) and the Phase 15 presentation integration modules were evolved additively for v0.14 runtime integration; the v0.13 rendering path remains byte-identical.",
+  "phase14_1_manifest_changed_files": [],
+  "phase14_1_manifest_present": true,
+  "phase15_historical_package_files": 183,
+  "phase15_historical_package_files_changed": [],
+  "phase15_historical_package_files_unchanged": 183,
+  "phase15_historical_package_intact": true,
+  "phase15_implementation_files_intentionally_modified": [
+    {
+      "current_sha256": "d21bb91477552b8d2cd6f82b644358b121a62ab46a481e944257f36ef1d9b45a",
+      "path": "src/game_ir/presentation/app.py",
+      "phase15_sha256": "82d13e6533743f00eca11c361d0cb9fb8d8676c1434ee4b5db09a5b74f8ca312",
+      "reason": "current implementation evolved for v0.14 runtime integration (Phase 16-19 scope); historical package artifacts untouched"
+    },
+    {
+      "current_sha256": "abd8ac73a87f22cb3ad9b79b728e447849be3780e5487258b50bc6b5e2ae7128",
+      "path": "src/game_ir/presentation/renderer.py",
+      "phase15_sha256": "760c686d8a8e4fdd3575cac7b9c6b8bbdf38d59499497afef78a59b089818b78",
+      "reason": "current implementation evolved for v0.14 runtime integration (Phase 16-19 scope); historical package artifacts untouched"
+    },
+    {
+      "current_sha256": "abe5f44e85530d3653f555c6c579e14e39dc14d169bed60e83ae218745ea2d50",
+      "path": "src/game_ir/presentation/session.py",
+      "phase15_sha256": "0c13bccb31607b4d246020f87a8a7d71e3e63afa8c5c9313f071498643a6b297",
+      "reason": "current implementation evolved for v0.14 runtime integration (Phase 16-19 scope); historical package artifacts untouched"
+    }
+  ],
+  "phase15_manifest_entries": 224,
+  "phase15_manifest_missing": [],
+  "schema": "rom-inspector-phase16-19-preservation/1",
+  "shared_files_modified": [
+    "src/game_ir/loader/__init__.py",
+    "src/game_ir/runtime/engine.py",
+    "src/game_ir/presentation/renderer.py",
+    "src/game_ir/presentation/session.py",
+    "src/game_ir/presentation/app.py"
+  ]
+}

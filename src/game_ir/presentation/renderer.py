@@ -37,6 +37,7 @@ from typing import Any
 
 from ..errors import GameIrRuntimeError
 from ..systems.render import RenderedFrame, Renderer
+from .presentation_model import Room0Presentation
 
 # Drawing rank: lower rank is drawn first (lowest OAM priority).  The order
 # reproduces the Room 0 reference OAM slot order (player highest priority,
@@ -84,10 +85,33 @@ class Room0Renderer(Renderer):
     Inherits :class:`Renderer` for scene lookup, layer resolution, tilemap /
     palette / CHR access and semantic OAM construction; overrides only the
     pixel composition pass.
+
+    When loaded with an additive Game IR v0.14.x document carrying a
+    ``presentation`` model for Room 0, :meth:`render` uses the reconstructed
+    scanline presentation (reference-capture-aligned 256x224 viewport covering PPU
+    scanlines 8..231, HUD raster window, HUD OAM overlay records and deferred
+    door patches).  v0.13.x documents keep the original Phase 15 composition
+    byte-for-byte, preserving historical tests.
     """
+
+    def __init__(self, ir_data: dict[str, Any], resources: Any):
+        super().__init__(ir_data, resources)
+        self.presentation = Room0Presentation(ir_data, resources)
 
     def sprite_draw_rank(self, source: dict[str, Any]) -> int:
         return _SPRITE_DRAW_RANK.get(source["kind"], 2)
+
+    def visible_hud_tiles(self, vars: dict[str, int], scene: dict[str, Any] | None = None) -> dict[str, Any]:
+        sc = scene or self.scene_for(vars)
+        if self.presentation.enabled and sc.get("id") == "room_0" and int(vars.get("scene.room_id", 0)) == 0:
+            return self.presentation.hud_tiles(vars)
+        return super().visible_hud_tiles(vars, scene)
+
+    def _tilemap_meta(self, tilemap_id: str) -> dict[str, Any]:
+        for tm in self.ir["resources"]["tilemaps"]:
+            if tm["id"] == tilemap_id:
+                return tm
+        raise GameIrRuntimeError(f"unknown tilemap resource metadata {tilemap_id}")
 
     def sprite_draw_order(self, oam_sources: dict[str, list[list[int]]]) -> list[dict[str, Any]]:
         indexed = [
@@ -106,6 +130,9 @@ class Room0Renderer(Renderer):
         current_tick: int | None = None,
     ) -> RenderedFrame:
         scene = self.scene_for(vars)
+        if (self.presentation.enabled and scene.get("id") == "room_0"
+                and int(vars.get("scene.room_id", 0)) == 0):
+            return self._render_v14(vars, scene, events=events, current_tick=current_tick)
         bg_layer = self._layer_for(scene, "background")
         hud_layer = self._layer_for(scene, "hud")
         if bg_layer is None:
@@ -222,6 +249,225 @@ class Room0Renderer(Renderer):
                         idx_buf[i] = sppal[pal_idx * 4 + c] & 0x3F
 
         # -- NES colour index -> presentation RGB ------------------------
+        rgb = bytearray(w * h * 3)
+        for i, c in enumerate(idx_buf):
+            rc = self.rgb_table[c & 0x3F]
+            rgb[i * 3] = rc[0] & 0xFF
+            rgb[i * 3 + 1] = rc[1] & 0xFF
+            rgb[i * 3 + 2] = rc[2] & 0xFF
+        return RenderedFrame(w, h, bytes(rgb), bytes(idx_buf))
+
+    # -- v0.14 Room 0 raster presentation --------------------------------
+    def _render_v14(
+        self,
+        vars: dict[str, int],
+        scene: dict[str, Any],
+        *,
+        events: list[dict[str, Any]] | None = None,
+        current_tick: int | None = None,
+    ) -> RenderedFrame:
+        pres = self.presentation
+        canvas = pres.canvas
+        w, h = self.width, self.height
+        if (w, h) != (int(canvas["width"]), int(canvas["height"])):
+            raise GameIrRuntimeError(
+                f"renderer canvas {w}x{h} does not match presentation canvas {canvas['width']}x{canvas['height']}"
+            )
+        y_off = int(canvas["source_ppu_scanlines"][0])
+        raster = pres.raster
+        bg_layer = self._layer_for(scene, "background")
+        if bg_layer is None:
+            raise GameIrRuntimeError(f"no background layer for scene {scene['id']}")
+        tr = raster["transition_scanline"]
+        backdrop = int(tr["backdrop_color"]) & 0x3F
+        idx_buf = bytearray([backdrop] * (w * h))
+        opaque = bytearray(w * h)
+
+        # -- playfield background (PPU scanlines 8..191 -> canvas rows 0..183)
+        bg = pres.patched_background(vars, events=events, current_tick=current_tick)
+        bg_pal = pres.palette_colors(raster["playfield"]["palette_ref"])
+        bg_chr = self._chr(bg_layer["tileset_ref"])
+        bg_pt = int(bg_layer["pattern_table"])
+        left = self._left_edge(vars)
+        col0 = left // 8
+        pf_ppu0, pf_ppu1 = (int(x) for x in raster["playfield"]["ppu_scanlines"])
+        width, height = int(bg["width"]), int(bg["height"])
+        tiles = bg["tiles"]
+        attrs = bg["attributes"]
+        for ty in range(height):
+            for tx in range(col0, min(width, col0 + 33)):
+                screen_x = tx * 8 - left
+                if screen_x + 8 <= 0 or screen_x >= w:
+                    continue
+                tile = tiles[ty * width + tx]
+                attr = attrs[(ty // 4) * (width // 4) + (tx // 4)] if attrs else 0
+                pal_idx = self._attr_palette(attr, tx, ty)
+                for py in range(8):
+                    ppu_y = ty * 8 + py
+                    if ppu_y < pf_ppu0 or ppu_y > pf_ppu1:
+                        continue
+                    cy = ppu_y - y_off
+                    if not (0 <= cy < h):
+                        continue
+                    for px in range(8):
+                        sx = screen_x + px
+                        if 0 <= sx < w:
+                            c = self._tile_pixel_color(bg_chr, bg_pt, tile, px, py)
+                            i = cy * w + sx
+                            idx_buf[i] = bg_pal[pal_idx * 4 + c] & 0x3F
+                            if c:
+                                opaque[i] = 1
+
+        # -- playfield sprites ------------------------------------------
+        oam_vars = pres.semantic_oam_vars(vars)
+        oam = self.build_semantic_oam(oam_vars, events=events, current_tick=current_tick)["sources"]
+        play_pal = pres.palette_colors(raster["playfield"]["sprite_palette_ref"])
+        scene_sprite_ref = scene.get("sprite_palette_ref")
+        for src in self.sprite_draw_order(oam):
+            recs = oam[src["id"]]
+            if src["kind"] == "metasprite":
+                pt = int(src["pattern_table"])
+                pal_ref = src.get("palette_ref")
+            elif src["kind"] == "world_object_quad":
+                obj = self._scene_object(scene, src["object_id"])
+                if obj is None:
+                    raise GameIrRuntimeError(
+                        f"sprite {src['id']}: object {src['object_id']} not in scene {scene['id']}"
+                    )
+                pt = int(obj["rendering"]["pattern_table"])
+                pal_ref = src.get("palette_ref") or obj["rendering"]["palette_ref"]
+            else:
+                pt = int(src["pattern_table"])
+                pal_ref = src.get("palette_ref") or self._sprite_palette_ref(src, scene, bg_layer)
+            if pal_ref in (None, "$scene.sprites", scene_sprite_ref, "palette.room0_sprites"):
+                sppal = play_pal
+            else:
+                sppal = self.res.palette_colors(pal_ref)
+            chr_data = bg_chr
+            for y, tile, attr, x in reversed(recs):
+                pal_idx = attr & 3
+                hflip = bool(attr & 0x40)
+                vflip = bool(attr & 0x80)
+                behind_bg = bool(attr & 0x20)
+                y_display = int(y) + 1
+                for py in range(8):
+                    ppu_y = y_display + py
+                    if ppu_y < pf_ppu0 or ppu_y > pf_ppu1:
+                        continue
+                    cy = ppu_y - y_off
+                    if not (0 <= cy < h):
+                        continue
+                    for px in range(8):
+                        sx = int(x) + px
+                        if not (0 <= sx < w):
+                            continue
+                        i = cy * w + sx
+                        if behind_bg and opaque[i]:
+                            continue
+                        c = self._tile_pixel_color(chr_data, pt, tile, px, py, hflip, vflip)
+                        if c == 0:
+                            continue
+                        idx_buf[i] = sppal[pal_idx * 4 + c] & 0x3F
+
+        # -- transition scanline (sprite-0 hit line) --------------------
+        tr_row = int(tr["canvas_row"])
+        if 0 <= tr_row < h:
+            for x in range(w):
+                idx_buf[tr_row * w + x] = backdrop
+                opaque[tr_row * w + x] = 0
+            bgc = tr["background"]
+            for x in range(int(bgc["x_start"]), int(bgc["x_end"]) + 1):
+                if 0 <= x < w:
+                    idx_buf[tr_row * w + x] = int(bgc["color_index"]) & 0x3F
+                    opaque[tr_row * w + x] = 1
+            spx = int(tr["sprite0_pixel"]["x"])
+            if 0 <= spx < w:
+                idx_buf[tr_row * w + spx] = int(tr["sprite0_pixel"]["color_index"]) & 0x3F
+                opaque[tr_row * w + spx] = 0
+
+        # -- forced blank scanlines -------------------------------------
+        for fb in raster["forced_blank"]:
+            c = int(fb["color_index"]) & 0x3F
+            p0, p1 = (int(x) for x in fb["ppu_scanlines"])
+            for ppu_y in range(p0, p1 + 1):
+                cy = ppu_y - y_off
+                if 0 <= cy < h:
+                    base = cy * w
+                    for x in range(w):
+                        idx_buf[base + x] = c
+                        opaque[base + x] = 0
+
+        # -- HUD window (nametable rows 25..28) --------------------------
+        hw = raster["hud_window"]
+        hud_tiles = pres.hud_tiles(vars)
+        hud_pal = pres.palette_colors(hw["palette_ref"])
+        hud_meta = self._tilemap_meta(hw["tilemap_ref"])
+        hud_chr = self._chr(hud_meta["tileset_ref"])
+        hud_pt = int(hud_meta["pattern_table"])
+        src_row0, src_row1 = (int(x) for x in hw["source_tilemap_rows"])
+        hw_p0, hw_p1 = (int(x) for x in hw["ppu_scanlines"])
+        clip_pair = raster.get("hud_sprite_window", {}).get("left_column_clip_scanlines")
+        clip0, clip1 = (int(clip_pair[0]), int(clip_pair[1])) if clip_pair else (1, 0)
+        for idx_row, tm_row in enumerate(range(src_row0, src_row1 + 1)):
+            ppu_base = hw_p0 + idx_row * 8
+            for c in range(32):
+                tile = hud_tiles["tiles"][tm_row][c]
+                pal_idx = hud_tiles["palette_indices"][tm_row][c]
+                for py in range(8):
+                    ppu_y = ppu_base + py
+                    if ppu_y > hw_p1:
+                        continue
+                    cy = ppu_y - y_off
+                    if not (0 <= cy < h):
+                        continue
+                    left_clipped = clip0 <= ppu_y <= clip1
+                    for px in range(8):
+                        sx = c * 8 + px
+                        if sx >= w:
+                            continue
+                        i = cy * w + sx
+                        if left_clipped and sx < 8:
+                            idx_buf[i] = backdrop
+                            opaque[i] = 0
+                            continue
+                        col = self._tile_pixel_color(hud_chr, hud_pt, tile, px, py)
+                        idx_buf[i] = hud_pal[pal_idx * 4 + col] & 0x3F
+                        if col:
+                            opaque[i] = 1
+
+        # -- HUD OAM overlay sprites (sprites-on window) -----------------
+        hs = raster["hud_sprite_window"]
+        s0, s1 = (int(x) for x in hs["ppu_scanlines"])
+        slots = pres.hud_oam_slots(vars)
+        marker_slot = int(raster["sprite0"]["oam_slot"])
+        for slot in sorted(slots.keys(), reverse=True):  # lower OAM slot = higher priority
+            if slot == marker_slot:
+                continue
+            y, tile, attr, x = slots[slot]
+            pal_idx = attr & 3
+            hflip = bool(attr & 0x40)
+            vflip = bool(attr & 0x80)
+            behind = bool(attr & 0x20) or bool(hs.get("behind_background", False))
+            y_display = int(y) + 1
+            for py in range(8):
+                ppu_y = y_display + py
+                if ppu_y < s0 or ppu_y > s1:
+                    continue
+                cy = ppu_y - y_off
+                if not (0 <= cy < h):
+                    continue
+                for px in range(8):
+                    sx = int(x) + px
+                    if not (0 <= sx < w):
+                        continue
+                    i = cy * w + sx
+                    if behind and opaque[i]:
+                        continue
+                    c = self._tile_pixel_color(hud_chr, 0, tile, px, py, hflip, vflip)
+                    if c == 0:
+                        continue
+                    idx_buf[i] = play_pal[pal_idx * 4 + c] & 0x3F
+
         rgb = bytearray(w * h * 3)
         for i, c in enumerate(idx_buf):
             rc = self.rgb_table[c & 0x3F]

@@ -1,0 +1,12 @@
+{
+  "criteria": "Actual desktop application tested; limitations honestly documented",
+  "evidence": [
+    "evidence/real_window/real_window_result.json",
+    "evidence/real_window/*.png",
+    "docs/CONTROLS_AND_LAUNCH.md manual procedure"
+  ],
+  "explanation": "Actual desktop window launched with real SDL video driver and v0.14.0 caption; genuine OS keyboard events (user32.keybd_event) verified movement, jump, action B, debug overlay toggle, restart and clean Esc exit with screenshots and app summary (restart_count=1, exit 0). The exact 600-tick key pick-up/door sequence and HUD key/door states were not replayed through the real OS keyboard path in automation; they are validated deterministically through the real prototype input/scheduler/renderer and pixel/FCEUX evidence. Manual procedure provided (D19-03).",
+  "id": "QG-19-06",
+  "name": "Real-window testing",
+  "status": "PARTIAL"
+}

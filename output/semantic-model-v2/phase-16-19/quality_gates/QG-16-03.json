@@ -1,0 +1,13 @@
+{
+  "criteria": "Raster palette and timing behavior represented and validated",
+  "evidence": [
+    "evidence/ppu_write_trace/raster_analysis.json",
+    "reconstructed/raster/raster_presentation.json",
+    "evidence/comparison/s3_jump.json",
+    "evidence/comparison/s4_key_interaction.json"
+  ],
+  "explanation": "Sprite-0 split, forced blanks (193-196, 229-239), HUD window (197-228, coarse-Y-25 NT rows 25-28), HUD sprite window (205-220), HUD palette writes and full-palette restore are modeled from bank8 code and FCEUX PPU write trace; scanline 192 nominal dot-phase extent classified non-mandatory (D16-01).",
+  "id": "QG-16-03",
+  "name": "Raster reconstruction",
+  "status": "PASS"
+}

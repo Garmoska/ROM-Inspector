@@ -1,0 +1,10 @@
+{
+  "criteria": "New presentation changes do not alter gameplay state",
+  "evidence": [
+    "evidence/v013_v014_engine_equivalence.json"
+  ],
+  "explanation": "Authoritative (non-ephemeral) variables and state hash identical between v0.13.0 and v0.14.0 at every tick for all 6 scenarios (0 mismatches); only expected ephemeral PPU patch queue counters differ at ticks 576-577.",
+  "id": "QG-19-09",
+  "name": "v0.13/v0.14 engine equivalence",
+  "status": "PASS"
+}

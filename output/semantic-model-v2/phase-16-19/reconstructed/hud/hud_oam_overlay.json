@@ -1,0 +1,81 @@
+{
+  "schema": "rom-inspector-phase16-19-hud-oam/1",
+  "slot0_marker": {
+    "slot": 0,
+    "y": 191,
+    "tile": 0,
+    "attr": 0,
+    "x": 0
+  },
+  "inventory_groups": {
+    "first_slot": 2,
+    "group_count": 4,
+    "slots_per_group": 4,
+    "y_rows": [
+      204,
+      212
+    ],
+    "tile_base": 215,
+    "tile_layout": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "attr": 32,
+    "x_bases": [
+      72,
+      96,
+      120,
+      144
+    ],
+    "x_group_step": 24,
+    "item_vars": [
+      "queue.a0",
+      "queue.a1",
+      "queue.a2",
+      "queue.a3"
+    ],
+    "x_offset_vars": [
+      "queue.timer0",
+      "queue.timer1",
+      "queue.timer2",
+      "queue.timer3"
+    ],
+    "clamp_rules": [
+      {
+        "slots": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "comparison": "lt",
+        "threshold": 84,
+        "set_x": 20
+      },
+      {
+        "slots": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "comparison": "ge",
+        "threshold": 160,
+        "set_x": 20
+      }
+    ],
+    "note": "fixed:$C01A-$C0AE builds four 2x2 groups (OAM slots 2-17) from queue.a0..a3 and queue.timer0..3: tile = ($D7 + 4*queue.a[g]) + layout offset (8-bit wrap), y rows $CC/$D4, attr $20, x = base[g] + queue.timer[g] (+8 for right column). fixed:$C100-$C126 clamps slots 2-5 when x<$54 and slots 14-17 when x>=$A0 to x=$14. Slot 0 is the sprite-0 split marker. Verified exactly against FCEUX $0200 dumps at ticks 0, 331, 332, 400, 403, 576, 577, 600."
+  },
+  "evidence": [
+    "fixed:$C01A-$C0AE HUD inventory icon OAM generation",
+    "fixed:$C100-$C126 HUD icon x clamps",
+    "bank8:$81AC-$81AF calls per frame",
+    "FCEUX $0200 dumps ticks 0,331,332,400,403,576,577,600"
+  ]
+}

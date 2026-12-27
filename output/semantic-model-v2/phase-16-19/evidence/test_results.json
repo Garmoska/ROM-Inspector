@@ -1,0 +1,96 @@
+{
+  "phase15_recheck": {
+    "attrs": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 37,
+      "time": 10.948
+    },
+    "log_line": ".....................................                                    [100%]",
+    "path": "output/semantic-model-v2/phase-16-19/evidence/pytest_phase15_recheck.xml",
+    "present": true,
+    "testcases": 37
+  },
+  "phase16_19": {
+    "attrs": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 30,
+      "time": 16.696
+    },
+    "log_line": "..............................                                           [100%]",
+    "path": "output/semantic-model-v2/phase-16-19/evidence/pytest_phase16_19.xml",
+    "present": true,
+    "testcases": 30
+  },
+  "safe_full_regression": {
+    "baseline_failures_no_longer_failing": [],
+    "baseline_preexisting_failures": [
+      "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+      "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+      "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+      "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+      "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+      "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+      "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+      "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+      "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+      "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+      "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+      "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+      "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+      "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records",
+      "tests/test_phase7_evidence.py::test_reports_and_scenario_index"
+    ],
+    "counts": {
+      "deselected": 2,
+      "failed": 21,
+      "passed": 519
+    },
+    "deselected": [
+      "tests/game_ir/test_phase13a_knowledge.py::test_validator_tool_passes",
+      "tests/game_ir/test_phase13a_knowledge.py::test_deterministic_rebuild"
+    ],
+    "deselected_reason": "historical tests that rewrite tracked project files; excluded for working-tree safety per Phase 15 policy.",
+    "expected_shared_evolution_manifest_check_failures": [
+      {
+        "reason": "Phase 14 artifact_manifest hashes src/game_ir/loader/__init__.py and src/game_ir/runtime/engine.py. Both are explicitly approved shared-evolution files in the Phase 14 preservation test, and were modified additively for Game IR v0.14.0 (version-aware schema/validation; ppu_patch_queue_tick). All historical Phase 14 deliverable data is intact; only current shared implementation hashes differ. No historical test/baseline was edited.",
+        "test": "tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches"
+      }
+    ],
+    "failed_tests": [
+      "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+      "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+      "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+      "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+      "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+      "tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+      "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+      "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+      "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+      "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+      "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+      "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+      "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+      "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+      "tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+      "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+    ],
+    "new_unexplained_failures": [],
+    "path": "output/semantic-model-v2/phase-16-19/evidence/pytest_full_safe.log",
+    "summary": "21 failed, 519 passed, 2 deselected in 121.12s (0:02:01)"
+  },
+  "schema": "rom-inspector-phase16-19-test-results/1"
+}

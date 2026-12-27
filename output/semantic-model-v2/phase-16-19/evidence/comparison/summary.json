@@ -1,0 +1,176 @@
+{
+  "all_pass": true,
+  "ir_path": "output/semantic-model-v2/phase-16-19/game_ir.json",
+  "ir_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+  "scenarios": {
+    "s0_initial": {
+      "classified_mismatch_cells_total": 7,
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "nametable_all_match": true,
+      "nametable_snapshots": 1,
+      "oam_all_match": true,
+      "oam_snapshots": 1,
+      "pixel_checkpoints": 1,
+      "pixel_classified_mismatch_checkpoints": [],
+      "pixel_exact_checkpoints": [
+        0
+      ],
+      "pixel_mismatch_total": 0,
+      "pixel_skipped_checkpoints": [],
+      "room_change": null,
+      "ticks": 0,
+      "trajectory_match": true,
+      "unclassified_pixel_mismatch_total": 0,
+      "verdict": "PASS"
+    },
+    "s1_move_right": {
+      "classified_mismatch_cells_total": 469,
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "nametable_all_match": true,
+      "nametable_snapshots": 3,
+      "oam_all_match": true,
+      "oam_snapshots": 3,
+      "pixel_checkpoints": 3,
+      "pixel_classified_mismatch_checkpoints": [
+        {
+          "classification": "NON_MANDATORY_TIMING_DIFFERENCE/SPRITE0_DOT_PHASE",
+          "pixels": 2,
+          "tick": 30
+        },
+        {
+          "classification": "NON_MANDATORY_TIMING_DIFFERENCE/SPRITE0_DOT_PHASE",
+          "pixels": 1,
+          "tick": 60
+        }
+      ],
+      "pixel_exact_checkpoints": [
+        0
+      ],
+      "pixel_mismatch_total": 3,
+      "pixel_skipped_checkpoints": [],
+      "room_change": null,
+      "ticks": 60,
+      "trajectory_match": true,
+      "unclassified_pixel_mismatch_total": 0,
+      "verdict": "PASS"
+    },
+    "s2_move_left": {
+      "classified_mismatch_cells_total": 469,
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "nametable_all_match": true,
+      "nametable_snapshots": 3,
+      "oam_all_match": true,
+      "oam_snapshots": 3,
+      "pixel_checkpoints": 3,
+      "pixel_classified_mismatch_checkpoints": [],
+      "pixel_exact_checkpoints": [
+        0,
+        30,
+        60
+      ],
+      "pixel_mismatch_total": 0,
+      "pixel_skipped_checkpoints": [],
+      "room_change": null,
+      "ticks": 60,
+      "trajectory_match": true,
+      "unclassified_pixel_mismatch_total": 0,
+      "verdict": "PASS"
+    },
+    "s3_jump": {
+      "classified_mismatch_cells_total": 355,
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "nametable_all_match": true,
+      "nametable_snapshots": 5,
+      "oam_all_match": true,
+      "oam_snapshots": 5,
+      "pixel_checkpoints": 7,
+      "pixel_classified_mismatch_checkpoints": [],
+      "pixel_exact_checkpoints": [
+        0,
+        1,
+        8,
+        15,
+        25,
+        35,
+        40
+      ],
+      "pixel_mismatch_total": 0,
+      "pixel_skipped_checkpoints": [],
+      "room_change": null,
+      "ticks": 45,
+      "trajectory_match": true,
+      "unclassified_pixel_mismatch_total": 0,
+      "verdict": "PASS"
+    },
+    "s4_key_interaction": {
+      "classified_mismatch_cells_total": 4361,
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "nametable_all_match": true,
+      "nametable_snapshots": 9,
+      "oam_all_match": true,
+      "oam_snapshots": 9,
+      "pixel_checkpoints": 9,
+      "pixel_classified_mismatch_checkpoints": [
+        {
+          "classification": "NON_MANDATORY_TIMING_DIFFERENCE/SPRITE0_DOT_PHASE",
+          "pixels": 7,
+          "tick": 400
+        },
+        {
+          "classification": "NON_MANDATORY_TIMING_DIFFERENCE/SPRITE0_DOT_PHASE",
+          "pixels": 4,
+          "tick": 403
+        }
+      ],
+      "pixel_exact_checkpoints": [
+        0,
+        331,
+        332,
+        576,
+        577,
+        578,
+        600
+      ],
+      "pixel_mismatch_total": 11,
+      "pixel_skipped_checkpoints": [],
+      "room_change": null,
+      "ticks": 600,
+      "trajectory_match": true,
+      "unclassified_pixel_mismatch_total": 0,
+      "verdict": "PASS"
+    },
+    "s5_room_transition": {
+      "classified_mismatch_cells_total": 4548,
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "nametable_all_match": true,
+      "nametable_snapshots": 3,
+      "oam_all_match": true,
+      "oam_snapshots": 3,
+      "pixel_checkpoints": 6,
+      "pixel_classified_mismatch_checkpoints": [],
+      "pixel_exact_checkpoints": [
+        0,
+        576,
+        577
+      ],
+      "pixel_mismatch_total": 0,
+      "pixel_skipped_checkpoints": [
+        672,
+        673,
+        686
+      ],
+      "room_change": 672,
+      "ticks": 700,
+      "trajectory_match": true,
+      "unclassified_pixel_mismatch_total": 0,
+      "verdict": "PASS"
+    }
+  },
+  "schema": "rom-inspector-phase16-19-differential-summary/1"
+}

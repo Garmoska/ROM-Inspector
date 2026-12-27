@@ -1,0 +1,132 @@
+{
+  "schema": "rom-inspector-phase16-19-door-updates/1",
+  "queue": {
+    "drain_op": "ppu_patch_queue_tick",
+    "drain_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28",
+    "initial_pending": [
+      {
+        "patch": 44,
+        "x_arg": 13,
+        "y_arg": 4
+      },
+      {
+        "patch": 52,
+        "x_arg": 13,
+        "y_arg": 5
+      }
+    ],
+    "note": "Room 0 door item-use handler $8C80-$8CF1 reads door transition table entry 1 ($A5D4+13) bytes 9..12 = 0D 04 2C 34 and calls $9754 twice: (patch $2C, X=13, Y=4) and (patch $34, X=13, Y=5). The handler already emits the two ppu.tile_update_enqueued events in v0.13; v0.14 drains them one per tick through ppu_patch_queue_tick so patch 44 applies on the item-use tick and patch 52 on the following tick, matching FCEUX screenshots shot_1475 (tick 576) and shot_1476 (tick 577). FCEUX PPU nametable snapshots show the same updates one frame later (snap_1476 and snap_1477), the documented capture-latency convention."
+  },
+  "patches": {
+    "44": {
+      "patch_id": 44,
+      "x_arg": 13,
+      "y_arg": 4,
+      "world_tile_col": 52,
+      "world_tile_row": 16,
+      "columns": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          196,
+          197,
+          195,
+          197
+        ]
+      ],
+      "attr_byte": 136,
+      "rom_source": {
+        "bank": 5,
+        "cpu": "$82ED",
+        "pointer_table_lo": "fixed:$C300+44=$EC",
+        "pointer_table_hi": "fixed:$C400+44=$02",
+        "pointer_offset": "0x02EC",
+        "base_pointer_ram": "$001E/$001F = $8001 ($5E/$5F observed $8001)",
+        "descriptor_bytes_hex": "000000c4000000c5000000c3000000c588",
+        "file_offset": "0x142FD",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B deferred enqueue"
+      },
+      "visible_effect": "Replaces the 4x4 tile block at world tile coordinates (52,16)..(55,19) and the corresponding 4x4 tile attribute byte. Applied one patch per tick by $976C draining the $9754 queue; VRAM packets are written by NMI $DA92 with vertical increment ($2000 bit2) for tiles and normal increment for the attribute byte."
+    },
+    "52": {
+      "patch_id": 52,
+      "x_arg": 13,
+      "y_arg": 5,
+      "world_tile_col": 52,
+      "world_tile_row": 20,
+      "columns": [
+        [
+          0,
+          0,
+          93,
+          95
+        ],
+        [
+          0,
+          0,
+          94,
+          96
+        ],
+        [
+          0,
+          0,
+          94,
+          96
+        ],
+        [
+          195,
+          197,
+          94,
+          96
+        ]
+      ],
+      "attr_byte": 168,
+      "rom_source": {
+        "bank": 5,
+        "cpu": "$8375",
+        "pointer_table_lo": "fixed:$C300+52=$74",
+        "pointer_table_hi": "fixed:$C400+52=$03",
+        "pointer_offset": "0x0374",
+        "base_pointer_ram": "$001E/$001F = $8001 ($5E/$5F observed $8001)",
+        "descriptor_bytes_hex": "000000c3000000c55d5e5e5e5f606060a8",
+        "file_offset": "0x14385",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B deferred enqueue"
+      },
+      "visible_effect": "Replaces the 4x4 tile block at world tile coordinates (52,20)..(55,23) and the corresponding 4x4 tile attribute byte. Applied one patch per tick by $976C draining the $9754 queue; VRAM packets are written by NMI $DA92 with vertical increment ($2000 bit2) for tiles and normal increment for the attribute byte."
+    }
+  },
+  "evidence": [
+    "bank0:$8C80-$8CF1 door item-use handler enqueues two $9754 entries",
+    "bank0:$9754-$976B deferred queue append (Q $03F9 room, $0434 X, $046F Y, $04AA patch, $C7/$C8 head/tail)",
+    "bank0:$976C-$9792 drains exactly one entry per frame",
+    "bank0:$96E5-$9753 converts map block coordinates (x_arg*4, y_arg*4) to live nametable ring addresses",
+    "fixed:$F3BD-$F47A emits four vertical type-1 VRAM packets (one per 4-tile column) plus one attribute packet",
+    "fixed:$C300/$C400 patch pointer tables; bank 5 descriptors $82ED (patch 44) and $8375 (patch 52)",
+    "FCEUX NT snapshots: snap_1475 closed; snap_1476 rows16-19 cols16-18 become 00, attr AA->88; snap_1477 rows20-23 cols16-18 00/floor, attr AA->A8",
+    "FCEUX screenshots: shot_1475 (tick 576) upper door open; shot_1476 (tick 577) full opening"
+  ],
+  "timing_validation": {
+    "ir_tick_576_item_used": "applies patch 44 (world rows16-19 cols52-55, attr 0xAA->0x88)",
+    "ir_tick_577": "applies patch 52 (world rows20-23 cols52-55, attr 0xAA->0xA8)",
+    "fceux_screenshots": "shot_1475 (tick576) upper door open; shot_1476 (tick577) full opening",
+    "fceux_nametable_snapshots": "snap_1475 closed; snap_1476 patch44; snap_1477 patch52 (one-frame capture latency)"
+  }
+}

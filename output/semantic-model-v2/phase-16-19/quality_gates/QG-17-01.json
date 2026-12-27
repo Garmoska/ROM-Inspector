@@ -1,0 +1,12 @@
+{
+  "criteria": "Dynamic PPU / VRAM update sequence understood and modeled",
+  "evidence": [
+    "reconstructed/door/door_open_updates.json",
+    "evidence/comparison/s4_key_interaction.json nametable_snapshots",
+    "24/24 nametable snapshots exact"
+  ],
+  "explanation": "Two deferred 4x4 patches (44/52) drained one per tick, applied to world tiles cols 52-55 rows 16-23 and attribute bytes 0x88/0xA8; nametable snapshots exact at all 9 s4 snapshot ticks including 575-578 door timing.",
+  "id": "QG-17-01",
+  "name": "Door update reconstruction",
+  "status": "PASS"
+}

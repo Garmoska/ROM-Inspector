@@ -1,0 +1,742 @@
+{
+  "ir_path": "output/semantic-model-v2/phase-16-19/game_ir.json",
+  "ir_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+  "nametable_snapshots": [
+    {
+      "alignment": "snapshot frame 899+t reflects presentation model state at max(0,t-1)",
+      "applied_patches": [],
+      "background": {
+        "match": true,
+        "palette_entries_compared": 768,
+        "palette_mismatches": 0,
+        "samples": {
+          "palette": [],
+          "tiles": []
+        },
+        "tile_mismatches": 0,
+        "tiles_compared": 768
+      },
+      "hud": {
+        "attribute_entries_compared": 128,
+        "attribute_mismatches": 0,
+        "match": true,
+        "rows_compared": [
+          25,
+          28
+        ],
+        "samples": [],
+        "tile_mismatches": 0,
+        "tiles_compared": 128
+      },
+      "match": true,
+      "model_tick": 0,
+      "snapshot_tick": 0
+    },
+    {
+      "alignment": "snapshot frame 899+t reflects presentation model state at max(0,t-1)",
+      "applied_patches": [],
+      "background": {
+        "match": true,
+        "palette_entries_compared": 768,
+        "palette_mismatches": 0,
+        "samples": {
+          "palette": [],
+          "tiles": []
+        },
+        "tile_mismatches": 0,
+        "tiles_compared": 768
+      },
+      "hud": {
+        "attribute_entries_compared": 128,
+        "attribute_mismatches": 0,
+        "match": true,
+        "rows_compared": [
+          25,
+          28
+        ],
+        "samples": [],
+        "tile_mismatches": 0,
+        "tiles_compared": 128
+      },
+      "match": true,
+      "model_tick": 575,
+      "snapshot_tick": 576
+    },
+    {
+      "alignment": "snapshot frame 899+t reflects presentation model state at max(0,t-1)",
+      "applied_patches": [
+        44
+      ],
+      "background": {
+        "match": true,
+        "palette_entries_compared": 768,
+        "palette_mismatches": 0,
+        "samples": {
+          "palette": [],
+          "tiles": []
+        },
+        "tile_mismatches": 0,
+        "tiles_compared": 768
+      },
+      "hud": {
+        "attribute_entries_compared": 128,
+        "attribute_mismatches": 0,
+        "match": true,
+        "rows_compared": [
+          25,
+          28
+        ],
+        "samples": [],
+        "tile_mismatches": 0,
+        "tiles_compared": 128
+      },
+      "match": true,
+      "model_tick": 576,
+      "snapshot_tick": 577
+    }
+  ],
+  "oam_snapshots": [
+    {
+      "fceux_active_records": 36,
+      "fceux_extra_count": 0,
+      "fceux_extra_records": [],
+      "hud_slot_mismatches": [],
+      "hud_slots_checked": 17,
+      "hud_slots_exact": true,
+      "match": true,
+      "model_records_not_in_fceux": [],
+      "semantic_record_count": 19,
+      "tick": 0
+    },
+    {
+      "fceux_active_records": 34,
+      "fceux_extra_count": 0,
+      "fceux_extra_records": [],
+      "hud_slot_mismatches": [],
+      "hud_slots_checked": 17,
+      "hud_slots_exact": true,
+      "match": true,
+      "model_records_not_in_fceux": [],
+      "semantic_record_count": 17,
+      "tick": 576
+    },
+    {
+      "fceux_active_records": 34,
+      "fceux_extra_count": 0,
+      "fceux_extra_records": [],
+      "hud_slot_mismatches": [],
+      "hud_slots_checked": 17,
+      "hud_slots_exact": true,
+      "match": true,
+      "model_records_not_in_fceux": [],
+      "semantic_record_count": 17,
+      "tick": 577
+    }
+  ],
+  "pixel_comparison": [
+    {
+      "classifications": [],
+      "color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27
+      },
+      "compared_pixels": 57344,
+      "exact": true,
+      "fceux_frame": 899,
+      "fceux_screenshot": "shot_0899.png",
+      "files": {
+        "diff": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/diff_tick_0000.png",
+        "prototype": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/prototype_tick_0000.png",
+        "reference": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/reference_tick_0000.png",
+        "side_by_side": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/side_by_side_tick_0000.png"
+      },
+      "mismatch_percent": 0.0,
+      "mismatch_pixels": 0,
+      "regions": {
+        "hud_rows_185_223": 0,
+        "playfield_rows_0_183": 0,
+        "transition_scanline_row_184": 0
+      },
+      "subregions": {
+        "forced_blank_lower_rows_221_223": 0,
+        "forced_blank_upper_rows_185_188": 0,
+        "hud_window_rows_189_220": 0
+      },
+      "tick": 0,
+      "unclassified_pixels": 0
+    },
+    {
+      "classifications": [],
+      "color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27
+      },
+      "compared_pixels": 57344,
+      "exact": true,
+      "fceux_frame": 1475,
+      "fceux_screenshot": "shot_1475.png",
+      "files": {
+        "diff": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/diff_tick_0576.png",
+        "prototype": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/prototype_tick_0576.png",
+        "reference": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/reference_tick_0576.png",
+        "side_by_side": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/side_by_side_tick_0576.png"
+      },
+      "mismatch_percent": 0.0,
+      "mismatch_pixels": 0,
+      "regions": {
+        "hud_rows_185_223": 0,
+        "playfield_rows_0_183": 0,
+        "transition_scanline_row_184": 0
+      },
+      "subregions": {
+        "forced_blank_lower_rows_221_223": 0,
+        "forced_blank_upper_rows_185_188": 0,
+        "hud_window_rows_189_220": 0
+      },
+      "tick": 576,
+      "unclassified_pixels": 0
+    },
+    {
+      "classifications": [],
+      "color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27
+      },
+      "compared_pixels": 57344,
+      "exact": true,
+      "fceux_frame": 1476,
+      "fceux_screenshot": "shot_1476.png",
+      "files": {
+        "diff": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/diff_tick_0577.png",
+        "prototype": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/prototype_tick_0577.png",
+        "reference": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/reference_tick_0577.png",
+        "side_by_side": "output/semantic-model-v2/phase-16-19/evidence/pixel_validation/s5_room_transition/side_by_side_tick_0577.png"
+      },
+      "mismatch_percent": 0.0,
+      "mismatch_pixels": 0,
+      "regions": {
+        "hud_rows_185_223": 0,
+        "playfield_rows_0_183": 0,
+        "transition_scanline_row_184": 0
+      },
+      "subregions": {
+        "forced_blank_lower_rows_221_223": 0,
+        "forced_blank_upper_rows_185_188": 0,
+        "hud_window_rows_189_220": 0
+      },
+      "tick": 577,
+      "unclassified_pixels": 0
+    },
+    {
+      "classification": "OUT_OF_SCOPE_NON_ROOM0_PRESENTATION",
+      "explanation": "Post-transition Room 0x0E presentation is outside Phase 16-19 Room 0 scope; semantic state is still compared per tick above.",
+      "fceux_frame": 1571,
+      "room_id": 14,
+      "skipped": true,
+      "tick": 672
+    },
+    {
+      "classification": "OUT_OF_SCOPE_NON_ROOM0_PRESENTATION",
+      "explanation": "Post-transition Room 0x0E presentation is outside Phase 16-19 Room 0 scope; semantic state is still compared per tick above.",
+      "fceux_frame": 1572,
+      "room_id": 14,
+      "skipped": true,
+      "tick": 673
+    },
+    {
+      "classification": "OUT_OF_SCOPE_NON_ROOM0_PRESENTATION",
+      "explanation": "Post-transition Room 0x0E presentation is outside Phase 16-19 Room 0 scope; semantic state is still compared per tick above.",
+      "fceux_frame": 1585,
+      "room_id": 14,
+      "skipped": true,
+      "tick": 686
+    }
+  ],
+  "pixel_mismatch_total": 0,
+  "scenario_id": "s5_room_transition",
+  "scenario_path": "s5_room_transition.json",
+  "scenario_sha256": "779ce67e892ccb45fc47678c97b5a5ade91bfac1f473449a0172296f9f0977db",
+  "schema": "rom-inspector-phase16-19-differential-scenario/1",
+  "state_comparison": {
+    "classified_events": [
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 396,
+        "explanation": "APU music channel 0 boot phase (U05 out of scope).",
+        "fceux_first": 52,
+        "field": "audio.ch0.last_note",
+        "first_tick": 0,
+        "ir_first": 53
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 396,
+        "explanation": "APU music channel 0 boot phase (U05 out of scope).",
+        "fceux_first": 52,
+        "field": "audio.ch0.note",
+        "first_tick": 0,
+        "ir_first": 53
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 396,
+        "explanation": "APU music channel 0 boot phase (U05 out of scope).",
+        "fceux_first": 169,
+        "field": "audio.ch0.note_low_base",
+        "first_tick": 0,
+        "ir_first": 160
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 396,
+        "explanation": "APU music channel 0 boot phase (U05 out of scope).",
+        "fceux_first": 169,
+        "field": "audio.ch0.note_low_cur",
+        "first_tick": 0,
+        "ir_first": 161
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 396,
+        "explanation": "APU slide-delay phase (U05 out of scope).",
+        "fceux_first": 7,
+        "field": "audio.ch0.slide_delay_counter",
+        "first_tick": 0,
+        "ir_first": 0
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 396,
+        "explanation": "APU vibrato phase (U05 out of scope).",
+        "fceux_first": 2,
+        "field": "audio.ch0.vib_phase_counter",
+        "first_tick": 0,
+        "ir_first": 1
+      },
+      {
+        "classification": "PRESENTATION_DERIVED_STATE_DIFFERENCE",
+        "count": 308,
+        "explanation": "B8C5 ambient decorative state follows the phase-shifted RNG/ambient tick; presentation-only.",
+        "fceux_first": 99,
+        "field": "ambient.star_timer",
+        "first_tick": 91,
+        "ir_first": 0
+      },
+      {
+        "classification": "PRESENTATION_DERIVED_STATE_DIFFERENCE",
+        "count": 304,
+        "explanation": "B8C5 ambient decorative state follows the phase-shifted RNG/ambient tick; presentation-only.",
+        "fceux_first": 20,
+        "field": "ambient.timer",
+        "first_tick": 93,
+        "ir_first": 19
+      },
+      {
+        "classification": "PRESENTATION_DERIVED_STATE_DIFFERENCE",
+        "count": 304,
+        "explanation": "B8C5 ambient decorative state follows the phase-shifted RNG/ambient tick; presentation-only.",
+        "fceux_first": 224,
+        "field": "ambient.x_lo",
+        "first_tick": 93,
+        "ir_first": 225
+      },
+      {
+        "classification": "PRESENTATION_DERIVED_STATE_DIFFERENCE",
+        "count": 196,
+        "explanation": "B8C5 ambient decorative state follows the phase-shifted RNG/ambient tick; presentation-only.",
+        "fceux_first": 61,
+        "field": "ambient.y",
+        "first_tick": 95,
+        "ir_first": 62
+      },
+      {
+        "classification": "PRE_EXISTING_V013_LIMITATION/ROOM0E_LOAD_TRANSIENT",
+        "count": 12,
+        "explanation": "Room 0x0E loading transient state ($map_col/$oam.cursor during the 13 load ticks after the Room 0 -> Room 0x0E transition) already differs identically in the immutable v0.13.0 engine; v0.14.0 gameplay state hashes are byte-identical to v0.13.0 at every tick. Room 0x0E is outside the Phase 16-19 Room 0 presentation scope; semantic transition event/room/score match. Tracked for regression honesty.",
+        "fceux_first": 140,
+        "field": "oam.cursor",
+        "first_tick": 673,
+        "ir_first": 72
+      },
+      {
+        "classification": "PRE_EXISTING_V013_LIMITATION/ROOM0E_LOAD_TRANSIENT",
+        "count": 3,
+        "explanation": "Room 0x0E loading transient state ($map_col/$oam.cursor during the 13 load ticks after the Room 0 -> Room 0x0E transition) already differs identically in the immutable v0.13.0 engine; v0.14.0 gameplay state hashes are byte-identical to v0.13.0 at every tick. Room 0x0E is outside the Phase 16-19 Room 0 presentation scope; semantic transition event/room/score match. Tracked for regression honesty.",
+        "fceux_first": 20,
+        "field": "scroll.map_col",
+        "first_tick": 673,
+        "ir_first": 15
+      },
+      {
+        "classification": "TIMING_DIFFERENCE/EMULATOR_BOOT_FRAME_PHASE",
+        "count": 701,
+        "explanation": "FCEUX $48 frame counter is IR frame + 4 (FCEUX frame 899 = 5 vs IR tick 0 = 1). Presentation animates original $0048-driven sprites using presentation.frame_counter offset 4; the mapped IR variable keeps its documented Phase 14/15 phase.",
+        "fceux_first": 5,
+        "field": "frame",
+        "first_tick": 0,
+        "ir_first": 1
+      },
+      {
+        "classification": "TIMING_DIFFERENCE/RNG_AMBIENT_PHASE",
+        "count": 112,
+        "explanation": "Ambient RNG values differ on periodic frame-phase ticks because FCEUX $48 = IR frame + 4; gameplay state, inventory and interactions are unaffected.",
+        "fceux_first": 77,
+        "field": "rng.a",
+        "first_tick": 11,
+        "ir_first": 141
+      },
+      {
+        "classification": "TIMING_DIFFERENCE/RNG_AMBIENT_PHASE",
+        "count": 116,
+        "explanation": "Ambient RNG values differ on periodic frame-phase ticks because FCEUX $48 = IR frame + 4; gameplay state, inventory and interactions are unaffected.",
+        "fceux_first": 254,
+        "field": "rng.b",
+        "first_tick": 11,
+        "ir_first": 170
+      },
+      {
+        "classification": "TIMING_DIFFERENCE/RNG_AMBIENT_PHASE",
+        "count": 116,
+        "explanation": "Ambient RNG values differ on periodic frame-phase ticks because FCEUX $48 = IR frame + 4; gameplay state, inventory and interactions are unaffected.",
+        "fceux_first": 88,
+        "field": "rng.c",
+        "first_tick": 11,
+        "ir_first": 176
+      }
+    ],
+    "classified_mismatch_cells_total": 4548,
+    "first_mismatch_ticks_by_field": {
+      "ambient.star_timer": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "ambient.timer": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "ambient.x_lo": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "ambient.y": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102
+      ],
+      "audio.ch0.last_note": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.note": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.note_low_base": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.note_low_cur": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.slide_delay_counter": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.vib_phase_counter": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frame": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "oam.cursor": [
+        673,
+        674,
+        675,
+        676,
+        677,
+        678,
+        679,
+        680
+      ],
+      "rng.a": [
+        11,
+        12,
+        13,
+        14,
+        27,
+        28,
+        29,
+        30
+      ],
+      "rng.b": [
+        11,
+        12,
+        13,
+        14,
+        27,
+        28,
+        29,
+        30
+      ],
+      "rng.c": [
+        11,
+        12,
+        13,
+        14,
+        27,
+        28,
+        29,
+        30
+      ],
+      "scroll.map_col": [
+        673,
+        674,
+        675
+      ]
+    },
+    "gameplay_mismatch_fields": [],
+    "gameplay_state_match": true,
+    "mandatory_mismatch_count": 0,
+    "mandatory_mismatches": [],
+    "mapped_cells_compared": 530657,
+    "mapped_variables_compared": 757,
+    "mismatch_frames_by_field": {
+      "ambient.star_timer": 308,
+      "ambient.timer": 304,
+      "ambient.x_lo": 304,
+      "ambient.y": 196,
+      "audio.ch0.last_note": 396,
+      "audio.ch0.note": 396,
+      "audio.ch0.note_low_base": 396,
+      "audio.ch0.note_low_cur": 396,
+      "audio.ch0.slide_delay_counter": 396,
+      "audio.ch0.vib_phase_counter": 396,
+      "frame": 701,
+      "oam.cursor": 12,
+      "rng.a": 112,
+      "rng.b": 116,
+      "rng.c": 116,
+      "scroll.map_col": 3
+    },
+    "mismatched_field_count": 16,
+    "score_digit_comparisons": 701,
+    "score_mismatches": []
+  },
+  "ticks": 700,
+  "trajectory_and_interaction": {
+    "fceux": {
+      "at_pickup": {
+        "last_sfx_id": 12,
+        "queue.a0": 4,
+        "queue.b0": 9,
+        "queue.timer0": 2,
+        "t13.record_09_active": 0
+      },
+      "final": {
+        "player.anim_index": 1,
+        "player.anim_state": 0,
+        "player.grounded": 1,
+        "player.screen_x": 128,
+        "player.screen_y": 184,
+        "player.vel_y": 15,
+        "player.world_x": 720,
+        "progress.visited_flag0": 1,
+        "queue.a0": 0,
+        "queue.b0": 0,
+        "queue.b3": 0,
+        "queue.timer0": 0,
+        "scene.loading": null,
+        "scene.room_id": 14,
+        "score": 12,
+        "scroll.left_x": 80,
+        "t13.record_09_active": 0
+      },
+      "jump": {
+        "airborne_tick": 58,
+        "apex_screen_y": 140,
+        "apex_tick": 72,
+        "landing_tick": 81
+      },
+      "key_in_inventory_slot3_tick": 403,
+      "key_pickup_tick": 332,
+      "room_change_tick": 672,
+      "room_change_to": 14,
+      "score_change_ticks": [
+        {
+          "from": 0,
+          "tick": 576,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "tick": 672,
+          "to": 12
+        }
+      ]
+    },
+    "ir": {
+      "at_pickup": {
+        "last_sfx_id": 12,
+        "queue.a0": 4,
+        "queue.b0": 9,
+        "queue.timer0": 2,
+        "t13.record_09_active": 0
+      },
+      "final": {
+        "player.anim_index": 1,
+        "player.anim_state": 0,
+        "player.grounded": 1,
+        "player.screen_x": 128,
+        "player.screen_y": 184,
+        "player.vel_y": 15,
+        "player.world_x": 720,
+        "progress.visited_flag0": 1,
+        "queue.a0": 0,
+        "queue.b0": 0,
+        "queue.b3": 0,
+        "queue.timer0": 0,
+        "scene.loading": null,
+        "scene.room_id": 14,
+        "score": 12,
+        "scroll.left_x": 80,
+        "t13.record_09_active": 0
+      },
+      "jump": {
+        "airborne_tick": 58,
+        "apex_screen_y": 140,
+        "apex_tick": 72,
+        "landing_tick": 81
+      },
+      "key_in_inventory_slot3_tick": 403,
+      "key_pickup_tick": 332,
+      "room_change_tick": 672,
+      "room_change_to": 14,
+      "score_change_ticks": [
+        {
+          "from": 0,
+          "tick": 576,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "tick": 672,
+          "to": 12
+        }
+      ]
+    },
+    "match": true,
+    "room_transition_ticks": [
+      {
+        "from": 0,
+        "tick": 672,
+        "to": 14
+      }
+    ]
+  },
+  "unclassified_pixel_mismatch_total": 0,
+  "verdict": "PASS"
+}

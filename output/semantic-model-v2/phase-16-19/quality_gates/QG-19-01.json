@@ -1,0 +1,11 @@
+{
+  "criteria": "Relevant reference scenarios validated against FCEUX",
+  "evidence": [
+    "evidence/comparison/summary.json",
+    "evidence/comparison/*.json"
+  ],
+  "explanation": "6 scenarios (s0 initial, s1 right, s2 left, s3 jump, s4 key/door/HUD, s5 room transition), 757 mapped variables per tick, 0 mandatory mismatches; classified differences: frame/audio/RNG/ambient phase, sprite-0 dot-phase pixel extent (D16-01), pre-existing Room0e load transient (D17-02). Trajectory/interaction summaries match including pick-up 332, slot3 403, key use 576, score 0->2->12, transition tick 672.",
+  "id": "QG-19-01",
+  "name": "Differential validation",
+  "status": "PASS"
+}

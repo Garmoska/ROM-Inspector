@@ -1,0 +1,14 @@
+{
+  "criteria": "Missing HUD data and presentation behavior reconstructed or fully accounted for",
+  "evidence": [
+    "reconstructed/hud/hud_raster_tilemap.json",
+    "reconstructed/hud/hud_raster_palette.json",
+    "reconstructed/hud/hud_oam_overlay.json",
+    "evidence/comparison/s0_initial.json",
+    "evidence/comparison/s4_key_interaction.json"
+  ],
+  "explanation": "HUD rows 25-28 tilemap, attribute rows 6-7, HUD palette, score/lives overlays, slot-0 marker and four 2x2 inventory OAM groups reconstructed; HUD pixel-exact at served checkpoints (0/2048 HUD-region mismatches at 22/22 Room 0 exact checkpoints; score/lives/key icon states validated). Meter-specific $F2CD layout not reachable in natural Room 0 scenarios and documented.",
+  "id": "QG-16-02",
+  "name": "HUD reconstruction",
+  "status": "PASS"
+}

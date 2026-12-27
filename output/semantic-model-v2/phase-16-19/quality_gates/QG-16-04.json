@@ -1,0 +1,11 @@
+{
+  "criteria": "HUD OAM slot marker and inventory overlay generation match reference",
+  "evidence": [
+    "evidence/comparison/s4_key_interaction.json oam_snapshots",
+    "24/24 OAM snapshots exact"
+  ],
+  "explanation": "All 24 snapshot ticks across 6 scenarios match FCEUX $0200 shadow OAM exactly (slots 0 and 2-17 plus all semantic playfield records; 0 extras/missing), including key icon transitions at ticks 332/400/403/576 and clearing at 600.",
+  "id": "QG-16-04",
+  "name": "HUD OAM overlay exactness",
+  "status": "PASS"
+}

@@ -1,0 +1,12 @@
+{
+  "criteria": "v0.13.0 and historical Phase 1-15 artifacts remain unchanged",
+  "evidence": [
+    "evidence/preservation_check.json",
+    "v0.13.0 sha256 5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+    "evidence/legacy_renderer_equivalence.json"
+  ],
+  "explanation": "ROM, v0.12/v0.13 IRs and every historical Phase 15 package file are byte-identical; only current source implementation files were evolved additively (documented).",
+  "id": "QG-16-01",
+  "name": "Baseline preservation",
+  "status": "PASS"
+}

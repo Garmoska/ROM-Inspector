@@ -1,0 +1,105 @@
+{
+  "all_vars_hashes_identical_every_tick": true,
+  "base_ir": "output/semantic-model-v2/phase-14/vertical_slice/game_ir.json",
+  "base_ir_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+  "base_sha_expected": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+  "new_ir": "output/semantic-model-v2/phase-16-19/game_ir.json",
+  "new_ir_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+  "scenarios": {
+    "s0_initial": {
+      "authoritative_vars_equal_every_tick": true,
+      "expected_presentation_queue_ephemeral_differences": [],
+      "final_state_hash_equal": true,
+      "final_vars_equal": true,
+      "state_hash_mismatches": 0,
+      "ticks": 0
+    },
+    "s1_move_right": {
+      "authoritative_vars_equal_every_tick": true,
+      "expected_presentation_queue_ephemeral_differences": [],
+      "final_state_hash_equal": true,
+      "final_vars_equal": true,
+      "state_hash_mismatches": 0,
+      "ticks": 60
+    },
+    "s2_move_left": {
+      "authoritative_vars_equal_every_tick": true,
+      "expected_presentation_queue_ephemeral_differences": [],
+      "final_state_hash_equal": true,
+      "final_vars_equal": true,
+      "state_hash_mismatches": 0,
+      "ticks": 60
+    },
+    "s3_jump": {
+      "authoritative_vars_equal_every_tick": true,
+      "expected_presentation_queue_ephemeral_differences": [],
+      "final_state_hash_equal": true,
+      "final_vars_equal": true,
+      "state_hash_mismatches": 0,
+      "ticks": 45
+    },
+    "s4_key_interaction": {
+      "authoritative_vars_equal_every_tick": true,
+      "expected_presentation_queue_ephemeral_differences": [
+        {
+          "ephemeral_vars": {
+            "ppu.tile_queue_consumed": [
+              2,
+              1
+            ],
+            "ppu.tile_queue_count": [
+              0,
+              1
+            ]
+          },
+          "tick": 576
+        },
+        {
+          "ephemeral_vars": {
+            "ppu.tile_queue_consumed": [
+              0,
+              1
+            ]
+          },
+          "tick": 577
+        }
+      ],
+      "final_state_hash_equal": true,
+      "final_vars_equal": true,
+      "state_hash_mismatches": 0,
+      "ticks": 600
+    },
+    "s5_room_transition": {
+      "authoritative_vars_equal_every_tick": true,
+      "expected_presentation_queue_ephemeral_differences": [
+        {
+          "ephemeral_vars": {
+            "ppu.tile_queue_consumed": [
+              2,
+              1
+            ],
+            "ppu.tile_queue_count": [
+              0,
+              1
+            ]
+          },
+          "tick": 576
+        },
+        {
+          "ephemeral_vars": {
+            "ppu.tile_queue_consumed": [
+              0,
+              1
+            ]
+          },
+          "tick": 577
+        }
+      ],
+      "final_state_hash_equal": true,
+      "final_vars_equal": true,
+      "state_hash_mismatches": 0,
+      "ticks": 700
+    }
+  },
+  "schema": "rom-inspector-phase16-19-engine-equivalence/1"
+}

@@ -1,0 +1,365 @@
+{
+  "schema": "rom-inspector-phase16-19-ppu-write-trace/1",
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "emulator": "FCEUX 2.8.1 (tools/fceux/fceux64.exe)",
+  "probe_script": "tools/game_ir/phase16_19_ppu_probe.lua",
+  "raw_log": "evidence/ppu_write_trace/ppu_register_writes_frames895_910.txt",
+  "raw_log_sha256": "6ff25829bc20ed1aefbb2945e6c41e3552eb585462a137d78302c6e0cd3282d1",
+  "description": "memory.registerwrite callbacks for $2000-$2007 and $4014 logging emu.framecount(), caller next-PC and value during natural boot Start windows 620-623/820-823; frames 895-910 identical steady-state Room 0 pattern.",
+  "frame_899_non_oam_ppu_writes": [
+    {
+      "pc": "D443",
+      "addr": "$2001",
+      "value": "$00"
+    },
+    {
+      "pc": "D44A",
+      "addr": "$2006",
+      "value": "$3F"
+    },
+    {
+      "pc": "D44D",
+      "addr": "$2006",
+      "value": "$00"
+    },
+    {
+      "pc": "D450",
+      "addr": "$2007",
+      "value": "$0D"
+    },
+    {
+      "pc": "DAA6",
+      "addr": "$2006",
+      "value": "$3F"
+    },
+    {
+      "pc": "DAAD",
+      "addr": "$2006",
+      "value": "$19"
+    },
+    {
+      "pc": "DAB8",
+      "addr": "$2007",
+      "value": "$0D"
+    },
+    {
+      "pc": "DAB8",
+      "addr": "$2007",
+      "value": "$10"
+    },
+    {
+      "pc": "DAB8",
+      "addr": "$2007",
+      "value": "$15"
+    },
+    {
+      "pc": "DAB8",
+      "addr": "$2007",
+      "value": "$0D"
+    },
+    {
+      "pc": "DAB8",
+      "addr": "$2007",
+      "value": "$0D"
+    },
+    {
+      "pc": "DAB8",
+      "addr": "$2007",
+      "value": "$26"
+    },
+    {
+      "pc": "DAB8",
+      "addr": "$2007",
+      "value": "$36"
+    },
+    {
+      "pc": "D481",
+      "addr": "$2001",
+      "value": "$1E"
+    },
+    {
+      "pc": "D486",
+      "addr": "$2000",
+      "value": "$90"
+    },
+    {
+      "pc": "D48D",
+      "addr": "$2005",
+      "value": "$00"
+    },
+    {
+      "pc": "D490",
+      "addr": "$2005",
+      "value": "$00"
+    },
+    {
+      "pc": "D495",
+      "addr": "$2003",
+      "value": "$00"
+    },
+    {
+      "pc": "D49A",
+      "addr": "$4014",
+      "value": "$02"
+    },
+    {
+      "pc": "80FD",
+      "addr": "$2000",
+      "value": "$00"
+    },
+    {
+      "pc": "8102",
+      "addr": "$2001",
+      "value": "$00"
+    },
+    {
+      "pc": "8115",
+      "addr": "$2006",
+      "value": "$3F"
+    },
+    {
+      "pc": "8118",
+      "addr": "$2006",
+      "value": "$02"
+    },
+    {
+      "pc": "811D",
+      "addr": "$2007",
+      "value": "$16"
+    },
+    {
+      "pc": "8122",
+      "addr": "$2007",
+      "value": "$26"
+    },
+    {
+      "pc": "8137",
+      "addr": "$2006",
+      "value": "$3F"
+    },
+    {
+      "pc": "813A",
+      "addr": "$2006",
+      "value": "$00"
+    },
+    {
+      "pc": "813D",
+      "addr": "$2007",
+      "value": "$0D"
+    },
+    {
+      "pc": "8142",
+      "addr": "$2007",
+      "value": "$06"
+    },
+    {
+      "pc": "8145",
+      "addr": "$2006",
+      "value": "$3F"
+    },
+    {
+      "pc": "8148",
+      "addr": "$2006",
+      "value": "$00"
+    },
+    {
+      "pc": "815E",
+      "addr": "$2006",
+      "value": "$3F"
+    },
+    {
+      "pc": "8161",
+      "addr": "$2006",
+      "value": "$05"
+    },
+    {
+      "pc": "8164",
+      "addr": "$2007",
+      "value": "$29"
+    },
+    {
+      "pc": "8169",
+      "addr": "$2007",
+      "value": "$19"
+    },
+    {
+      "pc": "816E",
+      "addr": "$2007",
+      "value": "$26"
+    },
+    {
+      "pc": "8184",
+      "addr": "$2006",
+      "value": "$07"
+    },
+    {
+      "pc": "8187",
+      "addr": "$2006",
+      "value": "$20"
+    },
+    {
+      "pc": "818A",
+      "addr": "$2001",
+      "value": "$08"
+    },
+    {
+      "pc": "8197",
+      "addr": "$2000",
+      "value": "$93"
+    },
+    {
+      "pc": "819C",
+      "addr": "$2005",
+      "value": "$00"
+    },
+    {
+      "pc": "819F",
+      "addr": "$2005",
+      "value": "$00"
+    },
+    {
+      "pc": "81B7",
+      "addr": "$2001",
+      "value": "$1E"
+    },
+    {
+      "pc": "81DE",
+      "addr": "$2001",
+      "value": "$0E"
+    },
+    {
+      "pc": "81E8",
+      "addr": "$2001",
+      "value": "$00"
+    },
+    {
+      "pc": "81EB",
+      "addr": "$2000",
+      "value": "$00"
+    },
+    {
+      "pc": "8216",
+      "addr": "$2006",
+      "value": "$3F"
+    },
+    {
+      "pc": "8219",
+      "addr": "$2006",
+      "value": "$00"
+    },
+    {
+      "pc": "821C",
+      "addr": "$2007",
+      "value": "$0D"
+    },
+    {
+      "pc": "8221",
+      "addr": "$2007",
+      "value": "$2C"
+    },
+    {
+      "pc": "8226",
+      "addr": "$2007",
+      "value": "$16"
+    },
+    {
+      "pc": "822B",
+      "addr": "$2007",
+      "value": "$06"
+    },
+    {
+      "pc": "823E",
+      "addr": "$2007",
+      "value": "$0D"
+    },
+    {
+      "pc": "8243",
+      "addr": "$2007",
+      "value": "$20"
+    },
+    {
+      "pc": "8248",
+      "addr": "$2007",
+      "value": "$29"
+    },
+    {
+      "pc": "824D",
+      "addr": "$2007",
+      "value": "$06"
+    },
+    {
+      "pc": "8260",
+      "addr": "$2007",
+      "value": "$0D"
+    },
+    {
+      "pc": "8265",
+      "addr": "$2007",
+      "value": "$06"
+    },
+    {
+      "pc": "826A",
+      "addr": "$2007",
+      "value": "$16"
+    },
+    {
+      "pc": "826F",
+      "addr": "$2007",
+      "value": "$26"
+    },
+    {
+      "pc": "8282",
+      "addr": "$2007",
+      "value": "$0D"
+    },
+    {
+      "pc": "8287",
+      "addr": "$2007",
+      "value": "$06"
+    },
+    {
+      "pc": "828C",
+      "addr": "$2007",
+      "value": "$1D"
+    },
+    {
+      "pc": "8291",
+      "addr": "$2007",
+      "value": "$10"
+    },
+    {
+      "pc": "82A4",
+      "addr": "$2001",
+      "value": "$10"
+    },
+    {
+      "pc": "82A7",
+      "addr": "$2000",
+      "value": "$90"
+    }
+  ],
+  "key_observations": [
+    "NMI fixed-bank writes ($D443-$D49A): $2001=00, $3F00=0D, queued sprite palette packet $3F19 count7 [0D,10,15,0D,0D,26,36], $2001=1E, $2000=90, $2005=00 x2, $2003=00, $4014=02 OAM DMA",
+    "bank8 HUD raster routine ($80FD-$82A7 PCs are next-instruction addresses after writes): $2000=00, $2001=00, $3F02=16, $3F03=26, $3F00=0D, $3F01=06, $3F05=29, $3F06=19, $3F07=26",
+    "$2006=07/$2006=20 (v coarse Y=25 NT1), $2001=08, $2000=93, $2005=00 x2, $2001=1E, $2001=0E, $2001=00, $2000=00, $3F00-$3F0F restored from RAM $DC-$EA, $2001=10, $2000=90",
+    "Same 66 non-OAM writes per frame for frames 895-910, confirming steady-state per-frame raster program"
+  ],
+  "deduced_scanlines": {
+    "sprite0_hit": 192,
+    "forced_blank": [
+      193,
+      196
+    ],
+    "hud_window": [
+      197,
+      228
+    ],
+    "hud_sprites_on": 205,
+    "hud_sprites_off": 220,
+    "forced_blank_restore": [
+      229,
+      239
+    ],
+    "validation": "FCEUX frame 899 screenshot HUD rendered pixel-exact 0/8192 at canvas rows 189..220 with tilemap rows25..28 and palette.hud_raster; ROM $D24F-$D2CE/$D2D3-$D2E2"
+  }
+}

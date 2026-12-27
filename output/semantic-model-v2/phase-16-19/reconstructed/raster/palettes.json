@@ -1,0 +1,70 @@
+{
+  "hud_raster": {
+    "colors": [
+      13,
+      6,
+      22,
+      38,
+      13,
+      41,
+      25,
+      38,
+      13,
+      6,
+      22,
+      38,
+      13,
+      6,
+      29,
+      16
+    ],
+    "confidence": "CONFIRMED_BY_REFERENCE_SCREENSHOT_AND_ROM_CODE",
+    "evidence_refs": [
+      "bank8:$8118-$816E mid-frame palette writes: $3F02=$16 $3F03=$26 $3F00=$0D $3F01=$06 $3F05=$29 $3F06=$19 $3F07=$26",
+      "bank8:$8200-$8291 restores RAM $DC-$EA full palette ($3F04 remains $0D, $3F08-$3F0F unchanged)",
+      "validation:frame 899 FCEUX screenshot HUD region rendered pixel-exact (0/8192 mismatches) with these palette values"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.hud_raster",
+    "source": {
+      "bank": 8,
+      "cpu": "$8118-$816E",
+      "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+  },
+  "playfield_bg_ref": "palette.room0_bg",
+  "room0_sprites_nmi": {
+    "base_palette_ref": "palette.room0_sprites",
+    "colors": [
+      13,
+      13,
+      16,
+      32,
+      13,
+      13,
+      21,
+      38,
+      13,
+      13,
+      16,
+      21,
+      13,
+      13,
+      38,
+      54
+    ],
+    "confidence": "CONFIRMED_BY_PPU_WRITE_TRACE",
+    "evidence_refs": [
+      "fixed:$DA92 VRAM queue packet at $3F19 count 7 values [0D,10,15,0D,0D,26,36] re-applied every NMI",
+      "FCEUX PPU palette read at frame 900: $3F10-$3F1F = 0D 0D 10 20 0D 0D 15 26 0D 0D 10 15 0D 0D 26 36"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room0_sprites_nmi",
+    "source": {
+      "bank": 15,
+      "cpu": "$DA92/$DAB8",
+      "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+  },
+  "schema": "rom-inspector-phase16-19-palettes/1"
+}

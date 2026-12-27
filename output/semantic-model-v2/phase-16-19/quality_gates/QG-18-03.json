@@ -1,0 +1,13 @@
+{
+  "criteria": "v0.13.0 remains independently loadable and functional",
+  "evidence": [
+    "v0.13.0 sha256 5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+    "tests/game_ir/test_phase16_19_ir_schema.py",
+    "tests/game_ir/test_phase15_*.py",
+    "evidence/legacy_renderer_equivalence.json"
+  ],
+  "explanation": "v0.13.0 loads/validates unchanged independently; Phase 15 tests 37/37 pass; --game-ir v0.13 launches; legacy v0.13 render output byte-identical to Phase 15 prototype PNG.",
+  "id": "QG-18-03",
+  "name": "Backward compatibility",
+  "status": "PASS"
+}

@@ -488,6 +488,8 @@ class Engine:
             self._op_ppu_tile_update_enqueue(ins)
         elif op == "ppu_tile_queue_tick":
             self._op_ppu_tile_queue_tick(ins)
+        elif op == "ppu_patch_queue_tick":
+            self._op_ppu_patch_queue_tick(ins)
         elif op == "vblank_wait_tick":
             self._op_vblank_wait_tick(ins)
         elif op == "load_complete_slot_init":
@@ -3748,6 +3750,38 @@ class Engine:
         self.ppu_queue = []
         self.set(ins["queue_count_var"], 0)
         self.set(ins["consumed_count_var"], consumed & 0xFF)
+        if ins.get("emit_event") and consumed:
+            self._emit({"type": "emit", "event": ins["emit_event"], "values": {"count": consumed}})
+
+    def _op_ppu_patch_queue_tick(self, ins: dict[str, Any]) -> None:
+        """v0.14: fixed-bank $976C deferred-update drain (one entry per frame).
+
+        Unlike the v0.13 ``ppu_tile_queue_tick`` bulk-consume abstraction, the
+        original per-frame routine processes at most one queued ``$9754``
+        entry per frame and enqueues its VRAM packets into the next NMI.
+        Presentation state consumes the ``patch_event`` emissions; gameplay
+        state variables are unaffected.
+        """
+        if not hasattr(self, "ppu_queue"):
+            self.ppu_queue = []
+        consumed = 0
+        if self.ppu_queue:
+            entry = self.ppu_queue.pop(0)
+            consumed = 1
+            patch_event = ins.get("patch_event")
+            if patch_event:
+                self._emit({
+                    "type": "emit",
+                    "event": patch_event,
+                    "values": {
+                        "patch": int(entry["tile"]) & 0xFF,
+                        "x": int(entry["x"]) & 0xFF,
+                        "y": int(entry["y"]) & 0xFF,
+                        "remaining": len(self.ppu_queue) & 0xFF,
+                    },
+                })
+        self.set(ins["consumed_count_var"], consumed & 0xFF)
+        self.set(ins["queue_count_var"], len(self.ppu_queue) & 0xFF)
         if ins.get("emit_event") and consumed:
             self._emit({"type": "emit", "event": ins["emit_event"], "values": {"count": consumed}})
 

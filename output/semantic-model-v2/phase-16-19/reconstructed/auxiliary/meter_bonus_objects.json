@@ -1,0 +1,20 @@
+{
+  "schema": "rom-inspector-phase16-19-auxiliary/1",
+  "meter_bonus_room0": {
+    "world_x": [
+      408,
+      440
+    ],
+    "screen_y": 88,
+    "sprite_source": "sprite.room0.meter_bonus",
+    "overlap_semantics": "Room 0 room_script_stream entries $F4E1 (params 98 01 58 / B8 01 58) call bank0 $87E4: visible only when (world_x-left) high byte == 0; two 8x8 sprites tiles $84+(frame>>2&2) and +1, attr ((frame<<2)&0x40)|1, y=screen_y-8/screen_y; F81A overlap center (world_x, screen_y+8) half 9x26 triggers $F328 meter +2. Engine room_scripts_tick already executes the overlap semantics; v0.14 adds the missing sprite source so OAM/screenshot presentation includes the four records.",
+    "evidence": [
+      "bank0:$87E4-$882C meter bonus object draw/overlap",
+      "fixed:$F4E1-$F507 shim (3 parameter bytes: world_x lo/hi, screen_y)",
+      "table.aux_script_stream_room0 entries 1/2 at stream offsets 2/7",
+      "FCEUX OAM slots 31-34 at tick 576: [50,84,01,B8],[58,85,01,B8],[50,84,01,D8],[58,85,01,D8]",
+      "FCEUX screenshot ticks 576/600 torch flames present (148/138 px previously missing)"
+    ]
+  },
+  "sprite_source": "sprite.room0.meter_bonus"
+}

@@ -1,0 +1,189 @@
+{
+  "all_pass": true,
+  "checks": {
+    "action_key_changed_frame": true,
+    "clean_exit_code_0": true,
+    "client_size_expected": true,
+    "exit_screenshot_saved": true,
+    "jump_key_changed_frame": true,
+    "movement_key_changed_frame": true,
+    "no_forced_kill": true,
+    "overlay_toggle_changed_frame": true,
+    "restart_key_changed_frame_to_initial_like": true,
+    "summary_overlay_hidden_at_exit": true,
+    "summary_restart_count_1": true,
+    "summary_ticks_advanced": true,
+    "window_found": true,
+    "window_title_has_v014": true
+  },
+  "client_rect": [
+    768,
+    352,
+    1792,
+    1248
+  ],
+  "command": [
+    "C:\\Users\\borim\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "C:\\Leonov\\ROM-Inspector-git\\runtime\\run_room0_prototype.py",
+    "--no-audio",
+    "--scale",
+    "2",
+    "--screenshot",
+    "C:\\Leonov\\ROM-Inspector-git\\output\\semantic-model-v2\\phase-16-19\\evidence\\real_window\\exit_window_surface.png"
+  ],
+  "hwnd": 15469352,
+  "log": [
+    "[23:27:38] launch: C:\\Users\\borim\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe C:\\Leonov\\ROM-Inspector-git\\runtime\\run_room0_prototype.py --no-audio --scale 2 --screenshot C:\\Leonov\\ROM-Inspector-git\\output\\semantic-model-v2\\phase-16-19\\evidence\\real_window\\exit_window_surface.png",
+    "[23:27:40] window found: hwnd=15469352 title='Dizzy Room 0 prototype (Game IR v0.14.0)'",
+    "[23:27:41] foreground==hwnd: True",
+    "[23:27:41] captured initial [1024, 896]",
+    "[23:27:42] captured move_right",
+    "[23:27:43] captured jump",
+    "[23:27:44] captured action",
+    "[23:27:45] captured overlay on/off",
+    "[23:27:45] captured restart",
+    "[23:27:45] process exited rc=0"
+  ],
+  "pid": 20576,
+  "pixel_diffs": {
+    "before_action_vs_action_b": 2048,
+    "before_jump_vs_jump_air": 9504,
+    "initial_vs_after_restart": 2976,
+    "initial_vs_move_right": 456880,
+    "overlay_on_vs_overlay_off": 185628
+  },
+  "returncode": 0,
+  "schema": "rom-inspector-phase16-19-real-window/1",
+  "screenshots": {
+    "01_initial": {
+      "bbox": [
+        768,
+        352,
+        1792,
+        1248
+      ],
+      "path": "output/semantic-model-v2/phase-16-19/evidence/real_window/01_initial.png",
+      "size": [
+        1024,
+        896
+      ]
+    },
+    "02_move_right": {
+      "bbox": [
+        768,
+        352,
+        1792,
+        1248
+      ],
+      "path": "output/semantic-model-v2/phase-16-19/evidence/real_window/02_move_right.png",
+      "size": [
+        1024,
+        896
+      ]
+    },
+    "03_before_jump": {
+      "bbox": [
+        768,
+        352,
+        1792,
+        1248
+      ],
+      "path": "output/semantic-model-v2/phase-16-19/evidence/real_window/03_before_jump.png",
+      "size": [
+        1024,
+        896
+      ]
+    },
+    "04_jump_air": {
+      "bbox": [
+        768,
+        352,
+        1792,
+        1248
+      ],
+      "path": "output/semantic-model-v2/phase-16-19/evidence/real_window/04_jump_air.png",
+      "size": [
+        1024,
+        896
+      ]
+    },
+    "05_before_action": {
+      "bbox": [
+        768,
+        352,
+        1792,
+        1248
+      ],
+      "path": "output/semantic-model-v2/phase-16-19/evidence/real_window/05_before_action.png",
+      "size": [
+        1024,
+        896
+      ]
+    },
+    "06_action_b": {
+      "bbox": [
+        768,
+        352,
+        1792,
+        1248
+      ],
+      "path": "output/semantic-model-v2/phase-16-19/evidence/real_window/06_action_b.png",
+      "size": [
+        1024,
+        896
+      ]
+    },
+    "07_overlay_on": {
+      "bbox": [
+        768,
+        352,
+        1792,
+        1248
+      ],
+      "path": "output/semantic-model-v2/phase-16-19/evidence/real_window/07_overlay_on.png",
+      "size": [
+        1024,
+        896
+      ]
+    },
+    "08_overlay_off": {
+      "bbox": [
+        768,
+        352,
+        1792,
+        1248
+      ],
+      "path": "output/semantic-model-v2/phase-16-19/evidence/real_window/08_overlay_off.png",
+      "size": [
+        1024,
+        896
+      ]
+    },
+    "09_after_restart": {
+      "bbox": [
+        768,
+        352,
+        1792,
+        1248
+      ],
+      "path": "output/semantic-model-v2/phase-16-19/evidence/real_window/09_after_restart.png",
+      "size": [
+        1024,
+        896
+      ]
+    }
+  },
+  "stderr": "",
+  "stdout": "{\n  \"dropped_seconds\": 0.0,\n  \"final_state_sha256\": \"0d4d82f55754ff34c7f49523276577d9d62b9375f071410fdb111240f634566c\",\n  \"frames_run\": 238,\n  \"overlay_shown\": false,\n  \"restart_count\": 1,\n  \"scheduler_ticks\": 42,\n  \"screenshot\": \"C:\\\\Leonov\\\\ROM-Inspector-git\\\\output\\\\semantic-model-v2\\\\phase-16-19\\\\evidence\\\\real_window\\\\exit_window_surface.png\",\n  \"simulation_ticks\": 42\n}\n",
+  "summary": {
+    "dropped_seconds": 0.0,
+    "final_state_sha256": "0d4d82f55754ff34c7f49523276577d9d62b9375f071410fdb111240f634566c",
+    "frames_run": 238,
+    "overlay_shown": false,
+    "restart_count": 1,
+    "scheduler_ticks": 42,
+    "screenshot": "C:\\Leonov\\ROM-Inspector-git\\output\\semantic-model-v2\\phase-16-19\\evidence\\real_window\\exit_window_surface.png",
+    "simulation_ticks": 42
+  },
+  "window_title": "Dizzy Room 0 prototype (Game IR v0.14.0)"
+}

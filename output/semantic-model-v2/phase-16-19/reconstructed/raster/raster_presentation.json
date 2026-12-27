@@ -1,0 +1,313 @@
+{
+  "schema": "rom-inspector-phase16-19-raster/1",
+  "canvas": {
+    "source_ppu_scanlines": [
+      8,
+      231
+    ],
+    "width": 256,
+    "height": 224,
+    "note": "FCEUX 256x224 visible crop: PPU scanlines 8..231. Canvas row y = PPU scanline y+8 (matches Phase 15 reference screenshots 1:1). PPU scanlines 0..7 and 232..239 are outside this viewport; playfield rows 8..191 and HUD rows 197..228 are fully represented."
+  },
+  "frame_counter": {
+    "ir_var": "frame",
+    "offset": 4,
+    "evidence": [
+      "validation:FCEUX $48 == (IR frame + 4) & 0xFF every tick (Phase 15 D15-06)",
+      "bank0:$87E4-$882C reads $0048 for meter bonus animation tile/attr phase",
+      "player idle-composite metasprite selection reads the same $0048 phase"
+    ],
+    "note": "Presentation-only calibration: the IR models $0048 as frame starting at 1 at tick 0 while FCEUX $48 is 5 (boot-phase offset +4 documented in Phase 15). Gameplay state comparison keeps the classified frame-offset difference; rendering evaluates original $0048-driven sprite animation using (frame + 4) & 0xFF so reference screenshots match at all checkpoints."
+  },
+  "raster": {
+    "playfield": {
+      "canvas_rows": [
+        0,
+        183
+      ],
+      "ppu_scanlines": [
+        8,
+        191
+      ],
+      "palette_ref": "palette.room0_bg",
+      "sprite_palette_ref": "palette.room0_sprites_nmi",
+      "scroll": "camera",
+      "note": "NMI $D427 sets PPUCTRL=$90, PPUSCROLL from $11/$0F, PPUMASK=$1E and DMA OAM; camera scrolling is the existing IR scroll stream. Background palette RAM equals RAM $DC-$EA (palette.room0_bg)."
+    },
+    "transition_scanline": {
+      "ppu_scanline": 192,
+      "canvas_row": 184,
+      "background": {
+        "tile": 210,
+        "nametable_row": 24,
+        "coarse_x": 0,
+        "palette_index": 0,
+        "color_index": 6,
+        "x_start": 1,
+        "x_end": 7
+      },
+      "sprite0_pixel": {
+        "x": 0,
+        "color_index": 13
+      },
+      "backdrop_color": 13,
+      "dot_timing_note": "FCEUX reference screenshots show background tile $D2 under palette 0 (colour $06) at x=1..N before the sprite-0 handler disables rendering at $80FF; observed N spans 0..7 pixels across frames (s0=7, s1 tick30=5, s1 tick60=6, s2=7, hud tick400=0, tick576=7). x=0 is covered by the opaque pixel of sprite 0 (sprite palette 0 colour 1 = $0D). The nominal 7-pixel extent is modelled; sub-scanline dot quantisation is a non-mandatory timing difference."
+    },
+    "forced_blank": [
+      {
+        "ppu_scanlines": [
+          193,
+          196
+        ],
+        "color_index": 13,
+        "note": "bank8:$80FF $2001=0 forced blank during HUD palette writes; FCEUX screenshot rows 185-188 black."
+      },
+      {
+        "ppu_scanlines": [
+          229,
+          239
+        ],
+        "color_index": 13,
+        "note": "bank8:$81E5 $2001=0 and $82A1 $2001=$10 (sprites only) after HUD window; visible crop rows 221-223 black."
+      }
+    ],
+    "hud_window": {
+      "ppu_scanlines": [
+        197,
+        228
+      ],
+      "canvas_rows": [
+        189,
+        220
+      ],
+      "tilemap_ref": "tilemap.hud_raster",
+      "source_tilemap_rows": [
+        1,
+        4
+      ],
+      "palette_ref": "palette.hud_raster",
+      "nametable_base": 3,
+      "coarse_y_preset": 25,
+      "mirroring": "vertical",
+      "ppu_ctrl": 147,
+      "ppu_mask_bg_only": 8,
+      "ppu_mask_full": 30,
+      "ppu_mask_sprites_off": 14,
+      "note": "bank8:$817B-$819F writes $2006=$07,$20 (v coarse Y=25, NT1), $2001=$08, $2000=$93, $2005=0,0. With vertical mirroring NT1/NT3 alias; rendering resumes at scanline 197 on source tilemap rows 25..28 (tilemap.hud_raster rows 1..4), ending at scanline 228. Pixel-exact against FCEUX frame 899 (0/8192 mismatches, canvas rows 189..220)."
+    },
+    "hud_sprite_window": {
+      "ppu_scanlines": [
+        205,
+        220
+      ],
+      "ppu_mask": 30,
+      "behind_background": true,
+      "left_column_clip_scanlines": [
+        197,
+        204
+      ],
+      "note": "$81B4 sets $2001=$1E at ~scanline 205 (sprites on, left 8 px enabled), $81DB sets $2001=$0E (sprites off) at ~scanline 220 after the HUD icon rows y=$CC/$D4 (display scanlines 205..220). HUD icon sprites use attribute $20 (behind background) and are visible only through transparent BG pixels."
+    },
+    "sprite0": {
+      "oam_slot": 0,
+      "oam_record": [
+        191,
+        0,
+        0,
+        0
+      ],
+      "hit_scanline": 192,
+      "note": "OAM y=$BF displays on scanlines 192..199. Tile 0 pattern table 0 has an opaque pixel at x=0 (colour 1, sprite palette 0 = $0D); FCEUX OAM slot 0 at frame 899 is [BF,00,00,00]. bank8:$80E7 BIT $2002/BVC waits for the sprite-0 hit flag (bit 6 of $2002, 6502 V flag), not vblank."
+    },
+    "palette_state": {
+      "playfield_bg_ref": "palette.room0_bg",
+      "playfield_sprites_ref": "palette.room0_sprites_nmi",
+      "hud_bg_ref": "palette.hud_raster",
+      "hud_palette_writes": [
+        {
+          "order": 1,
+          "ppu_addr": "$3F02",
+          "value": 22,
+          "source": "bank8:$811A"
+        },
+        {
+          "order": 2,
+          "ppu_addr": "$3F03",
+          "value": 38,
+          "source": "bank8:$811F"
+        },
+        {
+          "order": 3,
+          "ppu_addr": "$3F00",
+          "value": 13,
+          "source": "bank8:$813A"
+        },
+        {
+          "order": 4,
+          "ppu_addr": "$3F01",
+          "value": 6,
+          "source": "bank8:$813F"
+        },
+        {
+          "order": 5,
+          "ppu_addr": "$3F05",
+          "value": 41,
+          "source": "bank8:$8161"
+        },
+        {
+          "order": 6,
+          "ppu_addr": "$3F06",
+          "value": 25,
+          "source": "bank8:$8166"
+        },
+        {
+          "order": 7,
+          "ppu_addr": "$3F07",
+          "value": 38,
+          "source": "bank8:$816B"
+        }
+      ],
+      "nmi_sprite_palette_write": {
+        "ppu_addr": "$3F19",
+        "count": 7,
+        "values": [
+          13,
+          16,
+          21,
+          13,
+          13,
+          38,
+          54
+        ],
+        "source": "fixed:$DA92/$DAB8 NMI queue packet observed every frame 895-910; result palette.room0_sprites_nmi"
+      },
+      "restore_bg_palette_writes": {
+        "ppu_addr": "$3F00",
+        "count": 16,
+        "values": [
+          13,
+          44,
+          22,
+          6,
+          13,
+          32,
+          41,
+          6,
+          13,
+          6,
+          22,
+          38,
+          13,
+          6,
+          29,
+          16
+        ],
+        "source": "bank8:$8200-$8291 from RAM $DC-$EA during forced blank (~scanline 229)"
+      },
+      "ppu_write_timeline": [
+        {
+          "phase": "vblank_nmi",
+          "pc": "$D43E-$D49A",
+          "writes": [
+            "$2001=00",
+            "$3F00=0D",
+            "queue $3F19 (7 bytes)",
+            "$2001=1E",
+            "$2000=90",
+            "$2005=00 x2",
+            "$2003=00",
+            "$4014=02 OAM DMA"
+          ]
+        },
+        {
+          "phase": "sprite0_wait",
+          "pc": "$80E7-$80EB",
+          "writes": [
+            "BIT $2002 / BVC (waits sprite-0 hit bit 6)"
+          ]
+        },
+        {
+          "phase": "hud_setup_blank",
+          "pc": "$80F8-$816E",
+          "writes": [
+            "$2000=00",
+            "$2001=00",
+            "$3F02=16",
+            "$3F03=26",
+            "$3F00=0D",
+            "$3F01=06",
+            "$3F05=29",
+            "$3F06=19",
+            "$3F07=26"
+          ]
+        },
+        {
+          "phase": "hud_scroll_nt",
+          "pc": "$817B-$819C",
+          "writes": [
+            "$2006=07",
+            "$2006=20",
+            "$2001=08",
+            "$2000=93",
+            "$2005=00 x2"
+          ]
+        },
+        {
+          "phase": "hud_oam_build",
+          "pc": "$81AC-$81AF",
+          "writes": [
+            "JSR $C01A",
+            "JSR $C100"
+          ]
+        },
+        {
+          "phase": "hud_sprites_on",
+          "pc": "$81B2-$81B4",
+          "writes": [
+            "$2001=1E"
+          ]
+        },
+        {
+          "phase": "hud_sprites_off",
+          "pc": "$81D7-$81DB",
+          "writes": [
+            "$2001=0E"
+          ]
+        },
+        {
+          "phase": "hud_end_blank",
+          "pc": "$81E3-$81EB",
+          "writes": [
+            "$2001=00",
+            "$2000=00"
+          ]
+        },
+        {
+          "phase": "restore_palette",
+          "pc": "$8200-$82A7",
+          "writes": [
+            "$3F00-$3F0F = RAM $DC-$EA",
+            "$2001=10",
+            "$2000=90"
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": [
+    "FCEUX 2.8.1 PPU register write trace frames 895-910 (per-frame PC + $2000-$2007 values)",
+    "bank8:$80E7-$82A7 HUD raster routine disassembly",
+    "bank8:$8118-$816E HUD palette writes; $817B-$819F v=$0720 scroll/nametable preset",
+    "fixed:$C01A-$C126 HUD OAM inventory groups + clamps",
+    "FCEUX screenshot frame 899 HUD region pixel-exact match with ROM $D24F-$D2CE tiles, $D2D3-$D2E2 attributes and palette.hud_raster",
+    "FCEUX OAM $0200-shadow dumps at ticks 0, 331, 332, 400, 403, 576, 577, 600",
+    "FCEUX NT snapshots at door ticks 576/577/578 (Phase 16-19 captures)",
+    "ROM bank5 patch descriptors decoded from fixed $C300/$C400 pointers"
+  ],
+  "notes": [
+    "UNRESOLVED/INFERENCE: scanline 192 partial-line pixel count varies 0..7 with CPU/sprite-0-hit phase; nominal 7 modelled and classified as non-mandatory timing variance.",
+    "UNRESOLVED/OUT_OF_SCOPE: APU waveform synthesis (U05) unchanged; only semantic audio events preserved.",
+    "UNRESOLVED/OUT_OF_SCOPE: non-Room-0 scenes retain v0.13 rendering (Phase 16-19 scope is Room 0).",
+    "UNRESOLVED/OUT_OF_SCOPE: dynamic energy-meter $F2CD/$F328 HUD sprites/VRAM streams not triggered in Room 0 natural scenarios (meter stays 0); static HUD inventory/score/lives are reconstructed."
+  ]
+}

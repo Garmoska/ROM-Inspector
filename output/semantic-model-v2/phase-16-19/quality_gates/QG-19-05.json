@@ -1,0 +1,11 @@
+{
+  "criteria": "No unexplained new regressions",
+  "evidence": [
+    "evidence/pytest_full_safe.log",
+    "evidence/test_results.json"
+  ],
+  "explanation": "Safe full run: 21 failed, 519 passed, 2 deselected in 121.12s (0:02:01); 21 failures = 20 pre-existing historical failures (missing local-only cache files, obsolete baselines/schema hardcodes, .git presence, local-cache pipeline tests) + 1 expected shared-interface manifest check (D19-07: Phase 14 manifest hashes approved shared loader/engine evolved additively for v0.14; all historical deliverable data intact); new unexplained failures: 0. Two historical file-rewriting tests deselected per safety policy.",
+  "id": "QG-19-05",
+  "name": "Regression safety",
+  "status": "PASS"
+}

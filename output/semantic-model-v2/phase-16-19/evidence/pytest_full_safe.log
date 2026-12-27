@@ -1,0 +1,452 @@
+......................F..................................F..........F... [ 13%]
+........F.........F......................FFFF....FFFF................... [ 26%]
+........................................................................ [ 40%]
+.....F......................F........................................... [ 53%]
+........................................................................ [ 66%]
+.......................F.FF............................................. [ 80%]
+.....................................F..F.....F......................... [ 93%]
+....................................                                     [100%]
+================================== FAILURES ===================================
+_____________________ test_phase10_preservation_baseline ______________________
+
+    def test_phase10_preservation_baseline():
+        base = json.loads((PHASE10 / "preservation_baseline.sha256.json").read_text())
+        assert base["file_count"] == len(base["files"]) == 2017
+        assert base["protected_phase5_9_artifact_count"] == 1008
+        missing, modified, unexpected = [], [], []
+        for rel, rec in base["files"].items():
+            p = REPO_ROOT_ / rel
+            if not p.is_file():
+                missing.append(rel)
+            elif _sha(p) != rec["sha256"]:
+                modified.append(rel)
+                if rel not in INTENTIONAL_SHARED_MODIFICATIONS:
+                    unexpected.append(rel)
+>       assert not missing, missing[:10]
+E       AssertionError: ['output/phase-3a-external-tools/ghidranes/home/cache/ghidra/fscache2/.lastmaint', 'output/phase-3a-external-tools/ghi...db-cache/cache.map', 'output/phase-3a-external-tools/ghidranes/home/cache/ghidra/packed-db-cache/pdb2F412377/db.1.gbf']
+E       assert not ['output/phase-3a-external-tools/ghidranes/home/cache/ghidra/fscache2/.lastmaint', 'output/phase-3a-external-tools/ghi...db-cache/cache.map', 'output/phase-3a-external-tools/ghidranes/home/cache/ghidra/packed-db-cache/pdb2F412377/db.1.gbf']
+
+tests\game_ir\test_phase10_preservation.py:47: AssertionError
+_________________ test_stage0_preservation_baseline_unchanged _________________
+
+    def test_stage0_preservation_baseline_unchanged():
+        baseline = load_json(PHASE11 / "preservation_baseline.sha256.json")
+        assert baseline["schema"] == "rom-inspector-phase11-preservation-baseline/1"
+        assert baseline["file_count"] == 3440 and baseline["protected_phase5_10_artifact_count"] == 2417
+        changed = []; missing = []
+        for rel, info in baseline["files"].items():
+            p = REPO_ROOT / rel
+            if not p.is_file():
+                missing.append(rel)
+            elif _sha(p) != info["sha256"]:
+                changed.append(rel)
+>       assert missing == []
+E       AssertionError: assert ['output/phas...377/db.1.gbf'] == []
+E         
+E         Left contains 3 more items, first extra item: 'output/phase-3a-external-tools/ghidranes/home/cache/ghidra/fscache2/.lastmaint'
+E         Use -v to get more diff
+
+tests\game_ir\test_phase11_preservation.py:33: AssertionError
+____________ test_v11_schema_copies_identical_and_new_defs_present ____________
+
+    def test_v11_schema_copies_identical_and_new_defs_present():
+        docs = (REPO_ROOT / "docs/game-ir/game-ir.schema.json").read_bytes()
+        src = (REPO_ROOT / "src/game_ir/schema/game-ir.schema.json").read_bytes()
+        assert docs == src
+        sch = json.loads(docs.decode())
+        # Phase 12 shared-schema evolution: the current schema $id tracks the latest IR version (0.12.0);
+        # the Phase 11 v0.11.0 document remains accepted via the version-feature gate.
+>       assert sch["$id"] == "https://rom-inspector.local/schemas/game-ir/0.12.0/game-ir.schema.json"
+E       AssertionError: assert 'https://rom-...r.schema.json' == 'https://rom-...r.schema.json'
+E         
+E         Skipping 37 identical leading characters in diff, use -v to show
+E         - ame-ir/0.12.0/game-ir.schema.json
+E         ?           ^
+E         + ame-ir/0.13.0/game-ir.schema.json
+E         ?           ^
+
+tests\game_ir\test_phase11_schema.py:31: AssertionError
+_________________ test_stage0_preservation_baseline_unchanged _________________
+
+    def test_stage0_preservation_baseline_unchanged():
+        baseline = load_json(P12 / "preservation_baseline.sha256.json")
+        assert baseline["schema"] == "rom-inspector-phase12-preservation-baseline/1"
+        assert baseline["file_count"] == 4712 and baseline["protected_phase5_11_artifact_count"] == 3686
+        changed = []; missing = []
+        for rel, info in baseline["files"].items():
+            p = REPO_ROOT / rel
+            if not p.is_file(): missing.append(rel)
+            elif _sha(p) != info["sha256"]: changed.append(rel)
+>       assert missing == []
+E       AssertionError: assert ['output/phas...377/db.1.gbf'] == []
+E         
+E         Left contains 3 more items, first extra item: 'output/phase-3a-external-tools/ghidranes/home/cache/ghidra/fscache2/.lastmaint'
+E         Use -v to get more diff
+
+tests\game_ir\test_phase12_preservation.py:32: AssertionError
+____________ test_v12_schema_copies_identical_and_new_defs_present ____________
+
+    def test_v12_schema_copies_identical_and_new_defs_present():
+        docs = (REPO_ROOT / "docs/game-ir/game-ir.schema.json").read_bytes()
+        src = (REPO_ROOT / "src/game_ir/schema/game-ir.schema.json").read_bytes()
+        assert docs == src
+        sch = json.loads(docs.decode())
+>       assert sch["$id"] == "https://rom-inspector.local/schemas/game-ir/0.12.0/game-ir.schema.json"
+E       AssertionError: assert 'https://rom-...r.schema.json' == 'https://rom-...r.schema.json'
+E         
+E         Skipping 37 identical leading characters in diff, use -v to show
+E         - ame-ir/0.12.0/game-ir.schema.json
+E         ?           ^
+E         + ame-ir/0.13.0/game-ir.schema.json
+E         ?           ^
+
+tests\game_ir\test_phase12_schema.py:31: AssertionError
+__________________ test_baseline_files_unchanged_and_present __________________
+
+    def test_baseline_files_unchanged_and_present():
+        manifest = _baseline()
+        assert manifest["schema"] == "rom-inspector-phase13a-preservation-baseline/1"
+        assert manifest["file_count"] == len(manifest["files"])
+        changed, missing = [], []
+        for rel, info in manifest["files"].items():
+            p = REPO_ROOT / rel
+            if not p.is_file():
+                missing.append(rel)
+            elif sha(p) != info["sha256"]:
+                changed.append(rel)
+>       assert changed == [], changed[:10]
+E       AssertionError: ['.gitignore', 'docs/game-ir/game-ir.schema.json', 'src/game_ir/loader/__init__.py', 'src/game_ir/runtime/engine.py', 'src/game_ir/schema/game-ir.schema.json']
+E       assert ['.gitignore'....schema.json'] == []
+E         
+E         Left contains 5 more items, first extra item: '.gitignore'
+E         Use -v to get more diff
+
+tests\game_ir\test_phase13a_preservation.py:60: AssertionError
+_____________________ test_protected_artifacts_unchanged ______________________
+
+    def test_protected_artifacts_unchanged():
+        manifest = _baseline()
+        prefixes = tuple(manifest["protected_prefixes"])
+        protected = {k: v for k, v in manifest["files"].items() if k.startswith(prefixes)}
+        assert len(protected) == manifest["protected_artifact_count"]
+        assert manifest["protected_artifact_count"] > 6000
+        for rel, info in protected.items():
+>           assert sha(REPO_ROOT / rel) == info["sha256"], rel
+E           AssertionError: docs/game-ir/game-ir.schema.json
+E           assert '59480cea2bb8...1d8b5542b3eaf' == 'e666b9128c75...3ed7da93f6993'
+E             
+E             - e666b9128c75bc3a2b51fb712e8ed387e6bc5b84f4c3b7be0423ed7da93f6993
+E             + 59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf
+
+tests\game_ir\test_phase13a_preservation.py:71: AssertionError
+_____________________ test_game_ir_and_schema_unmodified ______________________
+
+    def test_game_ir_and_schema_unmodified():
+        # Phase 13A must not modify Game IR semantics or schema.
+        assert sha(REPO_ROOT / "output/semantic-model-v2/phase-12/vertical_slice/game_ir.json") == PHASE12_IR_SHA
+>       assert sha(REPO_ROOT / "src/game_ir/schema/game-ir.schema.json") == SCHEMA_SHA
+E       AssertionError: assert '59480cea2bb8...1d8b5542b3eaf' == 'e666b9128c75...3ed7da93f6993'
+E         
+E         - e666b9128c75bc3a2b51fb712e8ed387e6bc5b84f4c3b7be0423ed7da93f6993
+E         + 59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf
+
+tests\game_ir\test_phase13a_preservation.py:77: AssertionError
+______________________ test_new_files_are_additive_only _______________________
+
+    def test_new_files_are_additive_only():
+        manifest = _baseline()
+        known = set(manifest["files"])
+        disallowed = []
+        for dp, dns, fns in os.walk(REPO_ROOT):
+            dns[:] = [d for d in dns if d not in EXCLUDE_DIRS]
+            for fn in fns:
+                p = Path(dp) / fn
+                rel = p.relative_to(REPO_ROOT).as_posix()
+                if rel in known:
+                    continue
+                if rel.startswith(ALLOWED_NEW_PREFIXES) or rel in ALLOWED_NEW_FILES or rel.startswith(ALLOWED_NEW_PREFIX_FILES):
+                    continue
+                disallowed.append(rel)
+>       assert disallowed == [], disallowed[:20]
+E       AssertionError: ['.gitattributes', 'PHASE13_STATIC_FIRST_HOLISTIC_REPORT.md', 'docs/phase-13/PHASE13_INTERIM_INVESTIGATION_REPORT.md',...udit/git-policy-review/GIT_POLICY_AUDIT.md', 'migration-audit/git-policy-review/PHASE_B_IMPLEMENTATION_REPORT.md', ...]
+E       assert ['.gitattribu...PORT.md', ...] == []
+E         
+E         Left contains 2505 more items, first extra item: '.gitattributes'
+E         Use -v to get more diff
+
+tests\game_ir\test_phase13a_preservation.py:103: AssertionError
+__________ test_starting_state_manifest_only_approved_shared_changes __________
+
+    def test_starting_state_manifest_only_approved_shared_changes():
+        manifest = json.loads((P14 / "evidence/phase14_starting_state.sha256.json").read_text(encoding="utf-8"))
+        changed, missing = [], []
+        for rel, rec in manifest["files"].items():
+            p = REPO_ROOT / rel
+            if not p.is_file():
+                missing.append(rel)
+            elif sha(p) != rec["sha256"]:
+                changed.append(rel)
+>       assert missing == []
+E       AssertionError: assert ['output/phas...377/db.1.gbf'] == []
+E         
+E         Left contains 3 more items, first extra item: 'output/phase-3a-external-tools/ghidranes/home/cache/ghidra/fscache2/.lastmaint'
+E         Use -v to get more diff
+
+tests\game_ir\test_phase14_preservation.py:37: AssertionError
+_______________________ test_rom_phase12_ir_and_no_git ________________________
+
+    def test_rom_phase12_ir_and_no_git():
+        assert sha(ROM_PATH) == ROM_SHA
+        assert sha(V012_IR) == V012_SHA
+>       assert not (REPO_ROOT / ".git").exists()
+E       AssertionError: assert not True
+E        +  where True = exists()
+E        +    where exists = (WindowsPath('C:/Leonov/ROM-Inspector-git') / '.git').exists
+
+tests\game_ir\test_phase14_preservation.py:46: AssertionError
+___________ test_phase14_deliverables_present_and_manifest_matches ____________
+
+    def test_phase14_deliverables_present_and_manifest_matches():
+        for rel in ("artifact_manifest.json", "verification/differential_results.json",
+                    "verification/determinism_report.json", "verification/compatibility_report.json",
+                    "verification/preservation_report.json", "quality-gates/quality_gates.json",
+                    "design/SCHEMA_CHANGELOG.md", "PHASE14_FINAL_HOLISTIC_REPORT.md",
+                    "game_package/metadata/package_manifest.json"):
+            assert (P14 / rel).is_file(), rel
+        qg = json.loads((P14 / "quality-gates/quality_gates.json").read_text(encoding="utf-8"))
+        assert len(qg["gates"]) >= 24
+        for gid, g in qg["gates"].items():
+            assert g["status"] in ("PASS", "PARTIAL", "FAIL", "NOT_APPLICABLE"), (gid, g["status"])
+            assert g["explanation"] and g["evidence"]
+        assert qg["gates"]["QG-19"]["status"] == "PASS"
+        assert qg["gates"]["QG-20"]["status"] == "PASS"
+        assert qg["gates"]["QG-21"]["status"] == "PASS"
+        assert qg["gates"]["QG-22"]["status"] == "PARTIAL"
+        man = json.loads((P14 / "artifact_manifest.json").read_text(encoding="utf-8"))
+        assert man["file_count"] == len(man["files"]) > 100
+        for entry in man["files"]:
+            p = REPO_ROOT / entry["path"]
+            assert p.is_file(), entry["path"]
+>           assert sha(p) == entry["sha256"] and p.stat().st_size == entry["bytes"]
+E           AssertionError: assert ('5697ea7e12ba...b608eb84a2f73' == '68865d11440e...b2963bd795a18'
+E             
+E             - 68865d11440e087dbf8364af1bb780eef00ab5f4ddb2e06bae7b2963bd795a18
+E             + 5697ea7e12ba25f2890da73beaf9fec9a3201befa291ca96710b608eb84a2f73)
+
+tests\game_ir\test_phase14_preservation.py:70: AssertionError
+________________ test_no_new_files_outside_phase14_tools_tests ________________
+
+    def test_no_new_files_outside_phase14_tools_tests():
+        manifest = json.loads((P14 / "evidence/phase14_starting_state.sha256.json").read_text(encoding="utf-8"))
+        known = set(manifest["files"])
+        added = []
+        for root, dirs, names in os.walk(REPO_ROOT):
+            dirs[:] = [d for d in dirs if d not in {".git", ".pytest_cache", "__pycache__"}]
+            for n in names:
+                rel = (Path(root) / n).relative_to(REPO_ROOT).as_posix()
+                if rel not in known:
+                    added.append(rel)
+        outside = [x for x in added if not x.startswith(("output/semantic-model-v2/phase-14/", "tools/game_ir/", "tests/game_ir/"))]
+>       assert outside == []
+E       AssertionError: assert ['.gitattribu...MATE.md', ...] == []
+E         
+E         Left contains 874 more items, first extra item: '.gitattributes'
+E         Use -v to get more diff
+
+tests\game_ir\test_phase14_preservation.py:84: AssertionError
+______________________ test_phase9_preservation_baseline ______________________
+
+    def test_phase9_preservation_baseline():
+        base = json.loads((PHASE9 / "preservation_baseline.sha256.json").read_text())
+        assert base["file_count"] == len(base["files"]) == 1410
+        assert base["protected_phase5_8_artifact_count"] == 414
+        missing, modified, unexpected = [], [], []
+        for rel, rec in base["files"].items():
+            p = REPO_ROOT / rel
+            if not p.is_file():
+                missing.append(rel)
+            elif _sha(p) != rec["sha256"]:
+                modified.append(rel)
+                if rel not in INTENTIONAL_SHARED_MODIFICATIONS:
+                    unexpected.append(rel)
+>       assert not missing, missing[:10]
+E       AssertionError: ['output/phase-3a-external-tools/ghidranes/home/cache/ghidra/fscache2/.lastmaint', 'output/phase-3a-external-tools/ghi...db-cache/cache.map', 'output/phase-3a-external-tools/ghidranes/home/cache/ghidra/packed-db-cache/pdb2F412377/db.1.gbf']
+E       assert not ['output/phase-3a-external-tools/ghidranes/home/cache/ghidra/fscache2/.lastmaint', 'output/phase-3a-external-tools/ghi...db-cache/cache.map', 'output/phase-3a-external-tools/ghidranes/home/cache/ghidra/packed-db-cache/pdb2F412377/db.1.gbf']
+
+tests\game_ir\test_phase9_preservation.py:47: AssertionError
+____________________ test_preservation_baseline_unchanged _____________________
+
+    def test_preservation_baseline_unchanged():
+        base = json.loads((PHASE8 / "preservation_baseline.sha256.json").read_text())
+        assert base["file_count"] == len(base["files"]) == 1146
+        missing, modified = [], []
+        for rel, rec in base["files"].items():
+            p = REPO_ROOT / rel
+            if not p.is_file():
+                missing.append(rel)
+            elif _sha(p) != rec["sha256"]:
+                modified.append(rel)
+            if len(missing) + len(modified) > 20:
+                break
+>       assert not missing, missing
+E       AssertionError: ['output/phase-3a-external-tools/ghidranes/home/cache/ghidra/fscache2/.lastmaint', 'output/phase-3a-external-tools/ghi...db-cache/cache.map', 'output/phase-3a-external-tools/ghidranes/home/cache/ghidra/packed-db-cache/pdb2F412377/db.1.gbf']
+E       assert not ['output/phase-3a-external-tools/ghidranes/home/cache/ghidra/fscache2/.lastmaint', 'output/phase-3a-external-tools/ghi...db-cache/cache.map', 'output/phase-3a-external-tools/ghidranes/home/cache/ghidra/packed-db-cache/pdb2F412377/db.1.gbf']
+
+tests\game_ir\test_preservation.py:39: AssertionError
+______________ test_preservation_verification_real_and_synthetic ______________
+
+phase6_bundle = {'context': {'repo_root': WindowsPath('C:/Leonov/ROM-Inspector-git'), 'input_records': [{'role': 'rom', 'evidence_id':...ask.bin', 'sha256': '6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136', 'size_bytes': 8192}, ...], ...}
+
+    def test_preservation_verification_real_and_synthetic(phase6_bundle):
+        preservation = phase6_bundle["preservation"]
+        assert preservation is not None
+>       assert preservation["status"] == "passed"
+E       AssertionError: assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+tests\test_chr_ram_timeline.py:896: AssertionError
+____________________ test_end_to_end_run_writes_artifacts _____________________
+
+tmp_path = WindowsPath('C:/Users/borim/AppData/Local/Temp/pytest-of-borim/pytest-1005/test_end_to_end_run_writes_art0')
+
+    def test_end_to_end_run_writes_artifacts(tmp_path):
+        test_summary = {
+            "status": "passed",
+            "baseline_tests_passed": 164,
+            "phase6_tests_passed": 1,
+            "full_suite_status": "passed",
+        }
+        outcome = tl.run_phase6(REPO_ROOT, tmp_path, test_summary=test_summary)
+        assert outcome["result_summary"]["status"] == "passed"
+        assert outcome["validation"]["valid"] is True
+>       assert outcome["preservation"]["status"] == "passed"
+E       AssertionError: assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+tests\test_chr_ram_timeline.py:970: AssertionError
+___________________________ test_cli_run_subcommand ___________________________
+
+tmp_path = WindowsPath('C:/Users/borim/AppData/Local/Temp/pytest-of-borim/pytest-1005/test_cli_run_subcommand0')
+
+    def test_cli_run_subcommand(tmp_path):
+        import os
+    
+        output_dir = tmp_path / "out"
+        env = {**os.environ, "PYTHONPATH": str(REPO_ROOT / "src"), "PYTHONDONTWRITEBYTECODE": "1"}
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "rom_inspector.chr_ram_timeline",
+                "run",
+                "--repo-root",
+                str(REPO_ROOT),
+                "--output-dir",
+                str(output_dir),
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=str(REPO_ROOT),
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\borim\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13...li_run_subcommand0\\out'], returncode=1, stdout='status=passed model_validation=True preservation=failed\n', stderr='').returncode
+
+tests\test_chr_ram_timeline.py:1022: AssertionError
+__________________ test_pipeline_result_summary_and_criteria __________________
+
+pipeline = {'out_dir': 'C:\\Users\\borim\\AppData\\Local\\Temp\\pytest-of-borim\\pytest-1005\\phase7-pipeline0', 'result_summary'...emantic-model-v2-phase7-validation/1', 'model_schema_valid': True, 'schema_errors': [], 'duplicate_ids': [], ...}, ...}
+
+    def test_pipeline_result_summary_and_criteria(pipeline):
+        summary = pipeline["result_summary"]
+>       assert summary["status"] == "passed"
+E       AssertionError: assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+tests\test_phase7_evidence.py:43: AssertionError
+___________ test_semantic_model_migration_preserves_phase6_records ____________
+
+pipeline = {'out_dir': 'C:\\Users\\borim\\AppData\\Local\\Temp\\pytest-of-borim\\pytest-1005\\phase7-pipeline0', 'result_summary'...emantic-model-v2-phase7-validation/1', 'model_schema_valid': True, 'schema_errors': [], 'duplicate_ids': [], ...}, ...}
+
+    def test_semantic_model_migration_preserves_phase6_records(pipeline):
+        out_dir = Path(pipeline["out_dir"])
+        model = _load(pipeline, "semantic_model.v2.phase7.json")
+        schema = _load(pipeline, "semantic_model.v2.phase7.schema.json")
+        validation = _load(pipeline, "phase7_model_validation.json")
+        assert validation["valid"] is True
+        assert validation["model_schema_valid"] is True
+        assert validation["schema_errors"] == []
+        assert validation["phase6_base_model_valid_against_phase6_schema"] is True
+        assert validation["phase7_schema_validates_phase6_model"] is True
+        assert validation["deep_equality_passed"] is True
+        assert validation["phase6_base_model_valid_against_phase6_schema"]
+        # Schema validates model directly.
+        assert list(Draft202012Validator(schema).iter_errors(model)) == []
+        # Phase 6 records deep-equal.
+        phase6 = json.loads((REPO_ROOT / p7.PHASE6_MODEL_REL).read_text(encoding="utf-8"))
+        assert model["reconstruction_obligations"][0] == phase6["reconstruction_obligations"][0]
+        assert model["reconstruction_obligations"][1] == phase6["reconstruction_obligations"][1]
+        assert model["evidence"]["records"][: len(phase6["evidence"]["records"])] == phase6["evidence"]["records"]
+        cl10 = next(c for c in model["claims"] if c["id"] == "CL10")
+        assert cl10 == next(c for c in phase6["claims"] if c["id"] == "CL10")
+        # New records.
+        assert [o["id"] for o in model["reconstruction_obligations"]] == ["OBL-0001", "OBL-0002", "OBL-0003"]
+        assert model["reconstruction_obligations"][2]["claim_id"] == "CL34"
+>       assert model["reconstruction_obligations"][2]["verification_status"] == "passed"
+E       AssertionError: assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+tests\test_phase7_evidence.py:127: AssertionError
+_______________________ test_reports_and_scenario_index _______________________
+
+pipeline = {'out_dir': 'C:\\Users\\borim\\AppData\\Local\\Temp\\pytest-of-borim\\pytest-1005\\phase7-pipeline0', 'result_summary'...emantic-model-v2-phase7-validation/1', 'model_schema_valid': True, 'schema_errors': [], 'duplicate_ids': [], ...}, ...}
+
+    def test_reports_and_scenario_index(pipeline):
+        index = _load(pipeline, "scenarios.json")
+        assert sorted(item["scenario_id"] for item in index["scenarios"]) == [
+            "scenario_room0_phase6_regression",
+            "scenario_room0e_carryover",
+            "scenario_room0e_fresh_unknown",
+            "scenario_room0e_state_injected",
+        ]
+        research = pipeline["artifacts"]["phase7_research_report.md"].decode("utf-8")
+        assert "state-injected harness" in research.lower()
+        assert "NOT established" in research or "not established" in research
+        acceptance = pipeline["artifacts"]["ACCEPTANCE_REPORT.md"].decode("utf-8")
+>       assert "**Overall status: `PASSED`**" in acceptance
+E       AssertionError: assert '**Overall status: `PASSED`**' in '# Phase 7 — Acceptance Report\n\n**Overall status: `FAILED`**\n\nThis report evaluates every Phase 7 acceptance crite...r screen-specific CHR writers (DE4C raw copy, $D98B/$DA92 queue paths targeting CHR) are not modeled per-scenario.\n\n'
+
+tests\test_phase7_evidence.py:376: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline
+FAILED tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged
+FAILED tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present
+FAILED tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged
+FAILED tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present
+FAILED tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present
+FAILED tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged
+FAILED tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified
+FAILED tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only
+FAILED tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes
+FAILED tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git
+FAILED tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches
+FAILED tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests
+FAILED tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline
+FAILED tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged
+FAILED tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic
+FAILED tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts
+FAILED tests/test_chr_ram_timeline.py::test_cli_run_subcommand - AssertionErr...
+FAILED tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria
+FAILED tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records
+FAILED tests/test_phase7_evidence.py::test_reports_and_scenario_index - Asser...
+21 failed, 519 passed, 2 deselected in 121.12s (0:02:01)

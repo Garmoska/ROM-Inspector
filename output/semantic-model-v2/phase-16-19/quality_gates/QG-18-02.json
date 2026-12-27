@@ -1,0 +1,12 @@
+{
+  "criteria": "New presentation data integrated without duplicating gameplay semantics",
+  "evidence": [
+    "src/game_ir/presentation/presentation_model.py",
+    "src/game_ir/presentation/renderer.py",
+    "evidence/v013_v014_engine_equivalence.json"
+  ],
+  "explanation": "Prototype defaults to v0.14.0; PresentationModel consumes engine vars/events read-only; renderer never mutates engine; v0.13/v0.14 authoritative engine state hashes identical every tick in all 6 scenarios.",
+  "id": "QG-18-02",
+  "name": "Runtime integration",
+  "status": "PASS"
+}

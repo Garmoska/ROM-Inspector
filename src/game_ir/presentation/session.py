@@ -18,7 +18,10 @@ from .overlay import build_debug_lines
 from .renderer import Room0Renderer
 from .scheduler import FixedStepScheduler
 
+# Phase 15 legacy default path kept for historical tooling/tests.
 DEFAULT_GAME_IR_REL = Path("output/semantic-model-v2/phase-14/vertical_slice/game_ir.json")
+# Phase 16-19 current interactive default (additive Game IR v0.14.0).
+PHASE16_19_GAME_IR_REL = Path("output/semantic-model-v2/phase-16-19/game_ir.json")
 
 
 class Room0Session:
@@ -101,3 +104,20 @@ class Room0Session:
 
     def state_hash(self) -> str:
         return self.engine.state_hash()
+
+    # -- presentation state (additive v0.14) ----------------------------
+    @property
+    def presentation(self):
+        return getattr(self.renderer, "presentation", None)
+
+    def presentation_state(self) -> dict | None:
+        pres = self.presentation
+        if pres is None or not pres.enabled:
+            return None
+        return pres.state_snapshot(self.engine.vars, self.engine.events, self.engine.tick)
+
+    def presentation_state_hash(self) -> str | None:
+        pres = self.presentation
+        if pres is None or not pres.enabled:
+            return None
+        return pres.state_hash(self.engine.vars, self.engine.events, self.engine.tick)

@@ -1,0 +1,112 @@
+{
+  "schema": "rom-inspector-phase15-scenario/1",
+  "scenario_id": "s5_room_transition",
+  "description": "Room 0 key pickup, door opening and second B-press room transition to Room 0x0E (tick 672).",
+  "ticks": 700,
+  "windows": [
+    {
+      "start_tick": 1,
+      "end_tick": 57,
+      "actions": [
+        "right"
+      ]
+    },
+    {
+      "start_tick": 58,
+      "end_tick": 82,
+      "actions": [
+        "a",
+        "right"
+      ]
+    },
+    {
+      "start_tick": 83,
+      "end_tick": 111,
+      "actions": [
+        "a",
+        "left"
+      ]
+    },
+    {
+      "start_tick": 112,
+      "end_tick": 143,
+      "actions": [
+        "left"
+      ]
+    },
+    {
+      "start_tick": 144,
+      "end_tick": 201,
+      "actions": [
+        "a"
+      ]
+    },
+    {
+      "start_tick": 209,
+      "end_tick": 251,
+      "actions": [
+        "left"
+      ]
+    },
+    {
+      "start_tick": 253,
+      "end_tick": 275,
+      "actions": [
+        "a",
+        "left"
+      ]
+    },
+    {
+      "start_tick": 276,
+      "end_tick": 306,
+      "actions": [
+        "left"
+      ]
+    },
+    {
+      "start_tick": 308,
+      "end_tick": 309,
+      "actions": [
+        "b"
+      ]
+    },
+    {
+      "start_tick": 338,
+      "end_tick": 532,
+      "actions": [
+        "right"
+      ]
+    },
+    {
+      "start_tick": 554,
+      "end_tick": 555,
+      "actions": [
+        "b"
+      ]
+    },
+    {
+      "start_tick": 650,
+      "end_tick": 651,
+      "actions": [
+        "b"
+      ]
+    }
+  ],
+  "screenshot_ticks": [
+    0,
+    576,
+    577,
+    672,
+    673,
+    686
+  ],
+  "snapshot_ticks": [
+    0,
+    576,
+    577,
+    672,
+    673,
+    686
+  ],
+  "source": "Phase 15 s4_key_interaction windows + tick 650-651 B press (Phase 14 D1 window 2), natural input only; no state injection."
+}

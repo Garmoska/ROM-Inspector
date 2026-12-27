@@ -1,0 +1,11 @@
+{
+  "criteria": "Existing engine remains authoritative",
+  "evidence": [
+    "tests/game_ir/test_phase16_19_hud_raster_door.py::test_render_is_read_only_and_byte_deterministic",
+    "evidence/v013_v014_engine_equivalence.json"
+  ],
+  "explanation": "All gameplay semantics remain in Engine.step; new engine op only drains presentation patch queue; rendering is a pure function of vars/events; state hash identical to v0.13 per tick.",
+  "id": "QG-18-04",
+  "name": "Architectural integrity",
+  "status": "PASS"
+}
