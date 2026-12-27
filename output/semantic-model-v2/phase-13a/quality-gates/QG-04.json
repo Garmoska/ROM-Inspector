@@ -1,0 +1,25 @@
+{
+  "detail": {
+    "coverage": {
+      "guide_regions_total": 14,
+      "normal_rooms_total": 50,
+      "regions_ambiguous": 1,
+      "regions_mapped": 11,
+      "regions_unresolved": 2,
+      "rooms_in_crosswalk": 50,
+      "rooms_mapped_to_exactly_one_region": 50,
+      "rooms_static_only": 44,
+      "rooms_with_game_ir_scene": 4,
+      "rooms_with_rom_description_text": 50,
+      "rooms_with_runtime_observation": 6
+    }
+  },
+  "evidence": [
+    "GAMEPLAY_REGION_ROOM_CROSSWALK.json#coverage",
+    "GAMEPLAY_REGION_ROOM_CROSSWALK.json#rooms"
+  ],
+  "id": "QG4",
+  "status": "PASS",
+  "summary": "50/50 normal rooms in crosswalk with ROM description text (50/50); 14 regions: mapped=11, ambiguous=1, unresolved=2; every mapping has rationale + confidence",
+  "title": "Room crosswalk"
+}

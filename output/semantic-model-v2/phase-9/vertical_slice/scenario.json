@@ -1,0 +1,194 @@
+{
+  "schema": "rom-inspector-phase9-scenario/1",
+  "scenario_id": "room0_key_door_room0e",
+  "description": "Deterministic 850-tick natural-input scenario from the canonical Room 0 interactive state: climb the furniture to the beam key, pick up the key with B, walk/fall to the door, press B to use the key and arm the door, wait for the inventory/action queue to clear, press B again to transition to Room 0x0E, then idle while the 14-tick ordinary room-change load completes and stable Room 0x0E state is observed.",
+  "initial_state": {
+    "kind": "documented_original_room0_interactive_state",
+    "tick_0_equivalence": "Original emulator endFrame 899 after natural boot input (Start 620-623, Start 820-823), identical to Phase 8 baseline frame 899.",
+    "runtime_source": "game_ir.json state.variables init values (statically derived; not copied from capture RAM).",
+    "evidence": [
+      "IR state.variables",
+      "reference capture states.ndjson frame 899",
+      "phase8:vertical_slice/game_ir.json"
+    ]
+  },
+  "ticks": 850,
+  "input_script": {
+    "timing": "tick indices 1..850; input listed for a tick is sampled before that tick's normal behavior execution. Loading ticks suspend input sampling as in the original blocking room load.",
+    "windows": [
+      {
+        "start_tick": 1,
+        "end_tick": 57,
+        "actions": [
+          "right"
+        ]
+      },
+      {
+        "start_tick": 58,
+        "end_tick": 82,
+        "actions": [
+          "a",
+          "right"
+        ]
+      },
+      {
+        "start_tick": 83,
+        "end_tick": 111,
+        "actions": [
+          "a",
+          "left"
+        ]
+      },
+      {
+        "start_tick": 112,
+        "end_tick": 143,
+        "actions": [
+          "left"
+        ]
+      },
+      {
+        "start_tick": 144,
+        "end_tick": 201,
+        "actions": [
+          "a"
+        ]
+      },
+      {
+        "start_tick": 209,
+        "end_tick": 251,
+        "actions": [
+          "left"
+        ]
+      },
+      {
+        "start_tick": 253,
+        "end_tick": 275,
+        "actions": [
+          "a",
+          "left"
+        ]
+      },
+      {
+        "start_tick": 276,
+        "end_tick": 306,
+        "actions": [
+          "left"
+        ]
+      },
+      {
+        "start_tick": 308,
+        "end_tick": 309,
+        "actions": [
+          "b"
+        ]
+      },
+      {
+        "start_tick": 338,
+        "end_tick": 532,
+        "actions": [
+          "right"
+        ]
+      },
+      {
+        "start_tick": 554,
+        "end_tick": 555,
+        "actions": [
+          "b"
+        ]
+      },
+      {
+        "start_tick": 650,
+        "end_tick": 651,
+        "actions": [
+          "b"
+        ]
+      }
+    ]
+  },
+  "expected_semantics": {
+    "key_pickup_tick": 332,
+    "key_use_door_tick": 576,
+    "transition_tick": 672,
+    "load_header_tick": 673,
+    "load_scroll_finalize_tick": 676,
+    "load_complete_tick": 685,
+    "room_ready_tick": 686,
+    "room0e_first_normal_tick": 687,
+    "score_events": [
+      [
+        576,
+        2
+      ],
+      [
+        672,
+        10
+      ]
+    ],
+    "score_final": 12,
+    "sfx_events": [
+      [
+        332,
+        12
+      ],
+      [
+        576,
+        12
+      ],
+      [
+        672,
+        15
+      ]
+    ],
+    "flag_word_final": 255,
+    "visited_flag0_final": 1,
+    "room_final": 14,
+    "player_world_x_final": 720,
+    "player_screen_x_final": 128,
+    "player_screen_y_final": 184,
+    "scroll_left_final": 592,
+    "scroll_map_col_final": 26,
+    "scroll_ring_col_final": 52,
+    "scroll_fine_final": 16
+  },
+  "comparison": {
+    "reference_end_frame_mapping": "tick k <-> original emulator endFrame 899 + k",
+    "checkpoints": [
+      0,
+      1,
+      2,
+      49,
+      53,
+      72,
+      88,
+      95,
+      120,
+      202,
+      250,
+      332,
+      576,
+      671,
+      672,
+      676,
+      685,
+      686,
+      687,
+      691,
+      720,
+      750,
+      800,
+      850
+    ],
+    "graphics_checkpoints": [
+      0,
+      332,
+      576,
+      671,
+      691,
+      800,
+      850
+    ],
+    "excluded_state_fields": {
+      "0582": "Presentation-only ambient B8C5 decorative animation/timer high byte; Phase 8 mislabeled it lives. Not modeled; documented U12."
+    }
+  }
+}

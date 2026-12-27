@@ -1,0 +1,94 @@
+{
+  "candidates": [
+    {
+      "id": "P9-CAND-A",
+      "name": "Room 0 key acquisition -> door key use -> Room 0x0E transition",
+      "natural_reachability": "OBSERVED (natural controller input from boot; no state injection)",
+      "new_architectural_value": "world objects, inventory queue, item use, scripted scene transition, multi-tick blocking room load, multi-scene resources/rendering, current-scene collision",
+      "notes": "Natural sequence: climb furniture to beam key, B pickup, walk/fall to door, B to use key (arms door), wait queue clear, B to transition; 14-tick load; stable Room 0x0E idle.",
+      "static_evidence": [
+        "phase7:scripted_transitions[0]",
+        "bank0:$88..$8C T13/inventory/door handlers",
+        "bank0:$A54D-$A5C5",
+        "fixed:$C500-$C712",
+        "phase7:chr_ram_reconstruction.room_0E.bin"
+      ],
+      "status": "SELECTED"
+    },
+    {
+      "id": "P9-CAND-B",
+      "name": "Room 0 door B interaction without key (negative transition path)",
+      "natural_reachability": "OBSERVED (probe-01)",
+      "new_architectural_value": "action state 0x10/0x11 and negative condition only",
+      "notes": "Probe confirmed B at door enters state 0x10/0x11 but does not transition because visited flag 0 is unset. Useful as a control probe, insufficient as a standalone architectural scenario.",
+      "static_evidence": [
+        "bank0:$A54D flag check $073D",
+        "bank0:$8C80 flag setter"
+      ],
+      "status": "REJECTED_AS_PRIMARY_SUBSUMED"
+    },
+    {
+      "id": "P9-CAND-C",
+      "name": "Room 0 bottom exit to special room 0x7A",
+      "natural_reachability": "NOT REACHABLE (static exit threshold screen_y >= $C0=192; floor row y=176 and solid)",
+      "new_architectural_value": "special-room stub path",
+      "notes": "No natural way to move below the solid floor; only static exit table evidence exists.",
+      "static_evidence": [
+        "phase7:exit_lists[0] t2 target 0x7A",
+        "room0 collision row22 solid"
+      ],
+      "status": "REJECTED"
+    },
+    {
+      "id": "P9-CAND-D",
+      "name": "Room 0 handler-3 high scripted object pickup",
+      "natural_reachability": "NOT REACHABLE (requires screen_y 53..72; minimum reachable jump height is ~140 from floor; Phase 8 U11)",
+      "new_architectural_value": "low",
+      "notes": "Encoded for completeness only; no natural capture path.",
+      "static_evidence": [
+        "phase8:game_ir.json room_script entry 1"
+      ],
+      "status": "REJECTED"
+    },
+    {
+      "id": "P9-CAND-E",
+      "name": "Room 0 B-button/action animation only",
+      "natural_reachability": "OBSERVED (part of selected scenario)",
+      "new_architectural_value": "action state decoding only",
+      "notes": "Included in selected scenario; not enough new state/resources alone.",
+      "static_evidence": [
+        "bank0:$8AE4-$8B1F",
+        "fixed:$D151 animation states 16/17"
+      ],
+      "status": "REJECTED_AS_PRIMARY_SUBSUMED"
+    },
+    {
+      "id": "P9-CAND-F",
+      "name": "State-injected transition to Room 0x0E (Phase 7 Experiment B style)",
+      "natural_reachability": "NOT NATURAL (state injection)",
+      "new_architectural_value": "transition loader validation but no natural reachability",
+      "notes": "Phase 9 requires natural reachability or explicit fallback classification; natural path was found, so injection was unnecessary.",
+      "static_evidence": [
+        "phase7:capture_artifacts/experiment-b"
+      ],
+      "status": "REJECTED"
+    }
+  ],
+  "natural_input_proof": [
+    "probe-06 reached room 0x0E at frame 1571 using closed-loop natural controller input",
+    "official verification/reference and reference-repeat captures use fixed controller windows only and reach Room 0x0E at frame 1571 (tick 672)",
+    "no emu.write / save-state / RAM injection in capture_phase9.lua.tmpl"
+  ],
+  "reachability_classification": "natural_input_no_state_injection",
+  "schema": "rom-inspector-phase9-scenario-candidates/1",
+  "selected": "P9-CAND-A",
+  "selection_criteria": [
+    "static evidence availability",
+    "natural gameplay reachability",
+    "capture reproducibility",
+    "new architectural value",
+    "asset availability",
+    "verification feasibility",
+    "risk"
+  ]
+}

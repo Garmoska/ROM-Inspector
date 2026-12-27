@@ -1,0 +1,3737 @@
+{
+  "schema": "rom-inspector-chr-ram-timeline-verification-evidence/1",
+  "module": "rom_inspector.chr_ram_timeline",
+  "module_version": "1.0.0",
+  "obligation_id": "OBL-0002",
+  "claim_id": "CL10",
+  "evidence_record_id": "EVD-0026",
+  "evidence_record": {
+    "id": "EVD-0026",
+    "legacy_ids": [],
+    "kind": "verification_execution",
+    "source_class": "verification_execution",
+    "source_class_assignment": {
+      "basis": "native_v2_execution",
+      "legacy_kind": "verification_execution",
+      "policy": "semantic_model_v2_native_execution"
+    },
+    "subject_identity": {
+      "path_declaration": "output/semantic-model-v2/phase-6/verification_evidence.json",
+      "description_declaration": "Deterministic temporal CHR-RAM reconstruction verification execution for OBL-0002 / CL10 (room 0, frame 960), produced by rom_inspector.chr_ram_timeline 1.0.0."
+    },
+    "rom_context": {
+      "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "mapper": 71,
+      "submapper": 0,
+      "origin": "recorded_in_source"
+    },
+    "producer": {
+      "tool": "rom_inspector.chr_ram_timeline",
+      "version": "1.0.0",
+      "origin": "recorded_in_source"
+    },
+    "operation": {
+      "description": "Execute the 31-operation static temporal reconstruction, unknown-state coverage and provenance accounting, independent MesenCE runtime trace correlation, FCEUX/MesenCE capture comparison, cross-emulator snapshot comparison, and Semantic Model v2 Phase 6 Evidence/model validation.",
+      "parameters": "obligation=OBL-0002; claim=CL10; room_id=0; frame=960; decoders=FA94,DEBF,explicit_clear; operations=31; trace_correlation=true; cross_emulator_comparison=true; read_only_inputs=true; no_network=true",
+      "origin": "recorded_in_source"
+    },
+    "source_artifacts": {
+      "identity": "phase6_native_inputs_and_outputs",
+      "hash_declaration_text": "chr_ram_reconstruction.bin sha256=8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226; chr_ram_known_mask.bin sha256=6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+      "hash_declarations": [
+        {
+          "label": "chr_ram_write_catalog",
+          "declared_value": "82bd332883abe351e826d1d0f911f76326930ee265833c6d9ce5c26df68a6816",
+          "algorithm": "sha256",
+          "extraction": "verbatim_single"
+        },
+        {
+          "label": "chr_ram_timeline",
+          "declared_value": "8119c6361fa9d2ca40e65d84ce5105994bc1360b926d41e304f4f779ec849cb2",
+          "algorithm": "sha256",
+          "extraction": "verbatim_single"
+        },
+        {
+          "label": "chr_ram_provenance",
+          "declared_value": "c039edf5b418301987c629c6db1f4be3ead3e41ca12ebb89463258cab712d069",
+          "algorithm": "sha256",
+          "extraction": "verbatim_single"
+        },
+        {
+          "label": "chr_ram_coverage_report",
+          "declared_value": "72166446185c3bef277658ea24110e0d865a82e6290f94d00d4855db61509553",
+          "algorithm": "sha256",
+          "extraction": "verbatim_single"
+        },
+        {
+          "label": "chr_ram_reconstruction",
+          "declared_value": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "algorithm": "sha256",
+          "extraction": "verbatim_single"
+        },
+        {
+          "label": "chr_ram_known_mask",
+          "declared_value": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+          "algorithm": "sha256",
+          "extraction": "verbatim_single"
+        },
+        {
+          "label": "chr_ram_comparison",
+          "declared_value": "e53adebd1c59b6718bcf8e64b0a668e9ca4917b55aaf77405c74004bbda0f076",
+          "algorithm": "sha256",
+          "extraction": "verbatim_single"
+        },
+        {
+          "label": "emulator_comparison",
+          "declared_value": "77f7a8b52fadc2bc24420c5a9622d47182d91c0b1cda02ebaf91d0f8e87c6253",
+          "algorithm": "sha256",
+          "extraction": "verbatim_single"
+        }
+      ],
+      "hash_declaration_origin": "phase6_recorded"
+    },
+    "authority_assessment": {
+      "status": "unclassified",
+      "classification": "unclassified",
+      "claim_relative": true,
+      "claim_id": null,
+      "basis": null,
+      "source_basis": [],
+      "note": "Authority assessment remains unclassified; no independent authority is asserted."
+    },
+    "confidence": "OBSERVED",
+    "confidence_origin": "recorded_in_source",
+    "coverage": {
+      "completeness": "complete",
+      "completeness_origin": "recorded_in_source",
+      "scope_description": "Full 8,192-byte CHR-RAM reconstruction at frame 960 for room 0; 31 sessions / 31,648 writes; zero unknown bytes; zero capture mismatches; runtime trace and cross-emulator comparisons complete for the captured artifacts.",
+      "covered_ranges": [
+        "$0000-$1FFF"
+      ],
+      "uncovered_ranges": []
+    },
+    "limitations": [
+      "Scope is room 0 at frame 960 for the captured execution path and input script only.",
+      "Initial CHR-RAM state before the first write is unknown by construction; frame-960 full coverage is established only by explicit writes.",
+      "Runtime trace and emulator snapshots corroborate and compare but are not reconstruction inputs and are not hardware proof.",
+      "Phase 5 OBL-0001 and CL10 are preserved unchanged; Evidence authority remains unclassified.",
+      "Frame-960 capture comparison covers 8192 known bytes with 0 mismatches; cross-emulator differing bytes: 0."
+    ],
+    "limitations_origin": "recorded_in_source",
+    "missing_metadata": [],
+    "legacy_v1": null,
+    "verification_execution": {
+      "verifier": {
+        "identity": "rom_inspector.chr_ram_timeline",
+        "version": "1.0.0"
+      },
+      "operation": "chr_ram_timeline_reconstruct",
+      "obligation_id": "OBL-0002",
+      "claim_id": "CL10",
+      "command": "python -m rom_inspector.chr_ram_timeline run --output-dir output/semantic-model-v2/phase-6/",
+      "input_hashes": [
+        {
+          "role": "rom",
+          "evidence_id": "EVD-0001",
+          "legacy_evidence_id": "EV01",
+          "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+          "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+          "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+          "size_bytes": 262160,
+          "valid": true
+        },
+        {
+          "role": "prg",
+          "evidence_id": "EVD-0007",
+          "legacy_evidence_id": "EV07",
+          "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+          "expected_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+          "actual_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+          "size_bytes": 262144,
+          "valid": true
+        },
+        {
+          "role": "fceux_capture",
+          "evidence_id": "EVD-0013",
+          "legacy_evidence_id": "EV13",
+          "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+          "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "size_bytes": 8192,
+          "valid": true
+        },
+        {
+          "role": "mesen_capture",
+          "evidence_id": "EVD-0024",
+          "legacy_evidence_id": null,
+          "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+          "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "size_bytes": 8192,
+          "valid": true
+        },
+        {
+          "role": "mesence_ppu_bus_writes",
+          "evidence_id": "EVD-0024",
+          "legacy_evidence_id": null,
+          "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/ppu_bus_writes.ndjson",
+          "expected_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+          "actual_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+          "size_bytes": 3436962,
+          "valid": true
+        },
+        {
+          "role": "mesence_cpu_ppu_reg_writes",
+          "evidence_id": "EVD-0024",
+          "legacy_evidence_id": null,
+          "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/cpu_ppu_reg_writes.ndjson",
+          "expected_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+          "actual_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+          "size_bytes": 5641617,
+          "valid": true
+        },
+        {
+          "role": "mesence_run_meta",
+          "evidence_id": "EVD-0024",
+          "legacy_evidence_id": null,
+          "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/run_meta.json",
+          "expected_sha256": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272",
+          "actual_sha256": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272",
+          "size_bytes": 5615,
+          "valid": true
+        },
+        {
+          "role": "mesence_derived_chr",
+          "evidence_id": "EVD-0024",
+          "legacy_evidence_id": null,
+          "path": "docs/mesence-reconnaissance/companion-capture-01/data/derived/chr.json",
+          "expected_sha256": "8cb7f76df43f5d67a84e6301eeba8e6a70844d50c9df0d78f2c1476139eb7a83",
+          "actual_sha256": "8cb7f76df43f5d67a84e6301eeba8e6a70844d50c9df0d78f2c1476139eb7a83",
+          "size_bytes": 12268,
+          "valid": true
+        },
+        {
+          "role": "base_verified_model",
+          "evidence_id": null,
+          "legacy_evidence_id": null,
+          "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.json",
+          "expected_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+          "actual_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+          "size_bytes": 448236,
+          "valid": true
+        },
+        {
+          "role": "base_verified_schema",
+          "evidence_id": null,
+          "legacy_evidence_id": null,
+          "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.schema.json",
+          "expected_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+          "actual_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+          "size_bytes": 80706,
+          "valid": true
+        }
+      ],
+      "output_hashes": [
+        {
+          "role": "chr_ram_write_catalog",
+          "path": "chr_ram_write_catalog.json",
+          "sha256": "82bd332883abe351e826d1d0f911f76326930ee265833c6d9ce5c26df68a6816",
+          "size_bytes": 126960
+        },
+        {
+          "role": "chr_ram_timeline",
+          "path": "chr_ram_timeline.json",
+          "sha256": "8119c6361fa9d2ca40e65d84ce5105994bc1360b926d41e304f4f779ec849cb2",
+          "size_bytes": 157181
+        },
+        {
+          "role": "chr_ram_provenance",
+          "path": "chr_ram_provenance.json",
+          "sha256": "c039edf5b418301987c629c6db1f4be3ead3e41ca12ebb89463258cab712d069",
+          "size_bytes": 10208971
+        },
+        {
+          "role": "chr_ram_coverage_report",
+          "path": "chr_ram_coverage_report.json",
+          "sha256": "72166446185c3bef277658ea24110e0d865a82e6290f94d00d4855db61509553",
+          "size_bytes": 21377
+        },
+        {
+          "role": "chr_ram_reconstruction",
+          "path": "chr_ram_reconstruction.bin",
+          "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "size_bytes": 8192
+        },
+        {
+          "role": "chr_ram_known_mask",
+          "path": "chr_ram_known_mask.bin",
+          "sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+          "size_bytes": 8192
+        },
+        {
+          "role": "chr_ram_comparison",
+          "path": "chr_ram_comparison.json",
+          "sha256": "e53adebd1c59b6718bcf8e64b0a668e9ca4917b55aaf77405c74004bbda0f076",
+          "size_bytes": 2268
+        },
+        {
+          "role": "emulator_comparison",
+          "path": "emulator_comparison.json",
+          "sha256": "77f7a8b52fadc2bc24420c5a9622d47182d91c0b1cda02ebaf91d0f8e87c6253",
+          "size_bytes": 3552
+        }
+      ],
+      "result_summary": {
+        "chr_ram_size_bytes": 8192,
+        "operations_applied": 31,
+        "chr_write_sessions": 31,
+        "chr_writes_total": 31648,
+        "unique_addresses_written": 8192,
+        "known_bytes_at_frame_960": 8192,
+        "unknown_bytes_at_frame_960": 0,
+        "coverage_fraction": 1.0,
+        "overwritten_occurrences": 23456,
+        "compared_known_bytes": 8192,
+        "matching_bytes": 8192,
+        "mismatching_bytes": 0,
+        "runtime_trace_chr_writes_observed": 31648,
+        "runtime_trace_value_mismatches": 0,
+        "runtime_trace_address_mismatches": 0,
+        "runtime_trace_writer_pc_mismatches": 0,
+        "cross_emulator_differing_bytes": 0,
+        "reconstructed_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+        "capture_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+        "known_mask_sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+        "status": "passed"
+      },
+      "acceptance_criteria": [
+        {
+          "id": "AC-1",
+          "criterion": "Required input SHA-256 values are verified before reconstruction.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-2",
+          "criterion": "All 31 observed CHR-writing sessions are represented in the static write catalog.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-3",
+          "criterion": "All 31,648 CHR writes are accounted for by the 31 static operations.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-4",
+          "criterion": "Initial CHR-RAM state is unknown for all 8,192 addresses before the first write.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-5",
+          "criterion": "Every CHR-RAM address has explicit final-writer provenance at frame 960.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-6",
+          "criterion": "All 8,192 CHR-RAM bytes are known at frame 960; zero addresses remain unknown.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-7",
+          "criterion": "Reconstruction uses original ROM data only; runtime trace bytes are corroboration only.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-8",
+          "criterion": "All 8,192 reconstructed bytes match the frame-960 capture with zero mismatches.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-9",
+          "criterion": "Cross-emulator comparison is reported separately and finds zero differing bytes.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-10",
+          "criterion": "Runtime trace corroboration matches every decoded address and value with zero mismatches.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-11",
+          "criterion": "Reconstruction outputs are deterministic and independent of capture/trace values.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-12",
+          "criterion": "Independent ROM reconstruction and emulator agreement are reported as distinct epistemics.",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        "chr_ram_write_catalog.json",
+        "chr_ram_timeline.json",
+        "chr_ram_provenance.json",
+        "chr_ram_coverage_report.json",
+        "chr_ram_reconstruction.bin",
+        "chr_ram_known_mask.bin",
+        "chr_ram_comparison.json",
+        "emulator_comparison.json",
+        "verification_evidence.json",
+        "semantic_model.v2.phase6.json",
+        "semantic_model.v2.phase6.schema.json",
+        "phase6_research_report.md",
+        "ACCEPTANCE_REPORT.md",
+        "preservation_baseline.sha256.json",
+        "preservation_verification.json"
+      ],
+      "deterministic": true
+    }
+  },
+  "new_evidence_records": [
+    {
+      "id": "EVD-0024",
+      "legacy_ids": [],
+      "kind": "runtime_capture",
+      "source_class": "runtime_capture",
+      "source_class_assignment": {
+        "basis": "native_v2_phase6",
+        "legacy_kind": "runtime_capture",
+        "policy": "semantic_model_v2_native_phase6"
+      },
+      "subject_identity": {
+        "path_declaration": "docs/mesence-reconnaissance/companion-capture-01/data/main/ppu_bus_writes.ndjson (with cpu_ppu_reg_writes.ndjson, run_meta.json, snapshots/chr_0960.bin, derived/chr.json)",
+        "description_declaration": "MesenCE Companion Capture 01 runtime capture: complete PPU-bus and CPU $2007 write trace plus frame-960 CHR-RAM snapshot for room 0."
+      },
+      "rom_context": {
+        "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "mapper": 71,
+        "submapper": 0,
+        "origin": "recorded_in_source"
+      },
+      "producer": {
+        "tool": "MesenCE (Mesen.exe)",
+        "version": "2.2.1+d4fd23ec48806984f741be6bc186a648815c8ca2",
+        "origin": "recorded_in_source"
+      },
+      "operation": {
+        "description": "Isolated MesenCE runtime capture of PPU-bus writes, CPU PPU-register writes and snapshots: 69,132 CPU $2007 writes paired 1:1 with PPU-bus writes; 31,648 CHR-RAM writes across 31 sessions; frame-960 CHR-RAM snapshot.",
+        "parameters": "capture_id=companion-capture-01; run_id=run-a; frames_captured=1205; snapshot_frames=240,600,960,1200,1205; input_windows=Start@620-623,820-823,920-923,1000-1003,Right@1060-1140; truncated=false",
+        "origin": "recorded_in_source"
+      },
+      "source_artifacts": {
+        "identity": "phase6_native_inputs_and_outputs",
+        "hash_declaration_text": "ppu_bus_writes.ndjson sha256=8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457; cpu_ppu_reg_writes.ndjson sha256=dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a; chr_0960.bin sha256=8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+        "hash_declarations": [
+          {
+            "label": "ppu_bus_writes",
+            "declared_value": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "cpu_ppu_reg_writes",
+            "declared_value": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "chr_0960",
+            "declared_value": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "run_meta",
+            "declared_value": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "derived_chr",
+            "declared_value": "8cb7f76df43f5d67a84e6301eeba8e6a70844d50c9df0d78f2c1476139eb7a83",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          }
+        ],
+        "hash_declaration_origin": "phase6_recorded"
+      },
+      "authority_assessment": {
+        "status": "unclassified",
+        "classification": "unclassified",
+        "claim_relative": true,
+        "claim_id": null,
+        "basis": null,
+        "source_basis": [],
+        "note": "Authority assessment remains unclassified; no independent authority is asserted."
+      },
+      "confidence": "OBSERVED",
+      "confidence_origin": "recorded_in_source",
+      "coverage": {
+        "completeness": "complete",
+        "completeness_origin": "recorded_in_source",
+        "scope_description": "Observed CHR-RAM writes ($0000-$1FFF) across 31 sessions / 31,648 writes plus frame-960 CHR-RAM snapshot; capture not truncated.",
+        "covered_ranges": [
+          "$0000-$1FFF"
+        ],
+        "uncovered_ranges": []
+      },
+      "limitations": [
+        "MesenCE emulator capture, not hardware proof.",
+        "Covers the fixed Companion Capture 01 input script and room-0 execution path only.",
+        "Runtime trace is used for corroboration and comparison, never as reconstruction input.",
+        "Callback attribution uses CPU $2007 return PCs; raw PPU-bus callback PC is mid-fetch."
+      ],
+      "limitations_origin": "recorded_in_source",
+      "missing_metadata": [],
+      "legacy_v1": null
+    },
+    {
+      "id": "EVD-0025",
+      "legacy_ids": [],
+      "kind": "derived_analysis",
+      "source_class": "derived_analysis",
+      "source_class_assignment": {
+        "basis": "native_v2_phase6",
+        "legacy_kind": "derived_analysis",
+        "policy": "semantic_model_v2_native_phase6"
+      },
+      "subject_identity": {
+        "path_declaration": "output/semantic-model-v2/phase-6/chr_ram_write_catalog.json",
+        "description_declaration": "Derived static temporal CHR-RAM reconstruction analysis and 31-operation write catalog executed over ROM tables and PRG bytes by rom_inspector.chr_ram_timeline 1.0.0."
+      },
+      "rom_context": {
+        "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "mapper": 71,
+        "submapper": 0,
+        "origin": "recorded_in_source"
+      },
+      "producer": {
+        "tool": "rom_inspector.chr_ram_timeline",
+        "version": "1.0.0",
+        "origin": "recorded_in_source"
+      },
+      "operation": {
+        "description": "ROM-only static temporal reconstruction: T11 FA45/FA94 decoding, generic T12 DE1C/DEBF decoding (including DE1C(23)), room inline and DEA2/DEBF blocks, and the explicit $92AA clear operation, applied in observed session order over an all-unknown 8,192-byte CHR-RAM state.",
+        "parameters": "room_id=0; frame=960; decoders=FA94,DEBF,explicit_clear; operations=31; initial_state=unknown; capture_inputs=false; trace_inputs=false; read_only_inputs=true",
+        "origin": "recorded_in_source"
+      },
+      "source_artifacts": {
+        "identity": "phase6_native_inputs_and_outputs",
+        "hash_declaration_text": "rom sha256=6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05; prg sha256=63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+        "hash_declarations": [
+          {
+            "label": "rom",
+            "declared_value": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "prg",
+            "declared_value": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "chr_ram_reconstruction",
+            "declared_value": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          }
+        ],
+        "hash_declaration_origin": "phase6_recorded"
+      },
+      "authority_assessment": {
+        "status": "unclassified",
+        "classification": "unclassified",
+        "claim_relative": true,
+        "claim_id": null,
+        "basis": null,
+        "source_basis": [],
+        "note": "Authority assessment remains unclassified; no independent authority is asserted."
+      },
+      "confidence": "STRONGLY INFERRED",
+      "confidence_origin": "recorded_in_source",
+      "coverage": {
+        "completeness": "complete",
+        "completeness_origin": "recorded_in_source",
+        "scope_description": "All 8,192 CHR-RAM bytes ($0000-$1FFF) at frame 960 reconstructed from static ROM decoders with explicit provenance for every address.",
+        "covered_ranges": [
+          "$0000-$1FFF"
+        ],
+        "uncovered_ranges": []
+      },
+      "limitations": [
+        "Static reconstruction covers room 0 at frame 960 for the observed execution path and input script only.",
+        "Operation ordering follows observed Companion Capture 01 session order; frame labels alone do not order writes.",
+        "Instruction-faithful FA94 decoder is validated against all three observed streams and the runtime trace; other unobserved streams are not exercised.",
+        "Derived analysis is not hardware proof and does not establish emulator or real-hardware timing generality."
+      ],
+      "limitations_origin": "recorded_in_source",
+      "missing_metadata": [],
+      "legacy_v1": null
+    },
+    {
+      "id": "EVD-0026",
+      "legacy_ids": [],
+      "kind": "verification_execution",
+      "source_class": "verification_execution",
+      "source_class_assignment": {
+        "basis": "native_v2_execution",
+        "legacy_kind": "verification_execution",
+        "policy": "semantic_model_v2_native_execution"
+      },
+      "subject_identity": {
+        "path_declaration": "output/semantic-model-v2/phase-6/verification_evidence.json",
+        "description_declaration": "Deterministic temporal CHR-RAM reconstruction verification execution for OBL-0002 / CL10 (room 0, frame 960), produced by rom_inspector.chr_ram_timeline 1.0.0."
+      },
+      "rom_context": {
+        "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "mapper": 71,
+        "submapper": 0,
+        "origin": "recorded_in_source"
+      },
+      "producer": {
+        "tool": "rom_inspector.chr_ram_timeline",
+        "version": "1.0.0",
+        "origin": "recorded_in_source"
+      },
+      "operation": {
+        "description": "Execute the 31-operation static temporal reconstruction, unknown-state coverage and provenance accounting, independent MesenCE runtime trace correlation, FCEUX/MesenCE capture comparison, cross-emulator snapshot comparison, and Semantic Model v2 Phase 6 Evidence/model validation.",
+        "parameters": "obligation=OBL-0002; claim=CL10; room_id=0; frame=960; decoders=FA94,DEBF,explicit_clear; operations=31; trace_correlation=true; cross_emulator_comparison=true; read_only_inputs=true; no_network=true",
+        "origin": "recorded_in_source"
+      },
+      "source_artifacts": {
+        "identity": "phase6_native_inputs_and_outputs",
+        "hash_declaration_text": "chr_ram_reconstruction.bin sha256=8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226; chr_ram_known_mask.bin sha256=6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+        "hash_declarations": [
+          {
+            "label": "chr_ram_write_catalog",
+            "declared_value": "82bd332883abe351e826d1d0f911f76326930ee265833c6d9ce5c26df68a6816",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "chr_ram_timeline",
+            "declared_value": "8119c6361fa9d2ca40e65d84ce5105994bc1360b926d41e304f4f779ec849cb2",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "chr_ram_provenance",
+            "declared_value": "c039edf5b418301987c629c6db1f4be3ead3e41ca12ebb89463258cab712d069",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "chr_ram_coverage_report",
+            "declared_value": "72166446185c3bef277658ea24110e0d865a82e6290f94d00d4855db61509553",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "chr_ram_reconstruction",
+            "declared_value": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "chr_ram_known_mask",
+            "declared_value": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "chr_ram_comparison",
+            "declared_value": "e53adebd1c59b6718bcf8e64b0a668e9ca4917b55aaf77405c74004bbda0f076",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          },
+          {
+            "label": "emulator_comparison",
+            "declared_value": "77f7a8b52fadc2bc24420c5a9622d47182d91c0b1cda02ebaf91d0f8e87c6253",
+            "algorithm": "sha256",
+            "extraction": "verbatim_single"
+          }
+        ],
+        "hash_declaration_origin": "phase6_recorded"
+      },
+      "authority_assessment": {
+        "status": "unclassified",
+        "classification": "unclassified",
+        "claim_relative": true,
+        "claim_id": null,
+        "basis": null,
+        "source_basis": [],
+        "note": "Authority assessment remains unclassified; no independent authority is asserted."
+      },
+      "confidence": "OBSERVED",
+      "confidence_origin": "recorded_in_source",
+      "coverage": {
+        "completeness": "complete",
+        "completeness_origin": "recorded_in_source",
+        "scope_description": "Full 8,192-byte CHR-RAM reconstruction at frame 960 for room 0; 31 sessions / 31,648 writes; zero unknown bytes; zero capture mismatches; runtime trace and cross-emulator comparisons complete for the captured artifacts.",
+        "covered_ranges": [
+          "$0000-$1FFF"
+        ],
+        "uncovered_ranges": []
+      },
+      "limitations": [
+        "Scope is room 0 at frame 960 for the captured execution path and input script only.",
+        "Initial CHR-RAM state before the first write is unknown by construction; frame-960 full coverage is established only by explicit writes.",
+        "Runtime trace and emulator snapshots corroborate and compare but are not reconstruction inputs and are not hardware proof.",
+        "Phase 5 OBL-0001 and CL10 are preserved unchanged; Evidence authority remains unclassified.",
+        "Frame-960 capture comparison covers 8192 known bytes with 0 mismatches; cross-emulator differing bytes: 0."
+      ],
+      "limitations_origin": "recorded_in_source",
+      "missing_metadata": [],
+      "legacy_v1": null,
+      "verification_execution": {
+        "verifier": {
+          "identity": "rom_inspector.chr_ram_timeline",
+          "version": "1.0.0"
+        },
+        "operation": "chr_ram_timeline_reconstruct",
+        "obligation_id": "OBL-0002",
+        "claim_id": "CL10",
+        "command": "python -m rom_inspector.chr_ram_timeline run --output-dir output/semantic-model-v2/phase-6/",
+        "input_hashes": [
+          {
+            "role": "rom",
+            "evidence_id": "EVD-0001",
+            "legacy_evidence_id": "EV01",
+            "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+            "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+            "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+            "size_bytes": 262160,
+            "valid": true
+          },
+          {
+            "role": "prg",
+            "evidence_id": "EVD-0007",
+            "legacy_evidence_id": "EV07",
+            "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+            "expected_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+            "actual_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+            "size_bytes": 262144,
+            "valid": true
+          },
+          {
+            "role": "fceux_capture",
+            "evidence_id": "EVD-0013",
+            "legacy_evidence_id": "EV13",
+            "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+            "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "size_bytes": 8192,
+            "valid": true
+          },
+          {
+            "role": "mesen_capture",
+            "evidence_id": "EVD-0024",
+            "legacy_evidence_id": null,
+            "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+            "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "size_bytes": 8192,
+            "valid": true
+          },
+          {
+            "role": "mesence_ppu_bus_writes",
+            "evidence_id": "EVD-0024",
+            "legacy_evidence_id": null,
+            "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/ppu_bus_writes.ndjson",
+            "expected_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+            "actual_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+            "size_bytes": 3436962,
+            "valid": true
+          },
+          {
+            "role": "mesence_cpu_ppu_reg_writes",
+            "evidence_id": "EVD-0024",
+            "legacy_evidence_id": null,
+            "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/cpu_ppu_reg_writes.ndjson",
+            "expected_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+            "actual_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+            "size_bytes": 5641617,
+            "valid": true
+          },
+          {
+            "role": "mesence_run_meta",
+            "evidence_id": "EVD-0024",
+            "legacy_evidence_id": null,
+            "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/run_meta.json",
+            "expected_sha256": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272",
+            "actual_sha256": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272",
+            "size_bytes": 5615,
+            "valid": true
+          },
+          {
+            "role": "mesence_derived_chr",
+            "evidence_id": "EVD-0024",
+            "legacy_evidence_id": null,
+            "path": "docs/mesence-reconnaissance/companion-capture-01/data/derived/chr.json",
+            "expected_sha256": "8cb7f76df43f5d67a84e6301eeba8e6a70844d50c9df0d78f2c1476139eb7a83",
+            "actual_sha256": "8cb7f76df43f5d67a84e6301eeba8e6a70844d50c9df0d78f2c1476139eb7a83",
+            "size_bytes": 12268,
+            "valid": true
+          },
+          {
+            "role": "base_verified_model",
+            "evidence_id": null,
+            "legacy_evidence_id": null,
+            "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.json",
+            "expected_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+            "actual_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+            "size_bytes": 448236,
+            "valid": true
+          },
+          {
+            "role": "base_verified_schema",
+            "evidence_id": null,
+            "legacy_evidence_id": null,
+            "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.schema.json",
+            "expected_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+            "actual_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+            "size_bytes": 80706,
+            "valid": true
+          }
+        ],
+        "output_hashes": [
+          {
+            "role": "chr_ram_write_catalog",
+            "path": "chr_ram_write_catalog.json",
+            "sha256": "82bd332883abe351e826d1d0f911f76326930ee265833c6d9ce5c26df68a6816",
+            "size_bytes": 126960
+          },
+          {
+            "role": "chr_ram_timeline",
+            "path": "chr_ram_timeline.json",
+            "sha256": "8119c6361fa9d2ca40e65d84ce5105994bc1360b926d41e304f4f779ec849cb2",
+            "size_bytes": 157181
+          },
+          {
+            "role": "chr_ram_provenance",
+            "path": "chr_ram_provenance.json",
+            "sha256": "c039edf5b418301987c629c6db1f4be3ead3e41ca12ebb89463258cab712d069",
+            "size_bytes": 10208971
+          },
+          {
+            "role": "chr_ram_coverage_report",
+            "path": "chr_ram_coverage_report.json",
+            "sha256": "72166446185c3bef277658ea24110e0d865a82e6290f94d00d4855db61509553",
+            "size_bytes": 21377
+          },
+          {
+            "role": "chr_ram_reconstruction",
+            "path": "chr_ram_reconstruction.bin",
+            "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "size_bytes": 8192
+          },
+          {
+            "role": "chr_ram_known_mask",
+            "path": "chr_ram_known_mask.bin",
+            "sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+            "size_bytes": 8192
+          },
+          {
+            "role": "chr_ram_comparison",
+            "path": "chr_ram_comparison.json",
+            "sha256": "e53adebd1c59b6718bcf8e64b0a668e9ca4917b55aaf77405c74004bbda0f076",
+            "size_bytes": 2268
+          },
+          {
+            "role": "emulator_comparison",
+            "path": "emulator_comparison.json",
+            "sha256": "77f7a8b52fadc2bc24420c5a9622d47182d91c0b1cda02ebaf91d0f8e87c6253",
+            "size_bytes": 3552
+          }
+        ],
+        "result_summary": {
+          "chr_ram_size_bytes": 8192,
+          "operations_applied": 31,
+          "chr_write_sessions": 31,
+          "chr_writes_total": 31648,
+          "unique_addresses_written": 8192,
+          "known_bytes_at_frame_960": 8192,
+          "unknown_bytes_at_frame_960": 0,
+          "coverage_fraction": 1.0,
+          "overwritten_occurrences": 23456,
+          "compared_known_bytes": 8192,
+          "matching_bytes": 8192,
+          "mismatching_bytes": 0,
+          "runtime_trace_chr_writes_observed": 31648,
+          "runtime_trace_value_mismatches": 0,
+          "runtime_trace_address_mismatches": 0,
+          "runtime_trace_writer_pc_mismatches": 0,
+          "cross_emulator_differing_bytes": 0,
+          "reconstructed_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "capture_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "known_mask_sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+          "status": "passed"
+        },
+        "acceptance_criteria": [
+          {
+            "id": "AC-1",
+            "criterion": "Required input SHA-256 values are verified before reconstruction.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-2",
+            "criterion": "All 31 observed CHR-writing sessions are represented in the static write catalog.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-3",
+            "criterion": "All 31,648 CHR writes are accounted for by the 31 static operations.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-4",
+            "criterion": "Initial CHR-RAM state is unknown for all 8,192 addresses before the first write.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-5",
+            "criterion": "Every CHR-RAM address has explicit final-writer provenance at frame 960.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-6",
+            "criterion": "All 8,192 CHR-RAM bytes are known at frame 960; zero addresses remain unknown.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-7",
+            "criterion": "Reconstruction uses original ROM data only; runtime trace bytes are corroboration only.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-8",
+            "criterion": "All 8,192 reconstructed bytes match the frame-960 capture with zero mismatches.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-9",
+            "criterion": "Cross-emulator comparison is reported separately and finds zero differing bytes.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-10",
+            "criterion": "Runtime trace corroboration matches every decoded address and value with zero mismatches.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-11",
+            "criterion": "Reconstruction outputs are deterministic and independent of capture/trace values.",
+            "status": "passed"
+          },
+          {
+            "id": "AC-12",
+            "criterion": "Independent ROM reconstruction and emulator agreement are reported as distinct epistemics.",
+            "status": "passed"
+          }
+        ],
+        "artifacts": [
+          "chr_ram_write_catalog.json",
+          "chr_ram_timeline.json",
+          "chr_ram_provenance.json",
+          "chr_ram_coverage_report.json",
+          "chr_ram_reconstruction.bin",
+          "chr_ram_known_mask.bin",
+          "chr_ram_comparison.json",
+          "emulator_comparison.json",
+          "verification_evidence.json",
+          "semantic_model.v2.phase6.json",
+          "semantic_model.v2.phase6.schema.json",
+          "phase6_research_report.md",
+          "ACCEPTANCE_REPORT.md",
+          "preservation_baseline.sha256.json",
+          "preservation_verification.json"
+        ],
+        "deterministic": true
+      }
+    }
+  ],
+  "obligation_update": {
+    "id": "OBL-0002",
+    "claim_id": "CL10",
+    "title": "Full frame-960 CHR-RAM reconstruction (room 0) with temporal provenance",
+    "method": "Scope: room 0, frame 960, captured execution path. Reconstruct all 8,192 CHR-RAM bytes from the original ROM only: parse T11 ($FA45) and T12 ($DE1C) tables, room-0 inline CHR list and T13 object records from PRG bytes; decode FA45 streams with the instruction-faithful $FA94-$FBDB decoder (helpers $FB60/$FB70/$FB95/$FBAB, tables $FBDC-$FBEE, first-byte $00 = 256 units), decode DE1C/inline/DEA2 blocks with the reused instruction-faithful $DEBF decoder, and apply the explicit $92AA clear loop (4,096 x $00 to $0000-$0FFF). Apply all 31 observed sessions in order over an all-unknown 8,192-byte CHR-RAM state, recording address-level provenance, write history and final writers. Verify coverage and provenance, then separately compare the reconstructed image against FCEUX and MesenCE frame-960 captures and compare the captures against each other. Correlate CPU $2007 return PCs, cycles and stream order against MesenCE Companion Capture 01 as independent corroboration only.",
+    "required_inputs": [
+      {
+        "kind": "evidence_artifact",
+        "evidence_id": "EVD-0001",
+        "legacy_evidence_id": "EV01",
+        "reference": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+        "role": "Original NES 2.0 ROM (PRG extraction and static decoding source)",
+        "required_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+      },
+      {
+        "kind": "evidence_artifact",
+        "evidence_id": "EVD-0007",
+        "legacy_evidence_id": "EV07",
+        "reference": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+        "role": "262,144-byte PRG image decoded by static FA94/DEBF/clear operations",
+        "required_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f"
+      },
+      {
+        "kind": "documented_specification",
+        "evidence_id": null,
+        "legacy_evidence_id": null,
+        "reference": "output/semantic-model-v2/phase-6/PHASE_6_INSPECTION_REPORT.md sections 3-5; src/rom_inspector/chr_ram_timeline.py decoder definitions",
+        "role": "Phase 6 implementation plan, FA94 decoder semantics and 31-session catalog specification",
+        "required_sha256": null
+      },
+      {
+        "kind": "evidence_artifact",
+        "evidence_id": "EVD-0013",
+        "legacy_evidence_id": "EV13",
+        "reference": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+        "role": "FCEUX frame-960 CHR-RAM capture; comparison target only, never reconstruction input",
+        "required_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+      },
+      {
+        "kind": "evidence_artifact",
+        "evidence_id": "EVD-0024",
+        "legacy_evidence_id": null,
+        "reference": "docs/mesence-reconnaissance/companion-capture-01/data/main/ppu_bus_writes.ndjson",
+        "role": "MesenCE PPU-bus/CPU $2007 write trace; independent runtime corroboration only",
+        "required_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457"
+      },
+      {
+        "kind": "evidence_artifact",
+        "evidence_id": "EVD-0024",
+        "legacy_evidence_id": null,
+        "reference": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+        "role": "MesenCE frame-960 CHR-RAM snapshot; comparison target only",
+        "required_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+      }
+    ],
+    "expected_result": {
+      "historical_documentation": "Phase 6 inspection established that all 8,192 CHR-RAM bytes at frame 960 are reconstructible from the ROM through 31 observed CHR-writing sessions and 31,648 writes, with all 8,192 addresses covered, zero unknown addresses and zero mismatches.",
+      "expected_capture_size_bytes": 8192,
+      "expected_covered_bytes": 8192,
+      "expected_uncovered_bytes": 0,
+      "expected_mismatches": 0,
+      "expected_covered_byte_matches": 8192,
+      "expected_uncovered_ranges": []
+    },
+    "acceptance_criteria": [
+      "FA94 decoder is independently implemented from ROM instruction behavior and tables $FBDC-$FBEE and validated on FA45(0), FA45(1) and FA45(14) output sizes 2,512 / 4,000 / 4,096 bytes.",
+      "All 31 observed CHR-writing sessions are represented in the temporal write catalog.",
+      "All 31,648 CHR writes are accounted for by explicit static operations.",
+      "Initial CHR-RAM state is unknown for all 8,192 addresses, not assumed zero.",
+      "Every CHR-RAM address has explicit provenance and a final writer at frame 960.",
+      "All 8,192 CHR-RAM bytes are known at frame 960; unknown count is zero.",
+      "Reconstruction uses original ROM data only; runtime traces are used only for corroboration.",
+      "All 8,192 reconstructed bytes match the frame-960 capture with zero mismatches.",
+      "Cross-emulator comparison is reported separately with zero differing bytes and is not treated as hardware proof.",
+      "EVD-0024, EVD-0025 and EVD-0026 are valid native Semantic Model v2 Phase 6 Evidence records.",
+      "OBL-0001 remains unchanged and passed; CL10 statement and confidence remain unchanged.",
+      "Outputs are deterministic and all protected-file preservation checks pass."
+    ],
+    "actual_result": {
+      "verification_result_file": "verification_evidence.json",
+      "status": "passed",
+      "chr_ram_size_bytes": 8192,
+      "operations_applied": 31,
+      "chr_write_sessions": 31,
+      "chr_writes_total": 31648,
+      "unique_addresses_written": 8192,
+      "known_bytes_at_frame_960": 8192,
+      "unknown_bytes_at_frame_960": 0,
+      "coverage_fraction": 1.0,
+      "overwritten_occurrences": 23456,
+      "compared_known_bytes": 8192,
+      "matching_bytes": 8192,
+      "mismatching_bytes": 0,
+      "runtime_trace_chr_writes_observed": 31648,
+      "runtime_trace_value_mismatches": 0,
+      "runtime_trace_address_mismatches": 0,
+      "runtime_trace_writer_pc_mismatches": 0,
+      "cross_emulator_differing_bytes": 0,
+      "reconstructed_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "known_mask_sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+      "capture_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "reconstructed_artifact": "chr_ram_reconstruction.bin",
+      "known_mask_artifact": "chr_ram_known_mask.bin",
+      "acceptance_criteria_met": true,
+      "acceptance_criteria_status": [
+        {
+          "id": "AC-1",
+          "criterion": "Required input SHA-256 values are verified before reconstruction.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-2",
+          "criterion": "All 31 observed CHR-writing sessions are represented in the static write catalog.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-3",
+          "criterion": "All 31,648 CHR writes are accounted for by the 31 static operations.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-4",
+          "criterion": "Initial CHR-RAM state is unknown for all 8,192 addresses before the first write.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-5",
+          "criterion": "Every CHR-RAM address has explicit final-writer provenance at frame 960.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-6",
+          "criterion": "All 8,192 CHR-RAM bytes are known at frame 960; zero addresses remain unknown.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-7",
+          "criterion": "Reconstruction uses original ROM data only; runtime trace bytes are corroboration only.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-8",
+          "criterion": "All 8,192 reconstructed bytes match the frame-960 capture with zero mismatches.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-9",
+          "criterion": "Cross-emulator comparison is reported separately and finds zero differing bytes.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-10",
+          "criterion": "Runtime trace corroboration matches every decoded address and value with zero mismatches.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-11",
+          "criterion": "Reconstruction outputs are deterministic and independent of capture/trace values.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-12",
+          "criterion": "Independent ROM reconstruction and emulator agreement are reported as distinct epistemics.",
+          "status": "passed"
+        }
+      ],
+      "deterministic": true
+    },
+    "verification_status": "passed",
+    "verification_status_origin": "recorded_in_source",
+    "verifier": {
+      "identity": "rom_inspector.chr_ram_timeline",
+      "version": "1.0.0",
+      "origin": "recorded_in_source"
+    },
+    "produced_evidence_ids": [
+      "EVD-0026"
+    ],
+    "limitations": [
+      "Scope is room 0 at frame 960 for the captured execution path and input script only.",
+      "Initial CHR-RAM state before any explicit write is unknown; full frame-960 coverage is established only by explicit writes.",
+      "Runtime trace correlation and emulator snapshot agreement corroborate results but are not reconstruction inputs and are not hardware proof.",
+      "FA94 token semantics were derived instruction-faithfully and validated on the three observed streams; unobserved streams are untested.",
+      "Frame labels are recorded from emulator captures and are not used for write ordering; three CPU/PPU pairs cross frame-label boundaries.",
+      "OBL-0001 and CL10 are preserved unchanged; Evidence authority remains unclassified."
+    ],
+    "historical_basis": [
+      {
+        "source": "output/semantic-model-v2/phase-6/PHASE_6_INSPECTION_REPORT.md#L70",
+        "quote": "The 576 bytes are **not unresolved**. Every byte has an explicit, statically reproducible writer. A read-only in-memory prototype already reproduced all 31 CHR-writing sessions, all 8,192 bytes, with **zero mismatches** against the frame-960 capture."
+      },
+      {
+        "source": "output/semantic-model-v2/phase-6/PHASE_6_INSPECTION_REPORT.md#L191",
+        "quote": "The prototype recorded 31,648 total writes, 8,192 unique bytes written, 23,456 overwritten occurrences, and zero final mismatches."
+      },
+      {
+        "source": "output/semantic-model-v2/phase-6/PHASE_6_INSPECTION_REPORT.md#L278",
+        "quote": "If any bytes remain unknown, the full-case `chr_ram_reconstruction.bin` will not be emitted as a misleading complete image; a partial artifact with explicit unknown mask/provenance will be emitted instead."
+      },
+      {
+        "source": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.json#claims[CL10].claim",
+        "quote": "All 14 decoded CHR blocks match the frame-960 CHR-RAM capture for every covered byte (7616/7616); the remaining 576 bytes ($07F0-$07FF, $0A90-$0AEF, $0C90-$0CEF, $0EB0-$0FFF, $1D00-$1D1F) are outside the decoded load set and retain data from earlier screens."
+      }
+    ]
+  },
+  "claim_confidence": {
+    "claim_id": "CL10",
+    "confidence": "OBSERVED",
+    "statement": "All 14 decoded CHR blocks match the frame-960 CHR-RAM capture for every covered byte (7616/7616); the remaining 576 bytes ($07F0-$07FF, $0A90-$0AEF, $0C90-$0CEF, $0EB0-$0FFF, $1D00-$1D1F) are outside the decoded load set and retain data from earlier screens.",
+    "statement_unchanged": true,
+    "confidence_unchanged": true
+  },
+  "operation": "chr_ram_timeline_reconstruct",
+  "parameters": "obligation=OBL-0002; claim=CL10; room_id=0; frame=960; decoders=FA94,DEBF,explicit_clear; operations=31; initial_state=unknown; runtime_trace_corroboration=true; cross_emulator_comparison=true; read_only_inputs=true; no_network=true",
+  "input_hashes": [
+    {
+      "role": "rom",
+      "evidence_id": "EVD-0001",
+      "legacy_evidence_id": "EV01",
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "size_bytes": 262160,
+      "valid": true
+    },
+    {
+      "role": "prg",
+      "evidence_id": "EVD-0007",
+      "legacy_evidence_id": "EV07",
+      "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+      "expected_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "actual_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "size_bytes": 262144,
+      "valid": true
+    },
+    {
+      "role": "fceux_capture",
+      "evidence_id": "EVD-0013",
+      "legacy_evidence_id": "EV13",
+      "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+      "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192,
+      "valid": true
+    },
+    {
+      "role": "mesen_capture",
+      "evidence_id": "EVD-0024",
+      "legacy_evidence_id": null,
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+      "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192,
+      "valid": true
+    },
+    {
+      "role": "mesence_ppu_bus_writes",
+      "evidence_id": "EVD-0024",
+      "legacy_evidence_id": null,
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/ppu_bus_writes.ndjson",
+      "expected_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+      "actual_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+      "size_bytes": 3436962,
+      "valid": true
+    },
+    {
+      "role": "mesence_cpu_ppu_reg_writes",
+      "evidence_id": "EVD-0024",
+      "legacy_evidence_id": null,
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/cpu_ppu_reg_writes.ndjson",
+      "expected_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+      "actual_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+      "size_bytes": 5641617,
+      "valid": true
+    },
+    {
+      "role": "mesence_run_meta",
+      "evidence_id": "EVD-0024",
+      "legacy_evidence_id": null,
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/run_meta.json",
+      "expected_sha256": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272",
+      "actual_sha256": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272",
+      "size_bytes": 5615,
+      "valid": true
+    },
+    {
+      "role": "mesence_derived_chr",
+      "evidence_id": "EVD-0024",
+      "legacy_evidence_id": null,
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/derived/chr.json",
+      "expected_sha256": "8cb7f76df43f5d67a84e6301eeba8e6a70844d50c9df0d78f2c1476139eb7a83",
+      "actual_sha256": "8cb7f76df43f5d67a84e6301eeba8e6a70844d50c9df0d78f2c1476139eb7a83",
+      "size_bytes": 12268,
+      "valid": true
+    },
+    {
+      "role": "base_verified_model",
+      "evidence_id": null,
+      "legacy_evidence_id": null,
+      "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.json",
+      "expected_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+      "actual_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+      "size_bytes": 448236,
+      "valid": true
+    },
+    {
+      "role": "base_verified_schema",
+      "evidence_id": null,
+      "legacy_evidence_id": null,
+      "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.schema.json",
+      "expected_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+      "actual_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+      "size_bytes": 80706,
+      "valid": true
+    }
+  ],
+  "output_hashes": [
+    {
+      "role": "chr_ram_write_catalog",
+      "path": "chr_ram_write_catalog.json",
+      "sha256": "82bd332883abe351e826d1d0f911f76326930ee265833c6d9ce5c26df68a6816",
+      "size_bytes": 126960
+    },
+    {
+      "role": "chr_ram_timeline",
+      "path": "chr_ram_timeline.json",
+      "sha256": "8119c6361fa9d2ca40e65d84ce5105994bc1360b926d41e304f4f779ec849cb2",
+      "size_bytes": 157181
+    },
+    {
+      "role": "chr_ram_provenance",
+      "path": "chr_ram_provenance.json",
+      "sha256": "c039edf5b418301987c629c6db1f4be3ead3e41ca12ebb89463258cab712d069",
+      "size_bytes": 10208971
+    },
+    {
+      "role": "chr_ram_coverage_report",
+      "path": "chr_ram_coverage_report.json",
+      "sha256": "72166446185c3bef277658ea24110e0d865a82e6290f94d00d4855db61509553",
+      "size_bytes": 21377
+    },
+    {
+      "role": "chr_ram_reconstruction",
+      "path": "chr_ram_reconstruction.bin",
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192
+    },
+    {
+      "role": "chr_ram_known_mask",
+      "path": "chr_ram_known_mask.bin",
+      "sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+      "size_bytes": 8192
+    },
+    {
+      "role": "chr_ram_comparison",
+      "path": "chr_ram_comparison.json",
+      "sha256": "e53adebd1c59b6718bcf8e64b0a668e9ca4917b55aaf77405c74004bbda0f076",
+      "size_bytes": 2268
+    },
+    {
+      "role": "emulator_comparison",
+      "path": "emulator_comparison.json",
+      "sha256": "77f7a8b52fadc2bc24420c5a9622d47182d91c0b1cda02ebaf91d0f8e87c6253",
+      "size_bytes": 3552
+    }
+  ],
+  "verification_result": {
+    "chr_ram_size_bytes": 8192,
+    "operations_applied": 31,
+    "chr_write_sessions": 31,
+    "chr_writes_total": 31648,
+    "unique_addresses_written": 8192,
+    "known_bytes_at_frame_960": 8192,
+    "unknown_bytes_at_frame_960": 0,
+    "coverage_fraction": 1.0,
+    "overwritten_occurrences": 23456,
+    "compared_known_bytes": 8192,
+    "matching_bytes": 8192,
+    "mismatching_bytes": 0,
+    "runtime_trace_chr_writes_observed": 31648,
+    "runtime_trace_value_mismatches": 0,
+    "runtime_trace_address_mismatches": 0,
+    "runtime_trace_writer_pc_mismatches": 0,
+    "cross_emulator_differing_bytes": 0,
+    "reconstructed_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "capture_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "known_mask_sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+    "status": "passed",
+    "acceptance_criteria": [
+      {
+        "id": "AC-1",
+        "criterion": "Required input SHA-256 values are verified before reconstruction.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-2",
+        "criterion": "All 31 observed CHR-writing sessions are represented in the static write catalog.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-3",
+        "criterion": "All 31,648 CHR writes are accounted for by the 31 static operations.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-4",
+        "criterion": "Initial CHR-RAM state is unknown for all 8,192 addresses before the first write.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-5",
+        "criterion": "Every CHR-RAM address has explicit final-writer provenance at frame 960.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-6",
+        "criterion": "All 8,192 CHR-RAM bytes are known at frame 960; zero addresses remain unknown.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-7",
+        "criterion": "Reconstruction uses original ROM data only; runtime trace bytes are corroboration only.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-8",
+        "criterion": "All 8,192 reconstructed bytes match the frame-960 capture with zero mismatches.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-9",
+        "criterion": "Cross-emulator comparison is reported separately and finds zero differing bytes.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-10",
+        "criterion": "Runtime trace corroboration matches every decoded address and value with zero mismatches.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-11",
+        "criterion": "Reconstruction outputs are deterministic and independent of capture/trace values.",
+        "status": "passed"
+      },
+      {
+        "id": "AC-12",
+        "criterion": "Independent ROM reconstruction and emulator agreement are reported as distinct epistemics.",
+        "status": "passed"
+      }
+    ],
+    "artifacts": [
+      "chr_ram_write_catalog.json",
+      "chr_ram_timeline.json",
+      "chr_ram_provenance.json",
+      "chr_ram_coverage_report.json",
+      "chr_ram_reconstruction.bin",
+      "chr_ram_known_mask.bin",
+      "chr_ram_comparison.json",
+      "emulator_comparison.json",
+      "verification_evidence.json",
+      "semantic_model.v2.phase6.json",
+      "semantic_model.v2.phase6.schema.json",
+      "phase6_research_report.md",
+      "ACCEPTANCE_REPORT.md",
+      "preservation_baseline.sha256.json",
+      "preservation_verification.json"
+    ]
+  },
+  "coverage": {
+    "completeness": "complete",
+    "completeness_origin": "recorded_in_source",
+    "scope_description": "Full 8,192-byte CHR-RAM reconstruction at frame 960 for room 0; 31 sessions / 31,648 writes; zero unknown bytes; zero capture mismatches; runtime trace and cross-emulator comparisons complete for the captured artifacts.",
+    "covered_ranges": [
+      "$0000-$1FFF"
+    ],
+    "uncovered_ranges": []
+  },
+  "limitations": [
+    "Scope is room 0 at frame 960 for the captured execution path and input script only.",
+    "Initial CHR-RAM state before the first write is unknown by construction; frame-960 full coverage is established only by explicit writes.",
+    "Runtime trace and emulator snapshots corroborate and compare but are not reconstruction inputs and are not hardware proof.",
+    "Phase 5 OBL-0001 and CL10 are preserved unchanged; Evidence authority remains unclassified.",
+    "Frame-960 capture comparison covers 8192 known bytes with 0 mismatches; cross-emulator differing bytes: 0."
+  ],
+  "artifacts": [
+    "chr_ram_write_catalog.json",
+    "chr_ram_timeline.json",
+    "chr_ram_provenance.json",
+    "chr_ram_coverage_report.json",
+    "chr_ram_reconstruction.bin",
+    "chr_ram_known_mask.bin",
+    "chr_ram_comparison.json",
+    "emulator_comparison.json",
+    "verification_evidence.json",
+    "semantic_model.v2.phase6.json",
+    "semantic_model.v2.phase6.schema.json",
+    "phase6_research_report.md",
+    "ACCEPTANCE_REPORT.md",
+    "preservation_baseline.sha256.json",
+    "preservation_verification.json"
+  ],
+  "runtime_corroboration": {
+    "status": "passed",
+    "pairing_checks": {
+      "cpu_record_count": 113478,
+      "cpu_2007_write_count": 69132,
+      "ppu_bus_write_count": 69132,
+      "paired_1_to_1": true,
+      "cpu_to_ppu_cycle_delta": 1,
+      "cycle_delta_mismatches": 0,
+      "cycle_delta_plus_one_all": true,
+      "value_mismatches": 0,
+      "frame_crossing_pair_count": 3,
+      "cpu_cycles_non_decreasing": true,
+      "ppu_cycles_non_decreasing": true,
+      "attribution_basis": "CPU $2007 callback return PCs mapped to static STA $2007 instructions; raw PPU-bus callback PCs are mid-fetch and are not used for attribution.",
+      "callback_semantics": "CPU and PPU write callbacks fire pre-write; the recorded v is the value about to be written (pre-mutation), and the ordered CPU/PPU pairs match decoded written bytes 1:1 for all 31,648 CHR-RAM writes. The raw PPU-bus callback PC is mid-fetch of the following instruction and is never used for attribution."
+    },
+    "frame_crossing_pairs": [
+      {
+        "pair_index": 2375,
+        "cpu_frame": 33,
+        "ppu_frame": 34,
+        "cpu_cycle": 980260,
+        "ppu_cycle": 980261,
+        "ppu_address": 2375,
+        "ppu_address_hex": "$0947",
+        "writer_pc": 64323,
+        "writer_pc_hex": "$FB43"
+      },
+      {
+        "pair_index": 5310,
+        "cpu_frame": 35,
+        "ppu_frame": 36,
+        "cpu_cycle": 1039820,
+        "ppu_cycle": 1039821,
+        "ppu_address": 10990,
+        "ppu_address_hex": "$2AEE",
+        "writer_pc": 46413,
+        "writer_pc_hex": "$B54D"
+      },
+      {
+        "pair_index": 30186,
+        "cpu_frame": 626,
+        "ppu_frame": 627,
+        "cpu_cycle": 18640105,
+        "ppu_cycle": 18640106,
+        "ppu_address": 5304,
+        "ppu_address_hex": "$14B8",
+        "writer_pc": 64341,
+        "writer_pc_hex": "$FB55"
+      }
+    ],
+    "address_filter": {
+      "chr_ram_range": "$0000-$1FFF",
+      "rule": "A write is CHR-RAM only when the paired PPU-bus address is in $0000-$1FFF.",
+      "writer_pc_alone_is_insufficient": true,
+      "evidence": "Observed non-CHR writes include writer PCs $FB43/$FB55 (also used by FA94 for nametable output), $D9E4 ($D98B routine STA $2007 at $D9E1), and $DAB8/$DAE0 ($DA92/$DA5A VRAM queue flush STA $2007 at $DAB5/$DADD)."
+    },
+    "chr_writes": {
+      "observed_total": 31648,
+      "expected_total": 31648,
+      "unique_addresses": 8192,
+      "min_address": 0,
+      "max_address": 8191,
+      "covers_all_chr_ram": true,
+      "writer_pc_counts": {
+        "$92CF": 4096,
+        "$DF02": 13219,
+        "$DF0C": 3725,
+        "$FB43": 5304,
+        "$FB55": 5304
+      },
+      "writer_pc_classification": {
+        "$92CF": {
+          "return_pc": 37583,
+          "static_store_pc": 37580,
+          "region": "$92AA clear loop",
+          "bank": 8,
+          "is_chr_writer_class": true
+        },
+        "$DF02": {
+          "return_pc": 57090,
+          "static_store_pc": 57087,
+          "region": "$DEBF tile RLE",
+          "bank": 15,
+          "is_chr_writer_class": true
+        },
+        "$DF0C": {
+          "return_pc": 57100,
+          "static_store_pc": 57097,
+          "region": "$DEBF tile RLE",
+          "bank": 15,
+          "is_chr_writer_class": true
+        },
+        "$FB43": {
+          "return_pc": 64323,
+          "static_store_pc": 64320,
+          "region": "$FA94 bitstream decoder",
+          "bank": 15,
+          "is_chr_writer_class": true
+        },
+        "$FB55": {
+          "return_pc": 64341,
+          "static_store_pc": 64338,
+          "region": "$FA94 bitstream decoder",
+          "bank": 15,
+          "is_chr_writer_class": true
+        }
+      }
+    },
+    "non_chr_ppu_writes": {
+      "observed_total": 37484,
+      "writer_pc_counts": {
+        "$811D": 347,
+        "$8122": 347,
+        "$813D": 347,
+        "$8142": 347,
+        "$8164": 347,
+        "$8169": 347,
+        "$816E": 347,
+        "$821C": 347,
+        "$8221": 347,
+        "$8226": 347,
+        "$822B": 347,
+        "$823E": 347,
+        "$8243": 347,
+        "$8248": 347,
+        "$824D": 347,
+        "$8260": 347,
+        "$8265": 347,
+        "$826A": 347,
+        "$826F": 347,
+        "$8282": 347,
+        "$8287": 347,
+        "$828C": 347,
+        "$8291": 347,
+        "$9E3E": 62,
+        "$B54D": 4096,
+        "$B56D": 87,
+        "$B586": 24,
+        "$B59B": 1,
+        "$B59E": 1,
+        "$B5A1": 1,
+        "$B5A4": 1,
+        "$B5B1": 1,
+        "$B694": 8192,
+        "$B6AE": 29,
+        "$B6B4": 29,
+        "$B6BA": 29,
+        "$B6C5": 29,
+        "$B6C8": 29,
+        "$B6CB": 29,
+        "$B6CE": 29,
+        "$B6D1": 29,
+        "$B6DE": 29,
+        "$B711": 52,
+        "$B72B": 1,
+        "$B74A": 24,
+        "$B769": 256,
+        "$B76D": 256,
+        "$C6B7": 1,
+        "$D3D6": 5,
+        "$D450": 779,
+        "$D47C": 17,
+        "$D99E": 122,
+        "$D9E4": 9136,
+        "$DAB8": 2781,
+        "$DAE0": 1298,
+        "$FB43": 1024,
+        "$FB55": 1024
+      },
+      "writer_pc_classification": {
+        "$811D": {
+          "return_pc": 33053,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8122": {
+          "return_pc": 33058,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$813D": {
+          "return_pc": 33085,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8142": {
+          "return_pc": 33090,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8164": {
+          "return_pc": 33124,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8169": {
+          "return_pc": 33129,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$816E": {
+          "return_pc": 33134,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$821C": {
+          "return_pc": 33308,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8221": {
+          "return_pc": 33313,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8226": {
+          "return_pc": 33318,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$822B": {
+          "return_pc": 33323,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$823E": {
+          "return_pc": 33342,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8243": {
+          "return_pc": 33347,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8248": {
+          "return_pc": 33352,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$824D": {
+          "return_pc": 33357,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8260": {
+          "return_pc": 33376,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8265": {
+          "return_pc": 33381,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$826A": {
+          "return_pc": 33386,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$826F": {
+          "return_pc": 33391,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8282": {
+          "return_pc": 33410,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8287": {
+          "return_pc": 33415,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$828C": {
+          "return_pc": 33420,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$8291": {
+          "return_pc": 33425,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$9E3E": {
+          "return_pc": 40510,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B54D": {
+          "return_pc": 46413,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B56D": {
+          "return_pc": 46445,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B586": {
+          "return_pc": 46470,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B59B": {
+          "return_pc": 46491,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B59E": {
+          "return_pc": 46494,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B5A1": {
+          "return_pc": 46497,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B5A4": {
+          "return_pc": 46500,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B5B1": {
+          "return_pc": 46513,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B694": {
+          "return_pc": 46740,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B6AE": {
+          "return_pc": 46766,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B6B4": {
+          "return_pc": 46772,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B6BA": {
+          "return_pc": 46778,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B6C5": {
+          "return_pc": 46789,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B6C8": {
+          "return_pc": 46792,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B6CB": {
+          "return_pc": 46795,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B6CE": {
+          "return_pc": 46798,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B6D1": {
+          "return_pc": 46801,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B6DE": {
+          "return_pc": 46814,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B711": {
+          "return_pc": 46865,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B72B": {
+          "return_pc": 46891,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B74A": {
+          "return_pc": 46922,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B769": {
+          "return_pc": 46953,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$B76D": {
+          "return_pc": 46957,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$C6B7": {
+          "return_pc": 50871,
+          "static_store_pc": 50868,
+          "region": "fixed_bank",
+          "bank": 15,
+          "is_chr_writer_class": false
+        },
+        "$D3D6": {
+          "return_pc": 54230,
+          "static_store_pc": 54227,
+          "region": "fixed_bank",
+          "bank": 15,
+          "is_chr_writer_class": false
+        },
+        "$D450": {
+          "return_pc": 54352,
+          "static_store_pc": null,
+          "region": "unknown",
+          "bank": null,
+          "is_chr_writer_class": false
+        },
+        "$D47C": {
+          "return_pc": 54396,
+          "static_store_pc": 54393,
+          "region": "fixed_bank",
+          "bank": 15,
+          "is_chr_writer_class": false
+        },
+        "$D99E": {
+          "return_pc": 55710,
+          "static_store_pc": 55707,
+          "region": "$D98B routine",
+          "bank": 15,
+          "is_chr_writer_class": false
+        },
+        "$D9E4": {
+          "return_pc": 55780,
+          "static_store_pc": 55777,
+          "region": "$D98B routine",
+          "bank": 15,
+          "is_chr_writer_class": false
+        },
+        "$DAB8": {
+          "return_pc": 55992,
+          "static_store_pc": 55989,
+          "region": "$DA92/$DA5A VRAM queue",
+          "bank": 15,
+          "is_chr_writer_class": false
+        },
+        "$DAE0": {
+          "return_pc": 56032,
+          "static_store_pc": 56029,
+          "region": "$DA92/$DA5A VRAM queue",
+          "bank": 15,
+          "is_chr_writer_class": false
+        },
+        "$FB43": {
+          "return_pc": 64323,
+          "static_store_pc": 64320,
+          "region": "$FA94 bitstream decoder",
+          "bank": 15,
+          "is_chr_writer_class": true
+        },
+        "$FB55": {
+          "return_pc": 64341,
+          "static_store_pc": 64338,
+          "region": "$FA94 bitstream decoder",
+          "bank": 15,
+          "is_chr_writer_class": true
+        }
+      },
+      "address_page_counts": {
+        "$20": 1832,
+        "$21": 2373,
+        "$22": 1874,
+        "$23": 2146,
+        "$24": 1680,
+        "$25": 1680,
+        "$26": 1680,
+        "$27": 2352,
+        "$28": 256,
+        "$29": 256,
+        "$2A": 256,
+        "$2B": 256,
+        "$2C": 256,
+        "$2D": 256,
+        "$2E": 256,
+        "$2F": 256,
+        "$3F": 19819
+      },
+      "address_min": 8192,
+      "address_max": 16159,
+      "excluded_from_chr_timeline": true
+    },
+    "sessions_expected": 31,
+    "sessions_observed": 31,
+    "sessions": [
+      {
+        "sequence_number": 1,
+        "operation_id": "OP-001",
+        "operation_type": "fa45_bitstream_decode",
+        "label": "FA45(0)",
+        "destination_start": 0,
+        "destination_end": 2511,
+        "destination_range": "$0000-$09CF",
+        "decoded_size": 2512,
+        "observed_write_count": 2512,
+        "decoded_sha256": "3ce42778542dbe982dafb87546525edd791eaeeb9cf386118fe3508f69412cca",
+        "chr_stream_index_start": 0,
+        "chr_stream_index_end": 2511,
+        "address_matches": 2512,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2512,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$FB43": 1256,
+          "$FB55": 1256
+        },
+        "allowed_writer_pc": [
+          64323,
+          64341
+        ],
+        "allowed_writer_pc_hex": [
+          "$FB43",
+          "$FB55"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$FB40",
+          "$FB52"
+        ],
+        "cpu_cycle_start": 584378,
+        "cpu_cycle_end": 1009865,
+        "ppu_cycle_start": 584379,
+        "ppu_cycle_end": 1009866,
+        "cpu_frame_start": 20,
+        "cpu_frame_end": 34,
+        "ppu_frame_start": 20,
+        "ppu_frame_end": 34,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 2,
+        "operation_id": "OP-002",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(0)",
+        "destination_start": 7456,
+        "destination_end": 8191,
+        "destination_range": "$1D20-$1FFF",
+        "decoded_size": 736,
+        "observed_write_count": 736,
+        "decoded_sha256": "6d555de6897046f70371dbe6777a35f56108420e090a6c1baa97914273eac03c",
+        "chr_stream_index_start": 2512,
+        "chr_stream_index_end": 3247,
+        "address_matches": 736,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 736,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 589,
+          "$DF0C": 147
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9023066,
+        "cpu_cycle_end": 9045695,
+        "ppu_cycle_start": 9023067,
+        "ppu_cycle_end": 9045696,
+        "cpu_frame_start": 304,
+        "cpu_frame_end": 304,
+        "ppu_frame_start": 304,
+        "ppu_frame_end": 304,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 3,
+        "operation_id": "OP-003",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(1)",
+        "destination_start": 0,
+        "destination_end": 2031,
+        "destination_range": "$0000-$07EF",
+        "decoded_size": 2032,
+        "observed_write_count": 2032,
+        "decoded_sha256": "48aaa2e989fef9d08012ebd832f6042394f791e9ed138c82a1921b5311ffbc6e",
+        "chr_stream_index_start": 3248,
+        "chr_stream_index_end": 5279,
+        "address_matches": 2032,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2032,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1664,
+          "$DF0C": 368
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9045956,
+        "cpu_cycle_end": 9109115,
+        "ppu_cycle_start": 9045957,
+        "ppu_cycle_end": 9109116,
+        "cpu_frame_start": 304,
+        "cpu_frame_end": 306,
+        "ppu_frame_start": 304,
+        "ppu_frame_end": 306,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 4,
+        "operation_id": "OP-004",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(2)",
+        "destination_start": 2080,
+        "destination_end": 2703,
+        "destination_range": "$0820-$0A8F",
+        "decoded_size": 624,
+        "observed_write_count": 624,
+        "decoded_sha256": "227203c7620bb570b8227ee8e6c2820c7f40d8cf70a22adc8e626057f54429d7",
+        "chr_stream_index_start": 5280,
+        "chr_stream_index_end": 5903,
+        "address_matches": 624,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 624,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 532,
+          "$DF0C": 92
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9109376,
+        "cpu_cycle_end": 9129035,
+        "ppu_cycle_start": 9109377,
+        "ppu_cycle_end": 9129036,
+        "cpu_frame_start": 306,
+        "cpu_frame_end": 307,
+        "ppu_frame_start": 306,
+        "ppu_frame_end": 307,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 5,
+        "operation_id": "OP-005",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(3)",
+        "destination_start": 3312,
+        "destination_end": 3439,
+        "destination_range": "$0CF0-$0D6F",
+        "decoded_size": 128,
+        "observed_write_count": 128,
+        "decoded_sha256": "a384769e733c60a073a1dab9e5d5172b45e97bcffbbc424e4395aa8c9e71b7a9",
+        "chr_stream_index_start": 5904,
+        "chr_stream_index_end": 6031,
+        "address_matches": 128,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 128,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 114,
+          "$DF0C": 14
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9129293,
+        "cpu_cycle_end": 9133339,
+        "ppu_cycle_start": 9129294,
+        "ppu_cycle_end": 9133340,
+        "cpu_frame_start": 307,
+        "cpu_frame_end": 307,
+        "ppu_frame_start": 307,
+        "ppu_frame_end": 307,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 6,
+        "operation_id": "OP-006",
+        "operation_type": "fa45_bitstream_decode",
+        "label": "FA45(14)",
+        "destination_start": 4096,
+        "destination_end": 8191,
+        "destination_range": "$1000-$1FFF",
+        "decoded_size": 4096,
+        "observed_write_count": 4096,
+        "decoded_sha256": "853f75da248cfa09b932077ac5be5a5c04ea3a0a0fe2910a9a9fce5057ac59c6",
+        "chr_stream_index_start": 6032,
+        "chr_stream_index_end": 10127,
+        "address_matches": 4096,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 4096,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$FB43": 2048,
+          "$FB55": 2048
+        },
+        "allowed_writer_pc": [
+          64323,
+          64341
+        ],
+        "allowed_writer_pc_hex": [
+          "$FB43",
+          "$FB55"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$FB40",
+          "$FB52"
+        ],
+        "cpu_cycle_start": 9141030,
+        "cpu_cycle_end": 9755338,
+        "ppu_cycle_start": 9141031,
+        "ppu_cycle_end": 9755339,
+        "cpu_frame_start": 308,
+        "cpu_frame_end": 328,
+        "ppu_frame_start": 308,
+        "ppu_frame_end": 328,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 7,
+        "operation_id": "OP-007",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(23)",
+        "destination_start": 2048,
+        "destination_end": 4095,
+        "destination_range": "$0800-$0FFF",
+        "decoded_size": 2048,
+        "observed_write_count": 2048,
+        "decoded_sha256": "03d2939e916d499b20728fff408698290ac21c95519caac65d2a494470c1fb6a",
+        "chr_stream_index_start": 10128,
+        "chr_stream_index_end": 12175,
+        "address_matches": 2048,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2048,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1298,
+          "$DF0C": 750
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9755584,
+        "cpu_cycle_end": 9813591,
+        "ppu_cycle_start": 9755585,
+        "ppu_cycle_end": 9813592,
+        "cpu_frame_start": 328,
+        "cpu_frame_end": 330,
+        "ppu_frame_start": 328,
+        "ppu_frame_end": 330,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 8,
+        "operation_id": "OP-008",
+        "operation_type": "fa45_bitstream_decode",
+        "label": "FA45(1)",
+        "destination_start": 4096,
+        "destination_end": 8095,
+        "destination_range": "$1000-$1F9F",
+        "decoded_size": 4000,
+        "observed_write_count": 4000,
+        "decoded_sha256": "e2c98b8dfad6fc51bcf4ba960b55bf760a68bf56a013c6a3cc5526d7219a3baf",
+        "chr_stream_index_start": 12176,
+        "chr_stream_index_end": 16175,
+        "address_matches": 4000,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 4000,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$FB43": 2000,
+          "$FB55": 2000
+        },
+        "allowed_writer_pc": [
+          64323,
+          64341
+        ],
+        "allowed_writer_pc_hex": [
+          "$FB43",
+          "$FB55"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$FB40",
+          "$FB52"
+        ],
+        "cpu_cycle_start": 18462399,
+        "cpu_cycle_end": 19025545,
+        "ppu_cycle_start": 18462400,
+        "ppu_cycle_end": 19025546,
+        "cpu_frame_start": 621,
+        "cpu_frame_end": 639,
+        "ppu_frame_start": 621,
+        "ppu_frame_end": 639,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 9,
+        "operation_id": "OP-009",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(7)",
+        "destination_start": 8176,
+        "destination_end": 8191,
+        "destination_range": "$1FF0-$1FFF",
+        "decoded_size": 16,
+        "observed_write_count": 16,
+        "decoded_sha256": "4e972baaee2ad54f78153134ef6484cd1a8e383d21582a21a481d4d214161916",
+        "chr_stream_index_start": 16176,
+        "chr_stream_index_end": 16191,
+        "address_matches": 16,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 16,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1,
+          "$DF0C": 15
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 19025791,
+        "cpu_cycle_end": 19026030,
+        "ppu_cycle_start": 19025792,
+        "ppu_cycle_end": 19026031,
+        "cpu_frame_start": 639,
+        "cpu_frame_end": 639,
+        "ppu_frame_start": 639,
+        "ppu_frame_end": 639,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 10,
+        "operation_id": "OP-010",
+        "operation_type": "explicit_fill",
+        "label": "$92AA clear loop",
+        "destination_start": 0,
+        "destination_end": 4095,
+        "destination_range": "$0000-$0FFF",
+        "decoded_size": 4096,
+        "observed_write_count": 4096,
+        "decoded_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+        "chr_stream_index_start": 16192,
+        "chr_stream_index_end": 20287,
+        "address_matches": 4096,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 4096,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$92CF": 4096
+        },
+        "allowed_writer_pc": [
+          37583
+        ],
+        "allowed_writer_pc_hex": [
+          "$92CF"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$92CC"
+        ],
+        "cpu_cycle_start": 19026100,
+        "cpu_cycle_end": 19064913,
+        "ppu_cycle_start": 19026101,
+        "ppu_cycle_end": 19064914,
+        "cpu_frame_start": 639,
+        "cpu_frame_end": 641,
+        "ppu_frame_start": 639,
+        "ppu_frame_end": 641,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 11,
+        "operation_id": "OP-011",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(8)",
+        "destination_start": 0,
+        "destination_end": 31,
+        "destination_range": "$0000-$001F",
+        "decoded_size": 32,
+        "observed_write_count": 32,
+        "decoded_sha256": "4c2d6d4eefad0593840fda839b6642c0101b6d1393e21ac5f2a25ed748c5d7ab",
+        "chr_stream_index_start": 20288,
+        "chr_stream_index_end": 20319,
+        "address_matches": 32,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 32,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 2,
+          "$DF0C": 30
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 19065129,
+        "cpu_cycle_end": 19065684,
+        "ppu_cycle_start": 19065130,
+        "ppu_cycle_end": 19065685,
+        "cpu_frame_start": 641,
+        "cpu_frame_end": 641,
+        "ppu_frame_start": 641,
+        "ppu_frame_end": 641,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 12,
+        "operation_id": "OP-012",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(4)",
+        "destination_start": 2048,
+        "destination_end": 2079,
+        "destination_range": "$0800-$081F",
+        "decoded_size": 32,
+        "observed_write_count": 32,
+        "decoded_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+        "chr_stream_index_start": 20320,
+        "chr_stream_index_end": 20351,
+        "address_matches": 32,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 32,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 2,
+          "$DF0C": 30
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24421741,
+        "cpu_cycle_end": 24422296,
+        "ppu_cycle_start": 24421742,
+        "ppu_cycle_end": 24422297,
+        "cpu_frame_start": 821,
+        "cpu_frame_end": 821,
+        "ppu_frame_start": 821,
+        "ppu_frame_end": 821,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 13,
+        "operation_id": "OP-013",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(6)",
+        "destination_start": 2048,
+        "destination_end": 2079,
+        "destination_range": "$0800-$081F",
+        "decoded_size": 32,
+        "observed_write_count": 32,
+        "decoded_sha256": "56df00d050f04e7163d3e7d9ee3d5e018e9d573709570169a3ed1076fe7223a1",
+        "chr_stream_index_start": 20352,
+        "chr_stream_index_end": 20383,
+        "address_matches": 32,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 32,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 14,
+          "$DF0C": 18
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24727250,
+        "cpu_cycle_end": 24727985,
+        "ppu_cycle_start": 24727251,
+        "ppu_cycle_end": 24727986,
+        "cpu_frame_start": 831,
+        "cpu_frame_end": 831,
+        "ppu_frame_start": 831,
+        "ppu_frame_end": 831,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 14,
+        "operation_id": "OP-014",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(0)",
+        "destination_start": 7456,
+        "destination_end": 8191,
+        "destination_range": "$1D20-$1FFF",
+        "decoded_size": 736,
+        "observed_write_count": 736,
+        "decoded_sha256": "6d555de6897046f70371dbe6777a35f56108420e090a6c1baa97914273eac03c",
+        "chr_stream_index_start": 20384,
+        "chr_stream_index_end": 21119,
+        "address_matches": 736,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 736,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 589,
+          "$DF0C": 147
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24728261,
+        "cpu_cycle_end": 24751109,
+        "ppu_cycle_start": 24728262,
+        "ppu_cycle_end": 24751110,
+        "cpu_frame_start": 831,
+        "cpu_frame_end": 832,
+        "ppu_frame_start": 831,
+        "ppu_frame_end": 832,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 15,
+        "operation_id": "OP-015",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(1)",
+        "destination_start": 0,
+        "destination_end": 2031,
+        "destination_range": "$0000-$07EF",
+        "decoded_size": 2032,
+        "observed_write_count": 2032,
+        "decoded_sha256": "48aaa2e989fef9d08012ebd832f6042394f791e9ed138c82a1921b5311ffbc6e",
+        "chr_stream_index_start": 21120,
+        "chr_stream_index_end": 23151,
+        "address_matches": 2032,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2032,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1664,
+          "$DF0C": 368
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24751370,
+        "cpu_cycle_end": 24814967,
+        "ppu_cycle_start": 24751371,
+        "ppu_cycle_end": 24814968,
+        "cpu_frame_start": 832,
+        "cpu_frame_end": 834,
+        "ppu_frame_start": 832,
+        "ppu_frame_end": 834,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 16,
+        "operation_id": "OP-016",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(2)",
+        "destination_start": 2080,
+        "destination_end": 2703,
+        "destination_range": "$0820-$0A8F",
+        "decoded_size": 624,
+        "observed_write_count": 624,
+        "decoded_sha256": "227203c7620bb570b8227ee8e6c2820c7f40d8cf70a22adc8e626057f54429d7",
+        "chr_stream_index_start": 23152,
+        "chr_stream_index_end": 23775,
+        "address_matches": 624,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 624,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 532,
+          "$DF0C": 92
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24815228,
+        "cpu_cycle_end": 24835106,
+        "ppu_cycle_start": 24815229,
+        "ppu_cycle_end": 24835107,
+        "cpu_frame_start": 834,
+        "cpu_frame_end": 835,
+        "ppu_frame_start": 834,
+        "ppu_frame_end": 835,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 17,
+        "operation_id": "OP-017",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(3)",
+        "destination_start": 3312,
+        "destination_end": 3439,
+        "destination_range": "$0CF0-$0D6F",
+        "decoded_size": 128,
+        "observed_write_count": 128,
+        "decoded_sha256": "a384769e733c60a073a1dab9e5d5172b45e97bcffbbc424e4395aa8c9e71b7a9",
+        "chr_stream_index_start": 23776,
+        "chr_stream_index_end": 23903,
+        "address_matches": 128,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 128,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 114,
+          "$DF0C": 14
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24835364,
+        "cpu_cycle_end": 24839410,
+        "ppu_cycle_start": 24835365,
+        "ppu_cycle_end": 24839411,
+        "cpu_frame_start": 835,
+        "cpu_frame_end": 835,
+        "ppu_frame_start": 835,
+        "ppu_frame_end": 835,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 18,
+        "operation_id": "OP-018",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(0)",
+        "destination_start": 7456,
+        "destination_end": 8191,
+        "destination_range": "$1D20-$1FFF",
+        "decoded_size": 736,
+        "observed_write_count": 736,
+        "decoded_sha256": "6d555de6897046f70371dbe6777a35f56108420e090a6c1baa97914273eac03c",
+        "chr_stream_index_start": 23904,
+        "chr_stream_index_end": 24639,
+        "address_matches": 736,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 736,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 589,
+          "$DF0C": 147
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25235017,
+        "cpu_cycle_end": 25258526,
+        "ppu_cycle_start": 25235018,
+        "ppu_cycle_end": 25258527,
+        "cpu_frame_start": 848,
+        "cpu_frame_end": 849,
+        "ppu_frame_start": 848,
+        "ppu_frame_end": 849,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 19,
+        "operation_id": "OP-019",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(1)",
+        "destination_start": 0,
+        "destination_end": 2031,
+        "destination_range": "$0000-$07EF",
+        "decoded_size": 2032,
+        "observed_write_count": 2032,
+        "decoded_sha256": "48aaa2e989fef9d08012ebd832f6042394f791e9ed138c82a1921b5311ffbc6e",
+        "chr_stream_index_start": 24640,
+        "chr_stream_index_end": 26671,
+        "address_matches": 2032,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2032,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1664,
+          "$DF0C": 368
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25258787,
+        "cpu_cycle_end": 25323668,
+        "ppu_cycle_start": 25258788,
+        "ppu_cycle_end": 25323669,
+        "cpu_frame_start": 849,
+        "cpu_frame_end": 851,
+        "ppu_frame_start": 849,
+        "ppu_frame_end": 851,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 20,
+        "operation_id": "OP-020",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(2)",
+        "destination_start": 2080,
+        "destination_end": 2703,
+        "destination_range": "$0820-$0A8F",
+        "decoded_size": 624,
+        "observed_write_count": 624,
+        "decoded_sha256": "227203c7620bb570b8227ee8e6c2820c7f40d8cf70a22adc8e626057f54429d7",
+        "chr_stream_index_start": 26672,
+        "chr_stream_index_end": 27295,
+        "address_matches": 624,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 624,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 532,
+          "$DF0C": 92
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25323929,
+        "cpu_cycle_end": 25344418,
+        "ppu_cycle_start": 25323930,
+        "ppu_cycle_end": 25344419,
+        "cpu_frame_start": 851,
+        "cpu_frame_end": 852,
+        "ppu_frame_start": 851,
+        "ppu_frame_end": 852,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 21,
+        "operation_id": "OP-021",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(3)",
+        "destination_start": 3312,
+        "destination_end": 3439,
+        "destination_range": "$0CF0-$0D6F",
+        "decoded_size": 128,
+        "observed_write_count": 128,
+        "decoded_sha256": "a384769e733c60a073a1dab9e5d5172b45e97bcffbbc424e4395aa8c9e71b7a9",
+        "chr_stream_index_start": 27296,
+        "chr_stream_index_end": 27423,
+        "address_matches": 128,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 128,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 114,
+          "$DF0C": 14
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25344676,
+        "cpu_cycle_end": 25348722,
+        "ppu_cycle_start": 25344677,
+        "ppu_cycle_end": 25348723,
+        "cpu_frame_start": 852,
+        "cpu_frame_end": 852,
+        "ppu_frame_start": 852,
+        "ppu_frame_end": 852,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 22,
+        "operation_id": "OP-022",
+        "operation_type": "room_inline_tile_rle_decode",
+        "label": "Room inline entry 1",
+        "destination_start": 4096,
+        "destination_end": 7423,
+        "destination_range": "$1000-$1CFF",
+        "decoded_size": 3328,
+        "observed_write_count": 3328,
+        "decoded_sha256": "656897ef022e74ea804fb8fb8894fc15bbc03bc84ffea563089f7fa1e2e579b2",
+        "chr_stream_index_start": 27424,
+        "chr_stream_index_end": 30751,
+        "address_matches": 3328,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 3328,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 2669,
+          "$DF0C": 659
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25349015,
+        "cpu_cycle_end": 25454615,
+        "ppu_cycle_start": 25349016,
+        "ppu_cycle_end": 25454616,
+        "cpu_frame_start": 852,
+        "cpu_frame_end": 855,
+        "ppu_frame_start": 852,
+        "ppu_frame_end": 855,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 23,
+        "operation_id": "OP-023",
+        "operation_type": "room_inline_tile_rle_decode",
+        "label": "Room inline entry 2",
+        "destination_start": 3312,
+        "destination_end": 3375,
+        "destination_range": "$0CF0-$0D2F",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "6edf42b3fc9e6057a18931e3403996ab9f9019f70448a9275ea22a4531f067e6",
+        "chr_stream_index_start": 30752,
+        "chr_stream_index_end": 30815,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 58,
+          "$DF0C": 6
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25454892,
+        "cpu_cycle_end": 25456894,
+        "ppu_cycle_start": 25454893,
+        "ppu_cycle_end": 25456895,
+        "cpu_frame_start": 855,
+        "cpu_frame_end": 855,
+        "ppu_frame_start": 855,
+        "ppu_frame_end": 855,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 24,
+        "operation_id": "OP-024",
+        "operation_type": "room_inline_tile_rle_decode",
+        "label": "Room inline entry 3",
+        "destination_start": 3376,
+        "destination_end": 3439,
+        "destination_range": "$0D30-$0D6F",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "98a6ae0897e26a29a4b8449077f5e40a2633692285f5726bfd099e8055110df4",
+        "chr_stream_index_start": 30816,
+        "chr_stream_index_end": 30879,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 56,
+          "$DF0C": 8
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25457160,
+        "cpu_cycle_end": 25459126,
+        "ppu_cycle_start": 25457161,
+        "ppu_cycle_end": 25459127,
+        "cpu_frame_start": 855,
+        "cpu_frame_end": 855,
+        "ppu_frame_start": 855,
+        "ppu_frame_end": 855,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 25,
+        "operation_id": "OP-025",
+        "operation_type": "room_inline_tile_rle_decode",
+        "label": "Room inline entry 4",
+        "destination_start": 2800,
+        "destination_end": 3215,
+        "destination_range": "$0AF0-$0C8F",
+        "decoded_size": 416,
+        "observed_write_count": 416,
+        "decoded_sha256": "c959f36df1501b7c3a01b0a3c8aae0860b3fad69bdd23c82861edb5b7b74e930",
+        "chr_stream_index_start": 30880,
+        "chr_stream_index_end": 31295,
+        "address_matches": 416,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 416,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 354,
+          "$DF0C": 62
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25459395,
+        "cpu_cycle_end": 25473262,
+        "ppu_cycle_start": 25459396,
+        "ppu_cycle_end": 25473263,
+        "cpu_frame_start": 855,
+        "cpu_frame_end": 856,
+        "ppu_frame_start": 855,
+        "ppu_frame_end": 856,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 26,
+        "operation_id": "OP-026",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Object slot 0",
+        "destination_start": 3440,
+        "destination_end": 3503,
+        "destination_range": "$0D70-$0DAF",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "chr_stream_index_start": 31296,
+        "chr_stream_index_end": 31359,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 4,
+          "$DF0C": 60
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25491968,
+        "cpu_cycle_end": 25493155,
+        "ppu_cycle_start": 25491969,
+        "ppu_cycle_end": 25493156,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 27,
+        "operation_id": "OP-027",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Object slot 1",
+        "destination_start": 3504,
+        "destination_end": 3567,
+        "destination_range": "$0DB0-$0DEF",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "chr_stream_index_start": 31360,
+        "chr_stream_index_end": 31423,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 4,
+          "$DF0C": 60
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25493582,
+        "cpu_cycle_end": 25494769,
+        "ppu_cycle_start": 25493583,
+        "ppu_cycle_end": 25494770,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 28,
+        "operation_id": "OP-028",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Object slot 2",
+        "destination_start": 3568,
+        "destination_end": 3631,
+        "destination_range": "$0DF0-$0E2F",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "chr_stream_index_start": 31424,
+        "chr_stream_index_end": 31487,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 4,
+          "$DF0C": 60
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25495199,
+        "cpu_cycle_end": 25496386,
+        "ppu_cycle_start": 25495200,
+        "ppu_cycle_end": 25496387,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 29,
+        "operation_id": "OP-029",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Object slot 3",
+        "destination_start": 3632,
+        "destination_end": 3695,
+        "destination_range": "$0E30-$0E6F",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "chr_stream_index_start": 31488,
+        "chr_stream_index_end": 31551,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 4,
+          "$DF0C": 60
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25496816,
+        "cpu_cycle_end": 25498003,
+        "ppu_cycle_start": 25496817,
+        "ppu_cycle_end": 25498004,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 30,
+        "operation_id": "OP-030",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Room entry 9",
+        "destination_start": 3696,
+        "destination_end": 3759,
+        "destination_range": "$0E70-$0EAF",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "6a2ade3014fe2e3abed423144e8a076af0adbee0c468791e9196d1b473865d00",
+        "chr_stream_index_start": 31552,
+        "chr_stream_index_end": 31615,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 50,
+          "$DF0C": 14
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25498843,
+        "cpu_cycle_end": 25500720,
+        "ppu_cycle_start": 25498844,
+        "ppu_cycle_end": 25500721,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      },
+      {
+        "sequence_number": 31,
+        "operation_id": "OP-031",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(4)",
+        "destination_start": 2048,
+        "destination_end": 2079,
+        "destination_range": "$0800-$081F",
+        "decoded_size": 32,
+        "observed_write_count": 32,
+        "decoded_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+        "chr_stream_index_start": 31616,
+        "chr_stream_index_end": 31647,
+        "address_matches": 32,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 32,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 2,
+          "$DF0C": 30
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25520645,
+        "cpu_cycle_end": 25521200,
+        "ppu_cycle_start": 25520646,
+        "ppu_cycle_end": 25521201,
+        "cpu_frame_start": 858,
+        "cpu_frame_end": 858,
+        "ppu_frame_start": 858,
+        "ppu_frame_end": 858,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    ],
+    "totals": {
+      "observed_chr_writes": 31648,
+      "expected_chr_writes": 31648,
+      "address_mismatches": 0,
+      "value_mismatches": 0,
+      "writer_pc_mismatches": 0,
+      "session_count_matches": true,
+      "all_sessions_matched": true
+    },
+    "ordering_basis": "CPU cycles and trace stream order; frame labels are recorded for reporting only. Three CPU/PPU pairs cross frame-label boundaries in this capture.",
+    "trace_files": {
+      "cpu_ppu_reg_writes": {
+        "path": "cpu_ppu_reg_writes.ndjson",
+        "sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+        "size_bytes": 5641617
+      },
+      "ppu_bus_writes": {
+        "path": "ppu_bus_writes.ndjson",
+        "sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+        "size_bytes": 3436962
+      },
+      "run_meta": {
+        "path": "run_meta.json",
+        "sha256": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272",
+        "size_bytes": 5615
+      }
+    },
+    "capture_truncated": {
+      "ppu_bus_writes": false,
+      "cpu_ppu_reg_writes": false,
+      "apu_writes": false,
+      "mapper_writes": false,
+      "state_ram_writes": false,
+      "queue_flushes": false,
+      "exec_events": false,
+      "exec_highfreq": false,
+      "per_frame_ram": false
+    }
+  },
+  "cross_emulator_comparison": {
+    "schema": "rom-inspector-emulator-comparison/1",
+    "module": "rom_inspector.chr_ram_timeline",
+    "module_version": "1.0.0",
+    "fceux": {
+      "emulator": "FCEUX",
+      "version": "2.8.1 (win64 portable)",
+      "artifact_path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192,
+      "capture_conditions": {
+        "session": "1200-frame scripted session",
+        "snapshot_frame": 960,
+        "input_schedule": "Start at frames 620/820/920/1000; Right held frames 1060-1140",
+        "per_write_trace": "not available (snapshots and sparse CPU traces only)"
+      }
+    },
+    "mesence": {
+      "emulator": "MesenCE (Mesen.exe)",
+      "version": "2.2.1+d4fd23ec48806984f741be6bc186a648815c8ca2",
+      "artifact_path": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192,
+      "capture_conditions": {
+        "capture_id": "companion-capture-01",
+        "product_version": "2.2.1+d4fd23ec48806984f741be6bc186a648815c8ca2",
+        "source_commit": "d4fd23ec48806984f741be6bc186a648815c8ca2",
+        "snapshot_artifact": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+        "snapshot_frame": 960,
+        "per_write_trace": "69,132 PPU-bus writes and CPU $2007 writes paired 1:1; 31,648 CHR-RAM writes; capture not truncated.",
+        "run_id": "run-a",
+        "frames_captured": 1205,
+        "snapshot_frames": [
+          240,
+          600,
+          960,
+          1200,
+          1205
+        ],
+        "input_windows": [
+          {
+            "start": 620,
+            "end": 623,
+            "buttons": [
+              "start"
+            ]
+          },
+          {
+            "start": 820,
+            "end": 823,
+            "buttons": [
+              "start"
+            ]
+          },
+          {
+            "start": 920,
+            "end": 923,
+            "buttons": [
+              "start"
+            ]
+          },
+          {
+            "start": 1000,
+            "end": 1003,
+            "buttons": [
+              "start"
+            ]
+          },
+          {
+            "start": 1060,
+            "end": 1140,
+            "buttons": [
+              "right"
+            ]
+          }
+        ],
+        "truncated_flags": {
+          "ppu_bus_writes": false,
+          "cpu_ppu_reg_writes": false,
+          "apu_writes": false,
+          "mapper_writes": false,
+          "state_ram_writes": false,
+          "queue_flushes": false,
+          "exec_events": false,
+          "exec_highfreq": false,
+          "per_frame_ram": false
+        }
+      }
+    },
+    "comparison": {
+      "bytes_compared": 8192,
+      "fceux_size_bytes": 8192,
+      "mesen_size_bytes": 8192,
+      "sizes_equal": true,
+      "hashes_equal": true,
+      "differing_bytes": 0,
+      "differing_offsets_sample": [],
+      "fully_identical": true
+    },
+    "epistemic_distinction": {
+      "emulator_agreement": "FCEUX 2.8.1 and MesenCE 2.2.1+d4fd23ec agree byte-for-byte on all 8,192 bytes of the frame-960 CHR-RAM snapshot for room 0 under the captured input script.",
+      "independent_rom_reconstruction": "This agreement is separate from the independent ROM-only temporal reconstruction in chr_ram_reconstruction.bin; that reconstruction uses ROM tables/decoders and only compares against captures afterwards.",
+      "hardware_behavior": "Emulator agreement is not hardware proof; neither emulator capture nor the reconstruction independently establishes real-hardware timing or behavior."
+    },
+    "status": "passed"
+  },
+  "updated_model_file": "semantic_model.v2.phase6.json",
+  "updated_schema_file": "semantic_model.v2.phase6.schema.json",
+  "validation": {
+    "schema": "rom-inspector-semantic-model-v2-phase6-validation/1",
+    "schema_valid": true,
+    "schema_errors": [],
+    "duplicate_ids": [],
+    "reference_errors": [],
+    "deep_equality": {
+      "OBL-0001_unchanged": true,
+      "OBL-0001_position_unchanged": true,
+      "CL10_statement_unchanged": true,
+      "CL10_confidence_unchanged": true,
+      "CL10_record_unchanged": true,
+      "existing_evidence_records_unchanged": true,
+      "evidence_relationships_unchanged": true,
+      "unchanged_top_level_sections": {
+        "schema": true,
+        "schema_version": true,
+        "schema_definition": true,
+        "document_metadata": true,
+        "target_rom": true,
+        "address_model_reference": true,
+        "subsystem": true,
+        "unknowns": true,
+        "functions": true,
+        "call_edges": true,
+        "data_locations": true,
+        "tables": true,
+        "graphics_formats": true,
+        "claims": true,
+        "runtime_observations": true,
+        "claim_relationships": true
+      }
+    },
+    "deep_equality_passed": true,
+    "phase5_base_model_still_valid_against_phase5_schema": true,
+    "evidence_checks": {
+      "EVD-0024": true,
+      "EVD-0025": true,
+      "EVD-0026": true
+    },
+    "obligation_0001_status": "passed",
+    "obligation_0002_status": "passed",
+    "claim_CL10_confidence": "OBSERVED",
+    "valid": true
+  },
+  "obligation_0001_preserved": true,
+  "claim_confidence_preserved": {
+    "claim_id": "CL10",
+    "confidence_unchanged": true,
+    "statement_unchanged": true
+  },
+  "deterministic": true
+}

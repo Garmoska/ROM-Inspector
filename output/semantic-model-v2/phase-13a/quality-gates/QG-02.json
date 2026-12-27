@@ -1,0 +1,63 @@
+{
+  "detail": {
+    "indicators": [
+      {
+        "confidence": "high",
+        "id": "ED-01",
+        "name": "Magic star total counter initialization",
+        "status": "STATICALLY_CONFIRMED",
+        "supports": "NES_ALADDIN_1993"
+      },
+      {
+        "confidence": "high",
+        "id": "ED-02",
+        "name": "Solid metal wrench item presence",
+        "status": "STATICALLY_CONFIRMED",
+        "supports": "NES_ALADDIN_1993"
+      },
+      {
+        "confidence": "high",
+        "id": "ED-03",
+        "name": "Mine elevator control architecture and wrench interaction",
+        "status": "STATICALLY_CONFIRMED",
+        "supports": "NES_ALADDIN_1993"
+      },
+      {
+        "confidence": "high",
+        "id": "ED-04",
+        "name": "Medicine recipe location",
+        "status": "STATICALLY_CONFIRMED",
+        "supports": "NES_ALADDIN_1993"
+      },
+      {
+        "confidence": "high",
+        "id": "ED-05",
+        "name": "Large bag of salt location",
+        "status": "STATICALLY_CONFIRMED",
+        "supports": "NES_ALADDIN_1993"
+      },
+      {
+        "confidence": "medium",
+        "id": "ED-06",
+        "name": "Inventory insertion / queue shift direction",
+        "status": "STATICALLY_CONFIRMED",
+        "supports": "NES_ALADDIN_1993"
+      },
+      {
+        "confidence": "none",
+        "id": "ED-07",
+        "name": "Movement speed",
+        "status": "UNRESOLVED",
+        "supports": null
+      }
+    ]
+  },
+  "evidence": [
+    "evidence/edition_verification.json",
+    "GAMEPLAY_KNOWLEDGE_CATALOG.json#edition_differences"
+  ],
+  "id": "QG2",
+  "status": "PASS",
+  "summary": "Target NES_ALADDIN_1993 confidence high; Aladdin-supporting indicators 6; unresolved ['ED-07']; gold-only claims kept edition-scoped",
+  "title": "Edition correctness"
+}

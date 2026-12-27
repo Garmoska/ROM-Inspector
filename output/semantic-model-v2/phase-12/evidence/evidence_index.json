@@ -1,0 +1,338 @@
+{
+  "items": [
+    {
+      "description": "Scenario A natural-input reference capture states (MesenCE, frames 899-4045, 3,146 ticks)",
+      "evidence_id": "EV-P12-001",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/verification/reference_a/states.ndjson",
+      "sha256": "e58d23169f47068eec7ecef0e83cda537a4033b6cf52d1b7afe01455bf65fc4a",
+      "tags": [
+        "natural_input_reference",
+        "capture"
+      ]
+    },
+    {
+      "description": "Scenario B natural-input reference capture states (MesenCE, frames 899-2794, 1,895 ticks)",
+      "evidence_id": "EV-P12-002",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/verification/reference_b/states.ndjson",
+      "sha256": "47f0511ee42b38a8532ba106b60b88cc217427d880caadaef102a7999b51a5ee",
+      "tags": [
+        "natural_input_reference",
+        "capture"
+      ]
+    },
+    {
+      "description": "Scenario A repeat reference capture states (byte-identical repeatability check)",
+      "evidence_id": "EV-P12-003",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/verification/reference_a_repeat/states.ndjson",
+      "sha256": "e58d23169f47068eec7ecef0e83cda537a4033b6cf52d1b7afe01455bf65fc4a",
+      "tags": [
+        "natural_input_reference",
+        "repeat"
+      ]
+    },
+    {
+      "description": "Game IR v0.12.0 document (4 scenes, 347 variables, declarative behaviours)",
+      "evidence_id": "EV-P12-004",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/vertical_slice/game_ir.json",
+      "sha256": "2739015244b3c0df6a62e03babb9e5ae0afb49390a9ca8e3a62a43cc5d42f7f7",
+      "tags": [
+        "game_ir",
+        "ir_v0_12_0"
+      ]
+    },
+    {
+      "description": "Phase 12 resource manifest (112 resources / 113 files, ROM-only provenance)",
+      "evidence_id": "EV-P12-005",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/vertical_slice/resource_manifest.json",
+      "sha256": "35be445ffe6059d5c8b3bcb291d3df0d53c72a628056d95515d09344753f7957",
+      "tags": [
+        "resources",
+        "manifest"
+      ]
+    },
+    {
+      "description": "Room 0x0F CHR-RAM ROM-only temporal reconstruction (SHA-256 72c1ac4a...)",
+      "evidence_id": "EV-P12-006",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/vertical_slice/assets/graphics/chr_room15.bin",
+      "sha256": "72c1ac4a8b37efb413401e897d947680f976d9c5d3d01e962681bd626ef8617e",
+      "tags": [
+        "chr",
+        "asset"
+      ]
+    },
+    {
+      "description": "Room 0x0D CHR-RAM ROM-only temporal reconstruction",
+      "evidence_id": "EV-P12-007",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/vertical_slice/assets/graphics/chr_room13.bin",
+      "sha256": "90de1cd4d14c843d0beddda2fd180d06e8ec2963d25b23e646b338cd3b0b9c79",
+      "tags": [
+        "chr",
+        "asset"
+      ]
+    },
+    {
+      "description": "Room 0x0F static architecture metadata (header, tables, handlers, exits)",
+      "evidence_id": "EV-P12-008",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/vertical_slice/assets/metadata/room15_metadata.json",
+      "sha256": "da12df5621f2e56287b7fc75f04f2474e3365ee6ce5113427852a2e9f931ad22",
+      "tags": [
+        "metadata",
+        "room15"
+      ]
+    },
+    {
+      "description": "Scenario B differential verification result (state/events/audio/OAM/graphics/determinism)",
+      "evidence_id": "EV-P12-009",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/verification/comparison_b.json",
+      "sha256": "73a155fdf2cf1987d11eb38ccef974ce55a72c318070d40f67cb20262d4abb16",
+      "tags": [
+        "verification",
+        "scenario_b"
+      ]
+    },
+    {
+      "description": "Scenario A differential verification result (state/events/audio/OAM/graphics/determinism)",
+      "evidence_id": "EV-P12-010",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/verification/comparison_a.json",
+      "sha256": "9174784c258f6be9dd3690353e12f207ebf9696fcaa86bec8e670566f9b8b9fc",
+      "tags": [
+        "verification",
+        "scenario_a"
+      ]
+    },
+    {
+      "description": "Room 0x0F auxiliary script stream decoded metadata",
+      "evidence_id": "EV-P12-011",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/vertical_slice/assets/metadata/room15_stream.json",
+      "sha256": "c01dec38d5a2c41d70bdfec3d0e01c8ad477ba988d956e872cab038ef99116da",
+      "tags": [
+        "metadata",
+        "room15",
+        "stream"
+      ]
+    },
+    {
+      "description": "Stage 0 baseline verification record (ROM/IR hashes, tests, Phase 8-11 reproductions, Phase 11 APU regression)",
+      "evidence_id": "EV-P12-012",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/evidence/baseline_verification.json",
+      "sha256": "604ade4bb46046fae98d0d5a7d139a3b431ce17f7bc125c76be60261c41e7bf8",
+      "tags": [
+        "baseline",
+        "stage0"
+      ]
+    },
+    {
+      "description": "Scenario A reference APU register write stream",
+      "evidence_id": "EV-P12-013",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/verification/reference_a/apu_writes.ndjson",
+      "sha256": "2c5a3d0c4f2f7183f1b329ea39a6a5f1181a80e35605bbec7b15d582ab10bdea",
+      "tags": [
+        "audio",
+        "capture"
+      ]
+    },
+    {
+      "description": "Clean re-extraction check result (manifest and 113 assets byte-identical)",
+      "evidence_id": "EV-P12-014",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/verification/reextraction_check.json",
+      "sha256": "9cac92da94e660f7f9fd2a36da16cb99f013f4d502559c67f1a0800d3f292200",
+      "tags": [
+        "resources",
+        "reextraction"
+      ]
+    },
+    {
+      "description": "Natural probe popup font OAM write trace frames 2108-2155 (RUNTIME_DIAGNOSTIC)",
+      "evidence_id": "EV-P12-015",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/work/probe_popup/events.ndjson",
+      "sha256": "fa7ca06055ddee31ce24633d4c3314486698064e8762c1c311653794f284e049",
+      "tags": [
+        "probe",
+        "oam",
+        "popup"
+      ]
+    },
+    {
+      "description": "Natural probe OAM write trace frames 2688-2697 (RUNTIME_DIAGNOSTIC)",
+      "evidence_id": "EV-P12-016",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/work/probe_oamwrite/events.ndjson",
+      "sha256": "77009da208b0ae9ced48d99c645368f7f5bcf7c1efb502b9584871c263c68373",
+      "tags": [
+        "probe",
+        "oam"
+      ]
+    },
+    {
+      "description": "Natural probe lift route states frames 1-2635 (RUNTIME_DIAGNOSTIC)",
+      "evidence_id": "EV-P12-017",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/work/probe_lift/states.ndjson",
+      "sha256": "10f63f736dce8c581e5666b512f0ed89e87dcfec4ad1d4819605181c64eac1ec",
+      "tags": [
+        "probe",
+        "states"
+      ]
+    },
+    {
+      "description": "Initial Room 0x0F discovery natural probe states",
+      "evidence_id": "EV-P12-018",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/work/room15_entry/states.ndjson",
+      "sha256": "edfd836b3f76c803f39bf67c088dc55881036651887f49fcf6dc1e92fd6472e4",
+      "tags": [
+        "probe",
+        "discovery"
+      ]
+    },
+    {
+      "description": "Short Room 0x0F natural exploration probe states",
+      "evidence_id": "EV-P12-019",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/work/room15_quick/states.ndjson",
+      "sha256": "465e04cf4da10562783a8282cce72b1d79b3e3094c3566db280af561c9b73862",
+      "tags": [
+        "probe",
+        "discovery"
+      ]
+    },
+    {
+      "description": "Natural probe Room 0x0F left-edge bottom exit to Room 0x13 (commit frame 2421)",
+      "evidence_id": "EV-P12-020",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/work/probe_room15_left_exit/states.ndjson",
+      "sha256": "59f3e1206904b743106582ec42e8923cacd7068fd228672560d10d686b6e38e2",
+      "tags": [
+        "probe",
+        "exit",
+        "room19"
+      ]
+    },
+    {
+      "description": "Natural probe Room 0x0F right-end bottom exit to Room 0x11 (commit frame 4126)",
+      "evidence_id": "EV-P12-021",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/work/probe_room15_right_exit/states.ndjson",
+      "sha256": "b9177189e756bb68b6e5b1ed575dcd4cdbd51cf996a41531b2c67deb9ef91a40",
+      "tags": [
+        "probe",
+        "exit",
+        "room17"
+      ]
+    },
+    {
+      "description": "Scenario A natural-input scenario definition (3,146 ticks)",
+      "evidence_id": "EV-P12-022",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/scenarios/scenario_a_integrated.json",
+      "sha256": "f999aa00bccf782c79692cd253f344ffe80c92c034f07ac3dc70e0e691fab98f",
+      "tags": [
+        "scenario"
+      ]
+    },
+    {
+      "description": "NMI timing reassessment report (observations, classifications, bounds)",
+      "evidence_id": "EV-P12-023",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/evidence/nmi_timing_report.json",
+      "sha256": "4638535b493873bef061a599bc08ba390c4570fcfff96b05bf8cd3ff91adcfa8",
+      "tags": [
+        "nmi",
+        "timing",
+        "report"
+      ]
+    },
+    {
+      "description": "Stage 0 preservation baseline manifest (4,712 files; 3,686 protected Phase 5-11 artifacts)",
+      "evidence_id": "EV-P12-024",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/preservation_baseline.sha256.json",
+      "sha256": "22629a6c7ca210f3b811c17b65fdeef989dee355a9d0b61cec23ea7ca9cfa6a6",
+      "tags": [
+        "preservation",
+        "baseline"
+      ]
+    },
+    {
+      "description": "Phase 12 preservation report (shared modifications with hashes/reasons/evidence)",
+      "evidence_id": "EV-P12-025",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/verification/preservation_report.json",
+      "sha256": "29e6b5aeb47f702c3ceace7bc8c2f7a1a4b464d674230867d8cd1e0e481f7570",
+      "tags": [
+        "preservation"
+      ]
+    },
+    {
+      "description": "Phase 12 world graph (updated/added Room 0x0F edges, branch investigations, vocabulary)",
+      "evidence_id": "EV-P12-026",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/evidence/world_graph.json",
+      "sha256": "63faf41d48102e0747696b584c43110f9a80b4d3b08b50665ceb40e65dd7a2d8",
+      "tags": [
+        "world_graph"
+      ]
+    },
+    {
+      "description": "Phase 12 holistic report",
+      "evidence_id": "EV-P12-027",
+      "exists": true,
+      "path": "docs/phase-12/PHASE12_HOLISTIC_REPORT.md",
+      "sha256": "41d26fd4b0b277a6871949cdec84482785f5ee29adfeb2cc525885084c6bfaad",
+      "tags": [
+        "report"
+      ]
+    },
+    {
+      "description": "Full pytest run log for Phase 12",
+      "evidence_id": "EV-P12-028",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-12/verification/test_run.log",
+      "sha256": "183bf80c2a4270d45e7ebd852796b87b1fd5525df42365489cd0943d38908c1b",
+      "tags": [
+        "tests"
+      ]
+    }
+  ],
+  "items_missing_on_disk": [],
+  "missing_referenced_ids": [],
+  "referenced_ids": [
+    "EV-P12-001",
+    "EV-P12-002",
+    "EV-P12-004",
+    "EV-P12-005",
+    "EV-P12-006",
+    "EV-P12-008",
+    "EV-P12-009",
+    "EV-P12-010",
+    "EV-P12-011",
+    "EV-P12-013",
+    "EV-P12-015",
+    "EV-P12-016",
+    "EV-P12-017",
+    "EV-P12-020",
+    "EV-P12-021",
+    "EV-P12-023",
+    "EV-P12-024",
+    "EV-P12-025",
+    "EV-P12-026",
+    "EV-P12-028"
+  ],
+  "schema": "rom-inspector-phase12-evidence-index/1",
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+}

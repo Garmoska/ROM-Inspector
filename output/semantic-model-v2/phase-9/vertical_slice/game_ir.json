@@ -1,0 +1,6191 @@
+{
+  "ir_version": "0.9.0",
+  "kind": "game-ir",
+  "project": {
+    "title": "The Fantastic Adventures of Dizzy (NES) \u2014 Room 0 Key, Door and Room 0x0E Transition",
+    "source_rom": {
+      "file_name": "Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "mapper": 71,
+      "prg_size_bytes": 262144,
+      "chr_ram_size_bytes": 8192
+    },
+    "reconstruction": {
+      "phase": 9,
+      "slice_id": "room0_key_door_room0e",
+      "name": "Room 0: acquire key, unlock door, transition to Room 0x0E",
+      "generator": "tools/game_ir/build_phase9.py",
+      "ir_status": "vertical_slice_verified"
+    },
+    "coordinate_system": {
+      "unit": "pixel",
+      "origin": "top-left",
+      "x_axis": "right",
+      "y_axis": "down",
+      "playfield_size": [
+        256,
+        192
+      ],
+      "hud_height": 32,
+      "display_size": [
+        256,
+        224
+      ],
+      "room_size_px": [
+        2496,
+        192
+      ]
+    },
+    "timing": {
+      "fps": 60,
+      "mode": "fixed_step_one_frame_per_tick",
+      "tick_order_note": "One tick = one 60 Hz gameplay frame. Normal ticks mirror the original loop: sample input, frame counter + meter tick, $C9C4 scroll streamer, $8130 player update, $8650 room scripts, T13 world-object interaction, then $8AE4/$8AA4 inventory/action logic. During the blocking ordinary room-change load (14 ticks after transition) the original main loop is suspended in A54D->83F2->C500: input sampling, frame increment and normal gameplay do not run; only scene_load_step executes. Room 0 is 480x192, Room 0x0E is 2496x192."
+    },
+    "display": {
+      "width": 256,
+      "height": 224,
+      "playfield_height": 192,
+      "hud_top": 192,
+      "tile_size": 8
+    },
+    "asset_base_dir": "."
+  },
+  "input": {
+    "actions": [
+      {
+        "id": "left",
+        "buttons": [
+          "left"
+        ],
+        "semantics": "held"
+      },
+      {
+        "id": "right",
+        "buttons": [
+          "right"
+        ],
+        "semantics": "held"
+      },
+      {
+        "id": "a",
+        "buttons": [
+          "a"
+        ],
+        "semantics": "held"
+      },
+      {
+        "id": "start",
+        "buttons": [
+          "start"
+        ],
+        "semantics": "edge_press"
+      },
+      {
+        "id": "b",
+        "buttons": [
+          "b"
+        ],
+        "semantics": "held"
+      }
+    ],
+    "action_bit_positions": {
+      "right": 0,
+      "left": 1,
+      "down": 2,
+      "up": 3,
+      "start": 4,
+      "select": 5,
+      "b": 6,
+      "a": 7
+    },
+    "sampling": "level_held_before_tick",
+    "tick_order": "sample_input runs first on normal ticks; loading ticks suspend input sampling as in the original blocking C500 room load."
+  },
+  "state": {
+    "variables": [
+      {
+        "id": "frame",
+        "type": "u8",
+        "init": 1,
+        "description": "NMI frame counter incremented once per tick before gameplay ($48).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$0048"
+      },
+      {
+        "id": "input_raw",
+        "type": "u8",
+        "init": 0,
+        "description": "Controller port-1 bit pattern sampled before the tick ($0D).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$000D"
+      },
+      {
+        "id": "input.left",
+        "type": "u8",
+        "init": 0,
+        "description": "Decoded Left held flag this tick ($B6).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00B6"
+      },
+      {
+        "id": "input.right",
+        "type": "u8",
+        "init": 0,
+        "description": "Decoded Right held flag this tick ($B7).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00B7"
+      },
+      {
+        "id": "input.a",
+        "type": "u8",
+        "init": 0,
+        "description": "Decoded A held flag this tick ($B8).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00B8"
+      },
+      {
+        "id": "input.a_press",
+        "type": "u8",
+        "init": 0,
+        "description": "A pressed while idle ($B9); computed but not consumed by the slice path.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00B9"
+      },
+      {
+        "id": "input.a_prev",
+        "type": "u8",
+        "init": 0,
+        "description": "Previous-frame A flag ($B0).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00B0"
+      },
+      {
+        "id": "dir.request",
+        "type": "u8",
+        "init": 0,
+        "description": "Requested horizontal direction as signed byte: 0 none, 1 right, 0xFF left ($D0).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00D0"
+      },
+      {
+        "id": "dir.active",
+        "type": "u8",
+        "init": 0,
+        "description": "Active horizontal direction used for acceleration ($D1).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00D1"
+      },
+      {
+        "id": "accel",
+        "type": "u8",
+        "init": 0,
+        "description": "Horizontal acceleration index 0..0x30, 0xFF restart sentinel ($CF).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00CF"
+      },
+      {
+        "id": "player.frac_x",
+        "type": "u8",
+        "init": 0,
+        "description": "Horizontal fractional accumulator in 1/256 pixel ($D2).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00D2"
+      },
+      {
+        "id": "player.world_x",
+        "type": "u16",
+        "init": 160,
+        "description": "Player horizontal world position / camera-follow anchor ($9C low, $9D high).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$009C",
+        "ram_address_high": "$009D"
+      },
+      {
+        "id": "player.world_x_prev",
+        "type": "u16",
+        "init": 160,
+        "description": "Previous-frame player world X ($9E low, $9F high).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$009E",
+        "ram_address_high": "$009F"
+      },
+      {
+        "id": "player.screen_x",
+        "type": "u8",
+        "init": 128,
+        "description": "Player screen X pixel ($A2).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00A2"
+      },
+      {
+        "id": "player.screen_y",
+        "type": "u8",
+        "init": 176,
+        "description": "Player screen Y pixel ($A3).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00A3"
+      },
+      {
+        "id": "player.screen_x_prev",
+        "type": "u8",
+        "init": 128,
+        "description": "Previous screen X scratch ($A4).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00A4"
+      },
+      {
+        "id": "player.screen_y_prev",
+        "type": "u8",
+        "init": 176,
+        "description": "Previous screen Y ($A0).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00A0"
+      },
+      {
+        "id": "player.anim_state",
+        "type": "u8",
+        "init": 0,
+        "description": "Player animation/action state ($A5).",
+        "evidence": [
+          "disasm:fixed:$D0C8-$D12E",
+          "fixed:$D151"
+        ],
+        "ram_address": "$00A5"
+      },
+      {
+        "id": "player.anim_desired",
+        "type": "u8",
+        "init": 0,
+        "description": "Last requested animation/action state ($A6).",
+        "evidence": [
+          "disasm:fixed:$D0C8-$D12E"
+        ],
+        "ram_address": "$00A6"
+      },
+      {
+        "id": "player.anim_index",
+        "type": "u8",
+        "init": 0,
+        "description": "Current index into the animation state script ($A9).",
+        "evidence": [
+          "disasm:fixed:$D12E",
+          "fixed:$D151"
+        ],
+        "ram_address": "$00A9"
+      },
+      {
+        "id": "player.anim_tile",
+        "type": "u8",
+        "init": 0,
+        "description": "Metasprite frame selector selected by animation byte & 0x3F ($A1).",
+        "evidence": [
+          "disasm:fixed:$D12E",
+          "fixed:$E383"
+        ],
+        "ram_address": "$00A1"
+      },
+      {
+        "id": "player.anim_flip",
+        "type": "u8",
+        "init": 0,
+        "description": "Render horizontal-flip semantic flag: bit6 of animation byte shifted left 1 (0 or 0x80). Original scratch $BA is consumed/cleared by the renderer.",
+        "evidence": [
+          "disasm:fixed:$D12E",
+          "disasm:fixed:$D02C"
+        ],
+        "ram_mapping": "no direct RAM mapping; original $00BA is render scratch and ends at 0 after D02C ASL $BA"
+      },
+      {
+        "id": "player.mode",
+        "type": "u8",
+        "init": 0,
+        "description": "Gameplay mode ($AA); 0 is normal. Non-zero mode paths are outside the slice.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00AA"
+      },
+      {
+        "id": "player.submode",
+        "type": "u8",
+        "init": 0,
+        "description": "Movement sub-mode ($AE); 0 is normal walking/jumping.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00AE"
+      },
+      {
+        "id": "player.vel_y",
+        "type": "u8",
+        "init": 15,
+        "description": "Vertical velocity accumulator ($AB): signed byte, displacement = vel_y >> 2 (arithmetic).",
+        "evidence": [
+          "disasm:bank0:$82E7-$8338",
+          "bank0:$8598"
+        ],
+        "ram_address": "$00AB"
+      },
+      {
+        "id": "player.grounded",
+        "type": "u8",
+        "init": 1,
+        "description": "Grounded flag ($AC): 1 when standing on solid tile.",
+        "evidence": [
+          "disasm:bank0:$8338-$835C"
+        ],
+        "ram_address": "$00AC"
+      },
+      {
+        "id": "player.air_frames",
+        "type": "u8",
+        "init": 0,
+        "description": "Air-time counter ($AD).",
+        "evidence": [
+          "disasm:bank0:$82F3-$8335"
+        ],
+        "ram_address": "$00AD"
+      },
+      {
+        "id": "player.lock",
+        "type": "u8",
+        "init": 0,
+        "description": "Exit-trigger rearm/lock scratch ($AF); 0 in the slice.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00AF"
+      },
+      {
+        "id": "player.b5",
+        "type": "u8",
+        "init": 0,
+        "description": "Animation/HUD scratch ($B5); 0 in the slice.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ram_address": "$00B5"
+      },
+      {
+        "id": "scroll.pending",
+        "type": "u8",
+        "init": 0,
+        "description": "Pending fine scroll delta in pixels, signed byte ($5B).",
+        "evidence": [
+          "disasm:bank0:$8726-$874E",
+          "fixed:$C9C4"
+        ],
+        "ram_address": "$005B"
+      },
+      {
+        "id": "scroll.ring_col",
+        "type": "u8",
+        "init": 32,
+        "description": "Nametable ring column ($4F).",
+        "evidence": [
+          "disasm:fixed:$C9C4-$CB59"
+        ],
+        "ram_address": "$004F"
+      },
+      {
+        "id": "scroll.map_col",
+        "type": "u8",
+        "init": 9,
+        "description": "Room map column at ring position ($4E).",
+        "evidence": [
+          "disasm:fixed:$C9C4-$CB59"
+        ],
+        "ram_address": "$004E"
+      },
+      {
+        "id": "scroll.fine",
+        "type": "u8",
+        "init": 0,
+        "description": "Fine scroll countdown/position byte ($11).",
+        "evidence": [
+          "disasm:fixed:$C9C4-$CB59"
+        ],
+        "ram_address": "$0011"
+      },
+      {
+        "id": "scroll.boundary",
+        "type": "u8",
+        "init": 0,
+        "description": "Scroll boundary clamp status ($03B4): 0 none, 1 right, 2 left.",
+        "evidence": [
+          "disasm:fixed:$C9C4"
+        ],
+        "ram_address": "$03B4"
+      },
+      {
+        "id": "scroll.left_x",
+        "type": "u8",
+        "init": 32,
+        "description": "Left edge of the visible playfield in world X, low byte ($03BB).",
+        "evidence": [
+          "disasm:bank0:$865F-$8694"
+        ],
+        "ram_address": "$03BB"
+      },
+      {
+        "id": "scroll.left_x_hi",
+        "type": "u8",
+        "init": 0,
+        "description": "Left edge world X, high byte ($03BC); 0 for room 0.",
+        "evidence": [
+          "disasm:bank0:$865F-$8694"
+        ],
+        "ram_address": "$03BC"
+      },
+      {
+        "id": "room.width_blocks",
+        "type": "u8",
+        "init": 15,
+        "description": "Room width in 4-tile map blocks ($4B); room 0 = 15.",
+        "evidence": [
+          "bank1:room0 header"
+        ],
+        "ram_address": "$004B"
+      },
+      {
+        "id": "script.flag_word",
+        "type": "u8",
+        "init": 255,
+        "description": "Room-script object presence bitfield word 0 ($0774): bit0 handler 2 object (X $50), bit1 handler 3 object (X $164).",
+        "evidence": [
+          "disasm:bank0:$882D-$8887",
+          "disasm:bank1:$9167/$917A"
+        ],
+        "ram_address": "$0774"
+      },
+      {
+        "id": "pickup.pending",
+        "type": "u8",
+        "init": 0,
+        "description": "Pending grounded-state change flag set by scripted object overlap ($03D3).",
+        "evidence": [
+          "disasm:bank1:$93C2-$93C4",
+          "fixed:$D0FA-$D119"
+        ],
+        "ram_address": "$03D3"
+      },
+      {
+        "id": "fall.counter",
+        "type": "u8",
+        "init": 0,
+        "description": "Long-fall counter ($03CC); remains 0 in the slice.",
+        "evidence": [
+          "disasm:bank0:$831E-$8335"
+        ],
+        "ram_address": "$03CC"
+      },
+      {
+        "id": "score",
+        "type": "u16",
+        "init": 0,
+        "description": "Semantic decimal score 0..9999; original stores four BCD-like digit tile bytes $D4+digit at $03E2-$03E5 via $D3F4.",
+        "evidence": [
+          "disasm:fixed:$D3F4-$D412",
+          "validation:score tile bytes in ref-explore-06"
+        ],
+        "ram_mapping": "original $03E2-$03E5 tiles = 0xD4 + decimal digit (most significant first); $03DF-$03E1 VRAM command header A7 65 04"
+      },
+      {
+        "id": "last_sfx_id",
+        "type": "u8",
+        "init": 0,
+        "description": "Last requested SFX id written by $F98D ($03D5).",
+        "evidence": [
+          "disasm:fixed:$F98D-$F9AD"
+        ],
+        "ram_address": "$03D5"
+      },
+      {
+        "id": "meter.value",
+        "type": "u8",
+        "init": 0,
+        "description": "Meter/energy target value ($F3).",
+        "evidence": [
+          "disasm:fixed:$F328-$F373"
+        ],
+        "ram_address": "$00F3"
+      },
+      {
+        "id": "meter.display",
+        "type": "u8",
+        "init": 0,
+        "description": "Meter display value stepping toward value ($F4).",
+        "evidence": [
+          "disasm:fixed:$F374-$F3AB"
+        ],
+        "ram_address": "$00F4"
+      },
+      {
+        "id": "meter.timer",
+        "type": "u8",
+        "init": 0,
+        "description": "Meter hold timer ($F5) set by $F328 and decremented by $F374.",
+        "evidence": [
+          "disasm:fixed:$F328-$F3AB"
+        ],
+        "ram_address": "$00F5"
+      },
+      {
+        "id": "tmp.a",
+        "type": "u8",
+        "init": 0,
+        "description": "Ephemeral behavior scratch.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.b",
+        "type": "u8",
+        "init": 0,
+        "description": "Ephemeral behavior scratch.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.c",
+        "type": "u8",
+        "init": 0,
+        "description": "Ephemeral behavior scratch.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.byte",
+        "type": "u8",
+        "init": 0,
+        "description": "Animation script byte scratch.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.arg_state",
+        "type": "u8",
+        "init": 0,
+        "description": "Requested animation state argument variable (D0C8/D0DA convention).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.solid",
+        "type": "u8",
+        "init": 0,
+        "description": "Collision query result scratch.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.solid2",
+        "type": "u8",
+        "init": 0,
+        "description": "Second collision query result scratch.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.dir",
+        "type": "u8",
+        "init": 0,
+        "description": "Computed movement direction (0 none, 1 left, 2 right).",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.step",
+        "type": "u8",
+        "init": 0,
+        "description": "Integer pixel step.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.speed",
+        "type": "u8",
+        "init": 0,
+        "description": "Looked-up fractional speed.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.cond",
+        "type": "u8",
+        "init": 0,
+        "description": "Boolean scratch.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.w",
+        "type": "u16",
+        "init": 0,
+        "description": "16-bit arithmetic scratch.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.d",
+        "type": "u16",
+        "init": 0,
+        "description": "16-bit arithmetic scratch.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "validation:natural capture ref-explore-06"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "hud.life_icons",
+        "type": "u8",
+        "init": 2,
+        "description": "Number of HUD life icons drawn in the static HUD overlay (2 in both verified rooms). Phase 9 correction: $0582 is NOT the live HUD life value; it is part of the bank-0 B8C5 decorative animation/timer state and changes 2->3 at frame 1252 while captured HUD tiles stay two $D3 icons. Not RAM-mapped.",
+        "evidence": [
+          "validation:captured HUD row3 cols 23-24 unchanged across frames 899,1251,1252,1590",
+          "phase8:HUD overlay retained; $0582 mapping corrected under U12"
+        ]
+      },
+      {
+        "id": "dialog.active",
+        "type": "u8",
+        "init": 0,
+        "description": "Dialog/message active guard ($BF); B action is ignored while nonzero. Stays 0 in this scenario.",
+        "evidence": [
+          "bank0:$8AEA-$8AEC"
+        ],
+        "ram_address": "$00BF"
+      },
+      {
+        "id": "scene.room_id",
+        "type": "u8",
+        "init": 0,
+        "description": "Current room/scene identifier ($93). Selects the active IR scene for collision, rendering, transitions and load.",
+        "evidence": [
+          "bank0:$83E9/$A59B",
+          "bank0:$C500-$C505"
+        ],
+        "ram_address": "$0093"
+      },
+      {
+        "id": "scene.loading",
+        "type": "u8",
+        "init": 0,
+        "description": "Semantic loader-active flag. Set on transition commit; while nonzero the tick executes only scene_load_step (original main loop blocked inside A54D->83F2->C500). No direct RAM byte.",
+        "evidence": [
+          "disasm:bank0:$A54D-$A5C5",
+          "disasm:bank0:$83F2-$852C",
+          "validation:frames 1572-1585"
+        ]
+      },
+      {
+        "id": "scene.load_ticks_left",
+        "type": "u8",
+        "init": 0,
+        "description": "Remaining ticks of the multi-tick ordinary room-change load (14 for Room 0x0E). No direct RAM byte.",
+        "evidence": [
+          "validation:probe capture frames 1572-1585"
+        ]
+      },
+      {
+        "id": "scene.room_ready",
+        "type": "u8",
+        "init": 0,
+        "description": "Room-script/load-ready flag ($074B): cleared at transition, set at load completion (frame 1585).",
+        "evidence": [
+          "bank0:$A5BE-$A5C1",
+          "validation:frame 1585"
+        ],
+        "ram_address": "$074B"
+      },
+      {
+        "id": "room.start_coord_lo",
+        "type": "u8",
+        "init": 0,
+        "description": "Header start_coord low byte ($91), loaded by C500 from header[1].",
+        "evidence": [
+          "bank0:$C527-$C52A"
+        ],
+        "ram_address": "$0091"
+      },
+      {
+        "id": "room.start_coord_hi",
+        "type": "u8",
+        "init": 0,
+        "description": "Header start_coord high byte ($92), loaded by C500 from header[2].",
+        "evidence": [
+          "bank0:$C52B-$C52F"
+        ],
+        "ram_address": "$0092"
+      },
+      {
+        "id": "loader.spawn_adjust_flag",
+        "type": "u8",
+        "init": 0,
+        "description": "Transition spawn-adjust flag ($03C6): set by A54D so C500 keeps absolute spawn world X; cleared by C500 header load.",
+        "evidence": [
+          "bank0:$A5AA-$A5AD",
+          "bank0:$C530-$C54F"
+        ],
+        "ram_address": "$03C6"
+      },
+      {
+        "id": "room.script_start_index",
+        "type": "u8",
+        "init": 0,
+        "description": "T02 dispatch scan start index ($03D1) for current room; 0 for Room 0, 54 for Room 0x0E.",
+        "evidence": [
+          "bank0:$F883/$868F dispatch scan",
+          "validation:frame 1572"
+        ],
+        "ram_address": "$03D1"
+      },
+      {
+        "id": "room.script_end_index",
+        "type": "u8",
+        "init": 2,
+        "description": "T02 dispatch scan end index ($03D2) after current room entries; 2 for Room 0, 63 for Room 0x0E.",
+        "evidence": [
+          "bank0:$F883/$868F dispatch scan",
+          "validation:frame 899/1572"
+        ],
+        "ram_address": "$03D2"
+      },
+      {
+        "id": "progress.visited_flag0",
+        "type": "u8",
+        "init": 0,
+        "description": "First visited/transition-armed flag ($073D bit-array byte 0). Set when the key is used at the Room 0 door.",
+        "evidence": [
+          "bank0:$8CC1",
+          "bank0:$A56B-$A573"
+        ],
+        "ram_address": "$073D"
+      },
+      {
+        "id": "progress.room0e_visit_bonus_paid",
+        "type": "u8",
+        "init": 0,
+        "description": "Semantic first-visit reward flag for Room 0x0E. Original F8E6 uses visited-room bitmask at $0712 / $C200 room-group table; bit semantics summarized as this scene flag for the verified path.",
+        "evidence": [
+          "fixed:$F8E6-$F908",
+          "validation:score +10 at frame 1571"
+        ]
+      },
+      {
+        "id": "saved.player_world_x_lo",
+        "type": "u8",
+        "init": 160,
+        "description": "Post-load saved player world X low ($03BF), copied at C500 completion.",
+        "evidence": [
+          "bank0:$84EF-$84F3"
+        ],
+        "ram_address": "$03BF"
+      },
+      {
+        "id": "saved.player_world_x_hi",
+        "type": "u8",
+        "init": 0,
+        "description": "Post-load saved player world X high ($03C0).",
+        "evidence": [
+          "bank0:$84F4-$84F8"
+        ],
+        "ram_address": "$03C0"
+      },
+      {
+        "id": "saved.player_screen_y",
+        "type": "u8",
+        "init": 176,
+        "description": "Post-load saved player screen Y ($03C1).",
+        "evidence": [
+          "bank0:$84F9-$84FD"
+        ],
+        "ram_address": "$03C1"
+      },
+      {
+        "id": "queue.timer0",
+        "type": "u8",
+        "init": 0,
+        "description": "Inventory/action queue slot 0 timer ($95).",
+        "evidence": [
+          "bank0:$8AA4-$8AE2",
+          "bank0:$F2B0-$F2CC"
+        ],
+        "ram_address": "$0095"
+      },
+      {
+        "id": "queue.timer1",
+        "type": "u8",
+        "init": 0,
+        "description": "Inventory/action queue slot 1 timer ($96).",
+        "evidence": [
+          "bank0:$8AA4-$8AE2"
+        ],
+        "ram_address": "$0096"
+      },
+      {
+        "id": "queue.timer2",
+        "type": "u8",
+        "init": 0,
+        "description": "Inventory/action queue slot 2 timer ($97).",
+        "evidence": [
+          "bank0:$8AA4-$8AE2"
+        ],
+        "ram_address": "$0097"
+      },
+      {
+        "id": "queue.timer3",
+        "type": "u8",
+        "init": 0,
+        "description": "Inventory/action queue slot 3 timer ($98).",
+        "evidence": [
+          "bank0:$8AA4-$8AE2"
+        ],
+        "ram_address": "$0098"
+      },
+      {
+        "id": "queue.f2",
+        "type": "u8",
+        "init": 0,
+        "description": "Queue-busy aggregate ($F2 = timer0|timer1|timer2), gates B action and door use.",
+        "evidence": [
+          "bank0:$8ADC-$8AE2"
+        ],
+        "ram_address": "$00F2"
+      },
+      {
+        "id": "queue.guard",
+        "type": "u8",
+        "init": 255,
+        "description": "Queue shift guard byte ($059A), statically initialized to $FF by EEC0; prevents the slot-2 shift from restarting timer3.",
+        "evidence": [
+          "fixed:$EEC0-$EEC6",
+          "validation:frames 1499-1500"
+        ],
+        "ram_address": "$059A"
+      },
+      {
+        "id": "queue.a0",
+        "type": "u8",
+        "init": 0,
+        "description": "Inventory queue slot 0 object index ($0592).",
+        "evidence": [
+          "bank0:$8ABC-$8AD7",
+          "bank0:$F2BC"
+        ],
+        "ram_address": "$0592"
+      },
+      {
+        "id": "queue.a1",
+        "type": "u8",
+        "init": 1,
+        "description": "Inventory queue slot 1 object index ($0593), initialized by 888D.",
+        "evidence": [
+          "bank0:$88B6-$88D5"
+        ],
+        "ram_address": "$0593"
+      },
+      {
+        "id": "queue.a2",
+        "type": "u8",
+        "init": 2,
+        "description": "Inventory queue slot 2 object index ($0594).",
+        "evidence": [
+          "bank0:$88B6-$88D5"
+        ],
+        "ram_address": "$0594"
+      },
+      {
+        "id": "queue.a3",
+        "type": "u8",
+        "init": 3,
+        "description": "Inventory queue slot 3 object index ($0595).",
+        "evidence": [
+          "bank0:$88B6-$88D5"
+        ],
+        "ram_address": "$0595"
+      },
+      {
+        "id": "queue.b0",
+        "type": "u8",
+        "init": 0,
+        "description": "Inventory queue slot 0 T13 record index ($0596).",
+        "evidence": [
+          "bank0:$F2BF-$F2C1"
+        ],
+        "ram_address": "$0596"
+      },
+      {
+        "id": "queue.b1",
+        "type": "u8",
+        "init": 0,
+        "description": "Inventory queue slot 1 T13 record index ($0597).",
+        "evidence": [
+          "bank0:$8ABC-$8AD7"
+        ],
+        "ram_address": "$0597"
+      },
+      {
+        "id": "queue.b2",
+        "type": "u8",
+        "init": 0,
+        "description": "Inventory queue slot 2 T13 record index ($0598).",
+        "evidence": [
+          "bank0:$8ABC-$8AD7"
+        ],
+        "ram_address": "$0598"
+      },
+      {
+        "id": "queue.b3",
+        "type": "u8",
+        "init": 0,
+        "description": "Inventory queue slot 3 T13 record index ($0599); holds key record 9 during door use.",
+        "evidence": [
+          "bank0:$8ABC-$8AD7",
+          "bank0:$A199-$A1A8"
+        ],
+        "ram_address": "$0599"
+      },
+      {
+        "id": "object.room0.key_active",
+        "type": "u8",
+        "init": 1,
+        "description": "Semantic presence flag for the Room 0 T13 key (record 9 at world X 100, screen Y 40). Original presence is nonzero Y in T13 object slot $059B+5*4=$05AF-$05B3; those raw slots are later reused by Room 0x0E T13 objects, so IR keeps a dedicated semantic flag.",
+        "evidence": [
+          "phase7:t13_object_graphics.records[9]",
+          "bank0:$89CC-$8A62",
+          "validation:OAM frames 899..1231"
+        ]
+      },
+      {
+        "id": "tmp.result",
+        "type": "u8",
+        "init": 0,
+        "description": "Ephemeral operation result flag.",
+        "evidence": [
+          "tools/game_ir/build_phase9.py"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.load_step",
+        "type": "u8",
+        "init": 0,
+        "description": "Ephemeral scene-load milestone step (1-based).",
+        "evidence": [
+          "tools/game_ir/build_phase9.py"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.target_room",
+        "type": "u8",
+        "init": 0,
+        "description": "Ephemeral transition target room id.",
+        "evidence": [
+          "tools/game_ir/build_phase9.py"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.spawn_x",
+        "type": "u16",
+        "init": 0,
+        "description": "Ephemeral transition spawn world X.",
+        "evidence": [
+          "tools/game_ir/build_phase9.py"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.spawn_y",
+        "type": "u8",
+        "init": 0,
+        "description": "Ephemeral transition spawn screen Y.",
+        "evidence": [
+          "tools/game_ir/build_phase9.py"
+        ],
+        "ephemeral": true
+      },
+      {
+        "id": "tmp.transition_index",
+        "type": "u8",
+        "init": 0,
+        "description": "Ephemeral matched transition record index.",
+        "evidence": [
+          "tools/game_ir/build_phase9.py"
+        ],
+        "ephemeral": true
+      }
+    ]
+  },
+  "resources": {
+    "files": [
+      {
+        "id": "chr.room0",
+        "type": "chr_ram_image",
+        "path": "assets/graphics/chr_room0.bin",
+        "format": "nes_2bpp_chr_2_pattern_tables",
+        "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+        "byte_length": 8192,
+        "evidence": [
+          "phase7:chr_ram_reconstruction.room0_regression.bin",
+          "tools/game_ir/extract_assets.py"
+        ]
+      },
+      {
+        "id": "chr.room0e",
+        "type": "chr_ram_image",
+        "path": "assets/graphics/chr_room0e.bin",
+        "format": "nes_2bpp_chr_2_pattern_tables",
+        "sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+        "byte_length": 8192,
+        "evidence": [
+          "phase7:chr_ram_reconstruction.room_0E.bin",
+          "tools/game_ir/extract_phase9_assets.py"
+        ],
+        "notes": "Phase-7 static ordinary room_change reconstruction from Room 0; equal to captured CHR at frames 1590-1700."
+      }
+    ],
+    "palettes": [
+      {
+        "id": "palette.room0_bg",
+        "path": "assets/palettes/bg_room0.json",
+        "format": "json_nes_color_indices",
+        "role": "background",
+        "evidence": [
+          "bank1:$B983-$B9A9",
+          "fixed:$BDD6-$BE6D"
+        ]
+      },
+      {
+        "id": "palette.room0_sprites",
+        "path": "assets/palettes/sprite_room0.json",
+        "format": "json_nes_color_indices",
+        "role": "sprites",
+        "evidence": [
+          "bank1:$B980-$B982",
+          "fixed:$C19F/$C1D0"
+        ]
+      },
+      {
+        "id": "presentation.nes_rgb_fceux",
+        "path": "assets/palettes/nes_rgb_fceux.json",
+        "format": "json_64x3_rgb",
+        "role": "presentation_rgb",
+        "evidence": [
+          "tools/fceux/palettes/FCEUX.pal"
+        ]
+      },
+      {
+        "id": "palette.room0e_bg",
+        "path": "assets/palettes/bg_room0e.json",
+        "format": "json_nes_color_indices",
+        "role": "background",
+        "evidence": [
+          "bank1:$B9C4-$B9FA",
+          "bank1:$BDD6-$BE6D"
+        ]
+      },
+      {
+        "id": "palette.room0e_sprites",
+        "path": "assets/palettes/sprite_room0e.json",
+        "format": "json_nes_color_indices",
+        "role": "sprites",
+        "evidence": [
+          "fixed:$C1D2-$C1E1",
+          "fixed:$C19F-$C1D0"
+        ]
+      }
+    ],
+    "tilemaps": [
+      {
+        "id": "tilemap.room0",
+        "kind": "background",
+        "width_tiles": 60,
+        "height_tiles": 24,
+        "tiles_path": "assets/tilemaps/room0_tiles.bin",
+        "tiles_format": "u8_tile_ids_row_major",
+        "attributes_path": "assets/tilemaps/room0_attributes.bin",
+        "attributes_format": "u8_attribute_bytes",
+        "collision_path": "assets/tilemaps/room0_collision.bin",
+        "collision_format": "u8_solid_flags_row_major",
+        "tileset_ref": "chr.room0",
+        "pattern_table": 1,
+        "palette_ref": "palette.room0_bg",
+        "evidence": [
+          "phase7:room_descriptor_inventory.json#room_maps[room_id=0]",
+          "bank2:$8001",
+          "bank5:$8001 descriptors"
+        ],
+        "notes": "Room-0 60x24 background tilemap; collision tilemap decoded from the same descriptors + bank1 aux table $B9AA per $DF48."
+      },
+      {
+        "id": "tilemap.hud",
+        "kind": "hud",
+        "width_tiles": 32,
+        "height_tiles": 4,
+        "tiles_path": "assets/tilemaps/hud_tiles.bin",
+        "tiles_format": "u8_tile_ids_row_major",
+        "attributes_path": "assets/tilemaps/hud_attributes.bin",
+        "attributes_format": "u8_attribute_bytes",
+        "tileset_ref": "chr.room0",
+        "pattern_table": 1,
+        "palette_ref": "palette.room0_bg",
+        "evidence": [
+          "fixed:$D24F-$D2AE HUD tile data",
+          "fixed:$D2D3-$D2DA HUD attributes",
+          "fixed:$C6AC row marker"
+        ],
+        "notes": "4 HUD rows (24..27) at y=192..223; score digit cells row 3 cols 5..8 are overlaid from semantic score at runtime."
+      },
+      {
+        "id": "tilemap.room0e",
+        "kind": "background",
+        "width_tiles": 312,
+        "height_tiles": 24,
+        "tiles_path": "assets/tilemaps/room0e_tiles.bin",
+        "tiles_format": "u8_tile_ids_row_major",
+        "attributes_path": "assets/tilemaps/room0e_attributes.bin",
+        "attributes_format": "u8_attribute_bytes",
+        "collision_path": "assets/tilemaps/room0e_collision.bin",
+        "collision_format": "u8_solid_flags_row_major",
+        "tileset_ref": "chr.room0e",
+        "pattern_table": 1,
+        "palette_ref": "palette.room0e_bg",
+        "evidence": [
+          "phase7:room_descriptor_inventory.json#room_maps[room_id=14]",
+          "bank2:$89C1",
+          "bank5:$86A5 descriptors",
+          "bank1:$BA18 aux"
+        ],
+        "notes": "Room 0x0E 312x24 background + collision decoded generically from descriptors; verified visible 32x24 tiles at frames 1590/1700 using ring offset $4F&31=2."
+      }
+    ],
+    "sprite_tables": [
+      {
+        "id": "sprites.player_metasprites",
+        "path": "assets/sprites/player_metasprites.json",
+        "format": "expanded_metasprite_parts",
+        "evidence": [
+          "fixed:$E383 table",
+          "fixed:$D522-$D63A engine"
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "id": "animations.player",
+        "path": "assets/sprites/animations.json",
+        "format": "animation_state_scripts",
+        "step_interval": 4,
+        "evidence": [
+          "fixed:$D151-$D18F",
+          "fixed:$D191-$D24x",
+          "fixed:$D12E-$D150"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "table.move_speed",
+        "path": "assets/metadata/move_speed_table.json",
+        "format": "json_object_with_values_array",
+        "element_type": "u8",
+        "length": 49,
+        "evidence": [
+          "bank0:$86F5-$8725"
+        ]
+      }
+    ],
+    "decor": [
+      {
+        "id": "decor.room0",
+        "path": "assets/metadata/room0_decor.json",
+        "format": "json_decor_sprites",
+        "evidence": [
+          "phase7:t13_object_graphics.records[9]",
+          "bank3:$8613",
+          "validation:OAM $84-$90"
+        ]
+      }
+    ],
+    "audio": [
+      {
+        "id": "audio.sfx_9",
+        "kind": "sfx",
+        "path": "assets/audio/sfx_9.json",
+        "format": "json_sfx_descriptor",
+        "evidence": [
+          "fixed:$F98D/$F9AE",
+          "bank8:$9C32",
+          "fixed:$FF12"
+        ]
+      },
+      {
+        "id": "audio.music_song_11",
+        "kind": "music",
+        "path": "assets/audio/music_song_11.json",
+        "format": "json_music_descriptor",
+        "evidence": [
+          "bank0:$899A[0]=$0B",
+          "fixed:$EFF0"
+        ]
+      },
+      {
+        "id": "audio.sfx_12",
+        "kind": "sfx",
+        "path": "assets/audio/sfx_12.json",
+        "format": "json_sfx_descriptor",
+        "evidence": [
+          "fixed:$F98D-$F9AD",
+          "fixed:$F9AE[12]",
+          "bank0:$8A5D",
+          "bank0:$8BC6"
+        ]
+      },
+      {
+        "id": "audio.sfx_15",
+        "kind": "sfx",
+        "path": "assets/audio/sfx_15.json",
+        "format": "json_sfx_descriptor",
+        "evidence": [
+          "fixed:$F98D-$F9AD",
+          "fixed:$F9AE[15]",
+          "bank0:$A5B1"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "room_0",
+      "name": "Dizzy's house (starting room)",
+      "width_tiles": 60,
+      "height_tiles": 24,
+      "background_tilemap_ref": "tilemap.room0",
+      "collision_map_ref": "tilemap.room0",
+      "camera": {
+        "mode": "horizontal_follow",
+        "viewport_width": 256,
+        "viewport_height": 192,
+        "follow_center_x": 128,
+        "initial_left_x": 32,
+        "max_left_x": 224,
+        "bounds_note": "initial left edge 32 = world_x(160) - screen_x(128); right limit = 480-256 = 224; left clamp at 0 implemented by scroll_stream."
+      },
+      "room_scripts": [
+        {
+          "entry_index": 0,
+          "handler_index": 2,
+          "handler_cpu": "$9365",
+          "parameter": 11,
+          "table_cpu": "$8BA0",
+          "table_entry_index": 11,
+          "world_x": 80,
+          "object_y": 134,
+          "draw_y_offset": -8,
+          "overlap_y_a": 150,
+          "overlap_y_extent": 10,
+          "overlap_x_center": 88,
+          "overlap_x_extent": 12,
+          "flag_word_var": "script.flag_word",
+          "flag_bit": 0,
+          "flag_mask": 1,
+          "tile_base": 207,
+          "sprite_attr": 1,
+          "pattern_table": 0,
+          "trigger_pending_var": "pickup.pending",
+          "evidence": [
+            "bank1:$8BA0+11*3=$8BC1",
+            "bank1:$9365-$93C9",
+            "fixed:$F84C",
+            "phase7:room_descriptor_inventory.json#t02_script_table"
+          ]
+        },
+        {
+          "entry_index": 1,
+          "handler_index": 3,
+          "handler_cpu": "$93CA",
+          "parameter": 11,
+          "table_cpu": "$8C18",
+          "table_entry_index": 11,
+          "world_x": 356,
+          "object_y": 46,
+          "draw_y_offset": -8,
+          "overlap_y_a": 62,
+          "overlap_y_extent": 10,
+          "overlap_x_center": 364,
+          "overlap_x_extent": 12,
+          "flag_word_var": "script.flag_word",
+          "flag_bit": 1,
+          "flag_mask": 2,
+          "tile_base": 211,
+          "sprite_attr": 1,
+          "pattern_table": 0,
+          "trigger_pending_var": "pickup.pending",
+          "evidence": [
+            "bank1:$8C18+11*3=$8C39",
+            "bank1:$93CA-$942E",
+            "fixed:$F84C",
+            "phase7:room_descriptor_inventory.json#t02_script_table"
+          ]
+        }
+      ],
+      "out_of_scope": [
+        "Room 0 low-screen exit ($7A special room) is not naturally reachable; not modeled",
+        "Room-0 script object handler 3 high object remains unreachable in this scenario",
+        "T13/decorative ambient animation state B8C5 (including $0581-$0589/$0582) is presentation-only and not state-mapped"
+      ],
+      "room_id": 0,
+      "sprite_palette_ref": "palette.room0_sprites",
+      "world_objects": [
+        {
+          "id": "room0.key",
+          "kind": "t13_object",
+          "record_index": 9,
+          "object_index": 4,
+          "world_x": 100,
+          "screen_y": 40,
+          "source_tiles_cpu": "$8613",
+          "source_tiles_bank": 3,
+          "rendering": {
+            "tiles": {
+              "top_left": 231,
+              "top_right": 232,
+              "bottom_left": 233,
+              "bottom_right": 234
+            },
+            "attr": 0,
+            "pattern_table": 0,
+            "palette_ref": "palette.room0_sprites"
+          },
+          "interaction": {
+            "kind": "collectible",
+            "active_var": "object.room0.key_active",
+            "pickup_sfx_id": 12,
+            "pickup_sfx_resource": "audio.sfx_12"
+          },
+          "evidence": [
+            "phase7:room_descriptor_inventory.json#t13_object_graphics.records[9]",
+            "bank0:$888D-$8965 T13 object slot setup",
+            "bank0:$89CC-$8A62 object overlap interaction",
+            "bank0:$8B22/$F2B0 key pickup path",
+            "validation:frame 1231 OAM shows key on pickup tick, absent next tick"
+          ]
+        }
+      ],
+      "scene_transitions": [
+        {
+          "id": "room0_to_room0e",
+          "transition_index": 0,
+          "record_cpu": "$A5E1",
+          "source_room": 0,
+          "trigger_x": 430,
+          "trigger_y": 170,
+          "trigger_x_half_extent": 9,
+          "trigger_y_extent": 26,
+          "visited_flag_index": 0,
+          "visited_flag_var": "progress.visited_flag0",
+          "target_scene": "room_0e",
+          "target_room": 14,
+          "spawn_world_x": 720,
+          "spawn_screen_y": 184,
+          "first_visit_flag_var": "progress.room0e_visit_bonus_paid",
+          "first_visit_score": 10,
+          "sfx_id": 15,
+          "sfx_resource": "audio.sfx_15",
+          "evidence": [
+            "phase7:room_descriptor_inventory.json#scripted_transitions[0]",
+            "bank0:$A54D-$A5C5",
+            "bank0:$A56B-$A573 visited flag",
+            "fixed:$F81A-$F84B overlap helper",
+            "fixed:$F8E6-$F908 first-visit reward",
+            "validation:natural key/door capture transition frame 1571"
+          ]
+        }
+      ],
+      "item_use_rules": [
+        {
+          "id": "room0.key_opens_door",
+          "source_room": 0,
+          "required_record_index": 9,
+          "inventory_record_var": "queue.b3",
+          "transition_id": "room0_to_room0e",
+          "visited_flag_var": "progress.visited_flag0",
+          "visited_flag_value": 1,
+          "timers_vars": [
+            "queue.timer0",
+            "queue.timer1",
+            "queue.timer2",
+            "queue.timer3"
+          ],
+          "f2_var": "queue.f2",
+          "clear_queue_vars": [
+            "queue.a0",
+            "queue.b0"
+          ],
+          "score_var": "score",
+          "score_add": 2,
+          "score_digits": 4,
+          "last_sfx_var": "last_sfx_id",
+          "sfx_id": 12,
+          "sfx_resource": "audio.sfx_12",
+          "tail_spawns": [
+            13,
+            4,
+            44,
+            13,
+            5,
+            52
+          ],
+          "evidence": [
+            "bank0:$8B0E-$8B1F item-use dispatch",
+            "bank0:$8BC0-$8C2C key-use object handler entry",
+            "bank0:$8C80-$8CF1 flag set + two $9754 spawns + score +2",
+            "fixed:$9754-$976B deferred event record",
+            "validation:natural key/door capture frames 1475-1571"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room_0e",
+      "room_id": 14,
+      "name": "Room 0x0E (house exit room)",
+      "width_tiles": 312,
+      "height_tiles": 24,
+      "background_tilemap_ref": "tilemap.room0e",
+      "collision_map_ref": "tilemap.room0e",
+      "sprite_palette_ref": "palette.room0e_sprites",
+      "camera": {
+        "mode": "horizontal_follow",
+        "viewport_width": 256,
+        "viewport_height": 192,
+        "follow_center_x": 128,
+        "initial_left_x": 592,
+        "max_left_x": 2240,
+        "bounds_note": "Spawn world_x=720, screen_y=184; C500 scroll init yields left edge 592 (screen_x 128), map_col 26, ring_col 52, fine 16; max_left_x = 312*8-256 = 2240."
+      },
+      "room_scripts": [],
+      "unmodeled_room_scripts": [
+        {
+          "entry_index": 54,
+          "handler_index": 0,
+          "handler_cpu": "bank1 handler table index 0",
+          "parameter": 25,
+          "evidence": [
+            "phase7:t02_script_table.entries[room_id=14]",
+            "bank1:$8650-$86CD"
+          ]
+        },
+        {
+          "entry_index": 55,
+          "handler_index": 0,
+          "handler_cpu": "bank1 handler table index 0",
+          "parameter": 26,
+          "evidence": [
+            "phase7:t02_script_table.entries[room_id=14]",
+            "bank1:$8650-$86CD"
+          ]
+        },
+        {
+          "entry_index": 56,
+          "handler_index": 0,
+          "handler_cpu": "bank1 handler table index 0",
+          "parameter": 27,
+          "evidence": [
+            "phase7:t02_script_table.entries[room_id=14]",
+            "bank1:$8650-$86CD"
+          ]
+        },
+        {
+          "entry_index": 57,
+          "handler_index": 0,
+          "handler_cpu": "bank1 handler table index 0",
+          "parameter": 28,
+          "evidence": [
+            "phase7:t02_script_table.entries[room_id=14]",
+            "bank1:$8650-$86CD"
+          ]
+        },
+        {
+          "entry_index": 58,
+          "handler_index": 0,
+          "handler_cpu": "bank1 handler table index 0",
+          "parameter": 29,
+          "evidence": [
+            "phase7:t02_script_table.entries[room_id=14]",
+            "bank1:$8650-$86CD"
+          ]
+        },
+        {
+          "entry_index": 59,
+          "handler_index": 2,
+          "handler_cpu": "bank1 handler table index 2",
+          "parameter": 8,
+          "evidence": [
+            "phase7:t02_script_table.entries[room_id=14]",
+            "bank1:$8650-$86CD"
+          ]
+        },
+        {
+          "entry_index": 60,
+          "handler_index": 3,
+          "handler_cpu": "bank1 handler table index 3",
+          "parameter": 8,
+          "evidence": [
+            "phase7:t02_script_table.entries[room_id=14]",
+            "bank1:$8650-$86CD"
+          ]
+        },
+        {
+          "entry_index": 61,
+          "handler_index": 2,
+          "handler_cpu": "bank1 handler table index 2",
+          "parameter": 9,
+          "evidence": [
+            "phase7:t02_script_table.entries[room_id=14]",
+            "bank1:$8650-$86CD"
+          ]
+        },
+        {
+          "entry_index": 62,
+          "handler_index": 3,
+          "handler_cpu": "bank1 handler table index 3",
+          "parameter": 9,
+          "evidence": [
+            "phase7:t02_script_table.entries[room_id=14]",
+            "bank1:$8650-$86CD"
+          ]
+        }
+      ],
+      "load": {
+        "loader": "ordinary_room_change",
+        "ticks": 14,
+        "width_blocks": 78,
+        "start_coord": 32896,
+        "script_table_start_index": 54,
+        "script_table_end_index": 63,
+        "stream_columns": 32,
+        "adjust_iterations": 32,
+        "ring_init": 32,
+        "column_fine_mask": 7,
+        "left_boundary_fine_mask": 31,
+        "left_limit_map_col": 8,
+        "queue_reset_a": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "queue_reset_b": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "evidence": [
+          "fixed:$C500-$C712 ordinary room enter",
+          "bank0:$83F2/$845E/$84EC-$852C room change path",
+          "phase7:room_descriptor_inventory.json#room_headers[room_id=14]",
+          "validation:natural capture frames 1571-1586"
+        ]
+      },
+      "world_objects": [],
+      "scene_transitions": [],
+      "item_use_rules": [],
+      "out_of_scope": [
+        "Room 0x0E per-frame T02 handlers (handler 0 params 25-29; handlers 2/3 params 8-9) are unmodeled; verified only during post-entry idle when none overlaps the player",
+        "Room 0x0E five T13 objects are off-screen at spawn (world X 296/300/324/500/1320/2372/2380) and not rendered",
+        "Room 0x0E collision layer is extracted but not exercised by the verified post-transition idle window",
+        "Room 0x0E exits, special rooms and later gameplay are out of scope",
+        "CHR/background streaming during the 14-tick blocking load is applied atomically by the runtime; stable frames 1590+ are verified"
+      ]
+    }
+  ],
+  "behaviors": {
+    "tick": [
+      {
+        "op": "if",
+        "cond": {
+          "kind": "compare",
+          "left": {
+            "var": "scene.loading"
+          },
+          "op": "ne",
+          "right": {
+            "lit": 0
+          },
+          "width": 8,
+          "signed": false
+        },
+        "then": [
+          {
+            "op": "call",
+            "process": "scene_load_step"
+          }
+        ],
+        "else": [
+          {
+            "op": "sample_input",
+            "target": "input_raw"
+          },
+          {
+            "op": "add",
+            "target": "frame",
+            "value": {
+              "lit": 1
+            },
+            "width": 8
+          },
+          {
+            "op": "call",
+            "process": "meter_tick"
+          },
+          {
+            "op": "call",
+            "process": "scroll_follow"
+          },
+          {
+            "op": "call",
+            "process": "player_update"
+          },
+          {
+            "op": "call",
+            "process": "room_scripts"
+          },
+          {
+            "op": "call",
+            "process": "world_objects"
+          },
+          {
+            "op": "call",
+            "process": "inventory_and_use"
+          }
+        ]
+      }
+    ],
+    "procedures": {
+      "set_animation_state": {
+        "description": "D0DA state assignment: optional grounded pickup interception then animation script start; runs nested animation_step.",
+        "args": [
+          "tmp.arg_state"
+        ],
+        "evidence": [
+          "disasm:fixed:$D0DA-$D12B",
+          "disasm:fixed:$D0FA-$D119"
+        ],
+        "steps": [
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.mode"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "emit",
+                "event": "unresolved_behavior",
+                "values": {
+                  "code": {
+                    "lit": 1
+                  }
+                }
+              },
+              {
+                "op": "return"
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.grounded"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "pickup.pending"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "fall.counter"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "dir.request",
+                        "value": {
+                          "lit": 0
+                        }
+                      },
+                      {
+                        "op": "set",
+                        "target": "accel",
+                        "value": {
+                          "lit": 0
+                        }
+                      },
+                      {
+                        "op": "set",
+                        "target": "pickup.pending",
+                        "value": {
+                          "lit": 0
+                        }
+                      },
+                      {
+                        "op": "set",
+                        "target": "input.left",
+                        "value": {
+                          "lit": 0
+                        }
+                      },
+                      {
+                        "op": "set",
+                        "target": "input.right",
+                        "value": {
+                          "lit": 0
+                        }
+                      },
+                      {
+                        "op": "set",
+                        "target": "tmp.arg_state",
+                        "value": {
+                          "lit": 28
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "set",
+            "target": "player.anim_state",
+            "value": {
+              "var": "tmp.arg_state"
+            }
+          },
+          {
+            "op": "set",
+            "target": "player.anim_desired",
+            "value": {
+              "var": "tmp.arg_state"
+            }
+          },
+          {
+            "op": "set",
+            "target": "player.anim_index",
+            "value": {
+              "lit": 0
+            }
+          },
+          {
+            "op": "call",
+            "process": "animation_step"
+          }
+        ]
+      },
+      "animation_step": {
+        "description": "D12E animation byte reader/stepper with D12E/D0DA recursive transition semantics.",
+        "evidence": [
+          "disasm:fixed:$D12E-$D150",
+          "disasm:fixed:$D0DA-$D12E"
+        ],
+        "steps": [
+          {
+            "op": "while",
+            "cond": {
+              "kind": "truthy",
+              "value": {
+                "lit": 1
+              },
+              "width": 8
+            },
+            "body": [
+              {
+                "op": "anim_script_byte",
+                "animation": "animations.player",
+                "state": "player.anim_state",
+                "index": "player.anim_index",
+                "result": "tmp.byte"
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.byte"
+                  },
+                  "op": "ge",
+                  "right": {
+                    "lit": 128
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.arg_state",
+                    "value": {
+                      "var": "tmp.byte"
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "target": "tmp.arg_state",
+                    "value": {
+                      "lit": 128
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "call",
+                    "process": "set_animation_state"
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "var": "tmp.byte"
+                    }
+                  },
+                  {
+                    "op": "and",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 64
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "shl",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 1
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "set",
+                    "target": "player.anim_flip",
+                    "value": {
+                      "var": "tmp.a"
+                    }
+                  },
+                  {
+                    "op": "set",
+                    "target": "player.anim_tile",
+                    "value": {
+                      "var": "tmp.byte"
+                    }
+                  },
+                  {
+                    "op": "and",
+                    "target": "player.anim_tile",
+                    "value": {
+                      "lit": 63
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "set",
+                    "target": "tmp.b",
+                    "value": {
+                      "var": "frame"
+                    }
+                  },
+                  {
+                    "op": "and",
+                    "target": "tmp.b",
+                    "value": {
+                      "lit": 3
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.b"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "add",
+                        "target": "player.anim_index",
+                        "value": {
+                          "lit": 1
+                        },
+                        "width": 8
+                      }
+                    ]
+                  },
+                  {
+                    "op": "break"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request_animation_state": {
+        "description": "D0C8 requested animation/action state change with early-equality return and slice mode guard.",
+        "args": [
+          "tmp.arg_state"
+        ],
+        "evidence": [
+          "disasm:fixed:$D0C8-$D119"
+        ],
+        "steps": [
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.arg_state"
+              },
+              "op": "eq",
+              "right": {
+                "var": "player.anim_desired"
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "return"
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.mode"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "any",
+                  "conditions": [
+                    {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.arg_state"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.arg_state"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 10
+                      },
+                      "width": 8,
+                      "signed": false
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "op": "return"
+                  }
+                ]
+              },
+              {
+                "op": "emit",
+                "event": "unresolved_behavior",
+                "values": {
+                  "code": {
+                    "lit": 2
+                  }
+                }
+              },
+              {
+                "op": "return"
+              }
+            ]
+          },
+          {
+            "op": "call",
+            "process": "set_animation_state"
+          }
+        ]
+      },
+      "scroll_follow": {
+        "description": "C9C4 scroll streamer: apply pending fine scroll delta to the ring/map/fine scroll state with left/right clamps. Nametable column rendering side effects and map-cursor $52 bookkeeping are handled by the renderer, not gameplay state.",
+        "evidence": [
+          "disasm:fixed:$C9C4-$CB59"
+        ],
+        "steps": [
+          {
+            "op": "scroll_stream",
+            "pending": "scroll.pending",
+            "ring_col": "scroll.ring_col",
+            "map_col": "scroll.map_col",
+            "fine": "scroll.fine",
+            "width_blocks": "room.width_blocks",
+            "boundary": "scroll.boundary",
+            "left_limit_map_col": 8,
+            "column_fine_mask": 7,
+            "left_boundary_fine_mask": 31,
+            "notes": "Render-column side effects (C88D/$54-$59/$52) omitted; they do not affect player state."
+          }
+        ]
+      },
+      "fine_scroll_correction": {
+        "description": "8726: convert screen X error from centre (0x80) into signed pending scroll delta and fold it into screen X. Called at 837F.",
+        "evidence": [
+          "disasm:bank0:$8726-$874E"
+        ],
+        "steps": [
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.screen_x"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 128
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "scroll.pending",
+                "value": {
+                  "lit": 0
+                }
+              }
+            ],
+            "else": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.screen_x"
+                  },
+                  "op": "lt",
+                  "right": {
+                    "lit": 128
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "player.screen_x"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 127
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "scroll.pending",
+                        "value": {
+                          "lit": 255
+                        }
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "set",
+                        "target": "scroll.pending",
+                        "value": {
+                          "lit": 254
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "player.screen_x"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 129
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "scroll.pending",
+                        "value": {
+                          "lit": 1
+                        }
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "set",
+                        "target": "scroll.pending",
+                        "value": {
+                          "lit": 2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "sub",
+            "target": "player.screen_x",
+            "value": {
+              "var": "scroll.pending"
+            },
+            "width": 8
+          }
+        ]
+      },
+      "horizontal_move": {
+        "description": "8695 horizontal acceleration, fractional speed table integration, and 16-bit world X update from direction/accel state.",
+        "evidence": [
+          "disasm:bank0:$8695-$8725",
+          "bank0:$86F5 speed table"
+        ],
+        "steps": [
+          {
+            "op": "set",
+            "target": "player.world_x_prev",
+            "value": {
+              "var": "player.world_x"
+            }
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "any",
+              "conditions": [
+                {
+                  "kind": "compare",
+                  "left": {
+                    "var": "dir.request"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                {
+                  "kind": "compare",
+                  "left": {
+                    "var": "dir.request"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "var": "dir.active"
+                  },
+                  "width": 8,
+                  "signed": false
+                }
+              ]
+            },
+            "then": [
+              {
+                "op": "shr",
+                "target": "accel",
+                "value": {
+                  "lit": 1
+                },
+                "width": 8
+              }
+            ],
+            "else": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "accel"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "lit": 48
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "add",
+                    "target": "accel",
+                    "value": {
+                      "lit": 1
+                    },
+                    "width": 8
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "accel"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "tmp.step",
+                "value": {
+                  "lit": 0
+                }
+              }
+            ],
+            "else": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "accel"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 48
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.step",
+                    "value": {
+                      "lit": 2
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "set",
+                    "target": "tmp.step",
+                    "value": {
+                      "lit": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "table_lookup",
+            "table": "table.move_speed",
+            "index": {
+              "var": "accel"
+            },
+            "result": "tmp.speed",
+            "width": 8
+          },
+          {
+            "op": "set",
+            "target": "tmp.a",
+            "value": {
+              "var": "dir.active"
+            }
+          },
+          {
+            "op": "and",
+            "target": "tmp.a",
+            "value": {
+              "lit": 128
+            },
+            "width": 8
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.a"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "tmp.w",
+                "value": {
+                  "var": "player.frac_x"
+                }
+              },
+              {
+                "op": "add",
+                "target": "tmp.w",
+                "value": {
+                  "var": "tmp.speed"
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "player.frac_x",
+                "value": {
+                  "var": "tmp.w"
+                }
+              },
+              {
+                "op": "shr",
+                "target": "tmp.w",
+                "value": {
+                  "lit": 8
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "tmp.a",
+                "value": {
+                  "var": "tmp.w"
+                }
+              },
+              {
+                "op": "set",
+                "target": "tmp.b",
+                "value": {
+                  "var": "tmp.step"
+                }
+              },
+              {
+                "op": "add",
+                "target": "tmp.b",
+                "value": {
+                  "var": "tmp.a"
+                },
+                "width": 8
+              },
+              {
+                "op": "set",
+                "target": "tmp.w",
+                "value": {
+                  "var": "player.world_x"
+                }
+              },
+              {
+                "op": "add",
+                "target": "tmp.w",
+                "value": {
+                  "var": "tmp.b"
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "player.world_x",
+                "value": {
+                  "var": "tmp.w"
+                }
+              }
+            ],
+            "else": [
+              {
+                "op": "set",
+                "target": "tmp.w",
+                "value": {
+                  "var": "player.frac_x"
+                }
+              },
+              {
+                "op": "add",
+                "target": "tmp.w",
+                "value": {
+                  "lit": 256
+                },
+                "width": 16
+              },
+              {
+                "op": "sub",
+                "target": "tmp.w",
+                "value": {
+                  "var": "tmp.speed"
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "player.frac_x",
+                "value": {
+                  "var": "tmp.w"
+                }
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.w"
+                  },
+                  "op": "lt",
+                  "right": {
+                    "lit": 256
+                  },
+                  "width": 16,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 1
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "set",
+                "target": "tmp.b",
+                "value": {
+                  "var": "tmp.step"
+                }
+              },
+              {
+                "op": "add",
+                "target": "tmp.b",
+                "value": {
+                  "var": "tmp.a"
+                },
+                "width": 8
+              },
+              {
+                "op": "set",
+                "target": "tmp.w",
+                "value": {
+                  "var": "player.world_x"
+                }
+              },
+              {
+                "op": "sub",
+                "target": "tmp.w",
+                "value": {
+                  "var": "tmp.b"
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "player.world_x",
+                "value": {
+                  "var": "tmp.w"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "sync_screen": {
+        "description": "8624/$865F 16-bit variant: compute scroll offset ($03BB/$03BC) from $4E/$4F/$11 as a 16-bit value, derive screen X = low8(world_x - left_edge), and apply the $864E out-of-bounds revert.",
+        "evidence": [
+          "disasm:bank0:$8624-$8694",
+          "disasm:bank0:$864E-$865E",
+          "validation:Room 0 and Room 0x0E captures"
+        ],
+        "steps": [
+          {
+            "op": "set",
+            "target": "player.screen_x_prev",
+            "value": {
+              "var": "player.screen_x"
+            }
+          },
+          {
+            "op": "set",
+            "target": "tmp.d",
+            "value": {
+              "var": "scroll.map_col"
+            }
+          },
+          {
+            "op": "sub",
+            "target": "tmp.d",
+            "value": {
+              "lit": 8
+            },
+            "width": 16
+          },
+          {
+            "op": "shl",
+            "target": "tmp.d",
+            "value": {
+              "lit": 2
+            },
+            "width": 16
+          },
+          {
+            "op": "set",
+            "target": "tmp.b",
+            "value": {
+              "var": "scroll.ring_col"
+            }
+          },
+          {
+            "op": "and",
+            "target": "tmp.b",
+            "value": {
+              "lit": 3
+            },
+            "width": 8
+          },
+          {
+            "op": "add",
+            "target": "tmp.d",
+            "value": {
+              "var": "tmp.b"
+            },
+            "width": 16
+          },
+          {
+            "op": "shl",
+            "target": "tmp.d",
+            "value": {
+              "lit": 3
+            },
+            "width": 16
+          },
+          {
+            "op": "set",
+            "target": "tmp.b",
+            "value": {
+              "var": "scroll.fine"
+            }
+          },
+          {
+            "op": "and",
+            "target": "tmp.b",
+            "value": {
+              "lit": 7
+            },
+            "width": 8
+          },
+          {
+            "op": "add",
+            "target": "tmp.d",
+            "value": {
+              "var": "tmp.b"
+            },
+            "width": 16
+          },
+          {
+            "op": "set",
+            "target": "scroll.left_x",
+            "value": {
+              "var": "tmp.d"
+            }
+          },
+          {
+            "op": "set",
+            "target": "tmp.w",
+            "value": {
+              "var": "tmp.d"
+            }
+          },
+          {
+            "op": "shr",
+            "target": "tmp.w",
+            "value": {
+              "lit": 8
+            },
+            "width": 16
+          },
+          {
+            "op": "set",
+            "target": "scroll.left_x_hi",
+            "value": {
+              "var": "tmp.w"
+            }
+          },
+          {
+            "op": "set",
+            "target": "tmp.w",
+            "value": {
+              "var": "player.world_x"
+            }
+          },
+          {
+            "op": "sub",
+            "target": "tmp.w",
+            "value": {
+              "var": "tmp.d"
+            },
+            "width": 16
+          },
+          {
+            "op": "set",
+            "target": "player.screen_x",
+            "value": {
+              "var": "tmp.w"
+            }
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "any",
+              "conditions": [
+                {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.screen_x"
+                  },
+                  "op": "lt",
+                  "right": {
+                    "lit": 16
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.screen_x"
+                  },
+                  "op": "ge",
+                  "right": {
+                    "lit": 245
+                  },
+                  "width": 8,
+                  "signed": false
+                }
+              ]
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "player.world_x",
+                "value": {
+                  "var": "player.world_x_prev"
+                }
+              },
+              {
+                "op": "set",
+                "target": "player.screen_x_prev",
+                "value": {
+                  "var": "player.screen_x"
+                }
+              },
+              {
+                "op": "set",
+                "target": "player.screen_y_prev",
+                "value": {
+                  "var": "player.screen_y"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "apply_vertical": {
+        "description": "82F3/$8335 vertical displacement (vel_y signed >> 2, halved while state<3 and air_frames<8) and air-time counter update.",
+        "evidence": [
+          "disasm:bank0:$82F3-$8335"
+        ],
+        "steps": [
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.vel_y"
+              },
+              "op": "lt",
+              "right": {
+                "lit": 128
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "tmp.a",
+                "value": {
+                  "var": "player.vel_y"
+                }
+              },
+              {
+                "op": "shr",
+                "target": "tmp.a",
+                "value": {
+                  "lit": 2
+                },
+                "width": 8
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.anim_state"
+                  },
+                  "op": "lt",
+                  "right": {
+                    "lit": 3
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "player.air_frames"
+                      },
+                      "op": "lt",
+                      "right": {
+                        "lit": 8
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "shr",
+                        "target": "tmp.a",
+                        "value": {
+                          "lit": 1
+                        },
+                        "width": 8
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "op": "set",
+                "target": "tmp.a",
+                "value": {
+                  "var": "player.vel_y"
+                }
+              },
+              {
+                "op": "asr",
+                "target": "tmp.a",
+                "value": {
+                  "lit": 2
+                },
+                "width": 8
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "target": "player.screen_y",
+            "value": {
+              "var": "tmp.a"
+            },
+            "width": 8
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.submode"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "player.air_frames",
+                "value": {
+                  "lit": 1
+                }
+              }
+            ],
+            "else": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.air_frames"
+                  },
+                  "op": "lt",
+                  "right": {
+                    "lit": 63
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "add",
+                    "target": "player.air_frames",
+                    "value": {
+                      "lit": 1
+                    },
+                    "width": 8
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "add",
+                    "target": "fall.counter",
+                    "value": {
+                      "lit": 1
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "fall.counter"
+                      },
+                      "op": "lt",
+                      "right": {
+                        "lit": 72
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "player.air_frames",
+                        "value": {
+                          "var": "fall.counter"
+                        }
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "set",
+                        "target": "fall.counter",
+                        "value": {
+                          "lit": 70
+                        }
+                      },
+                      {
+                        "op": "set",
+                        "target": "player.air_frames",
+                        "value": {
+                          "lit": 70
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "land": {
+        "description": "8338 landing: snap up 1px if solid just below feet, set grounded/air_frames, and fire the long-fall landing state D0C8(0x15) when applicable.",
+        "evidence": [
+          "disasm:bank0:$8338-$835C"
+        ],
+        "steps": [
+          {
+            "op": "set",
+            "target": "tmp.a",
+            "value": {
+              "var": "player.screen_x"
+            }
+          },
+          {
+            "op": "sub",
+            "target": "tmp.a",
+            "value": {
+              "lit": 4
+            },
+            "width": 8
+          },
+          {
+            "op": "set",
+            "target": "tmp.b",
+            "value": {
+              "var": "player.screen_y"
+            }
+          },
+          {
+            "op": "sub",
+            "target": "tmp.b",
+            "value": {
+              "lit": 1
+            },
+            "width": 8
+          },
+          {
+            "op": "collision_pixel",
+            "x": {
+              "var": "tmp.a"
+            },
+            "y": {
+              "var": "tmp.b"
+            },
+            "scroll_left": "scroll.left_x",
+            "scroll_left_hi": "scroll.left_x_hi",
+            "collision_map": "$scene.collision",
+            "result": "tmp.solid"
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.solid"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "tmp.cond",
+                "value": {
+                  "lit": 1
+                }
+              }
+            ],
+            "else": [
+              {
+                "op": "set",
+                "target": "tmp.a",
+                "value": {
+                  "var": "player.screen_x"
+                }
+              },
+              {
+                "op": "add",
+                "target": "tmp.a",
+                "value": {
+                  "lit": 4
+                },
+                "width": 8
+              },
+              {
+                "op": "set",
+                "target": "tmp.b",
+                "value": {
+                  "var": "player.screen_y"
+                }
+              },
+              {
+                "op": "sub",
+                "target": "tmp.b",
+                "value": {
+                  "lit": 1
+                },
+                "width": 8
+              },
+              {
+                "op": "collision_pixel",
+                "x": {
+                  "var": "tmp.a"
+                },
+                "y": {
+                  "var": "tmp.b"
+                },
+                "scroll_left": "scroll.left_x",
+                "scroll_left_hi": "scroll.left_x_hi",
+                "collision_map": "$scene.collision",
+                "result": "tmp.solid2"
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.solid2"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.cond",
+                    "value": {
+                      "lit": 1
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "set",
+                    "target": "tmp.cond",
+                    "value": {
+                      "lit": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.cond"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "sub",
+                "target": "player.screen_y",
+                "value": {
+                  "lit": 1
+                },
+                "width": 8
+              }
+            ]
+          },
+          {
+            "op": "set",
+            "target": "player.grounded",
+            "value": {
+              "lit": 1
+            }
+          },
+          {
+            "op": "set",
+            "target": "player.air_frames",
+            "value": {
+              "lit": 0
+            }
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "all",
+              "conditions": [
+                {
+                  "kind": "compare",
+                  "left": {
+                    "var": "fall.counter"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.anim_state"
+                  },
+                  "op": "lt",
+                  "right": {
+                    "lit": 21
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.mode"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                }
+              ]
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "tmp.arg_state",
+                "value": {
+                  "lit": 21
+                }
+              },
+              {
+                "op": "call",
+                "process": "request_animation_state"
+              },
+              {
+                "op": "set",
+                "target": "input.left",
+                "value": {
+                  "lit": 0
+                }
+              },
+              {
+                "op": "set",
+                "target": "input.right",
+                "value": {
+                  "lit": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "player_update": {
+        "description": "8130 normal-mode gameplay update for room 0: pickup hooks, animation step, input decode, jump, horizontal motion/collision, vertical integration/landing, fine-scroll correction.",
+        "evidence": [
+          "disasm:bank0:$8130-$8725",
+          "disasm:bank0:$81F5-$837F",
+          "disasm:bank0:$8598-$85D2"
+        ],
+        "steps": [
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.mode"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "emit",
+                "event": "unresolved_behavior",
+                "values": {
+                  "code": {
+                    "lit": 3
+                  }
+                }
+              },
+              {
+                "op": "return"
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.anim_state"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 28
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "tmp.a",
+                "value": {
+                  "var": "frame"
+                }
+              },
+              {
+                "op": "and",
+                "target": "tmp.a",
+                "value": {
+                  "lit": 7
+                },
+                "width": 8
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.a"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "play_sfx",
+                    "id": {
+                      "lit": 9
+                    },
+                    "target": "last_sfx_id",
+                    "resource": "audio.sfx_9"
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.anim_index"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 1
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "score_add",
+                    "target": "score",
+                    "amount": {
+                      "lit": 2
+                    },
+                    "digits": 4
+                  },
+                  {
+                    "op": "meter_add",
+                    "amount": {
+                      "lit": 241
+                    },
+                    "width": 8,
+                    "signed": true,
+                    "value": "meter.value",
+                    "display": "meter.display",
+                    "timer": "meter.timer",
+                    "mode": "player.mode",
+                    "clear_vars": [
+                      "dir.request",
+                      "accel",
+                      "input.left",
+                      "input.right"
+                    ],
+                    "sound_id": 19
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "call",
+            "process": "animation_step"
+          },
+          {
+            "op": "set",
+            "target": "tmp.cond",
+            "value": {
+              "lit": 0
+            }
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.anim_state"
+              },
+              "op": "lt",
+              "right": {
+                "lit": 16
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.anim_state"
+                  },
+                  "op": "lt",
+                  "right": {
+                    "lit": 3
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "any",
+                      "conditions": [
+                        {
+                          "kind": "compare",
+                          "left": {
+                            "var": "player.submode"
+                          },
+                          "op": "eq",
+                          "right": {
+                            "lit": 2
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        {
+                          "kind": "compare",
+                          "left": {
+                            "var": "player.grounded"
+                          },
+                          "op": "ne",
+                          "right": {
+                            "lit": 0
+                          },
+                          "width": 8,
+                          "signed": false
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "tmp.cond",
+                        "value": {
+                          "lit": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "player.anim_index"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "any",
+                          "conditions": [
+                            {
+                              "kind": "compare",
+                              "left": {
+                                "var": "player.submode"
+                              },
+                              "op": "eq",
+                              "right": {
+                                "lit": 2
+                              },
+                              "width": 8,
+                              "signed": false
+                            },
+                            {
+                              "kind": "compare",
+                              "left": {
+                                "var": "player.grounded"
+                              },
+                              "op": "ne",
+                              "right": {
+                                "lit": 0
+                              },
+                              "width": 8,
+                              "signed": false
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "op": "set",
+                            "target": "tmp.cond",
+                            "value": {
+                              "lit": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.cond"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "input.a_prev",
+                "value": {
+                  "var": "input.a"
+                }
+              },
+              {
+                "op": "set",
+                "target": "input.left",
+                "value": {
+                  "lit": 0
+                }
+              },
+              {
+                "op": "set",
+                "target": "input.right",
+                "value": {
+                  "lit": 0
+                }
+              },
+              {
+                "op": "set",
+                "target": "input.a",
+                "value": {
+                  "lit": 0
+                }
+              },
+              {
+                "op": "set",
+                "target": "input.a_press",
+                "value": {
+                  "lit": 0
+                }
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.mode"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "player.anim_state"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "tmp.a",
+                        "value": {
+                          "var": "input_raw"
+                        }
+                      },
+                      {
+                        "op": "and",
+                        "target": "tmp.a",
+                        "value": {
+                          "lit": 128
+                        },
+                        "width": 8
+                      },
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "compare",
+                          "left": {
+                            "var": "tmp.a"
+                          },
+                          "op": "ne",
+                          "right": {
+                            "lit": 0
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        "then": [
+                          {
+                            "op": "set",
+                            "target": "input.a_press",
+                            "value": {
+                              "lit": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "set",
+                    "target": "dir.request",
+                    "value": {
+                      "lit": 0
+                    }
+                  },
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "var": "input_raw"
+                    }
+                  },
+                  {
+                    "op": "and",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 2
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.a"
+                      },
+                      "op": "ne",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "input.left",
+                        "value": {
+                          "lit": 1
+                        }
+                      },
+                      {
+                        "op": "set",
+                        "target": "dir.request",
+                        "value": {
+                          "lit": 255
+                        }
+                      },
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "compare",
+                          "left": {
+                            "var": "dir.request"
+                          },
+                          "op": "ne",
+                          "right": {
+                            "var": "dir.active"
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        "then": [
+                          {
+                            "op": "set",
+                            "target": "dir.active",
+                            "value": {
+                              "lit": 255
+                            }
+                          },
+                          {
+                            "op": "set",
+                            "target": "accel",
+                            "value": {
+                              "lit": 255
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "set",
+                        "target": "tmp.a",
+                        "value": {
+                          "var": "input_raw"
+                        }
+                      },
+                      {
+                        "op": "and",
+                        "target": "tmp.a",
+                        "value": {
+                          "lit": 1
+                        },
+                        "width": 8
+                      },
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "compare",
+                          "left": {
+                            "var": "tmp.a"
+                          },
+                          "op": "ne",
+                          "right": {
+                            "lit": 0
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        "then": [
+                          {
+                            "op": "set",
+                            "target": "input.right",
+                            "value": {
+                              "lit": 1
+                            }
+                          },
+                          {
+                            "op": "set",
+                            "target": "dir.request",
+                            "value": {
+                              "lit": 1
+                            }
+                          },
+                          {
+                            "op": "if",
+                            "cond": {
+                              "kind": "compare",
+                              "left": {
+                                "var": "dir.request"
+                              },
+                              "op": "ne",
+                              "right": {
+                                "var": "dir.active"
+                              },
+                              "width": 8,
+                              "signed": false
+                            },
+                            "then": [
+                              {
+                                "op": "set",
+                                "target": "dir.active",
+                                "value": {
+                                  "lit": 1
+                                }
+                              },
+                              {
+                                "op": "set",
+                                "target": "accel",
+                                "value": {
+                                  "lit": 255
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "var": "input_raw"
+                    }
+                  },
+                  {
+                    "op": "and",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 128
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.a"
+                      },
+                      "op": "ne",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "input.a",
+                        "value": {
+                          "lit": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "input.left"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.dir",
+                    "value": {
+                      "lit": 1
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "input.right"
+                      },
+                      "op": "ne",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "tmp.dir",
+                        "value": {
+                          "lit": 2
+                        }
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "set",
+                        "target": "tmp.dir",
+                        "value": {
+                          "lit": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.submode"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "emit",
+                    "event": "unresolved_behavior",
+                    "values": {
+                      "code": {
+                        "lit": 4
+                      }
+                    }
+                  },
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 0
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "input.a"
+                      },
+                      "op": "ne",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "player.vel_y",
+                        "value": {
+                          "lit": 240
+                        }
+                      },
+                      {
+                        "op": "set",
+                        "target": "tmp.a",
+                        "value": {
+                          "lit": 3
+                        }
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "set",
+                        "target": "tmp.a",
+                        "value": {
+                          "lit": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "target": "tmp.a",
+                "value": {
+                  "var": "tmp.dir"
+                },
+                "width": 8
+              },
+              {
+                "op": "set",
+                "target": "tmp.arg_state",
+                "value": {
+                  "var": "tmp.a"
+                }
+              },
+              {
+                "op": "call",
+                "process": "request_animation_state"
+              }
+            ]
+          },
+          {
+            "op": "call",
+            "process": "horizontal_move"
+          },
+          {
+            "op": "call",
+            "process": "sync_screen"
+          },
+          {
+            "op": "set",
+            "target": "tmp.c",
+            "value": {
+              "var": "player.world_x_prev"
+            }
+          },
+          {
+            "op": "set",
+            "target": "tmp.byte",
+            "value": {
+              "var": "player.world_x"
+            }
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.c"
+              },
+              "op": "ne",
+              "right": {
+                "var": "tmp.byte"
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.c"
+                  },
+                  "op": "gt",
+                  "right": {
+                    "var": "tmp.byte"
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "var": "player.screen_x"
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 8
+                    },
+                    "width": 8
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "var": "player.screen_x"
+                    }
+                  },
+                  {
+                    "op": "add",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 8
+                    },
+                    "width": 8
+                  }
+                ]
+              },
+              {
+                "op": "set",
+                "target": "tmp.b",
+                "value": {
+                  "var": "player.screen_y"
+                }
+              },
+              {
+                "op": "sub",
+                "target": "tmp.b",
+                "value": {
+                  "lit": 12
+                },
+                "width": 8
+              },
+              {
+                "op": "collision_pixel",
+                "x": {
+                  "var": "tmp.a"
+                },
+                "y": {
+                  "var": "tmp.b"
+                },
+                "scroll_left": "scroll.left_x",
+                "scroll_left_hi": "scroll.left_x_hi",
+                "collision_map": "$scene.collision",
+                "result": "tmp.solid"
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.solid"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "player.world_x",
+                    "value": {
+                      "var": "player.world_x_prev"
+                    }
+                  },
+                  {
+                    "op": "set",
+                    "target": "player.screen_x_prev",
+                    "value": {
+                      "var": "player.screen_x"
+                    }
+                  },
+                  {
+                    "op": "set",
+                    "target": "player.screen_y_prev",
+                    "value": {
+                      "var": "player.screen_y"
+                    }
+                  },
+                  {
+                    "op": "call",
+                    "process": "sync_screen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "set",
+            "target": "player.screen_y_prev",
+            "value": {
+              "var": "player.screen_y"
+            }
+          },
+          {
+            "op": "add",
+            "target": "player.vel_y",
+            "value": {
+              "lit": 1
+            },
+            "width": 8
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.vel_y"
+              },
+              "op": "lt",
+              "right": {
+                "lit": 128
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.submode"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 2
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "player.vel_y"
+                      },
+                      "op": "ge",
+                      "right": {
+                        "lit": 5
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "player.vel_y",
+                        "value": {
+                          "lit": 4
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "player.vel_y"
+                      },
+                      "op": "ge",
+                      "right": {
+                        "lit": 16
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "player.vel_y",
+                        "value": {
+                          "lit": 15
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "set",
+                "target": "tmp.a",
+                "value": {
+                  "var": "player.screen_x"
+                }
+              },
+              {
+                "op": "sub",
+                "target": "tmp.a",
+                "value": {
+                  "lit": 4
+                },
+                "width": 8
+              },
+              {
+                "op": "set",
+                "target": "tmp.b",
+                "value": {
+                  "var": "player.screen_y"
+                }
+              },
+              {
+                "op": "collision_pixel",
+                "x": {
+                  "var": "tmp.a"
+                },
+                "y": {
+                  "var": "tmp.b"
+                },
+                "scroll_left": "scroll.left_x",
+                "scroll_left_hi": "scroll.left_x_hi",
+                "collision_map": "$scene.collision",
+                "result": "tmp.solid"
+              },
+              {
+                "op": "set",
+                "target": "tmp.a",
+                "value": {
+                  "var": "player.screen_x"
+                }
+              },
+              {
+                "op": "add",
+                "target": "tmp.a",
+                "value": {
+                  "lit": 4
+                },
+                "width": 8
+              },
+              {
+                "op": "collision_pixel",
+                "x": {
+                  "var": "tmp.a"
+                },
+                "y": {
+                  "var": "tmp.b"
+                },
+                "scroll_left": "scroll.left_x",
+                "scroll_left_hi": "scroll.left_x_hi",
+                "collision_map": "$scene.collision",
+                "result": "tmp.solid2"
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "any",
+                  "conditions": [
+                    {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.solid"
+                      },
+                      "op": "ne",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.solid2"
+                      },
+                      "op": "ne",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "op": "call",
+                    "process": "land"
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "set",
+                    "target": "player.grounded",
+                    "value": {
+                      "lit": 0
+                    }
+                  },
+                  {
+                    "op": "call",
+                    "process": "apply_vertical"
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "op": "set",
+                "target": "player.grounded",
+                "value": {
+                  "lit": 0
+                }
+              },
+              {
+                "op": "set",
+                "target": "tmp.cond",
+                "value": {
+                  "lit": 0
+                }
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.screen_y"
+                  },
+                  "op": "lt",
+                  "right": {
+                    "lit": 56
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "var": "player.screen_x"
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 4
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "set",
+                    "target": "tmp.b",
+                    "value": {
+                      "var": "player.screen_y"
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "target": "tmp.b",
+                    "value": {
+                      "lit": 26
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "collision_pixel",
+                    "x": {
+                      "var": "tmp.a"
+                    },
+                    "y": {
+                      "var": "tmp.b"
+                    },
+                    "scroll_left": "scroll.left_x",
+                    "scroll_left_hi": "scroll.left_x_hi",
+                    "collision_map": "$scene.collision",
+                    "result": "tmp.solid"
+                  },
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.solid"
+                      },
+                      "op": "ne",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "player.screen_y",
+                        "value": {
+                          "var": "player.screen_y_prev"
+                        }
+                      },
+                      {
+                        "op": "set",
+                        "target": "tmp.cond",
+                        "value": {
+                          "lit": 1
+                        }
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "set",
+                        "target": "tmp.a",
+                        "value": {
+                          "var": "player.screen_x"
+                        }
+                      },
+                      {
+                        "op": "add",
+                        "target": "tmp.a",
+                        "value": {
+                          "lit": 4
+                        },
+                        "width": 8
+                      },
+                      {
+                        "op": "collision_pixel",
+                        "x": {
+                          "var": "tmp.a"
+                        },
+                        "y": {
+                          "var": "tmp.b"
+                        },
+                        "scroll_left": "scroll.left_x",
+                        "scroll_left_hi": "scroll.left_x_hi",
+                        "collision_map": "$scene.collision",
+                        "result": "tmp.solid2"
+                      },
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "compare",
+                          "left": {
+                            "var": "tmp.solid2"
+                          },
+                          "op": "ne",
+                          "right": {
+                            "lit": 0
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        "then": [
+                          {
+                            "op": "set",
+                            "target": "player.screen_y",
+                            "value": {
+                              "var": "player.screen_y_prev"
+                            }
+                          },
+                          {
+                            "op": "set",
+                            "target": "tmp.cond",
+                            "value": {
+                              "lit": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.cond"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "call",
+                    "process": "apply_vertical"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "call",
+            "process": "fine_scroll_correction"
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "any",
+              "conditions": [
+                {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.screen_y"
+                  },
+                  "op": "ge",
+                  "right": {
+                    "lit": 190
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.screen_y"
+                  },
+                  "op": "lt",
+                  "right": {
+                    "lit": 28
+                  },
+                  "width": 8,
+                  "signed": false
+                }
+              ]
+            },
+            "then": [
+              {
+                "op": "emit",
+                "event": "unresolved_behavior",
+                "values": {
+                  "code": {
+                    "lit": 5
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "set",
+            "target": "player.lock",
+            "value": {
+              "lit": 0
+            }
+          }
+        ]
+      },
+      "meter_tick": {
+        "description": "F374 meter hold-timer decrement and display step (called once per frame before gameplay and at the end of $F328).",
+        "evidence": [
+          "disasm:fixed:$F374-$F3AB"
+        ],
+        "steps": [
+          {
+            "op": "meter_tick",
+            "value": "meter.value",
+            "display": "meter.display",
+            "timer": "meter.timer",
+            "mode": "player.mode",
+            "hud_refresh_event": "hud.refresh",
+            "sound_id": 19
+          }
+        ]
+      },
+      "room_scripts": {
+        "description": "Room-0 T02 per-frame script handlers ($8650/$865F/$8684 -> $9365/$93CA); guarded to execute only in Room 0. Room 0x0E T02 handlers are listed as unmodeled and have no effect on mapped state during the verified idle window.",
+        "evidence": [
+          "disasm:bank1:$8650-$86CD",
+          "disasm:bank1:$9167-$919B",
+          "disasm:bank1:$9365-$942E",
+          "disasm:fixed:$F84C-$F882",
+          "phase7:room_descriptor_inventory.json#t02_script_table"
+        ],
+        "steps": [
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "scene.room_id"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "return"
+              }
+            ]
+          },
+          {
+            "op": "set",
+            "target": "tmp.a",
+            "value": {
+              "var": "script.flag_word"
+            }
+          },
+          {
+            "op": "and",
+            "target": "tmp.a",
+            "value": {
+              "lit": 1
+            },
+            "width": 8
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.a"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "tmp.d",
+                "value": {
+                  "var": "scroll.left_x_hi"
+                }
+              },
+              {
+                "op": "shl",
+                "target": "tmp.d",
+                "value": {
+                  "lit": 8
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "tmp.w",
+                "value": {
+                  "lit": 80
+                }
+              },
+              {
+                "op": "sub",
+                "target": "tmp.w",
+                "value": {
+                  "var": "scroll.left_x"
+                },
+                "width": 16
+              },
+              {
+                "op": "sub",
+                "target": "tmp.w",
+                "value": {
+                  "var": "tmp.d"
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "tmp.a",
+                "value": {
+                  "var": "tmp.w"
+                }
+              },
+              {
+                "op": "shr",
+                "target": "tmp.a",
+                "value": {
+                  "lit": 8
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "tmp.cond",
+                "value": {
+                  "lit": 0
+                }
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.a"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.cond",
+                    "value": {
+                      "lit": 1
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.a"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 255
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "tmp.b",
+                        "value": {
+                          "var": "tmp.w"
+                        }
+                      },
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "compare",
+                          "left": {
+                            "var": "tmp.b"
+                          },
+                          "op": "ge",
+                          "right": {
+                            "lit": 248
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        "then": [
+                          {
+                            "op": "set",
+                            "target": "tmp.cond",
+                            "value": {
+                              "lit": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.cond"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "all",
+                      "conditions": [
+                        {
+                          "kind": "compare",
+                          "left": {
+                            "var": "player.screen_y"
+                          },
+                          "op": "gt",
+                          "right": {
+                            "lit": 140
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        {
+                          "kind": "compare",
+                          "left": {
+                            "var": "player.screen_y"
+                          },
+                          "op": "le",
+                          "right": {
+                            "lit": 160
+                          },
+                          "width": 8,
+                          "signed": false
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "all",
+                          "conditions": [
+                            {
+                              "kind": "compare",
+                              "left": {
+                                "var": "player.world_x"
+                              },
+                              "op": "gt",
+                              "right": {
+                                "lit": 76
+                              },
+                              "width": 16,
+                              "signed": false
+                            },
+                            {
+                              "kind": "compare",
+                              "left": {
+                                "var": "player.world_x"
+                              },
+                              "op": "le",
+                              "right": {
+                                "lit": 100
+                              },
+                              "width": 16,
+                              "signed": false
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "op": "xor",
+                            "target": "script.flag_word",
+                            "value": {
+                              "lit": 1
+                            },
+                            "width": 8
+                          },
+                          {
+                            "op": "set",
+                            "target": "pickup.pending",
+                            "value": {
+                              "lit": 1
+                            }
+                          },
+                          {
+                            "op": "emit",
+                            "event": "script_object.triggered",
+                            "values": {
+                              "entry": {
+                                "lit": 0
+                              },
+                              "world_x": {
+                                "var": "player.world_x"
+                              },
+                              "flag_word": {
+                                "var": "script.flag_word"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "set",
+            "target": "tmp.a",
+            "value": {
+              "var": "script.flag_word"
+            }
+          },
+          {
+            "op": "and",
+            "target": "tmp.a",
+            "value": {
+              "lit": 2
+            },
+            "width": 8
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.a"
+              },
+              "op": "ne",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "set",
+                "target": "tmp.d",
+                "value": {
+                  "var": "scroll.left_x_hi"
+                }
+              },
+              {
+                "op": "shl",
+                "target": "tmp.d",
+                "value": {
+                  "lit": 8
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "tmp.w",
+                "value": {
+                  "lit": 356
+                }
+              },
+              {
+                "op": "sub",
+                "target": "tmp.w",
+                "value": {
+                  "var": "scroll.left_x"
+                },
+                "width": 16
+              },
+              {
+                "op": "sub",
+                "target": "tmp.w",
+                "value": {
+                  "var": "tmp.d"
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "tmp.a",
+                "value": {
+                  "var": "tmp.w"
+                }
+              },
+              {
+                "op": "shr",
+                "target": "tmp.a",
+                "value": {
+                  "lit": 8
+                },
+                "width": 16
+              },
+              {
+                "op": "set",
+                "target": "tmp.cond",
+                "value": {
+                  "lit": 0
+                }
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.a"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.cond",
+                    "value": {
+                      "lit": 1
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.a"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 255
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "tmp.b",
+                        "value": {
+                          "var": "tmp.w"
+                        }
+                      },
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "compare",
+                          "left": {
+                            "var": "tmp.b"
+                          },
+                          "op": "ge",
+                          "right": {
+                            "lit": 248
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        "then": [
+                          {
+                            "op": "set",
+                            "target": "tmp.cond",
+                            "value": {
+                              "lit": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "tmp.cond"
+                  },
+                  "op": "ne",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "all",
+                      "conditions": [
+                        {
+                          "kind": "compare",
+                          "left": {
+                            "var": "player.screen_y"
+                          },
+                          "op": "gt",
+                          "right": {
+                            "lit": 52
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        {
+                          "kind": "compare",
+                          "left": {
+                            "var": "player.screen_y"
+                          },
+                          "op": "le",
+                          "right": {
+                            "lit": 72
+                          },
+                          "width": 8,
+                          "signed": false
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "all",
+                          "conditions": [
+                            {
+                              "kind": "compare",
+                              "left": {
+                                "var": "player.world_x"
+                              },
+                              "op": "gt",
+                              "right": {
+                                "lit": 352
+                              },
+                              "width": 16,
+                              "signed": false
+                            },
+                            {
+                              "kind": "compare",
+                              "left": {
+                                "var": "player.world_x"
+                              },
+                              "op": "le",
+                              "right": {
+                                "lit": 376
+                              },
+                              "width": 16,
+                              "signed": false
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "op": "xor",
+                            "target": "script.flag_word",
+                            "value": {
+                              "lit": 2
+                            },
+                            "width": 8
+                          },
+                          {
+                            "op": "set",
+                            "target": "pickup.pending",
+                            "value": {
+                              "lit": 1
+                            }
+                          },
+                          {
+                            "op": "emit",
+                            "event": "script_object.triggered",
+                            "values": {
+                              "entry": {
+                                "lit": 1
+                              },
+                              "world_x": {
+                                "var": "player.world_x"
+                              },
+                              "flag_word": {
+                                "var": "script.flag_word"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "world_objects": {
+        "description": "T13 world-object update ($89CC/$8A5A -> $8B22/$F2B0 for collectibles): overlap-gated pickup for the Room-0 key when state $11 index 0 or jump states 3..5 + B, timer0 clear.",
+        "evidence": [
+          "disasm:bank0:$8966-$8A62",
+          "disasm:bank0:$8B22-$8BA8",
+          "fixed:$F2B0-$F2CC"
+        ],
+        "steps": [
+          {
+            "op": "world_objects_tick",
+            "room_id_var": "scene.room_id",
+            "player_world_x_var": "player.world_x",
+            "player_screen_y_var": "player.screen_y",
+            "anim_state_var": "player.anim_state",
+            "anim_index_var": "player.anim_index",
+            "input_raw_var": "input_raw",
+            "timer0_var": "queue.timer0",
+            "queue_a0_var": "queue.a0",
+            "queue_b0_var": "queue.b0",
+            "f2_var": "queue.f2",
+            "last_sfx_var": "last_sfx_id",
+            "result_var": "tmp.result"
+          }
+        ]
+      },
+      "inventory_and_use": {
+        "description": "$8AA4/$8AE4: inventory queue timers, B action-state request ($10), scripted transition attempt in state $11 index0, else key/door item-use path.",
+        "evidence": [
+          "disasm:bank0:$8AA4-$8B1F",
+          "disasm:bank0:$8C80-$8CF1",
+          "validation:natural capture frames 1207-1571"
+        ],
+        "steps": [
+          {
+            "op": "inventory_queue_tick",
+            "timers": [
+              "queue.timer0",
+              "queue.timer1",
+              "queue.timer2",
+              "queue.timer3"
+            ],
+            "slots_a": [
+              "queue.a0",
+              "queue.a1",
+              "queue.a2",
+              "queue.a3"
+            ],
+            "slots_b": [
+              "queue.b0",
+              "queue.b1",
+              "queue.b2",
+              "queue.b3"
+            ],
+            "guard_var": "queue.guard",
+            "f2_var": "queue.f2"
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "player.anim_state"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 17
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "compare",
+                  "left": {
+                    "var": "player.anim_index"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "lit": 0
+                  },
+                  "width": 8,
+                  "signed": false
+                },
+                "then": [
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "queue.f2"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "scene_transition_check",
+                        "room_id_var": "scene.room_id",
+                        "player_world_x_var": "player.world_x",
+                        "player_screen_y_var": "player.screen_y",
+                        "result_var": "tmp.result",
+                        "out_target_room_var": "tmp.target_room",
+                        "out_spawn_x_var": "tmp.spawn_x",
+                        "out_spawn_y_var": "tmp.spawn_y",
+                        "out_transition_index_var": "tmp.transition_index"
+                      },
+                      {
+                        "op": "if",
+                        "cond": {
+                          "kind": "compare",
+                          "left": {
+                            "var": "tmp.result"
+                          },
+                          "op": "ne",
+                          "right": {
+                            "lit": 0
+                          },
+                          "width": 8,
+                          "signed": false
+                        },
+                        "then": [
+                          {
+                            "op": "call",
+                            "process": "start_scene_transition"
+                          }
+                        ],
+                        "else": [
+                          {
+                            "op": "item_use_attempt",
+                            "room_id_var": "scene.room_id",
+                            "player_world_x_var": "player.world_x",
+                            "player_screen_y_var": "player.screen_y",
+                            "score_var": "score",
+                            "last_sfx_var": "last_sfx_id",
+                            "result_var": "tmp.result"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "op": "if",
+                "cond": {
+                  "kind": "all",
+                  "conditions": [
+                    {
+                      "kind": "compare",
+                      "left": {
+                        "var": "dialog.active"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    {
+                      "kind": "compare",
+                      "left": {
+                        "var": "player.anim_state"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    {
+                      "kind": "compare",
+                      "left": {
+                        "var": "queue.f2"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "target": "tmp.a",
+                    "value": {
+                      "var": "input_raw"
+                    }
+                  },
+                  {
+                    "op": "and",
+                    "target": "tmp.a",
+                    "value": {
+                      "lit": 64
+                    },
+                    "width": 8
+                  },
+                  {
+                    "op": "if",
+                    "cond": {
+                      "kind": "compare",
+                      "left": {
+                        "var": "tmp.a"
+                      },
+                      "op": "ne",
+                      "right": {
+                        "lit": 0
+                      },
+                      "width": 8,
+                      "signed": false
+                    },
+                    "then": [
+                      {
+                        "op": "set",
+                        "target": "tmp.arg_state",
+                        "value": {
+                          "lit": 16
+                        }
+                      },
+                      {
+                        "op": "call",
+                        "process": "request_animation_state"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "start_scene_transition": {
+        "description": "$A54D success commit: set room/spawn, animation state 0, fine scroll 0, spawn-adjust flag, transition SFX 15, first-visit +10 score, transition event, begin 14-tick room load.",
+        "evidence": [
+          "disasm:bank0:$A588-$A5C5",
+          "fixed:$F8E6-$F908 first-visit reward",
+          "bank0:$83F2/$845E/$C500"
+        ],
+        "steps": [
+          {
+            "op": "set",
+            "target": "scene.room_id",
+            "value": {
+              "var": "tmp.target_room"
+            }
+          },
+          {
+            "op": "set",
+            "target": "player.world_x",
+            "value": {
+              "var": "tmp.spawn_x"
+            }
+          },
+          {
+            "op": "set",
+            "target": "player.screen_y",
+            "value": {
+              "var": "tmp.spawn_y"
+            }
+          },
+          {
+            "op": "set",
+            "target": "room.start_coord_lo",
+            "value": {
+              "lit": 0
+            }
+          },
+          {
+            "op": "set",
+            "target": "room.start_coord_hi",
+            "value": {
+              "lit": 0
+            }
+          },
+          {
+            "op": "set",
+            "target": "tmp.arg_state",
+            "value": {
+              "lit": 0
+            }
+          },
+          {
+            "op": "call",
+            "process": "set_animation_state"
+          },
+          {
+            "op": "set",
+            "target": "scroll.fine",
+            "value": {
+              "lit": 0
+            }
+          },
+          {
+            "op": "set",
+            "target": "loader.spawn_adjust_flag",
+            "value": {
+              "lit": 1
+            }
+          },
+          {
+            "op": "set",
+            "target": "scene.room_ready",
+            "value": {
+              "lit": 0
+            }
+          },
+          {
+            "op": "play_sfx",
+            "id": {
+              "lit": 15
+            },
+            "target": "last_sfx_id",
+            "resource": "audio.sfx_15"
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "progress.room0e_visit_bonus_paid"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 0
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "score_add",
+                "target": "score",
+                "amount": {
+                  "lit": 10
+                },
+                "digits": 4
+              },
+              {
+                "op": "set",
+                "target": "progress.room0e_visit_bonus_paid",
+                "value": {
+                  "lit": 1
+                }
+              }
+            ]
+          },
+          {
+            "op": "emit",
+            "event": "scene.transition",
+            "values": {
+              "room": {
+                "var": "tmp.target_room"
+              },
+              "transition_index": {
+                "var": "tmp.transition_index"
+              },
+              "spawn_x": {
+                "var": "tmp.spawn_x"
+              }
+            }
+          },
+          {
+            "op": "scene_load_begin",
+            "room_id_var": "scene.room_id",
+            "loading_var": "scene.loading",
+            "ticks_left_var": "scene.load_ticks_left"
+          }
+        ]
+      },
+      "scene_load_step": {
+        "description": "Blocking ordinary room-change load milestones over 14 ticks: +1 header fields, +4 scroll stream/finalize, +13 save position/reset queue, +14 ready.",
+        "evidence": [
+          "fixed:$C500-$C712",
+          "bank0:$84EC-$852C",
+          "bank0:$8444-$84EA",
+          "validation:natural capture frames 1572-1585"
+        ],
+        "steps": [
+          {
+            "op": "scene_load_tick",
+            "ticks_left_var": "scene.load_ticks_left",
+            "result_var": "tmp.load_step"
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.load_step"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 1
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "scene_load_apply_header",
+                "room_id_var": "scene.room_id",
+                "width_var": "room.width_blocks",
+                "start_lo_var": "room.start_coord_lo",
+                "start_hi_var": "room.start_coord_hi",
+                "spawn_adjust_flag_var": "loader.spawn_adjust_flag",
+                "script_start_var": "room.script_start_index",
+                "script_end_var": "room.script_end_index",
+                "ring_col_var": "scroll.ring_col",
+                "fine_var": "scroll.fine"
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.load_step"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 4
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "scene_load_finalize_scroll",
+                "room_id_var": "scene.room_id",
+                "world_x_var": "player.world_x",
+                "width_blocks_var": "room.width_blocks",
+                "pending_var": "scroll.pending",
+                "ring_col_var": "scroll.ring_col",
+                "map_col_var": "scroll.map_col",
+                "fine_var": "scroll.fine",
+                "boundary_var": "scroll.boundary",
+                "left_x_var": "scroll.left_x",
+                "left_x_hi_var": "scroll.left_x_hi",
+                "screen_x_var": "player.screen_x",
+                "screen_x_prev_var": "player.screen_x_prev"
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.load_step"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 13
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "scene_load_save_reset",
+                "room_id_var": "scene.room_id",
+                "world_x_var": "player.world_x",
+                "screen_y_var": "player.screen_y",
+                "saved_world_x_lo_var": "saved.player_world_x_lo",
+                "saved_world_x_hi_var": "saved.player_world_x_hi",
+                "saved_screen_y_var": "saved.player_screen_y",
+                "queue_a_vars": [
+                  "queue.a0",
+                  "queue.a1",
+                  "queue.a2",
+                  "queue.a3"
+                ],
+                "queue_b_vars": [
+                  "queue.b0",
+                  "queue.b1",
+                  "queue.b2",
+                  "queue.b3"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "cond": {
+              "kind": "compare",
+              "left": {
+                "var": "tmp.load_step"
+              },
+              "op": "eq",
+              "right": {
+                "lit": 14
+              },
+              "width": 8,
+              "signed": false
+            },
+            "then": [
+              {
+                "op": "scene_load_ready",
+                "loading_var": "scene.loading",
+                "ready_var": "scene.room_ready"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "audio": {
+    "initial_music_event": {
+      "event": "music.start",
+      "music_id": 11,
+      "resource": "audio.music_song_11",
+      "tick": 0
+    },
+    "sfx_events": [
+      {
+        "resource": "audio.sfx_9",
+        "sfx_id": 9
+      },
+      {
+        "resource": "audio.sfx_12",
+        "sfx_id": 12
+      },
+      {
+        "resource": "audio.sfx_15",
+        "sfx_id": 15
+      }
+    ],
+    "waveform_status": "Sound/music request events are reconstructed exactly for SFX 9, 12 and 15 and initial music song 11. APU waveform synthesis is not reconstructed; the presentation adapter may emit a clearly-labelled approximate cue for SFX 9."
+  },
+  "rendering": {
+    "layers": [
+      {
+        "id": "background",
+        "kind": "background",
+        "tilemap_ref": "tilemap.room0",
+        "tileset_ref": "chr.room0",
+        "pattern_table": 1,
+        "palette_ref": "palette.room0_bg",
+        "camera_follow": true,
+        "attributes_path": "assets/tilemaps/room0_attributes.bin",
+        "scene_ref": "room_0"
+      },
+      {
+        "id": "hud",
+        "kind": "hud",
+        "tilemap_ref": "tilemap.hud",
+        "tileset_ref": "chr.room0",
+        "pattern_table": 1,
+        "palette_ref": "palette.room0_bg",
+        "camera_follow": false,
+        "y": 192,
+        "attributes_path": "assets/tilemaps/hud_attributes.bin",
+        "scene_ref": "room_0"
+      },
+      {
+        "id": "background.room0e",
+        "scene_ref": "room_0e",
+        "kind": "background",
+        "tilemap_ref": "tilemap.room0e",
+        "tileset_ref": "chr.room0e",
+        "pattern_table": 1,
+        "palette_ref": "palette.room0e_bg",
+        "camera_follow": true,
+        "attributes_path": "assets/tilemaps/room0e_attributes.bin"
+      },
+      {
+        "id": "hud.room0e",
+        "scene_ref": "room_0e",
+        "kind": "hud",
+        "tilemap_ref": "tilemap.hud",
+        "tileset_ref": "chr.room0e",
+        "pattern_table": 1,
+        "palette_ref": "palette.room0e_bg",
+        "camera_follow": false,
+        "y": 192,
+        "attributes_path": "assets/tilemaps/hud_attributes.bin"
+      }
+    ],
+    "hud_overlays": [
+      {
+        "id": "hud.score_digits",
+        "kind": "score_digits",
+        "tilemap_ref": "tilemap.hud",
+        "row": 3,
+        "col": 5,
+        "digits": 4,
+        "tile_base": 212,
+        "value_var": "score",
+        "attribute_source": "hud_attribute_row_0"
+      },
+      {
+        "id": "hud.lives_icons",
+        "kind": "repeated_tile",
+        "tilemap_ref": "tilemap.hud",
+        "row": 3,
+        "col": 23,
+        "tile": 211,
+        "count": 2,
+        "value_var": "hud.life_icons",
+        "attribute_source": "hud_attribute_row_0"
+      }
+    ],
+    "sprite_sources": [
+      {
+        "id": "sprite.player",
+        "kind": "metasprite",
+        "metasprite_table_ref": "sprites.player_metasprites",
+        "frame_var": "player.anim_tile",
+        "flip_var": "player.anim_flip",
+        "x_var": "player.screen_x",
+        "y_var": "player.screen_y",
+        "pattern_table": 0,
+        "palette_ref": "$scene.sprites",
+        "idle_composite": {
+          "threshold": 2,
+          "frame_a": {
+            "var": "frame",
+            "shift": 3,
+            "mask": 1
+          },
+          "frame_b_base": 2,
+          "frame_b_add_var": "player.b5",
+          "y_b_bump": {
+            "var": "frame",
+            "shift": 3,
+            "mask": 1
+          }
+        }
+      },
+      {
+        "id": "sprite.script_object_0",
+        "kind": "scripted_object_quad",
+        "room_script_entry": 0,
+        "tile_base": 207,
+        "tile_layout": {
+          "top_left": 0,
+          "top_right": 1,
+          "bottom_left": 2,
+          "bottom_right": 3
+        },
+        "pattern_table": 0,
+        "palette_ref": "palette.room0_sprites",
+        "scroll_left_var": "scroll.left_x",
+        "scroll_left_hi_var": "scroll.left_x_hi",
+        "flag_word_var": "script.flag_word",
+        "flag_mask": 1,
+        "attr": 1,
+        "scene_ref": "room_0"
+      },
+      {
+        "id": "sprite.script_object_1",
+        "kind": "scripted_object_quad",
+        "room_script_entry": 1,
+        "tile_base": 211,
+        "tile_layout": {
+          "top_left": 0,
+          "top_right": 1,
+          "bottom_left": 2,
+          "bottom_right": 3
+        },
+        "pattern_table": 0,
+        "palette_ref": "palette.room0_sprites",
+        "scroll_left_var": "scroll.left_x",
+        "scroll_left_hi_var": "scroll.left_x_hi",
+        "flag_word_var": "script.flag_word",
+        "flag_mask": 2,
+        "attr": 1,
+        "scene_ref": "room_0"
+      },
+      {
+        "id": "sprite.world_object_key",
+        "kind": "world_object_quad",
+        "scene_ref": "room_0",
+        "object_id": "room0.key",
+        "scroll_left_var": "scroll.left_x",
+        "scroll_left_hi_var": "scroll.left_x_hi",
+        "palette_ref": "palette.room0_sprites"
+      }
+    ],
+    "oam_comparison_note": "Semantic OAM compares player metasprite blocks, Room-0 scripted pickup objects and the Room-0 world-object key (visible through its pickup tick, absent after), across Room 0 and Room 0x0E checkpoints. Original hidden HUD sprite groups, F2CD overlay sprites and the unidentified Room-0 animated decoration remain excluded; Room 0x0E T13 objects are off-screen in the verified window."
+  },
+  "provenance": {
+    "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "evidence_index": "output/semantic-model-v2/phase-9/evidence/evidence_index.json",
+    "reconstruction_method": "Phase 8 v0.8.0 IR extended with static ROM disassembly for T13 key/inventory/door/scene transition/load + Phase 7 Room 0x0E assets; calibrated against new natural-input MesenCE capture (validation only, never reconstruction input).",
+    "capture_policy": "runtime_capture_bytes_not_used_as_reconstruction_input",
+    "evidence": [
+      "phase7:room_descriptor_inventory.json",
+      "phase7:chr_ram_reconstruction.room_0E.bin",
+      "phase8:PHASE8_HOLISTIC_REPORT.md",
+      "phase8:game_ir.json (v0.8.0 base)",
+      "phase5:SEMANTIC_RECONSTRUCTION_REPORT.md",
+      "phase4:SEMANTIC_RECONSTRUCTION_REPORT.md",
+      "tools/game_ir/extract_assets.py",
+      "tools/game_ir/extract_phase9_assets.py",
+      "tools/game_ir/build_phase9.py",
+      "validation:phase9 natural key-door-room0e capture (not a reconstruction input)"
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "U01",
+      "description": "player.mode ($AA) != 0 alternate gameplay state machine is not reconstructed; the slice never enters it.",
+      "classification": "OUT_OF_SCOPE",
+      "impact": "Mode stays 0 for all verified inputs; non-zero mode emits unresolved_behavior and returns."
+    },
+    {
+      "id": "U02",
+      "description": "player.submode ($AE) == 2 branch and its jump logic are not reconstructed; slice never enters it.",
+      "classification": "OUT_OF_SCOPE",
+      "impact": "Submode stays 0; non-zero emits unresolved_behavior."
+    },
+    {
+      "id": "U03",
+      "description": "$03C9 auto-movement and $03CB reversed-scroll branches are not modeled; both are zero throughout the slice.",
+      "classification": "OUT_OF_SCOPE",
+      "impact": "None for verified scenario."
+    },
+    {
+      "id": "U05",
+      "description": "APU waveform synthesis for SFX 9 and music song 11 is not reconstructed; only exact event timing/IDs are represented.",
+      "classification": "ACCEPTED_LIMITATION",
+      "impact": "Audio events verify exactly; presentation audio is silent or an explicitly labelled approximation."
+    },
+    {
+      "id": "U06",
+      "description": "F2CD/$F328 HUD sprite and nametable side effects (OAM $0208-$0247, VRAM streams $D2F5/$D2FD) are not reconstructed. Background HUD score digits are updated from semantic score.",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "impact": "Gameplay state and HUD score digits match; some original HUD sprite/NT overlay effects are omitted."
+    },
+    {
+      "id": "U07",
+      "description": "Per-frame raster palette writes in bank-8 playfield renderer (e.g., $811E/$DAB9 at checkpoint palettes) are not reproduced; renderer uses the static room/sprite palettes.",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "impact": "Colour-index palette resource matches frame-858 static palette; mid-frame raster colour changes are not reproduced."
+    },
+    {
+      "id": "U08",
+      "description": "An animated decorative OAM sprite at X=12,Y=109 with cycling tiles 0x4F-0x52 is unidentified and omitted.",
+      "classification": "UNKNOWN",
+      "impact": "Visual decoration only; not part of player/scripted-object/key-decor semantic OAM comparison."
+    },
+    {
+      "id": "U09",
+      "description": "Original player metasprite renderer scratch $BA shift and OAM clipping/carry edge behaviour are not modeled; semantic anim_flip and relative part offsets are used.",
+      "classification": "ACCEPTED_LIMITATION",
+      "impact": "Validated OAM blocks match at all scenario checkpoints where player is on-screen."
+    },
+    {
+      "id": "U10",
+      "description": "Scroll map-cursor $52/$53, VRAM queue pointer $03E7/$03E8 and nametable ring rendering state are not modeled; gameplay scroll state $4E/$4F/$11/$03BB/$03BC is modeled exactly.",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "impact": "Background is rendered directly from the static world tilemap + camera; semantic tile identity matches validated captures."
+    },
+    {
+      "id": "U11",
+      "description": "Room-0 script object handler 3 (world X $0164, Y $2E) is encoded for completeness but is unreachable by normal jump height in room 0.",
+      "classification": "ACCEPTED_LIMITATION",
+      "impact": "Never triggers in verified scenario; retained for architectural completeness."
+    },
+    {
+      "id": "U04",
+      "description": "Room 0x0E per-frame T02 handlers (handler 0 params 25-29; handlers 2/3 params 8-9) are not reconstructed; verified only during post-entry idle where none overlaps the player.",
+      "classification": "OUT_OF_SCOPE",
+      "impact": "No mapped state changes during the verified idle window; overlapping Room 0x0E gameplay remains future work."
+    },
+    {
+      "id": "U12",
+      "description": "Phase 8 correction: $0582 was labeled 'lives'; new natural evidence shows $0582 is high byte of B8C5 ambient decorative-animation/timer state and changes 2->3 at frame 1252 while HUD life icons remain two static $D3 tiles. HUD icons are modeled as constant 2 (hud.life_icons); $0581-$0589 ambient state is presentation-only and not state-mapped.",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "impact": "HUD rendering matches; $0582 is excluded from mapped gameplay-state comparison. Phase 8 v0.8.0 artifact is preserved unchanged."
+    },
+    {
+      "id": "U13",
+      "description": "Room 0x0E CHR-RAM/nametable streaming across the 14-tick blocking load (frames 1572-1589) is applied atomically by the runtime at scene switch; CHR and background are verified at stable frames 1590, 1600 and 1700.",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "impact": "Intermediate load-graphics frames are not compared; final static assets match exactly."
+    },
+    {
+      "id": "U14",
+      "description": "Original C500 column streaming progresses scroll map_col unevenly across frames 1572-1574 (20, 22, 25, 26) with CPU/PPU cycle-dependent pacing; the IR computes the exact initial/final scroll state (frame 1572 header fields, frame 1575 final state) but holds the pre-stream initial map_col during loading.",
+      "classification": "ACCEPTED_LIMITATION",
+      "impact": "Only transient scroll.map_col during 3 loading ticks differs (classified TIMING_DIFFERENCE); all gameplay state and final scroll/camera state match every tick."
+    },
+    {
+      "id": "U15",
+      "description": "The two deferred $9754 records registered by key/door use (tail bytes 0D 04 2C 34) drive presentation-side door-opening animation/graphics; they are recorded as event metadata only.",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "impact": "Flag, score, SFX, inventory timers and all gameplay state match; door-opening visuals are not rendered."
+    },
+    {
+      "id": "U16",
+      "description": "Room 0x0E five T13 objects are off-screen at spawn and not modeled/rendered; the five Room 0x0E T02 handlers are listed as unmodeled.",
+      "classification": "OUT_OF_SCOPE",
+      "impact": "No visibility/OAM/state contribution in the verified window."
+    },
+    {
+      "id": "U17",
+      "description": "Room 0x0E collision tilemap is extracted but not exercised because the verified scenario stays idle after transition.",
+      "classification": "ACCEPTED_LIMITATION",
+      "impact": "Collision map is provided for future scenarios; current verification covers spawn/load/idle state and rendering."
+    },
+    {
+      "id": "U18",
+      "description": "APU waveform synthesis for SFX 12/15 is not reconstructed; only exact request events/ids are represented.",
+      "classification": "ACCEPTED_LIMITATION",
+      "impact": "Sound event ticks/ids match; no waveform presentation."
+    }
+  ],
+  "extensions": {
+    "phase9": {
+      "base_ir_version": "0.8.0",
+      "new_constructs": [
+        "world_objects",
+        "scene_transitions",
+        "item_use_rules",
+        "scene_load",
+        "scene.room_id/loading/load_ticks_left/room_ready",
+        "inventory_queue_tick",
+        "world_objects_tick",
+        "item_use_attempt",
+        "scene_transition_check",
+        "scene_load_* ops",
+        "world_object_quad rendering",
+        "scene-scoped render layers/sprite sources",
+        "current-scene collision map sentinel $scene.collision"
+      ],
+      "compatibility": "v0.8.0 documents remain loadable and executable; v0.9.0 is additive."
+    }
+  }
+}

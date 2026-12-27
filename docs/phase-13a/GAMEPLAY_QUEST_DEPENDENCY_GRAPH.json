@@ -1,0 +1,1586 @@
+{
+  "conflicts_register": [
+    {
+      "description": "CONFLICTING_EVIDENCE: ROM places a crossbow pickup record (T13 record 37) in the village-base room 0x0F; the guide says Prince Clumsy gives it.",
+      "edge_id": "QUEST-03-E1",
+      "evidence_status": "CONFLICTING_EVIDENCE",
+      "id": "QCONF-QUEST-03-E1",
+      "quest_id": "QUEST-03"
+    },
+    {
+      "description": "CONFLICTING_EVIDENCE: FAQ places the cymbals 'area under bridge right of volcano' but the ROM record is in room 0x2D.",
+      "edge_id": "QUEST-05-E1",
+      "evidence_status": "CONFLICTING_EVIDENCE",
+      "id": "QCONF-QUEST-05-E1",
+      "quest_id": "QUEST-05"
+    },
+    {
+      "description": "CONFLICTING_EVIDENCE: guide says right side of Bridge Street; ROM record is at world_x 60 (left).",
+      "edge_id": "QUEST-06-E2",
+      "evidence_status": "CONFLICTING_EVIDENCE",
+      "id": "QCONF-QUEST-06-E2",
+      "quest_id": "QUEST-06"
+    }
+  ],
+  "generated": "2026-12-26",
+  "item_consumption_vocabulary": {
+    "claimed_preserved_by_dropping": "Source says the egg is dropped and left in the lair before exiting (mechanics not specified); no runtime observation.",
+    "not_specified_by_source": "The source does not state whether the item is consumed or kept."
+  },
+  "method": "Guide-derived quest edges from KGifford (via research document). Each edge keeps required item, trigger, consumption/persistence, resulting state, reward and transition; 'not_specified_by_source' is used wherever the FAQ is silent. ROM evidence attached to an edge is static placement/decoding only unless explicitly marked RUNTIME_OBSERVED/IR/DIFFERENTIALLY_VERIFIED.",
+  "node_vocabulary": [
+    "item",
+    "character",
+    "gate_or_location"
+  ],
+  "phase": "13A",
+  "quests": [
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-01-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-016",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-016",
+          "resulting_world_state_change": "Medicine assembly progresses (not specified further).",
+          "reward": "not_specified_by_source",
+          "rom_evidence": [
+            "STATIC: T13 record 6 in room 0x0C (world_x 837); room 0x05 description mentions the cast iron cooking cauldron."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-029",
+          "transition": "Cauldron mixing (Grand Dizzy's house).",
+          "trigger_condition": "Magical star plant is one of three ingredients for Grand Dizzy's medicine; ingredients go in the cauldron on the right side of Grand Dizzy's house.",
+          "unresolved": []
+        },
+        {
+          "edge_id": "QUEST-01-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-023",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-023",
+          "resulting_world_state_change": "Medicine assembly progresses.",
+          "reward": "not_specified_by_source",
+          "rom_evidence": [
+            "STATIC: T13 record 5 in room 0x11 (world_x 620)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-029",
+          "transition": "Cauldron mixing.",
+          "trigger_condition": "Red and white mushroom is one of three medicine ingredients; place in the cauldron.",
+          "unresolved": []
+        },
+        {
+          "edge_id": "QUEST-01-E3",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-027",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-027",
+          "resulting_world_state_change": "Medicine assembly progresses.",
+          "reward": "not_specified_by_source",
+          "rom_evidence": [
+            "STATIC: T13 record 4 in room 0x0B (world_x 841)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-029",
+          "transition": "Cauldron mixing.",
+          "trigger_condition": "Empty medicine bottle is the medicine component/container; ingredients go in the cauldron on the right side of Grand Dizzy's house.",
+          "unresolved": []
+        },
+        {
+          "edge_id": "QUEST-01-E4",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-028",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "Recipe location differs by edition; ROM confirms the Aladdin placement.",
+          "required_item": "GUIDE-ITEM-028",
+          "resulting_world_state_change": "Hint only; no required state change stated.",
+          "reward": "Ingredient hint (optional).",
+          "rom_evidence": [
+            "STATIC: T13 record 55 in room 0x05 (Grand Dizzy's hut) - Aladdin placement; world_x 310.",
+            "EDITION: gold location 'Mine' (GUIDE_REPORTED, gold only)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-029",
+          "transition": "not_specified_by_source",
+          "trigger_condition": "Reading the old medicine recipe hints at the medicine ingredients (optional).",
+          "unresolved": [
+            "Whether the recipe is consumed or persistent is not specified."
+          ]
+        },
+        {
+          "edge_id": "QUEST-01-E5",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-029",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "ROM has a dragon-egg record inside Grand Dizzy's hut, consistent with the reward being placed there.",
+          "required_item": "GUIDE-ITEM-029",
+          "resulting_world_state_change": "Grand Dizzy is cured.",
+          "reward": "Warm golden dragon egg (given by Grand Dizzy).",
+          "rom_evidence": [
+            "STATIC: full medicine T13 record 3 in room 0x05 (world_x 590); dragon egg T13 record 48 in room 0x05 (world_x 148) and record 49 in room 0x2E (world_x 1680)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-030",
+          "transition": "Character reward: Grand Dizzy -> Dizzy.",
+          "trigger_condition": "Give the full bottle of medicine to Grand Dizzy (after assembling all three ingredients).",
+          "unresolved": [
+            "Aladdin dragon-egg drop/leave-in-lair behavior unverified; role of the second egg record (0x2E) unresolved."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)"
+      ],
+      "name": "Grand Dizzy's medicine",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Magical star plant",
+          "node_id": "GUIDE-ITEM-016"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Red and white mushroom",
+          "node_id": "GUIDE-ITEM-023"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Empty medicine bottle",
+          "node_id": "GUIDE-ITEM-027"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Old medicine recipe",
+          "node_id": "GUIDE-ITEM-028"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Full bottle of medicine",
+          "node_id": "GUIDE-ITEM-029"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Warm golden dragon egg",
+          "node_id": "GUIDE-ITEM-030"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Grand Dizzy",
+          "node_id": "GUIDE-CHAR-005"
+        }
+      ],
+      "quest_id": "QUEST-01",
+      "summary": "Gather three medicine ingredients (magical star plant, red and white mushroom, empty medicine bottle) and combine them in the cauldron in Grand Dizzy's house to make the full bottle of medicine; give it to Grand Dizzy, who rewards Dizzy with the warm golden dragon egg. The old medicine recipe is an optional hint and its location differs by edition.",
+      "unresolved": [
+        "All medicine steps are GUIDE_REPORTED only; none of records 3,4,5,6,48,55 has been naturally picked up or used in a captured scenario.",
+        "Cauldron interaction code and item-use handlers for these records are not decoded."
+      ]
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-02-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-015",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "ROM has TWO placement records for the caged Pogie item text (rooms 0x0D and 0x0E, village rooms near Daisy's home and Dizzy's own hut).",
+          "required_item": "GUIDE-ITEM-015",
+          "resulting_world_state_change": "Pogie captured.",
+          "reward": "Cage containing Pogie.",
+          "rom_evidence": [
+            "STATIC: small animal cage T13 record 50 in room 0x02 (Daisy's empty hut).",
+            "STATIC: cage-containing-Pogie records 51 (room 0x0D) and 52 (room 0x0E), both world_x 2380, screen_y 240."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-042",
+          "transition": "World interaction near Dizzy's house.",
+          "trigger_condition": "Drop the small animal cage on Pogie (fluffle) near Dizzy's house to capture him.",
+          "unresolved": [
+            "The relation between the cage drop, the trap flag and the two T13 records 51/52 is not statically decoded."
+          ]
+        },
+        {
+          "edge_id": "QUEST-02-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-042",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "Pygmy cow use: FAQ author reports no known use; not required to finish. Preserve as unknown.",
+          "required_item": "GUIDE-ITEM-042",
+          "resulting_world_state_change": "Dylan satisfied.",
+          "reward": "Incredibly small pygmy cow.",
+          "rom_evidence": [
+            "STATIC: pygmy cow T13 record 46 in room 0x01 (Dylan's hut, world_x 250)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-043",
+          "transition": "Character reward: Dylan -> Dizzy.",
+          "trigger_condition": "Give the cage containing Pogie to Dylan.",
+          "unresolved": [
+            "Pygmy cow use/behavior remains unknown per FAQ; Yolkfolk's Mega Drive 'Prince's Secret Sign' Pigmy Cow bonus is 16-bit-only and not evidence for the NES target ROM."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)"
+      ],
+      "name": "Pogie -> Dylan",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Small animal cage",
+          "node_id": "GUIDE-ITEM-015"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Cage containing Pogie",
+          "node_id": "GUIDE-ITEM-042"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Incredibly small pygmy cow",
+          "node_id": "GUIDE-ITEM-043"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Pogie",
+          "node_id": "GUIDE-CHAR-001"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Dylan",
+          "node_id": "GUIDE-CHAR-004"
+        }
+      ],
+      "quest_id": "QUEST-02",
+      "summary": "Take the small animal cage from Daisy's house, drop it on Pogie near Dizzy's house to capture him, then give the cage containing Pogie to Dylan, who gives the incredibly small pygmy cow (no known use; not required to finish).",
+      "unresolved": [
+        "Pogie NPC entity/placement is not statically identified."
+      ]
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-03-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-017",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "CONFLICTING_EVIDENCE: ROM places a crossbow pickup record (T13 record 37) in the village-base room 0x0F; the guide says Prince Clumsy gives it.",
+          "required_item": "GUIDE-ITEM-017",
+          "resulting_world_state_change": "Dora restored.",
+          "reward": "Crossbow with bolts.",
+          "rom_evidence": [
+            "STATIC: Dora-frog T13 record 36 in room 0x04 (Dora's homely hut, world_x 130).",
+            "STATIC: crossbow T13 record 37 in room 0x0F (world_x 467, screen_y 240)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-CHAR-007",
+          "transition": "Character interaction: Prince Clumsy.",
+          "trigger_condition": "Return Dora (frog item) to Prince Clumsy.",
+          "unresolved": [
+            "Crossbow reward vs T13 record 37 placement is a CONFLICTING_EVIDENCE item until runtime-observed."
+          ]
+        },
+        {
+          "edge_id": "QUEST-03-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-020",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "Gate mechanism not statically decoded.",
+          "required_item": "GUIDE-ITEM-020",
+          "resulting_world_state_change": "Access to trolls' castle (Keldor Castle Area) enabled (per guide).",
+          "reward": "Entry to trolls' castle; rope bridge kit inside.",
+          "rom_evidence": [
+            "STATIC: crossbow item text index 16 exists in the ROM item table."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-03-GATE",
+          "transition": "Archery challenge mini-game gate.",
+          "trigger_condition": "Crossbow is required to enter trolls' castle in Keldor / complete the archery challenge mini-game.",
+          "unresolved": [
+            "Archery mini-game implementation and gate flag not identified."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)",
+        "KG-SEC-MINIGAMES: KGifford mini-games / special sequences (research doc section 5, lines 379-423)"
+      ],
+      "name": "Dora -> Prince Clumsy -> Crossbow",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Dora (turned into a frog)",
+          "node_id": "GUIDE-ITEM-017"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Crossbow with bolts",
+          "node_id": "GUIDE-ITEM-020"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Dora",
+          "node_id": "GUIDE-CHAR-007"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Prince Clumsy",
+          "node_id": "GUIDE-CHAR-008"
+        }
+      ],
+      "quest_id": "QUEST-03",
+      "summary": "Dora has been turned into a frog (item in Dora's house). Give the frog to Prince Clumsy; he restores Dora and gives the crossbow with bolts, which is required to enter trolls' castle in Keldor (the archery challenge).",
+      "unresolved": [
+        "Prince Clumsy NPC not located in ROM room descriptions or item text."
+      ]
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-04-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-014",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-014",
+          "resulting_world_state_change": "Denzil unfreeze component 1 applied.",
+          "reward": "not_specified_by_source",
+          "rom_evidence": [
+            "STATIC: straw T13 record 54 in room 0x0C (world_x 970)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-CHAR-003",
+          "transition": "Denzil's house (room 0x07) interaction.",
+          "trigger_condition": "Pile of dry straw is one of two components used to unfreeze Denzil.",
+          "unresolved": []
+        },
+        {
+          "edge_id": "QUEST-04-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-040",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "Room 0x18's top exit list targets 0x21 (Zaks' cloud castle) above threshold 1500, so the grasslands lie below the cloud castle.",
+          "required_item": "GUIDE-ITEM-040",
+          "resulting_world_state_change": "Denzil unfrozen (fire lit).",
+          "reward": "not_specified_by_source",
+          "rom_evidence": [
+            "STATIC: dry match T13 record 53 in room 0x18 (grasslands near broken bridge, world_x 1034)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-CHAR-003",
+          "transition": "Denzil's house (room 0x07) interaction.",
+          "trigger_condition": "Dry match is used with the dry straw to light a fire and save Denzil.",
+          "unresolved": []
+        },
+        {
+          "edge_id": "QUEST-04-E3",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-CHAR-003",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-041",
+          "resulting_world_state_change": "Denzil saved; swimming enabled (no underwater breathing).",
+          "reward": "Flippers.",
+          "rom_evidence": [
+            "STATIC: flippers T13 record 21 in room 0x07 (Denzil's party pad, world_x 184, world_y 240)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-041",
+          "transition": "Character reward: Denzil -> Dizzy.",
+          "trigger_condition": "Denzil gives the flippers after being saved.",
+          "unresolved": []
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)"
+      ],
+      "name": "Denzil and the straw/match/flippers sequence",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Pile of dry straw",
+          "node_id": "GUIDE-ITEM-014"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Dry match",
+          "node_id": "GUIDE-ITEM-040"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Flippers",
+          "node_id": "GUIDE-ITEM-041"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Denzil",
+          "node_id": "GUIDE-CHAR-003"
+        }
+      ],
+      "quest_id": "QUEST-04",
+      "summary": "Denzil is frozen in his house. The pile of dry straw (left of Denzil's house) and the dry match (area below Zaks' castle) are used with dry straw to light a fire and save Denzil; he gives the flippers, which allow swimming but do not provide underwater breathing.",
+      "unresolved": [
+        "The fire/lighting interaction code is not statically identified."
+      ]
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-05-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-048",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "CONFLICTING_EVIDENCE: FAQ places the cymbals 'area under bridge right of volcano' but the ROM record is in room 0x2D.",
+          "required_item": "GUIDE-ITEM-048",
+          "resulting_world_state_change": "Dozy awake.",
+          "reward": "Thick Persian rug.",
+          "rom_evidence": [
+            "STATIC: brass cymbals T13 record 58 in room 0x2D (mining room near elevator control machines, world_x 1800, screen_y 90).",
+            "STATIC: thick Persian rug T13 record 39 in room 0x06 (Dozy's hut, world_x 173, world_y 240)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-CHAR-006",
+          "transition": "Character interaction: Dozy (room 0x06).",
+          "trigger_condition": "Brass cymbals wake Dozy (asleep).",
+          "unresolved": [
+            "Resolve guide landmark wording vs. ROM room 0x2D placement."
+          ]
+        },
+        {
+          "edge_id": "QUEST-05-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-049",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-049",
+          "resulting_world_state_change": "Spiky area in Zaks' castle covered (access).",
+          "reward": "not_specified_by_source",
+          "rom_evidence": [],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-12",
+          "transition": "Use in Zaks' Castle (rooms 0x20-0x24).",
+          "trigger_condition": "Thick Persian rug covers the spiky area in Zaks' castle.",
+          "unresolved": [
+            "Spiky area in Zaks' castle not statically identified."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)"
+      ],
+      "name": "Dozy and the cymbals/rug sequence",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Brass cymbals",
+          "node_id": "GUIDE-ITEM-048"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Thick Persian rug",
+          "node_id": "GUIDE-ITEM-049"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Dozy",
+          "node_id": "GUIDE-CHAR-006"
+        }
+      ],
+      "quest_id": "QUEST-05",
+      "summary": "Dozy is asleep; the brass cymbals wake him, and he gives the thick Persian rug, which covers a spiky area in Zaks' castle.",
+      "unresolved": []
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-06-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-031",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-031",
+          "resulting_world_state_change": "Blackheart admits Dizzy to the pirate ship.",
+          "reward": "Entry to Blackheart's pirate ship.",
+          "rom_evidence": [
+            "STATIC: rum T13 record 63 in room 0x13 (Crystal Falls of Swift River, world_x 428).",
+            "STATIC: rooms 0x19-0x1C descriptions name Blackheart's pirate ship."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-06-GATE",
+          "transition": "Character gate: Blackheart.",
+          "trigger_condition": "Give the barrel of pirate's rum to Blackheart; the rum is by the waterfall, accessible after the Rapids.",
+          "unresolved": [
+            "Blackheart admission trigger code not identified."
+          ]
+        },
+        {
+          "edge_id": "QUEST-06-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-032",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "CONFLICTING_EVIDENCE: guide says right side of Bridge Street; ROM record is at world_x 60 (left).",
+          "required_item": "GUIDE-ITEM-032",
+          "resulting_world_state_change": "Pirate ship trapdoor opened.",
+          "reward": "Access to ship interior/hull.",
+          "rom_evidence": [
+            "STATIC: crowbar T13 record 38 in room 0x1E (Bridge Street) at world_x 60 (far LEFT of 1,920 px); Zaks' handle record 62 in room 0x1B (world_x 780); dynamite record 61 in room 0x1C (world_x 1016)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-033",
+          "transition": "Use at pirate ship trapdoor.",
+          "trigger_condition": "Very strong crowbar (right side of Bridge Street per guide) opens the trapdoor in the pirate ship, giving access to the lower ship where the Zaks' portcullis winch handle (and dynamite) lie.",
+          "unresolved": [
+            "Resolve crowbar left/right discrepancy."
+          ]
+        },
+        {
+          "edge_id": "QUEST-06-E3",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-035",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-035",
+          "resulting_world_state_change": "Keldor portcullis to trolls' castle opened.",
+          "reward": "Access to trolls' castle.",
+          "rom_evidence": [
+            "STATIC: Keldor portcullis handle (item text 43 'A PORTCULLIS WINCH WHEEL') T13 record 40 in room 0x19 (pirate ship rigging, world_x 200)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-07",
+          "transition": "Use at Keldor portcullis.",
+          "trigger_condition": "Portcullis winch handle (pirate ship) opens the Keldor portcullis to trolls' castle (distinct from Zaks' handle).",
+          "unresolved": []
+        },
+        {
+          "edge_id": "QUEST-06-E4",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-034",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-034",
+          "resulting_world_state_change": "Dragon area opened in the mine.",
+          "reward": "Access to dragon area (dragon's lair).",
+          "rom_evidence": [
+            "STATIC: dynamite T13 record 61 in room 0x1C (ship hull, world_x 1016)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-030",
+          "transition": "Use in mine blasting area.",
+          "trigger_condition": "Sticks of dynamite (bottom of pirate ship, room 0x1C) blast rocks in the mine at 'Danger! Blasting Area', opening the dragon area.",
+          "unresolved": [
+            "'Danger! Blasting Area' not statically identified."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)"
+      ],
+      "name": "Blackheart and the rum",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Barrel of pirate's rum",
+          "node_id": "GUIDE-ITEM-031"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Very strong crowbar",
+          "node_id": "GUIDE-ITEM-032"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Zaks' portcullis winch handle",
+          "node_id": "GUIDE-ITEM-033"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Sticks of dynamite",
+          "node_id": "GUIDE-ITEM-034"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Portcullis winch handle",
+          "node_id": "GUIDE-ITEM-035"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Blackheart",
+          "node_id": "GUIDE-CHAR-012"
+        }
+      ],
+      "quest_id": "QUEST-06",
+      "summary": "The barrel of pirate's rum lies by the waterfall (room 0x13 Crystal Falls), accessible after the Rapids; give it to Blackheart to be admitted to the pirate ship. The pirate ship holds the Keldor portcullis winch handle (rigging), the Zaks' portcullis winch handle (deep in the ship) and the sticks of dynamite (hull); the very strong crowbar (Bridge Street) opens a trapdoor in the pirate ship.",
+      "unresolved": []
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-07-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "QUEST-07-GATE",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-020",
+          "resulting_world_state_change": "Trolls' castle entered.",
+          "reward": "Rope bridge kit inside trolls' castle.",
+          "rom_evidence": [
+            "STATIC: rope bridge kit T13 record 41 in room 0x30 ('deadly castle', world_x 190).",
+            "STATIC: stub 0x7E targets include room 0x2C (trolls' castle reception)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-MINIGAMES: KGifford mini-games / special sequences (research doc section 5, lines 379-423)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-036",
+          "transition": "Keldor Castle Area rooms (0x2C, 0x30).",
+          "trigger_condition": "Crossbow required to enter trolls' castle in Keldor (archery challenge); portcullis opened with the portcullis winch handle.",
+          "unresolved": [
+            "Entry path to 0x2C/0x30 not naturally observed."
+          ]
+        },
+        {
+          "edge_id": "QUEST-07-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-036",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-036",
+          "resulting_world_state_change": "Graveyard gap spanned; skull key accessible.",
+          "reward": "Key with skull motif.",
+          "rom_evidence": [
+            "STATIC: key with skull motif T13 record 34 in room 0x17 (graveyard, world_x 1680, world_y 44)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-039",
+          "transition": "Graveyard (room 0x17).",
+          "trigger_condition": "Complete DIY rope bridge kit spans the gap in the graveyard; the key with skull motif is found in the graveyard after the bridge kit is used.",
+          "unresolved": [
+            "The 'after bridge kit is used' gate is not statically verified."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)",
+        "KG-SEC-MINIGAMES: KGifford mini-games / special sequences (research doc section 5, lines 379-423)"
+      ],
+      "name": "Troll Castle and the bridge-building kit",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Crossbow with bolts",
+          "node_id": "GUIDE-ITEM-020"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Portcullis winch handle",
+          "node_id": "GUIDE-ITEM-035"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Complete DIY rope bridge kit",
+          "node_id": "GUIDE-ITEM-036"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Key with skull motif",
+          "node_id": "GUIDE-ITEM-039"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "gate_or_location",
+          "label": "QUEST-07-GATE",
+          "node_id": "QUEST-07-GATE"
+        }
+      ],
+      "quest_id": "QUEST-07",
+      "summary": "The crossbow challenge gates entry to trolls' castle in Keldor and the portcullis winch handle opens the Keldor portcullis; inside trolls' castle lies the complete DIY rope bridge kit, which spans the gap in the graveyard.",
+      "unresolved": []
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-08-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-030",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-030",
+          "resulting_world_state_change": "Mine dragon does not attack; entry to lair allowed.",
+          "reward": "Access to dragon's lair.",
+          "rom_evidence": [
+            "STATIC: dragon egg T13 record 48 in room 0x05 (Grand Dizzy's hut, world_x 148) and record 49 in room 0x2E (mine, world_x 1680)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-08-LAIR",
+          "transition": "Mine dragon gate.",
+          "trigger_condition": "Carrying the warm golden dragon egg prevents the mine dragon from attacking, allowing entry to its lair.",
+          "unresolved": [
+            "Dragon encounter code and the lair's room identity not statically confirmed."
+          ]
+        },
+        {
+          "edge_id": "QUEST-08-E2",
+          "edition_scope": [
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "QUEST-08-LAIR-EXIT",
+          "item_consumption_or_persistence": "claimed_preserved_by_dropping (left in lair); exact mechanics not specified",
+          "notes": "EDITION SCOPE: NES_ALADDIN_1993 only (FAQ edition note). The second egg record in the mine is the leading static candidate for the leave-behind/lair mechanic.",
+          "required_item": "GUIDE-ITEM-030",
+          "resulting_world_state_change": "Egg left in lair before exit (Aladdin behavior).",
+          "reward": "not_specified_by_source",
+          "rom_evidence": [
+            "STATIC: second dragon-egg record 49 in room 0x2E (mine near disused railway track, world_x 1680, screen_y 160)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-08-LAIR",
+          "transition": "Lair exit.",
+          "trigger_condition": "Aladdin only: drop the golden egg and leave it in the lair before exiting.",
+          "unresolved": [
+            "Drop-and-leave behavior not runtime-observed; relation of record 49 to the lair is a hypothesis only."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)"
+      ],
+      "name": "Mine dragon and the golden egg",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Warm golden dragon egg",
+          "node_id": "GUIDE-ITEM-030"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Mine dragon",
+          "node_id": "GUIDE-CHAR-015"
+        }
+      ],
+      "quest_id": "QUEST-08",
+      "summary": "Grand Dizzy gives the warm golden dragon egg, which prevents the mine dragon from attacking and allows entry to its lair. In the Aladdin edition, drop the egg and leave it in the lair before exiting (edition-specific warning).",
+      "unresolved": [
+        "Aladdin egg drop behavior (priority reconciliation target 4)."
+      ]
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-09-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-037",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "Region-consistent with the mine; 'dragon's lair' not named in ROM room descriptions.",
+          "required_item": "GUIDE-ITEM-037",
+          "resulting_world_state_change": "Leprechaun moves; route below Zaks' castle opened.",
+          "reward": "Passage below Zaks' castle.",
+          "rom_evidence": [
+            "STATIC: shamrock T13 record 57 in room 0x2E (underground in the mines near the disused railway track, world_x 1850, screen_y 120)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-CHAR-010",
+          "transition": "Character interaction: Shamus/leprechaun.",
+          "trigger_condition": "Give the solid gold Irish shamrock (from the dragon's lair) to the leprechaun below Zaks' castle; he moves.",
+          "unresolved": [
+            "Confirm the dragon's lair room identity (0x2E candidate)."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)"
+      ],
+      "name": "Dragon's lair and the shamrock",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Solid gold Irish shamrock",
+          "node_id": "GUIDE-ITEM-037"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Shamus / leprechaun",
+          "node_id": "GUIDE-CHAR-010"
+        }
+      ],
+      "quest_id": "QUEST-09",
+      "summary": "The solid gold Irish shamrock is found in the dragon's lair; give it to the leprechaun (Shamus) below Zaks' castle to make him move out of the way.",
+      "unresolved": []
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-10-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-047",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-047",
+          "resulting_world_state_change": "Green bean obtained from the shopkeeper.",
+          "reward": "Magic green bean.",
+          "rom_evidence": [
+            "STATIC: large coin T13 record 47 in room 0x31 (cave below ocean floor, world_x 240); green bean T13 record 29 in room 0x1D (Castle Street, world_x 934); room 0x1D description names the shopkeeper."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-050",
+          "transition": "Shopkeeper exchange (Castle Street, room 0x1D).",
+          "trigger_condition": "Give the large coin (found in the ocean beneath a rock removed with the crowbar) to the shopkeeper.",
+          "unresolved": [
+            "Shopkeeper exchange code not identified."
+          ]
+        },
+        {
+          "edge_id": "QUEST-10-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-050",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-050",
+          "resulting_world_state_change": "Climbable beanstalk grown below Zaks' castle.",
+          "reward": "Climbing route to Zaks' castle.",
+          "rom_evidence": [],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-12",
+          "transition": "Use below Zaks' castle.",
+          "trigger_condition": "Plant the magic green bean below Zaks' castle near a sign; it grows into a climbable beanstalk.",
+          "unresolved": [
+            "Sign/planting location not statically identified."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)"
+      ],
+      "name": "Shopkeeper, large coin and green bean",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Large coin",
+          "node_id": "GUIDE-ITEM-047"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Magic green bean",
+          "node_id": "GUIDE-ITEM-050"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Shopkeeper",
+          "node_id": "GUIDE-CHAR-011"
+        }
+      ],
+      "quest_id": "QUEST-10",
+      "summary": "The large coin lies in the ocean beneath a rock removed with the crowbar; give it to the shopkeeper (Castle Street) to obtain the magic green bean; plant the bean below Zaks' castle near a sign to grow a climbable beanstalk.",
+      "unresolved": []
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-11-E1",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-038",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "ROM item text: 'A GRAVEDIGGERS MUDDY SPADE' (FAQ says 'rusty').",
+          "required_item": "GUIDE-ITEM-038",
+          "resulting_world_state_change": "Grave dug; items beneath the grave become accessible.",
+          "reward": "Access to empty old tin bucket (and bouncy trampet) in the grave area.",
+          "rom_evidence": [
+            "STATIC: spade T13 record 42 in room 0x1E (Bridge St, world_x 60, world_y 78); bucket record 31 / trampet record 44 in room 0x14 (cave below graveyard).",
+            "CORROBORATION: Helpline transcript says the spade at far left of Bridge Street is reached by completing the mine cart game."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-051",
+          "transition": "Dig at graveyard grave.",
+          "trigger_condition": "Gravedigger's rusty spade opens a diggable grave in the graveyard.",
+          "unresolved": [
+            "Spade's 'exit 4 of mine-cart scene' is not statically linked to T13 record 42's placement in 0x1E."
+          ]
+        },
+        {
+          "edge_id": "QUEST-11-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-051",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-051",
+          "resulting_world_state_change": "Bucket full of water.",
+          "reward": "Bucket full of water.",
+          "rom_evidence": [
+            "STATIC: empty bucket record 31 (room 0x14, world_x 500) and full bucket record 32 (room 0x14, world_x 900)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-052",
+          "transition": "Fill in graveyard cave area (room 0x14).",
+          "trigger_condition": "Fill the empty old tin bucket with water in that area (grave under the graveyard).",
+          "unresolved": []
+        },
+        {
+          "edge_id": "QUEST-11-E3",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-052",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-052",
+          "resulting_world_state_change": "Fire in Zaks' castle extinguished; access onward opened.",
+          "reward": "Access onward in Zaks' castle.",
+          "rom_evidence": [],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-12",
+          "transition": "Use in Zaks' Castle (rooms 0x20-0x24).",
+          "trigger_condition": "Bucket full of water extinguishes fire in Zaks' castle and opens access onward.",
+          "unresolved": [
+            "Fire object in Zaks' castle not statically identified."
+          ]
+        },
+        {
+          "edge_id": "QUEST-11-E4",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-053",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "No other use known per FAQ; do not invent.",
+          "required_item": "GUIDE-ITEM-053",
+          "resulting_world_state_change": "Dizzy can exit the grave.",
+          "reward": "Exit from grave.",
+          "rom_evidence": [
+            "STATIC: trampet T13 record 44 in room 0x14 (world_x 120, screen_y 80)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "GUIDE-ITEM-038",
+          "transition": "Use in grave area (room 0x14).",
+          "trigger_condition": "Gymnast's bouncy trampet lets Dizzy bounce out of the grave (FAQ author knows no other use).",
+          "unresolved": []
+        },
+        {
+          "edge_id": "QUEST-11-E5",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-039",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-039",
+          "resulting_world_state_change": "Elevator in Zaks' castle activated.",
+          "reward": "Elevator access in Zaks' castle.",
+          "rom_evidence": [
+            "STATIC: skull key T13 record 34 in room 0x17 (graveyard, world_x 1680, world_y 44)."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-12",
+          "transition": "Use at Zaks' castle elevator.",
+          "trigger_condition": "Key with skull motif (graveyard, after bridge kit is used) activates the elevator in Zaks' castle.",
+          "unresolved": [
+            "Elevator object/flag in Zaks' castle not statically identified."
+          ]
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)",
+        "KG-SEC-MINIGAMES: KGifford mini-games / special sequences (research doc section 5, lines 379-423)"
+      ],
+      "name": "Graveyard, spade, bucket and trampet",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Gravedigger's rusty spade",
+          "node_id": "GUIDE-ITEM-038"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Empty old tin bucket",
+          "node_id": "GUIDE-ITEM-051"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Bucket full of water",
+          "node_id": "GUIDE-ITEM-052"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Gymnast's bouncy trampet",
+          "node_id": "GUIDE-ITEM-053"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Key with skull motif",
+          "node_id": "GUIDE-ITEM-039"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Complete DIY rope bridge kit",
+          "node_id": "GUIDE-ITEM-036"
+        }
+      ],
+      "quest_id": "QUEST-11",
+      "summary": "The gravedigger's rusty spade (exit 4 of the mine-cart scene; placed at far left of Bridge Street) opens a diggable grave in the graveyard; the grave area yields the empty old tin bucket (fill with water there to get the bucket full of water) and the gymnast's bouncy trampet (lets Dizzy bounce out of the grave). The bucket full of water extinguishes fire in Zaks' castle and opens access onward; the key with skull motif (graveyard, after the rope bridge kit is used) activates the elevator in Zaks' castle.",
+      "unresolved": []
+    },
+    {
+      "edges": [
+        {
+          "edge_id": "QUEST-12-E1",
+          "edition_scope": [
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "QUEST-12-GATE",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "ROM star total 250 confirmed statically (ED-01); the 210 hidden secrets vs 250 total difference (40 stars) is unresolved (possibly mini-game stars per Yolkfolk).",
+          "required_item": "ALL_MAGIC_STARS",
+          "resulting_world_state_change": "Stargate door / force-field opens when all 250 stars are collected (Aladdin target).",
+          "reward": "Entry to Zaks' tower.",
+          "rom_evidence": [
+            "STATIC: $F92A LDA #$FA; STA $0770 (counter=250); $FC89 DEC $0770 on hidden-secret pickup.",
+            "STATIC: ROM text at file 0x2EC67 ('collect all the stars to enter through his magical stargate door') and 0x2ECD7 ('WELL DONE! YOU HAVE COLLECTED ALL THE STARS AND CAN NOW ENTER ZAKS' TOWER').",
+            "STATIC: 210 hidden-secret star entries in bank-13 tables."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-MINIGAMES: KGifford mini-games / special sequences (research doc section 5, lines 379-423)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-12-GATE",
+          "transition": "Final tower sequence / Showdown in Zaks' Tower.",
+          "trigger_condition": "Access to the final tower is gated by collecting all stars; Yolkfolk: finding all stars removes the force-field blocking the way to Zaks' Tower; ROM text: collect all the stars to enter through the magical stargate door.",
+          "unresolved": [
+            "How the remaining 40 stars are awarded (mini-games / other sources) is not established.",
+            "Star-gate check code location not decoded."
+          ]
+        },
+        {
+          "edge_id": "QUEST-12-E2",
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "evidence_status": "GUIDE_REPORTED",
+          "from_node": "GUIDE-ITEM-033",
+          "item_consumption_or_persistence": "not_specified_by_source",
+          "notes": "",
+          "required_item": "GUIDE-ITEM-033",
+          "resulting_world_state_change": "Main door of Zaks' castle opened.",
+          "reward": "Entry to Zaks' castle.",
+          "rom_evidence": [
+            "STATIC: Zaks' handle T13 record 62 in room 0x1B (pirate ship, world_x 780); item text 53 'ZAKS' PORTCULLIS WINCH HANDLE'."
+          ],
+          "source_id": "KGifford-GameFAQs-1998",
+          "source_section": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "source_url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+          "to_node": "QUEST-12-GATE",
+          "transition": "Use at Zaks' castle main door.",
+          "trigger_condition": "Zaks' portcullis winch handle (from the pirate ship) opens the main door in Zaks' castle.",
+          "unresolved": []
+        }
+      ],
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "guide_sections": [
+        "KG-SEC-MINIGAMES: KGifford mini-games / special sequences (research doc section 5, lines 379-423)",
+        "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)",
+        "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)"
+      ],
+      "name": "Zaks' Castle and final access conditions",
+      "nodes": [
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Zaks' portcullis winch handle",
+          "node_id": "GUIDE-ITEM-033"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Thick Persian rug",
+          "node_id": "GUIDE-ITEM-049"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Bucket full of water",
+          "node_id": "GUIDE-ITEM-052"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Key with skull motif",
+          "node_id": "GUIDE-ITEM-039"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "item",
+          "label": "Magic green bean",
+          "node_id": "GUIDE-ITEM-050"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "character",
+          "label": "Daisy",
+          "node_id": "GUIDE-CHAR-002"
+        },
+        {
+          "edition_scope": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993"
+          ],
+          "kind": "gate_or_location",
+          "label": "QUEST-12-GATE",
+          "node_id": "QUEST-12-GATE"
+        }
+      ],
+      "quest_id": "QUEST-12",
+      "summary": "Daisy is held in Zaks' cloud castle. Access to Zaks' tower is gated by collecting all stars (the ROM initializes a 250-star counter and states the stargate door opens when all stars are collected). Zaks' portcullis winch handle (pirate ship) opens the castle's main door; the thick Persian rug covers a spiky area, the bucket full of water extinguishes fire and opens access onward, the key with skull motif activates the castle elevator, and the magic green bean grows a climbable beanstalk below the castle. The final encounter is Zaks in the final tower sequence ('Showdown in Zaks' Tower').",
+      "unresolved": [
+        "Zaks' Castle rooms 0x20-0x24 are statically described but not represented in Game IR or runtime captures."
+      ]
+    }
+  ],
+  "schema": "rom-inspector-phase13a-quest-dependency-graph/1",
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "summary": {
+    "edge_count": 32,
+    "edges_by_evidence_status": {
+      "GUIDE_REPORTED": 32
+    },
+    "edges_with_not_specified_consumption": 31,
+    "edges_with_rom_static_evidence": 29,
+    "edges_with_runtime_evidence": 0,
+    "guide_claimed_quests": 12,
+    "items_referenced": 29,
+    "quest_count": 12
+  }
+}

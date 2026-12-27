@@ -1,0 +1,128 @@
+{
+  "audit_date": "2026-12-27",
+  "gate_count": 15,
+  "gates": {
+    "QG14.1-01": {
+      "evidence": [
+        "evidence/phase14_1_starting_state.sha256.json",
+        "evidence/build_starting_state_14_1.py"
+      ],
+      "rationale": "Starting-state manifest created before any modification: 9,010 files hashed (cachedirs/.git/phase-14-1 excluded); all protected anchors matched expected hashes.",
+      "status": "PASS"
+    },
+    "QG14.1-02": {
+      "evidence": [
+        "evidence/consistency_matrix.json"
+      ],
+      "rationale": "All headline report figures independently recomputed from Game IR, package, manifests and verification reports; all MATCH (24 facts). The '8 unused' handler phrase was clarified as 8 out-of-table indices 32-39.",
+      "status": "PASS"
+    },
+    "QG14.1-03": {
+      "evidence": [
+        "evidence/unresolved_registry_audit.json"
+      ],
+      "rationale": "All 56 unresolved entries U01-U62 audited against IR, package registry, report, schema/runtime and evidence; 36 corrected, 20 confirmed unchanged; IR-vs-package divergence limited to the documented corrections.",
+      "status": "PASS"
+    },
+    "QG14.1-04": {
+      "evidence": [
+        "evidence/unresolved_registry_audit.json#special_investigations.U21_U32_item_use_dispatch",
+        "game_package/metadata/unresolved_registry.json"
+      ],
+      "rationale": "U21/U32 stale 'unmodelled' claims corrected: 32-entry $8C3D dispatch, record->handler map and 32 descriptors are implemented; handlers 1/4/31 dispatched in D1/D2/D3; remaining 29 descriptors static-only (U51); IR immutable divergence documented.",
+      "status": "PASS"
+    },
+    "QG14.1-05": {
+      "evidence": [
+        "evidence/unresolved_registry_audit.json#special_investigations.U33_room_0f_exits"
+      ],
+      "rationale": "U33 corrected: room 0x11 (17) reconstructed as scene room_11 and $C76F exit exercised in D1 frame 4126 with 0 mandatory mismatches; room 0x13 (19) not reconstructed; thresholds preserved; stale IR/package exit annotations documented.",
+      "status": "PASS"
+    },
+    "QG14.1-06": {
+      "evidence": [
+        "evidence/unresolved_registry_audit.json#special_investigations.U01_U31_player_mode_death_respawn"
+      ],
+      "rationale": "U01/U31/U48 reconciled across six concepts: mode axis/gating modelled; mode=1 transition capture-verified (D1 4398-4400); death progression/respawn static-only; game-over emits game.over without new-game reset wiring; reset profiles encoded separately; capture coverage explicit.",
+      "status": "PASS"
+    },
+    "QG14.1-07": {
+      "evidence": [
+        "evidence/unresolved_registry_audit.json#special_investigations.U42_mine_lift_flag_persistence"
+      ],
+      "rationale": "U42 reclassified UNKNOWN -> STATIC_ONLY: static persistence P1/P2 clear, P3/P4/P5 preserve is resolved; runtime validation kept separate (P5 room_change verified D3; P1-P4 runtime_verified=false).",
+      "status": "PASS"
+    },
+    "QG14.1-08": {
+      "evidence": [
+        "evidence/unresolved_registry_audit.json#special_investigations.U22_t02_handler3_table"
+      ],
+      "rationale": "U22 independently checked against ROM: bank-1 handler-3 table spans $8C18-$8C8C (39 records, params 0-38) before handler-5 table at $8C8D; params 12-38 used by non-target rooms and not extracted; old bank-0 $8C3D jump-table statement corrected; modelled rooms use params <= 11.",
+      "status": "PASS"
+    },
+    "QG14.1-09": {
+      "evidence": [
+        "evidence/unresolved_registry_audit.json#t02_handler_coverage_matrix"
+      ],
+      "rationale": "U38 T02 handler coverage matrix produced for handlers 0-13 with separate static-decode / IR representation / runtime implementation / runtime exercise columns; h0/h2/h3/h5/h6/h8/h9/h10 capture-exercised, h12 evaluated without trigger, h1/h4/h7/h11/h13 out of scope.",
+      "status": "PASS"
+    },
+    "QG14.1-10": {
+      "evidence": [
+        "evidence/quality_gate_audit.json",
+        "quality-gates/quality_gates.json"
+      ],
+      "rationale": "QG-01..QG-27 cross-checked: master/individual statuses and text agree, evidence files exist, only QG-14/QG-18/QG-22 are PARTIAL, 24 PASS supported by evidence; wording/evidence corrections applied to QG-16/17/18/22 without status changes.",
+      "status": "PASS"
+    },
+    "QG14.1-11": {
+      "evidence": [
+        "evidence/phase14_1_validation_results.json",
+        "PHASE14_FINAL_HOLISTIC_REPORT.md#14.3"
+      ],
+      "rationale": "Corrected package metadata and report agree 56/56 (IDs, classifications, descriptions, \u00a78.1 counts); the immutable Game IR v0.13.0 embedded unresolved array retains as-built text/classifications for 36 corrected entries (IR modification forbidden). Divergence is explicit and documented.",
+      "status": "PARTIAL"
+    },
+    "QG14.1-12": {
+      "evidence": [
+        "evidence/phase14_1_validation_results.json"
+      ],
+      "rationale": "All modified JSON files parse; package_manifest validates against package_schema.json; master QG and individual QG JSON files valid.",
+      "status": "PASS"
+    },
+    "QG14.1-13": {
+      "evidence": [
+        "evidence/phase14_1_validation_results.json",
+        "game_package/metadata/package_manifest.json",
+        "artifact_manifest.json"
+      ],
+      "rationale": "package_manifest.json hashes/sizes match all 169 indexed package files after refresh; artifact_manifest.json matches 440 files (0 bad, 0 missing); report/evidence references resolve.",
+      "status": "PASS"
+    },
+    "QG14.1-14": {
+      "evidence": [
+        "evidence/preservation_report.json",
+        "evidence/phase14_1_starting_state.sha256.json",
+        "evidence/phase14_1_final_state.sha256.json"
+      ],
+      "rationale": "Starting vs final SHA-256 comparison: exactly 9 pre-existing documentation/metadata/derived-manifest files changed (all listed), 0 missing, 0 unexpected; ROM, v0.12 IR, Phase 13A/13-static/13 evidence, Phase 14 Stage 0/A/design, Game IR v0.13.0, schema/loader/runtime, resources.py, extracted assets, historical tests unchanged; no Git.",
+      "status": "PASS"
+    },
+    "QG14.1-15": {
+      "evidence": [
+        "evidence/build_starting_state_14_1.py",
+        "evidence/apply_phase14_1_corrections.py",
+        "evidence/build_phase14_1_evidence.py",
+        "evidence/phase14_1_validation_results.json"
+      ],
+      "rationale": "Audit evidence generated reproducibly by build_starting_state_14_1.py, apply_phase14_1_corrections.py and build_phase14_1_evidence.py; validation checks reproduce; audit report documents inputs, corrections, residual findings and exact test results (468 passed/7 failed vs 469/6 baseline).",
+      "status": "PASS"
+    }
+  },
+  "note": "A gate is not PASS when its key claim could not be verified; QG14.1-11 is PARTIAL because the immutable Game IR embedded registry cannot be edited.",
+  "schema": "rom-inspector-phase14-1-quality-gates/1",
+  "tally": {
+    "PARTIAL": 1,
+    "PASS": 14
+  }
+}

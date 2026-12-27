@@ -1,0 +1,22 @@
+{
+  "detail": {
+    "guide_items": 53,
+    "location_agreement_counts": {
+      "conflict": 3,
+      "consistent": 43,
+      "consistent_with_caveat": 1,
+      "consistent_with_corroboration": 1,
+      "wording_differs": 5
+    },
+    "rom_only_items": 1
+  },
+  "evidence": [
+    "GAMEPLAY_KNOWLEDGE_CATALOG.json#items",
+    "output/semantic-model-v2/phase-13a/evidence/rom_item_text_table.json",
+    "output/semantic-model-v2/phase-13a/evidence/rom_t13_item_records.json"
+  ],
+  "id": "QG5",
+  "status": "PASS",
+  "summary": "53/53 guide items normalized and matched to ROM item text records; 64/64 T13 records item-text pointer resolved; edition-specific salt/recipe locations kept as separate gold/Aladdin claims; unknown uses preserved (pygmy cow, trampet); rope reusability preserved as guide claim",
+  "title": "Item catalogue"
+}

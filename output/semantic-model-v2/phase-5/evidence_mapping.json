@@ -1,0 +1,329 @@
+{
+  "schema": "rom-inspector-semantic-model-v2-evidence-mapping/1",
+  "migration_version": "1.0.0",
+  "source_schema": "rom-inspector-semantic-model/1",
+  "source_path": "docs/phase-5/semantic_model.json",
+  "source_sha256": "acb9479056173df5f948ef78fb537c77d746bdd037610adf822e6b01b592e767",
+  "mapping_policy": "Deterministic 1:1 mapping assigned sequentially in v1 evidence_references source order. Legacy EVxx IDs are preserved in each evidence record's legacy_ids and legacy_v1, and remain untyped legacy_evidence_refs on domain records and unknowns.",
+  "entry_count": 22,
+  "entries": [
+    {
+      "legacy_id": "EV01",
+      "evidence_id": "EVD-0001",
+      "kind": "input_rom",
+      "source_class": "rom_image",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV01",
+        "path": "input\\Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+        "kind": "input_rom",
+        "description": "Target ROM (256 KiB PRG, 8 KiB CHR-RAM); unchanged.",
+        "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+      }
+    },
+    {
+      "legacy_id": "EV02",
+      "evidence_id": "EVD-0002",
+      "kind": "address_model",
+      "source_class": "address_model",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV02",
+        "path": "output\\phase-3a-external-tools\\cdl-integration-run\\bank_map.json",
+        "kind": "address_model",
+        "description": "Canonical five-field mapper-71 address model (schema rom-inspector-address-model/1)."
+      }
+    },
+    {
+      "legacy_id": "EV03",
+      "evidence_id": "EVD-0003",
+      "kind": "static_resolver",
+      "source_class": "static_analysis_tool_output",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV03",
+        "path": "output\\phase-3a-external-tools\\cdl-integration-run\\cross_bank_resolution.json",
+        "kind": "static_resolver",
+        "description": "Static bank-state propagation sites S001-S021; S009_EF2B and S010_EF3D CONFIRMED; S011_EF40 / S012_EF4B UNRESOLVED."
+      }
+    },
+    {
+      "legacy_id": "EV04",
+      "evidence_id": "EVD-0004",
+      "kind": "ghidra_export",
+      "source_class": "static_analysis_tool_output",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV04",
+        "path": "output\\analysis-run-v2\\ghidra\\export\\ghidra_bank_functions.json",
+        "kind": "ghidra_export",
+        "description": "Bank-aware overlay functions and ranges; body_size arithmetic inconsistencies documented in I03."
+      }
+    },
+    {
+      "legacy_id": "EV05",
+      "evidence_id": "EVD-0005",
+      "kind": "ghidra_export",
+      "source_class": "static_analysis_tool_output",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV05",
+        "path": "output\\analysis-run-v2\\ghidra\\export\\ghidra_bank_sites.json",
+        "kind": "ghidra_export",
+        "description": "Bank-qualified cross-bank sites from the Phase 2 overlay pass."
+      }
+    },
+    {
+      "legacy_id": "EV06",
+      "evidence_id": "EVD-0006",
+      "kind": "ghidra_decompile",
+      "source_class": "static_analysis_tool_output",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV06",
+        "path": "output\\analysis-run-v2\\ghidra\\export\\decompile_bank08_FUN_92aa.c, decompile_bank00_FUN_8001.c, decompile_bank12_FUN_b500.c, decompile_bank12_FUN_9edb.c, decompile_bank01_FUN_8650.c",
+        "kind": "ghidra_decompile",
+        "description": "Existing Ghidra decompilations inspected for orientation; raw byte disassembly and emulation used where decompiler output was truncated or had artifacts."
+      }
+    },
+    {
+      "legacy_id": "EV07",
+      "evidence_id": "EVD-0007",
+      "kind": "prg_image",
+      "source_class": "rom_image",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV07",
+        "path": "output\\analysis-run-v2\\ghidra\\extracted\\fantastic_adventures_of_dizzy_the_usa_al.prg",
+        "kind": "prg_image",
+        "description": "262,144-byte PRG image used for all byte disassembly, table parsing and decoder verification.",
+        "sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f"
+      }
+    },
+    {
+      "legacy_id": "EV08",
+      "evidence_id": "EVD-0008",
+      "kind": "cdl",
+      "source_class": "runtime_capture",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV08",
+        "path": "output\\phase-3a-external-tools\\cdl\\dizzy_session.cdl + output\\phase-3a-external-tools\\cdl-integration-run\\cdl_analysis.json",
+        "kind": "cdl",
+        "description": "FCEUX CDL capture for the 1200-frame session and canonical analysis; PRG code/data coverage per physical bank.",
+        "sha256": "cb253b854a40aa9f3c0df2eb3d63ffa0240cd96ac54db1b8cb006a482cef3918 / analysis f9c5a2c9fdb667402bd02b0a81b7d22625ff5c84847cfbfff75257473a9199e9"
+      }
+    },
+    {
+      "legacy_id": "EV09",
+      "evidence_id": "EVD-0009",
+      "kind": "runtime_trace",
+      "source_class": "runtime_capture",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV09",
+        "path": "output\\phase-3a-external-tools\\cdl-integration-run\\traces\\bank_trace_events.ndjson (+ bank_trace_summary.json, bank_trace_header.json)",
+        "kind": "runtime_trace",
+        "description": "56,846 events (45,213 EXEC, 11,581 mapper_write, 52 watchpoint) with active_bank/cycle/frame.",
+        "sha256": "1f24a5d585f75141f89600131dbb536f2c39afd2eb70d11f4b2e111d999f98b3"
+      }
+    },
+    {
+      "legacy_id": "EV10",
+      "evidence_id": "EVD-0010",
+      "kind": "runtime_join",
+      "source_class": "runtime_derived_artifact",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV10",
+        "path": "output\\phase-3a-external-tools\\cdl-integration-run\\traces\\cross_bank_runtime_evidence.json",
+        "kind": "runtime_join",
+        "description": "Static-site to runtime join for cross-bank calls.",
+        "sha256": "08ee03e06e279c490dc3a2d89814a689814dc59df0819c714f60d13eb934b41f"
+      }
+    },
+    {
+      "legacy_id": "EV11",
+      "evidence_id": "EVD-0011",
+      "kind": "runtime_state",
+      "source_class": "runtime_capture",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV11",
+        "path": "output\\phase-3a-external-tools\\cdl-integration-run\\traces\\runtime_state.json",
+        "kind": "runtime_state",
+        "description": "Register snapshots, input windows, mapper writes and PPU/IO counters for the 1200-frame session.",
+        "sha256": "b8e06a53eb49809643a550e09e4a1fc68cad88d73a4c6d92012e56609615405c"
+      }
+    },
+    {
+      "legacy_id": "EV12",
+      "evidence_id": "EVD-0012",
+      "kind": "ram_snapshots",
+      "source_class": "runtime_capture",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV12",
+        "path": "output\\analysis-run-v2\\traces\\ram_frame_0240.bin, ram_frame_0600.bin, ram_frame_0960.bin, ram_frame_1200.bin",
+        "kind": "ram_snapshots",
+        "description": "2,048-byte CPU RAM snapshots at frames 240/600/960/1200.",
+        "sha256": "240: 9d0511613c04cd7c042ae2fc4807126f0c21c5a0e5c44be29f24e895da7ecbb6; 600: fac5f4803e3b2a7f7470396d47a0512a8db87c2cbc4fa8a3dd0b6f6769757c2b; 960: 2334eb15afe179f7854def794baec8365ae5dd50408ac2e504bb05d5e99a65d3; 1200: 00fefb5abf5856abd4127ae25c0ef66fd6ac7f057540d1610d50416e25849f8f"
+      }
+    },
+    {
+      "legacy_id": "EV13",
+      "evidence_id": "EVD-0013",
+      "kind": "ppu_snapshots",
+      "source_class": "runtime_capture",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV13",
+        "path": "output\\analysis-run-v2\\traces\\nametable_frame_0960.bin, chr_pattern_frame_0960.bin, palette_frame_0960.bin (also frames 240/600/1200)",
+        "kind": "ppu_snapshots",
+        "description": "PPU memory captures used for byte-exact reconstruction checks: nametable 4096 B ($2000-$2FFF), CHR-RAM 8192 B, palette 32 B.",
+        "sha256": "nt960 cd0d135d1d83dc699cc1c3ea95ca449e0d62444e6e8d1fbd366ab133bc8a6156; chr960 8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226; pal960 1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+      }
+    },
+    {
+      "legacy_id": "EV14",
+      "evidence_id": "EVD-0014",
+      "kind": "mapper_log",
+      "source_class": "runtime_capture",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV14",
+        "path": "output\\analysis-run-v2\\traces\\mapper_writes.log",
+        "kind": "mapper_log",
+        "description": "Legacy mapper write log (additional context; full-run events in EV09 used instead)."
+      }
+    },
+    {
+      "legacy_id": "EV15",
+      "evidence_id": "EVD-0015",
+      "kind": "fixed_bank_disassembly",
+      "source_class": "static_analysis_artifact",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV15",
+        "path": "output\\phase-3a-external-tools\\cdl-integration-run\\disassembly\\fixed_bank_recursive.asm",
+        "kind": "fixed_bank_disassembly",
+        "description": "Recursive-descent fixed-bank listing; cross-checked against raw byte disassembly of fixed bank 15."
+      }
+    },
+    {
+      "legacy_id": "EV16",
+      "evidence_id": "EVD-0016",
+      "kind": "screenshots",
+      "source_class": "visual_capture",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV16",
+        "path": "output\\analysis-run-v2\\screenshots\\fceux_frame_0240.png, _0360.png, _0600.png, _0720.png, _0780.png, _0900.png, _0960.png, _1140.png, _1200.png",
+        "kind": "screenshots",
+        "description": "FCEUX screenshots used as visual context (logo frame 240, title frame 600, intro text frames 720/780, gameplay room frames 900-1200)."
+      }
+    },
+    {
+      "legacy_id": "EV17",
+      "evidence_id": "EVD-0017",
+      "kind": "poc_findings",
+      "source_class": "prior_analysis",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV17",
+        "path": "output\\analysis-run\\gameplay_findings.json",
+        "kind": "poc_findings",
+        "description": "PoC findings G1-G15 and screenshot timeline; used only for screen context."
+      }
+    },
+    {
+      "legacy_id": "EV18",
+      "evidence_id": "EVD-0018",
+      "kind": "prior_phase_deliverable",
+      "source_class": "prior_phase_artifact",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV18",
+        "path": "docs\\phase-4\\SEMANTIC_RECONSTRUCTION_REPORT.md, docs\\phase-4\\semantic_model.json, docs\\phase-4\\EVIDENCE_INDEX.md",
+        "kind": "prior_phase_deliverable",
+        "description": "Phase 4 sound-engine model; supplied verified context for $92AA, bank-8 $8001/$904D, $EFF0 and bank-0 $8001; not treated as primary evidence where re-derived here."
+      }
+    },
+    {
+      "legacy_id": "EV19",
+      "evidence_id": "EVD-0019",
+      "kind": "prior_phase_reports",
+      "source_class": "prior_phase_artifact",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV19",
+        "path": "PHASE_2_FINAL_REPORT.md, docs\\phase-1.5\\MAPPER_AWARE_GHIDRA_EXPERIMENT.md",
+        "kind": "prior_phase_reports",
+        "description": "Bank-aware overlay/address-model design and prior evidence notes."
+      }
+    },
+    {
+      "legacy_id": "EV20",
+      "evidence_id": "EVD-0020",
+      "kind": "derived_static",
+      "source_class": "derived_analysis",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV20",
+        "path": "Derived static analysis and decoder emulation (this phase, over EV07)",
+        "kind": "derived_static",
+        "description": "Byte-level 6502 disassembly; table parsing; exact state-machine/6502-stub execution of $D98B, $FA45/$FA86/$FA94, $DE1C/$DEBF, $BDD6/$DA5A/$DA92 and room-renderer arithmetic; compared byte-for-byte with EV12/EV13."
+      }
+    },
+    {
+      "legacy_id": "EV21",
+      "evidence_id": "EVD-0021",
+      "kind": "run_metadata",
+      "source_class": "run_metadata",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV21",
+        "path": "output\\phase-3a-external-tools\\cdl-integration-run\\metadata.json, ROM_ANALYSIS_REPORT.md",
+        "kind": "run_metadata",
+        "description": "Integration-run metadata and report confirming ROM-hash unchanged and stage provenance."
+      }
+    },
+    {
+      "legacy_id": "EV22",
+      "evidence_id": "EVD-0022",
+      "kind": "cpu_traces",
+      "source_class": "runtime_capture",
+      "authority_assessment": "unclassified",
+      "legacy_entry": {
+        "id": "EV22",
+        "path": "output\\analysis-run-v2\\traces\\cpu_trace_*.txt, runtime_state.txt",
+        "kind": "cpu_traces",
+        "description": "Short per-frame CPU traces and legacy runtime state text; dense windows sampled at frames 1, 19-22, 620, 900, 1060."
+      }
+    }
+  ],
+  "reverse_lookup": {
+    "EV01": "EVD-0001",
+    "EV02": "EVD-0002",
+    "EV03": "EVD-0003",
+    "EV04": "EVD-0004",
+    "EV05": "EVD-0005",
+    "EV06": "EVD-0006",
+    "EV07": "EVD-0007",
+    "EV08": "EVD-0008",
+    "EV09": "EVD-0009",
+    "EV10": "EVD-0010",
+    "EV11": "EVD-0011",
+    "EV12": "EVD-0012",
+    "EV13": "EVD-0013",
+    "EV14": "EVD-0014",
+    "EV15": "EVD-0015",
+    "EV16": "EVD-0016",
+    "EV17": "EVD-0017",
+    "EV18": "EVD-0018",
+    "EV19": "EVD-0019",
+    "EV20": "EVD-0020",
+    "EV21": "EVD-0021",
+    "EV22": "EVD-0022"
+  }
+}

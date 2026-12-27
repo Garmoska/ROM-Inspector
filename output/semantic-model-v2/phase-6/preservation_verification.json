@@ -1,0 +1,152 @@
+{
+  "schema": "rom-inspector-preservation-verification/1",
+  "module": "rom_inspector.chr_ram_timeline",
+  "module_version": "1.0.0",
+  "baseline": "output/semantic-model-v2/phase-6/preservation_baseline.sha256.json",
+  "baseline_sha256": "ed7f9d361751bd3b51f555a77e7a672594be64f8f4ebba434853b6a36f5d496f",
+  "baseline_scope": "all pre-existing repository files excluding __pycache__, .pytest_cache, .pyc and output/semantic-model-v2/phase-6/ implementation artifacts",
+  "baseline_file_count": 972,
+  "protected_files_checked": 972,
+  "unchanged_count": 972,
+  "modified_count": 0,
+  "missing_count": 0,
+  "modified": [],
+  "missing": [],
+  "key_protected_checks": [
+    {
+      "path": "src/rom_inspector/chr_ram_verifier.py",
+      "baseline_present": true,
+      "expected_sha256": "de9bb226244a783729895df261b751dd51cc238aaa9311a306a2fa14c82a3cc6",
+      "actual_sha256": "de9bb226244a783729895df261b751dd51cc238aaa9311a306a2fa14c82a3cc6",
+      "status": "unchanged"
+    },
+    {
+      "path": "src/rom_inspector/semantic_model_v2.py",
+      "baseline_present": true,
+      "expected_sha256": "1f84dd4f702f3f83870cedeac50906dc9d89a580b6bb5574c1f0f658bf8d7074",
+      "actual_sha256": "1f84dd4f702f3f83870cedeac50906dc9d89a580b6bb5574c1f0f658bf8d7074",
+      "status": "unchanged"
+    },
+    {
+      "path": "src/rom_inspector/semantic_model_v2.schema.json",
+      "baseline_present": true,
+      "expected_sha256": "18643bab2a1716133113d3e6897ac2d256ab6414949414adf350f35d317f1c10",
+      "actual_sha256": "18643bab2a1716133113d3e6897ac2d256ab6414949414adf350f35d317f1c10",
+      "status": "unchanged"
+    },
+    {
+      "path": "src/rom_inspector/cpu6502.py",
+      "baseline_present": true,
+      "expected_sha256": "ca4eb2e58012af4a9d1d6108894542865fac2414b19dbdb274b94d6da2dbbc13",
+      "actual_sha256": "ca4eb2e58012af4a9d1d6108894542865fac2414b19dbdb274b94d6da2dbbc13",
+      "status": "unchanged"
+    },
+    {
+      "path": "src/rom_inspector/emulator_analyzer.py",
+      "baseline_present": true,
+      "expected_sha256": "e7bdc16c52915191d8fc4ca28d81e1a0549b0a8f675c1e2a0dca386b6165f647",
+      "actual_sha256": "e7bdc16c52915191d8fc4ca28d81e1a0549b0a8f675c1e2a0dca386b6165f647",
+      "status": "unchanged"
+    },
+    {
+      "path": "src/rom_inspector/graphics_analyzer.py",
+      "baseline_present": true,
+      "expected_sha256": "5a36dd4213f2b4c8b4d28387390c2bb6e6caf6af48f6f25759ffe33684ef5730",
+      "actual_sha256": "5a36dd4213f2b4c8b4d28387390c2bb6e6caf6af48f6f25759ffe33684ef5730",
+      "status": "unchanged"
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/semantic_model.v2.json",
+      "baseline_present": true,
+      "expected_sha256": "caf1aae64e5ae906dfb0bffd6ef13b47e532f98428a64cd3e5eaf91cc448bf28",
+      "actual_sha256": "caf1aae64e5ae906dfb0bffd6ef13b47e532f98428a64cd3e5eaf91cc448bf28",
+      "status": "unchanged"
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/semantic_model.v2.schema.json",
+      "baseline_present": true,
+      "expected_sha256": "18643bab2a1716133113d3e6897ac2d256ab6414949414adf350f35d317f1c10",
+      "actual_sha256": "18643bab2a1716133113d3e6897ac2d256ab6414949414adf350f35d317f1c10",
+      "status": "unchanged"
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.json",
+      "baseline_present": true,
+      "expected_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+      "actual_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+      "status": "unchanged"
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.schema.json",
+      "baseline_present": true,
+      "expected_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+      "actual_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+      "status": "unchanged"
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/verification/verification_result.json",
+      "baseline_present": true,
+      "expected_sha256": "c6c1182b209a4d521bf448a664d1aa9b7cc72f47469c954a93d22f04691c69f4",
+      "actual_sha256": "c6c1182b209a4d521bf448a664d1aa9b7cc72f47469c954a93d22f04691c69f4",
+      "status": "unchanged"
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/verification/verification_evidence.json",
+      "baseline_present": true,
+      "expected_sha256": "25f20d9d56e0bb87e79f9b1b25ee45b44a9e02ddf093a4f146991f25f5c121bf",
+      "actual_sha256": "25f20d9d56e0bb87e79f9b1b25ee45b44a9e02ddf093a4f146991f25f5c121bf",
+      "status": "unchanged"
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/verification/reconstructed_chr_ram.bin",
+      "baseline_present": true,
+      "expected_sha256": "0aecea2fdc758d69e913af21c88726a596e2ae3410bc98fcfeedc95cae9a5469",
+      "actual_sha256": "0aecea2fdc758d69e913af21c88726a596e2ae3410bc98fcfeedc95cae9a5469",
+      "status": "unchanged"
+    },
+    {
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "baseline_present": true,
+      "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "status": "unchanged"
+    },
+    {
+      "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+      "baseline_present": true,
+      "expected_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "actual_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "status": "unchanged"
+    },
+    {
+      "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+      "baseline_present": true,
+      "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "status": "unchanged"
+    },
+    {
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+      "baseline_present": true,
+      "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "status": "unchanged"
+    },
+    {
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/ppu_bus_writes.ndjson",
+      "baseline_present": true,
+      "expected_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+      "actual_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+      "status": "unchanged"
+    },
+    {
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/cpu_ppu_reg_writes.ndjson",
+      "baseline_present": true,
+      "expected_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+      "actual_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+      "status": "unchanged"
+    }
+  ],
+  "key_protected_all_unchanged": true,
+  "status": "passed"
+}

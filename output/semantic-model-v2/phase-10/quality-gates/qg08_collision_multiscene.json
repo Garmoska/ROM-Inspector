@@ -1,0 +1,68 @@
+{
+  "schema": "rom-inspector-phase10-collision-multiscene/1",
+  "collision_room0e": {
+    "player_world_x_range": [
+      272,
+      841
+    ],
+    "player_screen_y_range": [
+      116,
+      184
+    ],
+    "behaviours_exercised": [
+      "flat floor walking (x 720->841 and 512->272)",
+      "diagonal step climbing up-left (x 432->272, y 184->152)",
+      "step descent right (x 382->430, y 152->184)",
+      "jump from floor (frames 1672-1705 and 2362-2400)",
+      "left wall stop at world X 272 (y 152)",
+      "jump from platform edge (x 382) into T02 handler-2 object"
+    ],
+    "collision_out_of_range_events": 0,
+    "state_fields_exact_player_motion": [
+      "player.world_x",
+      "player.world_x_prev",
+      "player.screen_x",
+      "player.screen_x_prev",
+      "player.screen_y",
+      "player.screen_y_prev",
+      "player.vel_y",
+      "player.grounded",
+      "player.anim_state",
+      "player.anim_index",
+      "player.anim_tile",
+      "player.anim_flip",
+      "scroll.*",
+      "accel",
+      "dir.request",
+      "dir.active",
+      "player.frac_x"
+    ],
+    "state_checks_total": 224224,
+    "mandatory_mismatches": 0
+  },
+  "multiscene": {
+    "transitions": [
+      {
+        "room": 14,
+        "spawn_x": 720,
+        "tick": 672
+      },
+      {
+        "room": 0,
+        "spawn_x": 430,
+        "tick": 1802
+      }
+    ],
+    "loads": [
+      "Room 0 -> Room 0x0E: 14 loading ticks (frames 1572-1585), header step 1, scroll step 4, save/reset step 13, ready step 14",
+      "Room 0x0E -> Room 0: 14 loading ticks (frames 2702-2715), same milestones; room_ready kept 1 (original $074B never cleared)"
+    ],
+    "persistent_state": "T13 active flags, T02 flag bytes ($0774/$077B), visited bitmap ($0712/$0713), queue B slots, RNG and ambient state persist; animation/scroll/spawn reset per load",
+    "final_state_match": true,
+    "synthetic_edge_tests": [
+      "tests/game_ir/test_phase10_runtime.py::test_scene_transition_flag_255",
+      "tests/game_ir/test_phase10_runtime.py::test_scene_load_save_reset_queue_b_persistence",
+      "tests/game_ir/test_phase10_runtime.py::test_room_visit_reward"
+    ]
+  }
+}

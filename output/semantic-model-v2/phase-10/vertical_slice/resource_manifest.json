@@ -1,0 +1,1103 @@
+{
+  "asset_format_version": "phase10-assets/1",
+  "base": "Phase 8 resources (extract_assets.py) + Phase 9 room-0E/SFX resources (extract_phase9_assets.py) + Phase 10 T02/visit/song tables and Room 0x0E/Room 0 metadata (extract_phase10_assets.py)",
+  "capture_bytes_used_as_reconstruction_input": false,
+  "deterministic": true,
+  "files": [
+    "audio/music_song_11.json",
+    "audio/sfx_12.json",
+    "audio/sfx_15.json",
+    "audio/sfx_9.json",
+    "graphics/chr_room0.bin",
+    "graphics/chr_room0e.bin",
+    "metadata/move_speed_table.json",
+    "metadata/room0_decor.json",
+    "metadata/room0_load.json",
+    "metadata/room0_metadata.json",
+    "metadata/room0e_metadata.json",
+    "metadata/room0e_t02_handlers.json",
+    "metadata/room0e_t13_objects.json",
+    "palettes/bg_room0.json",
+    "palettes/bg_room0e.json",
+    "palettes/nes_rgb_fceux.json",
+    "palettes/sprite_room0.json",
+    "palettes/sprite_room0e.json",
+    "raw/room0_collision_aux.bin",
+    "raw/room0_descriptors.bin",
+    "raw/room0_header.bin",
+    "raw/room0_map.bin",
+    "raw/room0e_collision_aux.bin",
+    "raw/room0e_descriptors.bin",
+    "raw/room0e_header.bin",
+    "raw/room0e_map.bin",
+    "sprites/animations.json",
+    "sprites/player_metasprites.json",
+    "tables/b8c5_effect_sequence.json",
+    "tables/b8c5_move_offsets.json",
+    "tables/room_visit_bit_masks.json",
+    "tables/room_visit_group.json",
+    "tables/song_request_by_room.json",
+    "tables/t02_handler0_oscillating.json",
+    "tables/t02_handler2_toggle.json",
+    "tables/t02_handler3_toggle.json",
+    "tilemaps/hud_attributes.bin",
+    "tilemaps/hud_tiles.bin",
+    "tilemaps/room0_attributes.bin",
+    "tilemaps/room0_collision.bin",
+    "tilemaps/room0_tiles.bin",
+    "tilemaps/room0e_attributes.bin",
+    "tilemaps/room0e_collision.bin",
+    "tilemaps/room0e_tiles.bin"
+  ],
+  "generated_by": "tools/game_ir/extract_assets.py + tools/game_ir/extract_phase9_assets.py + tools/game_ir/extract_phase10_assets.py",
+  "phase7_chr_references": {
+    "chr.room0": "output/semantic-model-v2/phase-7/chr_ram_reconstruction.room0_regression.bin",
+    "chr.room0e": "output/semantic-model-v2/phase-7/chr_ram_reconstruction.room_0E.bin"
+  },
+  "resource_count": 44,
+  "resources": [
+    {
+      "completeness": "complete_for_slice",
+      "confidence": "STATIC",
+      "decoded_format": "json_expanded_static_data",
+      "decoded_size_bytes": 9698,
+      "decoding_method": "static table decode per fixed-bank engine semantics",
+      "destination_path": "assets/sprites/animations.json",
+      "evidence_refs": [
+        "fixed:$D522",
+        "fixed:$D12E",
+        "fixed:$E383",
+        "fixed:$D151"
+      ],
+      "original_encoding": "metasprite/animation descriptor tables",
+      "resource_id": "animations.player",
+      "sha256": "7def2fbbd2036c03b5108c8b322b3d56ac2aaf1a43452495ae5d726b205ea933",
+      "source_bank": 15,
+      "source_cpu_address": "$D151/$D12E",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "animation_table"
+    },
+    {
+      "completeness": "request_exact",
+      "confidence": "STATIC/INFERRED",
+      "decoded_format": "json_audio_descriptor",
+      "decoded_size_bytes": 494,
+      "decoding_method": "static table extraction; waveform reproduction explicitly out of scope",
+      "destination_path": "assets/audio/music_song_11.json",
+      "evidence_refs": [
+        "phase4:SEMANTIC_RECONSTRUCTION_REPORT.md"
+      ],
+      "original_encoding": "SFX/music request descriptor tables",
+      "resource_id": "audio.music_song_11",
+      "sha256": "1c8cc06dfe028b3a3232a09e515d50988c7b42bf0c4919219c2a04c660171e49",
+      "source_bank": "15,(8)",
+      "source_cpu_address": "$899A/$EFF0",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "music_descriptor"
+    },
+    {
+      "completeness": "request_exact",
+      "confidence": "STATIC",
+      "decoded_format": "json_audio_descriptor",
+      "decoded_size_bytes": 905,
+      "decoding_method": "static request descriptor extraction; waveform reproduction explicitly out of scope",
+      "destination_path": "assets/audio/sfx_12.json",
+      "evidence_refs": [
+        "phase4:SFX trigger API",
+        "fixed:$F98D-$F9AD"
+      ],
+      "original_encoding": "SFX request table entry",
+      "resource_id": "audio.sfx_12",
+      "sha256": "1fd13e0e6aa87ade8a4738404db446af872cc9dd4f3c6e25e44ef953950472d8",
+      "source_bank": "15",
+      "source_cpu_address": "$F98D/$F9AE[12]",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "sound_effect_descriptor"
+    },
+    {
+      "completeness": "request_exact",
+      "confidence": "STATIC",
+      "decoded_format": "json_audio_descriptor",
+      "decoded_size_bytes": 894,
+      "decoding_method": "static request descriptor extraction; waveform reproduction explicitly out of scope",
+      "destination_path": "assets/audio/sfx_15.json",
+      "evidence_refs": [
+        "phase4:SFX trigger API",
+        "fixed:$F98D-$F9AD"
+      ],
+      "original_encoding": "SFX request table entry",
+      "resource_id": "audio.sfx_15",
+      "sha256": "68d889d38b0992b9d560e24549b87ec16b5c9f75f6858be4d12e6760b9bfd0d8",
+      "source_bank": "15",
+      "source_cpu_address": "$F98D/$F9AE[15]",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "sound_effect_descriptor"
+    },
+    {
+      "completeness": "request_exact",
+      "confidence": "STATIC/INFERRED",
+      "decoded_format": "json_audio_descriptor",
+      "decoded_size_bytes": 1048,
+      "decoding_method": "static table extraction; waveform reproduction explicitly out of scope",
+      "destination_path": "assets/audio/sfx_9.json",
+      "evidence_refs": [
+        "phase4:SEMANTIC_RECONSTRUCTION_REPORT.md"
+      ],
+      "original_encoding": "SFX/music request descriptor tables",
+      "resource_id": "audio.sfx_9",
+      "sha256": "9d07983a53bf9d0462b2af4b13ec0a13110c6b0be24aec1608ee00041704e2d8",
+      "source_bank": "15,(8)",
+      "source_cpu_address": "$F98D/$F9AE/$9C32/$FF12",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "sound_effect_descriptor"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 8192,
+        "pattern_tables": 2,
+        "tiles": 512
+      },
+      "decoded_format": "nes_chr_ram_2bpp_2_pattern_tables",
+      "decoded_size_bytes": 8192,
+      "decoding_method": "rom_inspector.chr_ram_scenarios: Phase-7 deterministic room-0 scenario over frozen Phase-6 timeline; ROM-only (power_on_unknown initial, no capture bytes)",
+      "destination_path": "assets/graphics/chr_room0.bin",
+      "evidence_refs": [
+        "phase7:scenario_room0_phase6_regression.json",
+        "phase7:chr_ram_reconstruction.room0_regression.bin",
+        "chr_operation_discovery.discover_new_game_transition_ops"
+      ],
+      "notes": "Matches Phase 7 room-0 regression binary byte-for-byte. Background tiles use pattern table $1000; sprite tiles use pattern table $0000.",
+      "original_encoding": "NES 2bpp CHR-RAM reconstructed from ROM-resident loader tables/streams",
+      "resource_id": "chr.room0",
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "source_bank": "7,15 + bank0 loader tables (multi-bank room-0 static reconstruction)",
+      "source_cpu_address": "CHR-RAM $0000-$1FFF",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "chr_ram_image"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 8192,
+        "pattern_tables": 2,
+        "tiles": 512
+      },
+      "decoded_format": "nes_chr_ram_2bpp_2_pattern_tables",
+      "decoded_size_bytes": 8192,
+      "decoding_method": "frozen Phase 7 static reconstruction for ordinary room_change from room 0 to room 0x0E (ROM-only, no capture input); byte-identical to naturally captured CHR at frames 1590-1700",
+      "destination_path": "assets/graphics/chr_room0e.bin",
+      "evidence_refs": [
+        "phase7:chr_ram_reconstruction.room_0E.bin",
+        "phase7:scenario_room0e_carryover.json",
+        "validation:chr_1590.bin",
+        "validation:chr_1700.bin"
+      ],
+      "notes": "Reused verified Phase-7 reconstruction; equal to chr_ram_reconstruction.room_0E.bin SHA-256 71cb66cb...; 352 bytes retain prior room-0 final writers on the ordinary room_change path.",
+      "original_encoding": "NES 2bpp CHR-RAM reconstructed from ROM-resident loader tables/streams",
+      "resource_id": "chr.room0e",
+      "sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+      "source_bank": "7,15,8 + bank0 room-change loader tables",
+      "source_cpu_address": "CHR-RAM $0000-$1FFF",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "chr_ram_image"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "height_tiles": 24,
+        "width_tiles": 60
+      },
+      "decoded_format": "u8_solid_flags_row_major",
+      "decoded_size_bytes": 1440,
+      "decoding_method": "static implementation of $DF48 tile solidity: solid = aux[tile>>3] & (0x80>>(tile&7))",
+      "destination_path": "assets/tilemaps/room0_collision.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_headers[room_id=0]",
+        "fixed:$DF48-$E03A collision",
+        "bank1:$B9AA aux table"
+      ],
+      "notes": "1 = solid for the whole 8x8 tile; equivalent to $DF48 for room 0.",
+      "original_encoding": "derived from descriptor low3 class, high5 group, bank1 aux mask table",
+      "resource_id": "collision.room0",
+      "sha256": "923d5986c6379cfee8b61e6f2201b22dd004cd4bfb4d635aead5e6096106d3d8",
+      "source_bank": "2,5,1",
+      "source_cpu_address": "map $8001; descriptors $8001; aux $B9AA",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "collision_tilemap"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "height_tiles": 24,
+        "width_tiles": 312
+      },
+      "decoded_format": "u8_solid_flags_row_major",
+      "decoded_size_bytes": 7488,
+      "decoding_method": "static $DF48 tile solidity: solid = aux[tile>>3] & (0x80>>(tile&7))",
+      "destination_path": "assets/tilemaps/room0e_collision.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_headers[room_id=14]",
+        "fixed:$DF48-$E03A",
+        "bank1:$BA18 aux table"
+      ],
+      "notes": "Collision layer not exercised by post-transition idle verification; extracted generically for scene completeness.",
+      "original_encoding": "derived from descriptor low3 class, high5 group, bank1 aux mask table",
+      "resource_id": "collision.room0e",
+      "sha256": "f26d594cd8f71761fe0a2500e74ac75a12668d53b5bafe9f19410d4f87f31ce5",
+      "source_bank": "2,5,1",
+      "source_cpu_address": "map $89C1; descriptors $86A5; aux $BA18",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "collision_tilemap"
+    },
+    {
+      "completeness": "complete_for_slice",
+      "confidence": "DERIVED",
+      "decoded_format": "json",
+      "decoded_size_bytes": 1313,
+      "decoding_method": "static extraction",
+      "destination_path": "assets/metadata/room0_decor.json",
+      "evidence_refs": [
+        "phase7:room inventory"
+      ],
+      "original_encoding": "ROM table/object record",
+      "resource_id": "decor.room0",
+      "sha256": "877ce33233a773ad8f690bd4216617c3670790ddaee2fd624a20fb2dc5688c9b",
+      "source_bank": "3,15",
+      "source_cpu_address": "$F5F3/T13,$8613 bank3,$888D",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "decor_sprites"
+    },
+    {
+      "completeness": "complete_for_slice",
+      "confidence": "STATIC",
+      "decoded_format": "json_metadata",
+      "decoded_size_bytes": 3131,
+      "decoding_method": "Phase-7 room inventory + direct ROM decode",
+      "destination_path": "assets/metadata/room0_metadata.json",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json"
+      ],
+      "original_encoding": "mixed ROM structures",
+      "resource_id": "metadata.room0",
+      "sha256": "339f7274bb1f5a013a00482a5816572137a7d22e65f62f3ca2fab3398b1355e7",
+      "source_bank": "1,2,5,fixed",
+      "source_cpu_address": "$9FC6;$8001;$8001;$C73C",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "metadata"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_format": "json",
+      "decoded_size_bytes": 1266,
+      "decoding_method": "static decode of Phase 7 room header inventory and dispatch scan",
+      "destination_path": "assets/metadata/room0_load.json",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_headers[room_id=0]",
+        "fixed:$C500-$C712"
+      ],
+      "original_encoding": "room 0 header + T02 dispatch indices + C500 constants",
+      "resource_id": "metadata.room0_load",
+      "sha256": "afc45c875a7af6938742403d20622deab8a025db9101ae1efcf4a59d0e22e121",
+      "source_bank": 1,
+      "source_cpu_address": "$9FC6",
+      "source_file_offset": 24550,
+      "source_prg_offset": 24534,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "json_decoded_metadata"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_format": "json_metadata",
+      "decoded_size_bytes": 5682,
+      "decoding_method": "Phase-7 room inventory + direct ROM decode",
+      "destination_path": "assets/metadata/room0e_metadata.json",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json",
+        "phase7:t02_script_table",
+        "phase7:t13_object_graphics"
+      ],
+      "original_encoding": "mixed ROM structures",
+      "resource_id": "metadata.room0e",
+      "sha256": "e7586353c22be997a6045448afa7041a6c4e7e181b65f388c03700205bc0dd46",
+      "source_bank": "1,2,5,fixed",
+      "source_cpu_address": "$A77A;$89C1;F883/T13",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "metadata"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_format": "json",
+      "decoded_size_bytes": 7063,
+      "decoding_method": "static decode of Phase 7 T02 inventory with Phase 10 ROM table reads",
+      "destination_path": "assets/metadata/room0e_t02_handlers.json",
+      "evidence_refs": [
+        "phase7:t02_script_table",
+        "bank1:$8650-$86CD",
+        "bank1:$919E/$9365/$93CA"
+      ],
+      "original_encoding": "T02 3-byte script entries + per-handler data tables",
+      "resource_id": "metadata.room0e_t02_handlers",
+      "sha256": "c1b953fb1972c897478245517dd117377e9be9c9be008c0b94af0f3bb805239b",
+      "source_bank": 1,
+      "source_cpu_address": "$86CE/$8AB3/$8BA0/$8C18/$919E/$9365/$93CA",
+      "source_file_offset": 18158,
+      "source_prg_offset": 18142,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "json_decoded_metadata"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_format": "json",
+      "decoded_size_bytes": 4427,
+      "decoding_method": "static decode of Phase 7 T13 inventory with Phase 10 slot/tile-base derivation",
+      "destination_path": "assets/metadata/room0e_t13_objects.json",
+      "evidence_refs": [
+        "phase7:t13_object_graphics.records",
+        "bank0:$888D-$8965"
+      ],
+      "original_encoding": "64 x 10-byte T13 records; 5 records for room 14",
+      "resource_id": "metadata.room0e_t13_objects",
+      "sha256": "8e0202f5c9bd42023e420ed7c6f218f6b40d26fe198dfdd923b554988d1fc650",
+      "source_bank": 15,
+      "source_cpu_address": "$F599 fixed T13 table",
+      "source_file_offset": 259513,
+      "source_prg_offset": 259497,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "json_decoded_metadata"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_format": "nes_color_indices_json",
+      "decoded_size_bytes": 1221,
+      "decoding_method": "static palette extraction (see file metadata)",
+      "destination_path": "assets/palettes/bg_room0.json",
+      "evidence_refs": [
+        "phase5:palette pipeline",
+        "phase7:room-0 regression"
+      ],
+      "original_encoding": "13-byte variants in room palette block",
+      "resource_id": "palette.room0_bg",
+      "sha256": "50650e3aaac3bc16d911d33852fe1826f587895a6ca908ff9ac203beb1da7906",
+      "source_bank": 1,
+      "source_cpu_address": "$B983-$B9A9",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "palette"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_format": "nes_color_indices_json",
+      "decoded_size_bytes": 826,
+      "decoding_method": "static palette extraction (see file metadata)",
+      "destination_path": "assets/palettes/sprite_room0.json",
+      "evidence_refs": [
+        "phase5:palette pipeline",
+        "phase7:room-0 regression"
+      ],
+      "original_encoding": "sprite palette bytes + $3F1D-$3F1F override",
+      "resource_id": "palette.room0_sprites",
+      "sha256": "2e1703c8b81861c5f147b2425f53558b92ca15bcddfdab2cfd86ec13dcee8d1a",
+      "source_bank": "1,fixed",
+      "source_cpu_address": "$B980-$B982;$C19F/$C1D0",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "palette"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_format": "nes_color_indices_json",
+      "decoded_size_bytes": 1282,
+      "decoding_method": "static palette extraction",
+      "destination_path": "assets/palettes/bg_room0e.json",
+      "evidence_refs": [
+        "phase5:palette pipeline",
+        "phase7:room-0E static assets",
+        "validation:pal_1590"
+      ],
+      "original_encoding": "palette block / fixed stream",
+      "resource_id": "palette.room0e_bg",
+      "sha256": "b8ed8a3281ac0a86f837f9c55000a44ecc32517b0c9dc8350fd75d8b304869d9",
+      "source_bank": "1",
+      "source_cpu_address": "$B9C4",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "palette"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_format": "nes_color_indices_json",
+      "decoded_size_bytes": 743,
+      "decoding_method": "static palette extraction",
+      "destination_path": "assets/palettes/sprite_room0e.json",
+      "evidence_refs": [
+        "phase5:palette pipeline",
+        "phase7:room-0E static assets",
+        "validation:pal_1590"
+      ],
+      "original_encoding": "palette block / fixed stream",
+      "resource_id": "palette.room0e_sprites",
+      "sha256": "110d3754bcf35d549ab1f2797936568a8de22500cb6002001daac53226fc4546",
+      "source_bank": 15,
+      "source_cpu_address": "$C1C4/$C1D2",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "palette"
+    },
+    {
+      "completeness": "n/a_presentation",
+      "confidence": "PRESENTATION",
+      "decoded_format": "nes_color_indices_json",
+      "decoded_size_bytes": 3462,
+      "decoding_method": "static palette extraction (see file metadata)",
+      "destination_path": "assets/palettes/nes_rgb_fceux.json",
+      "evidence_refs": [
+        "phase5:palette pipeline",
+        "phase7:room-0 regression"
+      ],
+      "original_encoding": "external presentation palette",
+      "resource_id": "presentation.nes_rgb_fceux",
+      "sha256": "7f38b15a5510f50b108567091340e38e90d55f06a7d59cdf9af29391a0d57417",
+      "source_bank": null,
+      "source_cpu_address": "n/a",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "presentation_palette"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 32
+      },
+      "decoded_format": "32-byte collision group mask table",
+      "decoded_size_bytes": 32,
+      "decoding_method": "direct ROM slice of room-0 header aux pointer 1",
+      "destination_path": "assets/raw/room0_collision_aux.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_headers[room_id=0]",
+        "fixed:$E03B masks"
+      ],
+      "original_encoding": "raw ROM",
+      "resource_id": "raw.room0.collision_aux",
+      "sha256": "73ae9ef5a59380f706b82a6fc56161fe2b3937b05db067d15be2ec008e05f399",
+      "source_bank": 1,
+      "source_cpu_address": "$B9AA",
+      "source_file_offset": 31162,
+      "source_prg_offset": 31146,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "raw_rom_bytes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 1700
+      },
+      "decoded_format": "17-byte descriptors (indices 0..99)",
+      "decoded_size_bytes": 1700,
+      "decoding_method": "direct ROM slice covering max descriptor index 99 used by room 0 map",
+      "destination_path": "assets/raw/room0_descriptors.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json"
+      ],
+      "original_encoding": "raw ROM",
+      "resource_id": "raw.room0.descriptors",
+      "sha256": "9af633db632a44effee2d7af4f9ea3d629068a042db64c6a45756b55f8240d1b",
+      "source_bank": 5,
+      "source_cpu_address": "$8001",
+      "source_file_offset": 81937,
+      "source_prg_offset": 81921,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "raw_rom_bytes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 22
+      },
+      "decoded_format": "22-byte room header",
+      "decoded_size_bytes": 22,
+      "decoding_method": "direct ROM slice",
+      "destination_path": "assets/raw/room0_header.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_headers[room_id=0]"
+      ],
+      "original_encoding": "raw ROM",
+      "resource_id": "raw.room0.header",
+      "sha256": "f42b6d9d64ba830468b4c858b17c9932a0f6ccda08f2009458487c5d74a40ff4",
+      "source_bank": 1,
+      "source_cpu_address": "$9FC6",
+      "source_file_offset": 24534,
+      "source_prg_offset": 24518,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "raw_rom_bytes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 90
+      },
+      "decoded_format": "bytes",
+      "decoded_size_bytes": 90,
+      "decoding_method": "direct ROM slice",
+      "destination_path": "assets/raw/room0_map.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json"
+      ],
+      "original_encoding": "raw ROM",
+      "resource_id": "raw.room0.map",
+      "sha256": "0aefa168f117a08480e5bb862472470fcdd93089c08e553cf1a4313e4a44027e",
+      "source_bank": 2,
+      "source_cpu_address": "$8001",
+      "source_file_offset": 32785,
+      "source_prg_offset": 32769,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "raw_rom_bytes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 32
+      },
+      "decoded_format": "32-byte collision group mask table",
+      "decoded_size_bytes": 32,
+      "decoding_method": "direct ROM slice of room header aux pointer 1",
+      "destination_path": "assets/raw/room0e_collision_aux.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_headers[room_id=14]"
+      ],
+      "original_encoding": "raw ROM",
+      "resource_id": "raw.room0e.collision_aux",
+      "sha256": "7d0cbfb7e62a1f162a339d2ed94d7e4c2e6d7a760d5ce8bb0298d5cdabc658fc",
+      "source_bank": 1,
+      "source_cpu_address": "$BA18",
+      "source_file_offset": 31272,
+      "source_prg_offset": 31256,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "raw_rom_bytes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 4267
+      },
+      "decoded_format": "17-byte descriptors (indices 0..max used)",
+      "decoded_size_bytes": 4267,
+      "decoding_method": "direct ROM slice covering max descriptor index used by room 0x0E map",
+      "destination_path": "assets/raw/room0e_descriptors.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json"
+      ],
+      "original_encoding": "raw ROM",
+      "resource_id": "raw.room0e.descriptors",
+      "sha256": "c2ad102b820b49f663aa54523656def5f9b792aba9cdfbad306f379dce686ca9",
+      "source_bank": 5,
+      "source_cpu_address": "$86A5",
+      "source_file_offset": 83637,
+      "source_prg_offset": 83621,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "raw_rom_bytes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 22
+      },
+      "decoded_format": "22-byte room header",
+      "decoded_size_bytes": 22,
+      "decoding_method": "direct ROM slice",
+      "destination_path": "assets/raw/room0e_header.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_headers[room_id=14]"
+      ],
+      "original_encoding": "raw ROM",
+      "resource_id": "raw.room0e.header",
+      "sha256": "7b8a1dae6c7b470906f1816b7c8c3e59561007df60c2541930f3c727fc91f814",
+      "source_bank": 1,
+      "source_cpu_address": "$A77A",
+      "source_file_offset": 26506,
+      "source_prg_offset": 26490,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "raw_rom_bytes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "bytes": 468
+      },
+      "decoded_format": "bytes",
+      "decoded_size_bytes": 468,
+      "decoding_method": "direct ROM slice",
+      "destination_path": "assets/raw/room0e_map.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json"
+      ],
+      "original_encoding": "raw ROM",
+      "resource_id": "raw.room0e.map",
+      "sha256": "7e078e3a5ef0f018e22e309fcad03e57ec59d0082e33e90cb0c96c9343e5dbcc",
+      "source_bank": 2,
+      "source_cpu_address": "$89C1",
+      "source_file_offset": 35281,
+      "source_prg_offset": 35265,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "raw_rom_bytes"
+    },
+    {
+      "completeness": "complete_for_slice",
+      "confidence": "STATIC",
+      "decoded_format": "json_expanded_static_data",
+      "decoded_size_bytes": 118184,
+      "decoding_method": "static table decode per fixed-bank engine semantics",
+      "destination_path": "assets/sprites/player_metasprites.json",
+      "evidence_refs": [
+        "fixed:$D522",
+        "fixed:$D12E",
+        "fixed:$E383",
+        "fixed:$D151"
+      ],
+      "original_encoding": "metasprite/animation descriptor tables",
+      "resource_id": "sprites.player_metasprites",
+      "sha256": "7976620b2e49ee2aedf0b1d9e145066a8ac1eb3023ef182a16f60561d70c4bd9",
+      "source_bank": 15,
+      "source_cpu_address": "$E383/$D522",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "metasprite_table"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "records": 51,
+        "stride": 2
+      },
+      "decoded_format": "json_object_with_values_array",
+      "decoded_size_bytes": 1505,
+      "decoding_method": "direct static slice; no transformation",
+      "destination_path": "assets/tables/b8c5_effect_sequence.json",
+      "evidence_refs": [
+        "bank0:$B8C5-$B8F9",
+        "bank0:$B7EA-$B84F"
+      ],
+      "original_encoding": "contiguous ROM bytes (u8)",
+      "resource_id": "table.b8c5_effects",
+      "sha256": "c2030351d2f1937e697f5c1daa070f7bdc930229abbc4e938a7079e48eed3fc2",
+      "source_bank": 0,
+      "source_cpu_address": "$B7EA",
+      "source_file_offset": 14346,
+      "source_prg_offset": 14330,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "lookup_table"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "records": 32,
+        "stride": 1
+      },
+      "decoded_format": "json_object_with_values_array",
+      "decoded_size_bytes": 842,
+      "decoding_method": "direct static slice; no transformation",
+      "destination_path": "assets/tables/b8c5_move_offsets.json",
+      "evidence_refs": [
+        "bank0:$B948-$B975",
+        "bank0:$B84F-$B86E"
+      ],
+      "original_encoding": "contiguous ROM bytes (u8)",
+      "resource_id": "table.b8c5_moves",
+      "sha256": "4ad3f8a2f63a0a19e9980c452b77e42f27c7254e9ee3a20109ad2261492a2c10",
+      "source_bank": 0,
+      "source_cpu_address": "$B84F",
+      "source_file_offset": 14447,
+      "source_prg_offset": 14431,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "lookup_table"
+    },
+    {
+      "completeness": "complete_for_slice",
+      "confidence": "STATIC",
+      "decoded_format": "json",
+      "decoded_size_bytes": 899,
+      "decoding_method": "static extraction",
+      "destination_path": "assets/metadata/move_speed_table.json",
+      "evidence_refs": [
+        "phase7:room inventory"
+      ],
+      "original_encoding": "ROM table/object record",
+      "resource_id": "table.move_speed",
+      "sha256": "b8025cec50fc37440e65da83525b1289b26d3dbfdb49937a23deb3bdaa713322",
+      "source_bank": 0,
+      "source_cpu_address": "$86F5-$8725",
+      "source_file_offset": null,
+      "source_prg_offset": null,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "lookup_table"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "records": 8,
+        "stride": 1
+      },
+      "decoded_format": "json_object_with_values_array",
+      "decoded_size_bytes": 664,
+      "decoding_method": "direct static slice; no transformation",
+      "destination_path": "assets/tables/room_visit_bit_masks.json",
+      "evidence_refs": [
+        "fixed:$F918-$F91F",
+        "fixed:$F8E6-$F908",
+        "bank1:$9167-$918F"
+      ],
+      "original_encoding": "contiguous ROM bytes (u8)",
+      "resource_id": "table.room_visit_bit_masks",
+      "sha256": "774f7849fb4cff62f4ca16a3df93d024d0c7b8446ae494525fe65e30f8aa4f27",
+      "source_bank": 15,
+      "source_cpu_address": "$F918",
+      "source_file_offset": 260408,
+      "source_prg_offset": 260392,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "lookup_table"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "records": 256,
+        "stride": 1
+      },
+      "decoded_format": "json_object_with_values_array",
+      "decoded_size_bytes": 2855,
+      "decoding_method": "direct static slice; no transformation",
+      "destination_path": "assets/tables/room_visit_group.json",
+      "evidence_refs": [
+        "fixed:$F8E6-$F908",
+        "bank1:$9167-$918F",
+        "fixed:$FC5C-$FC65"
+      ],
+      "original_encoding": "contiguous ROM bytes (u8)",
+      "resource_id": "table.room_visit_group",
+      "sha256": "bea5aebe2536064e80929aa95d572b49ee1b555610d76f7c80646020db95bee0",
+      "source_bank": 15,
+      "source_cpu_address": "$C200",
+      "source_file_offset": 246304,
+      "source_prg_offset": 246288,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "lookup_table"
+    },
+    {
+      "completeness": "complete_for_rooms_0_49",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "records": 50,
+        "stride": 1
+      },
+      "decoded_format": "json_object_with_values_array",
+      "decoded_size_bytes": 1193,
+      "decoding_method": "direct static slice; no transformation",
+      "destination_path": "assets/tables/song_request_by_room.json",
+      "evidence_refs": [
+        "bank0:$8456-$845C",
+        "bank0:$84D7-$84E6",
+        "fixed:$D4F6-$D508",
+        "fixed:$EFF0"
+      ],
+      "notes": "Room ids 0x32.. read adjacent code bytes; not used by the modelled rooms 0 and 14.",
+      "original_encoding": "contiguous ROM bytes (u8)",
+      "resource_id": "table.song_request_by_room",
+      "sha256": "8c72e6aa2cc85b3cce33c06beb56e604e57f6980564f7aea67fd6eb840a0f0e0",
+      "source_bank": 0,
+      "source_cpu_address": "$899A",
+      "source_file_offset": 2490,
+      "source_prg_offset": 2474,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "lookup_table"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "records": 57,
+        "stride": 4
+      },
+      "decoded_format": "json_object_with_values_array",
+      "decoded_size_bytes": 2699,
+      "decoding_method": "direct static slice; no transformation",
+      "destination_path": "assets/tables/t02_handler0_oscillating.json",
+      "evidence_refs": [
+        "bank1:$919E-$9220",
+        "bank1:$8AB3-$8B96",
+        "phase7:t02_script_table entries 0..331"
+      ],
+      "original_encoding": "contiguous ROM bytes (u8)",
+      "resource_id": "table.t02_handler0_oscillating",
+      "sha256": "0fda0d2afd8a31e1df1a7a3abf1e2923570ca710c32184637b47ec9254433bca",
+      "source_bank": 1,
+      "source_cpu_address": "$8AB3",
+      "source_file_offset": 19155,
+      "source_prg_offset": 19139,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "lookup_table"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "records": 40,
+        "stride": 3
+      },
+      "decoded_format": "json_object_with_values_array",
+      "decoded_size_bytes": 1678,
+      "decoding_method": "direct static slice; no transformation",
+      "destination_path": "assets/tables/t02_handler2_toggle.json",
+      "evidence_refs": [
+        "bank1:$9365-$93C9",
+        "bank1:$8BA0-$8C17",
+        "phase7:t02_script_table"
+      ],
+      "original_encoding": "contiguous ROM bytes (u8)",
+      "resource_id": "table.t02_handler2_toggle",
+      "sha256": "40139c72bfe4980dc8ff96d849979025b9bc37696a022e42094672d9e3251502",
+      "source_bank": 1,
+      "source_cpu_address": "$8BA0",
+      "source_file_offset": 19392,
+      "source_prg_offset": 19376,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "lookup_table"
+    },
+    {
+      "completeness": "complete_for_params_0_11",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "records": 12,
+        "stride": 3
+      },
+      "decoded_format": "json_object_with_values_array",
+      "decoded_size_bytes": 1153,
+      "decoding_method": "direct static slice; no transformation",
+      "destination_path": "assets/tables/t02_handler3_toggle.json",
+      "evidence_refs": [
+        "bank1:$93CA-$942E",
+        "bank1:$8C18-$8C3B",
+        "phase7:t02_script_table"
+      ],
+      "notes": "Table data ends at $8C3C; $8C3D holds the T13 item-use jump table. T02 entries with handler 3 params >= 12 read beyond this extent into that data/code; not used by Room 0 or Room 0x0E and not modelled.",
+      "original_encoding": "contiguous ROM bytes (u8)",
+      "resource_id": "table.t02_handler3_toggle",
+      "sha256": "f3c7495e7309d12df7cdb35c8e2403c60f5a0d95f4256214f06c74321ec8510e",
+      "source_bank": 1,
+      "source_cpu_address": "$8C18",
+      "source_file_offset": 19512,
+      "source_prg_offset": 19496,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "lookup_table"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "height_blocks": 1,
+        "width_blocks": 8
+      },
+      "decoded_format": "u8_attribute_bytes",
+      "decoded_size_bytes": 8,
+      "decoding_method": "direct ROM bytes; validated against captured HUD nametable attributes",
+      "destination_path": "assets/tilemaps/hud_attributes.bin",
+      "evidence_refs": [
+        "fixed:$D2D3-$D2DA"
+      ],
+      "original_encoding": "HUD attribute bytes in fixed ROM stream data",
+      "resource_id": "tilemap.hud.attrs",
+      "sha256": "edb38fbad7064d794accf09324e119bb73572ef0a911b245fba7739ee59da7a6",
+      "source_bank": 15,
+      "source_cpu_address": "$D2D3-$D2DA",
+      "source_file_offset": 250595,
+      "source_prg_offset": 250579,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "hud_tilemap_attributes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "height_tiles": 4,
+        "width_tiles": 32
+      },
+      "decoded_format": "u8_tile_ids_row_major",
+      "decoded_size_bytes": 128,
+      "decoding_method": "rows 25-27 direct ROM bytes; row 24 marker tile D2 derived from $C6AC and ROM HUD stream",
+      "destination_path": "assets/tilemaps/hud_tiles.bin",
+      "evidence_refs": [
+        "fixed:$D24F-$D2AE",
+        "fixed:$C6AC",
+        "phase7:captured HUD nametable tile identity validation"
+      ],
+      "notes": "Placeholder score digit cells (row 27 cols 5-8) are overwritten at runtime from semantic score.",
+      "original_encoding": "static HUD nametable tile bytes in fixed ROM",
+      "resource_id": "tilemap.hud.tiles",
+      "sha256": "0effd4fea3fbfefd7576ec45847447d531862ccf0103f091d4a5edb4c5428838",
+      "source_bank": 15,
+      "source_cpu_address": "$D24F-$D2AE (rows 25-27); $C6AC marker for row 24",
+      "source_file_offset": 250463,
+      "source_prg_offset": 250447,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "hud_tilemap_tiles"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "height_blocks": 6,
+        "width_blocks": 15
+      },
+      "decoded_format": "u8_attribute_bytes",
+      "decoded_size_bytes": 90,
+      "decoding_method": "descriptor byte 16 extracted per map block",
+      "destination_path": "assets/tilemaps/room0_attributes.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_maps[room_id=0]"
+      ],
+      "notes": "NES attribute layout: 2 bits per 16x16 quadrant within each 32x32 block.",
+      "original_encoding": "1 attribute byte per 17-byte tile descriptor",
+      "resource_id": "tilemap.room0.attrs",
+      "sha256": "e35a948f049090c2f7860d1ccc2a6c1acdefc4e5a7f800f31b05e13b4659464d",
+      "source_bank": 5,
+      "source_cpu_address": "$8001+idx*17+16",
+      "source_file_offset": 81937,
+      "source_prg_offset": 81921,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "tilemap_attributes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "height_tiles": 24,
+        "width_tiles": 60
+      },
+      "decoded_format": "u8_tile_ids_row_major",
+      "decoded_size_bytes": 1440,
+      "decoding_method": "descriptor expansion per Phase 5 room-map model; verified against Phase 7 inventory and captured nametable tile identity",
+      "destination_path": "assets/tilemaps/room0_tiles.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_maps[room_id=0]",
+        "phase5:room-map/descriptor semantics"
+      ],
+      "notes": "Row-major 60x24 tile indices for the room-0 background (uses CHR pattern table $1000).",
+      "original_encoding": "map bytes index 17-byte descriptors (16 tiles row-major + attr)",
+      "resource_id": "tilemap.room0.tiles",
+      "sha256": "8886b5aceb1e6f7c241b722051634730fa2919354fab23c46d485957c14ba6e6",
+      "source_bank": 2,
+      "source_cpu_address": "$8001 map + bank 5 $8001 descriptors",
+      "source_file_offset": 32785,
+      "source_prg_offset": 32769,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "tilemap_tiles"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "height_blocks": 6,
+        "width_blocks": 78
+      },
+      "decoded_format": "u8_attribute_bytes",
+      "decoded_size_bytes": 468,
+      "decoding_method": "descriptor byte 16 per map block; verified against captured screen attribute palettes",
+      "destination_path": "assets/tilemaps/room0e_attributes.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_maps[room_id=14]"
+      ],
+      "original_encoding": "1 attribute byte per 17-byte tile descriptor",
+      "resource_id": "tilemap.room0e.attrs",
+      "sha256": "4998e0f9ead7033d5fa498d15233f9a5b3221bc284109b15fd22cd669601dcb9",
+      "source_bank": 5,
+      "source_cpu_address": "$86A5+idx*17+16",
+      "source_file_offset": 83637,
+      "source_prg_offset": 83621,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "tilemap_attributes"
+    },
+    {
+      "completeness": "complete",
+      "confidence": "STATIC",
+      "decoded_dimensions": {
+        "height_tiles": 24,
+        "width_tiles": 312
+      },
+      "decoded_format": "u8_tile_ids_row_major",
+      "decoded_size_bytes": 7488,
+      "decoding_method": "generic descriptor expansion (Phase 5 room-map model) for room 0x0E; verified against captured visible nametable at frames 1590 and 1700",
+      "destination_path": "assets/tilemaps/room0e_tiles.bin",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#room_maps[room_id=14]",
+        "phase5:room-map/descriptor semantics",
+        "validation:ntphys_1590/ntphys_1700"
+      ],
+      "original_encoding": "map bytes index 17-byte descriptors (16 tiles row-major + attr)",
+      "resource_id": "tilemap.room0e.tiles",
+      "sha256": "fb978dcf77d217a258fba02605779451fba18698993844008d3c10292e76f214",
+      "source_bank": 2,
+      "source_cpu_address": "$89C1 map + bank 5 $86A5 descriptors",
+      "source_file_offset": 35281,
+      "source_prg_offset": 35265,
+      "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "type": "tilemap_tiles"
+    }
+  ],
+  "schema": "rom-inspector-phase10-resource-manifest/1",
+  "source_rom": {
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  }
+}

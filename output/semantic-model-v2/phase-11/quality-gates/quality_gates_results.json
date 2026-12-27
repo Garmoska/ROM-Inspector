@@ -1,0 +1,489 @@
+{
+  "baseline_reproduction": {
+    "qg01_phase10": {
+      "exit": 0,
+      "expected_prefix_or_value": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+      "hash": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+      "match": true
+    },
+    "qg01_phase8": {
+      "exit": 0,
+      "expected_prefix_or_value": "33d749",
+      "hash": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+      "match": true
+    },
+    "qg01_phase9": {
+      "exit": 0,
+      "expected_prefix_or_value": "659185",
+      "hash": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+      "match": true
+    }
+  },
+  "failed": 0,
+  "passed": 15,
+  "preservation": {
+    "baseline_file_count": 3440,
+    "baseline_manifest": "output/semantic-model-v2/phase-11/preservation_baseline.sha256.json",
+    "baseline_sha256": "a31af90e31ae7d4ddefd93d35e9b08751346a7530d341d92b2957b7c1d9f237c",
+    "expected_shared_modifications": [
+      "docs/game-ir/GAME_IR_DESIGN.md",
+      "docs/game-ir/RESOURCE_FORMATS.md",
+      "docs/game-ir/SEMANTICS.md",
+      "docs/game-ir/game-ir.schema.json",
+      "src/game_ir/loader/__init__.py",
+      "src/game_ir/runtime/engine.py",
+      "src/game_ir/schema/game-ir.schema.json"
+    ],
+    "missing_baseline_files": [],
+    "modified_shared_infrastructure": [
+      "docs/game-ir/GAME_IR_DESIGN.md",
+      "docs/game-ir/RESOURCE_FORMATS.md",
+      "docs/game-ir/SEMANTICS.md",
+      "docs/game-ir/game-ir.schema.json",
+      "src/game_ir/loader/__init__.py",
+      "src/game_ir/runtime/engine.py",
+      "src/game_ir/schema/game-ir.schema.json"
+    ],
+    "protected_changed": [],
+    "protected_missing": [],
+    "protected_phase5_10_artifact_count": 2417,
+    "protected_phase5_10_unchanged": true,
+    "result": "PASS",
+    "schema": "rom-inspector-phase11-preservation-report/1",
+    "unexpected_modified": []
+  },
+  "pytest": {
+    "command": [
+      "C:\\Users\\borim\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "--override-ini",
+      "addopts=",
+      "-q"
+    ],
+    "errors": 0,
+    "exit": 0,
+    "failed_names": [],
+    "failures": 0,
+    "junit_xml": "output/semantic-model-v2/phase-11/verification/pytest_results.xml",
+    "log": "output/semantic-model-v2/phase-11/verification/test_run.log",
+    "passed": 392,
+    "skipped": 0,
+    "tests": 392
+  },
+  "qg_total": 15,
+  "quality_gates": [
+    {
+      "details": {
+        "baseline_manifest_file_count": 3440,
+        "phase10": {
+          "exit": 0,
+          "expected_prefix_or_value": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+          "hash": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+          "match": true
+        },
+        "phase8": {
+          "exit": 0,
+          "expected_prefix_or_value": "33d749",
+          "hash": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+          "match": true
+        },
+        "phase9": {
+          "exit": 0,
+          "expected_prefix_or_value": "659185",
+          "hash": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+          "match": true
+        },
+        "tests_failed": 0,
+        "tests_passed": 392
+      },
+      "evidence": [
+        "quality-gates/qg01_phase8.log",
+        "quality-gates/qg01_phase9.log",
+        "quality-gates/qg01_phase10.log",
+        "verification/test_results.phase11.json",
+        "preservation_baseline.sha256.json"
+      ],
+      "id": "QG-01",
+      "status": "PASS",
+      "title": "Baseline Integrity"
+    },
+    {
+      "details": {
+        "frame_range": [
+          899,
+          3600
+        ],
+        "natural_beyond_phase10": true,
+        "new_natural_targets": [
+          "T13 record 7 pickup frame 2857",
+          "T02 entry 61 frame 2888",
+          "T02 entry 62 frame 3174",
+          "T02 entry 58 frame 3511-3530",
+          "Room13 handler6 meter adds frames 2356/2361/2366",
+          "room loop 14<->13 twice"
+        ],
+        "state_injected_diagnostics": 0,
+        "ticks": 2701,
+        "windows": 41
+      },
+      "evidence": [
+        "vertical_slice/scenario.json",
+        "evidence/exploration_log.json",
+        "work/probe_loop2/events.ndjson",
+        "evidence/world_graph.json"
+      ],
+      "id": "QG-02",
+      "status": "PASS",
+      "title": "Natural Exploration"
+    },
+    {
+      "details": {
+        "all_edges_have_provenance_and_reachability": true,
+        "edges": 11,
+        "modeled_edges": 4,
+        "rooms_preserved": [
+          "room_0",
+          "room_0e"
+        ],
+        "unresolved_edges": 7
+      },
+      "evidence": [
+        "evidence/world_graph.json",
+        "verification/comparison_results.json"
+      ],
+      "id": "QG-03",
+      "status": "PASS",
+      "title": "World Graph Evidence"
+    },
+    {
+      "details": {
+        "entries_unreached": [
+          55,
+          56,
+          57
+        ],
+        "handler6_state_verified": "$04EF-$04F2 tick-exact",
+        "meter_adds_frames": [
+          2356,
+          2361,
+          2366
+        ],
+        "overlaps": [
+          {
+            "entry_index": 61,
+            "flag_word": 223,
+            "handler_index": 2,
+            "parameter": 9,
+            "tick": 1989
+          },
+          {
+            "entry_index": 62,
+            "flag_word": 159,
+            "handler_index": 3,
+            "parameter": 9,
+            "tick": 2275
+          }
+        ]
+      },
+      "evidence": [
+        "verification/comparison_results.json",
+        "vertical_slice/game_ir.json"
+      ],
+      "id": "QG-04",
+      "status": "PASS",
+      "title": "T02 Expansion"
+    },
+    {
+      "details": {
+        "persistent_byte_checks": 21616,
+        "pickup": [
+          {
+            "object_index": 4,
+            "record_index": 9,
+            "tick": 332
+          },
+          {
+            "object_index": 4,
+            "record_index": 7,
+            "tick": 1958
+          }
+        ],
+        "record_cross_check": [
+          {
+            "match": true,
+            "queue_b0": 9,
+            "runtime_record": 9,
+            "tick": 332
+          },
+          {
+            "match": true,
+            "queue_b0": 7,
+            "runtime_record": 7,
+            "tick": 1958
+          }
+        ],
+        "rendering_separate": "Room 0x0D rendering excluded (P11-DIFF-04); T13 rendering not claimed",
+        "unreached": [
+          26,
+          52,
+          18,
+          51
+        ]
+      },
+      "evidence": [
+        "verification/comparison_results.json",
+        "evidence/discrepancy_register.json"
+      ],
+      "id": "QG-05",
+      "status": "PASS",
+      "title": "T13 Expansion"
+    },
+    {
+      "details": {
+        "kinds": [
+          "ambient_b8c5",
+          "ambient_overlap_cooldown",
+          "meter_bonus_object",
+          "oam_priority_pass",
+          "region_meter_effect",
+          "room_ready_banner",
+          "t13_slot_scan"
+        ],
+        "presentation_only": [
+          "F4B8/B8A3 OAM priority",
+          "BDE3 banner"
+        ],
+        "streams": {
+          "room_0": 5,
+          "room_0e": 9,
+          "room_13": 8
+        },
+        "unobserved": [
+          "9390 SFX6 trigger",
+          "AE0B prize branch"
+        ]
+      },
+      "evidence": [
+        "vertical_slice/game_ir.json",
+        "evidence/evidence_index.json",
+        "evidence/claims_register.json"
+      ],
+      "id": "QG-06",
+      "status": "PASS",
+      "title": "Auxiliary Script Model"
+    },
+    {
+      "details": {
+        "ae0b_timer_max": 0,
+        "hook_frames_equal_runtime_window": true,
+        "mandatory_mismatches": 0,
+        "sfx6_reference_calls": 0
+      },
+      "evidence": [
+        "verification/comparison_results.json"
+      ],
+      "id": "QG-07",
+      "status": "PASS",
+      "title": "Script Differential Verification"
+    },
+    {
+      "details": {
+        "by_id": {
+          "12": 3,
+          "15": 1,
+          "19": 38,
+          "20": 1,
+          "9": 16
+        },
+        "deferred_song_match": true,
+        "phase10_contract_regression_tests_failed": [],
+        "reference_f98d_calls": 59,
+        "runtime_f98d_calls": 59
+      },
+      "evidence": [
+        "verification/comparison_results.json",
+        "output/semantic-model-v2/phase-10/verification/comparison_results.json",
+        "verification/test_results.phase11.json"
+      ],
+      "id": "QG-08",
+      "status": "PASS",
+      "title": "Audio Event Contract"
+    },
+    {
+      "details": {
+        "apu_match": true,
+        "apu_writes": 24924,
+        "driver_state_match": true,
+        "driver_vars": 163,
+        "waveform": "DEFERRED_NOT_IMPLEMENTED (not claimed)"
+      },
+      "evidence": [
+        "audio/audio_reconstruction_summary.json",
+        "verification/comparison_results.json",
+        "work/bank8_driver.asm"
+      ],
+      "id": "QG-09",
+      "status": "PASS",
+      "title": "Audio Driver Reconstruction"
+    },
+    {
+      "details": {
+        "apu_hash_identical": true,
+        "audio_state_hash_identical": true,
+        "identical": true,
+        "isolated_processes": 3,
+        "no_rom_emulator_cwd": true
+      },
+      "evidence": [
+        "verification/determinism_report.json",
+        "verification/comparison_results.json",
+        "verification/test_results.phase11.json"
+      ],
+      "id": "QG-10",
+      "status": "PASS",
+      "title": "Audio Runtime Determinism"
+    },
+    {
+      "details": {
+        "historical_versions_valid": true,
+        "ir_version": "0.11.0",
+        "schema_copies_identical": true,
+        "v011_feature_gate": "loader rejects v0.10-shaped document labelled 0.11.0"
+      },
+      "evidence": [
+        "vertical_slice/game_ir.json",
+        "src/game_ir/schema/game-ir.schema.json",
+        "verification/test_results.phase11.json"
+      ],
+      "id": "QG-11",
+      "status": "PASS",
+      "title": "IR Schema and Compatibility"
+    },
+    {
+      "details": {
+        "all_assets_identical": true,
+        "capture_bytes_used": false,
+        "files_count": 89,
+        "manifest_identical": true,
+        "manifest_sha256": "d12b61641da19528e806d5c968d3fdcdd707707da0ba9bd982002fa0c9a4fbba",
+        "resource_count": 88
+      },
+      "evidence": [
+        "verification/reextraction_check.json",
+        "vertical_slice/resource_manifest.json"
+      ],
+      "id": "QG-12",
+      "status": "PASS",
+      "title": "Resource Integrity"
+    },
+    {
+      "details": {
+        "classified_timing_differences": 16,
+        "final_state_sha256": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+        "mandatory_unclassified": 0,
+        "mapped_variables": 128,
+        "raw_state_mismatch_events": 16,
+        "state_checks": 348558,
+        "verdict": {
+          "all_mandatory_checks_pass": true,
+          "audio_match": true,
+          "determinism_match": true,
+          "event_contract_match": true,
+          "graphics_mandatory_match": true,
+          "mandatory_state_match": true,
+          "oam_match": true,
+          "reference_repeat_identical": true,
+          "room_script_checks_match": true
+        }
+      },
+      "evidence": [
+        "verification/comparison_results.json",
+        "verification/DIFFERENTIAL_VERIFICATION_REPORT.md"
+      ],
+      "id": "QG-13",
+      "status": "PASS",
+      "title": "Integrated Differential Verification"
+    },
+    {
+      "details": {
+        "environment": "Three separate Python processes, each with PYTHONPATH removed, PYTHONHASHSEED=1001/1002/1003, cwd set to a copied IR directory containing only game_ir.json, scenario.json and assets/** (no ROM, emulator, Ghidra or ROM Inspector files present in cwd).",
+        "identical": true,
+        "identical_fields": [
+          "final_state_sha256",
+          "per_tick_state_hashes_sha256",
+          "events_sha256",
+          "apu_writes_sha256",
+          "audio_state_sha256",
+          "summary_sha256"
+        ],
+        "runs": 3
+      },
+      "evidence": [
+        "verification/determinism_report.json"
+      ],
+      "id": "QG-14",
+      "status": "PASS",
+      "title": "Deterministic Execution"
+    },
+    {
+      "details": {
+        "baseline_tests": 364,
+        "errors": 0,
+        "failures": 0,
+        "modified_shared_infrastructure": [
+          "docs/game-ir/GAME_IR_DESIGN.md",
+          "docs/game-ir/RESOURCE_FORMATS.md",
+          "docs/game-ir/SEMANTICS.md",
+          "docs/game-ir/game-ir.schema.json",
+          "src/game_ir/loader/__init__.py",
+          "src/game_ir/runtime/engine.py",
+          "src/game_ir/schema/game-ir.schema.json"
+        ],
+        "new_tests": 28,
+        "passed": 392,
+        "preservation_result": "PASS",
+        "protected_phase5_10_unchanged": true,
+        "skipped": 0,
+        "tests": 392,
+        "unexpected_modified": []
+      },
+      "evidence": [
+        "verification/test_results.phase11.json",
+        "verification/preservation_report.json",
+        "verification/test_run.log"
+      ],
+      "id": "QG-15",
+      "status": "PASS",
+      "title": "Full Regression and Preservation"
+    }
+  ],
+  "reextraction": {
+    "all_assets_identical": true,
+    "asset_files_differing": [],
+    "capture_bytes_used_as_reconstruction_input": false,
+    "commands": [
+      "python tools/game_ir/extract_assets.py --out-root output/semantic-model-v2/phase-11/verification/reextract",
+      "python tools/game_ir/extract_phase9_assets.py --out-root output/semantic-model-v2/phase-11/verification/reextract",
+      "python tools/game_ir/extract_phase10_assets.py --out-root output/semantic-model-v2/phase-11/verification/reextract",
+      "python tools/game_ir/extract_phase11_assets.py --out-root output/semantic-model-v2/phase-11/verification/reextract"
+    ],
+    "files_count": 89,
+    "manifest_identical": true,
+    "manifest_sha256_reextract": "d12b61641da19528e806d5c968d3fdcdd707707da0ba9bd982002fa0c9a4fbba",
+    "manifest_sha256_shipped": "d12b61641da19528e806d5c968d3fdcdd707707da0ba9bd982002fa0c9a4fbba",
+    "resource_count": 88,
+    "result": "PASS",
+    "schema": "rom-inspector-phase11-reextraction-check/1"
+  },
+  "schema": "rom-inspector-phase11-quality-gates/1",
+  "test_counts": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 392,
+    "skipped": 0,
+    "total": 392
+  }
+}

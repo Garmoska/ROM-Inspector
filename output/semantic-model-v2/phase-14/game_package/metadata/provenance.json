@@ -1,0 +1,207 @@
+{
+ "input_directories": [
+  "output/semantic-model-v2/phase-14/vertical_slice",
+  "output/semantic-model-v2/phase-13-static/objects/t13_all_records.json"
+ ],
+ "ir_provenance": {
+  "capture_policy": "runtime_capture_bytes_not_used_as_reconstruction_input",
+  "evidence": [
+   "output/semantic-model-v2/phase-10/evidence/evidence_index.json",
+   "phase10:capture natural-input frames 899-2900 (validation only)",
+   "phase4:SEMANTIC_RECONSTRUCTION_REPORT.md",
+   "phase5:SEMANTIC_RECONSTRUCTION_REPORT.md",
+   "phase7:chr_ram_reconstruction.room_0E.bin",
+   "phase7:room_descriptor_inventory.json",
+   "phase8:PHASE8_HOLISTIC_REPORT.md",
+   "phase8:game_ir.json (v0.8.0 base)",
+   "tools/game_ir/build_phase10.py",
+   "tools/game_ir/build_phase9.py",
+   "tools/game_ir/extract_assets.py",
+   "tools/game_ir/extract_phase10_assets.py",
+   "tools/game_ir/extract_phase9_assets.py",
+   "validation:phase9 natural key-door-room0e capture (not a reconstruction input)"
+  ],
+  "evidence_index": "output/semantic-model-v2/phase-10/evidence/evidence_index.json",
+  "phase11_evidence_index": "output/semantic-model-v2/phase-11/evidence/evidence_index.json",
+  "phase12_evidence_index": "output/semantic-model-v2/phase-12/evidence/evidence_index.json",
+  "phase13_evidence_index": "evidence/rom_evidence_manifest.json",
+  "phase13_static_evidence": [
+   "evidence/room_dossiers.json",
+   "evidence/elevator_state_provenance.json",
+   "evidence/wrench_handler_31.json",
+   "evidence/item_use_handlers.json",
+   "evidence/t02_handlers.json",
+   "evidence/room_script_handlers.json",
+   "evidence/special_stubs.json",
+   "evidence/t13_mine_records.json"
+  ],
+  "phase14_evidence_index": {
+   "output/semantic-model-v2/phase-13-static/elevator/elevator_state_model.json": {
+    "sha256": "67e57e67b1f7849ef32acf4ad5f2cb95c38dccf4c41d82f62acbec3497e8a054",
+    "size_bytes": 16724
+   },
+   "output/semantic-model-v2/phase-13-static/evidence/collision_evidence.json": {
+    "sha256": "104b5e4753a0786b66da08a6d75be661ffbffd1ca31b4d6e79a2982292534fa7",
+    "size_bytes": 170397
+   },
+   "output/semantic-model-v2/phase-13-static/evidence/item_use_handlers.json": {
+    "sha256": "0d64bf377c86d6a84443bee294b0bcee6f1031624a278e2ff12bc44bd43ef44c",
+    "size_bytes": 42881
+   },
+   "output/semantic-model-v2/phase-13-static/evidence/oam_rng_budget.json": {
+    "sha256": "66e7bedfc3b66349c595db95e620f0e2783f1ee9f99726fd4c105f54affdaa37",
+    "size_bytes": 62442
+   },
+   "output/semantic-model-v2/phase-13-static/runtime/verification_summary.json": {
+    "sha256": "6cd89342f050febfce6d409ed5f70ecc685dfce1354f641d36c66da5f25af7e2",
+    "size_bytes": 8240
+   },
+   "output/semantic-model-v2/phase-14/evidence/b43f_branch_ledger.json": {
+    "sha256": "f8d4153a90f819ee7c80f4ff6db0a8b217863d7c14b818459c632ce32e014fc0",
+    "size_bytes": 87337
+   },
+   "output/semantic-model-v2/phase-14/evidence/death_reset_analysis.json": {
+    "sha256": "6ef788e05a4075ba70bd72961d56a006d862fccae07c300b21878b54378e769f",
+    "size_bytes": 11948
+   },
+   "output/semantic-model-v2/phase-14/evidence/metasprite_descriptor_inventory.json": {
+    "sha256": "267d1a1920d2ca875a33d288adb96593042d198f126379b8cd27fdb07cf9f704",
+    "size_bytes": 530685
+   },
+   "output/semantic-model-v2/phase-14/evidence/shared_scratch_analysis.json": {
+    "sha256": "1d58bcdc49107c1f3f48f8f841b2806f77a59a7211de5f402aaeda1abff91ace",
+    "size_bytes": 39866
+   },
+   "output/semantic-model-v2/phase-14/reports/B43F_OAM_RNG_ANALYSIS.md": {
+    "sha256": "6e53e57b63ed64d05a07ec07d89b474b1d158dfd7818dae0ec413d7e8ad3994c",
+    "size_bytes": 21560
+   },
+   "output/semantic-model-v2/phase-14/reports/METASPRITE_ANALYSIS.md": {
+    "sha256": "f005c0155794eb60c31924488ae4bc49406b55f6e06dda6602f19865e520adc8",
+    "size_bytes": 11467
+   },
+   "output/semantic-model-v2/phase-14/reports/STATIC_COMPLETION_REPORT.md": {
+    "sha256": "124722c5216e072ff3edbf3f565535107abd1e24f51defeb388cffb54b791c74",
+    "size_bytes": 17470
+   }
+  },
+  "reconstruction_method": "Phase 9 v0.9.0 IR extended with static ROM disassembly for T02 handlers ($8650/$919E/$9365/$93CA), T13 object setup ($89CC/$F2B0), RNG ($FC9E), B8C5 ambient state machine ($B88B-$BA4B), NMI meter/song clocks ($D4CD/$D4F6/$EFF0), room visit bitmap ($F8E6) and Room 0 return load; calibrated against the Phase 10 natural-input MesenCE capture (validation only, never a reconstruction input). Phase 11: additive world graph/exit lists, auxiliary room-script stream, T02 handler-6, audio register model; no capture byte used as reconstruction input (derived audio warmup uses ROM tables + observed song-request frame timeline). Phase 12: additive Room 0x0F scene (collision/CHR/palette/T02 handler 8/T13/script handlers), Room 0x0D CHR-RAM/background/OAM visual reconstruction, OAM cursor accounting; no capture byte used as reconstruction input.",
+  "reset_profiles": [
+   "reset.cold_reset",
+   "reset.soft_reset",
+   "reset.death_respawn",
+   "reset.game_over_new_game",
+   "reset.room_change"
+  ],
+  "resource_manifest": "output/semantic-model-v2/phase-12/vertical_slice/resource_manifest.json",
+  "runtime_verification_summary": {
+   "b129_room2f_active_path": {
+    "note": "room 0x2F not captured",
+    "status": "STATIC_ONLY"
+   },
+   "b252_room11_entity_overlap_meter": {
+    "captures": [
+     "D1@4363",
+     "D1@4398"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   },
+   "b43f_active_branches": {
+    "note": "D3 room 0x2E all $9D<5 -> entry skip only (U1)",
+    "status": "STATIC_ONLY"
+   },
+   "b9fa_active_path": {
+    "note": "gate early-return in D1-D3; full path modelled",
+    "status": "STATIC_ONLY"
+   },
+   "befc_cursor_coupled_rng": {
+    "captures": [
+     "D1@4148",
+     "D1@4363"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   },
+   "d63f_onscreen_draw": {
+    "note": "offscreen in D3 (U2); descriptor decode complete",
+    "status": "STATIC_ONLY"
+   },
+   "death_respawn_game_over": {
+    "note": "no capture exercises death/reset (U5/U11)",
+    "status": "STATIC_ONLY"
+   },
+   "fc11_draw_cursor_law": {
+    "captures": [
+     "D1@3998",
+     "D1@3999",
+     "D1@4000",
+     "D1@4362"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   },
+   "fc11_popup_counter_increment": {
+    "captures": [
+     "D1@4328",
+     "D1@4363",
+     "D1@4398"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   },
+   "frame_counter_freeze_on_load": {
+    "captures": [
+     "D1@4127-4140",
+     "D3@7016-7030"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   },
+   "item_handler_1_door_key": {
+    "captures": [
+     "D1@1302",
+     "D1@1475",
+     "D1@1499"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   },
+   "item_handler_31_wrench": {
+    "captures": [
+     "D2@4844",
+     "D3@6163",
+     "D3@6187"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   },
+   "item_handler_4_rope_noop": {
+    "captures": [
+     "D3@4944",
+     "D3@4968"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   },
+   "item_handlers_other_than_1_4_31": {
+    "note": "decoded handler descriptors; non-target rooms (U18)",
+    "status": "STATIC_ONLY"
+   },
+   "lift_ride_room2d_to_2e": {
+    "captures": [
+     "D3@6720-7030"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   },
+   "scratch_cleared_room_entry": {
+    "captures": [
+     "D1@4126",
+     "D3@5724",
+     "D3@7015"
+    ],
+    "status": "CAPTURE_CONFIRMED"
+   }
+  },
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "world_graph": "output/semantic-model-v2/phase-12/evidence/world_graph.json"
+ },
+ "note": "Package data is extracted from the declarative Game IR and extracted assets only; no ROM/emulator is needed to read it.",
+ "package_builder": "tools/game_ir/build_phase14_package.py",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "schema": "phase14-package-provenance/1",
+ "source_ir_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+ "source_ir_version": "0.13.0"
+}

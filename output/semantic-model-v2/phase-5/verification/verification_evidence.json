@@ -1,0 +1,362 @@
+{
+  "schema": "rom-inspector-chr-ram-verification-evidence/1",
+  "obligation_id": "OBL-0001",
+  "claim_id": "CL10",
+  "evidence_record_id": "EVD-0023",
+  "evidence_record": {
+    "id": "EVD-0023",
+    "legacy_ids": [],
+    "kind": "verification_execution",
+    "source_class": "verification_execution",
+    "source_class_assignment": {
+      "basis": "native_v2_execution",
+      "legacy_kind": "verification_execution",
+      "policy": "semantic_model_v2_native_execution"
+    },
+    "subject_identity": {
+      "path_declaration": "output/semantic-model-v2/phase-5/verification/verification_result.json",
+      "description_declaration": "Deterministic read-only CHR-RAM reconstruction verification execution for OBL-0001 / CL10 (frame-960 room-0 capture)."
+    },
+    "rom_context": {
+      "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "mapper": 71,
+      "submapper": 0,
+      "origin": "recorded_in_source"
+    },
+    "producer": {
+      "tool": "rom_inspector.chr_ram_verifier",
+      "version": "1.0.0",
+      "origin": "recorded_in_source"
+    },
+    "operation": {
+      "description": "Independent DEBF byte-RLE reconstruction from PRG extracted from the original ROM, destination interval coverage calculation, and byte-exact comparison against the frame-960 CHR-RAM capture for OBL-0001 / CL10.",
+      "parameters": "obligation=OBL-0001; claim=CL10; room_id=0; frame=960; decoder=DEBF; block_schedule=15 logical final-writer entries; read_only_inputs=true; no_network=true",
+      "origin": "recorded_in_source"
+    },
+    "source_artifacts": {
+      "identity": "verification_execution_inputs_and_outputs",
+      "hash_declaration_text": "0aecea2fdc758d69e913af21c88726a596e2ae3410bc98fcfeedc95cae9a5469",
+      "hash_declarations": [
+        {
+          "label": "reconstructed_chr_ram",
+          "declared_value": "0aecea2fdc758d69e913af21c88726a596e2ae3410bc98fcfeedc95cae9a5469",
+          "algorithm": "sha256",
+          "extraction": "verbatim_single"
+        }
+      ],
+      "hash_declaration_origin": "verifier_recorded"
+    },
+    "authority_assessment": {
+      "status": "unclassified",
+      "classification": "unclassified",
+      "claim_relative": true,
+      "claim_id": null,
+      "basis": null,
+      "source_basis": [],
+      "note": "Verification execution authority is not asserted here; claim CL10 confidence is unchanged. Authority remains claim-relative and unclassified."
+    },
+    "confidence": "OBSERVED",
+    "confidence_origin": "recorded_in_source",
+    "coverage": {
+      "completeness": "partial",
+      "completeness_origin": "recorded_in_source",
+      "scope_description": "Covered offsets of the final-writer reconstruction (7616 of 8192 CHR-RAM bytes); 576 uncovered bytes are not reconstructed.",
+      "covered_ranges": [
+        "$0000-$07EF",
+        "$0800-$0A8F",
+        "$0AF0-$0C8F",
+        "$0CF0-$0EAF",
+        "$1000-$1CFF",
+        "$1D20-$1FFF"
+      ],
+      "uncovered_ranges": [
+        "$07F0-$07FF",
+        "$0A90-$0AEF",
+        "$0C90-$0CEF",
+        "$0EB0-$0FFF",
+        "$1D00-$1D1F"
+      ]
+    },
+    "limitations": [
+      "Covers the documented Phase 5 final-writer block model for room 0 at frame 960 only.",
+      "Uncovered 576 bytes are not reconstructed and are excluded from the byte comparison.",
+      "Emulator capture, not hardware proof; repeated earlier runtime writes are not simulated.",
+      "Claim CL10 confidence is unchanged; authority_assessment remains unclassified."
+    ],
+    "limitations_origin": "recorded_in_source",
+    "missing_metadata": [],
+    "legacy_v1": null,
+    "verification_execution": {
+      "verifier": {
+        "identity": "rom_inspector.chr_ram_verifier",
+        "version": "1.0.0"
+      },
+      "operation": "chr_ram_reconstruction_verify",
+      "obligation_id": "OBL-0001",
+      "claim_id": "CL10",
+      "command": "python -m rom_inspector.chr_ram_verifier verify --model output/semantic-model-v2/phase-5/semantic_model.v2.json --obligation OBL-0001 --output-dir output/semantic-model-v2/phase-5/verification/",
+      "input_hashes": [
+        {
+          "role": "rom",
+          "evidence_id": "EVD-0001",
+          "legacy_evidence_id": "EV01",
+          "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+          "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+          "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+          "size_bytes": 262160,
+          "valid": true
+        },
+        {
+          "role": "prg",
+          "evidence_id": "EVD-0007",
+          "legacy_evidence_id": "EV07",
+          "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+          "expected_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+          "actual_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+          "size_bytes": 262144,
+          "valid": true
+        },
+        {
+          "role": "capture",
+          "evidence_id": "EVD-0013",
+          "legacy_evidence_id": "EV13",
+          "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+          "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "size_bytes": 8192,
+          "valid": true
+        }
+      ],
+      "output_hashes": [
+        {
+          "role": "reconstructed_chr_ram",
+          "path": "reconstructed_chr_ram.bin",
+          "sha256": "0aecea2fdc758d69e913af21c88726a596e2ae3410bc98fcfeedc95cae9a5469",
+          "size_bytes": 8192
+        },
+        {
+          "role": "verification_result",
+          "path": "verification_result.json",
+          "sha256": "c6c1182b209a4d521bf448a664d1aa9b7cc72f47469c954a93d22f04691c69f4",
+          "size_bytes": 24987
+        }
+      ],
+      "result_summary": {
+        "status": "passed",
+        "chr_ram_size_bytes": 8192,
+        "blocks_decoded": 15,
+        "bytes_written_total": 7776,
+        "covered_bytes": 7616,
+        "uncovered_bytes": 576,
+        "overwritten_occurrences": 160,
+        "matching_blocks": 14,
+        "mismatching_blocks": 1,
+        "covered_byte_mismatches": 0,
+        "covered_byte_matches": 7616,
+        "covered_ranges": [
+          "$0000-$07EF",
+          "$0800-$0A8F",
+          "$0AF0-$0C8F",
+          "$0CF0-$0EAF",
+          "$1000-$1CFF",
+          "$1D20-$1FFF"
+        ],
+        "uncovered_ranges": [
+          "$07F0-$07FF",
+          "$0A90-$0AEF",
+          "$0C90-$0CEF",
+          "$0EB0-$0FFF",
+          "$1D00-$1D1F"
+        ],
+        "reconstructed_sha256": "0aecea2fdc758d69e913af21c88726a596e2ae3410bc98fcfeedc95cae9a5469",
+        "capture_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+      },
+      "acceptance_criteria": [
+        {
+          "id": "AC-1",
+          "criterion": "Required input SHA-256 values are verified before reconstruction.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-2",
+          "criterion": "Output buffer is exactly 8,192 bytes covering CHR-RAM $0000-$1FFF.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-3",
+          "criterion": "Zero mismatches over the 7,616 covered offsets against chr_pattern_frame_0960.bin.",
+          "status": "passed"
+        },
+        {
+          "id": "AC-4",
+          "criterion": "Uncovered ranges are accounted for exactly (576 bytes: $07F0-$07FF, $0A90-$0AEF, $0C90-$0CEF, $0EB0-$0FFF, $1D00-$1D1F).",
+          "status": "passed"
+        },
+        {
+          "id": "AC-5",
+          "criterion": "The verifier is deterministic and read-only over all inputs (no writes to ROM, PRG or captures).",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        "verification_result.json",
+        "verification_report.md",
+        "reconstructed_chr_ram.bin",
+        "block_results.json",
+        "coverage_report.json",
+        "verification_evidence.json",
+        "semantic_model.v2.verified.json",
+        "semantic_model.v2.verified.schema.json"
+      ],
+      "deterministic": true
+    }
+  },
+  "obligation_update": {
+    "before": {
+      "verification_status": "not_run",
+      "verification_status_origin": "migration_default",
+      "verifier": {
+        "identity": null,
+        "version": null,
+        "origin": "missing_legacy_metadata"
+      },
+      "produced_evidence_ids": [],
+      "actual_result": null
+    },
+    "after": {
+      "verification_status": "passed",
+      "verification_status_origin": "recorded_in_source",
+      "verifier": {
+        "identity": "rom_inspector.chr_ram_verifier",
+        "version": "1.0.0",
+        "origin": "recorded_in_source"
+      },
+      "produced_evidence_ids": [
+        "EVD-0023"
+      ],
+      "actual_result": {
+        "verification_result_file": "verification_result.json",
+        "status": "passed",
+        "chr_ram_size_bytes": 8192,
+        "blocks_decoded": 15,
+        "bytes_written_total": 7776,
+        "covered_bytes": 7616,
+        "uncovered_bytes": 576,
+        "overwritten_occurrences": 160,
+        "matching_blocks": 14,
+        "mismatching_blocks": 1,
+        "covered_byte_mismatches": 0,
+        "covered_byte_matches": 7616,
+        "covered_ranges": [
+          "$0000-$07EF",
+          "$0800-$0A8F",
+          "$0AF0-$0C8F",
+          "$0CF0-$0EAF",
+          "$1000-$1CFF",
+          "$1D20-$1FFF"
+        ],
+        "uncovered_ranges": [
+          "$07F0-$07FF",
+          "$0A90-$0AEF",
+          "$0C90-$0CEF",
+          "$0EB0-$0FFF",
+          "$1D00-$1D1F"
+        ],
+        "reconstructed_sha256": "0aecea2fdc758d69e913af21c88726a596e2ae3410bc98fcfeedc95cae9a5469",
+        "reconstructed_artifact": "reconstructed_chr_ram.bin",
+        "capture_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+        "acceptance_criteria_met": true,
+        "deterministic": true
+      }
+    }
+  },
+  "claim_confidence": {
+    "claim_id": "CL10",
+    "before": "OBSERVED",
+    "after": "OBSERVED",
+    "changed": false
+  },
+  "updated_model_file": "semantic_model.v2.verified.json",
+  "validation": {
+    "schema": "rom-inspector-semantic-model-v2-verified-validation/1",
+    "schema_extension": "urn:rom-inspector:semantic-model-v2-verified:2.0.0",
+    "schema_valid": true,
+    "schema_error_count": 0,
+    "schema_errors": [],
+    "semantic_valid": true,
+    "semantic_error_count": 0,
+    "semantic_errors": [],
+    "status": "passed",
+    "original_model_validation_status": "passed",
+    "claim_confidence_before": {
+      "CL01": "OBSERVED",
+      "CL02": "OBSERVED",
+      "CL03": "OBSERVED",
+      "CL04": "OBSERVED",
+      "CL05": "OBSERVED",
+      "CL06": "OBSERVED",
+      "CL07": "STRONGLY INFERRED",
+      "CL08": "OBSERVED",
+      "CL09": "OBSERVED",
+      "CL10": "OBSERVED",
+      "CL11": "OBSERVED",
+      "CL12": "OBSERVED",
+      "CL13": "OBSERVED",
+      "CL14": "OBSERVED",
+      "CL15": "OBSERVED",
+      "CL16": "OBSERVED",
+      "CL17": "OBSERVED",
+      "CL18": "OBSERVED",
+      "CL19": "OBSERVED",
+      "CL20": "OBSERVED",
+      "CL21": "OBSERVED",
+      "CL22": "STRONGLY INFERRED",
+      "CL23": "OBSERVED",
+      "CL24": "OBSERVED",
+      "CL25": "STRONGLY INFERRED",
+      "CL26": "STRONGLY INFERRED",
+      "CL27": "STRONGLY INFERRED",
+      "CL28": "STRONGLY INFERRED",
+      "CL29": "STRONGLY INFERRED",
+      "CL30": "INFERRED",
+      "CL31": "OBSERVED",
+      "CL32": "OBSERVED",
+      "CL33": "STRONGLY INFERRED"
+    },
+    "claim_confidence_after": {
+      "CL01": "OBSERVED",
+      "CL02": "OBSERVED",
+      "CL03": "OBSERVED",
+      "CL04": "OBSERVED",
+      "CL05": "OBSERVED",
+      "CL06": "OBSERVED",
+      "CL07": "STRONGLY INFERRED",
+      "CL08": "OBSERVED",
+      "CL09": "OBSERVED",
+      "CL10": "OBSERVED",
+      "CL11": "OBSERVED",
+      "CL12": "OBSERVED",
+      "CL13": "OBSERVED",
+      "CL14": "OBSERVED",
+      "CL15": "OBSERVED",
+      "CL16": "OBSERVED",
+      "CL17": "OBSERVED",
+      "CL18": "OBSERVED",
+      "CL19": "OBSERVED",
+      "CL20": "OBSERVED",
+      "CL21": "OBSERVED",
+      "CL22": "STRONGLY INFERRED",
+      "CL23": "OBSERVED",
+      "CL24": "OBSERVED",
+      "CL25": "STRONGLY INFERRED",
+      "CL26": "STRONGLY INFERRED",
+      "CL27": "STRONGLY INFERRED",
+      "CL28": "STRONGLY INFERRED",
+      "CL29": "STRONGLY INFERRED",
+      "CL30": "INFERRED",
+      "CL31": "OBSERVED",
+      "CL32": "OBSERVED",
+      "CL33": "STRONGLY INFERRED"
+    }
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "gate": "QG-06",
+  "status": "PASS",
+  "command": "PYTHONPATH=src python tools/game_ir/verify_phase9.py",
+  "state_comparison": {
+    "total_checks": 59570,
+    "ticks_compared": 851,
+    "fields_per_tick": 70,
+    "mismatch_count": 3,
+    "mandatory_mismatch_count": 0,
+    "match": true,
+    "note": "59,570 mapped-field checks across 851 ticks; only 3 transient scroll.map_col checks in load frames 1572-1574 differ, classified TIMING_DIFFERENCE (U14). All other 59,567 checks match exactly."
+  },
+  "events": {
+    "item_use": {
+      "match": true,
+      "reference_hooks": [
+        {
+          "frame": 1475,
+          "pc": 35776,
+          "tick": 576
+        },
+        {
+          "frame": 1475,
+          "pc": 35865,
+          "tick": 576
+        },
+        {
+          "frame": 1475,
+          "pc": 35968,
+          "tick": 576
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 1475,
+          "tick": 576,
+          "values": {
+            "flag_index": 0,
+            "record_index": 9,
+            "rule_room": 0
+          }
+        }
+      ]
+    },
+    "key_pickup": {
+      "match": true,
+      "reference_f2b0": [
+        {
+          "cpu_x": 20,
+          "cpu_y": 40,
+          "frame": 1231,
+          "tick": 332
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 1231,
+          "tick": 332,
+          "values": {
+            "object_index": 4,
+            "record_index": 9
+          }
+        }
+      ]
+    },
+    "music_requests": {
+      "differences": [
+        {
+          "classification": "OUT_OF_SCOPE_ROOM_0E_HANDLER",
+          "explanation": "At frame 1691 (tick 792) an unmodeled Room 0x0E T02 handler requests song 8 ($EFF0 via handler path). Room 0x0E per-frame handlers are outside Phase 9 IR scope (U16); gameplay/mapped state and HUD/rendering are unaffected. Song 8 request is reported as a known audio/scripting difference, not an event-match failure.",
+          "reference_music_requests_after_frame0": [
+            {
+              "frame": 1691,
+              "ret": 54538,
+              "room": 14,
+              "song": 8,
+              "tick": 792
+            }
+          ],
+          "runtime_music_events": [
+            {
+              "event": "music.start",
+              "music_id": 11,
+              "tick": 0
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "frame": 1691,
+          "ret": 54538,
+          "room": 14,
+          "song": 8,
+          "tick": 792
+        }
+      ],
+      "runtime": [
+        {
+          "event": "music.start",
+          "music_id": 11,
+          "tick": 0
+        }
+      ]
+    },
+    "runtime_unresolved_events": [],
+    "scene_transition": {
+      "match": true,
+      "reference_hooks": [
+        {
+          "frame": 1475,
+          "k": "A54D",
+          "room": 0,
+          "tick": 576
+        },
+        {
+          "frame": 1571,
+          "k": "A54D",
+          "room": 0,
+          "tick": 672
+        },
+        {
+          "frame": 1571,
+          "k": "A59B",
+          "room": 0,
+          "tick": 672
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 1571,
+          "tick": 672,
+          "values": {
+            "room": 14,
+            "spawn_x": 720,
+            "transition_index": 0
+          }
+        }
+      ]
+    },
+    "score_events": {
+      "reference_d3f4_calls": [
+        {
+          "a": 2,
+          "amount": 2,
+          "frame": 1475,
+          "tick": 576,
+          "y": 3
+        },
+        {
+          "a": 1,
+          "amount": 10,
+          "frame": 1571,
+          "tick": 672,
+          "y": 2
+        },
+        {
+          "a": 0,
+          "amount": 0,
+          "frame": 1584,
+          "tick": 685,
+          "y": 0
+        }
+      ],
+      "reference_nonzero": [
+        {
+          "a": 2,
+          "amount": 2,
+          "frame": 1475,
+          "tick": 576,
+          "y": 3
+        },
+        {
+          "a": 1,
+          "amount": 10,
+          "frame": 1571,
+          "tick": 672,
+          "y": 2
+        }
+      ],
+      "reference_zero_display_refresh": [
+        {
+          "a": 0,
+          "amount": 0,
+          "frame": 1584,
+          "tick": 685,
+          "y": 0
+        }
+      ],
+      "runtime": [
+        {
+          "amount": 2,
+          "frame": 1475,
+          "score": 2,
+          "tick": 576
+        },
+        {
+          "amount": 10,
+          "frame": 1571,
+          "score": 12,
+          "tick": 672
+        }
+      ],
+      "ticks_match": true,
+      "values_match": true
+    },
+    "sound_events": {
+      "match": true,
+      "reference": [
+        {
+          "caller_ret": 35425,
+          "frame": 1231,
+          "sfx_id": 12,
+          "tick": 332
+        },
+        {
+          "caller_ret": 35786,
+          "frame": 1475,
+          "sfx_id": 12,
+          "tick": 576
+        },
+        {
+          "caller_ret": 42419,
+          "frame": 1571,
+          "sfx_id": 15,
+          "tick": 672
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 1231,
+          "resource": "audio.sfx_12",
+          "sfx_id": 12,
+          "tick": 332
+        },
+        {
+          "frame": 1475,
+          "resource": "audio.sfx_12",
+          "sfx_id": 12,
+          "tick": 576
+        },
+        {
+          "frame": 1571,
+          "resource": "audio.sfx_15",
+          "sfx_id": 15,
+          "tick": 672
+        }
+      ]
+    }
+  },
+  "events_mandatory_match": true,
+  "oam_summary": {
+    "checkpoints": 18,
+    "present_blocks_checked": 36,
+    "absent_checks": 21,
+    "all_mandatory_sources_match": true
+  },
+  "graphics_summary": {
+    "background_attribute_palette_mismatches": 12,
+    "background_palette_checks": 96,
+    "background_palette_entries_compared": 4608,
+    "background_palette_mismatches": 0,
+    "background_tile_mismatches": 18,
+    "background_tiles_compared": 4608,
+    "chr_comparisons": 6,
+    "chr_mismatches": 0,
+    "classified_differences": [
+      "PRESENTATION_DIFFERENCE: frame 1570 door-opening nametable overlay (18 tiles + 12 attribute palette indices in screen rows 16-21 cols 24-26).",
+      "TIMING_DIFFERENCE: frame 1475 HUD units digit still 0 while semantic score is 2 (1 HUD tile); HUD matches 0002 by frame 1570.",
+      "PRESENTATION_DIFFERENCE: HUD top-border marker row 24 is not static after camera scrolling; actual HUD rows 25-27 and 8 attribute bytes match.",
+      "PRESENTATION_DIFFERENCE: Room-0 unused sprite palette entries 2-3 change via original runtime effects; used palettes 0-1 match; Room-0E all 16 match."
+    ],
+    "hud_attr_checks": 48,
+    "hud_attr_mismatches": 0,
+    "hud_row0_mismatches": 120,
+    "hud_row0_tiles_compared": 192,
+    "hud_rows1_3_mismatches": 1,
+    "hud_rows1_3_tiles_compared": 576,
+    "sprite_palette_used_checks": 48,
+    "sprite_palette_used_mismatches": 0
+  },
+  "final_state_match": true,
+  "final_state_sha256": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+  "reference_repeatability": {
+    "events_sha256_official": "124928cfe22e393bc96884c0be41825725141a39414d079c2ed1ed6bc0b5d19b",
+    "events_sha256_repeat": "124928cfe22e393bc96884c0be41825725141a39414d079c2ed1ed6bc0b5d19b",
+    "identical_events": true,
+    "identical_states": true,
+    "repeat_dir": "output/semantic-model-v2/phase-9/verification/reference-repeat",
+    "repeat_events_identical_values": true,
+    "repeat_states_identical_values": true,
+    "states_rows": 1749,
+    "states_sha256_official": "9b29746d343cb94b226705eeb287109d4e098d7220964a1a64d8c69214cac76b",
+    "states_sha256_repeat": "9b29746d343cb94b226705eeb287109d4e098d7220964a1a64d8c69214cac76b"
+  },
+  "runtime_determinism": {
+    "all_deterministic": true,
+    "events_identical_run1_run2": true,
+    "final_state_sha256_run1": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+    "final_state_sha256_run2": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+    "final_state_sha256_run3": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+    "state_hashes_identical_run1_run3": true
+  },
+  "classified_differences": [
+    {
+      "classification": "TIMING_DIFFERENCE",
+      "detail": "scroll.map_col transient during room-load streaming frames 1572-1574 (runtime 15 vs reference 20/22/25); frame 1575+ exact (26).",
+      "id": "P9-DIFF-01",
+      "scope": "state"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "Door-opening nametable effect at frame 1570 (18 tiles + 12 attribute palette entries cleared/changed in doorway region); opening visual from deferred $9754 records is not rendered (U15).",
+      "id": "P9-DIFF-02",
+      "scope": "rendering"
+    },
+    {
+      "classification": "TIMING_DIFFERENCE",
+      "detail": "HUD score-digit tile write lags semantic score by a few frames (frame 1475 units digit 0 vs semantic 2); HUD matches at frame 1570 (0002) and 1590+ (0012). HUD digits are rendered live from semantic score.",
+      "id": "P9-DIFF-03",
+      "scope": "rendering"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "HUD top-border row 24 ($D2 marker/background row) is not static after scrolling; HUD rows 25-27 and attributes match at every checkpoint.",
+      "id": "P9-DIFF-04",
+      "scope": "rendering"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "Room-0 unused sprite palettes 2-3 change during original runtime; sprites use palettes 0-1 (exact match); Room-0E all 16 sprite palette bytes match.",
+      "id": "P9-DIFF-05",
+      "scope": "rendering"
+    },
+    {
+      "classification": "OUT_OF_SCOPE_ROOM_0E_HANDLER",
+      "detail": "Reference frame 1691 (tick 792) calls $EFF0 with song 8 from an unmodeled Room-0x0E T02 handler; runtime does not emit this music request. No mapped state or rendering difference.",
+      "id": "P9-DIFF-06",
+      "scope": "events/audio"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "$0582 changes 2->3 at frame 1252 as part of B8C5 ambient decorative-animation/timer state; not mapped as gameplay state (Phase 8 mislabeled lives). HUD life icons remain 2 static tiles and match.",
+      "id": "P9-DIFF-07",
+      "scope": "state_excluded"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "Room-0E CHR/nametable streaming over load frames 1572-1589 is applied atomically; stable frames 1590+ match exactly (CHR SHA-256, background and HUD).",
+      "id": "P9-DIFF-08",
+      "scope": "rendering"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "Unmodeled Room-0/0x0E decorative OAM/HUD sprite groups and ambient effects remain excluded from semantic OAM (same scope as Phase 8).",
+      "id": "P9-DIFF-09",
+      "scope": "rendering"
+    }
+  ],
+  "comparison_results_sha256": "70ca5f781536179ced3f9235e7c84caf990b1cff5860cad0023d3dc1a1ff35ec",
+  "differential_report_sha256": "db456b7cbe6a0dc7c8c3b3003ddfe24f896dfc87f23119f9115483c3d7e5b91b"
+}

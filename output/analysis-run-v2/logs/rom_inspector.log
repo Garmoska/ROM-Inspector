@@ -1,0 +1,32 @@
+{"ts": "2026-12-21T21:07:16.134+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "ROM Inspector 0.1.0 - analysing C:\\Leonov\\rom-inspector\\input\\Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes"}
+{"ts": "2026-12-21T21:07:16.135+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage A: NES 2.0 header, mapper 71 (Codemasters / Camerica (mapper 71)), PRG 262144 bytes, CHR 0 bytes"}
+{"ts": "2026-12-21T21:07:16.203+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Bank-aware model: mapper 71 submapper 0, 16 PRG banks; bank_map.json written"}
+{"ts": "2026-12-21T21:07:16.204+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage B: binary structure analysis"}
+{"ts": "2026-12-21T21:07:16.219+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage D: deterministic static code analysis"}
+{"ts": "2026-12-21T21:07:16.262+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage D: 1381 instructions decoded in fixed bank (17.27% coverage), 61 candidate entries"}
+{"ts": "2026-12-21T21:07:16.262+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Bank-aware: static bank-state propagation and cross-bank resolution"}
+{"ts": "2026-12-21T21:07:16.313+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Cross-bank resolution: {'total_sites': 21, 'by_status': {'CONFIRMED': 14, 'INFERRED': 0, 'AMBIGUOUS': 1, 'UNRESOLVED': 6}}"}
+{"ts": "2026-12-21T21:07:16.313+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage D: Ghidra bank-aware overlay headless analysis"}
+{"ts": "2026-12-21T21:07:16.324+00:00", "level": "INFO", "logger": "rom_inspector.ghidra", "message": "Running Ghidra headless bank-aware overlay analysis (language 6502:LE:16:default)"}
+{"ts": "2026-12-21T21:07:52.956+00:00", "level": "INFO", "logger": "rom_inspector.ghidra", "message": "Ghidra bank-aware analysis complete: overlays=15 overlay_functions=14 processed_sites=14"}
+{"ts": "2026-12-21T21:07:52.957+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage E: emulator dynamic analysis"}
+{"ts": "2026-12-21T21:07:52.959+00:00", "level": "INFO", "logger": "rom_inspector.emulator", "message": "Launching FCEUX 2.8.1 for dynamic capture"}
+{"ts": "2026-12-21T21:07:57.500+00:00", "level": "INFO", "logger": "rom_inspector.emulator", "message": "Emulator capture finished in 2.9s: frames=1200 screenshots=21 errors=0"}
+{"ts": "2026-12-21T21:07:57.501+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage C: graphics analysis"}
+{"ts": "2026-12-21T21:07:58.349+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Report written to C:\\Leonov\\rom-inspector\\output\\analysis-run-v2\\ROM_ANALYSIS_REPORT.md"}
+{"ts": "2026-12-21T21:08:34.510+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "ROM Inspector 0.1.0 - analysing C:\\Leonov\\rom-inspector\\input\\Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes"}
+{"ts": "2026-12-21T21:08:34.511+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage A: NES 2.0 header, mapper 71 (Codemasters / Camerica (mapper 71)), PRG 262144 bytes, CHR 0 bytes"}
+{"ts": "2026-12-21T21:08:34.580+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Bank-aware model: mapper 71 submapper 0, 16 PRG banks; bank_map.json written"}
+{"ts": "2026-12-21T21:08:34.580+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage B: binary structure analysis"}
+{"ts": "2026-12-21T21:08:34.595+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage D: deterministic static code analysis"}
+{"ts": "2026-12-21T21:08:34.637+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage D: 1381 instructions decoded in fixed bank (17.27% coverage), 61 candidate entries"}
+{"ts": "2026-12-21T21:08:34.637+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Bank-aware: static bank-state propagation and cross-bank resolution"}
+{"ts": "2026-12-21T21:08:34.684+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Cross-bank resolution: {'total_sites': 21, 'by_status': {'CONFIRMED': 14, 'INFERRED': 0, 'AMBIGUOUS': 1, 'UNRESOLVED': 6}}"}
+{"ts": "2026-12-21T21:08:34.684+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage D: Ghidra bank-aware overlay headless analysis"}
+{"ts": "2026-12-21T21:08:34.693+00:00", "level": "INFO", "logger": "rom_inspector.ghidra", "message": "Running Ghidra headless bank-aware overlay analysis (language 6502:LE:16:default)"}
+{"ts": "2026-12-21T21:09:08.991+00:00", "level": "INFO", "logger": "rom_inspector.ghidra", "message": "Ghidra bank-aware analysis complete: overlays=15 overlay_functions=14 processed_sites=14"}
+{"ts": "2026-12-21T21:09:08.991+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage E: emulator dynamic analysis"}
+{"ts": "2026-12-21T21:09:08.993+00:00", "level": "INFO", "logger": "rom_inspector.emulator", "message": "Launching FCEUX 2.8.1 for dynamic capture"}
+{"ts": "2026-12-21T21:09:13.614+00:00", "level": "INFO", "logger": "rom_inspector.emulator", "message": "Emulator capture finished in 3.0s: frames=1200 screenshots=21 errors=0"}
+{"ts": "2026-12-21T21:09:13.614+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage C: graphics analysis"}
+{"ts": "2026-12-21T21:09:14.495+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Report written to C:\\Leonov\\rom-inspector\\output\\analysis-run-v2\\ROM_ANALYSIS_REPORT.md"}

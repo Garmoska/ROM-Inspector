@@ -1,0 +1,349 @@
+{
+  "schema": "rom-inspector-chr-ram-coverage-report/1",
+  "verifier": {
+    "identity": "rom_inspector.chr_ram_verifier",
+    "version": "1.0.0",
+    "operation": "chr_ram_reconstruction_verify"
+  },
+  "obligation_id": "OBL-0001",
+  "chr_ram_size_bytes": 8192,
+  "address_range": "$0000-$1FFF",
+  "range_calculation": "Covered offsets are the union of destination intervals of the 15 decoded logical block entries applied in documented order; uncovered offsets are the complement within $0000-$1FFF. Ranges are calculated from the intervals, not hardcoded.",
+  "block_definition_context": {
+    "room_id": 0,
+    "room_header": {
+      "room_id": 0,
+      "header_pointer": 40902,
+      "width_in_4tile_blocks": 15,
+      "chr_list_pointer": 40942,
+      "raw_header_hex": "0f000001803cc73fc705aab980b9ee9f04a0dc9f0180"
+    },
+    "room_inline_list": {
+      "entries": [
+        {
+          "entry_index": 1,
+          "bank": 7,
+          "tile_count": 208,
+          "addr_unit": 0,
+          "region_selector": 1,
+          "region": 1,
+          "source_cpu": 32769,
+          "destination_ppu": 4096,
+          "list_cpu_address": 40942,
+          "raw_entry_hex": "07d0000180"
+        },
+        {
+          "entry_index": 2,
+          "bank": 7,
+          "tile_count": 4,
+          "addr_unit": 207,
+          "region_selector": 0,
+          "region": 0,
+          "source_cpu": 40151,
+          "destination_ppu": 3312,
+          "list_cpu_address": 40948,
+          "raw_entry_hex": "0704cfd79c"
+        },
+        {
+          "entry_index": 3,
+          "bank": 7,
+          "tile_count": 4,
+          "addr_unit": 211,
+          "region_selector": 0,
+          "region": 0,
+          "source_cpu": 40213,
+          "destination_ppu": 3376,
+          "list_cpu_address": 40953,
+          "raw_entry_hex": "0704d3159d"
+        },
+        {
+          "entry_index": 4,
+          "bank": 7,
+          "tile_count": 26,
+          "addr_unit": 175,
+          "region_selector": 0,
+          "region": 0,
+          "source_cpu": 46435,
+          "destination_ppu": 2800,
+          "list_cpu_address": 40958,
+          "raw_entry_hex": "071aaf63b5"
+        }
+      ],
+      "terminator_cpu": 40963
+    },
+    "t12_table_cpu_start": 56665,
+    "t12_entries_parsed": 39,
+    "t13_room_scan_matches": [
+      9
+    ],
+    "schedule_policy": "Final-writer logical block schedule in documented observed/observed-load order: DE1C(6) frame 831, DE1C(0..3) second C1E3 reload frames 848-852, room inline entries 1..4 frames 852-856, object slots 0..3 + room-entry frame 857, final DE1C(4) frame 858. Repeated identical loads (first C1E3 pass, earlier DE1C(4), title/transition passes) are not separately simulated; final content is unaffected."
+  },
+  "covered_bytes": 7616,
+  "uncovered_bytes": 576,
+  "covered_ranges": [
+    {
+      "start": 0,
+      "end": 2031,
+      "start_hex": "$0000",
+      "end_hex": "$07EF",
+      "range": "$0000-$07EF",
+      "bytes": 2032
+    },
+    {
+      "start": 2048,
+      "end": 2703,
+      "start_hex": "$0800",
+      "end_hex": "$0A8F",
+      "range": "$0800-$0A8F",
+      "bytes": 656
+    },
+    {
+      "start": 2800,
+      "end": 3215,
+      "start_hex": "$0AF0",
+      "end_hex": "$0C8F",
+      "range": "$0AF0-$0C8F",
+      "bytes": 416
+    },
+    {
+      "start": 3312,
+      "end": 3759,
+      "start_hex": "$0CF0",
+      "end_hex": "$0EAF",
+      "range": "$0CF0-$0EAF",
+      "bytes": 448
+    },
+    {
+      "start": 4096,
+      "end": 7423,
+      "start_hex": "$1000",
+      "end_hex": "$1CFF",
+      "range": "$1000-$1CFF",
+      "bytes": 3328
+    },
+    {
+      "start": 7456,
+      "end": 8191,
+      "start_hex": "$1D20",
+      "end_hex": "$1FFF",
+      "range": "$1D20-$1FFF",
+      "bytes": 736
+    }
+  ],
+  "uncovered_ranges": [
+    {
+      "start": 2032,
+      "end": 2047,
+      "start_hex": "$07F0",
+      "end_hex": "$07FF",
+      "range": "$07F0-$07FF",
+      "bytes": 16
+    },
+    {
+      "start": 2704,
+      "end": 2799,
+      "start_hex": "$0A90",
+      "end_hex": "$0AEF",
+      "range": "$0A90-$0AEF",
+      "bytes": 96
+    },
+    {
+      "start": 3216,
+      "end": 3311,
+      "start_hex": "$0C90",
+      "end_hex": "$0CEF",
+      "range": "$0C90-$0CEF",
+      "bytes": 96
+    },
+    {
+      "start": 3760,
+      "end": 4095,
+      "start_hex": "$0EB0",
+      "end_hex": "$0FFF",
+      "range": "$0EB0-$0FFF",
+      "bytes": 336
+    },
+    {
+      "start": 7424,
+      "end": 7455,
+      "start_hex": "$1D00",
+      "end_hex": "$1D1F",
+      "range": "$1D00-$1D1F",
+      "bytes": 32
+    }
+  ],
+  "uncovered_range_strings": [
+    "$07F0-$07FF",
+    "$0A90-$0AEF",
+    "$0C90-$0CEF",
+    "$0EB0-$0FFF",
+    "$1D00-$1D1F"
+  ],
+  "covered_range_strings": [
+    "$0000-$07EF",
+    "$0800-$0A8F",
+    "$0AF0-$0C8F",
+    "$0CF0-$0EAF",
+    "$1000-$1CFF",
+    "$1D20-$1FFF"
+  ],
+  "coverage_fraction": 0.9296875,
+  "overwrite_accounting": {
+    "chr_ram_size_bytes": 8192,
+    "block_count": 15,
+    "blocks_in_final_writer_schedule": 15,
+    "final_writer_block_count": 13,
+    "matching_blocks": 14,
+    "mismatching_blocks": 1,
+    "mismatching_block_ids": [
+      "DE1C(6)"
+    ],
+    "bytes_written_total": 7776,
+    "unique_bytes_written": 7616,
+    "covered_bytes": 7616,
+    "uncovered_bytes": 576,
+    "overwritten_occurrences": 160,
+    "overwritten_unique_offsets": 160,
+    "final_writer_bytes_total": 7616,
+    "write_count_histogram": {
+      "0": 576,
+      "1": 7456,
+      "2": 160
+    },
+    "checks": {
+      "bytes_written_total_minus_overwritten_equals_covered": true,
+      "covered_plus_uncovered_equals_chr_ram_size": true,
+      "final_writer_bytes_sum_equals_covered": true,
+      "covered_range_sizes_sum": true,
+      "uncovered_range_sizes_sum": true,
+      "write_count_histogram_sum": true
+    }
+  },
+  "uncovered_capture_analysis": {
+    "uncovered_bytes": 576,
+    "compared": false,
+    "zero_bytes_in_uncovered": 552,
+    "nonzero_bytes_in_uncovered": 24,
+    "all_zero_ranges": [
+      {
+        "start": 2032,
+        "end": 2047,
+        "start_hex": "$07F0",
+        "end_hex": "$07FF",
+        "range": "$07F0-$07FF",
+        "bytes": 16,
+        "zero_bytes": 16,
+        "nonzero_bytes": 0
+      },
+      {
+        "start": 2704,
+        "end": 2799,
+        "start_hex": "$0A90",
+        "end_hex": "$0AEF",
+        "range": "$0A90-$0AEF",
+        "bytes": 96,
+        "zero_bytes": 96,
+        "nonzero_bytes": 0
+      },
+      {
+        "start": 3216,
+        "end": 3311,
+        "start_hex": "$0C90",
+        "end_hex": "$0CEF",
+        "range": "$0C90-$0CEF",
+        "bytes": 96,
+        "zero_bytes": 96,
+        "nonzero_bytes": 0
+      },
+      {
+        "start": 3760,
+        "end": 4095,
+        "start_hex": "$0EB0",
+        "end_hex": "$0FFF",
+        "range": "$0EB0-$0FFF",
+        "bytes": 336,
+        "zero_bytes": 336,
+        "nonzero_bytes": 0
+      }
+    ],
+    "nonzero_offset_ranges": [
+      {
+        "start": 7424,
+        "end": 7428,
+        "start_hex": "$1D00",
+        "end_hex": "$1D04",
+        "range": "$1D00-$1D04",
+        "bytes": 5,
+        "nonzero_bytes": 5,
+        "zero_bytes": 0,
+        "first_bytes_hex": "E8 90 60 80 80"
+      },
+      {
+        "start": 7432,
+        "end": 7434,
+        "start_hex": "$1D08",
+        "end_hex": "$1D0A",
+        "range": "$1D08-$1D0A",
+        "bytes": 3,
+        "nonzero_bytes": 3,
+        "zero_bytes": 0,
+        "first_bytes_hex": "F0 E0 80"
+      },
+      {
+        "start": 7440,
+        "end": 7455,
+        "start_hex": "$1D10",
+        "end_hex": "$1D1F",
+        "range": "$1D10-$1D1F",
+        "bytes": 16,
+        "nonzero_bytes": 16,
+        "zero_bytes": 0,
+        "first_bytes_hex": "FF FF FF FB FF FF D9 DD FF FF FF FC F1 E2 E6 E6"
+      }
+    ],
+    "zero_range_bytes_total": 544,
+    "transition_font_region_bytes": 32,
+    "note": "Uncovered offsets are not reconstructed and are excluded from the byte comparison. Capture statistics are reported for context only. Companion Capture 01 describes 544 bytes in all-zero clear-loop ranges plus a 32-byte transition-font region ($1D00-$1D1F); MesenCE PPU_WRITE_ANALYSIS reports 24/32 nonzero bytes in that region. The verifier reports the observed capture values without using them as reconstruction input."
+  },
+  "input_hashes": [
+    {
+      "role": "target_rom",
+      "role_key": "rom",
+      "evidence_id": "EVD-0001",
+      "legacy_evidence_id": "EV01",
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "size_bytes": 262160,
+      "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "valid": true
+    },
+    {
+      "role": "prg_image",
+      "role_key": "prg",
+      "evidence_id": "EVD-0007",
+      "legacy_evidence_id": "EV07",
+      "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+      "size_bytes": 262144,
+      "expected_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "actual_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "valid": true
+    },
+    {
+      "role": "ppu_chr_capture",
+      "role_key": "capture",
+      "evidence_id": "EVD-0013",
+      "legacy_evidence_id": "EV13",
+      "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+      "size_bytes": 8192,
+      "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "valid": true
+    }
+  ],
+  "reconstruction_validation": {
+    "all_source_ranges_valid": true,
+    "all_destination_ranges_valid": true,
+    "no_out_of_range_access": true,
+    "all_decoded_sizes_match_tile_counts": true
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "schema": "rom-inspector-address-model/1",
+  "description": "Canonical mapper-aware address model: every analysed code location retains physical PRG bank, CPU address, bank-relative offset, PRG-ROM offset and original ROM file offset.",
+  "rom": {
+    "file_name": "Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "file_size": 262160,
+    "file_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "prg_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+    "header_format": "NES 2.0",
+    "mapper": 71,
+    "submapper": 0,
+    "mirroring_header": "vertical"
+  },
+  "mapper_profile": {
+    "mapper_number": 71,
+    "submapper": 0,
+    "name": "Codemasters/Camerica mapper 71 (submapper 0, inner 4-bit bank select)",
+    "prg_bank_size": 16384,
+    "prg_bank_count": 16,
+    "fixed_bank": 15,
+    "switchable_window": [
+      "0x8000",
+      "0xBFFF"
+    ],
+    "fixed_window": [
+      "0xC000",
+      "0xFFFF"
+    ],
+    "bank_register_range": [
+      "0xC000",
+      "0xFFFF"
+    ],
+    "bank_value_mask": 15,
+    "bus_conflict_model": "none",
+    "mirroring_mode": "hardwired_header",
+    "mirroring_register_range": null,
+    "outer_bank_register_range": null,
+    "cic_region": [
+      "0xE000",
+      "0xFFFF"
+    ],
+    "prg_file_offset": 16,
+    "initial_bank": 0,
+    "initial_bank_source": "reset_assumption(bank0; MAME reset convention, hardware power-on not specified by NESdev)",
+    "monitored_regions": [
+      {
+        "start": "0x8000",
+        "end": "0xBFFF",
+        "name": "outer_bank_window",
+        "affects_prg_bank": false,
+        "affects_mirroring": false,
+        "notes": "Mapper-232/Quattro outer register or Fire Hawk mirroring register region; not used by the ALGNV11 single-game profile (logged only)."
+      },
+      {
+        "start": "0x9000",
+        "end": "0x9FFF",
+        "name": "firehawk_mirror_window",
+        "affects_prg_bank": false,
+        "affects_mirroring": false,
+        "notes": "Fire Hawk (submapper 1) single-screen mirroring register; inactive for submapper 0 (logged only)."
+      },
+      {
+        "start": "0xC000",
+        "end": "0xDFFF",
+        "name": "bank_select_window",
+        "affects_prg_bank": true,
+        "affects_mirroring": false,
+        "notes": "Bank-select register low nibble selects the 16 KiB bank at $8000-$BFFF."
+      },
+      {
+        "start": "0xE000",
+        "end": "0xFFFF",
+        "name": "bank_select_cic_window",
+        "affects_prg_bank": true,
+        "affects_mirroring": false,
+        "notes": "Same bank-select register alias plus CIC stun latch controlled by address line A0."
+      }
+    ],
+    "measured_facts": {
+      "header_format": "NES 2.0",
+      "mapper": 71,
+      "submapper": 0,
+      "mirroring_header": "vertical",
+      "prg_size": 262144,
+      "prg_bank_count": 16,
+      "chr_rom_size": 0,
+      "chr_ram_size": 8192
+    },
+    "external_documentation": [
+      "NESdev Wiki INES Mapper 071: PRG 16 KiB switchable bank at $8000-$BFFF, last bank fixed at $C000-$FFFF, 8 KiB CHR-RAM, no PRG-RAM, no bus conflicts; bank register at $C000-$FFFF with low bank bits.",
+      "NESdev Wiki NES 2.0 submappers: mapper 071 submapper 0 = hardwired horizontal/vertical mirroring; submapper 1 = Fire Hawk mapper-controlled single-screen mirroring via $8000-$9FFF register bit 4.",
+      "NESdev Wiki INES Mapper 071: $E000-$FFFF carries CIC stun control (address line A0 controls latch).",
+      "NESdev Wiki INES Mapper 071 / Mapper 232 and MAME Camerica source: outer bank register at $8000-$BFFF belongs to Quattro/mapper 232 and the Aladdin CCU; single-game Aladdin mini-carts (ALGNV11) wire the 4-bit inner register at $C000-$FFFF.",
+      "NESdev Wiki INES Mapper 071: hardware power-on bank state not specified; MAME resets prg16_89ab(0) (bank 0).",
+      "FCEU-lineage mapper 71 source: writes at $C000-$FFFF call ROM_BANK16(0x8000, V); $9000 writes set one-screen mirroring (Fire Hawk compatibility)."
+    ],
+    "hypotheses": [
+      "The $C00A-$C019 byte table (observed values 00..0F) is used as a bank-number lookup table; its exact purpose (convenience, anti-tamper or CIC-era design) is not confirmed.",
+      "The boot loop writing $FFF0/$FFF1 with value $04 and delays (PC $EE31-$EE59) is a CIC-stun/reset-delay sequence; this is consistent with A0 controlling the CIC stun latch but not directly confirmed on hardware."
+    ],
+    "notes": [
+      "Bank value is taken from the stored register value (A/X/Y), masked with 0x0F; the write address index does not select the bank on mapper 71 (no bus conflicts documented).",
+      "No mirroring control bit exists in the $C000-$FFFF bank register for submapper 0.",
+      "Upper bits of bank-register writes are ignored for bank selection; out-of-range low nibbles are reduced modulo the configured bank count by the emulator/board (logged explicitly in tracing)."
+    ],
+    "sources": [
+      "https://www.nesdev.org/wiki/INES_Mapper_071",
+      "https://www.nesdev.org/wiki/NES_2.0_submappers",
+      "https://www.nesdev.org/wiki/INES_Mapper_232",
+      "https://raw.githubusercontent.com/mamedev/mame/master/src/devices/bus/nes/camerica.cpp",
+      "https://sourceforge.net/p/tom7misc/svn/HEAD/tree/trunk/fceulib/mappers/71.cc"
+    ]
+  },
+  "translation_rules": {
+    "switchable_window": "bank_offset = cpu - 0x8000; prg_offset = bank * bank_size + bank_offset; file_offset = prg_file_offset + prg_offset",
+    "fixed_window": "bank_offset = cpu - 0xC000; prg_offset = fixed_bank * bank_size + bank_offset; file_offset = prg_file_offset + prg_offset",
+    "prg_offset_to_bank": "bank = prg_offset // bank_size; bank_offset = prg_offset % bank_size",
+    "ghidra_overlay_address": "bankNN:xxxx (CPU xxxx); fixed bank remains physical RAM address xxxx"
+  },
+  "bank_size": 16384,
+  "prg_file_offset": "0x10",
+  "prg_size": 262144,
+  "banks": [
+    {
+      "physical_bank": 0,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x00000",
+      "file_offset": "0x000010",
+      "overlay_space": "bank00"
+    },
+    {
+      "physical_bank": 1,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x04000",
+      "file_offset": "0x004010",
+      "overlay_space": "bank01"
+    },
+    {
+      "physical_bank": 2,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x08000",
+      "file_offset": "0x008010",
+      "overlay_space": "bank02"
+    },
+    {
+      "physical_bank": 3,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x0C000",
+      "file_offset": "0x00C010",
+      "overlay_space": "bank03"
+    },
+    {
+      "physical_bank": 4,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x10000",
+      "file_offset": "0x010010",
+      "overlay_space": "bank04"
+    },
+    {
+      "physical_bank": 5,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x14000",
+      "file_offset": "0x014010",
+      "overlay_space": "bank05"
+    },
+    {
+      "physical_bank": 6,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x18000",
+      "file_offset": "0x018010",
+      "overlay_space": "bank06"
+    },
+    {
+      "physical_bank": 7,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x1C000",
+      "file_offset": "0x01C010",
+      "overlay_space": "bank07"
+    },
+    {
+      "physical_bank": 8,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x20000",
+      "file_offset": "0x020010",
+      "overlay_space": "bank08"
+    },
+    {
+      "physical_bank": 9,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x24000",
+      "file_offset": "0x024010",
+      "overlay_space": "bank09"
+    },
+    {
+      "physical_bank": 10,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x28000",
+      "file_offset": "0x028010",
+      "overlay_space": "bank10"
+    },
+    {
+      "physical_bank": 11,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x2C000",
+      "file_offset": "0x02C010",
+      "overlay_space": "bank11"
+    },
+    {
+      "physical_bank": 12,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x30000",
+      "file_offset": "0x030010",
+      "overlay_space": "bank12"
+    },
+    {
+      "physical_bank": 13,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x34000",
+      "file_offset": "0x034010",
+      "overlay_space": "bank13"
+    },
+    {
+      "physical_bank": 14,
+      "role": "switchable",
+      "window": "switchable",
+      "cpu_window": [
+        "0x8000",
+        "0xBFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x38000",
+      "file_offset": "0x038010",
+      "overlay_space": "bank14"
+    },
+    {
+      "physical_bank": 15,
+      "role": "fixed",
+      "window": "fixed",
+      "cpu_window": [
+        "0xC000",
+        "0xFFFF"
+      ],
+      "bank_size": 16384,
+      "prg_offset": "0x3C000",
+      "file_offset": "0x03C010",
+      "overlay_space": "RAM (physical fixed bank)"
+    }
+  ],
+  "vector_slots": [
+    {
+      "vector": "nmi",
+      "slot": {
+        "physical_bank": 15,
+        "cpu_address": "0xFFFA",
+        "bank_offset": "0x3FFA",
+        "prg_offset": "0x3FFFA",
+        "file_offset": "0x04000A",
+        "window": "fixed"
+      },
+      "slot_file_offset": "0x04000A"
+    },
+    {
+      "vector": "reset",
+      "slot": {
+        "physical_bank": 15,
+        "cpu_address": "0xFFFC",
+        "bank_offset": "0x3FFC",
+        "prg_offset": "0x3FFFC",
+        "file_offset": "0x04000C",
+        "window": "fixed"
+      },
+      "slot_file_offset": "0x04000C"
+    },
+    {
+      "vector": "irq_brk",
+      "slot": {
+        "physical_bank": 15,
+        "cpu_address": "0xFFFE",
+        "bank_offset": "0x3FFE",
+        "prg_offset": "0x3FFFE",
+        "file_offset": "0x04000E",
+        "window": "fixed"
+      },
+      "slot_file_offset": "0x04000E"
+    }
+  ],
+  "ghidra_overlay_names": [
+    "bank00",
+    "bank01",
+    "bank02",
+    "bank03",
+    "bank04",
+    "bank05",
+    "bank06",
+    "bank07",
+    "bank08",
+    "bank09",
+    "bank10",
+    "bank11",
+    "bank12",
+    "bank13",
+    "bank14"
+  ]
+}

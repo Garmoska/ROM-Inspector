@@ -1,0 +1,32 @@
+{
+ "attributes_format": "u8_attribute_bytes",
+ "attributes_package_path": "graphics/tilemaps/tilemap.room2e/room2e_attributes.bin",
+ "attributes_path": "assets/tilemaps/room2e_attributes.bin",
+ "aux_table_ref": "table.room2e_aux",
+ "collision_format": "u8_solid_flags_row_major",
+ "collision_formula": "aux[tile>>3] & (0x80 >> (tile&7))",
+ "collision_mask_table_ref": "table.collision_mask_e03b",
+ "collision_package_path": "graphics/tilemaps/tilemap.room2e/room2e_collision.bin",
+ "collision_path": "assets/tilemaps/room2e_collision.bin",
+ "collision_rule": "tile_group_aux_mask",
+ "evidence": [
+  "phase7:room_descriptor_inventory.json#room_maps[room_id=46]",
+  "phase13:0x2E collision",
+  "evidence:phase13-static/evidence/collision_evidence.json",
+  "fixed:$DFE0-$E03A",
+  "fixed:$C200-$C2FF",
+  "fixed:$E03B-$E042"
+ ],
+ "height_tiles": 24,
+ "id": "tilemap.room2e",
+ "kind": "background",
+ "notes": "0x2E 240x24 background/attributes/collision decoded generically from ROM map/descriptors/aux tables.",
+ "palette_ref": "palette.room2e_bg",
+ "pattern_table": 1,
+ "tile_group_table_ref": "table.collision_group_c200",
+ "tiles_format": "u8_tile_ids_row_major",
+ "tiles_package_path": "graphics/tilemaps/tilemap.room2e/room2e_tiles.bin",
+ "tiles_path": "assets/tilemaps/room2e_tiles.bin",
+ "tileset_ref": "chr.room2e",
+ "width_tiles": 240
+}

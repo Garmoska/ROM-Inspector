@@ -1,0 +1,2800 @@
+{
+  "coverage": {
+    "guide_regions_total": 14,
+    "normal_rooms_total": 50,
+    "regions_ambiguous": 1,
+    "regions_mapped": 11,
+    "regions_unresolved": 2,
+    "rooms_in_crosswalk": 50,
+    "rooms_mapped_to_exactly_one_region": 50,
+    "rooms_static_only": 44,
+    "rooms_with_game_ir_scene": 4,
+    "rooms_with_rom_description_text": 50,
+    "rooms_with_runtime_observation": 6
+  },
+  "generated": "2026-12-26",
+  "method": "Guide region (Yolkfolk NES map category) -> candidate ROM room IDs. Candidate rooms are identified by the ROM room header description text (bank 1) and static exit-list/scripted-transition topology from the Phase 7 inventory; runtime and Game IR status come from Phase 12 artifacts. Regions are not forced one-to-one: one category may span several rooms and one room may be a candidate for several categories.",
+  "normal_room_definition": "T01 room headers for room IDs 0x00-0x31 (50 standard headers). T01 index 0x32 is a non-header anomaly; exit-list targets outside 0x00-0x31 (0x7A-0x7F stubs, 0x32/0x33 specials) are not normal rooms.",
+  "phase": "13A",
+  "regions": [
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A9A9",
+          "rom_description_text": "AT CARBER BAY / GAZING OVER GOLDEN SANDS / AND PALMm TREES,",
+          "room_hex": "0x12",
+          "room_id": 18,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C781 threshold 300 -> 0x11",
+            "exit list top $C784 threshold 4900 -> 0x18",
+            "exit list top $C787 threshold 65535 -> 0x33",
+            "exit list bottom $C78A threshold 65535 -> 0x15"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$AB0F",
+          "rom_description_text": "IN THE CRYSTAL / CLEAR WwATERS OF CARBER / BAY,",
+          "room_hex": "0x15",
+          "room_id": 21,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C79C threshold 65535 -> 0x12",
+            "exit list bottom $C79F threshold 65535 -> 0x16"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$AB70",
+          "rom_description_text": "UNDER THE SEA NEAR / THE WwRECK OF AN OLD / PIRATE'S GALLEON,",
+          "room_hex": "0x16",
+          "room_id": 22,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C7A2 threshold 65535 -> 0x15",
+            "exit list bottom $C7A5 threshold 65535 -> 0x31"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B946",
+          "rom_description_text": "IN A SMmALL DEEP / CAVE BELOWw THE OCEAN / FLOOR,",
+          "room_hex": "0x31",
+          "room_id": 49,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C874 threshold 65535 -> 0x16"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        18,
+        21,
+        22,
+        49
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "Beach Area",
+      "overview_place_names": [
+        "Carber Bay"
+      ],
+      "rationale": "ROM room descriptions: 0x12 'AT CARBER BAY GAZING OVER GOLDEN SANDS AND PALM TREES', 0x15 'IN THE CRYSTAL CLEAR WATERS OF CARBER BAY', 0x16 'UNDER THE SEA NEAR THE WRECK OF AN OLD PIRATE'S GALLEON', 0x31 'IN A SMALL DEEP CAVE BELOW THE OCEAN FLOOR'. Exit chain 0x12 bottom -> 0x15 -> 0x16 -> 0x31.",
+      "region_id": "REG-01",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)",
+        "Yolkfolk-GameArchive: overview place list"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Room 0x31 (ocean-floor cave) is placed here as an ocean sub-area; it is also a possible candidate for the unmapped 'The Other Side' category - not established.",
+        "Room 0x12 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x15 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x16 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x31 has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Beach Area"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$ACF2",
+          "rom_description_text": "HIGH IN THE / RIGGING OF BLACKHEART THE / PIRATES SHIP,",
+          "room_hex": "0x19",
+          "room_id": 25,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list bottom $C7C3 threshold 65535 -> 0x1A"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$AD61",
+          "rom_description_text": "ON THE UPPER DECKS / OF BLACKHEART THE PIRATE'S / DREADED SHIP,",
+          "room_hex": "0x1A",
+          "room_id": 26,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C7C6 threshold 65535 -> 0x19",
+            "exit list bottom $C7C9 threshold 100 -> 0x1F",
+            "exit list bottom $C7CC threshold 1160 -> 0x1B",
+            "exit list bottom $C7CF threshold 65535 -> 0x7F"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$ADD3",
+          "rom_description_text": "YOU'RE EXPLORING DEEP INTO / THIS OLD SHIP NOWw OWwNED / BY BLACKHEART,",
+          "room_hex": "0x1B",
+          "room_id": 27,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C7D2 threshold 65535 -> 0x1A",
+            "exit list bottom $C7D5 threshold 65535 -> 0x1C"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$AE46",
+          "rom_description_text": "DEEP IN THE HULL / OF THE PIRATE SHIP, WwELL / BELOWw SEA LEVEL,",
+          "room_hex": "0x1C",
+          "room_id": 28,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C7D8 threshold 65535 -> 0x1B",
+            "exit list bottom $C7DB threshold 65535 -> 0x1D"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "Blackheart's Pirate Ship",
+      "overview_place_names": [
+        "Blackheart's pirate ship"
+      ],
+      "rationale": "ROM room descriptions: 0x19 rigging, 0x1A upper decks, 0x1B deep into the ship, 0x1C hull - all name Blackheart the pirate's ship. Exit chain 0x1F (Dock St) -> 0x1A -> 0x19 and 0x1A -> 0x1B -> 0x1C -> 0x1D (Castle St).",
+      "region_id": "REG-02",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)",
+        "Yolkfolk-GameArchive: overview place list"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Room 0x19 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x1A has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x1B has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x1C has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Blackheart's Pirate Ship"
+    },
+    {
+      "candidate_room_details": [],
+      "candidate_rooms": [],
+      "confidence": "none",
+      "evidence_status": "MAP_REFERENCE",
+      "mapping_status": "unresolved",
+      "name": "Bubble Dizzy",
+      "overview_place_names": [],
+      "rationale": "No ROM room description among the 50 normal rooms mentions an underwater bubble ascent; KGifford describes Bubble Dizzy as a mini-game entered from the pirate ship (not required in gold; action-stage stars required in Aladdin). It may be a special mode without a normal room ID.",
+      "region_id": "REG-03",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Determine whether Bubble Dizzy is a special non-room mode or reuses an existing room; retrieve map image."
+      ],
+      "yolkfolk_map_category": "Bubble Dizzy"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$AA87",
+          "rom_description_text": "IN A SMmALL EERIE / CAVE BELOWw THE HAUNTED / GRAVEYARD,",
+          "room_hex": "0x14",
+          "room_id": 20,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C796 threshold 65535 -> 0x17"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$ABF0",
+          "rom_description_text": "IN A COLD AND DARK / GRAVEYARD NEAR AN OLD / HAUNTED CHURCH,",
+          "room_hex": "0x17",
+          "room_id": 23,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C7A8 threshold 65535 -> 0x15",
+            "exit list bottom $C7AB threshold 500 -> 0x18",
+            "exit list bottom $C7AE threshold 1300 -> 0x14",
+            "exit list bottom $C7B1 threshold 65535 -> 0x1E"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        20,
+        23
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "Graveyard Area",
+      "overview_place_names": [
+        "The graveyard"
+      ],
+      "rationale": "ROM room descriptions: 0x17 'IN A COLD AND DARK GRAVEYARD NEAR AN OLD HAUNTED CHURCH', 0x14 'IN A SMALL EERIE CAVE BELOW THE HAUNTED GRAVEYARD'; exit 0x17 bottom -> 0x14 and 0x17 bottom -> 0x1E (Bridge St, Keldor).",
+      "region_id": "REG-04",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)",
+        "Yolkfolk-GameArchive: overview place list"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Room 0x14 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x17 has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Graveyard Area"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$AEFD",
+          "rom_description_text": "ON CASTLE STREET, / WwHERE YOU'LL FIND THE / SHOPKEEEPER,",
+          "room_hex": "0x1D",
+          "room_id": 29,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C7E1 threshold 65535 -> 0x7C",
+            "exit list bottom $C7E7 threshold 65535 -> 0x13",
+            "scripted $A6CB -> 0x2A",
+            "scripted $A6D8 -> 0x2B",
+            "scripted $A719 -> 0x28",
+            "scripted $A726 -> 0x27",
+            "scripted $A740 -> 0x26",
+            "scripted $A75A -> 0x25"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$AF93",
+          "rom_description_text": "YOU'RE IN THE VILLAGE OF / KELDOR WwANDERING ALONG / BRIDGE ST.,",
+          "room_hex": "0x1E",
+          "room_id": 30,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C7EA threshold 190 -> 0x17",
+            "exit list top $C7F0 threshold 65535 -> 0x7E",
+            "exit list bottom $C7F3 threshold 65535 -> 0x1F",
+            "scripted $A6E5 -> 0x2B",
+            "scripted $A6F2 -> 0x29",
+            "scripted $A733 -> 0x27",
+            "scripted $A74D -> 0x26"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B04F",
+          "rom_description_text": "IN DOCK ST. IN THE / TROLL'S VILLAGE OF KELDOR, / CARRYING",
+          "room_hex": "0x1F",
+          "room_id": 31,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C7F9 threshold 65535 -> 0x1A",
+            "exit list bottom $C7FF threshold 65535 -> 0x1E",
+            "scripted $A6BE -> 0x2A",
+            "scripted $A6FF -> 0x29",
+            "scripted $A70C -> 0x28",
+            "scripted $A767 -> 0x25"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B303",
+          "rom_description_text": "YOU'RE IN A DANK AND DINGY / TUNNEL BETWwEEN DOCK ST. / AND CASTLE ST.,",
+          "room_hex": "0x25",
+          "room_id": 37,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": []
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B376",
+          "rom_description_text": "YOU'RE IN A SMmELLY AND / DARK TUNNEL LINKING CASTLE / ST. TO BRIDGE ST., HOLDING",
+          "room_hex": "0x26",
+          "room_id": 38,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": []
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B3F2",
+          "rom_description_text": "IN A DARK PASSAGE / BETWwEEN CASTLE ST. AND / BRIDGE ST.,",
+          "room_hex": "0x27",
+          "room_id": 39,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": []
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B458",
+          "rom_description_text": "IN A LONG DARK / TUNNEL BETWwEEN DOCK ST. / AND CASTLE ST.,",
+          "room_hex": "0x28",
+          "room_id": 40,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": []
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B4C0",
+          "rom_description_text": "IN THE PASSAGEWwAY / BETWwEEN DOCK ST. AND / AND BRIDGE ST.,",
+          "room_hex": "0x29",
+          "room_id": 41,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": []
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B529",
+          "rom_description_text": "YOU'RE WwALKING THROUGH A / PASSAGE THAT LINKS CASTLE / ST. TO DOCK ST.,",
+          "room_hex": "0x2A",
+          "room_id": 42,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": []
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B59D",
+          "rom_description_text": "IN A SPOOKY TUNNEL / BETWwEEN CASTLE ST. AND / BRIDGE ST.,",
+          "room_hex": "0x2B",
+          "room_id": 43,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": []
+        }
+      ],
+      "candidate_rooms": [
+        29,
+        30,
+        31,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "Keldor Town",
+      "overview_place_names": [
+        "Keldor town"
+      ],
+      "rationale": "ROM room descriptions: 0x1D 'ON CASTLE STREET, WHERE YOU'LL FIND THE SHOPKEEPER', 0x1E 'IN THE VILLAGE OF KELDOR ... BRIDGE ST.', 0x1F 'IN DOCK ST. IN THE TROLL'S VILLAGE OF KELDOR'; rooms 0x25-0x2B are seven tunnels/passages explicitly described as linking Castle St., Bridge St. and Dock St. Scripted transitions $A5E1 records 17-30 confirm the street<->tunnel links.",
+      "region_id": "REG-05",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)",
+        "Yolkfolk-GameArchive: overview place list"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Guide (KGifford summary) says the portcullis to trolls' castle is 'near Castle Street'; the ROM static stub 0x7E export is in Bridge St (0x1E) top exit list (and 0x13 bottom); unresolved which street the portcullis is on.",
+        "Room 0x1D has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x1E has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x1F has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x25 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x26 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x27 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x28 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x29 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x2A has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x2B has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Keldor Town"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B8E3",
+          "rom_description_text": "IN THE RECEPTION / HALL OF THE TROLLS' / ERRIE CASTLE",
+          "room_hex": "0x2C",
+          "room_id": 44,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C86E threshold 65535 -> 0x30"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B866",
+          "rom_description_text": "YOU'RE VERY BOLD EXPLORING / THIS FAR INTO THIS DEADLY / CASTLE AND YOU'RE",
+          "room_hex": "0x30",
+          "room_id": 48,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list bottom $C86B threshold 65535 -> 0x2C"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        44,
+        48
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "Keldor Castle Area",
+      "overview_place_names": [
+        "Keldor castle"
+      ],
+      "rationale": "ROM room descriptions: 0x2C 'IN THE RECEPTION HALL OF THE TROLLS' EERIE CASTLE', 0x30 'YOU'RE VERY BOLD EXPLORING THIS FAR INTO THIS DEADLY CASTLE' (paired by exit 0x2C top <-> 0x30 bottom); KGifford refers to 'trolls' castle in Keldor' and the trolls' castle as holding the rope bridge kit. Static stub 0x7E targets include room 0x2C.",
+      "region_id": "REG-06",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)",
+        "Yolkfolk-GameArchive: overview place list"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "No static/path edge reaches 0x2C/0x30 except the dynamic stub 0x7E (portcullis); entry condition and runtime access unresolved.",
+        "Room 0x2C has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x30 has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Keldor Castle Area"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B664",
+          "rom_description_text": "IN THE DIAMmOND / MmINES NEAR THE ELEVATOR / CONTROL MmACHINES, HOLDING",
+          "room_hex": "0x10",
+          "room_id": 16,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C853 threshold 65535 -> 0x11",
+            "exit list bottom $C856 threshold 65535 -> 0x2E"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B664",
+          "rom_description_text": "IN THE DIAMmOND / MmINES NEAR THE ELEVATOR / CONTROL MmACHINES, HOLDING",
+          "room_hex": "0x2D",
+          "room_id": 45,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C853 threshold 65535 -> 0x11",
+            "exit list bottom $C856 threshold 65535 -> 0x2E"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B73E",
+          "rom_description_text": "UNDERGROUND IN THE / MmINES NEAR THE DISUSED / RAILWwAY TRACK,",
+          "room_hex": "0x2E",
+          "room_id": 46,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C859 threshold 200 -> 0x7D",
+            "exit list top $C85C threshold 65535 -> 0x2D",
+            "exit list bottom $C85F threshold 65535 -> 0x2F"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B7E5",
+          "rom_description_text": "YOU'RE IN THE DEEPEST AND / LEAST CHARTED TUNNELS OF / THE DIAMmOND MmINES, WwITH",
+          "room_hex": "0x2F",
+          "room_id": 47,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C862 threshold 65535 -> 0x2E",
+            "exit list bottom $C865 threshold 65535 -> 0x2F"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        16,
+        45,
+        46,
+        47
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "Mine Area",
+      "overview_place_names": [
+        "The abandoned mine"
+      ],
+      "rationale": "ROM room descriptions: 0x10 and 0x2D share pointer $B664 'IN THE DIAMOND MINES NEAR THE ELEVATOR CONTROL MACHINES', 0x2E 'UNDERGROUND IN THE MINES NEAR THE DISUSED RAILWAY TRACK', 0x2F 'IN THE DEEPEST AND LEAST CHARTED TUNNELS OF THE DIAMOND MINES'.",
+      "region_id": "REG-07",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)",
+        "Yolkfolk-GameArchive: overview place list"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "0x10 and 0x2D share one description string; relation (shaft vs. main room) unresolved. 0x10 width 8 blocks links 0x11 top and 0x2E bottom.",
+        "Room 0x10 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x2D has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x2E has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x2F has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Mine Area"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "low",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B73E",
+          "rom_description_text": "UNDERGROUND IN THE / MmINES NEAR THE DISUSED / RAILWwAY TRACK,",
+          "room_hex": "0x2E",
+          "room_id": 46,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C859 threshold 200 -> 0x7D",
+            "exit list top $C85C threshold 65535 -> 0x2D",
+            "exit list bottom $C85F threshold 65535 -> 0x2F"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        46
+      ],
+      "confidence": "low",
+      "evidence_status": "MAP_REFERENCE",
+      "mapping_status": "ambiguous",
+      "name": "Mine Cart Ride",
+      "overview_place_names": [],
+      "rationale": "Mine Cart Ride is listed by Yolkfolk as a map category and by both guides as a mini-game with multiple exits (spade = exit 4). The only ROM room with a railway reference is 0x2E ('near the disused railway track'); it is marked a low-confidence candidate only, not a confirmed mapping. The mini-game itself may be a special mode.",
+      "region_id": "REG-08",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Confirm whether the mine-cart ride uses room 0x2E or a special mode; map exits 1-4 to rooms/items; retrieve map image.",
+        "Room 0x2E has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Mine Cart Ride"
+    },
+    {
+      "candidate_room_details": [],
+      "candidate_rooms": [],
+      "confidence": "none",
+      "evidence_status": "MAP_REFERENCE",
+      "mapping_status": "unresolved",
+      "name": "The Other Side",
+      "overview_place_names": [],
+      "rationale": "No ROM room description among the 50 normal rooms uses 'other side' phrasing; Yolkfolk lists the category in its map index but the overview place list does not name it, and the map link is a placeholder. Left explicitly unresolved; no room is forced.",
+      "region_id": "REG-09",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Identify the region's meaning and any candidate room(s); retrieve map image."
+      ],
+      "yolkfolk_map_category": "The Other Side"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A9FB",
+          "rom_description_text": "NEAR THE DANGEROUS / BUT GLORIOUS CRYSTAL FALLS / OF SWwIFT RIVER,",
+          "room_hex": "0x13",
+          "room_id": 19,
+          "runtime_status": "NATURALLY_OBSERVED_REACHABILITY_ONLY - Phase 12 natural-input probe_room15_left_exit entered room 0x13 (commit 2421, first move 2436); scene NOT reconstructed.",
+          "static_exit_targets": [
+            "exit list top $C78D threshold 500 -> 0x1D",
+            "exit list top $C790 threshold 65535 -> 0x0F",
+            "exit list bottom $C793 threshold 65535 -> 0x7E"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        19
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "The Rapids",
+      "overview_place_names": [],
+      "rationale": "ROM room description 0x13 'NEAR THE DANGEROUS BUT GLORIOUS CRYSTAL FALLS OF SWIFT RIVER'; exit 0x0F bottom-left (threshold 500) -> 0x13; 0x13 top -> 0x1D (Castle St, threshold 500) or 0x0F (village). KGifford links 'Dizzy Down the Rapids' to waterfall/rum access; the rum T13 record 63 is in 0x13.",
+      "region_id": "REG-10",
+      "runtime_evidence": [
+        "NATURALLY_OBSERVED_REACHABILITY_ONLY"
+      ],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [],
+      "yolkfolk_map_category": "The Rapids"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "medium",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A8FD",
+          "rom_description_text": "IN THE COUNTRYSIDE / NEAR AN OLD WwOODEN BRIDGE / OVER SILVER STREAMm, WwITH",
+          "room_hex": "0x11",
+          "room_id": 17,
+          "runtime_status": "NATURALLY_OBSERVED_REACHABILITY_ONLY - Phase 12 natural-input probe_room15_right_exit entered room 0x11 (commit 4126, first move 4141); scene NOT reconstructed.",
+          "static_exit_targets": [
+            "exit list top $C778 threshold 65535 -> 0x0F",
+            "exit list bottom $C77B threshold 1000 -> 0x2D",
+            "exit list bottom $C77E threshold 65535 -> 0x12"
+          ]
+        },
+        {
+          "confidence": "medium",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$AC43",
+          "rom_description_text": "ON THE GRASSLANDS / NEAR A BROKEN BRIDGE OVER / A DANGEROUS POND,",
+          "room_hex": "0x18",
+          "room_id": 24,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C7B7 threshold 1500 -> 0x21",
+            "exit list top $C7BA threshold 65535 -> 0x17",
+            "exit list bottom $C7BD threshold 65535 -> 0x12"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        17,
+        24
+      ],
+      "confidence": "medium",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "The Road",
+      "overview_place_names": [
+        "The countryside"
+      ],
+      "rationale": "Yolkfolk overview names 'The countryside' as a place. ROM room descriptions 0x11 'IN THE COUNTRYSIDE NEAR AN OLD WOODEN BRIDGE OVER SILVER STREAM' and 0x18 'ON THE GRASSLANDS NEAR A BROKEN BRIDGE OVER A DANGEROUS POND' are the outdoor connector rooms between village (0x0F), beach (0x12), graveyard (0x17), cloud castle (0x21) and the mine (0x2D). No ROM string literally says 'The Road'; mapping of both rooms to this single map category is a medium-confidence interpretation.",
+      "region_id": "REG-11",
+      "runtime_evidence": [
+        "NATURALLY_OBSERVED_REACHABILITY_ONLY"
+      ],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)",
+        "Yolkfolk-GameArchive: overview place list"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Confirm via map image whether 'The Road' spans both 0x11 and 0x18 or only one of them.",
+        "Room 0x18 has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "The Road"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A415",
+          "rom_description_text": "YOU'RE AT THE VERY TOP OF / THE TREEHOUSE VILLAGE NEAR / dOZY'S DROWwSY HUT HOLDING",
+          "room_hex": "0x08",
+          "room_id": 8,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list bottom $C742 threshold 65535 -> 0x09",
+            "scripted $A5EE -> 0x06"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A4C3",
+          "rom_description_text": "HIGH IN THE TREES / EXPLORING NEAR dORA'S / HOMmELY HUT,",
+          "room_hex": "0x09",
+          "room_id": 9,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C745 threshold 65535 -> 0x08",
+            "exit list bottom $C748 threshold 65535 -> 0x0A",
+            "scripted $A5FB -> 0x04"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A54C",
+          "rom_description_text": "YOU'RE BUSY SEARCHING HIGH / AND LOWw FOR USEFUL THINGS / NEAR dYLAN'S HUT,",
+          "room_hex": "0x0A",
+          "room_id": 10,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C74B threshold 65535 -> 0x09",
+            "exit list bottom $C74E threshold 65535 -> 0x0B",
+            "scripted $A608 -> 0x01"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A5FB",
+          "rom_description_text": "IN THE CENTER OF / THE TREEHOUSE VILLAGE NEAR / GRAND dIZZY'S HUT, HOLDING",
+          "room_hex": "0x0B",
+          "room_id": 11,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C751 threshold 65535 -> 0x0A",
+            "exit list bottom $C754 threshold 65535 -> 0x0C",
+            "scripted $A615 -> 0x05"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A69F",
+          "rom_description_text": "YOU'RE WwANDERING AROUND / THE TREEHOUSE PATHS NEAR / dENZIL'S CRUCIAL PAD WwITH",
+          "room_hex": "0x0C",
+          "room_id": 12,
+          "runtime_status": "STATIC_ONLY - world graph static exit-list target of room 0x0D top; never visited naturally.",
+          "static_exit_targets": [
+            "exit list top $C757 threshold 65535 -> 0x0B",
+            "exit list bottom $C75A threshold 65535 -> 0x0D",
+            "scripted $A622 -> 0x07"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": "room_13",
+          "rom_description_pointer": "$A704",
+          "rom_description_text": "NEAR dAISY'S NOWw / DESERTED HOMmE IN THE / TREEHOUSE,",
+          "room_hex": "0x0D",
+          "room_id": 13,
+          "runtime_status": "NATURALLY_OBSERVED - Phase 11-12 natural captures (loop Room 0x0E -> 0x0D -> 0x0E); Game IR scene room_13 (gameplay non-rendered); differentially verified (Phase 11/12).",
+          "static_exit_targets": [
+            "exit list top $C75D threshold 65535 -> 0x0C",
+            "exit list bottom $C760 threshold 65535 -> 0x0E",
+            "scripted $A62F -> 0x02",
+            "scripted $A697 -> 0x03"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": "room_0e",
+          "rom_description_pointer": "$A7D1",
+          "rom_description_text": "YOU'RE ON SOMmE FAMmILIAR / PATHS THROUGH THE VILLAGE / NEAR YOUR OWwN HUT, WwITH",
+          "room_hex": "0x0E",
+          "room_id": 14,
+          "runtime_status": "NATURALLY_OBSERVED - Phase 9-12 natural captures; Game IR scene room_0e; differentially verified (Phase 10/11/12).",
+          "static_exit_targets": [
+            "exit list top $C763 threshold 65535 -> 0x0D",
+            "exit list bottom $C766 threshold 65535 -> 0x0F",
+            "scripted $A649 -> 0x00"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": "room_15",
+          "rom_description_pointer": "$A861",
+          "rom_description_text": "YOU ARE AT THE BASE OF THE / YOLKFOLK'S SECRET TREEHOUSE / VILLAGE,",
+          "room_hex": "0x0F",
+          "room_id": 15,
+          "runtime_status": "NATURALLY_OBSERVED - Phase 11 probe + Phase 12 Scenarios A/B; Game IR scene room_15; differentially verified (Phase 12).",
+          "static_exit_targets": [
+            "exit list top $C769 threshold 65535 -> 0x0E",
+            "exit list bottom $C76C threshold 500 -> 0x13",
+            "exit list bottom $C76F threshold 65535 -> 0x11"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "Yolkfolk Treehouse Village",
+      "overview_place_names": [
+        "The Yolkfolk Treehouse Village"
+      ],
+      "rationale": "ROM descriptions of 0x08-0x0F mention the treehouse village / treehouse paths / village near the Yolkfolk huts; 0x0F 'base of the Yolkfolk's secret treehouse village'. Horizontal chain 0x08<->...<->0x0F via exit lists; each of 0x08-0x0E pairs with one hut interior by scripted transitions $A5E1 records 1-16.",
+      "region_id": "REG-12",
+      "runtime_evidence": [
+        "NATURALLY_OBSERVED"
+      ],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)",
+        "Yolkfolk-GameArchive: overview place list"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Room 0x08 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x09 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x0A has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x0B has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x0C has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Yolkfolk Treehouse Village"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": "room_0",
+          "rom_description_pointer": "$A004",
+          "rom_description_text": "HOMmE SWwEET HOMmE! / YOU ARE IN YOUR VERY OWwN / TREEHOUSE HUT,",
+          "room_hex": "0x00",
+          "room_id": 0,
+          "runtime_status": "NATURALLY_OBSERVED - Phase 7-12 natural captures (Room 0 start/hut); Game IR scene room_0; differentially verified (Phase 9/10).",
+          "static_exit_targets": [
+            "exit list bottom $C73F threshold 65535 -> 0x7A",
+            "scripted $A5E1 -> 0x0E"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A08D",
+          "rom_description_text": "A PEACEFUL ATMmOSPHERE / ENGULFS YOU IN dYLANS HUT. / YOU'RE",
+          "room_hex": "0x01",
+          "room_id": 1,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "scripted $A670 -> 0x0A"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A10F",
+          "rom_description_text": "OH WwOE! YOU FEEL SO SAD / STANDING IN dAISY'S EMmPTY / HUT,",
+          "room_hex": "0x02",
+          "room_id": 2,
+          "runtime_status": "STATIC_ONLY - world graph static scripted-transition target (record 6); never visited naturally.",
+          "static_exit_targets": [
+            "scripted $A6B1 -> 0x0D"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A196",
+          "rom_description_text": "YOU ARE IN THE MmEETING / HALL, BUT NOBODY ELSE IS / AROUND. YOU ARE",
+          "room_hex": "0x03",
+          "room_id": 3,
+          "runtime_status": "STATIC_ONLY - world graph static scripted-transition target (record 14); never visited naturally.",
+          "static_exit_targets": [
+            "scripted $A6A4 -> 0x0D"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A219",
+          "rom_description_text": "YOU FEEL SO COMmFORTABLE / IN dORA'S HOMmELY HUT, AND / YOU'RE",
+          "room_hex": "0x04",
+          "room_id": 4,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "scripted $A663 -> 0x09"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A293",
+          "rom_description_text": "IN GRAND dIZZY'S / HUT NEAR A LARGE CAST IRON / COOKING CAULDRON,",
+          "room_hex": "0x05",
+          "room_id": 5,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "scripted $A67D -> 0x0B"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A31D",
+          "rom_description_text": "YAWwN! JUST BEING HERE IN / dOZY'S HUT MmAKES YOU FEEL / TIRED. YOU ARE",
+          "room_hex": "0x06",
+          "room_id": 6,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "scripted $A656 -> 0x08"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$A3A0",
+          "rom_description_text": "IN dENZIL'S PARTY / PAD WwITH NO REASON TO / CELEBRATE. YOU'RE",
+          "room_hex": "0x07",
+          "room_id": 7,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "scripted $A68A -> 0x0C"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "Yolkfolk Treehouses: Interiors",
+      "overview_place_names": [],
+      "rationale": "ROM descriptions: 0x00 Dizzy's own treehouse hut, 0x01 Dylan's hut, 0x02 Daisy's empty hut, 0x03 Meeting Hall, 0x04 Dora's homely hut, 0x05 Grand Dizzy's hut (cooking cauldron), 0x06 Dozy's hut, 0x07 Denzil's party pad. Each links to its village room by scripted transitions $A5E1.",
+      "region_id": "REG-13",
+      "runtime_evidence": [
+        "NATURALLY_OBSERVED"
+      ],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "Room 0x01 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x02 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x03 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x04 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x05 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x06 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x07 has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Yolkfolk Treehouses: Interors (site spelling)"
+    },
+    {
+      "candidate_room_details": [
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B0B5",
+          "rom_description_text": "YOUR FEET ARE SINKING / THROUGH THE SOFT WwHITE / CLOUDS AND YOU'RE",
+          "room_hex": "0x20",
+          "room_id": 32,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list bottom $C805 threshold 65535 -> 0x21",
+            "scripted $A63C -> 0x24"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B12F",
+          "rom_description_text": "YOU'RE NEAR WwIZARD ZAKS' / MmAGICAL CLOUD CASTLE, / CARRYING",
+          "room_hex": "0x21",
+          "room_id": 33,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C808 threshold 65535 -> 0x20",
+            "exit list bottom $C80B threshold 65535 -> 0x32"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B1B1",
+          "rom_description_text": "APPROACHING ZAKS' / TOWwER WwHERE dAISY IS / BEING HELD CAPTIVE, WwITH",
+          "room_hex": "0x22",
+          "room_id": 34,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C811 threshold 65535 -> 0x7B",
+            "exit list bottom $C814 threshold 65535 -> 0x23"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B220",
+          "rom_description_text": "IN THE CENTRAL / PART OF ZAKS' AWwESOMmE / CASTLE,",
+          "room_hex": "0x23",
+          "room_id": 35,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C817 threshold 330 -> 0x22",
+            "exit list top $C81D threshold 65535 -> 0x22",
+            "exit list bottom $C820 threshold 65535 -> 0x24"
+          ]
+        },
+        {
+          "confidence": "high",
+          "game_ir_scene": null,
+          "rom_description_pointer": "$B28A",
+          "rom_description_text": "ON THE LOWwER / LEVEL OF THE EVIL WwIZARD / ZAKS' CASTLE,",
+          "room_hex": "0x24",
+          "room_id": 36,
+          "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+          "static_exit_targets": [
+            "exit list top $C823 threshold 65535 -> 0x23"
+          ]
+        }
+      ],
+      "candidate_rooms": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "confidence": "high",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "mapping_status": "mapped",
+      "name": "Zaks' Castle",
+      "overview_place_names": [
+        "Zaks' castle"
+      ],
+      "rationale": "ROM descriptions: 0x20 'soft white clouds', 0x21 'near Wizard Zaks' magical cloud castle', 0x22 'approaching Zaks' tower where Daisy is being held captive', 0x23 'central part of Zaks' awesome castle', 0x24 'lower level of the evil wizard Zaks' castle'; exit chain 0x21 <-> 0x20 / 0x32 (0x20 scripted -> 0x24); 0x22 <-> 0x23 <-> 0x24. Natural capture reached 0x21 via 0x18 top (threshold 1500) only statically.",
+      "region_id": "REG-14",
+      "runtime_evidence": [],
+      "source_evidence": [
+        "Yolkfolk-GameArchive: map category index (MAP_REFERENCE)",
+        "Yolkfolk-GameArchive: overview place list"
+      ],
+      "static_rom_evidence": "ROM room description strings (bank-1 description_text_pointer -> ASCII) and static exit lists / scripted transitions ($A5E1) / special stubs ($E190-$E382) from Phase 7 inventory.",
+      "unresolved_questions": [
+        "0x20/0x21 are cloud-exterior rooms and 0x22-0x24 interior; no runtime observation of any Zaks' Castle room.",
+        "Room 0x20 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x21 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x22 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x23 has no runtime observation and no Game IR scene (static description/topology only).",
+        "Room 0x24 has no runtime observation and no Game IR scene (static description/topology only)."
+      ],
+      "yolkfolk_map_category": "Zaks' Castle"
+    }
+  ],
+  "rooms": [
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": "room_0",
+      "region_id": "REG-13",
+      "region_name": "Yolkfolk Treehouses: Interiors",
+      "rom_description_pointer": "$A004",
+      "rom_description_text": "HOMmE SWwEET HOMmE! / YOU ARE IN YOUR VERY OWwN / TREEHOUSE HUT,",
+      "room_hex": "0x00",
+      "room_id": 0,
+      "runtime_status": "NATURALLY_OBSERVED - Phase 7-12 natural captures (Room 0 start/hut); Game IR scene room_0; differentially verified (Phase 9/10).",
+      "world_graph_status": "modeled_game_ir_scene:room_0"
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-13",
+      "region_name": "Yolkfolk Treehouses: Interiors",
+      "rom_description_pointer": "$A08D",
+      "rom_description_text": "A PEACEFUL ATMmOSPHERE / ENGULFS YOU IN dYLANS HUT. / YOU'RE",
+      "room_hex": "0x01",
+      "room_id": 1,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-13",
+      "region_name": "Yolkfolk Treehouses: Interiors",
+      "rom_description_pointer": "$A10F",
+      "rom_description_text": "OH WwOE! YOU FEEL SO SAD / STANDING IN dAISY'S EMmPTY / HUT,",
+      "room_hex": "0x02",
+      "room_id": 2,
+      "runtime_status": "STATIC_ONLY - world graph static scripted-transition target (record 6); never visited naturally.",
+      "world_graph_status": "referenced_in_world_graph"
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-13",
+      "region_name": "Yolkfolk Treehouses: Interiors",
+      "rom_description_pointer": "$A196",
+      "rom_description_text": "YOU ARE IN THE MmEETING / HALL, BUT NOBODY ELSE IS / AROUND. YOU ARE",
+      "room_hex": "0x03",
+      "room_id": 3,
+      "runtime_status": "STATIC_ONLY - world graph static scripted-transition target (record 14); never visited naturally.",
+      "world_graph_status": "referenced_in_world_graph"
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-13",
+      "region_name": "Yolkfolk Treehouses: Interiors",
+      "rom_description_pointer": "$A219",
+      "rom_description_text": "YOU FEEL SO COMmFORTABLE / IN dORA'S HOMmELY HUT, AND / YOU'RE",
+      "room_hex": "0x04",
+      "room_id": 4,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-13",
+      "region_name": "Yolkfolk Treehouses: Interiors",
+      "rom_description_pointer": "$A293",
+      "rom_description_text": "IN GRAND dIZZY'S / HUT NEAR A LARGE CAST IRON / COOKING CAULDRON,",
+      "room_hex": "0x05",
+      "room_id": 5,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-13",
+      "region_name": "Yolkfolk Treehouses: Interiors",
+      "rom_description_pointer": "$A31D",
+      "rom_description_text": "YAWwN! JUST BEING HERE IN / dOZY'S HUT MmAKES YOU FEEL / TIRED. YOU ARE",
+      "room_hex": "0x06",
+      "room_id": 6,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-13",
+      "region_name": "Yolkfolk Treehouses: Interiors",
+      "rom_description_pointer": "$A3A0",
+      "rom_description_text": "IN dENZIL'S PARTY / PAD WwITH NO REASON TO / CELEBRATE. YOU'RE",
+      "room_hex": "0x07",
+      "room_id": 7,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-12",
+      "region_name": "Yolkfolk Treehouse Village",
+      "rom_description_pointer": "$A415",
+      "rom_description_text": "YOU'RE AT THE VERY TOP OF / THE TREEHOUSE VILLAGE NEAR / dOZY'S DROWwSY HUT HOLDING",
+      "room_hex": "0x08",
+      "room_id": 8,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-12",
+      "region_name": "Yolkfolk Treehouse Village",
+      "rom_description_pointer": "$A4C3",
+      "rom_description_text": "HIGH IN THE TREES / EXPLORING NEAR dORA'S / HOMmELY HUT,",
+      "room_hex": "0x09",
+      "room_id": 9,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-12",
+      "region_name": "Yolkfolk Treehouse Village",
+      "rom_description_pointer": "$A54C",
+      "rom_description_text": "YOU'RE BUSY SEARCHING HIGH / AND LOWw FOR USEFUL THINGS / NEAR dYLAN'S HUT,",
+      "room_hex": "0x0A",
+      "room_id": 10,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-12",
+      "region_name": "Yolkfolk Treehouse Village",
+      "rom_description_pointer": "$A5FB",
+      "rom_description_text": "IN THE CENTER OF / THE TREEHOUSE VILLAGE NEAR / GRAND dIZZY'S HUT, HOLDING",
+      "room_hex": "0x0B",
+      "room_id": 11,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-12",
+      "region_name": "Yolkfolk Treehouse Village",
+      "rom_description_pointer": "$A69F",
+      "rom_description_text": "YOU'RE WwANDERING AROUND / THE TREEHOUSE PATHS NEAR / dENZIL'S CRUCIAL PAD WwITH",
+      "room_hex": "0x0C",
+      "room_id": 12,
+      "runtime_status": "STATIC_ONLY - world graph static exit-list target of room 0x0D top; never visited naturally.",
+      "world_graph_status": "referenced_in_world_graph"
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": "room_13",
+      "region_id": "REG-12",
+      "region_name": "Yolkfolk Treehouse Village",
+      "rom_description_pointer": "$A704",
+      "rom_description_text": "NEAR dAISY'S NOWw / DESERTED HOMmE IN THE / TREEHOUSE,",
+      "room_hex": "0x0D",
+      "room_id": 13,
+      "runtime_status": "NATURALLY_OBSERVED - Phase 11-12 natural captures (loop Room 0x0E -> 0x0D -> 0x0E); Game IR scene room_13 (gameplay non-rendered); differentially verified (Phase 11/12).",
+      "world_graph_status": "modeled_game_ir_scene:room_13"
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": "room_0e",
+      "region_id": "REG-12",
+      "region_name": "Yolkfolk Treehouse Village",
+      "rom_description_pointer": "$A7D1",
+      "rom_description_text": "YOU'RE ON SOMmE FAMmILIAR / PATHS THROUGH THE VILLAGE / NEAR YOUR OWwN HUT, WwITH",
+      "room_hex": "0x0E",
+      "room_id": 14,
+      "runtime_status": "NATURALLY_OBSERVED - Phase 9-12 natural captures; Game IR scene room_0e; differentially verified (Phase 10/11/12).",
+      "world_graph_status": "modeled_game_ir_scene:room_0e"
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": "room_15",
+      "region_id": "REG-12",
+      "region_name": "Yolkfolk Treehouse Village",
+      "rom_description_pointer": "$A861",
+      "rom_description_text": "YOU ARE AT THE BASE OF THE / YOLKFOLK'S SECRET TREEHOUSE / VILLAGE,",
+      "room_hex": "0x0F",
+      "room_id": 15,
+      "runtime_status": "NATURALLY_OBSERVED - Phase 11 probe + Phase 12 Scenarios A/B; Game IR scene room_15; differentially verified (Phase 12).",
+      "world_graph_status": "modeled_game_ir_scene:room_15"
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-07",
+      "region_name": "Mine Area",
+      "rom_description_pointer": "$B664",
+      "rom_description_text": "IN THE DIAMmOND / MmINES NEAR THE ELEVATOR / CONTROL MmACHINES, HOLDING",
+      "room_hex": "0x10",
+      "room_id": 16,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "medium",
+      "game_ir_scene": null,
+      "region_id": "REG-11",
+      "region_name": "The Road",
+      "rom_description_pointer": "$A8FD",
+      "rom_description_text": "IN THE COUNTRYSIDE / NEAR AN OLD WwOODEN BRIDGE / OVER SILVER STREAMm, WwITH",
+      "room_hex": "0x11",
+      "room_id": 17,
+      "runtime_status": "NATURALLY_OBSERVED_REACHABILITY_ONLY - Phase 12 natural-input probe_room15_right_exit entered room 0x11 (commit 4126, first move 4141); scene NOT reconstructed.",
+      "world_graph_status": "NOT_RECONSTRUCTED"
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-01",
+      "region_name": "Beach Area",
+      "rom_description_pointer": "$A9A9",
+      "rom_description_text": "AT CARBER BAY / GAZING OVER GOLDEN SANDS / AND PALMm TREES,",
+      "room_hex": "0x12",
+      "room_id": 18,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-10",
+      "region_name": "The Rapids",
+      "rom_description_pointer": "$A9FB",
+      "rom_description_text": "NEAR THE DANGEROUS / BUT GLORIOUS CRYSTAL FALLS / OF SWwIFT RIVER,",
+      "room_hex": "0x13",
+      "room_id": 19,
+      "runtime_status": "NATURALLY_OBSERVED_REACHABILITY_ONLY - Phase 12 natural-input probe_room15_left_exit entered room 0x13 (commit 2421, first move 2436); scene NOT reconstructed.",
+      "world_graph_status": "NOT_RECONSTRUCTED"
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-04",
+      "region_name": "Graveyard Area",
+      "rom_description_pointer": "$AA87",
+      "rom_description_text": "IN A SMmALL EERIE / CAVE BELOWw THE HAUNTED / GRAVEYARD,",
+      "room_hex": "0x14",
+      "room_id": 20,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-01",
+      "region_name": "Beach Area",
+      "rom_description_pointer": "$AB0F",
+      "rom_description_text": "IN THE CRYSTAL / CLEAR WwATERS OF CARBER / BAY,",
+      "room_hex": "0x15",
+      "room_id": 21,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-01",
+      "region_name": "Beach Area",
+      "rom_description_pointer": "$AB70",
+      "rom_description_text": "UNDER THE SEA NEAR / THE WwRECK OF AN OLD / PIRATE'S GALLEON,",
+      "room_hex": "0x16",
+      "room_id": 22,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-04",
+      "region_name": "Graveyard Area",
+      "rom_description_pointer": "$ABF0",
+      "rom_description_text": "IN A COLD AND DARK / GRAVEYARD NEAR AN OLD / HAUNTED CHURCH,",
+      "room_hex": "0x17",
+      "room_id": 23,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "medium",
+      "game_ir_scene": null,
+      "region_id": "REG-11",
+      "region_name": "The Road",
+      "rom_description_pointer": "$AC43",
+      "rom_description_text": "ON THE GRASSLANDS / NEAR A BROKEN BRIDGE OVER / A DANGEROUS POND,",
+      "room_hex": "0x18",
+      "room_id": 24,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-02",
+      "region_name": "Blackheart's Pirate Ship",
+      "rom_description_pointer": "$ACF2",
+      "rom_description_text": "HIGH IN THE / RIGGING OF BLACKHEART THE / PIRATES SHIP,",
+      "room_hex": "0x19",
+      "room_id": 25,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-02",
+      "region_name": "Blackheart's Pirate Ship",
+      "rom_description_pointer": "$AD61",
+      "rom_description_text": "ON THE UPPER DECKS / OF BLACKHEART THE PIRATE'S / DREADED SHIP,",
+      "room_hex": "0x1A",
+      "room_id": 26,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-02",
+      "region_name": "Blackheart's Pirate Ship",
+      "rom_description_pointer": "$ADD3",
+      "rom_description_text": "YOU'RE EXPLORING DEEP INTO / THIS OLD SHIP NOWw OWwNED / BY BLACKHEART,",
+      "room_hex": "0x1B",
+      "room_id": 27,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-02",
+      "region_name": "Blackheart's Pirate Ship",
+      "rom_description_pointer": "$AE46",
+      "rom_description_text": "DEEP IN THE HULL / OF THE PIRATE SHIP, WwELL / BELOWw SEA LEVEL,",
+      "room_hex": "0x1C",
+      "room_id": 28,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$AEFD",
+      "rom_description_text": "ON CASTLE STREET, / WwHERE YOU'LL FIND THE / SHOPKEEEPER,",
+      "room_hex": "0x1D",
+      "room_id": 29,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$AF93",
+      "rom_description_text": "YOU'RE IN THE VILLAGE OF / KELDOR WwANDERING ALONG / BRIDGE ST.,",
+      "room_hex": "0x1E",
+      "room_id": 30,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$B04F",
+      "rom_description_text": "IN DOCK ST. IN THE / TROLL'S VILLAGE OF KELDOR, / CARRYING",
+      "room_hex": "0x1F",
+      "room_id": 31,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-14",
+      "region_name": "Zaks' Castle",
+      "rom_description_pointer": "$B0B5",
+      "rom_description_text": "YOUR FEET ARE SINKING / THROUGH THE SOFT WwHITE / CLOUDS AND YOU'RE",
+      "room_hex": "0x20",
+      "room_id": 32,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-14",
+      "region_name": "Zaks' Castle",
+      "rom_description_pointer": "$B12F",
+      "rom_description_text": "YOU'RE NEAR WwIZARD ZAKS' / MmAGICAL CLOUD CASTLE, / CARRYING",
+      "room_hex": "0x21",
+      "room_id": 33,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-14",
+      "region_name": "Zaks' Castle",
+      "rom_description_pointer": "$B1B1",
+      "rom_description_text": "APPROACHING ZAKS' / TOWwER WwHERE dAISY IS / BEING HELD CAPTIVE, WwITH",
+      "room_hex": "0x22",
+      "room_id": 34,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-14",
+      "region_name": "Zaks' Castle",
+      "rom_description_pointer": "$B220",
+      "rom_description_text": "IN THE CENTRAL / PART OF ZAKS' AWwESOMmE / CASTLE,",
+      "room_hex": "0x23",
+      "room_id": 35,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-14",
+      "region_name": "Zaks' Castle",
+      "rom_description_pointer": "$B28A",
+      "rom_description_text": "ON THE LOWwER / LEVEL OF THE EVIL WwIZARD / ZAKS' CASTLE,",
+      "room_hex": "0x24",
+      "room_id": 36,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$B303",
+      "rom_description_text": "YOU'RE IN A DANK AND DINGY / TUNNEL BETWwEEN DOCK ST. / AND CASTLE ST.,",
+      "room_hex": "0x25",
+      "room_id": 37,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$B376",
+      "rom_description_text": "YOU'RE IN A SMmELLY AND / DARK TUNNEL LINKING CASTLE / ST. TO BRIDGE ST., HOLDING",
+      "room_hex": "0x26",
+      "room_id": 38,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$B3F2",
+      "rom_description_text": "IN A DARK PASSAGE / BETWwEEN CASTLE ST. AND / BRIDGE ST.,",
+      "room_hex": "0x27",
+      "room_id": 39,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$B458",
+      "rom_description_text": "IN A LONG DARK / TUNNEL BETWwEEN DOCK ST. / AND CASTLE ST.,",
+      "room_hex": "0x28",
+      "room_id": 40,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$B4C0",
+      "rom_description_text": "IN THE PASSAGEWwAY / BETWwEEN DOCK ST. AND / AND BRIDGE ST.,",
+      "room_hex": "0x29",
+      "room_id": 41,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$B529",
+      "rom_description_text": "YOU'RE WwALKING THROUGH A / PASSAGE THAT LINKS CASTLE / ST. TO DOCK ST.,",
+      "room_hex": "0x2A",
+      "room_id": 42,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-05",
+      "region_name": "Keldor Town",
+      "rom_description_pointer": "$B59D",
+      "rom_description_text": "IN A SPOOKY TUNNEL / BETWwEEN CASTLE ST. AND / BRIDGE ST.,",
+      "room_hex": "0x2B",
+      "room_id": 43,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-06",
+      "region_name": "Keldor Castle Area",
+      "rom_description_pointer": "$B8E3",
+      "rom_description_text": "IN THE RECEPTION / HALL OF THE TROLLS' / ERRIE CASTLE",
+      "room_hex": "0x2C",
+      "room_id": 44,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-07",
+      "region_name": "Mine Area",
+      "rom_description_pointer": "$B664",
+      "rom_description_text": "IN THE DIAMmOND / MmINES NEAR THE ELEVATOR / CONTROL MmACHINES, HOLDING",
+      "room_hex": "0x2D",
+      "room_id": 45,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-07",
+      "region_name": "Mine Area",
+      "rom_description_pointer": "$B73E",
+      "rom_description_text": "UNDERGROUND IN THE / MmINES NEAR THE DISUSED / RAILWwAY TRACK,",
+      "room_hex": "0x2E",
+      "room_id": 46,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-07",
+      "region_name": "Mine Area",
+      "rom_description_pointer": "$B7E5",
+      "rom_description_text": "YOU'RE IN THE DEEPEST AND / LEAST CHARTED TUNNELS OF / THE DIAMmOND MmINES, WwITH",
+      "room_hex": "0x2F",
+      "room_id": 47,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-06",
+      "region_name": "Keldor Castle Area",
+      "rom_description_pointer": "$B866",
+      "rom_description_text": "YOU'RE VERY BOLD EXPLORING / THIS FAR INTO THIS DEADLY / CASTLE AND YOU'RE",
+      "room_hex": "0x30",
+      "room_id": 48,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    },
+    {
+      "crosswalk_confidence": "high",
+      "game_ir_scene": null,
+      "region_id": "REG-01",
+      "region_name": "Beach Area",
+      "rom_description_pointer": "$B946",
+      "rom_description_text": "IN A SMmALL DEEP / CAVE BELOWw THE OCEAN / FLOOR,",
+      "room_hex": "0x31",
+      "room_id": 49,
+      "runtime_status": "NOT_OBSERVED - no natural runtime capture has visited this room in Phases 7-12.",
+      "world_graph_status": null
+    }
+  ],
+  "schema": "rom-inspector-phase13a-region-room-crosswalk/1",
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "world_graph_reconciliation": {
+    "conflicts": [],
+    "data_hygiene_observations": [
+      "rooms key 'room_13_' has no room_id value (NoneType); ignored when compiling room status.",
+      "edge_id 'room0f_bottom_to_room13' targets target_room 19 (0x13 = The Rapids / Crystal Falls room); the scene id 'room_13' is room_id 13 (0x0D). Edge id and scene id use different numbering conventions - naming hazard only; data target_room 19 matches the static record $C76C correctly.",
+      "edge_id 'room0f_bottom_to_room11' targets target_room 17 (0x11 = countryside room); consistent with static record $C76F."
+    ],
+    "duplicates": {
+      "('scripted', 13, 2, 6)": [
+        "room13_scripted_6_to_room2",
+        "room13_a5e1_record6_to_room2"
+      ],
+      "('scripted', 13, 3, 14)": [
+        "room13_scripted_14_to_room3",
+        "room13_a5e1_record14_to_room3"
+      ]
+    },
+    "existing_edge_checks": [
+      {
+        "edge_id": "room0_to_room0e_scripted",
+        "kind": "scripted_transition",
+        "modeled": true,
+        "source_room": 0,
+        "static_counterpart": {
+          "cpu": "$A5E1",
+          "record_index": 0,
+          "type": "scripted_transition"
+        },
+        "static_counterpart_found": true,
+        "target_room": 14,
+        "world_graph_reachability": "dynamically_observed_natural"
+      },
+      {
+        "edge_id": "room0e_to_room0_scripted",
+        "kind": "scripted_transition",
+        "modeled": true,
+        "source_room": 14,
+        "static_counterpart": {
+          "cpu": "$A649",
+          "record_index": 8,
+          "type": "scripted_transition"
+        },
+        "static_counterpart_found": true,
+        "target_room": 0,
+        "world_graph_reachability": "dynamically_observed_natural_phase10"
+      },
+      {
+        "edge_id": "room0e_top_to_room13",
+        "kind": "exit_list_top",
+        "modeled": true,
+        "source_room": 14,
+        "static_counterpart": {
+          "list_index": 1,
+          "record_cpu": "$C763",
+          "threshold": 65535,
+          "type": "exit_list"
+        },
+        "static_counterpart_found": true,
+        "target_room": 13,
+        "world_graph_reachability": "dynamically_observed_natural"
+      },
+      {
+        "edge_id": "room13_bottom_to_room0e",
+        "kind": "exit_list_bottom",
+        "modeled": true,
+        "source_room": 13,
+        "static_counterpart": {
+          "list_index": 2,
+          "record_cpu": "$C760",
+          "threshold": 65535,
+          "type": "exit_list"
+        },
+        "static_counterpart_found": true,
+        "target_room": 14,
+        "world_graph_reachability": "dynamically_observed_natural"
+      },
+      {
+        "edge_id": "room0e_bottom_to_room0f",
+        "kind": "exit_list_bottom",
+        "modeled": true,
+        "source_room": 14,
+        "static_counterpart": {
+          "list_index": 2,
+          "record_cpu": "$C766",
+          "threshold": 65535,
+          "type": "exit_list"
+        },
+        "static_counterpart_found": true,
+        "target_room": 15,
+        "world_graph_reachability": "dynamically_observed_natural"
+      },
+      {
+        "edge_id": "room0f_to_room0e_probe_back15",
+        "kind": "exit_list_top",
+        "modeled": true,
+        "source_room": 15,
+        "static_counterpart": {
+          "list_index": 1,
+          "record_cpu": "$C769",
+          "threshold": 65535,
+          "type": "exit_list"
+        },
+        "static_counterpart_found": true,
+        "target_room": 14,
+        "world_graph_reachability": "dynamically_observed_natural"
+      },
+      {
+        "edge_id": "room13_top_to_room12",
+        "kind": "exit_list_top",
+        "modeled": false,
+        "source_room": 13,
+        "static_counterpart": {
+          "list_index": 1,
+          "record_cpu": "$C75D",
+          "threshold": 65535,
+          "type": "exit_list"
+        },
+        "static_counterpart_found": true,
+        "target_room": 12,
+        "world_graph_reachability": "statically_defined_unobserved"
+      },
+      {
+        "edge_id": "room13_scripted_6_to_room2",
+        "kind": "scripted_transition_static",
+        "modeled": false,
+        "source_room": 13,
+        "static_counterpart": {
+          "cpu": "$A62F",
+          "record_index": 6,
+          "type": "scripted_transition"
+        },
+        "static_counterpart_found": true,
+        "target_room": 2,
+        "world_graph_reachability": "statically_defined_unobserved"
+      },
+      {
+        "edge_id": "room13_scripted_14_to_room3",
+        "kind": "scripted_transition_static",
+        "modeled": false,
+        "source_room": 13,
+        "static_counterpart": {
+          "cpu": "$A697",
+          "record_index": 14,
+          "type": "scripted_transition"
+        },
+        "static_counterpart_found": true,
+        "target_room": 3,
+        "world_graph_reachability": "statically_defined_unobserved"
+      },
+      {
+        "edge_id": "room0_top_special_255",
+        "kind": "exit_list_top_stub",
+        "modeled": false,
+        "source_room": 0,
+        "static_counterpart": {
+          "list_index": 1,
+          "record_cpu": "$C73C",
+          "threshold": 65535,
+          "type": "exit_list"
+        },
+        "static_counterpart_found": true,
+        "target_room": 255,
+        "world_graph_reachability": "unresolved_static_stub_unobserved"
+      },
+      {
+        "edge_id": "room0_bottom_special_122",
+        "kind": "exit_list_bottom_stub",
+        "modeled": false,
+        "source_room": 0,
+        "static_counterpart": {
+          "list_index": 2,
+          "record_cpu": "$C73F",
+          "threshold": 65535,
+          "type": "exit_list"
+        },
+        "static_counterpart_found": true,
+        "target_room": 122,
+        "world_graph_reachability": "unresolved_static_stub_unobserved"
+      },
+      {
+        "edge_id": "room0f_bottom_to_room13",
+        "kind": "exit_list_bottom",
+        "modeled": false,
+        "source_room": 15,
+        "static_counterpart": {
+          "list_index": 2,
+          "record_cpu": "$C76C",
+          "threshold": 500,
+          "type": "exit_list"
+        },
+        "static_counterpart_found": true,
+        "target_room": 19,
+        "world_graph_reachability": "dynamically_observed_natural_target_unmodeled"
+      },
+      {
+        "edge_id": "room0f_bottom_to_room11",
+        "kind": "exit_list_bottom",
+        "modeled": false,
+        "source_room": 15,
+        "static_counterpart": {
+          "list_index": 2,
+          "record_cpu": "$C76F",
+          "threshold": 65535,
+          "type": "exit_list"
+        },
+        "static_counterpart_found": true,
+        "target_room": 17,
+        "world_graph_reachability": "dynamically_observed_natural_target_unmodeled"
+      },
+      {
+        "edge_id": "room13_a5e1_record6_to_room2",
+        "kind": "scripted_transition_static",
+        "modeled": false,
+        "source_room": 13,
+        "static_counterpart": {
+          "cpu": "$A62F",
+          "record_index": 6,
+          "type": "scripted_transition"
+        },
+        "static_counterpart_found": true,
+        "target_room": 2,
+        "world_graph_reachability": "STATICALLY_DEFINED"
+      },
+      {
+        "edge_id": "room13_a5e1_record14_to_room3",
+        "kind": "scripted_transition_static",
+        "modeled": false,
+        "source_room": 13,
+        "static_counterpart": {
+          "cpu": "$A697",
+          "record_index": 14,
+          "type": "scripted_transition"
+        },
+        "static_counterpart_found": true,
+        "target_room": 3,
+        "world_graph_reachability": "STATICALLY_DEFINED"
+      }
+    ],
+    "externally_informed_connections_not_in_world_graph": [
+      {
+        "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+        "connection": "Village rooms 0x08-0x0E <-> hut interiors 0x06/0x04/0x01/0x05/0x07/0x02/0x00/0x03 (scripted $A5E1 records 1-16)",
+        "guide_basis": "KGifford item locations (Dizzy's house/Dylan's hut/Daisy's house/Meeting hall/Dora's house/Grand Dizzy's house/Dozy's hut/Denzil's house)",
+        "promoted": false
+      },
+      {
+        "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+        "connection": "Keldor streets 0x1D/0x1E/0x1F <-> tunnels 0x25-0x2B (scripted records 17-30)",
+        "guide_basis": "KGifford Keldor ASCII map summary",
+        "promoted": false
+      },
+      {
+        "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+        "connection": "Village base 0x0F -> Rapids 0x13 (left, threshold 500) / countryside 0x11 (right)",
+        "guide_basis": "Yolkfolk region index (The Rapids, The Road/countryside)",
+        "promoted": false
+      },
+      {
+        "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+        "connection": "0x12 Carber Bay -> 0x15 -> 0x16 -> 0x31 ocean chain; 0x18 -> 0x17 graveyard; 0x17 -> 0x1E Bridge St",
+        "guide_basis": "Yolkfolk region index (Beach Area, Graveyard Area, Keldor Town)",
+        "promoted": false
+      },
+      {
+        "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+        "connection": "0x1F Dock St <-> 0x1A pirate ship upper decks -> 0x19/0x1B -> 0x1C hull -> 0x1D Castle St",
+        "guide_basis": "Yolkfolk region index (Blackheart's Pirate Ship)",
+        "promoted": false
+      },
+      {
+        "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+        "connection": "0x11/0x12/0x18/0x2D mine chain: 0x11 -> 0x2D -> 0x2E -> 0x2F",
+        "guide_basis": "Yolkfolk region index (Mine Area); KGifford item locations (in mine)",
+        "promoted": false
+      },
+      {
+        "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+        "connection": "0x18 top -> 0x21 Zaks' cloud castle (threshold 1500); 0x21 <-> 0x20/0x32; 0x20 -> 0x24; 0x22 <-> 0x23 <-> 0x24",
+        "guide_basis": "Yolkfolk region index (Zaks' Castle)",
+        "promoted": false
+      },
+      {
+        "classification": "STATIC_STUB_DYNAMIC_CONDITIONS_UNRESOLVED",
+        "connection": "Special stubs 0x7A-0x7F dynamic room selection (0x7B from 0x22, 0x7C from 0x1D, 0x7D from 0x2E, 0x7E from 0x13/0x1E, 0x7F from 0x1A, 0x7A from 0x00)",
+        "guide_basis": "KGifford item gates (portcullis, trolls' castle, closed mine, Zaks' castle access)",
+        "promoted": false
+      }
+    ],
+    "generated": "2026-12-26",
+    "inputs": {
+      "static_inventory": "output/semantic-model-v2/phase-7/room_descriptor_inventory.json",
+      "world_graph": "output/semantic-model-v2/phase-12/evidence/world_graph.json"
+    },
+    "method": "Every Phase 12 world-graph edge is matched to a static exit-list record or $A5E1 scripted-transition record by (source room, target room, record CPU / record index). Every static transition not represented in the world graph is listed as missing. No world-graph edge is added, removed or promoted; no runtime-observation status is assigned to static edges.",
+    "phase": "13A",
+    "promotion_rule": "No edge was added to the world graph and no external/static connection was promoted to runtime-observed in Phase 13A.",
+    "schema": "rom-inspector-phase13a-world-graph-reconciliation/1",
+    "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "static_edges_missing_from_world_graph": {
+      "exit_list": [
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C742",
+          "source_room_hex": "0x08",
+          "target_room_hex": "0x09",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C745",
+          "source_room_hex": "0x09",
+          "target_room_hex": "0x08",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C748",
+          "source_room_hex": "0x09",
+          "target_room_hex": "0x0A",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C74B",
+          "source_room_hex": "0x0A",
+          "target_room_hex": "0x09",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C74E",
+          "source_room_hex": "0x0A",
+          "target_room_hex": "0x0B",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C751",
+          "source_room_hex": "0x0B",
+          "target_room_hex": "0x0A",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C754",
+          "source_room_hex": "0x0B",
+          "target_room_hex": "0x0C",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C757",
+          "source_room_hex": "0x0C",
+          "target_room_hex": "0x0B",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C75A",
+          "source_room_hex": "0x0C",
+          "target_room_hex": "0x0D",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C853",
+          "source_room_hex": "0x10",
+          "target_room_hex": "0x11",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C856",
+          "source_room_hex": "0x10",
+          "target_room_hex": "0x2E",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C778",
+          "source_room_hex": "0x11",
+          "target_room_hex": "0x0F",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C77B",
+          "source_room_hex": "0x11",
+          "target_room_hex": "0x2D",
+          "threshold": 1000
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C77E",
+          "source_room_hex": "0x11",
+          "target_room_hex": "0x12",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C781",
+          "source_room_hex": "0x12",
+          "target_room_hex": "0x11",
+          "threshold": 300
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C784",
+          "source_room_hex": "0x12",
+          "target_room_hex": "0x18",
+          "threshold": 4900
+        },
+        {
+          "is_special_stub_target": true,
+          "list_index": 1,
+          "record_cpu": "$C787",
+          "source_room_hex": "0x12",
+          "target_room_hex": "0x33",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C78A",
+          "source_room_hex": "0x12",
+          "target_room_hex": "0x15",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C78D",
+          "source_room_hex": "0x13",
+          "target_room_hex": "0x1D",
+          "threshold": 500
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C790",
+          "source_room_hex": "0x13",
+          "target_room_hex": "0x0F",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": true,
+          "list_index": 2,
+          "record_cpu": "$C793",
+          "source_room_hex": "0x13",
+          "target_room_hex": "0x7e",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C796",
+          "source_room_hex": "0x14",
+          "target_room_hex": "0x17",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C79C",
+          "source_room_hex": "0x15",
+          "target_room_hex": "0x12",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C79F",
+          "source_room_hex": "0x15",
+          "target_room_hex": "0x16",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C7A2",
+          "source_room_hex": "0x16",
+          "target_room_hex": "0x15",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7A5",
+          "source_room_hex": "0x16",
+          "target_room_hex": "0x31",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C7A8",
+          "source_room_hex": "0x17",
+          "target_room_hex": "0x15",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7AB",
+          "source_room_hex": "0x17",
+          "target_room_hex": "0x18",
+          "threshold": 500
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7AE",
+          "source_room_hex": "0x17",
+          "target_room_hex": "0x14",
+          "threshold": 1300
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7B1",
+          "source_room_hex": "0x17",
+          "target_room_hex": "0x1E",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C7B7",
+          "source_room_hex": "0x18",
+          "target_room_hex": "0x21",
+          "threshold": 1500
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C7BA",
+          "source_room_hex": "0x18",
+          "target_room_hex": "0x17",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7BD",
+          "source_room_hex": "0x18",
+          "target_room_hex": "0x12",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7C3",
+          "source_room_hex": "0x19",
+          "target_room_hex": "0x1A",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C7C6",
+          "source_room_hex": "0x1A",
+          "target_room_hex": "0x19",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7C9",
+          "source_room_hex": "0x1A",
+          "target_room_hex": "0x1F",
+          "threshold": 100
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7CC",
+          "source_room_hex": "0x1A",
+          "target_room_hex": "0x1B",
+          "threshold": 1160
+        },
+        {
+          "is_special_stub_target": true,
+          "list_index": 2,
+          "record_cpu": "$C7CF",
+          "source_room_hex": "0x1A",
+          "target_room_hex": "0x7f",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C7D2",
+          "source_room_hex": "0x1B",
+          "target_room_hex": "0x1A",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7D5",
+          "source_room_hex": "0x1B",
+          "target_room_hex": "0x1C",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C7D8",
+          "source_room_hex": "0x1C",
+          "target_room_hex": "0x1B",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7DB",
+          "source_room_hex": "0x1C",
+          "target_room_hex": "0x1D",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": true,
+          "list_index": 1,
+          "record_cpu": "$C7E1",
+          "source_room_hex": "0x1D",
+          "target_room_hex": "0x7c",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7E7",
+          "source_room_hex": "0x1D",
+          "target_room_hex": "0x13",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C7EA",
+          "source_room_hex": "0x1E",
+          "target_room_hex": "0x17",
+          "threshold": 190
+        },
+        {
+          "is_special_stub_target": true,
+          "list_index": 1,
+          "record_cpu": "$C7F0",
+          "source_room_hex": "0x1E",
+          "target_room_hex": "0x7e",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7F3",
+          "source_room_hex": "0x1E",
+          "target_room_hex": "0x1F",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C7F9",
+          "source_room_hex": "0x1F",
+          "target_room_hex": "0x1A",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C7FF",
+          "source_room_hex": "0x1F",
+          "target_room_hex": "0x1E",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C805",
+          "source_room_hex": "0x20",
+          "target_room_hex": "0x21",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C808",
+          "source_room_hex": "0x21",
+          "target_room_hex": "0x20",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": true,
+          "list_index": 2,
+          "record_cpu": "$C80B",
+          "source_room_hex": "0x21",
+          "target_room_hex": "0x32",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": true,
+          "list_index": 1,
+          "record_cpu": "$C811",
+          "source_room_hex": "0x22",
+          "target_room_hex": "0x7b",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C814",
+          "source_room_hex": "0x22",
+          "target_room_hex": "0x23",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C817",
+          "source_room_hex": "0x23",
+          "target_room_hex": "0x22",
+          "threshold": 330
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C81D",
+          "source_room_hex": "0x23",
+          "target_room_hex": "0x22",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C820",
+          "source_room_hex": "0x23",
+          "target_room_hex": "0x24",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C823",
+          "source_room_hex": "0x24",
+          "target_room_hex": "0x23",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C86E",
+          "source_room_hex": "0x2C",
+          "target_room_hex": "0x30",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C853",
+          "source_room_hex": "0x2D",
+          "target_room_hex": "0x11",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C856",
+          "source_room_hex": "0x2D",
+          "target_room_hex": "0x2E",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": true,
+          "list_index": 1,
+          "record_cpu": "$C859",
+          "source_room_hex": "0x2E",
+          "target_room_hex": "0x7d",
+          "threshold": 200
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C85C",
+          "source_room_hex": "0x2E",
+          "target_room_hex": "0x2D",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C85F",
+          "source_room_hex": "0x2E",
+          "target_room_hex": "0x2F",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C862",
+          "source_room_hex": "0x2F",
+          "target_room_hex": "0x2E",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C865",
+          "source_room_hex": "0x2F",
+          "target_room_hex": "0x2F",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 2,
+          "record_cpu": "$C86B",
+          "source_room_hex": "0x30",
+          "target_room_hex": "0x2C",
+          "threshold": 65535
+        },
+        {
+          "is_special_stub_target": false,
+          "list_index": 1,
+          "record_cpu": "$C874",
+          "source_room_hex": "0x31",
+          "target_room_hex": "0x16",
+          "threshold": 65535
+        }
+      ],
+      "scripted_transitions": [
+        {
+          "cpu_address": "$A5EE",
+          "dest_room_hex": "0x06",
+          "record_index": 1,
+          "source_room_hex": "0x08",
+          "trigger_x": 592,
+          "trigger_y": 136
+        },
+        {
+          "cpu_address": "$A5FB",
+          "dest_room_hex": "0x04",
+          "record_index": 2,
+          "source_room_hex": "0x09",
+          "trigger_x": 368,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A608",
+          "dest_room_hex": "0x01",
+          "record_index": 3,
+          "source_room_hex": "0x0A",
+          "trigger_x": 912,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A615",
+          "dest_room_hex": "0x05",
+          "record_index": 4,
+          "source_room_hex": "0x0B",
+          "trigger_x": 464,
+          "trigger_y": 136
+        },
+        {
+          "cpu_address": "$A622",
+          "dest_room_hex": "0x07",
+          "record_index": 5,
+          "source_room_hex": "0x0C",
+          "trigger_x": 1264,
+          "trigger_y": 112
+        },
+        {
+          "cpu_address": "$A63C",
+          "dest_room_hex": "0x24",
+          "record_index": 7,
+          "source_room_hex": "0x20",
+          "trigger_x": 239,
+          "trigger_y": 160
+        },
+        {
+          "cpu_address": "$A656",
+          "dest_room_hex": "0x08",
+          "record_index": 9,
+          "source_room_hex": "0x06",
+          "trigger_x": 74,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A663",
+          "dest_room_hex": "0x09",
+          "record_index": 10,
+          "source_room_hex": "0x04",
+          "trigger_x": 236,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A670",
+          "dest_room_hex": "0x0A",
+          "record_index": 11,
+          "source_room_hex": "0x01",
+          "trigger_x": 334,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A67D",
+          "dest_room_hex": "0x0B",
+          "record_index": 12,
+          "source_room_hex": "0x05",
+          "trigger_x": 236,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A68A",
+          "dest_room_hex": "0x0C",
+          "record_index": 13,
+          "source_room_hex": "0x07",
+          "trigger_x": 74,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A6A4",
+          "dest_room_hex": "0x0D",
+          "record_index": 15,
+          "source_room_hex": "0x03",
+          "trigger_x": 462,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A6B1",
+          "dest_room_hex": "0x0D",
+          "record_index": 16,
+          "source_room_hex": "0x02",
+          "trigger_x": 238,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A6BE",
+          "dest_room_hex": "0x2A",
+          "record_index": 17,
+          "source_room_hex": "0x1F",
+          "trigger_x": 2480,
+          "trigger_y": 128
+        },
+        {
+          "cpu_address": "$A6CB",
+          "dest_room_hex": "0x2A",
+          "record_index": 18,
+          "source_room_hex": "0x1D",
+          "trigger_x": 1968,
+          "trigger_y": 144
+        },
+        {
+          "cpu_address": "$A6D8",
+          "dest_room_hex": "0x2B",
+          "record_index": 19,
+          "source_room_hex": "0x1D",
+          "trigger_x": 2256,
+          "trigger_y": 144
+        },
+        {
+          "cpu_address": "$A6E5",
+          "dest_room_hex": "0x2B",
+          "record_index": 20,
+          "source_room_hex": "0x1E",
+          "trigger_x": 2256,
+          "trigger_y": 128
+        },
+        {
+          "cpu_address": "$A6F2",
+          "dest_room_hex": "0x29",
+          "record_index": 21,
+          "source_room_hex": "0x1E",
+          "trigger_x": 1520,
+          "trigger_y": 144
+        },
+        {
+          "cpu_address": "$A6FF",
+          "dest_room_hex": "0x29",
+          "record_index": 22,
+          "source_room_hex": "0x1F",
+          "trigger_x": 2030,
+          "trigger_y": 144
+        },
+        {
+          "cpu_address": "$A70C",
+          "dest_room_hex": "0x28",
+          "record_index": 23,
+          "source_room_hex": "0x1F",
+          "trigger_x": 1648,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A719",
+          "dest_room_hex": "0x28",
+          "record_index": 24,
+          "source_room_hex": "0x1D",
+          "trigger_x": 1136,
+          "trigger_y": 144
+        },
+        {
+          "cpu_address": "$A726",
+          "dest_room_hex": "0x27",
+          "record_index": 25,
+          "source_room_hex": "0x1D",
+          "trigger_x": 1072,
+          "trigger_y": 144
+        },
+        {
+          "cpu_address": "$A733",
+          "dest_room_hex": "0x27",
+          "record_index": 26,
+          "source_room_hex": "0x1E",
+          "trigger_x": 1072,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A740",
+          "dest_room_hex": "0x26",
+          "record_index": 27,
+          "source_room_hex": "0x1D",
+          "trigger_x": 816,
+          "trigger_y": 144
+        },
+        {
+          "cpu_address": "$A74D",
+          "dest_room_hex": "0x26",
+          "record_index": 28,
+          "source_room_hex": "0x1E",
+          "trigger_x": 816,
+          "trigger_y": 176
+        },
+        {
+          "cpu_address": "$A75A",
+          "dest_room_hex": "0x25",
+          "record_index": 29,
+          "source_room_hex": "0x1D",
+          "trigger_x": 176,
+          "trigger_y": 112
+        },
+        {
+          "cpu_address": "$A767",
+          "dest_room_hex": "0x25",
+          "record_index": 30,
+          "source_room_hex": "0x1F",
+          "trigger_x": 624,
+          "trigger_y": 176
+        }
+      ]
+    },
+    "summary": {
+      "conflicts_between_world_graph_and_static": 0,
+      "distinct_static_transitions_represented": 13,
+      "duplicate_world_graph_edges_for_same_static_record": 2,
+      "missing_exit_list_edges_pointing_to_special_stubs_or_specials": 8,
+      "static_exit_list_ff_target_records_in_world_graph": 1,
+      "static_exit_list_transitions_in_world_graph": 8,
+      "static_exit_list_transitions_missing_from_world_graph": 68,
+      "static_exit_list_transitions_total": 76,
+      "static_scripted_transitions_in_world_graph": 4,
+      "static_scripted_transitions_missing_from_world_graph": 27,
+      "static_scripted_transitions_total": 31,
+      "world_graph_edges_matching_static": 15,
+      "world_graph_edges_total": 15,
+      "world_graph_edges_without_static_counterpart": 0
+    },
+    "unmatched_world_graph_edges": []
+  }
+}

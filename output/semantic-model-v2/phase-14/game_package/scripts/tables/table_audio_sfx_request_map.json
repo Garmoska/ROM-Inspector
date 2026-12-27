@@ -1,0 +1,32 @@
+{
+  "completeness": "static_unreferenced",
+  "element_type": "u8",
+  "evidence_refs": [
+    "bank8:$9962-$9979",
+    "phase4:SFX request reader (no caller found)"
+  ],
+  "length": 10,
+  "notes": "No caller observed; not executed by audio_driver_tick.",
+  "record_count": 2,
+  "record_stride": 5,
+  "semantics": "$9CDA 5-byte channel-1 map and $9CDF 5-byte channel-0 map read only by unreferenced $9962 routine",
+  "source": {
+    "bank": 8,
+    "cpu": "$9CDA",
+    "file_offset": 138474,
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "table_id": "table.audio_sfx_request_map",
+  "values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    0,
+    1,
+    2,
+    4,
+    6
+  ]
+}

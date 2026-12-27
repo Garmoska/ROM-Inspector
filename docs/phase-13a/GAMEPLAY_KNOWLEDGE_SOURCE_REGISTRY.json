@@ -1,0 +1,455 @@
+{
+  "edition_scope_vocabulary": {
+    "NES_ALADDIN_1993": "1993 Aladdin Compact Cartridge NES release (250 stars, single wrench-operated mine elevator control).",
+    "NES_BOTH_EDITIONS": "Applies to both NES releases as stated by the source (the FAQ labels these rows 'NES').",
+    "NES_GOLD_1991": "Original 1991 gold-cartridge NES release (100 stars, four interacting mine elevator controls).",
+    "UNSPECIFIED": "Source does not state an edition."
+  },
+  "evidence_status_vocabulary": {
+    "CONFLICTING_EVIDENCE": "Sources or ROM observations disagree.",
+    "DIFFERENTIALLY_VERIFIED": "Independently compared against a reference emulator run with required checks passing (prior phases).",
+    "GUIDE_REPORTED": "Stated by an external guide; not yet independently confirmed against the ROM.",
+    "IR_IMPLEMENTED": "Represented in Game IR/runtime (prior phases).",
+    "MAP_REFERENCE": "Visible on a guide/map asset or map-category index, not yet mapped to ROM room IDs.",
+    "RUNTIME_OBSERVED": "Observed in natural gameplay or an emulator trace in this project (prior phases).",
+    "STATICALLY_CONFIRMED": "Supported by ROM/code/data analysis in this project (ROM static extraction or disassembly)."
+  },
+  "generated": "2026-12-26",
+  "internal_evidence_sources": [
+    {
+      "authority_tier": "ground_truth_binary",
+      "claim_count": 0,
+      "edition_scope": [
+        "NES_ALADDIN_1993"
+      ],
+      "notes": "ROM SHA-256 6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05; read-only static extraction in output/semantic-model-v2/phase-13a/evidence.",
+      "source_id": "ROM-TARGET-6bc07e1f",
+      "source_type": "internal_rom_static",
+      "title": "Target NES ROM (Aladdin Compact Cartridge) static evidence",
+      "url": "repo://input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes"
+    },
+    {
+      "authority_tier": "static_extraction",
+      "claim_count": 66,
+      "edition_scope": [
+        "NES_ALADDIN_1993"
+      ],
+      "notes": "Produced by tools/game_ir/build_phase13a_evidence.py from the target ROM.",
+      "source_id": "PHASE13A-EVIDENCE",
+      "source_type": "internal_phase_evidence",
+      "title": "Phase 13A static extraction evidence (item texts, T13 records, room descriptions, secret table, edition verification)",
+      "url": "repo://output/semantic-model-v2/phase-13a/evidence/"
+    },
+    {
+      "authority_tier": "static_extraction",
+      "claim_count": 13,
+      "edition_scope": [
+        "NES_ALADDIN_1993"
+      ],
+      "notes": "Protected historical artifact; read-only input.",
+      "source_id": "PROJECT-PHASE7-INVENTORY",
+      "source_type": "internal_project_artifact",
+      "title": "Phase 7 room descriptor inventory (50 normal rooms, exit lists, scripted transitions, stubs)",
+      "url": "repo://output/semantic-model-v2/phase-7/room_descriptor_inventory.json"
+    },
+    {
+      "authority_tier": "runtime_and_static_synthesis",
+      "claim_count": 0,
+      "edition_scope": [
+        "NES_ALADDIN_1993"
+      ],
+      "notes": "Protected historical artifact; read-only input.",
+      "source_id": "PROJECT-PHASE12-WORLD-GRAPH",
+      "source_type": "internal_project_artifact",
+      "title": "Phase 12 world graph (15 edges; modeled/observed/static classifications)",
+      "url": "repo://output/semantic-model-v2/phase-12/evidence/world_graph.json"
+    },
+    {
+      "authority_tier": "ir_implementation",
+      "claim_count": 11,
+      "edition_scope": [
+        "NES_ALADDIN_1993"
+      ],
+      "notes": "Protected historical artifact; not modified in Phase 13A.",
+      "source_id": "PROJECT-PHASE12-GAME-IR",
+      "source_type": "internal_project_artifact",
+      "title": "Game IR v0.12.0 (4 scenes; world_objects; item_use_rules)",
+      "url": "repo://output/semantic-model-v2/phase-12/vertical_slice/game_ir.json"
+    },
+    {
+      "authority_tier": "verified_report",
+      "claim_count": 0,
+      "edition_scope": [
+        "NES_ALADDIN_1993"
+      ],
+      "notes": "",
+      "source_id": "PROJECT-PHASE9-REPORT",
+      "source_type": "internal_project_artifact",
+      "title": "Phase 9 holistic report (Room 0x0E discovery, key/door scenario)",
+      "url": "repo://docs/phase-9/PHASE9_HOLISTIC_REPORT.md"
+    },
+    {
+      "authority_tier": "verified_report",
+      "claim_count": 6,
+      "edition_scope": [
+        "NES_ALADDIN_1993"
+      ],
+      "notes": "",
+      "source_id": "PROJECT-PHASE10-REPORT",
+      "source_type": "internal_project_artifact",
+      "title": "Phase 10 holistic report (T13 records 9/11/60 pickups, key use)",
+      "url": "repo://docs/phase-10/PHASE10_HOLISTIC_REPORT.md"
+    },
+    {
+      "authority_tier": "verified_report",
+      "claim_count": 1,
+      "edition_scope": [
+        "NES_ALADDIN_1993"
+      ],
+      "notes": "",
+      "source_id": "PROJECT-PHASE11-REPORT",
+      "source_type": "internal_project_artifact",
+      "title": "Phase 11 holistic report (T13 record 7 pickup, right-side loop)",
+      "url": "repo://docs/phase-11/PHASE11_HOLISTIC_REPORT.md"
+    },
+    {
+      "authority_tier": "verified_report",
+      "claim_count": 4,
+      "edition_scope": [
+        "NES_ALADDIN_1993"
+      ],
+      "notes": "",
+      "source_id": "PROJECT-PHASE12-REPORT",
+      "source_type": "internal_project_artifact",
+      "title": "Phase 12 holistic report (Room 0x0F lift; T13 record 59 pickup and item use)",
+      "url": "repo://docs/phase-12/PHASE12_HOLISTIC_REPORT.md"
+    }
+  ],
+  "phase": "13A",
+  "primary_input_document": "docs/DIZZY_EXTERNAL_GAMEPLAY_KNOWLEDGE_RESEARCH.md",
+  "primary_input_document_sha256": "57aa5855e2aeb1c4fa4c5e74938c2cf030e28a88d29a560c2eca9e5fccfffb2e",
+  "retrieval_log_ref": "output/semantic-model-v2/phase-13a/evidence/source_retrieval_log.json",
+  "retrieval_summary": {
+    "blocked_http_403": [
+      "KGifford-GameFAQs-1998",
+      "Yolkfolk-Forum-Poster-2026"
+    ],
+    "failed": [
+      "rcarter2-Vizzed-2013"
+    ],
+    "fetched_ok": [
+      "Yolkfolk-GameArchive",
+      "Yolkfolk-HelplineTranscript-1993"
+    ],
+    "not_attempted": [
+      "MobyGames-NES-Releases"
+    ],
+    "note": "KGifford content is taken from the internal research document transcription; no direct FAQ body was downloaded."
+  },
+  "schema": "rom-inspector-phase13a-source-registry/1",
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "sources": [
+    {
+      "accessed": "2026-12-26",
+      "author": "KGifford / |tsr",
+      "authority_tier": "primary_reference",
+      "best_use": "Item semantics, character quests, edition deltas, mini-games, Keldor topology",
+      "claim_count": 157,
+      "edition_confidence": "high",
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "evidence_status_baseline": "GUIDE_REPORTED",
+      "known_limitations": [
+        "Broad locations only; no screen coordinates or room IDs.",
+        "Consumption/persistence/one-time trigger semantics not consistently specified.",
+        "Pygmy cow use explicitly unresolved; not required to finish.",
+        "Retrieved via research-document transcription (direct GameFAQs fetch blocked by anti-bot interstitial on 2026-12-26)."
+      ],
+      "published": "1998-04-02",
+      "publisher": "GameFAQs",
+      "retrieval_status": "not_directly_retrieved_http_403_antibot; content taken from research-document transcription",
+      "sections": [
+        {
+          "section_id": "KG-SEC-EDITIONS: KGifford edition differences (research doc section 2, lines 58-98)",
+          "topic": "edition differences gold vs Aladdin"
+        },
+        {
+          "section_id": "KG-SEC-ITEMS: KGifford item catalogue (transcribed in research doc section 3, lines 100-332)",
+          "topic": "item catalogue"
+        },
+        {
+          "section_id": "KG-SEC-CHARACTERS: KGifford character/quest relationships (research doc section 4, lines 348-378)",
+          "topic": "characters and quest relationships"
+        },
+        {
+          "section_id": "KG-SEC-MINIGAMES: KGifford mini-games / special sequences (research doc section 5, lines 379-423)",
+          "topic": "mini-games / special sequences"
+        },
+        {
+          "section_id": "KG-SEC-KELDOR: KGifford Keldor ASCII connectivity map summary (research doc section 6, lines 425-435)",
+          "topic": "Keldor ASCII connectivity map"
+        }
+      ],
+      "source_id": "KGifford-GameFAQs-1998",
+      "source_type": "faq_walkthrough",
+      "title": "The Fantastic Adventures of Dizzy -- FAQ",
+      "treatment": "Primary reference; retain edition qualifiers",
+      "url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004"
+    },
+    {
+      "accessed": "2026-12-26",
+      "author": "Yolkfolk.com (fan archive)",
+      "authority_tier": "primary_map_index",
+      "best_use": "Region inventory and NES map index; overview; mini-game list; 100/250-star distinction",
+      "claim_count": 29,
+      "edition_confidence": "high",
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "evidence_status_baseline": "GUIDE_REPORTED",
+      "known_limitations": [
+        "Self-described fan archive, not a publisher manual.",
+        "All 14 NES map links resolve to the same placeholder SVG; no map image retrievable on 2026-12-26.",
+        "Some overview material covers 16-bit / Mega Drive versions; edition scope must be checked per claim (e.g. Pigmy Cow 'Purple Rain' bonus is Mega Drive only)."
+      ],
+      "published": "undated (live page)",
+      "publisher": "Yolkfolk.com",
+      "retrieval_status": "fetched_http_200 (35,361 bytes, sha256 1c7671b9...432c)",
+      "sections": [
+        {
+          "section_id": "YF-OVERVIEW: Yolkfolk archive overview text (retrieved page 2026-12-26)",
+          "topic": "overview, 250/100 stars, places list"
+        },
+        {
+          "section_id": "YF-MAPS: Yolkfolk GAME MAPS category index (retrieved page; research doc section 5)",
+          "topic": "GAME MAPS category index (14 NES categories)"
+        },
+        {
+          "section_id": "YF-MINIGAMES: Yolkfolk overview mini-game list (retrieved page 2026-12-26)",
+          "topic": "mini-game list and 'all mini-game stars' note"
+        },
+        {
+          "section_id": "YF-HINTS: Yolkfolk Hints and Tips block (retrieved page 2026-12-26)",
+          "topic": "Hints and Tips block"
+        }
+      ],
+      "source_id": "Yolkfolk-GameArchive",
+      "source_type": "fan_archive_overview_and_map_index",
+      "title": "Fantastic Dizzy / The Fantastic Adventures of Dizzy (game archive page)",
+      "treatment": "Primary map index; map files still need retrieval (NES links are placeholder assets/images/placeholders/generic.svg)",
+      "url": "https://yolkfolk.com/game/fantastic-dizzy-the-fantastic-adventures-of-dizzy/"
+    },
+    {
+      "accessed": "2026-12-26",
+      "author": "Codemasters Helpline (transcribed by Yolkfolk)",
+      "authority_tier": "corroborating_comparative",
+      "best_use": "Corroboration of Aladdin-ruleset details (250 stars, wrench at mine entrance, recipe in Grand Dizzy's room, salt on beach, spade at Bridge Street)",
+      "claim_count": 6,
+      "edition_confidence": "medium (declares 'For All Versions', dated 1993, describes the 250-star/wrench ruleset)",
+      "edition_scope": [
+        "NES_ALADDIN_1993",
+        "UNSPECIFIED"
+      ],
+      "evidence_status_baseline": "GUIDE_REPORTED",
+      "known_limitations": [
+        "Declared 'For All Versions'; not edition-specific by itself.",
+        "Dated after the 1993 Aladdin NES release; content matches the 250-star/one-wrench ruleset.",
+        "No mention of 'The Other Side', waterfall or rapids."
+      ],
+      "published": "1993-08-19",
+      "publisher": "Yolkfolk.com",
+      "retrieval_status": "fetched_http_200 (20,448 bytes, sha256 3553291a...30aa)",
+      "sections": [
+        {
+          "section_id": "HELP-HEADER: Codemasters Helpline transcript header '(For All Versions - 19.8.93)'",
+          "topic": "scope header"
+        },
+        {
+          "section_id": "HELP-STARS: Codemasters Helpline transcript 'You will need all 250 stars to rescue Daisy.'",
+          "topic": "250 stars required"
+        },
+        {
+          "section_id": "HELP-MINE: Codemasters Helpline transcript mine/elevator wrench section",
+          "topic": "mine elevator machine and wrench location"
+        },
+        {
+          "section_id": "HELP-MEDICINE: Codemasters Helpline transcript Grand Dizzy medicine section",
+          "topic": "Grand Dizzy medicine recipe/ingredients"
+        },
+        {
+          "section_id": "HELP-SALT: Codemasters Helpline transcript broken bridge / bag of salt section",
+          "topic": "broken bridge and bag of salt on the beach"
+        },
+        {
+          "section_id": "HELP-KELDOR: Codemasters Helpline transcript Keldor / Bridge Street spade section",
+          "topic": "Bridge Street spade from mine cart game"
+        }
+      ],
+      "source_id": "Yolkfolk-HelplineTranscript-1993",
+      "source_type": "official_helpline_transcript",
+      "title": "Fantastic Dizzy walkthrough - Codemasters Helpline transcript (For All Versions - 19.8.93)",
+      "treatment": "Corroborating comparative source only; never sole proof of target-ROM behavior",
+      "url": "https://yolkfolk.com/assets/archive/yolkfolk-original/games/official/fantastic-dizzy-the-fantastic-adventures-of-dizzy/document/Walkthrough_FantasticDizzyHelpline-38bc3584.txt"
+    },
+    {
+      "accessed": "2026-12-26",
+      "author": "rcarter2",
+      "authority_tier": "comparative_only",
+      "best_use": "Gold-cartridge comparison only: route, hazards, action sequence",
+      "claim_count": 0,
+      "edition_confidence": "high (body explicitly describes 100 stars and four separate mine elevator controls)",
+      "edition_scope": [
+        "NES_GOLD_1991"
+      ],
+      "evidence_status_baseline": "GUIDE_REPORTED",
+      "known_limitations": [
+        "Documents the gold-cartridge ruleset (100 stars, four mine-control switches), not the target Aladdin edition.",
+        "Not directly retrieved on 2026-12-26."
+      ],
+      "published": "2013",
+      "publisher": "Vizzed",
+      "retrieval_status": "fetch_failed (curl transfer error); content taken from research-document summary",
+      "sections": [
+        {
+          "section_id": "RC-WALKTHROUGH",
+          "topic": "gold-cartridge walkthrough body (100 stars, four mine elevator controls)"
+        }
+      ],
+      "source_id": "rcarter2-Vizzed-2013",
+      "source_type": "walkthrough",
+      "title": "Fantastic Adventures of Dizzy Walkthroughb",
+      "treatment": "Comparative source only; its 100-star and four-switch mine-control details must NOT be imported as Aladdin facts",
+      "url": "https://www.vizzed.com/boards/thread.php?id=65819"
+    },
+    {
+      "accessed": "2026-12-26",
+      "author": "Yolkfolk forum contributors",
+      "authority_tier": "candidate_only",
+      "best_use": "Candidate full-world visual reference (restored/upscaled PAL NES poster map)",
+      "claim_count": 0,
+      "edition_confidence": "low (identifies a PAL NES poster map; exact edition unverified)",
+      "edition_scope": [
+        "NES_BOTH_EDITIONS",
+        "UNSPECIFIED"
+      ],
+      "evidence_status_baseline": "GUIDE_REPORTED",
+      "known_limitations": [
+        "Not retrieved (HTTP 403).",
+        "Poster is a candidate overview image, not a substitute for the per-area map set."
+      ],
+      "published": "2026",
+      "publisher": "Yolkfolk.com",
+      "retrieval_status": "fetch_failed_http_403",
+      "sections": [
+        {
+          "section_id": "YF-FORUM-6893",
+          "topic": "PAL NES poster map discussion"
+        }
+      ],
+      "source_id": "Yolkfolk-Forum-Poster-2026",
+      "source_type": "forum_discussion",
+      "title": "Looking for specific poster (Yolkfolk forum thread)",
+      "treatment": "Candidate only; verify image content and edition before use",
+      "url": "https://yolkfolk.com/topic.php?id=6893"
+    },
+    {
+      "accessed": "2026-12-26",
+      "author": "MobyGames contributors",
+      "authority_tier": "secondary_corroboration",
+      "best_use": "Corroborates separate 1991 original gold-cart and 1993 Aladdin Compact Cartridge NES releases",
+      "claim_count": 0,
+      "edition_confidence": "high",
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "evidence_status_baseline": "GUIDE_REPORTED",
+      "known_limitations": [
+        "Not fetched in this phase."
+      ],
+      "published": "undated",
+      "publisher": "MobyGames",
+      "retrieval_status": "not_attempted (secondary corroboration cited in research document)",
+      "sections": [
+        {
+          "section_id": "MOBY-RELEASES",
+          "topic": "NES releases list"
+        }
+      ],
+      "source_id": "MobyGames-NES-Releases",
+      "source_type": "release_database",
+      "title": "The Fantastic Adventures of Dizzy - NES releases",
+      "treatment": "Secondary corroboration",
+      "url": "https://www.mobygames.com/game/3142/the-fantastic-adventures-of-dizzy/releases/nes/"
+    },
+    {
+      "accessed": "2026-12-26",
+      "author": "rom-inspector project (internal)",
+      "authority_tier": "internal_secondary_transcription",
+      "best_use": "Primary input document for Phase 13A; transcription carrier for KGifford and Yolkfolk content",
+      "claim_count": 0,
+      "edition_confidence": "n/a (carries source transcriptions and qualifiers)",
+      "edition_scope": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993"
+      ],
+      "evidence_status_baseline": "GUIDE_REPORTED",
+      "known_limitations": [
+        "Transcription, not a primary observation; original sources should be re-checked when reachable."
+      ],
+      "published": "2026-12-26",
+      "publisher": "internal",
+      "retrieval_status": "local_file",
+      "sections": [
+        {
+          "section_id": "RDOC-S1",
+          "topic": "executive assessment / source table"
+        },
+        {
+          "section_id": "RDOC-S2",
+          "topic": "edition control"
+        },
+        {
+          "section_id": "RDOC-S3",
+          "topic": "item and quest catalogue"
+        },
+        {
+          "section_id": "RDOC-S4",
+          "topic": "characters and quest relationships"
+        },
+        {
+          "section_id": "RDOC-S5",
+          "topic": "regions and mini-games"
+        },
+        {
+          "section_id": "RDOC-S6",
+          "topic": "Keldor town topology"
+        },
+        {
+          "section_id": "RDOC-S7",
+          "topic": "recommended ingestion schema"
+        },
+        {
+          "section_id": "RDOC-S8",
+          "topic": "reconciliation plan"
+        },
+        {
+          "section_id": "RDOC-S9",
+          "topic": "sources"
+        },
+        {
+          "section_id": "RDOC-S10",
+          "topic": "conclusion"
+        }
+      ],
+      "source_id": "RESEARCH-DOC-2026-12-26",
+      "source_type": "internal_research_document",
+      "title": "The Fantastic Adventures of Dizzy -- External Gameplay Knowledge Research (internal research document)",
+      "treatment": "Internal transcription; claims retain the original source ID (KGifford / Yolkfolk) with the research-document section recorded",
+      "url": "repo://docs/DIZZY_EXTERNAL_GAMEPLAY_KNOWLEDGE_RESEARCH.md"
+    }
+  ]
+}

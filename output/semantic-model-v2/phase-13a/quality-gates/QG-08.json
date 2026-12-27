@@ -1,0 +1,32 @@
+{
+  "detail": {
+    "deliverables_present": {
+      "docs/phase-13a/GAMEPLAY_KNOWLEDGE_CATALOG.json": true,
+      "docs/phase-13a/GAMEPLAY_KNOWLEDGE_COVERAGE_MATRIX.md": true,
+      "docs/phase-13a/GAMEPLAY_KNOWLEDGE_INVESTIGATION_BACKLOG.md": true,
+      "docs/phase-13a/GAMEPLAY_KNOWLEDGE_SOURCE_REGISTRY.json": true,
+      "docs/phase-13a/GAMEPLAY_QUEST_DEPENDENCY_GRAPH.json": true,
+      "docs/phase-13a/GAMEPLAY_REGION_ROOM_CROSSWALK.json": true,
+      "docs/phase-13a/PHASE13A_HOLISTIC_REPORT.md": true
+    },
+    "determinism": {
+      "byte_identical": true,
+      "changed": [],
+      "files_compared": 16,
+      "rebuild_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "skipped": false
+    }
+  },
+  "evidence": [
+    "verification/repro_manifest.json",
+    "quality-gates/validation_report.json"
+  ],
+  "id": "QG8",
+  "status": "PASS",
+  "summary": "Schemas validate (68/68 checks); deterministic rebuild byte-identical=True; deliverables present 7/7; commands documented in report + repro_manifest",
+  "title": "Reproducibility"
+}

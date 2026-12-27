@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "name": "ZERO_PAGE",
+      "start": "0000",
+      "end": "00ff",
+      "size": 256,
+      "permissions": "rw-",
+      "initialized": false
+    },
+    {
+      "name": "STACK",
+      "start": "0100",
+      "end": "01ff",
+      "size": 256,
+      "permissions": "rw-",
+      "initialized": false
+    },
+    {
+      "name": "PRG_32K",
+      "start": "8000",
+      "end": "ffff",
+      "size": 32768,
+      "permissions": "rwx",
+      "initialized": true
+    }
+  ],
+  "offset": 0,
+  "limit": 20,
+  "total": 3,
+  "has_more": false
+}

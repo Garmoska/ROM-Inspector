@@ -1,0 +1,706 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rom-inspector.local/schemas/phase-13a/region-room-crosswalk/1",
+  "title": "Phase 13A Guide Region to ROM Room Crosswalk",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "phase",
+    "generated",
+    "source_rom_sha256",
+    "method",
+    "normal_room_definition",
+    "regions",
+    "rooms",
+    "coverage",
+    "world_graph_reconciliation"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rom-inspector-phase13a-region-room-crosswalk/1"
+    },
+    "phase": {
+      "const": "13A"
+    },
+    "generated": {
+      "type": "string"
+    },
+    "source_rom_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "method": {
+      "type": "string"
+    },
+    "normal_room_definition": {
+      "type": "string"
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "region_id",
+          "name",
+          "yolkfolk_map_category",
+          "overview_place_names",
+          "mapping_status",
+          "confidence",
+          "candidate_rooms",
+          "candidate_room_details",
+          "rationale",
+          "source_evidence",
+          "static_rom_evidence",
+          "runtime_evidence",
+          "unresolved_questions",
+          "evidence_status"
+        ],
+        "properties": {
+          "region_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "yolkfolk_map_category": {
+            "type": "string"
+          },
+          "overview_place_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mapping_status": {
+            "enum": [
+              "mapped",
+              "ambiguous",
+              "unresolved"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "none"
+            ]
+          },
+          "candidate_rooms": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 49
+            }
+          },
+          "candidate_room_details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "room_id",
+                "room_hex",
+                "confidence",
+                "rom_description_pointer",
+                "rom_description_text",
+                "static_exit_targets",
+                "runtime_status",
+                "game_ir_scene"
+              ],
+              "properties": {
+                "room_id": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 49
+                },
+                "room_hex": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low",
+                    "none"
+                  ]
+                },
+                "rom_description_pointer": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "rom_description_text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "static_exit_targets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtime_status": {
+                  "type": "string"
+                },
+                "game_ir_scene": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "static_rom_evidence": {
+            "type": "string"
+          },
+          "runtime_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unresolved_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_status": {
+            "enum": [
+              "GUIDE_REPORTED",
+              "MAP_REFERENCE",
+              "STATICALLY_CONFIRMED",
+              "RUNTIME_OBSERVED",
+              "IR_IMPLEMENTED",
+              "DIFFERENTIALLY_VERIFIED",
+              "CONFLICTING_EVIDENCE"
+            ]
+          }
+        }
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "room_id",
+          "room_hex",
+          "region_id",
+          "region_name",
+          "crosswalk_confidence",
+          "rom_description_pointer",
+          "rom_description_text",
+          "world_graph_status",
+          "game_ir_scene",
+          "runtime_status"
+        ],
+        "properties": {
+          "room_id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 49
+          },
+          "room_hex": {
+            "type": "string"
+          },
+          "region_id": {
+            "type": "string"
+          },
+          "region_name": {
+            "type": "string"
+          },
+          "crosswalk_confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "none"
+            ]
+          },
+          "rom_description_pointer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rom_description_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "world_graph_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "game_ir_scene": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "runtime_status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normal_rooms_total",
+        "rooms_in_crosswalk",
+        "rooms_with_rom_description_text",
+        "rooms_mapped_to_exactly_one_region",
+        "guide_regions_total",
+        "regions_mapped",
+        "regions_ambiguous",
+        "regions_unresolved",
+        "rooms_with_runtime_observation",
+        "rooms_with_game_ir_scene",
+        "rooms_static_only"
+      ],
+      "properties": {
+        "normal_rooms_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rooms_in_crosswalk": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rooms_with_rom_description_text": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rooms_mapped_to_exactly_one_region": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "guide_regions_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "regions_mapped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "regions_ambiguous": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "regions_unresolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rooms_with_runtime_observation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rooms_with_game_ir_scene": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rooms_static_only": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "world_graph_reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "phase",
+        "generated",
+        "source_rom_sha256",
+        "inputs",
+        "method",
+        "existing_edge_checks",
+        "duplicates",
+        "static_edges_missing_from_world_graph",
+        "unmatched_world_graph_edges",
+        "conflicts",
+        "data_hygiene_observations",
+        "externally_informed_connections_not_in_world_graph",
+        "promotion_rule",
+        "summary"
+      ],
+      "properties": {
+        "schema": {
+          "const": "rom-inspector-phase13a-world-graph-reconciliation/1"
+        },
+        "phase": {
+          "const": "13A"
+        },
+        "generated": {
+          "type": "string"
+        },
+        "source_rom_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "world_graph",
+            "static_inventory"
+          ],
+          "properties": {
+            "world_graph": {
+              "type": "string"
+            },
+            "static_inventory": {
+              "type": "string"
+            }
+          }
+        },
+        "method": {
+          "type": "string"
+        },
+        "existing_edge_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "edge_id",
+              "kind",
+              "source_room",
+              "target_room",
+              "world_graph_reachability",
+              "modeled",
+              "static_counterpart_found",
+              "static_counterpart"
+            ],
+            "properties": {
+              "edge_id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "source_room": {
+                "type": "integer"
+              },
+              "target_room": {
+                "type": "integer"
+              },
+              "world_graph_reachability": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "modeled": {
+                "type": "boolean"
+              },
+              "static_counterpart_found": {
+                "type": "boolean"
+              },
+              "static_counterpart": {
+                "oneOf": [
+                  {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "type",
+                          "record_index",
+                          "cpu"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "scripted_transition"
+                          },
+                          "record_index": {
+                            "type": "integer"
+                          },
+                          "cpu": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "type",
+                          "list_index",
+                          "record_cpu",
+                          "threshold"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "exit_list"
+                          },
+                          "list_index": {
+                            "type": "integer"
+                          },
+                          "record_cpu": {
+                            "type": "string"
+                          },
+                          "threshold": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "duplicates": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "static_edges_missing_from_world_graph": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "exit_list",
+            "scripted_transitions"
+          ],
+          "properties": {
+            "exit_list": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_room_hex",
+                  "target_room_hex",
+                  "list_index",
+                  "record_cpu",
+                  "threshold",
+                  "is_special_stub_target"
+                ],
+                "properties": {
+                  "source_room_hex": {
+                    "type": "string"
+                  },
+                  "target_room_hex": {
+                    "type": "string"
+                  },
+                  "list_index": {
+                    "type": "integer"
+                  },
+                  "record_cpu": {
+                    "type": "string"
+                  },
+                  "threshold": {
+                    "type": "integer"
+                  },
+                  "is_special_stub_target": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "scripted_transitions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "record_index",
+                  "cpu_address",
+                  "source_room_hex",
+                  "dest_room_hex",
+                  "trigger_x",
+                  "trigger_y"
+                ],
+                "properties": {
+                  "record_index": {
+                    "type": "integer"
+                  },
+                  "cpu_address": {
+                    "type": "string"
+                  },
+                  "source_room_hex": {
+                    "type": "string"
+                  },
+                  "dest_room_hex": {
+                    "type": "string"
+                  },
+                  "trigger_x": {
+                    "type": "integer"
+                  },
+                  "trigger_y": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "unmatched_world_graph_edges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "data_hygiene_observations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "externally_informed_connections_not_in_world_graph": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "connection",
+              "guide_basis",
+              "classification",
+              "promoted"
+            ],
+            "properties": {
+              "connection": {
+                "type": "string"
+              },
+              "guide_basis": {
+                "type": "string"
+              },
+              "classification": {
+                "type": "string"
+              },
+              "promoted": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "promotion_rule": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "world_graph_edges_total",
+            "world_graph_edges_matching_static",
+            "world_graph_edges_without_static_counterpart",
+            "distinct_static_transitions_represented",
+            "duplicate_world_graph_edges_for_same_static_record",
+            "static_exit_list_transitions_total",
+            "static_exit_list_transitions_in_world_graph",
+            "static_exit_list_ff_target_records_in_world_graph",
+            "static_exit_list_transitions_missing_from_world_graph",
+            "missing_exit_list_edges_pointing_to_special_stubs_or_specials",
+            "static_scripted_transitions_total",
+            "static_scripted_transitions_in_world_graph",
+            "static_scripted_transitions_missing_from_world_graph",
+            "conflicts_between_world_graph_and_static"
+          ],
+          "properties": {
+            "world_graph_edges_total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "world_graph_edges_matching_static": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "world_graph_edges_without_static_counterpart": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "distinct_static_transitions_represented": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "duplicate_world_graph_edges_for_same_static_record": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "static_exit_list_transitions_total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "static_exit_list_transitions_in_world_graph": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "static_exit_list_ff_target_records_in_world_graph": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "static_exit_list_transitions_missing_from_world_graph": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missing_exit_list_edges_pointing_to_special_stubs_or_specials": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "static_scripted_transitions_total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "static_scripted_transitions_in_world_graph": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "static_scripted_transitions_missing_from_world_graph": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "conflicts_between_world_graph_and_static": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

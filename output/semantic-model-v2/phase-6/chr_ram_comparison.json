@@ -1,0 +1,56 @@
+{
+  "schema": "rom-inspector-chr-ram-comparison/1",
+  "module": "rom_inspector.chr_ram_timeline",
+  "module_version": "1.0.0",
+  "reconstruction": {
+    "source_chain": "original ROM -> static FA94/DEBF/clear decoders -> CHR-RAM timeline",
+    "size_bytes": 8192,
+    "known_bytes": 8192,
+    "unknown_bytes": 0,
+    "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "known_mask_sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+    "complete_image_emitted": true
+  },
+  "role_statement": "Capture bytes are read only in this separate comparison step after reconstruction; they are never inputs to static decoding or to memory-state construction.",
+  "primary_capture": {
+    "capture": "FCEUX frame-960 CHR-RAM snapshot",
+    "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+    "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "size_bytes": 8192,
+    "role": "comparison target only"
+  },
+  "comparison": {
+    "chr_ram_size_bytes": 8192,
+    "capture_size_bytes": 8192,
+    "capture_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "compared_known_bytes": 8192,
+    "unknown_skipped_bytes": 0,
+    "unknown_skipped_offsets": [],
+    "matches": 8192,
+    "mismatches": 0,
+    "mismatch_entries": [],
+    "known_bytes_all_match": true,
+    "complete_and_matching": true
+  },
+  "secondary_capture": {
+    "capture": "MesenCE frame-960 CHR-RAM snapshot",
+    "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+    "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "size_bytes": 8192,
+    "role": "secondary comparison target only; cross-emulator agreement is reported in emulator_comparison.json"
+  },
+  "secondary_comparison": {
+    "chr_ram_size_bytes": 8192,
+    "capture_size_bytes": 8192,
+    "capture_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "compared_known_bytes": 8192,
+    "unknown_skipped_bytes": 0,
+    "unknown_skipped_offsets": [],
+    "matches": 8192,
+    "mismatches": 0,
+    "mismatch_entries": [],
+    "known_bytes_all_match": true,
+    "complete_and_matching": true
+  },
+  "status": "passed"
+}

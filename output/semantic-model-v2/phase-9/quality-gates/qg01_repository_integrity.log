@@ -1,0 +1,32 @@
+{
+  "gate": "QG-01",
+  "status": "PASS",
+  "baseline_file_count": 1410,
+  "unchanged_count": 1401,
+  "modified_count": 9,
+  "missing_count": 0,
+  "expected_shared_modifications": [
+    "docs/game-ir/GAME_IR_DESIGN.md",
+    "docs/game-ir/RESOURCE_FORMATS.md",
+    "docs/game-ir/SEMANTICS.md",
+    "docs/game-ir/game-ir.schema.json",
+    "src/game_ir/loader/__init__.py",
+    "src/game_ir/runtime/engine.py",
+    "src/game_ir/schema/game-ir.schema.json",
+    "src/game_ir/systems/render.py",
+    "tests/game_ir/test_game_ir_schema.py"
+  ],
+  "unexpected_modifications": [],
+  "protected_phase5_8_artifact_count": 414,
+  "protected_phase5_8_changed": [],
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "rom_unchanged": true,
+  "phase8_vertical_slice_ir": {
+    "path": "output/semantic-model-v2/phase-8/vertical_slice/game_ir.json",
+    "sha256": "3a26c61e2bfdfb578df347dd01cd09dfd11d093c65e220b9b14c04780325f72a",
+    "unchanged": true
+  },
+  "phase8_holistic_report_sha256": "ade38728891f0de248c7bdf5ac5cc5fe4c04cbd776ab5ff8f01cc80231d5a020",
+  "preservation_verification_sha256": "2e031d192341f7f472eefcaa645851ab4812183f462919cf597421f9f8d1e05e",
+  "baseline_manifest_sha256": "2a03762da357efd5ef763165e42d96e2ebffe13bafd45508842bbdd93c014dc4"
+}

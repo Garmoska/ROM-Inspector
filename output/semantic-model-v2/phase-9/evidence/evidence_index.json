@@ -1,0 +1,140 @@
+{
+  "epistemic_policy": "OBSERVED direct capture/trace; STATIC ROM/disassembly/tables; DERIVED computed from identified evidence; HYPOTHESIS unverified; UNKNOWN not established. Reference captures validate, never reconstruct.",
+  "items": [
+    {
+      "description": "T13 key record 9 at world (100,40), object index 4, handler 1, source $8613 bank 3; room 0 T13 match count 1.",
+      "id": "E01",
+      "kind": "STATIC",
+      "refs": [
+        "phase7:room_descriptor_inventory.json#t13_object_graphics",
+        "room0_metadata.json"
+      ]
+    },
+    {
+      "description": "T13 object interaction/pickup routine $89CC-$8A62 -> $8B22 -> $F2B0; overlap uses obj_x-player_x+0x18 < 0x20 and (obj_y-player_y)&0xFF >= 0xE0; pickup sets queue slot0 (object 4, record 9), timer0=1, SFX 12.",
+      "id": "E02",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$8966-$8BA8",
+        "fixed:$F2B0-$F2CC",
+        "fixed:$F84C-$F882"
+      ]
+    },
+    {
+      "description": "Inventory queue $8AA4: four timers $95-$98, slots $0592-$0599, guard $059A=$FF from fixed EEC0, F2=OR timers0-2; 25-frame shift with cascading timer restart.",
+      "id": "E03",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$8AA4-$8AE2",
+        "fixed:$EEC0-$EEC6"
+      ]
+    },
+    {
+      "description": "B action trigger $8AE4-$8B1F: state 0 + B -> request state $10; state $11 index0 & F2=0 -> A54D transition check, then 944A/A199 key-use fallback -> 8BC0 -> record 9 handler 1 ($8C80).",
+      "id": "E04",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$8AE4-$8B1F",
+        "bank0:$944A-$949B",
+        "bank0:$A199-$A1A8",
+        "bank0:$8BC0-$8C2C"
+      ]
+    },
+    {
+      "description": "Key use handler $8C80: flag $073D[0]=1, two $9754 deferred records (tail 0D 04 2C 34), D3F4 +2 score.",
+      "id": "E05",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$8C80-$8CF1",
+        "fixed:$9754-$976B"
+      ]
+    },
+    {
+      "description": "Scripted transition record 0 ($A5E1): trigger x=430, y=170, source room 0, spawn x=720, spawn y=184, dest room 14, flag 0; A54D commit + F81A overlap; F8E6 first-visit +10 score.",
+      "id": "E06",
+      "kind": "STATIC",
+      "refs": [
+        "phase7:room_descriptor_inventory.json#scripted_transitions[0]",
+        "bank0:$A54D-$A5C5",
+        "fixed:$F81A-$F84B",
+        "fixed:$F8E6-$F908"
+      ]
+    },
+    {
+      "description": "Ordinary room-change load path $83F2/$845E/$84EC-$852C + $C500-$C712: header load, 32-column stream, 32-iteration $8624/$8726/$C9C4 centering, saved position $03BF-$03C1, queue reset, HUD/T13 setup, room ready $074B.",
+      "id": "E07",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$83F2-$852C",
+        "fixed:$C500-$C712",
+        "bank0:$888D-$8965"
+      ]
+    },
+    {
+      "description": "Room 0x0E assets: bank2 map $89C1 (468 B), bank5 descriptors $86A5 (252 records), bank1 aux $BA18, palette block $B9C4 variant0 -> BG 0D 19 29...; fixed sprite palette stream $C1D2-$C1E1; CHR from Phase 7 static room-change reconstruction.",
+      "id": "E08",
+      "kind": "STATIC",
+      "refs": [
+        "phase7:room_descriptor_inventory.json",
+        "phase7:chr_ram_reconstruction.room_0E.bin",
+        "tools/game_ir/extract_phase9_assets.py"
+      ]
+    },
+    {
+      "description": "Phase 8 simplification corrected: $8292 horizontal collision side compares only low bytes of world_x_prev/world_x; crossing 255->257 probes x-8. sync_screen uses 16-bit left edge; Room 0x0E left edge 592 requires high byte 2.",
+      "id": "E09",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$8292-$829D",
+        "bank0:$852D/$8544",
+        "bank0:$8624-$8694"
+      ]
+    },
+    {
+      "description": "$0582 is not live HUD lives: bank0 B8C5 ambient animation/timer state increments $0581 and carries into $0582; HUD life icons remain static $D3 tiles.",
+      "id": "E10",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$B8C5-$BA4B",
+        "bank0:$80BD-$80C4",
+        "validation:HUD ntphys frames 899/1251/1252/1590"
+      ]
+    },
+    {
+      "description": "Natural-input parent capture repeatability: official and repeat captures (1749 state rows, 147 artifacts) byte-identical for states and events.",
+      "id": "E11",
+      "kind": "OBSERVED",
+      "refs": [
+        "verification/reference",
+        "verification/reference-repeat"
+      ]
+    },
+    {
+      "description": "Key pickup at tick 332 (F2B0, 8B22, SFX12); key use/flag/score at tick 576 (8BC0, 8C19, 8C80, F98D 12, D3F4 +2); transition at tick 672 (A54D, A59B, F98D 15, D3F4 +10); frame 1584 D3F4 A=0 display refresh; frame 1691 song 8 request.",
+      "id": "E12",
+      "kind": "OBSERVED",
+      "refs": [
+        "verification/reference/events.ndjson"
+      ]
+    },
+    {
+      "description": "Reference vs runtime state: 70 fields x 851 ticks = 59,570 checks; 3 transient scroll.map_col timing diffs (load frames 1572-1574); 0 mandatory mismatches; events/OAM/graphics/final state mandatory match.",
+      "id": "E13",
+      "kind": "OBSERVED",
+      "refs": [
+        "verification/comparison_results.json"
+      ]
+    },
+    {
+      "description": "New Game IR runtime operations, schema v0.9.0 and tests; Phase 8 v0.8.0 artifact preserved and executes with unchanged hash 33d749...",
+      "id": "E14",
+      "kind": "STATIC",
+      "refs": [
+        "docs/game-ir",
+        "src/game_ir",
+        "tests/game_ir"
+      ]
+    }
+  ],
+  "schema": "rom-inspector-phase9-evidence-index/1"
+}

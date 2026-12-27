@@ -1,0 +1,136 @@
+{
+  "all_identical": true,
+  "isolation": "each run executes in a fresh temporary directory containing only a copy of the IR directory (game_ir.json + assets) and the scenario; no ROM, capture, emulator or repo working tree is read",
+  "rom_independence_check": {
+    "final": "94cba1de4b9f5f544f75ce1bbd0b2e586376bf5cc8eb1c3795d07b57a86d4d44",
+    "ok": true,
+    "rom_inspector_imported": false
+  },
+  "runs_per_scenario": 3,
+  "scenarios": {
+    "d1": {
+      "identical_across_isolated_processes": true,
+      "runs": [
+        {
+          "apu_writes_sha256": "2b05b8a258ba4fd8d85db42c7f7bc4c5584650d6c2fd89204e4d468e1bdf6bbd",
+          "audio_state_sha256": "6a5d47bebfb377957279777732813efed4313362b7213b7028936c9567a1ece1",
+          "events_sha256": "17903a562874ed6256495dd3aca764ce24737e798135d0e69bda4f679660a52a",
+          "final_state_sha256": "6a06d461c049711d30d13dbde1f2fcaa1e39523ee4cbd11d5a916ca20716be7f",
+          "ok": true,
+          "per_tick_state_hashes_sha256": "79662a2e97795eaa4c6f014f31fb6a52db45f3cf446dd020e95faae1e540cffc",
+          "run": 1,
+          "summary_sha256": "3819c1e22f240b74629f61bb2c8da1de9e09f19bf60e8ceacb8220f33740f145",
+          "ticks": 3501,
+          "trace_sha256": "4e45fc9f6269a7cb89ff4b7ab89cc62d90ec9dc1d0d1963b58c5c720bb0452ca"
+        },
+        {
+          "apu_writes_sha256": "2b05b8a258ba4fd8d85db42c7f7bc4c5584650d6c2fd89204e4d468e1bdf6bbd",
+          "audio_state_sha256": "6a5d47bebfb377957279777732813efed4313362b7213b7028936c9567a1ece1",
+          "events_sha256": "17903a562874ed6256495dd3aca764ce24737e798135d0e69bda4f679660a52a",
+          "final_state_sha256": "6a06d461c049711d30d13dbde1f2fcaa1e39523ee4cbd11d5a916ca20716be7f",
+          "ok": true,
+          "per_tick_state_hashes_sha256": "79662a2e97795eaa4c6f014f31fb6a52db45f3cf446dd020e95faae1e540cffc",
+          "run": 2,
+          "summary_sha256": "3819c1e22f240b74629f61bb2c8da1de9e09f19bf60e8ceacb8220f33740f145",
+          "ticks": 3501,
+          "trace_sha256": "4e45fc9f6269a7cb89ff4b7ab89cc62d90ec9dc1d0d1963b58c5c720bb0452ca"
+        },
+        {
+          "apu_writes_sha256": "2b05b8a258ba4fd8d85db42c7f7bc4c5584650d6c2fd89204e4d468e1bdf6bbd",
+          "audio_state_sha256": "6a5d47bebfb377957279777732813efed4313362b7213b7028936c9567a1ece1",
+          "events_sha256": "17903a562874ed6256495dd3aca764ce24737e798135d0e69bda4f679660a52a",
+          "final_state_sha256": "6a06d461c049711d30d13dbde1f2fcaa1e39523ee4cbd11d5a916ca20716be7f",
+          "ok": true,
+          "per_tick_state_hashes_sha256": "79662a2e97795eaa4c6f014f31fb6a52db45f3cf446dd020e95faae1e540cffc",
+          "run": 3,
+          "summary_sha256": "3819c1e22f240b74629f61bb2c8da1de9e09f19bf60e8ceacb8220f33740f145",
+          "ticks": 3501,
+          "trace_sha256": "4e45fc9f6269a7cb89ff4b7ab89cc62d90ec9dc1d0d1963b58c5c720bb0452ca"
+        }
+      ]
+    },
+    "d2": {
+      "identical_across_isolated_processes": true,
+      "runs": [
+        {
+          "apu_writes_sha256": "6a8332c1385a50dceb8aacdd19662e9f5330b4af3fa7f5e496c9b134f25242e8",
+          "audio_state_sha256": "e1caa514ec15e3deb8518b6e20caabbc83cabedf0331ff34c8c2bf90e13bd72f",
+          "events_sha256": "6d7a84cd68eec00ea75006c0c6805291598032dc164433fdc6417f84ad517b9b",
+          "final_state_sha256": "94cba1de4b9f5f544f75ce1bbd0b2e586376bf5cc8eb1c3795d07b57a86d4d44",
+          "ok": true,
+          "per_tick_state_hashes_sha256": "af321622891ac1b59e9ee534e89b2d4ca4ecbf36be68d164bc68787a3dda4e0b",
+          "run": 1,
+          "summary_sha256": "acbb0bd6077345bbe94cdbcee87318befbb6ef00aede11704eef0508461137b6",
+          "ticks": 3960,
+          "trace_sha256": "793bfc5378acb256a3645da30393a79a0c5c6440070409bfc5fbcf018adbf78c"
+        },
+        {
+          "apu_writes_sha256": "6a8332c1385a50dceb8aacdd19662e9f5330b4af3fa7f5e496c9b134f25242e8",
+          "audio_state_sha256": "e1caa514ec15e3deb8518b6e20caabbc83cabedf0331ff34c8c2bf90e13bd72f",
+          "events_sha256": "6d7a84cd68eec00ea75006c0c6805291598032dc164433fdc6417f84ad517b9b",
+          "final_state_sha256": "94cba1de4b9f5f544f75ce1bbd0b2e586376bf5cc8eb1c3795d07b57a86d4d44",
+          "ok": true,
+          "per_tick_state_hashes_sha256": "af321622891ac1b59e9ee534e89b2d4ca4ecbf36be68d164bc68787a3dda4e0b",
+          "run": 2,
+          "summary_sha256": "acbb0bd6077345bbe94cdbcee87318befbb6ef00aede11704eef0508461137b6",
+          "ticks": 3960,
+          "trace_sha256": "793bfc5378acb256a3645da30393a79a0c5c6440070409bfc5fbcf018adbf78c"
+        },
+        {
+          "apu_writes_sha256": "6a8332c1385a50dceb8aacdd19662e9f5330b4af3fa7f5e496c9b134f25242e8",
+          "audio_state_sha256": "e1caa514ec15e3deb8518b6e20caabbc83cabedf0331ff34c8c2bf90e13bd72f",
+          "events_sha256": "6d7a84cd68eec00ea75006c0c6805291598032dc164433fdc6417f84ad517b9b",
+          "final_state_sha256": "94cba1de4b9f5f544f75ce1bbd0b2e586376bf5cc8eb1c3795d07b57a86d4d44",
+          "ok": true,
+          "per_tick_state_hashes_sha256": "af321622891ac1b59e9ee534e89b2d4ca4ecbf36be68d164bc68787a3dda4e0b",
+          "run": 3,
+          "summary_sha256": "acbb0bd6077345bbe94cdbcee87318befbb6ef00aede11704eef0508461137b6",
+          "ticks": 3960,
+          "trace_sha256": "793bfc5378acb256a3645da30393a79a0c5c6440070409bfc5fbcf018adbf78c"
+        }
+      ]
+    },
+    "d3": {
+      "identical_across_isolated_processes": true,
+      "runs": [
+        {
+          "apu_writes_sha256": "32a7288ff7177d7743f18c1dfde9bd3eb2f8df482edbfadc7d14f11df20433b1",
+          "audio_state_sha256": "dfc04bf62e62c5d967a6d22a137d519981872a2d44aa849cbe123db8ec260971",
+          "events_sha256": "0dd9a68960244db1ded0db5431eb33b13953f44be9ffa64365d5980585886e52",
+          "final_state_sha256": "607194fe74ef4c21cace4740b8a2fa52c851aed0c04f0626fff8dd0d5d702b9c",
+          "ok": true,
+          "per_tick_state_hashes_sha256": "a7d9083b7aee0527389096ab840116af0bccb4ce53da25d919328ec7a8a82389",
+          "run": 1,
+          "summary_sha256": "8ab3e05eb3dfaf03a7973bb0a6f57a000afabdd86d832c0f64fc651c04853a37",
+          "ticks": 6400,
+          "trace_sha256": "d61ae311f240002167d4cee8865bd96954ca834503ded60dcd94ed9b2bc2f8f0"
+        },
+        {
+          "apu_writes_sha256": "32a7288ff7177d7743f18c1dfde9bd3eb2f8df482edbfadc7d14f11df20433b1",
+          "audio_state_sha256": "dfc04bf62e62c5d967a6d22a137d519981872a2d44aa849cbe123db8ec260971",
+          "events_sha256": "0dd9a68960244db1ded0db5431eb33b13953f44be9ffa64365d5980585886e52",
+          "final_state_sha256": "607194fe74ef4c21cace4740b8a2fa52c851aed0c04f0626fff8dd0d5d702b9c",
+          "ok": true,
+          "per_tick_state_hashes_sha256": "a7d9083b7aee0527389096ab840116af0bccb4ce53da25d919328ec7a8a82389",
+          "run": 2,
+          "summary_sha256": "8ab3e05eb3dfaf03a7973bb0a6f57a000afabdd86d832c0f64fc651c04853a37",
+          "ticks": 6400,
+          "trace_sha256": "d61ae311f240002167d4cee8865bd96954ca834503ded60dcd94ed9b2bc2f8f0"
+        },
+        {
+          "apu_writes_sha256": "32a7288ff7177d7743f18c1dfde9bd3eb2f8df482edbfadc7d14f11df20433b1",
+          "audio_state_sha256": "dfc04bf62e62c5d967a6d22a137d519981872a2d44aa849cbe123db8ec260971",
+          "events_sha256": "0dd9a68960244db1ded0db5431eb33b13953f44be9ffa64365d5980585886e52",
+          "final_state_sha256": "607194fe74ef4c21cace4740b8a2fa52c851aed0c04f0626fff8dd0d5d702b9c",
+          "ok": true,
+          "per_tick_state_hashes_sha256": "a7d9083b7aee0527389096ab840116af0bccb4ce53da25d919328ec7a8a82389",
+          "run": 3,
+          "summary_sha256": "8ab3e05eb3dfaf03a7973bb0a6f57a000afabdd86d832c0f64fc651c04853a37",
+          "ticks": 6400,
+          "trace_sha256": "d61ae311f240002167d4cee8865bd96954ca834503ded60dcd94ed9b2bc2f8f0"
+        }
+      ]
+    }
+  },
+  "schema": "rom-inspector-phase14-determinism/1"
+}

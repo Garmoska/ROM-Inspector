@@ -1,0 +1,119 @@
+{
+  "game_ir": {
+    "expected": "9eaa2d15372ffad9f97cc544bc739ee64f8ead5bb9f1df66ee9affd081a4d363",
+    "match": true,
+    "path": "output/semantic-model-v2/phase-11/vertical_slice/game_ir.json",
+    "sha256": "9eaa2d15372ffad9f97cc544bc739ee64f8ead5bb9f1df66ee9affd081a4d363"
+  },
+  "notes": [
+    "Phase 11 verification was reproduced into a Phase 12 baseline directory; no historical Phase 11 output was overwritten.",
+    "Determinism was skipped in the baseline re-run (verified in Phase 11 report/determinism_report.json and re-verified in Phase 12)."
+  ],
+  "phase11_apu_regression": {
+    "apu_match": true,
+    "apu_mismatch_frames": 0,
+    "apu_writes_compared": 24924,
+    "driver_state_checks": 440426,
+    "driver_state_match": true,
+    "driver_state_mismatch_frames": 0,
+    "exact_match": true,
+    "reference_f98d_calls": 59,
+    "runtime_f98d_calls": 59
+  },
+  "phase11_differential_reproduction": {
+    "classified_timing": 16,
+    "command": "python tools/game_ir/verify_phase11.py --out-dir output/semantic-model-v2/phase-12/verification/baseline_phase11 --skip-determinism",
+    "comparison_sha256": "275c78500e5d4c3d2ceeeb9f49e62b47c0349ddb8fb6f4b6ed0a247d41867f51",
+    "mandatory_unclassified": 0,
+    "raw_mismatches": 16,
+    "verdict": {
+      "all_mandatory_checks_pass": false,
+      "audio_match": true,
+      "determinism_match": false,
+      "event_contract_match": true,
+      "graphics_mandatory_match": true,
+      "mandatory_state_match": true,
+      "oam_match": true,
+      "reference_repeat_identical": true,
+      "room_script_checks_match": true
+    }
+  },
+  "preservation_manifests": {
+    "phase10": {
+      "baseline_file_count": 2017,
+      "changed": [
+        "docs/game-ir/GAME_IR_DESIGN.md",
+        "docs/game-ir/RESOURCE_FORMATS.md",
+        "docs/game-ir/SEMANTICS.md",
+        "docs/game-ir/game-ir.schema.json",
+        "src/game_ir/loader/__init__.py",
+        "src/game_ir/runtime/engine.py",
+        "src/game_ir/schema/game-ir.schema.json",
+        "src/game_ir/systems/render.py"
+      ],
+      "changed_count": 8,
+      "missing": 0,
+      "protected_changed": [],
+      "protected_missing": [],
+      "result": "PASS"
+    },
+    "phase11": {
+      "baseline_file_count": 3440,
+      "changed_count": 7,
+      "missing": 0,
+      "protected_changed": [],
+      "protected_missing": [],
+      "result": "PASS"
+    }
+  },
+  "qg01": "PASS",
+  "rom": {
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "scenario_reproductions": {
+    "phase10": {
+      "command": "python runtime/run_phase10.py --headless",
+      "final_state_sha256": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+      "ticks": 2001
+    },
+    "phase11": {
+      "command": "python runtime/run_phase11.py --headless",
+      "expected": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+      "final_state_sha256": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+      "match": true,
+      "ticks": 2701
+    },
+    "phase8": {
+      "command": "python runtime/run_vertical_slice.py --headless",
+      "final_state_sha256": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+      "ticks": 250
+    },
+    "phase9": {
+      "command": "python runtime/run_phase9.py --headless",
+      "final_state_sha256": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+      "ticks": 850
+    }
+  },
+  "schema": "rom-inspector-phase12-baseline-verification/1",
+  "stage0_preservation_baseline": {
+    "file_count": 4712,
+    "path": "output/semantic-model-v2/phase-12/preservation_baseline.sha256.json",
+    "protected_count": 3686,
+    "sha256": "22629a6c7ca210f3b811c17b65fdeef989dee355a9d0b61cec23ea7ca9cfa6a6"
+  },
+  "tests": {
+    "command": "python -m pytest -p no:cacheprovider --override-ini addopts= -q",
+    "duration_s": 63.69,
+    "failed": 0,
+    "passed": 392,
+    "skipped": 0
+  },
+  "tools": {
+    "Pillow": "12.3.0",
+    "jsonschema": "4.26.0",
+    "mesen_exe_sha256": "ad982b4613e8847bff695d4c71b236a46fa46da1f09b3daaf0b20d7ecf2645ec",
+    "pytest": "9.1.1",
+    "python": "3.13.14"
+  }
+}

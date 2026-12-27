@@ -1,0 +1,40 @@
+{
+  "details": {
+    "ir_v0_11_sha_ok": true,
+    "phase8_11_reproductions": {
+      "qg01_phase10": {
+        "exit": 0,
+        "expected": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+        "hash": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+        "match": true
+      },
+      "qg01_phase11": {
+        "exit": 0,
+        "expected": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+        "hash": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+        "match": true
+      },
+      "qg01_phase8": {
+        "exit": 0,
+        "expected": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+        "hash": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+        "match": true
+      },
+      "qg01_phase9": {
+        "exit": 0,
+        "expected": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+        "hash": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+        "match": true
+      }
+    },
+    "rom_sha_ok": true
+  },
+  "evidence": [
+    "evidence/baseline_verification.json",
+    "evidence/rom",
+    "quality-gates/qg01_phase*.log"
+  ],
+  "id": "QG-01",
+  "status": "PASS",
+  "title": "Baseline verification"
+}

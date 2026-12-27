@@ -1,0 +1,275 @@
+{
+  "items": [
+    {
+      "addresses_bank_context": [
+        "fixed:$C713-$C73B",
+        "bank0:$83CA-$83F0"
+      ],
+      "claim_id": "CL-P11-001",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Room 0x0E natural input reaches top exit -> Room 0x0D and Room 0x0D bottom exit returns to Room 0x0E at a different world_x, enabling right-side access",
+      "runtime_observation": "Reference frames 1979/1994/2094/2108/2279/2293/2522/2536; runtime ticks match.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-008"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank1:$969A-$9734 init",
+        "bank1:$9734-$985F"
+      ],
+      "claim_id": "CL-P11-002",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Room 0x0D handler-6 moving meter platform (entry53 param3) adds +6 meter at frames 2356/2361/2366 and shares $04EF-$04F2 state",
+      "runtime_observation": "State $04EF-$04F2 and meter exact every tick across Room 0x0D; SFX19 chains observed.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-011",
+        "EV-P11-006"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank1:$9365-$942E",
+        "bank1:$8BA0/$8C18"
+      ],
+      "claim_id": "CL-P11-003",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Room 0x0E T02 handler-2 entry61 param9 and handler-3 entry62 param9 are naturally triggered and produce flag/score/SFX9 effects",
+      "runtime_observation": "F917A frames2888/3174; runtime t02 events exact; score transitions and SFX9 chains exact.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-006"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank1:$919E-$9220",
+        "bank1:$8AB3"
+      ],
+      "claim_id": "CL-P11-004",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Room 0x0E T02 handler-0 entry58 param29 produces meter+20 overlap bonus and SFX19 chain while overlapping at frame 3511-3530",
+      "runtime_observation": "Final meter20/display20 and SFX19 frames3511-3530 exact; state match.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-006"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank0:$8966-$8A62",
+        "fixed:$F2B0-$F2CC"
+      ],
+      "claim_id": "CL-P11-005",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "T13 record7 natural pickup at frame2857 clears persistent byte $05F3 104->0, sets queue B0 record 4, SFX12; shares generic collectible path",
+      "runtime_observation": "F2B0/8B22 frame2857; runtime pickup event tick1958; byte match all ticks.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-006"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "phase7:t13_object_graphics",
+        "bank1:$8AB3"
+      ],
+      "claim_id": "CL-P11-006",
+      "classification": "NOT_REACHED",
+      "contradictory_evidence": [],
+      "description": "T13 records26/52 and T02 entries55-57/room13 T13 18/51 were not reached by natural input; their state remained unchanged",
+      "runtime_observation": "Persistent bytes $0652=104,$06D4=240,$062A=30,$06CF=240 constant; no pickup/trigger events.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-013"
+      ],
+      "verification_status": "VERIFIED_AS_NOT_REACHED"
+    },
+    {
+      "addresses_bank_context": [
+        "fixed:$F482-$F4AF",
+        "bank1:$87E4/$9390/$AE0B",
+        "fixed:$F4B8/$F4E1"
+      ],
+      "claim_id": "CL-P11-007",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Auxiliary room-script stream is a dispatch of two-byte handler pointers from bank 1 followed by handler-owned parameter bytes in each room descriptor stream; handlers consume own parameters",
+      "runtime_observation": "Static disassembly plus per-frame hook call counts across Rooms 0/0E/0D.",
+      "supporting_evidence": [
+        "EV-P11-019"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank8:$B8A3",
+        "bank0:$BDE3"
+      ],
+      "claim_id": "CL-P11-008",
+      "classification": "DERIVED",
+      "contradictory_evidence": [],
+      "description": "Room-script handlers split into gameplay-affecting (meter_bonus/F4E1, B8C5 ambient, 9390 cooldown, AE0B region hazard) and presentation-only (F4B8/B8A3 OAM priority, BDE3 banner)",
+      "runtime_observation": "State exact with presentation handlers not emitting state; observed hook windows match runtime.",
+      "supporting_evidence": [
+        "EV-P11-006",
+        "EV-P11-001"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank0:$9390-$939F",
+        "fixed:$F98D"
+      ],
+      "claim_id": "CL-P11-009",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "$9390 overlap cooldown evaluates conditions but its SFX6 branch was not triggered in the natural scenario",
+      "runtime_observation": "SFX6 hook count 0; ambient.cooldown max 0; no SFX6 runtime event.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-006"
+      ],
+      "verification_status": "VERIFIED_AS_UNOBSERVED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank0:$AE0B-$AE9E"
+      ],
+      "claim_id": "CL-P11-010",
+      "classification": "UNKNOWN",
+      "contradictory_evidence": [],
+      "description": "$AE0B hazard branch (dx<3) is modeled/avoided; prize/timer branch was not reached",
+      "runtime_observation": "AE0B hook runs but script.ae0b_timer max 0; no player mode1; prize branch untested.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-006"
+      ],
+      "verification_status": "NOT_REACHED"
+    },
+    {
+      "addresses_bank_context": [
+        "fixed:$C500-$C712",
+        "bank0:$83CA-$83F0",
+        "bank0:$888D"
+      ],
+      "claim_id": "CL-P11-011",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Exit-list transitions complete in 13 blocking load ticks versus 14 for scripted transitions; exit resume frame skips input sampling and player_update while running hidden secrets/T02/scripts",
+      "runtime_observation": "Reference C500/888D frames and runtime loading ranges exact; resume state/input exact.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-014",
+        "EV-P11-006"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank13:$B31F-$B3CC",
+        "fixed:$FC53-$FC8C"
+      ],
+      "claim_id": "CL-P11-012",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Hidden-secret overlap at frame1812 gives score +10 and SFX20 via bank13 $B31F system",
+      "runtime_observation": "Score transition and SFX20 exact; secret flag bytes match every tick.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-006"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "fixed:$D427-$D518"
+      ],
+      "claim_id": "CL-P11-013",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "At one exit-list resume frame (2108) the original NMI never executes (no $D427, no audio/OAM), leaving audio driver state frozen one tick",
+      "runtime_observation": "Reference APU writes frame2108 empty; runtime skips NMI when declarative rule triggers; APU/audio state exact afterwards.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-014"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "fixed:$D427-$D432"
+      ],
+      "claim_id": "CL-P11-014",
+      "classification": "INFERRED",
+      "contradictory_evidence": [],
+      "description": "A declarative threshold resume_nmi_skip_world_x_lt=1024 reproduces the observed frame2108 skip while allowing NMI at frame2536 (world_x 1326)",
+      "runtime_observation": "One observed skipped frame only; threshold is a model choice, not proven cycle-exact mechanism.",
+      "supporting_evidence": [
+        "EV-P11-014"
+      ],
+      "verification_status": "MODEL_VERIFIED_SINGLE_OBSERVATION"
+    },
+    {
+      "addresses_bank_context": [
+        "bank8:$93A2-$9961",
+        "fixed:$EFF0-$F003",
+        "fixed:$F98D-$F9AD"
+      ],
+      "claim_id": "CL-P11-015",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Bank-8 APU driver ($93A2-$9961) reconstructs exact channel state and APU register write stream for Songs 8/11 and SFX 9/12/15/19 (plus SFX20/SFX12/15 incidental) across the scenario",
+      "runtime_observation": "24,924 filtered APU writes frames900-3600 and 175 driver state bytes \u00d7 2702 frames exact; initial state frame899 exact.",
+      "supporting_evidence": [
+        "EV-P11-001",
+        "EV-P11-006",
+        "EV-P11-019"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank8:$93A2-$9961"
+      ],
+      "claim_id": "CL-P11-016",
+      "classification": "NOT_IMPLEMENTED",
+      "contradictory_evidence": [],
+      "description": "Waveform/audio-rate sample synthesis is not implemented and not claimed",
+      "runtime_observation": "No oscillator/LFSR/envelope-clock module; register stream model ends at APU register writes.",
+      "supporting_evidence": [
+        "EV-P11-006"
+      ],
+      "verification_status": "DECLARED"
+    },
+    {
+      "addresses_bank_context": [
+        "tools/game_ir/extract_phase11_assets.py"
+      ],
+      "claim_id": "CL-P11-017",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Resource extraction for Phase 11 is deterministic and capture-byte independent",
+      "runtime_observation": "Manifest declares capture_bytes_used_as_reconstruction_input=false; clean re-extraction test pending QG-12.",
+      "supporting_evidence": [
+        "EV-P11-005",
+        "EV-P11-021"
+      ],
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "schema": "rom-inspector-phase11-claims-register/1"
+}

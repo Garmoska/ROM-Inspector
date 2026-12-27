@@ -1,0 +1,74 @@
+{
+  "ir_version": "0.8.0",
+  "kind": "game-ir",
+  "project": {
+    "title": "Game IR minimal example",
+    "source_rom": {"file_name": "example.nes", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "mapper": 71, "prg_size_bytes": 262144, "chr_ram_size_bytes": 8192},
+    "reconstruction": {"phase": 8, "slice_id": "example_minimal", "name": "Minimal tick counter example", "generator": "hand-authored example", "ir_status": "draft"},
+    "coordinate_system": {"unit": "pixel", "origin": "top-left", "x_axis": "right", "y_axis": "down", "playfield_size": [256, 192], "hud_height": 32, "display_size": [256, 224], "room_size_px": [256, 192]},
+    "timing": {"fps": 60, "mode": "fixed_step_one_frame_per_tick", "tick_order_note": "One instruction list per 60 Hz tick."},
+    "display": {"width": 256, "height": 224, "playfield_height": 192, "hud_top": 192, "tile_size": 8},
+    "asset_base_dir": "."
+  },
+  "input": {
+    "actions": [{"id": "left", "buttons": ["left"], "semantics": "held"}],
+    "action_bit_positions": {"right": 0, "left": 1, "down": 2, "up": 3, "start": 4, "select": 5, "b": 6, "a": 7},
+    "sampling": "level_held_before_tick",
+    "tick_order": "sample_input runs first."
+  },
+  "state": {
+    "variables": [
+      {"id": "frame", "type": "u8", "init": 0, "description": "Tick counter.", "ram_address": "$0048", "evidence": ["example"]},
+      {"id": "input_raw", "type": "u8", "init": 0, "description": "Sampled controller byte.", "ram_address": "$000D", "evidence": ["example"]},
+      {"id": "score", "type": "u16", "init": 0, "description": "Example score.", "evidence": ["example"]}
+    ]
+  },
+  "resources": {
+    "files": [{"id": "chr.example", "type": "chr_ram_image", "path": "assets/graphics/example.bin", "format": "nes_2bpp_chr_2_pattern_tables", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "byte_length": 8192, "evidence": ["example"]}],
+    "palettes": [{"id": "palette.example", "path": "assets/palettes/example.json", "format": "json_nes_color_indices", "role": "background", "evidence": ["example"]}],
+    "tilemaps": [{"id": "tilemap.example", "kind": "background", "width_tiles": 32, "height_tiles": 24, "tiles_path": "assets/tilemaps/example_tiles.bin", "tiles_format": "u8_tile_ids_row_major", "attributes_path": "assets/tilemaps/example_attrs.bin", "attributes_format": "u8_attribute_bytes", "collision_path": "assets/tilemaps/example_collision.bin", "collision_format": "u8_solid_flags_row_major", "tileset_ref": "chr.example", "pattern_table": 1, "palette_ref": "palette.example", "evidence": ["example"]}],
+    "sprite_tables": [{"id": "sprites.example", "path": "assets/sprites/example.json", "format": "expanded_metasprite_parts", "evidence": ["example"]}],
+    "animations": [{"id": "animations.example", "path": "assets/sprites/example_anim.json", "format": "animation_state_scripts", "step_interval": 4, "evidence": ["example"]}],
+    "tables": [{"id": "table.example", "path": "assets/metadata/example_table.json", "format": "json_object_with_values_array", "element_type": "u8", "length": 1, "evidence": ["example"]}],
+    "decor": [{"id": "decor.example", "path": "assets/metadata/example_decor.json", "format": "json_decor_sprites", "evidence": ["example"]}],
+    "audio": [{"id": "audio.example", "kind": "sfx", "path": "assets/audio/example_sfx.json", "format": "json_sfx_descriptor", "evidence": ["example"]}]
+  },
+  "scenes": [
+    {
+      "id": "scene_example", "name": "Minimal example room", "width_tiles": 32, "height_tiles": 24,
+      "background_tilemap_ref": "tilemap.example", "collision_map_ref": "tilemap.example",
+      "camera": {"mode": "horizontal_follow", "viewport_width": 256, "viewport_height": 192, "follow_center_x": 128, "initial_left_x": 0, "max_left_x": 0, "bounds_note": "Fixed camera in this example."},
+      "room_scripts": [{"entry_index": 0, "handler_index": 2, "handler_cpu": "$0000", "parameter": 0, "table_cpu": "$0000", "table_entry_index": 0, "world_x": 0, "object_y": 0, "draw_y_offset": 0, "overlap_y_a": 0, "overlap_y_extent": 0, "overlap_x_center": 0, "overlap_x_extent": 0, "flag_word_var": "score", "flag_bit": 0, "flag_mask": 1, "tile_base": 0, "sprite_attr": 0, "pattern_table": 0, "trigger_pending_var": "score", "evidence": ["example"]}],
+      "out_of_scope": ["example only"]
+    }
+  ],
+  "behaviors": {
+    "tick": [
+      {"op": "sample_input", "target": "input_raw"},
+      {"op": "call", "process": "advance"}
+    ],
+    "procedures": {
+      "advance": {
+        "description": "Increment frame; when Left is held and frame is even, add 2 score and emit an event.",
+        "evidence": ["example"],
+        "steps": [
+          {"op": "add", "target": "frame", "value": {"lit": 1}, "width": 8},
+          {"op": "set", "target": "input_raw", "value": {"var": "input_raw"}},
+          {"op": "if", "cond": {"kind": "compare", "left": {"var": "frame"}, "op": "eq", "right": {"lit": 2}, "width": 8, "signed": false}, "then": [
+            {"op": "score_add", "target": "score", "amount": {"lit": 2}, "digits": 4},
+            {"op": "emit", "event": "example.scored", "values": {"score": {"var": "score"}}}
+          ]}
+        ]
+      }
+    }
+  },
+  "audio": {"initial_music_event": {"event": "music.start", "music_id": 0, "resource": "audio.example", "tick": 0}, "sfx_events": [{"resource": "audio.example", "sfx_id": 0}], "waveform_status": "example only"},
+  "rendering": {
+    "layers": [{"id": "background", "kind": "background", "tilemap_ref": "tilemap.example", "tileset_ref": "chr.example", "pattern_table": 1, "palette_ref": "palette.example", "camera_follow": true, "attributes_path": "assets/tilemaps/example_attrs.bin"}],
+    "hud_overlays": [],
+    "sprite_sources": [],
+    "oam_comparison_note": "example"
+  },
+  "provenance": {"source_rom_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "evidence_index": "example", "reconstruction_method": "hand-authored example", "capture_policy": "runtime_capture_bytes_not_used_as_reconstruction_input", "evidence": ["example"]},
+  "unresolved": [{"id": "EX01", "description": "Example document; assets are illustrative and not included.", "classification": "OUT_OF_SCOPE", "impact": "Schema/behavior authoring illustration only."}]
+}

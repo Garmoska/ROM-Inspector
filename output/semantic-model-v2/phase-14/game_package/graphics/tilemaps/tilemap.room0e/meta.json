@@ -1,0 +1,25 @@
+{
+ "attributes_format": "u8_attribute_bytes",
+ "attributes_package_path": "graphics/tilemaps/tilemap.room0e/room0e_attributes.bin",
+ "attributes_path": "assets/tilemaps/room0e_attributes.bin",
+ "collision_format": "u8_solid_flags_row_major",
+ "collision_package_path": "graphics/tilemaps/tilemap.room0e/room0e_collision.bin",
+ "collision_path": "assets/tilemaps/room0e_collision.bin",
+ "evidence": [
+  "phase7:room_descriptor_inventory.json#room_maps[room_id=14]",
+  "bank2:$89C1",
+  "bank5:$86A5 descriptors",
+  "bank1:$BA18 aux"
+ ],
+ "height_tiles": 24,
+ "id": "tilemap.room0e",
+ "kind": "background",
+ "notes": "Room 0x0E 312x24 background + collision decoded generically from descriptors; verified visible 32x24 tiles at frames 1590/1700 using ring offset $4F&31=2.",
+ "palette_ref": "palette.room0e_bg",
+ "pattern_table": 1,
+ "tiles_format": "u8_tile_ids_row_major",
+ "tiles_package_path": "graphics/tilemaps/tilemap.room0e/room0e_tiles.bin",
+ "tiles_path": "assets/tilemaps/room0e_tiles.bin",
+ "tileset_ref": "chr.room0e",
+ "width_tiles": 312
+}

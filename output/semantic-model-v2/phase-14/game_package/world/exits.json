@@ -1,0 +1,338 @@
+{
+ "scenes": [
+  {
+   "exit_lists": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x00][0]",
+      "fixed:$C713-$C73B"
+     ],
+     "index": 0,
+     "modeled": false,
+     "record_cpu": "$C73C",
+     "side": "top",
+     "target_room": 255,
+     "target_scene": null,
+     "threshold": 65535
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x00][1]",
+      "phase7:special_stubs $7A-$7F",
+      "fixed:$C713-$C73B"
+     ],
+     "index": 0,
+     "modeled": false,
+     "record_cpu": "$C73F",
+     "side": "bottom",
+     "target_room": 122,
+     "target_scene": null,
+     "threshold": 65535
+    }
+   ],
+   "room_id": 0,
+   "scene_id": "room_0"
+  },
+  {
+   "exit_lists": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x0E][0]",
+      "fixed:$C713-$C73B",
+      "validation:natural Room 0x0E top exit frame 1979"
+     ],
+     "index": 0,
+     "load_ticks": 13,
+     "modeled": true,
+     "record_cpu": "$C763",
+     "side": "top",
+     "target_room": 13,
+     "target_scene": "room_13",
+     "threshold": 65535
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x0E][1]",
+      "fixed:$C766-$C768",
+      "validation:Room 0x0E bottom exit commit frame 1843, C500 frame 1844, 888D frame 1857 (14-tick load)"
+     ],
+     "index": 0,
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C766",
+     "side": "bottom",
+     "target_room": 15,
+     "target_scene": "room_15",
+     "threshold": 65535
+    }
+   ],
+   "room_id": 14,
+   "scene_id": "room_0e"
+  },
+  {
+   "exit_lists": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x0D][0]",
+      "fixed:$C713-$C73B"
+     ],
+     "index": 0,
+     "modeled": false,
+     "record_cpu": "$C75D",
+     "side": "top",
+     "target_room": 12,
+     "target_scene": null,
+     "threshold": 65535
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x0D][1]",
+      "fixed:$C713-$C73B",
+      "validation:natural Room 0x0D bottom exit frame 2094 and 2522",
+      "validation:missed vblank NMI frame 2108 (commit world_x 526 < 1024); NMI present at frames 1993/2293/2536 and at commit world_x 1326 (frame 2522)",
+      "discrepancy:threshold 1024 inferred from one observed skipped frame; cycle-exact vblank alignment not emulated"
+     ],
+     "index": 0,
+     "load_ticks": 13,
+     "modeled": true,
+     "record_cpu": "$C760",
+     "resume_nmi_skip_world_x_lt": 1024,
+     "side": "bottom",
+     "target_room": 14,
+     "target_scene": "room_0e",
+     "threshold": 65535
+    }
+   ],
+   "room_id": 13,
+   "scene_id": "room_13"
+  },
+  {
+   "exit_lists": [
+    {
+     "audio_pause_step": 13,
+     "evidence": [
+      "phase7:exit_lists[0x0F][0]",
+      "fixed:$C769",
+      "validation:Scenario B reference frames 2756-2771 (84EC 2757, 888D 2770, 14-frame load, first move 2771)",
+      "validation:Scenario A reference frames 3857-3872 (84EC 3858, 888D 3871, first move 3872)",
+      "validation:Scenario B resume tick frame 2771 zero APU/NMI writes at commit world_x 1253 (skip); Scenario A resume tick frame 3872 NMI present at commit world_x 2147 (no skip); threshold 2048 inferred within (1253, 2147]"
+     ],
+     "index": 0,
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C769",
+     "resume_nmi_skip_world_x_lt": 2048,
+     "side": "top",
+     "target_room": 14,
+     "target_scene": "room_0e",
+     "threshold": 65535
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x0F][1]",
+      "fixed:$C76C-$C76E",
+      "target Room 0x13 not reconstructed"
+     ],
+     "index": 0,
+     "modeled": false,
+     "record_cpu": "$C76C",
+     "side": "bottom",
+     "target_room": 19,
+     "target_scene": null,
+     "threshold": 500
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x0F][2]",
+      "fixed:$C76F-$C771",
+      "target Room 0x11 not reconstructed"
+     ],
+     "index": 1,
+     "modeled": false,
+     "record_cpu": "$C76F",
+     "side": "bottom",
+     "target_room": 17,
+     "target_scene": null,
+     "threshold": 65535
+    }
+   ],
+   "room_id": 15,
+   "scene_id": "room_15"
+  },
+  {
+   "exit_lists": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x11][0]",
+      "fixed:$C778",
+      "validation:Phase 12 probe_room15_right_exit frames 4126-4140 (13-tick load)",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "index": 0,
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C778",
+     "side": "top",
+     "target_room": 15,
+     "target_scene": "room_15",
+     "threshold": 65535
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x11][1]",
+      "fixed:$C77B",
+      "threshold 1000 selects room 0x2D",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "index": 0,
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C77B",
+     "side": "bottom",
+     "target_room": 45,
+     "target_scene": "room_2d",
+     "threshold": 1000
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x11][2]",
+      "fixed:$C77E",
+      "target Room 0x12 not reconstructed"
+     ],
+     "index": 1,
+     "modeled": false,
+     "record_cpu": "$C77E",
+     "side": "bottom",
+     "target_room": 18,
+     "target_scene": null,
+     "threshold": 65535
+    }
+   ],
+   "room_id": 17,
+   "scene_id": "room_11"
+  },
+  {
+   "exit_lists": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x2D][0]",
+      "fixed:$C853"
+     ],
+     "index": 0,
+     "load_ticks": 13,
+     "modeled": true,
+     "record_cpu": "$C853",
+     "side": "top",
+     "target_room": 17,
+     "target_scene": "room_11",
+     "threshold": 65535
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x2D][1]",
+      "fixed:$C856",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "index": 0,
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C856",
+     "side": "bottom",
+     "target_room": 46,
+     "target_scene": "room_2e",
+     "threshold": 65535
+    }
+   ],
+   "room_id": 45,
+   "scene_id": "room_2d"
+  },
+  {
+   "exit_lists": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x2E][0]",
+      "fixed:$C859",
+      "target 0x7D = mine-cart special stub (static stub $E25D) not reconstructed"
+     ],
+     "index": 0,
+     "modeled": false,
+     "record_cpu": "$C859",
+     "side": "top",
+     "target_room": 125,
+     "target_scene": null,
+     "threshold": 200
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x2E][1]",
+      "fixed:$C85C",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "index": 1,
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C85C",
+     "side": "top",
+     "target_room": 45,
+     "target_scene": "room_2d",
+     "threshold": 65535
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x2E][2]",
+      "fixed:$C85F",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "index": 0,
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C85F",
+     "side": "bottom",
+     "target_room": 47,
+     "target_scene": "room_2f",
+     "threshold": 65535
+    }
+   ],
+   "room_id": 46,
+   "scene_id": "room_2e"
+  },
+  {
+   "exit_lists": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x2F][0]",
+      "fixed:$C862",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "index": 0,
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C862",
+     "side": "top",
+     "target_room": 46,
+     "target_scene": "room_2e",
+     "threshold": 65535
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x2F][1]",
+      "fixed:$C865",
+      "self-loop default record",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "index": 0,
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C865",
+     "side": "bottom",
+     "target_room": 47,
+     "target_scene": "room_2f",
+     "threshold": 65535
+    }
+   ],
+   "room_id": 47,
+   "scene_id": "room_2f"
+  }
+ ],
+ "schema": "phase14-package-exits/1"
+}

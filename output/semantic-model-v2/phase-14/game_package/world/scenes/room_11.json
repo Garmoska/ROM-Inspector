@@ -1,0 +1,745 @@
+{
+ "background_tilemap_ref": "tilemap.room11",
+ "camera": {
+  "bounds_note": "0x11 exit-list entry adjusts world_x by start-coord delta (start_coord $8A00); 32-iteration centering yields left=world_x-128; max_left_x=1536.",
+  "follow_center_x": 128,
+  "initial_left_x": 0,
+  "max_left_x": 1536,
+  "mode": "horizontal_follow",
+  "viewport_height": 192,
+  "viewport_width": 256
+ },
+ "collision_map_ref": "tilemap.room11",
+ "exit_lists": {
+  "bottom": {
+   "evidence": [
+    "phase7:exit_lists[0x11]",
+    "fixed:$C77B-$C780"
+   ],
+   "list_pointer_cpu": "$C77B",
+   "records": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x11][1]",
+      "fixed:$C77B",
+      "threshold 1000 selects room 0x2D",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C77B",
+     "target_room": 45,
+     "target_scene": "room_2d",
+     "threshold": 1000
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x11][2]",
+      "fixed:$C77E",
+      "target Room 0x12 not reconstructed"
+     ],
+     "modeled": false,
+     "record_cpu": "$C77E",
+     "target_room": 18,
+     "target_scene": null,
+     "threshold": 65535
+    }
+   ]
+  },
+  "top": {
+   "evidence": [
+    "phase7:exit_lists[0x11]",
+    "fixed:$C778-$C77A"
+   ],
+   "list_pointer_cpu": "$C778",
+   "records": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x11][0]",
+      "fixed:$C778",
+      "validation:Phase 12 probe_room15_right_exit frames 4126-4140 (13-tick load)",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C778",
+     "target_room": 15,
+     "target_scene": "room_15",
+     "threshold": 65535
+    }
+   ]
+  }
+ },
+ "height_tiles": 24,
+ "id": "room_11",
+ "item_use_rules": [
+  {
+   "center_y": 100,
+   "clear_display_slot": true,
+   "deferred_tile_updates": [
+    {
+     "tile": 137,
+     "x": 26,
+     "y": 3
+    },
+    {
+     "tile": 136,
+     "x": 27,
+     "y": 3
+    }
+   ],
+   "evidence": [
+    "bank0:$96AA-$96E4 item-use handler 6 (axe) room 0x11 F84C(center 870,100 half 16x30): $8C30, $9754 tile updates, $0728=1, score +10",
+    "bank0:$8BC0-$8C2C dispatch SFX 12/timers",
+    "roundtrip: record 19 is picked in room 0x2E"
+   ],
+   "f2_var": "queue.f2",
+   "half_x": 16,
+   "half_y": 30,
+   "handler_cpu": "$96AA",
+   "handler_index": 6,
+   "handler_kind": "hitbox_room_action",
+   "id": "room11.record19_axe_bridge",
+   "inventory_record_var": "queue.b3",
+   "last_sfx_var": "last_sfx_id",
+   "required_record_index": 19,
+   "room_guard": 17,
+   "score_add": 10,
+   "score_digits": 4,
+   "score_var": "score",
+   "set_vars": [
+    {
+     "value": 1,
+     "var": "mine.bridge_state"
+    }
+   ],
+   "sfx_id": 12,
+   "sfx_resource": "audio.sfx_12",
+   "source_room": 17,
+   "timers_vars": [
+    "queue.timer0",
+    "queue.timer1",
+    "queue.timer2",
+    "queue.timer3"
+   ],
+   "trigger_x": 870
+  }
+ ],
+ "load": {
+  "adjust_iterations": 32,
+  "column_fine_mask": 7,
+  "evidence": [
+   "phase7:room_descriptor_inventory.json#room_headers[room_id=17]",
+   "fixed:$C500-$C712",
+   "bank0:$83F2/$845E/$84EC-$852C",
+   "phase13:0x11 load metadata"
+  ],
+  "left_boundary_fine_mask": 31,
+  "left_limit_map_col": 8,
+  "loader": "ordinary_room_change",
+  "queue_reset_a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "queue_reset_b": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ring_init": 32,
+  "room_entry_init": {
+   "decor_state_value": 250,
+   "decor_state_var": "script.decor_state_b1",
+   "popup_var": "secret.popup",
+   "scratch_vars": [
+    "scratch.0517",
+    "scratch.0518",
+    "scratch.0519",
+    "scratch.051A",
+    "scratch.051B",
+    "scratch.051C",
+    "scratch.051D",
+    "scratch.051E",
+    "scratch.051F",
+    "scratch.0520",
+    "scratch.0521",
+    "scratch.0522",
+    "scratch.0523",
+    "scratch.0524",
+    "scratch.0525",
+    "scratch.0526",
+    "scratch.0527",
+    "scratch.0528",
+    "scratch.0529",
+    "scratch.052A",
+    "scratch.052B",
+    "scratch.052C",
+    "scratch.052D",
+    "scratch.052E"
+   ],
+   "submode_var": "player.submode"
+  },
+  "script_table_end_index": 79,
+  "script_table_start_index": 71,
+  "skip_room_change_reset": false,
+  "start_coord": 35328,
+  "stream_columns": 32,
+  "t02_init_handlers": [
+   {
+    "evidence": [
+     "bank1:$9FA9[0]=$9FC3 stub"
+    ],
+    "handler_index": 0,
+    "init_kind": "noop_no_advance"
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[0]=$9FC3 stub"
+    ],
+    "handler_index": 0,
+    "init_kind": "noop_no_advance"
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[2]=$9FC3 stub"
+    ],
+    "handler_index": 2,
+    "init_kind": "noop_no_advance"
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[3]=$9FC3 stub"
+    ],
+    "handler_index": 3,
+    "init_kind": "noop_no_advance"
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[2]=$9FC3 stub"
+    ],
+    "handler_index": 2,
+    "init_kind": "noop_no_advance"
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[6]",
+     "bank1:$969A-$9734"
+    ],
+    "handler_index": 6,
+    "init_kind": "moving_meter_platform_init",
+    "table_entry_index": 4,
+    "table_resource": "table.t02_handler6_meters",
+    "table_stride": 8
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[6]",
+     "bank1:$969A-$9734"
+    ],
+    "handler_index": 6,
+    "init_kind": "moving_meter_platform_init",
+    "table_entry_index": 5,
+    "table_resource": "table.t02_handler6_meters",
+    "table_stride": 8
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[9]=$9FC3 stub"
+    ],
+    "handler_index": 9,
+    "init_kind": "noop_no_advance"
+   }
+  ],
+  "ticks": 14,
+  "width_blocks": 56
+ },
+ "name": "Room 0x11: countryside near the old wooden bridge over Silver Stream (wrench pickup, axe bridge)",
+ "out_of_scope": [
+  "0x11 save/checkpoint state outside CPU RAM is not modeled (no battery RAM).",
+  "OAM sprite cursor accounting for the new mine drawings (T13 objects, T02 handlers 5/9/10/12, meter bonus groups, control machine, bridge, bonus entity groups, ambient fill) is not modeled; oam.cursor differs are classified PRESENTATION_DIFFERENCE in differential verification.",
+  "Bonus entity groups ($B252 room 0x11, $B129 room 0x2F) and the dragon egg lair effect ($B43F room 0x2E) are declared as unmodeled_script_handler entries with static semantics; their RAM state is not mapped or compared.",
+  "Tile updates queued by $9754 (axe bridge, dynamite blast) are presentation-only nametable writes in this model; dynamic background changes are not reflected in the static tilemap resources.",
+  "Special stub 0x7D (mine cart ride) target scene is not reconstructed; the 0x2E top exit record threshold 200 is declared unmodeled."
+ ],
+ "room_id": 17,
+ "room_script_stream": {
+  "dispatch_bank": "fixed",
+  "dispatch_cpu": "$F48A",
+  "entries": [
+   {
+    "evidence": [
+     "bank1:$A949",
+     "fixed:$F482-$F4B7",
+     "bank0:$95DA-$96A7"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$95DA",
+    "handler_shim_cpu": "$95DA",
+    "id": "room11.script.00",
+    "kind": "bridge_animation",
+    "order": 0,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$95DA-$96A7: if $0728==0 no-op; else increments $0728 up to $10 and draws the opened-bridge tile chain via $D7BF (presentation); $0728 set by axe handler 6.",
+    "stream_offset": 0,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$A949",
+     "fixed:$F482-$F4B7",
+     "bank0:$87A5-$87C4"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$87A5",
+    "handler_shim_cpu": "$87A5",
+    "id": "room11.script.01",
+    "kind": "region_decor_b1",
+    "order": 1,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$87A5-$87C4 sets presentation selector $B1 = $98 when $30E<=world_x<$3AE else $C8; modeled as region_decor_b1.",
+    "stream_offset": 2,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$A949",
+     "fixed:$F482-$F4B7",
+     "fixed:$FC2B-$FC32"
+    ],
+    "handler_bank": 8,
+    "handler_cpu": "$B9FA",
+    "handler_shim_cpu": "$FC2B",
+    "id": "room11.script.02",
+    "kind": "bank8_scratch_particles",
+    "order": 2,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$FC2B -> bank 8 $B9FA: $B9BF submode update + gate; scratch 8x3 particle slots; spawn 2 RNG calls when $03C5==0 && $AA==0; $D7BF draw; F328(1) retry branch.",
+    "stream_offset": 4,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$A949",
+     "fixed:$F482-$F4B7",
+     "bank0:$A30D-$A3C5"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$A30D",
+    "handler_shim_cpu": "$A30D",
+    "id": "room11.script.03",
+    "kind": "decor_animation",
+    "order": 3,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": true,
+    "semantics": "$A30D/$A319 animated decor list ($A3C6, count $1F), state $B2 only; presentation-only.",
+    "stream_offset": 6,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$A949",
+     "fixed:$F482-$F4B7",
+     "bank0:$8966-$8A62"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$8966",
+    "handler_shim_cpu": "$8966",
+    "id": "room11.script.04",
+    "kind": "t13_slot_scan",
+    "order": 4,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick).",
+    "stream_offset": 8,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$A949",
+     "fixed:$F482-$F4B7",
+     "bank0:$B252-$B33F"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$B252",
+    "handler_shim_cpu": "$B252",
+    "id": "room11.script.05",
+    "kind": "bonus_entity_group_room11",
+    "order": 5,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$B252-$B33F six bonus entities in shared scratch ($0517-$052E 6x4 B): spawn RNG, displacement i-2, y bob, F81A overlap -> F328(5), $D7BF draw (+4 cursor).",
+    "stream_offset": 10,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$A949",
+     "fixed:$F482-$F4B7",
+     "bank14:$BEFC-$BF30"
+    ],
+    "handler_bank": 14,
+    "handler_cpu": "$BEFC",
+    "handler_shim_cpu": "$F9D6",
+    "id": "room11.script.06",
+    "kind": "ambient_bank14_effect_befc",
+    "order": 6,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "fixed $F9D6 selects bank 14 and jumps $BEFC (variant of the ambient effect that skips the $B4 negative clamp): every 4th frame $B4 update, $B5=4 in [$81,$C7], RNG OAM fill loop from cursor $15, presentation sprites.",
+    "stream_offset": 12,
+    "trigger": "every_normal_frame"
+   }
+  ],
+  "evidence": [
+   "fixed:$F482-$F4B7",
+   "bank1:$A949",
+   "phase13:evidence/room_script_handlers.json"
+  ],
+  "stream_bank": 1,
+  "stream_cpu": "$A949",
+  "stream_resource": "table.aux_script_stream_room11",
+  "terminator_hex": "0000"
+ },
+ "room_scripts": [],
+ "scene_transitions": [],
+ "script_handlers": [
+  {
+   "chain_tile": 155,
+   "draw_chain_y_offset": -8,
+   "entry_index": 71,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=17,handler=0,param=0]",
+    "fixed:$C200[71]=$08 -> $077C; fixed:$F918[7]=$80",
+    "bank1:$919E-$9220",
+    "bank1:$8AB3+param*4",
+    "fixed:$F84C-$F882",
+    "fixed:$F328-$F373"
+   ],
+   "handler_cpu": "$919E",
+   "handler_index": 0,
+   "id": "room11.h0.p0",
+   "kind": "oscillating_meter_object",
+   "meter_add": 20,
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "overlap_x_half_width": 16,
+   "overlap_x_offset": 8,
+   "overlap_y_half_height": 12,
+   "overlap_y_offset": 20,
+   "parameter": 0,
+   "pattern_table": 0,
+   "rng_trigger_max": 5,
+   "sprite_attr": 2,
+   "state_dir_var": "t02.state_04E6",
+   "state_y_var": "t02.state_04E5",
+   "table_cpu": "$8AB3",
+   "table_entry_index": 0,
+   "table_resource": "table.t02_handler0_oscillating",
+   "table_stride": 4,
+   "tile_base_high": 151,
+   "tile_base_low": 147,
+   "tile_base_switch_mask": 4,
+   "visibility_margin": 8
+  },
+  {
+   "chain_tile": 155,
+   "draw_chain_y_offset": -8,
+   "entry_index": 72,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=17,handler=0,param=1]",
+    "fixed:$C200[72]=$09 -> $077D; fixed:$F918[0]=$01",
+    "bank1:$919E-$9220",
+    "bank1:$8AB3+param*4",
+    "fixed:$F84C-$F882",
+    "fixed:$F328-$F373"
+   ],
+   "handler_cpu": "$919E",
+   "handler_index": 0,
+   "id": "room11.h0.p1",
+   "kind": "oscillating_meter_object",
+   "meter_add": 20,
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "overlap_x_half_width": 16,
+   "overlap_x_offset": 8,
+   "overlap_y_half_height": 12,
+   "overlap_y_offset": 20,
+   "parameter": 1,
+   "pattern_table": 0,
+   "rng_trigger_max": 5,
+   "sprite_attr": 2,
+   "state_dir_var": "t02.state_04E8",
+   "state_y_var": "t02.state_04E7",
+   "table_cpu": "$8AB3",
+   "table_entry_index": 1,
+   "table_resource": "table.t02_handler0_oscillating",
+   "table_stride": 4,
+   "tile_base_high": 151,
+   "tile_base_low": 147,
+   "tile_base_switch_mask": 4,
+   "visibility_margin": 8
+  },
+  {
+   "draw_y_offset": -8,
+   "entry_index": 73,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=17,handler=2,param=0]",
+    "fixed:$C200[73]=$09 -> $077D; fixed:$F918[1]=$02",
+    "bank1:$9365/$93CA",
+    "bank1:$9167-$918F"
+   ],
+   "flag_bit": 1,
+   "flag_mask": 2,
+   "flag_word_var": "script.flag_word9",
+   "handler_cpu": "$9365",
+   "handler_index": 2,
+   "id": "room11.h2.p0",
+   "kind": "overlap_toggle_object",
+   "overlap_x_extent": 12,
+   "overlap_x_offset": 8,
+   "overlap_y_extent": 10,
+   "overlap_y_offset": 16,
+   "parameter": 0,
+   "pattern_table": 0,
+   "sprite_attr": 1,
+   "table_cpu": "$8BA0",
+   "table_entry_index": 0,
+   "table_resource": "table.t02_handler2_toggle",
+   "table_stride": 3,
+   "tile_base": 207,
+   "trigger_pending_var": "pickup.pending"
+  },
+  {
+   "draw_y_offset": -8,
+   "entry_index": 74,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=17,handler=3,param=0]",
+    "fixed:$C200[74]=$09 -> $077D; fixed:$F918[2]=$04",
+    "bank1:$9365/$93CA",
+    "bank1:$9167-$918F"
+   ],
+   "flag_bit": 2,
+   "flag_mask": 4,
+   "flag_word_var": "script.flag_word9",
+   "handler_cpu": "$93CA",
+   "handler_index": 3,
+   "id": "room11.h3.p0",
+   "kind": "overlap_toggle_object",
+   "overlap_x_extent": 12,
+   "overlap_x_offset": 8,
+   "overlap_y_extent": 10,
+   "overlap_y_offset": 16,
+   "parameter": 0,
+   "pattern_table": 0,
+   "sprite_attr": 1,
+   "table_cpu": "$8C18",
+   "table_entry_index": 0,
+   "table_resource": "table.t02_handler3_toggle",
+   "table_stride": 3,
+   "tile_base": 211,
+   "trigger_pending_var": "pickup.pending"
+  },
+  {
+   "draw_y_offset": -8,
+   "entry_index": 75,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=17,handler=2,param=1]",
+    "fixed:$C200[75]=$09 -> $077D; fixed:$F918[3]=$08",
+    "bank1:$9365/$93CA",
+    "bank1:$9167-$918F"
+   ],
+   "flag_bit": 3,
+   "flag_mask": 8,
+   "flag_word_var": "script.flag_word9",
+   "handler_cpu": "$9365",
+   "handler_index": 2,
+   "id": "room11.h2.p1",
+   "kind": "overlap_toggle_object",
+   "overlap_x_extent": 12,
+   "overlap_x_offset": 8,
+   "overlap_y_extent": 10,
+   "overlap_y_offset": 16,
+   "parameter": 1,
+   "pattern_table": 0,
+   "sprite_attr": 1,
+   "table_cpu": "$8BA0",
+   "table_entry_index": 1,
+   "table_resource": "table.t02_handler2_toggle",
+   "table_stride": 3,
+   "tile_base": 207,
+   "trigger_pending_var": "pickup.pending"
+  },
+  {
+   "entry_index": 76,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=17,handler=6,param=4]",
+    "fixed:$C200[76]=$09 -> $077D; fixed:$F918[4]=$10",
+    "bank1:$9734-$985F",
+    "bank1:$969A-$9734 init",
+    "bank1:$8E94+param*8"
+   ],
+   "handler_cpu": "$9734",
+   "handler_index": 6,
+   "id": "room11.h6.p4",
+   "kind": "moving_meter_platform",
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "parameter": 4,
+   "state_dir_var": "t02.state_04EB",
+   "state_timer_var": "t02.state_04EC",
+   "state_x_hi_var": "t02.state_04EA",
+   "state_x_lo_var": "t02.state_04E9",
+   "table_cpu": "$8E94",
+   "table_entry_index": 4,
+   "table_resource": "table.t02_handler6_meters",
+   "table_stride": 8
+  },
+  {
+   "entry_index": 77,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=17,handler=6,param=5]",
+    "fixed:$C200[77]=$09 -> $077D; fixed:$F918[5]=$20",
+    "bank1:$9734-$985F",
+    "bank1:$969A-$9734 init",
+    "bank1:$8E94+param*8"
+   ],
+   "handler_cpu": "$9734",
+   "handler_index": 6,
+   "id": "room11.h6.p5",
+   "kind": "moving_meter_platform",
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "parameter": 5,
+   "state_dir_var": "t02.state_04EF",
+   "state_timer_var": "t02.state_04F0",
+   "state_x_hi_var": "t02.state_04EE",
+   "state_x_lo_var": "t02.state_04ED",
+   "table_cpu": "$8E94",
+   "table_entry_index": 5,
+   "table_resource": "table.t02_handler6_meters",
+   "table_stride": 8
+  },
+  {
+   "control_invert_var": "player.control_invert",
+   "entry_index": 78,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=17,handler=9,param=1]",
+    "fixed:$C200[78]=$09 -> $077D; fixed:$F918[6]=$40",
+    "bank1:$9ADA-$9C2A",
+    "bank1:$8E01+param*7",
+    "bank1:$9C2B-$9C42",
+    "fixed:$F84C-$F882"
+   ],
+   "fall_counter_var": "fall.counter",
+   "friendly_rooms": [
+    21,
+    22
+   ],
+   "handler_cpu": "$9ADA",
+   "handler_index": 9,
+   "hit_sfx_id": 14,
+   "hit_sfx_resource": "audio.sfx_14",
+   "id": "room11.h9.p1",
+   "kind": "wandering_hazard_object",
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "parameter": 1,
+   "state_counter_var": "t02.state_04F5",
+   "state_rnd_var": "t02.state_04F4",
+   "state_x_hi_var": "t02.state_04F2",
+   "state_x_lo_var": "t02.state_04F1",
+   "state_y_var": "t02.state_04F3",
+   "table_cpu": "$8E01",
+   "table_entry_index": 1,
+   "table_resource": "table.t02_handler9_wander",
+   "table_stride": 7,
+   "vectors_table": "table.t02_handler9_vectors"
+  }
+ ],
+ "sprite_palette_ref": "palette.room11_sprites",
+ "unmodeled_room_scripts": [],
+ "width_tiles": 224,
+ "world_objects": [
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[2]",
+    "bank0:$888D-$8965",
+    "bank0:$8966-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase13:0x11 T13 record"
+   ],
+   "id": "room11.t13_record_02",
+   "interaction": {
+    "active_var": "t13.record_02_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 4,
+   "record_index": 2,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room11_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 233,
+     "bottom_right": 234,
+     "top_left": 231,
+     "top_right": 232
+    }
+   },
+   "screen_y": 120,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$AA05",
+   "world_x": 1382
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[5]",
+    "bank0:$888D-$8965",
+    "bank0:$8966-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase13:0x11 T13 record"
+   ],
+   "id": "room11.t13_record_05",
+   "interaction": {
+    "active_var": "t13.record_05_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 5,
+   "record_index": 5,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room11_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 237,
+     "bottom_right": 238,
+     "top_left": 235,
+     "top_right": 236
+    }
+   },
+   "screen_y": 126,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8A7D",
+   "world_x": 620
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+  "consumption_model": "All item uses share the $8BC0 dispatch: timers $95-$98=1 and f2=1 cause $8AA4 to shift the inventory queue right and drop slot 3 (the used item) after 24 frames; handlers additionally call $8C30 to clear the temporary thrown-item display slot. This is independent of the handler and applies to handler 0 (no-op) too.",
+  "decoded_handlers": {
+    "0": {
+      "kind": "noop_rts",
+      "records_using_handler": [
+        0,
+        1,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        31,
+        37,
+        43,
+        44,
+        48,
+        49,
+        54,
+        55
+      ],
+      "summary": "$8C2F RTS; no action (T13 records 43,44,48,49,54,55)."
+    },
+    "1": {
+      "kind": "door_key",
+      "records_using_handler": [
+        9,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        62
+      ],
+      "summary": "Door-key handler $8C80; room-script scripted transitions by record special flag byte (decoded in earlier phases for record 9); not expanded in Phase 13."
+    },
+    "13": {
+      "center_y": 144,
+      "half_x": 24,
+      "half_y": 10,
+      "kind": "hitbox_room_state_action",
+      "records_using_handler": [
+        39
+      ],
+      "room_id": 35,
+      "score_add": 10,
+      "set_vars": {
+        "$073C": 1
+      },
+      "summary": "$95B1-$95D9: requires room 0x23; $F84C(center_x=$03E8=1000, center_y=$90=144, half 24x10); $8C30; sets $073C=1; score +10.",
+      "trigger_x": 1000
+    },
+    "14": {
+      "kind": "hitbox_room_effect",
+      "records_using_handler": [
+        3
+      ],
+      "room_id": 5,
+      "summary": "$913F medicine bottle use (room 0x05); not expanded."
+    },
+    "18": {
+      "center_y": 176,
+      "half_x": 20,
+      "half_y": 10,
+      "kind": "hitbox_room_state_action",
+      "records_using_handler": [
+        45
+      ],
+      "room_id": 22,
+      "score_add": 10,
+      "set_vars": {
+        "$F8": 1
+      },
+      "summary": "$94FD-$952D: pickaxe requires room 0x16; $F84C(center_x=$0610=1552, center_y=$B0=176, half 20x10); $8C30; $F8=1; queues $9754 tile update (tile $3C, X=$30, Y=5); score +10. Pickaxe record 45 is placed in room 0x12.",
+      "trigger_x": 1552
+    },
+    "2": {
+      "kind": "npc_gift_animation",
+      "records_using_handler": [
+        4,
+        5,
+        6
+      ],
+      "summary": "Room 0x05 hitbox trigger x=$024E(590) center_y=$70(112) half 16x10; queues item-give animation; score/dialogue side effects (medicine quest, later phase). Not in mine rooms."
+    },
+    "23": {
+      "kind": "hitbox_room_effect",
+      "records_using_handler": [
+        57
+      ],
+      "room_id": 24,
+      "summary": "$ABC6-$AC18: shamrock requires room 0x18; $F84C(center_x=$05AA=1450, center_y=$50=80, half 45x40); seeds T13 slot animation fields $C0/$BF/$C3/$C4/$C5/$C6; score +10; SFX 6. Broken-bridge grasslands (later phase)."
+    },
+    "24": {
+      "kind": "hitbox_room_effect",
+      "records_using_handler": [
+        58
+      ],
+      "room_id": 6,
+      "summary": "$9C49-$9C91+: cymbals play SFX 0 then SFX 8 unconditionally; if room==0x06 and $0731==0: $0731=1, call $F01C(A=$0C) song/effect request, score +10, finds T13 slot with record $27=39 (Persian rug), sets its Y byte to $7F and compact $0693=$7F, state request $D0C8(0x11), INC $A9. Cymbals record 58 is placed in room 0x2D (not room 0x06); resolving the guide conflict requires runtime observation."
+    },
+    "25": {
+      "center_y": 72,
+      "half_x": 20,
+      "half_y": 32,
+      "kind": "hitbox_room_state_action",
+      "records_using_handler": [
+        61
+      ],
+      "room_id": 47,
+      "score_add": 10,
+      "set_vars": {
+        "$0732": 1
+      },
+      "summary": "$9CF2-$9D1A: dynamite requires room 0x2F; $F84C(center_x=$05DC=1500, center_y=$48=72, half 20x32); $8C30; sets $0732=1 ($9D1B blast sequence); score +10. Dynamite record 61 is placed in room 0x1C.",
+      "trigger_x": 1500
+    },
+    "3": {
+      "kind": "room_table_item_handler",
+      "records_using_handler": [
+        10,
+        11,
+        12,
+        34,
+        59
+      ],
+      "summary": "Generic elevator-key handler $9FF0: reads T13 record byte9 = special flag index X in ($05CD+5r+9); indexes lift table entry X ($9DA6+6X); requires current room == entry.room; $F81A(x=entry.world_x, y=$03C7 lift pos, half 9 extent 26) hit -> $8C30 clear display slot, $0733+X=1 (lift enabled), score +10. No extra SFX (dispatch SFX 12)."
+    },
+    "31": {
+      "center_y": 160,
+      "half_x": 24,
+      "half_y": 10,
+      "kind": "hitbox_room_multi_flag_action",
+      "records_using_handler": [
+        2
+      ],
+      "room_id": 45,
+      "score_add": 10,
+      "set_vars": {
+        "$0738": 1,
+        "$0739": 1,
+        "$073A": 1,
+        "$073B": 1
+      },
+      "summary": "$BACC-$BAFB (Aladdin elevator controller): LDA $93; CMP #$2D; BNE RTS (room restriction). Sets $20/$21=$03F9 (trigger_x 1017); A=$A0 (center_y 160), Y=$0A (half_h 10), X=$18 (half_w 24); JSR $F84C; BCC RTS. On overlap: JSR $8C30 (clears the thrown-item display slot + compact record byte3), sets $0738,$0739,$073A,$073B all to 1, JSR $D3F4 with A=1,Y=2 (score +10). No extra SFX (dispatch SFX 12); item consumed by the dispatch timers ($95-$98=1) queue-shift.",
+      "trigger_x": 1017
+    },
+    "6": {
+      "center_y": 100,
+      "half_x": 16,
+      "half_y": 30,
+      "kind": "hitbox_room_state_action",
+      "records_using_handler": [
+        19
+      ],
+      "room_id": 17,
+      "score_add": 10,
+      "set_vars": {
+        "$0728": 1
+      },
+      "summary": "$96AA-$96E4: requires room 0x11; $F84C(center_x=$0366=870, center_y=$64=100, half 16x30); $8C30 clear display slot; queues two deferred tile updates $9754 (tile $89 column 0x1A, tile $88 column 0x1B) for the wooden bridge (presentation); sets $0728=1 (bridge animation state); score +10. Axe record 19 is placed in room 0x2E.",
+      "trigger_x": 870
+    },
+    "8": {
+      "kind": "hitbox_room_effect",
+      "records_using_handler": [
+        30
+      ],
+      "room_id": 24,
+      "summary": "$9B31-$9B84: requires room 0x18; primary $F84C(center_x=$0326=806, center_y=$50=80, half 16x10), else $F81A(trigger_x=$03A4=932, trigger_y=$50=80); sets $C1=01/FF direction, $C0=$0721, $BF=$48 timer, $C3/$C4=$9B/$9B, $C5/$C6=record pointer; score +10; SFX 6. Broken-bridge salt interaction (later phase)."
+    }
+  },
+  "evidence": [
+    "bank0:$8BC0-$8C3D",
+    "bank0:$8C30-$8C3C",
+    "bank0:$8AA4-$8AE4",
+    "fixed:$F8B5-$F8E5",
+    "fixed:$D3F4-$D413"
+  ],
+  "jump_table_bank": 0,
+  "jump_table_cpu": "$8C3D",
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase13-item-use-handlers/1",
+  "table": [
+    {
+      "handler_cpu": "$8C2F",
+      "index": 0
+    },
+    {
+      "handler_cpu": "$8C80",
+      "index": 1
+    },
+    {
+      "handler_cpu": "$8CF2",
+      "index": 2
+    },
+    {
+      "handler_cpu": "$9FF0",
+      "index": 3
+    },
+    {
+      "handler_cpu": "$A1FC",
+      "index": 4
+    },
+    {
+      "handler_cpu": "$8DD2",
+      "index": 5
+    },
+    {
+      "handler_cpu": "$96AA",
+      "index": 6
+    },
+    {
+      "handler_cpu": "$9080",
+      "index": 7
+    },
+    {
+      "handler_cpu": "$9B31",
+      "index": 8
+    },
+    {
+      "handler_cpu": "$A774",
+      "index": 9
+    },
+    {
+      "handler_cpu": "$90BF",
+      "index": 10
+    },
+    {
+      "handler_cpu": "$90F0",
+      "index": 11
+    },
+    {
+      "handler_cpu": "$94BE",
+      "index": 12
+    },
+    {
+      "handler_cpu": "$95B1",
+      "index": 13
+    },
+    {
+      "handler_cpu": "$913F",
+      "index": 14
+    },
+    {
+      "handler_cpu": "$8E44",
+      "index": 15
+    },
+    {
+      "handler_cpu": "$9011",
+      "index": 16
+    },
+    {
+      "handler_cpu": "$904D",
+      "index": 17
+    },
+    {
+      "handler_cpu": "$94FD",
+      "index": 18
+    },
+    {
+      "handler_cpu": "$918F",
+      "index": 19
+    },
+    {
+      "handler_cpu": "$93DD",
+      "index": 20
+    },
+    {
+      "handler_cpu": "$921E",
+      "index": 21
+    },
+    {
+      "handler_cpu": "$AAA3",
+      "index": 22
+    },
+    {
+      "handler_cpu": "$ABC6",
+      "index": 23
+    },
+    {
+      "handler_cpu": "$9C49",
+      "index": 24
+    },
+    {
+      "handler_cpu": "$9CF2",
+      "index": 25
+    },
+    {
+      "handler_cpu": "$AC8F",
+      "index": 26
+    },
+    {
+      "handler_cpu": "$AF64",
+      "index": 27
+    },
+    {
+      "handler_cpu": "$AD4F",
+      "index": 28
+    },
+    {
+      "handler_cpu": "$AFF2",
+      "index": 29
+    },
+    {
+      "handler_cpu": "$B064",
+      "index": 30
+    },
+    {
+      "handler_cpu": "$BACC",
+      "index": 31
+    },
+    {
+      "handler_cpu": "$B84C",
+      "index": 32
+    },
+    {
+      "handler_cpu": "$A9EF",
+      "index": 33
+    },
+    {
+      "handler_cpu": "$85D4",
+      "index": 34
+    },
+    {
+      "handler_cpu": "$A922",
+      "index": 35
+    },
+    {
+      "handler_cpu": "$85A5",
+      "index": 36
+    },
+    {
+      "handler_cpu": "$A023",
+      "index": 37
+    },
+    {
+      "handler_cpu": "$B109",
+      "index": 38
+    },
+    {
+      "handler_cpu": "$AA1E",
+      "index": 39
+    }
+  ]
+}

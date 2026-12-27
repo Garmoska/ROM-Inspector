@@ -1,0 +1,29 @@
+{
+  "channel_slot_cpu": "$03A3",
+  "channel_slot_offset": 12,
+  "confidence": "STATIC (request descriptor); waveform HYPOTHESIS/unexercised in Phase 4",
+  "evidence_refs": [
+    "phase4:SFX trigger API $F98D",
+    "fixed:$F9AE",
+    "bank8:$9C32",
+    "fixed:$FF00"
+  ],
+  "format": "sfx_request_descriptor",
+  "instrument_row_hex": "01a03000000a0200",
+  "instrument_row_index": 72,
+  "note_duration_pair_hex": "372f",
+  "original_sfx_id": 9,
+  "reproduction": {
+    "approximation": "optional short synthesized cue in presentation adapter, clearly labelled approximate",
+    "exact_event": "sound event id 9 at frames where gameplay logic calls $F98D(9)",
+    "kind": "event_exact_waveform_not_reconstructed"
+  },
+  "request_api_cpu": "$F98D",
+  "sound_id": "sfx.9",
+  "source": {
+    "instrument_table_cpu": "$9C32+$48 (bank 8)",
+    "note_duration_table_cpu": "$FF12-$FF13 (fixed bank)",
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "sfx_request_table_cpu": "$F9AE[9]=0C"
+  }
+}

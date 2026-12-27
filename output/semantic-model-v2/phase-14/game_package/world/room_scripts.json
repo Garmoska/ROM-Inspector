@@ -1,0 +1,1749 @@
+{
+ "schema": "phase14-package-room-scripts/1",
+ "streams": {
+  "room_0": {
+   "entries": [
+    {
+     "evidence": [
+      "bank1:$9FDC",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0 initial BDE3 $074B=1 no-op"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$BDE3",
+     "handler_shim_cpu": "$BDE3",
+     "id": "room_0.script.00",
+     "kind": "room_ready_banner",
+     "order": 0,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": true,
+     "semantics": "$BDE3 checks $074B room_ready; when not ready draws the banner/text and runs counters via jump table; when ready (v0.11 scenarios) it immediately returns to $F4AF. Presentation-only.",
+     "stream_offset": 0,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$9FDC",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0 initial BDE3 $074B=1 no-op"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_0.script.01",
+     "kind": "meter_bonus_object",
+     "order": 1,
+     "parameter_bytes_hex": "980158",
+     "parameters": {
+      "screen_y": 88,
+      "world_x": 408
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 2,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$9FDC",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0 initial BDE3 $074B=1 no-op"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_0.script.02",
+     "kind": "meter_bonus_object",
+     "order": 2,
+     "parameter_bytes_hex": "b80158",
+     "parameters": {
+      "screen_y": 88,
+      "world_x": 440
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 7,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$9FDC",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0 initial BDE3 $074B=1 no-op"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$B88B",
+     "handler_shim_cpu": "$B88B",
+     "id": "room_0.script.03",
+     "kind": "ambient_b8c5",
+     "order": 3,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$B88B B8C5 ambient state machine executed at this stream position (every normal frame); drawing presentation-only.",
+     "stream_offset": 12,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$9FDC",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0 initial BDE3 $074B=1 no-op"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$8966",
+     "handler_shim_cpu": "$8966",
+     "id": "room_0.script.04",
+     "kind": "t13_slot_scan",
+     "order": 4,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick override).",
+     "stream_offset": 14,
+     "trigger": "every_normal_frame"
+    }
+   ],
+   "entry_count": 5,
+   "room_id": 0,
+   "scene_id": "room_0"
+  },
+  "room_0e": {
+   "entries": [
+    {
+     "evidence": [
+      "bank1:$A790",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:natural frames 1586-2900"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_14.script.00",
+     "kind": "meter_bonus_object",
+     "order": 0,
+     "parameter_bytes_hex": "e60178",
+     "parameters": {
+      "screen_y": 120,
+      "world_x": 486
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 0,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A790",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:natural frames 1586-2900"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_14.script.01",
+     "kind": "meter_bonus_object",
+     "order": 1,
+     "parameter_bytes_hex": "b20358",
+     "parameters": {
+      "screen_y": 88,
+      "world_x": 946
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 5,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A790",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:natural frames 1586-2900"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_14.script.02",
+     "kind": "meter_bonus_object",
+     "order": 2,
+     "parameter_bytes_hex": "c60418",
+     "parameters": {
+      "screen_y": 24,
+      "world_x": 1222
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 10,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A790",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:natural frames 1586-2900"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_14.script.03",
+     "kind": "meter_bonus_object",
+     "order": 3,
+     "parameter_bytes_hex": "e60738",
+     "parameters": {
+      "screen_y": 56,
+      "world_x": 2022
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 15,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A790",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:natural frames 1586-2900"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$B88B",
+     "handler_shim_cpu": "$B88B",
+     "id": "room_14.script.04",
+     "kind": "ambient_b8c5",
+     "order": 4,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$B88B B8C5 ambient state machine executed at this stream position (every normal frame); drawing presentation-only.",
+     "stream_offset": 20,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A790",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:natural frames 1586-2900"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$9390",
+     "handler_shim_cpu": "$9390",
+     "id": "room_14.script.05",
+     "kind": "ambient_overlap_cooldown",
+     "order": 5,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$9390 checks player state $10, ambient lock/cooldown/queue B3/room/effect<8 and F84C box center (ambient.x+8, ambient.y) half 10x30; on overlap sets cooldown=$1C and calls $F98D(A=6).",
+     "stream_offset": 22,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A790",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:natural frames 1586-2900"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$AE0B",
+     "handler_shim_cpu": "$AE0B",
+     "id": "room_14.script.06",
+     "kind": "region_meter_effect",
+     "order": 6,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$AE0B fixed region centre (1300,176) half 40x40 via F84C; dx=1300-world_x; for dx<3 calls $F328(+$60) (sets mode=1 in observed natural trigger); drawing and unreached score/prize branch ($C3/$C4==$A7AD) not modeled.",
+     "stream_offset": 24,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A790",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:natural frames 1586-2900"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$8966",
+     "handler_shim_cpu": "$8966",
+     "id": "room_14.script.07",
+     "kind": "t13_slot_scan",
+     "order": 7,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick override).",
+     "stream_offset": 26,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A790",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:natural frames 1586-2900"
+     ],
+     "handler_bank": 8,
+     "handler_cpu": "$B8A3",
+     "handler_shim_cpu": "$F4B8",
+     "id": "room_14.script.08",
+     "kind": "oam_priority_pass",
+     "order": 8,
+     "parameter_bytes_hex": "d0",
+     "parameters": {
+      "priority_threshold": 208
+     },
+     "presentation_only": true,
+     "semantics": "$F4B8 shim reads one priority threshold byte into $34, selects bank 8, runs $B8A3 loop setting OAM attribute bit 5 when bucket threshold < param; presentation-only, verified no mapped state or sound request.",
+     "stream_offset": 28,
+     "trigger": "every_normal_frame"
+    }
+   ],
+   "entry_count": 9,
+   "room_id": 14,
+   "scene_id": "room_0e"
+  },
+  "room_11": {
+   "entries": [
+    {
+     "evidence": [
+      "bank1:$A949",
+      "fixed:$F482-$F4B7",
+      "bank0:$95DA-$96A7"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$95DA",
+     "handler_shim_cpu": "$95DA",
+     "id": "room11.script.00",
+     "kind": "bridge_animation",
+     "order": 0,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$95DA-$96A7: if $0728==0 no-op; else increments $0728 up to $10 and draws the opened-bridge tile chain via $D7BF (presentation); $0728 set by axe handler 6.",
+     "stream_offset": 0,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A949",
+      "fixed:$F482-$F4B7",
+      "bank0:$87A5-$87C4"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87A5",
+     "handler_shim_cpu": "$87A5",
+     "id": "room11.script.01",
+     "kind": "region_decor_b1",
+     "order": 1,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$87A5-$87C4 sets presentation selector $B1 = $98 when $30E<=world_x<$3AE else $C8; modeled as region_decor_b1.",
+     "stream_offset": 2,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A949",
+      "fixed:$F482-$F4B7",
+      "fixed:$FC2B-$FC32"
+     ],
+     "handler_bank": 8,
+     "handler_cpu": "$B9FA",
+     "handler_shim_cpu": "$FC2B",
+     "id": "room11.script.02",
+     "kind": "bank8_scratch_particles",
+     "order": 2,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$FC2B -> bank 8 $B9FA: $B9BF submode update + gate; scratch 8x3 particle slots; spawn 2 RNG calls when $03C5==0 && $AA==0; $D7BF draw; F328(1) retry branch.",
+     "stream_offset": 4,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A949",
+      "fixed:$F482-$F4B7",
+      "bank0:$A30D-$A3C5"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$A30D",
+     "handler_shim_cpu": "$A30D",
+     "id": "room11.script.03",
+     "kind": "decor_animation",
+     "order": 3,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": true,
+     "semantics": "$A30D/$A319 animated decor list ($A3C6, count $1F), state $B2 only; presentation-only.",
+     "stream_offset": 6,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A949",
+      "fixed:$F482-$F4B7",
+      "bank0:$8966-$8A62"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$8966",
+     "handler_shim_cpu": "$8966",
+     "id": "room11.script.04",
+     "kind": "t13_slot_scan",
+     "order": 4,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick).",
+     "stream_offset": 8,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A949",
+      "fixed:$F482-$F4B7",
+      "bank0:$B252-$B33F"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$B252",
+     "handler_shim_cpu": "$B252",
+     "id": "room11.script.05",
+     "kind": "bonus_entity_group_room11",
+     "order": 5,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$B252-$B33F six bonus entities in shared scratch ($0517-$052E 6x4 B): spawn RNG, displacement i-2, y bob, F81A overlap -> F328(5), $D7BF draw (+4 cursor).",
+     "stream_offset": 10,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A949",
+      "fixed:$F482-$F4B7",
+      "bank14:$BEFC-$BF30"
+     ],
+     "handler_bank": 14,
+     "handler_cpu": "$BEFC",
+     "handler_shim_cpu": "$F9D6",
+     "id": "room11.script.06",
+     "kind": "ambient_bank14_effect_befc",
+     "order": 6,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "fixed $F9D6 selects bank 14 and jumps $BEFC (variant of the ambient effect that skips the $B4 negative clamp): every 4th frame $B4 update, $B5=4 in [$81,$C7], RNG OAM fill loop from cursor $15, presentation sprites.",
+     "stream_offset": 12,
+     "trigger": "every_normal_frame"
+    }
+   ],
+   "entry_count": 7,
+   "room_id": 17,
+   "scene_id": "room_11"
+  },
+  "room_13": {
+   "entries": [
+    {
+     "evidence": [
+      "bank1:$A75B",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0x0D natural probe frames 2280-2450"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_13.script.00",
+     "kind": "meter_bonus_object",
+     "order": 0,
+     "parameter_bytes_hex": "320158",
+     "parameters": {
+      "screen_y": 88,
+      "world_x": 306
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 0,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A75B",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0x0D natural probe frames 2280-2450"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_13.script.01",
+     "kind": "meter_bonus_object",
+     "order": 1,
+     "parameter_bytes_hex": "920358",
+     "parameters": {
+      "screen_y": 88,
+      "world_x": 914
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 5,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A75B",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0x0D natural probe frames 2280-2450"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_13.script.02",
+     "kind": "meter_bonus_object",
+     "order": 2,
+     "parameter_bytes_hex": "460658",
+     "parameters": {
+      "screen_y": 88,
+      "world_x": 1606
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 10,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A75B",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0x0D natural probe frames 2280-2450"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room_13.script.03",
+     "kind": "meter_bonus_object",
+     "order": 3,
+     "parameter_bytes_hex": "e60658",
+     "parameters": {
+      "screen_y": 88,
+      "world_x": 1766
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 15,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A75B",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0x0D natural probe frames 2280-2450"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$B88B",
+     "handler_shim_cpu": "$B88B",
+     "id": "room_13.script.04",
+     "kind": "ambient_b8c5",
+     "order": 4,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$B88B B8C5 ambient state machine executed at this stream position (every normal frame); drawing presentation-only.",
+     "stream_offset": 20,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A75B",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0x0D natural probe frames 2280-2450"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$9390",
+     "handler_shim_cpu": "$9390",
+     "id": "room_13.script.05",
+     "kind": "ambient_overlap_cooldown",
+     "order": 5,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$9390 checks player state $10, ambient lock/cooldown/queue B3/room/effect<8 and F84C box center (ambient.x+8, ambient.y) half 10x30; on overlap sets cooldown=$1C and calls $F98D(A=6).",
+     "stream_offset": 22,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A75B",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0x0D natural probe frames 2280-2450"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$8966",
+     "handler_shim_cpu": "$8966",
+     "id": "room_13.script.06",
+     "kind": "t13_slot_scan",
+     "order": 6,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick override).",
+     "stream_offset": 24,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A75B",
+      "fixed:$F482-$F4B7",
+      "phase11:room_scripts metadata",
+      "validation:Room 0x0D natural probe frames 2280-2450"
+     ],
+     "handler_bank": 8,
+     "handler_cpu": "$B8A3",
+     "handler_shim_cpu": "$F4B8",
+     "id": "room_13.script.07",
+     "kind": "oam_priority_pass",
+     "order": 7,
+     "parameter_bytes_hex": "d0",
+     "parameters": {
+      "priority_threshold": 208
+     },
+     "presentation_only": true,
+     "semantics": "$F4B8 shim reads one priority threshold byte into $34, selects bank 8, runs $B8A3 loop setting OAM attribute bit 5 when bucket threshold < param; presentation-only, verified no mapped state or sound request.",
+     "stream_offset": 26,
+     "trigger": "every_normal_frame"
+    }
+   ],
+   "entry_count": 8,
+   "room_id": 13,
+   "scene_id": "room_13"
+  },
+  "room_15": {
+   "entries": [
+    {
+     "evidence": [
+      "bank1:$A8A4",
+      "fixed:$F482-$F4B7",
+      "bank0:$8966"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$8966",
+     "handler_shim_cpu": "$8966",
+     "id": "room15.script.00",
+     "kind": "t13_slot_scan",
+     "order": 0,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick).",
+     "stream_offset": 0,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A8A4",
+      "fixed:$F482-$F4B7",
+      "bank0:$B8A3"
+     ],
+     "handler_bank": 8,
+     "handler_cpu": "$B8A3",
+     "handler_shim_cpu": "$F4B8",
+     "id": "room15.script.01",
+     "kind": "oam_priority_pass",
+     "order": 1,
+     "parameter_bytes_hex": "d6",
+     "parameters": {
+      "priority_threshold": 214
+     },
+     "presentation_only": true,
+     "semantics": "$F4B8 shim reads one priority threshold byte ($D6) into $34, selects bank 8, runs $B8A3 OAM attribute bit-5 pass; presentation-only.",
+     "stream_offset": 2,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A8A4",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room15.script.02",
+     "kind": "meter_bonus_object",
+     "order": 2,
+     "parameter_bytes_hex": "e60318",
+     "parameters": {
+      "screen_y": 24,
+      "world_x": 998
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 5,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A8A4",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room15.script.03",
+     "kind": "meter_bonus_object",
+     "order": 3,
+     "parameter_bytes_hex": "320458",
+     "parameters": {
+      "screen_y": 88,
+      "world_x": 1074
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 10,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A8A4",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room15.script.04",
+     "kind": "meter_bonus_object",
+     "order": 4,
+     "parameter_bytes_hex": "860718",
+     "parameters": {
+      "screen_y": 24,
+      "world_x": 1926
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 15,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A8A4",
+      "fixed:$F482-$F4B7",
+      "bank0:$9DDC"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$9DDC",
+     "handler_shim_cpu": "$9DDC",
+     "id": "room15.script.05",
+     "kind": "vertical_lift_object",
+     "order": 5,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "render_config": {
+      "chain_attr_override": 34,
+      "sprite_attr": 2,
+      "state_y_var": "script.lift.pos_y",
+      "table_resource": "table.script_lift_rooms",
+      "table_stride": 6,
+      "tiles": {
+       "chain": 200,
+       "left_bottom": 204,
+       "left_top": 201,
+       "mid_bottom": 205,
+       "mid_top": 202,
+       "right_bottom": 206,
+       "right_top": 203
+      }
+     },
+     "semantics": "$9DDC-$9FED room table ($9DA6 stride 6) vertical lift object at world_x 1044, y 55..175: overlap F81A(x,state_y,9,26), proximity/armed/ride state machine, SFX 14/18, player anim 0x12 ride, player.screen_y=state_y+2 while anim_state==0x12, b5=5/6/0, D7BF tile C8-CE drawing.",
+     "stream_offset": 20,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A8A4",
+      "fixed:$F482-$F4B7",
+      "bank0:$BEE1"
+     ],
+     "handler_bank": 14,
+     "handler_cpu": "$BEE1",
+     "handler_shim_cpu": "$F9DE",
+     "id": "room15.script.06",
+     "kind": "ambient_bank14_effect",
+     "order": 6,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "fixed $F9DE selects bank 14 and jumps $BEE1: skipped when room==15 and camera high byte ($9D) < 8; otherwise $B4 update, $B5=4 in [$81,$C7], RNG OAM fill loop from cursor $15 (count (256-$15)/4), VRAM queue tile animation, OAM snow sprites.",
+     "stream_offset": 22,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A8A4",
+      "fixed:$F482-$F4B7",
+      "bank0:$99FD"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$99FD",
+     "handler_shim_cpu": "$99FD",
+     "id": "room15.script.07",
+     "kind": "secret_trigger_99fd",
+     "order": 7,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$99FD-$9A7A: returns when world_x>=768; when $0724==0 and player.anim_state==$10 and queue B3 != $24 tests (buggy A=queue.b3) F84C box center (464, queue.b3) half (20,10); on hit requests anim state $11 and increments anim_index. Tile drawing via $D63E is presentation.",
+     "stream_offset": 24,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$A8A4",
+      "fixed:$F482-$F4B7",
+      "bank0:$B036"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$B036",
+     "handler_shim_cpu": "$B036",
+     "id": "room15.script.08",
+     "kind": "region_damage_effect",
+     "order": 8,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$B036-$B061: F84C box center (1440,192) half (127,8); on overlap sets player.screen_y=$BA, meter +$60 via $F328, and requests anim state 6 when anim_desired not in {6,7}.",
+     "stream_offset": 26,
+     "trigger": "every_normal_frame"
+    }
+   ],
+   "entry_count": 9,
+   "room_id": 15,
+   "scene_id": "room_15"
+  },
+  "room_2d": {
+   "entries": [
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$BAFC-$BB79"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$BAFC",
+     "handler_shim_cpu": "$BAFC",
+     "id": "room2d.script.00",
+     "kind": "control_machine_draw",
+     "order": 0,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$BAFC-$BB79 control-machine draw: reads $0738; 2<=world_x_hi<5 draws 4 columns x $D7BF tile $92/$91, cursor +4 per drawn sprite.",
+     "stream_offset": 0,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$8966-$8A62"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$8966",
+     "handler_shim_cpu": "$8966",
+     "id": "room2d.script.01",
+     "kind": "t13_slot_scan",
+     "order": 1,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick).",
+     "stream_offset": 2,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "fixed:$F4DB-$F4DE"
+     ],
+     "handler_bank": 8,
+     "handler_cpu": "$B8D3",
+     "handler_shim_cpu": "$F4DB",
+     "id": "room2d.script.02",
+     "kind": "oam_priority_pass_alt",
+     "order": 2,
+     "parameter_bytes_hex": "73",
+     "parameters": {
+      "priority_threshold": 115
+     },
+     "presentation_only": true,
+     "semantics": "$F4DB shim reads one byte and jumps to bank 8 $B8D3 (OAM priority pass variant); presentation-only.",
+     "stream_offset": 4,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2d.script.03",
+     "kind": "meter_bonus_object",
+     "order": 3,
+     "parameter_bytes_hex": "ec0347",
+     "parameters": {
+      "screen_y": 71,
+      "world_x": 1004
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 7,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2d.script.04",
+     "kind": "meter_bonus_object",
+     "order": 4,
+     "parameter_bytes_hex": "0c0347",
+     "parameters": {
+      "screen_y": 71,
+      "world_x": 780
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 12,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2d.script.05",
+     "kind": "meter_bonus_object",
+     "order": 5,
+     "parameter_bytes_hex": "cc0237",
+     "parameters": {
+      "screen_y": 55,
+      "world_x": 716
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 17,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2d.script.06",
+     "kind": "meter_bonus_object",
+     "order": 6,
+     "parameter_bytes_hex": "8c0227",
+     "parameters": {
+      "screen_y": 39,
+      "world_x": 652
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 22,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2d.script.07",
+     "kind": "meter_bonus_object",
+     "order": 7,
+     "parameter_bytes_hex": "4c0217",
+     "parameters": {
+      "screen_y": 23,
+      "world_x": 588
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 27,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2d.script.08",
+     "kind": "meter_bonus_object",
+     "order": 8,
+     "parameter_bytes_hex": "6c0117",
+     "parameters": {
+      "screen_y": 23,
+      "world_x": 364
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 32,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2d.script.09",
+     "kind": "meter_bonus_object",
+     "order": 9,
+     "parameter_bytes_hex": "ec0017",
+     "parameters": {
+      "screen_y": 23,
+      "world_x": 236
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 37,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2d.script.10",
+     "kind": "meter_bonus_object",
+     "order": 10,
+     "parameter_bytes_hex": "4c0177",
+     "parameters": {
+      "screen_y": 119,
+      "world_x": 332
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 42,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$9DDC-$9FED"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$9DDC",
+     "handler_shim_cpu": "$9DDC",
+     "id": "room2d.script.11",
+     "kind": "vertical_lift_object",
+     "order": 11,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "render_config": {
+      "chain_attr_override": 34,
+      "sprite_attr": 2,
+      "state_y_var": "script.lift.pos_y",
+      "table_resource": "table.script_lift_rooms",
+      "table_stride": 6,
+      "tiles": {
+       "chain": 200,
+       "left_bottom": 204,
+       "left_top": 201,
+       "mid_bottom": 205,
+       "mid_top": 202,
+       "right_bottom": 206,
+       "right_top": 203
+      }
+     },
+     "semantics": "$9DDC-$9FED room table ($9DA6 stride 6) vertical lift object; overlap F81A(x,state_y,9,26), proximity/armed/ride state machine, SFX 14/18, player anim 0x12 ride, flag-gated by $0733+entry index (the four mine lifts use $0738-$073B).",
+     "stream_offset": 47,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "bank0:$87C7-$87E3"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87C7",
+     "handler_shim_cpu": "$87C7",
+     "id": "room2d.script.12",
+     "kind": "region_decor_b1",
+     "order": 12,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$87C7-$87E3 sets presentation selector $B1 by world_x thresholds ($490 -> $04, $430 -> $4E, else $C8); modeled as region_decor_b1.",
+     "stream_offset": 49,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B62D",
+      "fixed:$F482-$F4B7",
+      "fixed:$FC2B-$FC32"
+     ],
+     "handler_bank": 8,
+     "handler_cpu": "$B9FA",
+     "handler_shim_cpu": "$FC2B",
+     "id": "room2d.script.13",
+     "kind": "bank8_scratch_particles",
+     "order": 13,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$FC2B -> bank 8 $B9FA: $B9BF submode update + gate; scratch 8x3 particle slots; spawn 2 RNG calls when $03C5==0 && $AA==0; $D7BF draw; F328(1) retry branch.",
+     "stream_offset": 51,
+     "trigger": "every_normal_frame"
+    }
+   ],
+   "entry_count": 14,
+   "room_id": 45,
+   "scene_id": "room_2d"
+  },
+  "room_2e": {
+   "entries": [
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$99A2-$99F7"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$99A2",
+     "handler_shim_cpu": "$99A2",
+     "id": "room2e.script.00",
+     "kind": "mine_cart_trigger",
+     "order": 0,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$99A2-$99F7: when anim_state != $1D draws the cart object and at world_x<0x87 (hi byte 0) requests anim state $1D, sets $BF=$68/$C0=$31; while anim_state==$1D decrements $BF and moves the player (screen_y=1 at release counter<4, else world_x=$BF, screen_y=$C0) until the top exit record $C859 (threshold 200) routes to special stub 0x7D.",
+     "stream_offset": 0,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$8966-$8A62"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$8966",
+     "handler_shim_cpu": "$8966",
+     "id": "room2e.script.01",
+     "kind": "t13_slot_scan",
+     "order": 1,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick).",
+     "stream_offset": 2,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "fixed:$F4DB-$F4DE"
+     ],
+     "handler_bank": 8,
+     "handler_cpu": "$B8D3",
+     "handler_shim_cpu": "$F4DB",
+     "id": "room2e.script.02",
+     "kind": "oam_priority_pass_alt",
+     "order": 2,
+     "parameter_bytes_hex": "73",
+     "parameters": {
+      "priority_threshold": 115
+     },
+     "presentation_only": true,
+     "semantics": "$F4DB shim reads one byte and jumps to bank 8 $B8D3 (OAM priority pass variant); presentation-only.",
+     "stream_offset": 4,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.03",
+     "kind": "meter_bonus_object",
+     "order": 3,
+     "parameter_bytes_hex": "6c0517",
+     "parameters": {
+      "screen_y": 23,
+      "world_x": 1388
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 7,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.04",
+     "kind": "meter_bonus_object",
+     "order": 4,
+     "parameter_bytes_hex": "6c0417",
+     "parameters": {
+      "screen_y": 23,
+      "world_x": 1132
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 12,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.05",
+     "kind": "meter_bonus_object",
+     "order": 5,
+     "parameter_bytes_hex": "2c0317",
+     "parameters": {
+      "screen_y": 23,
+      "world_x": 812
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 17,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.06",
+     "kind": "meter_bonus_object",
+     "order": 6,
+     "parameter_bytes_hex": "6c0217",
+     "parameters": {
+      "screen_y": 23,
+      "world_x": 620
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 22,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.07",
+     "kind": "meter_bonus_object",
+     "order": 7,
+     "parameter_bytes_hex": "6c0117",
+     "parameters": {
+      "screen_y": 23,
+      "world_x": 364
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 27,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.08",
+     "kind": "meter_bonus_object",
+     "order": 8,
+     "parameter_bytes_hex": "cc0077",
+     "parameters": {
+      "screen_y": 119,
+      "world_x": 204
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 32,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.09",
+     "kind": "meter_bonus_object",
+     "order": 9,
+     "parameter_bytes_hex": "4c0177",
+     "parameters": {
+      "screen_y": 119,
+      "world_x": 332
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 37,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.10",
+     "kind": "meter_bonus_object",
+     "order": 10,
+     "parameter_bytes_hex": "0c0277",
+     "parameters": {
+      "screen_y": 119,
+      "world_x": 524
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 42,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.11",
+     "kind": "meter_bonus_object",
+     "order": 11,
+     "parameter_bytes_hex": "cc0277",
+     "parameters": {
+      "screen_y": 119,
+      "world_x": 716
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 47,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.12",
+     "kind": "meter_bonus_object",
+     "order": 12,
+     "parameter_bytes_hex": "cc0377",
+     "parameters": {
+      "screen_y": 119,
+      "world_x": 972
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 52,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2e.script.13",
+     "kind": "meter_bonus_object",
+     "order": 13,
+     "parameter_bytes_hex": "cc0477",
+     "parameters": {
+      "screen_y": 119,
+      "world_x": 1228
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 57,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$9DDC-$9FED"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$9DDC",
+     "handler_shim_cpu": "$9DDC",
+     "id": "room2e.script.14",
+     "kind": "vertical_lift_object",
+     "order": 14,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "render_config": {
+      "chain_attr_override": 34,
+      "sprite_attr": 2,
+      "state_y_var": "script.lift.pos_y",
+      "table_resource": "table.script_lift_rooms",
+      "table_stride": 6,
+      "tiles": {
+       "chain": 200,
+       "left_bottom": 204,
+       "left_top": 201,
+       "mid_bottom": 205,
+       "mid_top": 202,
+       "right_bottom": 206,
+       "right_top": 203
+      }
+     },
+     "semantics": "$9DDC-$9FED room table ($9DA6 stride 6) vertical lift object; overlap F81A(x,state_y,9,26), proximity/armed/ride state machine, SFX 14/18, player anim 0x12 ride, flag-gated by $0733+entry index (the four mine lifts use $0738-$073B).",
+     "stream_offset": 62,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B6C1",
+      "fixed:$F482-$F4B7",
+      "bank0:$B43F-$B684"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$B43F",
+     "handler_shim_cpu": "$B43F",
+     "id": "room2e.script.15",
+     "kind": "dragon_egg_lair_effect",
+     "order": 15,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$B43F-$B7E1 dragon egg lair: entry skip $9D<5; completion scan/XOR; latch at world_x>=$0670; stage machine 1..$1E/RNG max 2 per frame; nest/egg cluster/falling egg draws; hit F328(15).",
+     "stream_offset": 64,
+     "trigger": "every_normal_frame"
+    }
+   ],
+   "entry_count": 16,
+   "room_id": 46,
+   "scene_id": "room_2e"
+  },
+  "room_2f": {
+   "entries": [
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "bank0:$B129-$B24F"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$B129",
+     "handler_shim_cpu": "$B129",
+     "id": "room2f.script.00",
+     "kind": "bonus_entity_group_room2f",
+     "order": 0,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$B129-$B24F six bonus entities in shared scratch: RNG spawn with rejection sampling, displacement, despawn, F81A overlap -> F328(8), $D7BF draw (+4 cursor).",
+     "stream_offset": 0,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "bank0:$8966-$8A62"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$8966",
+     "handler_shim_cpu": "$8966",
+     "id": "room2f.script.01",
+     "kind": "t13_slot_scan",
+     "order": 1,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick).",
+     "stream_offset": 2,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "fixed:$F4DB-$F4DE"
+     ],
+     "handler_bank": 8,
+     "handler_cpu": "$B8D3",
+     "handler_shim_cpu": "$F4DB",
+     "id": "room2f.script.02",
+     "kind": "oam_priority_pass_alt",
+     "order": 2,
+     "parameter_bytes_hex": "73",
+     "parameters": {
+      "priority_threshold": 115
+     },
+     "presentation_only": true,
+     "semantics": "$F4DB shim reads one byte and jumps to bank 8 $B8D3 (OAM priority pass variant); presentation-only.",
+     "stream_offset": 4,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2f.script.03",
+     "kind": "meter_bonus_object",
+     "order": 3,
+     "parameter_bytes_hex": "4c0126",
+     "parameters": {
+      "screen_y": 38,
+      "world_x": 332
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 7,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2f.script.04",
+     "kind": "meter_bonus_object",
+     "order": 4,
+     "parameter_bytes_hex": "ec0126",
+     "parameters": {
+      "screen_y": 38,
+      "world_x": 492
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 12,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2f.script.05",
+     "kind": "meter_bonus_object",
+     "order": 5,
+     "parameter_bytes_hex": "cc0226",
+     "parameters": {
+      "screen_y": 38,
+      "world_x": 716
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 17,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "bank0:$87E4-$882C"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$87E4",
+     "handler_shim_cpu": "$F4E1",
+     "id": "room2f.script.06",
+     "kind": "meter_bonus_object",
+     "order": 6,
+     "parameter_bytes_hex": "8c0326",
+     "parameters": {
+      "screen_y": 38,
+      "world_x": 908
+     },
+     "presentation_only": false,
+     "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+     "stream_offset": 22,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "bank0:$9DDC-$9FED"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$9DDC",
+     "handler_shim_cpu": "$9DDC",
+     "id": "room2f.script.07",
+     "kind": "vertical_lift_object",
+     "order": 7,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "render_config": {
+      "chain_attr_override": 34,
+      "sprite_attr": 2,
+      "state_y_var": "script.lift.pos_y",
+      "table_resource": "table.script_lift_rooms",
+      "table_stride": 6,
+      "tiles": {
+       "chain": 200,
+       "left_bottom": 204,
+       "left_top": 201,
+       "mid_bottom": 205,
+       "mid_top": 202,
+       "right_bottom": 206,
+       "right_top": 203
+      }
+     },
+     "semantics": "$9DDC-$9FED room table ($9DA6 stride 6) vertical lift object; overlap F81A(x,state_y,9,26), proximity/armed/ride state machine, SFX 14/18, player anim 0x12 ride, flag-gated by $0733+entry index (the four mine lifts use $0738-$073B).",
+     "stream_offset": 27,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "bank0:$A2F9-$A3C5"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$A2F9",
+     "handler_shim_cpu": "$A2F9",
+     "id": "room2f.script.08",
+     "kind": "decor_animation",
+     "order": 8,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": true,
+     "semantics": "$A2F9/$A319 animated decor list ($A456, count $17), state $B2 only; presentation-only.",
+     "stream_offset": 29,
+     "trigger": "every_normal_frame"
+    },
+    {
+     "evidence": [
+      "bank1:$B793",
+      "fixed:$F482-$F4B7",
+      "bank0:$9D1B-$9D86"
+     ],
+     "handler_bank": 0,
+     "handler_cpu": "$9D1B",
+     "handler_shim_cpu": "$9D1B",
+     "id": "room2f.script.09",
+     "kind": "dynamite_blast_sequence",
+     "order": 9,
+     "parameter_bytes_hex": "",
+     "parameters": {},
+     "presentation_only": false,
+     "semantics": "$9D1B-$9D86: when room 0x2F, world_x_hi==6, anim_state==$10, $0732==1 and F84C(center 1595,72 half 20x32) overlap -> SFX 8, $0732=2; state 1 draws held object; states 2..$16 count and at $16 queue two $9754 tile updates and reset $0732=0.",
+     "stream_offset": 31,
+     "trigger": "every_normal_frame"
+    }
+   ],
+   "entry_count": 10,
+   "room_id": 47,
+   "scene_id": "room_2f"
+  }
+ }
+}

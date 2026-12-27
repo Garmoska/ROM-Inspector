@@ -1,0 +1,101 @@
+{
+  "alignment": "IR tick t <-> capture frame 899+t; tick 0 = frame 899",
+  "capture_dir": "output/semantic-model-v2/phase-13-static/runtime/d2_run1",
+  "checkpoints": [],
+  "checkpoints_all_match": true,
+  "classified_events": [
+    {
+      "capture_first": 140,
+      "classification": "TIMING_DIFFERENCE/PRESENTATION",
+      "count": 112,
+      "explanation": "OAM draw cursor ($15) is presentation-only and differs on three classified frame sets: (a) blocking-load / exit-resume frames where the IR emits sprites from its staged load state one frame off from captured mid-load PPU/OAM emission; (b) frames inside the capture's $0590 cooldown window (unmodeled $CFC6 vblank-overrun write, U8) where the original skips the $EF88 hidden-secret scan while the IR draws it; (c) D1/D3 frame 3775, a single room 0x0F frame with a one-sprite-set script draw edge difference. No gameplay state reads the cursor except the $FC9E RNG replay loop, and all mapped RNG bytes match on every tick.",
+      "field": "oam.cursor",
+      "first_frame": 1572,
+      "ir_first": 72
+    },
+    {
+      "capture_first": 6,
+      "classification": "TIMING_DIFFERENCE",
+      "count": 5,
+      "explanation": "Script stream start index sampled during the blocking-load frame (stream pointer midpoint); the final loaded value matches.",
+      "field": "room.script_start_index",
+      "first_frame": 2094,
+      "ir_first": 44
+    },
+    {
+      "capture_first": 20,
+      "classification": "TIMING_DIFFERENCE",
+      "count": 23,
+      "explanation": "Scroll column mid-update across blocking-load frames (column streamer stage); converges to the captured value on every non-load frame.",
+      "field": "scroll.map_col",
+      "first_frame": 1572,
+      "ir_first": 15
+    }
+  ],
+  "classified_mismatch_events_total": 140,
+  "compared_cells": 1330896,
+  "compared_direct_variables": 755,
+  "compared_u16_variables": 2,
+  "compared_variables": 757,
+  "event_counts": {
+    "hud.refresh": 5,
+    "item.dispatch": 1,
+    "item.display_slot_cleared": 1,
+    "item.handler_result": 1,
+    "item.used": 1,
+    "oam.fc11_draw": 276,
+    "object.picked_up": 3,
+    "ppu.tile_update_consumed": 1,
+    "ppu.tile_update_enqueued": 2,
+    "scene.exit_transition": 8,
+    "scene.slot_init": 9,
+    "scene.transition": 1,
+    "t02.object_triggered": 2
+  },
+  "final_state_sha256": "94cba1de4b9f5f544f75ce1bbd0b2e586376bf5cc8eb1c3795d07b57a86d4d44",
+  "key_event_counts": {
+    "item.dispatch": 1,
+    "item.handler_result": 1,
+    "item.used": 1,
+    "music": 6,
+    "oam.fc11_draw": 276,
+    "scene.exit_transition": 8,
+    "scene.slot_init": 9,
+    "scene.transition": 1,
+    "sound": 106
+  },
+  "loading_frame_checks": {
+    "oam.cursor": {
+      "inside_loading_or_exit_resume": 111,
+      "mismatch_frames": 112,
+      "outside": [
+        3775
+      ]
+    },
+    "room.script_start_index": {
+      "inside_loading_or_exit_resume": 5,
+      "mismatch_frames": 5,
+      "outside": []
+    },
+    "scroll.map_col": {
+      "inside_loading_or_exit_resume": 23,
+      "mismatch_frames": 23,
+      "outside": []
+    }
+  },
+  "mandatory_mismatch_count": 0,
+  "mandatory_mismatches": [],
+  "mismatch_frames_by_field": {
+    "oam.cursor": 112,
+    "room.script_start_index": 5,
+    "scroll.map_col": 23
+  },
+  "mismatched_field_count": 3,
+  "scenario_id": "d2_natural_wrench_pickup",
+  "scenario_path": "output/semantic-model-v2/phase-14/scenarios/d2_wrench_scenario.json",
+  "schema": "rom-inspector-phase14-differential/1",
+  "tag": "d2",
+  "ticks": 3960,
+  "unclassified_mismatches": [],
+  "verdict": "PASS"
+}

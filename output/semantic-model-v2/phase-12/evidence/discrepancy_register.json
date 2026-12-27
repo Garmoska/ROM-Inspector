@@ -1,0 +1,178 @@
+{
+  "items": [
+    {
+      "category": "presentation_oam_cursor",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "description": "Hidden-secret popup font sprites (bank-3 $B8ED-$BA2F) not modeled in oam.cursor; 27 sprites/frame for queued value 249, cursor saturates at $FC.",
+      "evidence": [
+        "EV-P12-015",
+        "EV-P12-001",
+        "EV-P12-002"
+      ],
+      "id": "P12-DIFF-01",
+      "impact": "OAM cursor value during popup; RNG side effect in Room 0x0F right side (see P12-DIFF-03).",
+      "reference": "Popup frames Scenario B 2110-2257 / Scenario A 3998-4045: cursor includes 27 font sprites/frame (probe_popup evidence).",
+      "runtime": "IR cursor counts gameplay/script sources only."
+    },
+    {
+      "category": "presentation_oam_cursor",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "description": "Loading-frame cursor, landing-stun $D02C draw, and Room 0x0E $D75D-$D7BE multi-sprite effect sprites are not modeled.",
+      "evidence": [
+        "EV-P12-016",
+        "EV-P12-001"
+      ],
+      "id": "P12-DIFF-02",
+      "impact": "Cursor field only outside popup; no gameplay state effect observed (RNG matches in room 0x0E).",
+      "reference": "Load frames cursor 108/140 (reference) vs 72 (IR); stun frames 3725-3775 differ by 8 bytes; room14 frames 2690-2708 etc. missing 3-4 sprites (probe_oamwrite PC $D772-$D784).",
+      "runtime": "IR holds NMI-cleared cursor 72 on load ticks and omits those secondary draw counts."
+    },
+    {
+      "category": "presentation_derived_state",
+      "classification": "PRESENTATION_DERIVED_STATE_DIFFERENCE",
+      "description": "Bank-14 $BEE1 OAM fill loop consumes ((256-cursor)/4) RNG values; popup cursor difference changes RNG from frame 3999 (Scenario A), which changes RNG-driven T02 handler-0 state (shared bytes $04ED/$04EE named t02.room0e.param29.y/dir used by Room 0x0F entry 67 param 34) and decorative player.b5.",
+      "evidence": [
+        "EV-P12-001",
+        "EV-P12-015"
+      ],
+      "id": "P12-DIFF-03",
+      "impact": "None on player movement/collision/score/meter/T13 pickups/exit transitions in observed window; classified mandatory=0.",
+      "reference": "Scenario A ticks 3100-3146 (frames 3999-4045).",
+      "runtime": "IR RNG/T02 handler-0/b5 differ only in these 47 frames."
+    },
+    {
+      "category": "chr_carryover",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "description": "CHR-RAM carryover between Room 0x0E and Room 0x0F: returning to Room 0x0E leaves Room 0x0F tiles 200-206 (lift chain) in CHR-RAM (U37); entering Room 0x0F in Scenario A carries source Room 0x0E animated tiles 227-230 (39 bytes) while Scenario B entry matches chr.room15 exactly.",
+      "evidence": [
+        "EV-P12-001",
+        "EV-P12-002",
+        "EV-P12-006"
+      ],
+      "id": "P12-DIFF-04",
+      "impact": "CHR checkpoint comparisons only; classified U37 extended.",
+      "reference": "Scenario A frames 3705-4045 differ in tiles 227-230; frames 3874/3900 and Scenario B frame 2794 differ in room14 tiles.",
+      "runtime": "Static per-scene CHR asset cannot represent source-room animated phase."
+    },
+    {
+      "category": "vram_streaming",
+      "classification": "TIMING_DIFFERENCE",
+      "description": "scroll.map_col and room.script_start_index transient mismatches on load/commit frames.",
+      "evidence": [
+        "EV-P12-001",
+        "EV-P12-002"
+      ],
+      "id": "P12-DIFF-05",
+      "impact": "None after load; matches finalized values.",
+      "reference": "map_col changes across load frames; $03D1 mid-increment at commit frames 2094/2279/2522/3857/3941.",
+      "runtime": "IR holds/finalizes deterministic values."
+    },
+    {
+      "category": "vram_queue_column",
+      "classification": "TIMING_DIFFERENCE",
+      "description": "Scenario B frame 1900: screen column 0 shows a partially flushed C500 column-streamer update (12 tiles) in reference; all other 744 tiles and attributes match.",
+      "evidence": [
+        "EV-P12-002"
+      ],
+      "id": "P12-DIFF-06",
+      "impact": "Single-column visual timing only.",
+      "reference": "ntphys_1900.hex column 0 mismatch during continuous leftward scroll.",
+      "runtime": "IR renders directly from tilemap."
+    },
+    {
+      "category": "hud_presentation",
+      "classification": "PRESENTATION_DIFFERENCE",
+      "description": "HUD row-0 score refresh lag; dynamic energy-meter bar tiles (rows1-3 cols14/17) not rendered; unused Room-0 sprite palettes 2-3.",
+      "evidence": [
+        "EV-P12-001",
+        "EV-P12-002"
+      ],
+      "id": "P12-DIFF-07",
+      "impact": "Presentation only; rows1-3 exact elsewhere and gameplay score/meter state exact.",
+      "reference": "Known Phase 8-11 classifications carried into Phase 12 checkpoints.",
+      "runtime": "Static HUD/full bar; unused palettes differ."
+    },
+    {
+      "category": "nmi_timing",
+      "classification": "HYPOTHESIS",
+      "description": "Exit-resume NMI suppression threshold is inferred per record: Room 0x0D bottom exit 1024 (bounds (526,1326]); Room 0x0F top exit 2048 (bounds (1253,2147]). No cycle-exact vblank alignment model.",
+      "evidence": [
+        "EV-P12-025",
+        "EV-P12-020",
+        "EV-P12-021"
+      ],
+      "id": "P12-DIFF-08",
+      "impact": "Timing-only one-frame NMI suppression; audio/APU exact against all observed cases.",
+      "reference": "Zero-APU/D427-absent resume frames: 2108 (wx526), 2771 (wx1253); present: 1993, 2293, 2536, 1858, 3704, 3872 (wx2020), 2435 (left exit wx121), 4140 (right exit wx2591).",
+      "runtime": "Record field resume_nmi_skip_world_x_lt evaluated on commit world_x."
+    },
+    {
+      "category": "audio_load_pause",
+      "classification": "TIMING_DIFFERENCE",
+      "description": "Room 0x0F -> Room 0x0E 14-tick exit load skips the NMI/audio tick on load step 13 (frames 2769/3870 zero APU writes); modeled declaratively as exit_record.audio_pause_step=13.",
+      "evidence": [
+        "EV-P12-001",
+        "EV-P12-002",
+        "EV-P12-013"
+      ],
+      "id": "P12-DIFF-09",
+      "impact": "Required for subsequent APU stream to stay frame-exact; verified 0 APU mismatches.",
+      "reference": "Reference frames 2769 (Scenario B) and 3870 (Scenario A) zero APU writes; other loads do not pause.",
+      "runtime": "tick nmi_tick gated by loader.audio_pause_left == scene.load_ticks_left."
+    },
+    {
+      "category": "unmodeled_targets",
+      "classification": "UNRESOLVED",
+      "description": "Room 0x13 (room19) and Room 0x11 (room17) target scenes of Room 0x0F bottom exits are not reconstructed; Room 0x0C (room12) target of Room 0x0D top exit, Room 0x02/0x03 scripted targets of A5E1 records 6/14 not reconstructed.",
+      "evidence": [
+        "EV-P12-020",
+        "EV-P12-021",
+        "EV-P12-004"
+      ],
+      "id": "P12-DIFF-10",
+      "impact": "Out of Phase 12 scope; transitions recorded in world graph.",
+      "reference": "Natural probes show commit/load frames into room19/room17 wrappers.",
+      "runtime": "IR raises GameIrRuntimeError if an unmodeled exit is triggered."
+    },
+    {
+      "category": "item_use_dispatch",
+      "classification": "UNRESOLVED",
+      "description": "Only item-use jump-table handler record 59 ($9FF0) and Room 0 record 9 are dynamically verified; other $8C3D entries remain decoded only at table level.",
+      "evidence": [
+        "EV-P12-011",
+        "EV-P12-002"
+      ],
+      "id": "P12-DIFF-11",
+      "impact": "Other item handlers not claimed.",
+      "reference": "Natural inputs used records 9 and 59 only.",
+      "runtime": "Generic room_table_item_handler plus existing scripted rule."
+    },
+    {
+      "category": "unreached_objects",
+      "classification": "NOT_REACHED",
+      "description": "T13 records 26/52 (room14), 18/51 (room13), 17/33/37/56 (room15), T02 entries 68/69/65/66 overlap triggers, hidden secret 53 pickup not triggered by explored natural routes.",
+      "evidence": [
+        "EV-P12-004",
+        "EV-P12-001",
+        "EV-P12-002"
+      ],
+      "id": "P12-DIFF-12",
+      "impact": "None on modeled scenarios.",
+      "reference": "Persistent bytes/state matched every tick where mapped; no pickup/trigger events observed.",
+      "runtime": "State modeled and verified; no pickup claimed."
+    },
+    {
+      "category": "shared_schema_test",
+      "classification": "DOCUMENTED_SHARED_CHANGE",
+      "description": "tests/game_ir/test_phase11_schema.py asserted the schema $id string 0.11.0; updated to expect the current 0.12.0 schema $id (version-feature compatibility still tested for v0.11.0 documents).",
+      "evidence": [
+        "EV-P12-028"
+      ],
+      "id": "P12-DIFF-13",
+      "impact": "Shared test only; full suite passes.",
+      "reference": "Baseline test expected 0.11.0 $id.",
+      "runtime": "Test updated only for schema $id; no assertion weakened (v0.11 docs still load; v0.11-shaped doc mislabelled 0.12 rejected)."
+    }
+  ],
+  "schema": "rom-inspector-phase12-discrepancy-register/1"
+}

@@ -1,0 +1,89 @@
+{
+  "gates": [
+    {
+      "evidence": [
+        "verification/preservation_report.json"
+      ],
+      "id": "QG1",
+      "status": "PASS",
+      "summary": "ROM unchanged; baseline 7351 files: 7351 unchanged, 0 changed, 0 missing; protected unchanged=True; new files 49 all additive; pytest {'returncode': 0, 'passed': 439, 'failed': 0, 'errors': 0, 'skipped': 0, 'summary': ''}",
+      "title": "Preservation"
+    },
+    {
+      "evidence": [
+        "evidence/edition_verification.json",
+        "GAMEPLAY_KNOWLEDGE_CATALOG.json#edition_differences"
+      ],
+      "id": "QG2",
+      "status": "PASS",
+      "summary": "Target NES_ALADDIN_1993 confidence high; Aladdin-supporting indicators 6; unresolved ['ED-07']; gold-only claims kept edition-scoped",
+      "title": "Edition correctness"
+    },
+    {
+      "evidence": [
+        "quality-gates/validation_report.json",
+        "evidence/claims_audit.json",
+        "GAMEPLAY_KNOWLEDGE_SOURCE_REGISTRY.json"
+      ],
+      "id": "QG3",
+      "status": "PASS",
+      "summary": "293 claims; by status {'CONFLICTING_EVIDENCE': 3, 'DIFFERENTIALLY_VERIFIED': 5, 'GUIDE_REPORTED': 178, 'IR_IMPLEMENTED': 11, 'MAP_REFERENCE': 14, 'RUNTIME_OBSERVED': 6, 'STATICALLY_CONFIRMED': 76}; no external guide claim promoted; claims missing source: 0",
+      "title": "Source provenance"
+    },
+    {
+      "evidence": [
+        "GAMEPLAY_REGION_ROOM_CROSSWALK.json#coverage",
+        "GAMEPLAY_REGION_ROOM_CROSSWALK.json#rooms"
+      ],
+      "id": "QG4",
+      "status": "PASS",
+      "summary": "50/50 normal rooms in crosswalk with ROM description text (50/50); 14 regions: mapped=11, ambiguous=1, unresolved=2; every mapping has rationale + confidence",
+      "title": "Room crosswalk"
+    },
+    {
+      "evidence": [
+        "GAMEPLAY_KNOWLEDGE_CATALOG.json#items",
+        "output/semantic-model-v2/phase-13a/evidence/rom_item_text_table.json",
+        "output/semantic-model-v2/phase-13a/evidence/rom_t13_item_records.json"
+      ],
+      "id": "QG5",
+      "status": "PASS",
+      "summary": "53/53 guide items normalized and matched to ROM item text records; 64/64 T13 records item-text pointer resolved; edition-specific salt/recipe locations kept as separate gold/Aladdin claims; unknown uses preserved (pygmy cow, trampet); rope reusability preserved as guide claim",
+      "title": "Item catalogue"
+    },
+    {
+      "evidence": [
+        "GAMEPLAY_QUEST_DEPENDENCY_GRAPH.json"
+      ],
+      "id": "QG6",
+      "status": "PASS",
+      "summary": "12 quest chains, 32 edges; all GUIDE_REPORTED; required item/trigger/consumption/state/reward/transition fields present; consumption 'not_specified_by_source' on 31 edges; conflicts register 3",
+      "title": "Quest graph"
+    },
+    {
+      "evidence": [
+        "GAMEPLAY_REGION_ROOM_CROSSWALK.json#world_graph_reconciliation",
+        "output/semantic-model-v2/phase-13a/evidence/world_graph_reconciliation.json"
+      ],
+      "id": "QG7",
+      "status": "PASS",
+      "summary": "15/15 world-graph edges match static transitions (13 distinct; 2 duplicate pairs for scripted records 6/14); 0 conflicts; missing from world graph: 68 exit-list + 27 scripted transitions; no edge promoted to runtime-observed",
+      "title": "World Graph reconciliation"
+    },
+    {
+      "evidence": [
+        "verification/repro_manifest.json",
+        "quality-gates/validation_report.json"
+      ],
+      "id": "QG8",
+      "status": "PASS",
+      "summary": "Schemas validate (68/68 checks); deterministic rebuild byte-identical=True; deliverables present 7/7; commands documented in report + repro_manifest",
+      "title": "Reproducibility"
+    }
+  ],
+  "gates_passed": 8,
+  "gates_total": 8,
+  "overall_result": "PASS",
+  "phase": "13A",
+  "schema": "rom-inspector-phase13a-quality-gates/1"
+}

@@ -1,0 +1,495 @@
+{
+  "evidence": [
+    "phase7:special_stubs",
+    "fixed:$E190-$E382",
+    "fixed:$E25D-$E2F5"
+  ],
+  "fixed_code_range": "$E190-$E382",
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase13-special-stubs/1",
+  "stub_0x7D": {
+    "classification": "STATIC; destination of the mine-cart ride in-room trigger ($99A2 state $1D) and the 0x2E top exit; minigame body not reconstructed (later phase)",
+    "disassembly_head": [
+      {
+        "bank": "fixed",
+        "bytes": "a90d",
+        "cpu": "$E25D",
+        "text": " E25D: A9 0D    LDA #$0D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "8d17c0",
+        "cpu": "$E25F",
+        "text": " E25F: 8D 17 C0 STA $C017"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "2029e1",
+        "cpu": "$E262",
+        "text": " E262: 20 29 E1 JSR $E129"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "201fe1",
+        "cpu": "$E265",
+        "text": " E265: 20 1F E1 JSR $E11F"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "201380",
+        "cpu": "$E268",
+        "text": " E268: 20 13 80 JSR $8013"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "8560",
+        "cpu": "$E26B",
+        "text": " E26B: 85 60    STA $60"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "2042e1",
+        "cpu": "$E26D",
+        "text": " E26D: 20 42 E1 JSR $E142"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a560",
+        "cpu": "$E270",
+        "text": " E270: A5 60    LDA $60"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "d00d",
+        "cpu": "$E272",
+        "text": " E272: D0 0D    BNE $E281"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a9a2",
+        "cpu": "$E274",
+        "text": " E274: A9 A2    LDA #$A2"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859c",
+        "cpu": "$E276",
+        "text": " E276: 85 9C    STA $9C"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a900",
+        "cpu": "$E278",
+        "text": " E278: A9 00    LDA #$00"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859d",
+        "cpu": "$E27A",
+        "text": " E27A: 85 9D    STA $9D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a940",
+        "cpu": "$E27C",
+        "text": " E27C: A9 40    LDA #$40"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "4c94e2",
+        "cpu": "$E27E",
+        "text": " E27E: 4C 94 E2 JMP $E294"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "c901",
+        "cpu": "$E281",
+        "text": " E281: C9 01    CMP #$01"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "d016",
+        "cpu": "$E283",
+        "text": " E283: D0 16    BNE $E29B"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a903",
+        "cpu": "$E285",
+        "text": " E285: A9 03    LDA #$03"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "20c8d0",
+        "cpu": "$E287",
+        "text": " E287: 20 C8 D0 JSR $D0C8"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a9d0",
+        "cpu": "$E28A",
+        "text": " E28A: A9 D0    LDA #$D0"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859c",
+        "cpu": "$E28C",
+        "text": " E28C: 85 9C    STA $9C"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a905",
+        "cpu": "$E28E",
+        "text": " E28E: A9 05    LDA #$05"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859d",
+        "cpu": "$E290",
+        "text": " E290: 85 9D    STA $9D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a928",
+        "cpu": "$E292",
+        "text": " E292: A9 28    LDA #$28"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85a3",
+        "cpu": "$E294",
+        "text": " E294: 85 A3    STA $A3"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a92e",
+        "cpu": "$E296",
+        "text": " E296: A9 2E    LDA #$2E"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "8593",
+        "cpu": "$E298",
+        "text": " E298: 85 93    STA $93"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "60",
+        "cpu": "$E29A",
+        "text": " E29A: 60       RTS"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "c902",
+        "cpu": "$E29B",
+        "text": " E29B: C9 02    CMP #$02"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "d016",
+        "cpu": "$E29D",
+        "text": " E29D: D0 16    BNE $E2B5"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a910",
+        "cpu": "$E29F",
+        "text": " E29F: A9 10    LDA #$10"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859c",
+        "cpu": "$E2A1",
+        "text": " E2A1: 85 9C    STA $9C"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a90b",
+        "cpu": "$E2A3",
+        "text": " E2A3: A9 0B    LDA #$0B"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859d",
+        "cpu": "$E2A5",
+        "text": " E2A5: 85 9D    STA $9D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a960",
+        "cpu": "$E2A7",
+        "text": " E2A7: A9 60    LDA #$60"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85a3",
+        "cpu": "$E2A9",
+        "text": " E2A9: 85 A3    STA $A3"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a912",
+        "cpu": "$E2AB",
+        "text": " E2AB: A9 12    LDA #$12"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "8593",
+        "cpu": "$E2AD",
+        "text": " E2AD: 85 93    STA $93"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a902",
+        "cpu": "$E2AF",
+        "text": " E2AF: A9 02    LDA #$02"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "8dd703",
+        "cpu": "$E2B1",
+        "text": " E2B1: 8D D7 03 STA $03D7"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "60",
+        "cpu": "$E2B4",
+        "text": " E2B4: 60       RTS"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "c903",
+        "cpu": "$E2B5",
+        "text": " E2B5: C9 03    CMP #$03"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "d019",
+        "cpu": "$E2B7",
+        "text": " E2B7: D0 19    BNE $E2D2"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a9ec",
+        "cpu": "$E2B9",
+        "text": " E2B9: A9 EC    LDA #$EC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859c",
+        "cpu": "$E2BB",
+        "text": " E2BB: 85 9C    STA $9C"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a907",
+        "cpu": "$E2BD",
+        "text": " E2BD: A9 07    LDA #$07"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859d",
+        "cpu": "$E2BF",
+        "text": " E2BF: 85 9D    STA $9D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a900",
+        "cpu": "$E2C1",
+        "text": " E2C1: A9 00    LDA #$00"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85cf",
+        "cpu": "$E2C3",
+        "text": " E2C3: 85 CF    STA $CF"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85d0",
+        "cpu": "$E2C5",
+        "text": " E2C5: 85 D0    STA $D0"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85d1",
+        "cpu": "$E2C7",
+        "text": " E2C7: 85 D1    STA $D1"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a978",
+        "cpu": "$E2C9",
+        "text": " E2C9: A9 78    LDA #$78"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85a3",
+        "cpu": "$E2CB",
+        "text": " E2CB: 85 A3    STA $A3"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a918",
+        "cpu": "$E2CD",
+        "text": " E2CD: A9 18    LDA #$18"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "8593",
+        "cpu": "$E2CF",
+        "text": " E2CF: 85 93    STA $93"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "60",
+        "cpu": "$E2D1",
+        "text": " E2D1: 60       RTS"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a91e",
+        "cpu": "$E2D2",
+        "text": " E2D2: A9 1E    LDA #$1E"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85cf",
+        "cpu": "$E2D4",
+        "text": " E2D4: 85 CF    STA $CF"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a901",
+        "cpu": "$E2D6",
+        "text": " E2D6: A9 01    LDA #$01"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85d0",
+        "cpu": "$E2D8",
+        "text": " E2D8: 85 D0    STA $D0"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85d1",
+        "cpu": "$E2DA",
+        "text": " E2DA: 85 D1    STA $D1"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a900",
+        "cpu": "$E2DC",
+        "text": " E2DC: A9 00    LDA #$00"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85ac",
+        "cpu": "$E2DE",
+        "text": " E2DE: 85 AC    STA $AC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a910",
+        "cpu": "$E2E0",
+        "text": " E2E0: A9 10    LDA #$10"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859c",
+        "cpu": "$E2E2",
+        "text": " E2E2: 85 9C    STA $9C"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a900",
+        "cpu": "$E2E4",
+        "text": " E2E4: A9 00    LDA #$00"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "859d",
+        "cpu": "$E2E6",
+        "text": " E2E6: 85 9D    STA $9D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a91d",
+        "cpu": "$E2E8",
+        "text": " E2E8: A9 1D    LDA #$1D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "85a3",
+        "cpu": "$E2EA",
+        "text": " E2EA: 85 A3    STA $A3"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a905",
+        "cpu": "$E2EC",
+        "text": " E2EC: A9 05    LDA #$05"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "20c8d0",
+        "cpu": "$E2EE",
+        "text": " E2EE: 20 C8 D0 JSR $D0C8"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a91e",
+        "cpu": "$E2F1",
+        "text": " E2F1: A9 1E    LDA #$1E"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "8593",
+        "cpu": "$E2F3",
+        "text": " E2F3: 85 93    STA $93"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "60",
+        "cpu": "$E2F5",
+        "text": " E2F5: 60       RTS"
+      }
+    ],
+    "entry_cpu": "$E25D-$E2F5 (expected 0x7D handler: LDA #$0D; STA $C017 selects bank 13; JSR $E129 save gameplay state; JSR $E11F clear state; JSR $8013 bank13 minigame; JSR $E142 restore)",
+    "exit_record_referencing_stub": "room 0x2E top exit list record $C859 threshold 200 -> target 0x7D",
+    "static_targets": [
+      {
+        "path": "$E274-$E27E -> $E294",
+        "result_a": 0,
+        "screen_y": 64,
+        "target_room": "0x2E",
+        "world_x": 162
+      },
+      {
+        "path": "$E285-$E294 (D0C8(3))",
+        "result_a": 1,
+        "screen_y": 40,
+        "target_room": "0x2E",
+        "world_x": 1488
+      },
+      {
+        "note": "$E29F-$E2B4 sets $03D7=2",
+        "result_a": 2,
+        "screen_y": 96,
+        "target_room": "0x12",
+        "world_x": 2832
+      },
+      {
+        "path": "$E2B9-$E2D1",
+        "result_a": 3,
+        "screen_y": 120,
+        "target_room": "0x18",
+        "world_x": 100
+      },
+      {
+        "default": "target_room 0x1E world_x 16 screen_y 29, D0C8(5)"
+      }
+    ]
+  },
+  "stub_room_ids": "0x7A-0x7F"
+}

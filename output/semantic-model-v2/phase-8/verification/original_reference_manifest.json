@@ -1,0 +1,471 @@
+{
+  "description": "Original emulator reference capture used for Phase 8 differential verification (validation evidence only).",
+  "determinism_check": {
+    "common_fields_compared": [
+      "000D",
+      "0011",
+      "0048",
+      "004B",
+      "004E",
+      "004F",
+      "0050",
+      "0051",
+      "0052",
+      "0053",
+      "005B",
+      "0093",
+      "009C",
+      "009D",
+      "009E",
+      "009F",
+      "00A0",
+      "00A1",
+      "00A2",
+      "00A3",
+      "00A4",
+      "00A5",
+      "00A6",
+      "00A7",
+      "00A8",
+      "00A9",
+      "00AA",
+      "00AB",
+      "00AC",
+      "00AD",
+      "00AE",
+      "00AF",
+      "00B0",
+      "00B1",
+      "00B5",
+      "00B6",
+      "00B7",
+      "00B8",
+      "00B9",
+      "00BA",
+      "00CF",
+      "00D0",
+      "00D1",
+      "00D2",
+      "00F3",
+      "00F4",
+      "00F5",
+      "03B4",
+      "03BB",
+      "03BC",
+      "03BF",
+      "03C0",
+      "03C1",
+      "03C7",
+      "03C8",
+      "03C9",
+      "03CB",
+      "03CC",
+      "03CD",
+      "03CE",
+      "03D1",
+      "03D2",
+      "03D3",
+      "03D5",
+      "03DE",
+      "03DF",
+      "03E0",
+      "03E1",
+      "03E2",
+      "03E3",
+      "03E4",
+      "03E5",
+      "03E6",
+      "03E7",
+      "03E8",
+      "0774",
+      "0775",
+      "0776",
+      "0777",
+      "f"
+    ],
+    "description": "The same input schedule was executed in two independent MesenCE processes (exploratory ref-explore-06 and official verification/reference). All state fields common to both captures are identical for every frame 1..1150. The official capture additionally records $0582 (lives).",
+    "exploratory_states_sha256": "ee27e7b852361932574297b07734d667ac81481807bc10fd4ed95b2674789c76",
+    "frames_compared": 1150,
+    "identical_on_common_fields": true,
+    "official_states_sha256": "595e50e034b6df6c1e0dd8befb3a4b38612c5e37017e4339496f2e4e8bf9185c"
+  },
+  "reference_capture": {
+    "artifacts": {
+      "chr_0899.bin": {
+        "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+        "size_bytes": 8192
+      },
+      "chr_1149.bin": {
+        "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+        "size_bytes": 8192
+      },
+      "events.ndjson": {
+        "sha256": "643cd10a71ba1594fc7ae756478d518793e08bbedd19acbc03e76b0831598620",
+        "size_bytes": 87020
+      },
+      "ntphys_0899.hex": {
+        "sha256": "ec1ef67c5ca83fe68811926c7f8ba4d7b04de57eab1ae1b4275b647a8a286c8e",
+        "size_bytes": 4096
+      },
+      "ntphys_0900.hex": {
+        "sha256": "ec1ef67c5ca83fe68811926c7f8ba4d7b04de57eab1ae1b4275b647a8a286c8e",
+        "size_bytes": 4096
+      },
+      "ntphys_0901.hex": {
+        "sha256": "ec1ef67c5ca83fe68811926c7f8ba4d7b04de57eab1ae1b4275b647a8a286c8e",
+        "size_bytes": 4096
+      },
+      "ntphys_0948.hex": {
+        "sha256": "0221be8e9cfa74ac8e461ef99ff14351b2df50056828316330cef7b0ca806b30",
+        "size_bytes": 4096
+      },
+      "ntphys_0952.hex": {
+        "sha256": "0221be8e9cfa74ac8e461ef99ff14351b2df50056828316330cef7b0ca806b30",
+        "size_bytes": 4096
+      },
+      "ntphys_0971.hex": {
+        "sha256": "0221be8e9cfa74ac8e461ef99ff14351b2df50056828316330cef7b0ca806b30",
+        "size_bytes": 4096
+      },
+      "ntphys_0987.hex": {
+        "sha256": "0221be8e9cfa74ac8e461ef99ff14351b2df50056828316330cef7b0ca806b30",
+        "size_bytes": 4096
+      },
+      "ntphys_0991.hex": {
+        "sha256": "0221be8e9cfa74ac8e461ef99ff14351b2df50056828316330cef7b0ca806b30",
+        "size_bytes": 4096
+      },
+      "ntphys_0994.hex": {
+        "sha256": "0dc3286d494f7455afdcf179a5d1eaeb739b401f106200a04214ace0d98f0d2e",
+        "size_bytes": 4096
+      },
+      "ntphys_1019.hex": {
+        "sha256": "3f8c250e87160faf5966a808f34db97e79b62fa2127c2099889100b9f19bc879",
+        "size_bytes": 4096
+      },
+      "ntphys_1059.hex": {
+        "sha256": "3f8c250e87160faf5966a808f34db97e79b62fa2127c2099889100b9f19bc879",
+        "size_bytes": 4096
+      },
+      "ntphys_1093.hex": {
+        "sha256": "3f8c250e87160faf5966a808f34db97e79b62fa2127c2099889100b9f19bc879",
+        "size_bytes": 4096
+      },
+      "ntphys_1101.hex": {
+        "sha256": "6f87392ba31d14297d3c83a83570c3c99d6598b2e20141dd2d4af6b87f05f419",
+        "size_bytes": 4096
+      },
+      "ntphys_1149.hex": {
+        "sha256": "6f87392ba31d14297d3c83a83570c3c99d6598b2e20141dd2d4af6b87f05f419",
+        "size_bytes": 4096
+      },
+      "ntppu_0899.hex": {
+        "sha256": "30f1f9451247e732f2da1c588409f80b9cb3e67fcadda6707f3c9b3904beb854",
+        "size_bytes": 8192
+      },
+      "ntppu_0900.hex": {
+        "sha256": "30f1f9451247e732f2da1c588409f80b9cb3e67fcadda6707f3c9b3904beb854",
+        "size_bytes": 8192
+      },
+      "ntppu_0901.hex": {
+        "sha256": "30f1f9451247e732f2da1c588409f80b9cb3e67fcadda6707f3c9b3904beb854",
+        "size_bytes": 8192
+      },
+      "ntppu_0948.hex": {
+        "sha256": "a15c72fcc9dc7f347d757b889fb35e98b7c9cb065ffdb29645e0ffd82aa72cac",
+        "size_bytes": 8192
+      },
+      "ntppu_0952.hex": {
+        "sha256": "a15c72fcc9dc7f347d757b889fb35e98b7c9cb065ffdb29645e0ffd82aa72cac",
+        "size_bytes": 8192
+      },
+      "ntppu_0971.hex": {
+        "sha256": "a15c72fcc9dc7f347d757b889fb35e98b7c9cb065ffdb29645e0ffd82aa72cac",
+        "size_bytes": 8192
+      },
+      "ntppu_0987.hex": {
+        "sha256": "a15c72fcc9dc7f347d757b889fb35e98b7c9cb065ffdb29645e0ffd82aa72cac",
+        "size_bytes": 8192
+      },
+      "ntppu_0991.hex": {
+        "sha256": "a15c72fcc9dc7f347d757b889fb35e98b7c9cb065ffdb29645e0ffd82aa72cac",
+        "size_bytes": 8192
+      },
+      "ntppu_0994.hex": {
+        "sha256": "ea86dfa494052188e460e28f33308516b7b66689219e889ba28d5b03f137bd07",
+        "size_bytes": 8192
+      },
+      "ntppu_1019.hex": {
+        "sha256": "89c3d4472027260521b7180a0915d45e1904748e5bc1d225b590509a94c96ceb",
+        "size_bytes": 8192
+      },
+      "ntppu_1059.hex": {
+        "sha256": "89c3d4472027260521b7180a0915d45e1904748e5bc1d225b590509a94c96ceb",
+        "size_bytes": 8192
+      },
+      "ntppu_1093.hex": {
+        "sha256": "89c3d4472027260521b7180a0915d45e1904748e5bc1d225b590509a94c96ceb",
+        "size_bytes": 8192
+      },
+      "ntppu_1101.hex": {
+        "sha256": "e080288514b0524c8a067d4a32a1f262e07ab77f5b6e35522f21b672941cce88",
+        "size_bytes": 8192
+      },
+      "ntppu_1149.hex": {
+        "sha256": "e080288514b0524c8a067d4a32a1f262e07ab77f5b6e35522f21b672941cce88",
+        "size_bytes": 8192
+      },
+      "oam_0899.hex": {
+        "sha256": "c9172e6f63c92ba55c32960f44014f6fb9d6c416e24a75860e1ff414f5f020cb",
+        "size_bytes": 512
+      },
+      "oam_0900.hex": {
+        "sha256": "4ae45536493395e2e31bcf16494da22c2177e5e80bbc8ba154c808ae6eb9d3c1",
+        "size_bytes": 512
+      },
+      "oam_0901.hex": {
+        "sha256": "4ae45536493395e2e31bcf16494da22c2177e5e80bbc8ba154c808ae6eb9d3c1",
+        "size_bytes": 512
+      },
+      "oam_0948.hex": {
+        "sha256": "abf968366fb76f505ff793d1571b1b75e2d9c8c24ebbf55d2de29ccfc8514b1b",
+        "size_bytes": 512
+      },
+      "oam_0952.hex": {
+        "sha256": "66ecf5c3631b4804b4eec97d0ebf5046f291a029804ffab49a4a4d654bae8046",
+        "size_bytes": 512
+      },
+      "oam_0971.hex": {
+        "sha256": "9da11a5362f615164462ff77e8bcafd2050343712caf5f95ca1caedac5cd1e89",
+        "size_bytes": 512
+      },
+      "oam_0987.hex": {
+        "sha256": "ad156240e1a6adea6ed72a019a2cc11276cb526c81817c31840b33f0da737268",
+        "size_bytes": 512
+      },
+      "oam_0991.hex": {
+        "sha256": "efad467a68a549983a67c0270830f577efd1754089f04d9b194c688d402afc04",
+        "size_bytes": 512
+      },
+      "oam_0994.hex": {
+        "sha256": "271ff02e980df5cfaafeda820d856b39d538114042fb25da32dc7eb0770affcc",
+        "size_bytes": 512
+      },
+      "oam_1019.hex": {
+        "sha256": "efad467a68a549983a67c0270830f577efd1754089f04d9b194c688d402afc04",
+        "size_bytes": 512
+      },
+      "oam_1059.hex": {
+        "sha256": "00cbba3234a40a11844fbf30914abaf3a860e5f70a7ae4a3933514cd727d3e12",
+        "size_bytes": 512
+      },
+      "oam_1093.hex": {
+        "sha256": "f6547de25e78f3005dfee4b886e438fcf3d7ab0423b76d9f9911f86e17afd4c9",
+        "size_bytes": 512
+      },
+      "oam_1101.hex": {
+        "sha256": "c354628dbd4c80d7fc0857e748eadde492d40bb4cbb0455848cb589e7dadf273",
+        "size_bytes": 512
+      },
+      "oam_1149.hex": {
+        "sha256": "c354628dbd4c80d7fc0857e748eadde492d40bb4cbb0455848cb589e7dadf273",
+        "size_bytes": 512
+      },
+      "pal_0899.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_0900.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_0901.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_0948.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_0952.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_0971.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_0987.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_0991.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_0994.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_1019.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_1059.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_1093.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_1101.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "pal_1149.hex": {
+        "sha256": "ae12559d969aa9ee3ac44a6227a0d7d180528cec9f3ba70d6da67cd1c377960a",
+        "size_bytes": 64
+      },
+      "ram_0899.bin": {
+        "sha256": "14de9cec9a51341bb2f5f91b156de59dab7c65c505501d5a92a5e771d24b68d8",
+        "size_bytes": 2048
+      },
+      "ram_0900.bin": {
+        "sha256": "854d263cc72f2e6e5d4ccbbefeb3a447a6824221ef7c2f56987dfb98f3f478f8",
+        "size_bytes": 2048
+      },
+      "ram_0901.bin": {
+        "sha256": "9821fd1b33d5f57f94fd80b63b7fafeaac17256985018f994a01a8bbf5cbcaa4",
+        "size_bytes": 2048
+      },
+      "ram_0948.bin": {
+        "sha256": "1546c434cfb44b6324554e170c2b83a3a46687b1505ebaf6be50a482d2800a48",
+        "size_bytes": 2048
+      },
+      "ram_0952.bin": {
+        "sha256": "555fd9ec86f8fd6254ae17bee3da2b35835d1f94982c3dbbbcc44acc9d1f2338",
+        "size_bytes": 2048
+      },
+      "ram_0971.bin": {
+        "sha256": "8389eafae5730e6817388acbab7777090622e9692a1c6b11973d7b8c577fce9d",
+        "size_bytes": 2048
+      },
+      "ram_0987.bin": {
+        "sha256": "f851229cffdf6aedc82ad35f22dfe15788381d2e1f710f30a63ec6fa673a7bf4",
+        "size_bytes": 2048
+      },
+      "ram_0991.bin": {
+        "sha256": "afd79243eafe0f5b1e43617edeac993c8f8df327ecc26682856a8a72bf48066d",
+        "size_bytes": 2048
+      },
+      "ram_0994.bin": {
+        "sha256": "5bb8fec7b654aa2244a8fc2586bb4e285e5a3c54b73960b0ed9af18353302d4a",
+        "size_bytes": 2048
+      },
+      "ram_1019.bin": {
+        "sha256": "4b37391c0e55bdd77d4f7c03f8e6824659ddd388d07813ab8822defdba79fb3f",
+        "size_bytes": 2048
+      },
+      "ram_1059.bin": {
+        "sha256": "17fb52fa2e0ead4d2c1452167e8db6693b8d10c4a579efaa782bc711ee4ace10",
+        "size_bytes": 2048
+      },
+      "ram_1093.bin": {
+        "sha256": "4cc2c51feeda61918d54b009825570fd961d4a020902b2c1a66d47870fc1bc04",
+        "size_bytes": 2048
+      },
+      "ram_1101.bin": {
+        "sha256": "bae3d0296e6d767b021ca5bad16f9fb9eec7f5af3d6d34b715d90bc383d979c4",
+        "size_bytes": 2048
+      },
+      "ram_1149.bin": {
+        "sha256": "49576f9594d81a1a54b60af24860e25ae2aa234ef8769b00b27bef9d338c4bba",
+        "size_bytes": 2048
+      },
+      "states.ndjson": {
+        "sha256": "595e50e034b6df6c1e0dd8befb3a4b38612c5e37017e4339496f2e4e8bf9185c",
+        "size_bytes": 878160
+      },
+      "stdout.txt": {
+        "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+        "size_bytes": 661
+      }
+    },
+    "checkpoint_frames": [
+      899,
+      900,
+      901,
+      948,
+      952,
+      971,
+      987,
+      991,
+      994,
+      1019,
+      1059,
+      1093,
+      1101,
+      1149
+    ],
+    "classification": "natural_input_no_state_injection",
+    "description": "MesenCE natural-input reference capture for the room-0 vertical slice. Validation evidence only; no capture byte is used as reconstruction input.",
+    "emulator": {
+      "command": "Mesen.exe --testRunner --timeout=<N> --doNotSaveSettings --enableStdout --debug.scriptWindow.allowIoOsAccess=true capture.lua <rom>",
+      "exe": "Mesen.exe",
+      "exe_sha256": "ad982b4613e8847bff695d4c71b236a46fa46da1f09b3daaf0b20d7ecf2645ec",
+      "name": "MesenCE"
+    },
+    "input_windows": [
+      {
+        "buttons": [
+          "start"
+        ],
+        "end": 623,
+        "role": "natural boot",
+        "start": 620
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "end": 823,
+        "role": "natural boot",
+        "start": 820
+      },
+      {
+        "buttons": [
+          "left"
+        ],
+        "end": 952,
+        "role": "slice input",
+        "start": 900
+      },
+      {
+        "buttons": [
+          "a"
+        ],
+        "end": 952,
+        "role": "slice input",
+        "start": 948
+      }
+    ],
+    "max_frames": 1150,
+    "rom": {
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    "scenario_reference_frame_0": 899,
+    "schema": "rom-inspector-phase8-reference-capture-manifest/1",
+    "script": {
+      "path": "capture.lua",
+      "sha256": "ebe7dfa556ec2a3939453f6587a4ee2a2e8b941031852f4a751481cbf0cbf7ea"
+    }
+  },
+  "scenario_mapping": {
+    "input_sequence": "verification/input_sequence.json",
+    "tick_0_frame": 899,
+    "tick_250_frame": 1149
+  },
+  "schema": "rom-inspector-phase8-original-reference-manifest/1"
+}

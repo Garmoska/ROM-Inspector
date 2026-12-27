@@ -1,0 +1,67 @@
+{
+  "QG-01": {
+    "detail": "2009 unchanged, 8 expected modified, 0 unexpected, 0 missing, 1008/1008 protected unchanged, ROM unchanged=True",
+    "evidence": "preservation_verification.json; quality-gates/qg01_repository_integrity.log",
+    "status": "PASS"
+  },
+  "QG-02": {
+    "detail": "{\"phase8\": {\"exit\": 0, \"final_state_sha256\": \"33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140\", \"expected\": \"33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140\", \"match\": true, \"ticks\": 250}, \"phase9\": {\"exit\": 0, \"final_state_sha256\": \"659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358\", \"expected\": \"659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358\", \"match\": true, \"ticks\": 850}}",
+    "evidence": "quality-gates/qg02_baseline_regression.log",
+    "status": "PASS"
+  },
+  "QG-03": {
+    "detail": "v0.10 0 schema/0 semantic errors; v0.09 and v0.08 0/0; invalid op/kind/mask/var/target/version rejected; schema copies identical",
+    "evidence": "quality-gates/qg03_ir_schema_validation.log",
+    "status": "PASS"
+  },
+  "QG-04": {
+    "detail": "3/3 runs exit 0 in isolated temp tree (340 files: src/game_ir + runtime/run_phase10.py + slice IR/scenario/assets); no ROM/emulator/tools; PYTHONPATH unset",
+    "evidence": "quality-gates/qg04_runtime_independence.json; quality-gates/qg04_qg05_isolated.log",
+    "status": "PASS"
+  },
+  "QG-05": {
+    "detail": "3 isolated runs final hash identical (fa37b3171e1bbb43...), 93 renders byte-identical; verifier replay hash identical; reference repeat byte-identical",
+    "evidence": "quality-gates/qg05_determinism.json",
+    "status": "PASS"
+  },
+  "QG-06": {
+    "detail": "11 T02 entries (Room 0 + Room 0x0E): 11 static, 11 dynamically dispatched, 4 effect observed + differential, 11 reconstructed, 11 differentially verified, 7 off-screen/unreachable (state still verified); 0 unresolved",
+    "evidence": "evidence/t02_coverage_matrix.json; quality-gates/qg06_t02_correctness.json",
+    "status": "PASS"
+  },
+  "QG-07": {
+    "detail": "6 T13 records: 3 picked (9,11,60) + 3 off-screen records state-verified; 12,012 active-flag checks 0 mismatch; 3 pickups/record indices exact; 0 unresolved",
+    "evidence": "evidence/t13_coverage_matrix.json; quality-gates/qg07_t13_correctness.json",
+    "status": "PASS"
+  },
+  "QG-08": {
+    "detail": "Room 0x0E collision exercised (walk, slope climb/descend, jump, wall stop) with all player/scroll fields exact (224,224 checks, 0 mandatory); two transitions + two 14-tick loads verified; final state exact",
+    "evidence": "quality-gates/qg08_collision_multiscene.json; verification/comparison_results.json",
+    "status": "PASS"
+  },
+  "QG-09": {
+    "detail": "44 resources / 44 files; clean re-extraction byte-identical manifest (5ba1a02e44fcc30a...) and files; capture_bytes_used=false",
+    "evidence": "quality-gates/qg07_resource_provenance.json",
+    "status": "PASS"
+  },
+  "QG-10": {
+    "detail": "exit 0 (4.29s): 224,224 state checks, 0 mandatory mismatches, 8 classified timing diffs; events all exact (42 SFX, 10 score, 3 pickups, 2 T02, 2 transitions, 1 item use, 2 music); OAM 86 present+276 absent exact; graphics 20 checkpoints classified-only; final state exact",
+    "evidence": "verification/comparison_results.json; verification/DIFFERENTIAL_VERIFICATION_REPORT.md; quality-gates/qg06_differential_verification.log",
+    "status": "PASS"
+  },
+  "QG-11": {
+    "detail": "364 passed in 98.62s (0:01:38)",
+    "evidence": "test_results.phase10.json; test_run.log; quality-gates/pytest_results.xml",
+    "status": "PASS"
+  },
+  "QG-12": {
+    "detail": "{\"schema_has_t02_handlers_tick\": true, \"schema_has_rng_step\": true, \"schema_has_room_visit_reward\": true, \"schema_has_audio_deferred_song_tick\": true, \"schema_has_b8c5_ambient_tick\": true, \"schema_has_oscillating_meter_object\": true, \"schema_has_overlap_toggle_object\": true, \"schema_has_t02_object_quad\": true, \"schema_has_t02_oscillating_group\": true, \"schema_has_variant_rule\": true, \"schema_has_0\\\\\\\\.(8|9|10)\": true, \"design_documents_v010\": true, \"semantics_documents_ops\": true, \"resources_documents_tables\": true, \"minimal_example_validates\": true, \"room0_excerpt_parseable\": true, \"ir_tables_in_manifest\": true, \"manifest_paths_exist\": true, \"historical_reports_and_ir_unchanged\": true, \"report_exists\": true}",
+    "evidence": "quality-gates/qg09_docs_consistency.log",
+    "status": "PASS"
+  },
+  "QG-13": {
+    "detail": "7 exact commands executed: validate-only, Phase 8, Phase 9, Phase 10, differential verification, resource extraction test, full test suite (see QG-11) \u2014 all exit 0 with expected hashes",
+    "evidence": "quality-gates/qg10_reproducibility_commands.log",
+    "status": "PASS"
+  }
+}

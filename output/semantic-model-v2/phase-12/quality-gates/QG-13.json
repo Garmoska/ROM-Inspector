@@ -1,0 +1,35 @@
+{
+  "details": {
+    "scenario_a": {
+      "all_ok": true,
+      "audio_match": true,
+      "determinism_match": true,
+      "events_match": true,
+      "graphics_mandatory_match": true,
+      "oam_match": true,
+      "reference_repeat_match": true,
+      "scripts_match": true,
+      "state_mandatory_match": true
+    },
+    "scenario_b": {
+      "all_ok": true,
+      "audio_match": true,
+      "determinism_match": true,
+      "events_match": true,
+      "graphics_mandatory_match": true,
+      "oam_match": true,
+      "reference_repeat_match": true,
+      "scripts_match": true,
+      "state_mandatory_match": true
+    }
+  },
+  "evidence": [
+    "verification/comparison_a.json",
+    "verification/comparison_b.json",
+    "verification/reference_a",
+    "verification/reference_b"
+  ],
+  "id": "QG-13",
+  "status": "PASS",
+  "title": "Integrated runtime and reference capture repeatability"
+}

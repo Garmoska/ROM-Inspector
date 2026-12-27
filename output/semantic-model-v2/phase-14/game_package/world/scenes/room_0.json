@@ -1,0 +1,402 @@
+{
+ "background_tilemap_ref": "tilemap.room0",
+ "camera": {
+  "bounds_note": "initial left edge 32 = world_x(160) - screen_x(128); right limit = 480-256 = 224; left clamp at 0 implemented by scroll_stream.",
+  "follow_center_x": 128,
+  "initial_left_x": 32,
+  "max_left_x": 224,
+  "mode": "horizontal_follow",
+  "viewport_height": 192,
+  "viewport_width": 256
+ },
+ "collision_map_ref": "tilemap.room0",
+ "exit_lists": {
+  "bottom": {
+   "evidence": [
+    "phase7:exit_lists[0x00]",
+    "fixed:$03DD/$03DE header load",
+    "bank0:$83CA-$83F0"
+   ],
+   "list_pointer_cpu": "$C73F",
+   "records": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x00][1]",
+      "phase7:special_stubs $7A-$7F",
+      "fixed:$C713-$C73B"
+     ],
+     "modeled": false,
+     "record_cpu": "$C73F",
+     "target_room": 122,
+     "target_scene": null,
+     "threshold": 65535
+    }
+   ]
+  },
+  "top": {
+   "evidence": [
+    "phase7:exit_lists[0x00]",
+    "fixed:$03DB/$03DC header load",
+    "bank0:$83A0-$83C7"
+   ],
+   "list_pointer_cpu": "$C73C",
+   "records": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x00][0]",
+      "fixed:$C713-$C73B"
+     ],
+     "modeled": false,
+     "record_cpu": "$C73C",
+     "target_room": 255,
+     "target_scene": null,
+     "threshold": 65535
+    }
+   ]
+  }
+ },
+ "height_tiles": 24,
+ "id": "room_0",
+ "item_use_rules": [
+  {
+   "clear_queue_vars": [
+    "queue.a0",
+    "queue.b0"
+   ],
+   "evidence": [
+    "bank0:$8B0E-$8B1F item-use dispatch",
+    "bank0:$8BC0-$8C2C key-use object handler entry",
+    "bank0:$8C80-$8CF1 flag set + two $9754 spawns + score +2",
+    "fixed:$9754-$976B deferred event record",
+    "validation:natural key/door capture frames 1475-1571"
+   ],
+   "f2_var": "queue.f2",
+   "id": "room0.key_opens_door",
+   "inventory_record_var": "queue.b3",
+   "last_sfx_var": "last_sfx_id",
+   "required_record_index": 9,
+   "score_add": 2,
+   "score_digits": 4,
+   "score_var": "score",
+   "sfx_id": 12,
+   "sfx_resource": "audio.sfx_12",
+   "source_room": 0,
+   "tail_spawns": [
+    13,
+    4,
+    44,
+    13,
+    5,
+    52
+   ],
+   "timers_vars": [
+    "queue.timer0",
+    "queue.timer1",
+    "queue.timer2",
+    "queue.timer3"
+   ],
+   "transition_id": "room0_to_room0e",
+   "visited_flag_value": 1,
+   "visited_flag_var": "progress.visited_flag0"
+  }
+ ],
+ "load": {
+  "adjust_iterations": 32,
+  "column_fine_mask": 7,
+  "evidence": [
+   "phase7:room_descriptor_inventory.json#room_headers[room_id=0]",
+   "fixed:$C500-$C712",
+   "bank0:$83F2/$845E/$84EC-$852C",
+   "validation:natural return Room 0x0E->Room 0 frames 2702-2718 (Phase 10 capture)"
+  ],
+  "left_boundary_fine_mask": 31,
+  "left_limit_map_col": 8,
+  "loader": "ordinary_room_change",
+  "queue_reset_a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "queue_reset_b": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ring_init": 32,
+  "script_table_end_index": 2,
+  "script_table_start_index": 0,
+  "start_coord": 0,
+  "stream_columns": 32,
+  "ticks": 14,
+  "width_blocks": 15
+ },
+ "name": "Dizzy's house (starting room)",
+ "out_of_scope": [
+  "Room 0 low-screen exit ($7A special room) is not naturally reachable; not modeled",
+  "Room-0 script object handler 3 high object is rendered but not naturally reachable in this scenario",
+  "Room 0 per-frame auxiliary script stream entries $F4E1 (two $87E4 meter +2 objects at (408,88)/(440,88)), $BDE3 room-ready banner and $F4B8 bank-8 OAM priority pass are presentation/unreachable and not modeled; verified no mapped-state effect in the scenario",
+  "$9754 deferred door-opening nametable overlay remains presentation-only (Phase 9 U15)"
+ ],
+ "room_id": 0,
+ "room_script_stream": {
+  "dispatch_bank": "fixed",
+  "dispatch_cpu": "$F48A",
+  "entries": [
+   {
+    "evidence": [
+     "bank1:$9FDC",
+     "fixed:$F482-$F4B7",
+     "phase11:room_scripts metadata",
+     "validation:Room 0 initial BDE3 $074B=1 no-op"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$BDE3",
+    "handler_shim_cpu": "$BDE3",
+    "id": "room_0.script.00",
+    "kind": "room_ready_banner",
+    "order": 0,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": true,
+    "semantics": "$BDE3 checks $074B room_ready; when not ready draws the banner/text and runs counters via jump table; when ready (v0.11 scenarios) it immediately returns to $F4AF. Presentation-only.",
+    "stream_offset": 0,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$9FDC",
+     "fixed:$F482-$F4B7",
+     "phase11:room_scripts metadata",
+     "validation:Room 0 initial BDE3 $074B=1 no-op"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$87E4",
+    "handler_shim_cpu": "$F4E1",
+    "id": "room_0.script.01",
+    "kind": "meter_bonus_object",
+    "order": 1,
+    "parameter_bytes_hex": "980158",
+    "parameters": {
+     "screen_y": 88,
+     "world_x": 408
+    },
+    "presentation_only": false,
+    "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+    "stream_offset": 2,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$9FDC",
+     "fixed:$F482-$F4B7",
+     "phase11:room_scripts metadata",
+     "validation:Room 0 initial BDE3 $074B=1 no-op"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$87E4",
+    "handler_shim_cpu": "$F4E1",
+    "id": "room_0.script.02",
+    "kind": "meter_bonus_object",
+    "order": 2,
+    "parameter_bytes_hex": "b80158",
+    "parameters": {
+     "screen_y": 88,
+     "world_x": 440
+    },
+    "presentation_only": false,
+    "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+    "stream_offset": 7,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$9FDC",
+     "fixed:$F482-$F4B7",
+     "phase11:room_scripts metadata",
+     "validation:Room 0 initial BDE3 $074B=1 no-op"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$B88B",
+    "handler_shim_cpu": "$B88B",
+    "id": "room_0.script.03",
+    "kind": "ambient_b8c5",
+    "order": 3,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$B88B B8C5 ambient state machine executed at this stream position (every normal frame); drawing presentation-only.",
+    "stream_offset": 12,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$9FDC",
+     "fixed:$F482-$F4B7",
+     "phase11:room_scripts metadata",
+     "validation:Room 0 initial BDE3 $074B=1 no-op"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$8966",
+    "handler_shim_cpu": "$8966",
+    "id": "room_0.script.04",
+    "kind": "t13_slot_scan",
+    "order": 4,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick override).",
+    "stream_offset": 14,
+    "trigger": "every_normal_frame"
+   }
+  ],
+  "evidence": [
+   "fixed:$F482-$F4B7",
+   "fixed:$F4E1-$F507",
+   "bank1:$9FDC",
+   "phase7:room_headers aux_pointer_2",
+   "phase11:room_scripts_room0_room0e_room13.json",
+   "validation:Room 0 initial BDE3 $074B=1 no-op"
+  ],
+  "stream_bank": 1,
+  "stream_cpu": "$9FDC",
+  "stream_resource": "table.aux_script_stream_room0",
+  "terminator_hex": "0000"
+ },
+ "room_scripts": [],
+ "scene_transitions": [
+  {
+   "evidence": [
+    "phase7:room_descriptor_inventory.json#scripted_transitions[0]",
+    "bank0:$A54D-$A5C5",
+    "bank0:$A56B-$A573 visited flag",
+    "fixed:$F81A-$F84B overlap helper",
+    "fixed:$F8E6-$F908 first-visit reward",
+    "validation:natural key/door capture transition frame 1571",
+    "superceded in v0.10: first visit reward now modeled generically by room_visit_reward ($F8E6)"
+   ],
+   "id": "room0_to_room0e",
+   "record_cpu": "$A5E1",
+   "sfx_id": 15,
+   "sfx_resource": "audio.sfx_15",
+   "source_room": 0,
+   "spawn_screen_y": 184,
+   "spawn_world_x": 720,
+   "target_room": 14,
+   "target_scene": "room_0e",
+   "transition_index": 0,
+   "trigger_x": 430,
+   "trigger_x_half_extent": 9,
+   "trigger_y": 170,
+   "trigger_y_extent": 26,
+   "visited_flag_index": 0,
+   "visited_flag_var": "progress.visited_flag0"
+  }
+ ],
+ "script_handlers": [
+  {
+   "draw_y_offset": -8,
+   "entry_index": 0,
+   "evidence": [
+    "phase7:t02_script_table.entries[0]",
+    "bank1:$9365-$93C9",
+    "bank1:$8BA0+11*3=$8BC1",
+    "fixed:$F84C-$F882",
+    "fixed:$C200[0]=0",
+    "fixed:$F918[0]=1"
+   ],
+   "flag_bit": 0,
+   "flag_mask": 1,
+   "flag_word_var": "script.flag_word",
+   "handler_cpu": "$9365",
+   "handler_index": 2,
+   "id": "room0.h2.p11",
+   "kind": "overlap_toggle_object",
+   "overlap_x_extent": 12,
+   "overlap_x_offset": 8,
+   "overlap_y_extent": 10,
+   "overlap_y_offset": 16,
+   "parameter": 11,
+   "pattern_table": 0,
+   "sprite_attr": 1,
+   "table_cpu": "$8BA0",
+   "table_entry_index": 11,
+   "table_resource": "table.t02_handler2_toggle",
+   "table_stride": 3,
+   "tile_base": 207,
+   "trigger_pending_var": "pickup.pending"
+  },
+  {
+   "draw_y_offset": -8,
+   "entry_index": 1,
+   "evidence": [
+    "phase7:t02_script_table.entries[1]",
+    "bank1:$93CA-$942E",
+    "bank1:$8C18+11*3=$8C39",
+    "fixed:$F84C-$F882",
+    "fixed:$C200[1]=0",
+    "fixed:$F918[1]=2"
+   ],
+   "flag_bit": 1,
+   "flag_mask": 2,
+   "flag_word_var": "script.flag_word",
+   "handler_cpu": "$93CA",
+   "handler_index": 3,
+   "id": "room0.h3.p11",
+   "kind": "overlap_toggle_object",
+   "overlap_x_extent": 12,
+   "overlap_x_offset": 8,
+   "overlap_y_extent": 10,
+   "overlap_y_offset": 16,
+   "parameter": 11,
+   "pattern_table": 0,
+   "sprite_attr": 1,
+   "table_cpu": "$8C18",
+   "table_entry_index": 11,
+   "table_resource": "table.t02_handler3_toggle",
+   "table_stride": 3,
+   "tile_base": 211,
+   "trigger_pending_var": "pickup.pending"
+  }
+ ],
+ "sprite_palette_ref": "palette.room0_sprites",
+ "width_tiles": 60,
+ "world_objects": [
+  {
+   "evidence": [
+    "phase7:room_descriptor_inventory.json#t13_object_graphics.records[9]",
+    "bank0:$888D-$8965 T13 object slot setup",
+    "bank0:$89CC-$8A62 object overlap interaction",
+    "bank0:$8B22/$F2B0 key pickup path",
+    "validation:frame 1231 OAM shows key on pickup tick, absent next tick",
+    "validation:return to Room 0 key stays collected (compact record byte3 $05FD cleared, no respawn)"
+   ],
+   "id": "room0.t13_record_09",
+   "interaction": {
+    "active_var": "t13.record_09_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 4,
+   "record_index": 9,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room0_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 233,
+     "bottom_right": 234,
+     "top_left": 231,
+     "top_right": 232
+    }
+   },
+   "screen_y": 40,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8613",
+   "world_x": 100
+  }
+ ]
+}

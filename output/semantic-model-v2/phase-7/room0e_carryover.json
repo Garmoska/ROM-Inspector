@@ -1,0 +1,74 @@
+{
+  "schema": "rom-inspector-phase7-room0e-carryover/1",
+  "scenario_id": "scenario_room0e_carryover",
+  "scenario_sha256": "9f3350e6dde1d04799d49acc967374a31d6dcfd9c5022dc258b751c8ec6e6552",
+  "prior_scenario_id": "scenario_room0_phase6_regression",
+  "carryover": {
+    "initial_state_kind": "prior_scenario_state",
+    "prior_scenario_id": "scenario_room0_phase6_regression",
+    "prior_operations_carried": 31,
+    "prior_known_bytes": 8192,
+    "prior_unknown_bytes": 0,
+    "prior_total_writes": 31648,
+    "prior_operation_ids_sample": [
+      "OP-V01-FA45-001",
+      "OP-V01-DE1C-001",
+      "OP-V01-DE1C-002",
+      "OP-V01-DE1C-003",
+      "OP-V01-DE1C-004"
+    ],
+    "carryover_policy": "prior scenario operations re-applied through the unchanged Phase 6 engine; bytes not written by the new scenario remain prior-state final writers or unknown",
+    "anchor_note": null
+  },
+  "combined_operations": 63,
+  "prior_operations": 31,
+  "scenario_operations": 32,
+  "total_writes": 47392,
+  "after_room0e_entry": {
+    "known_bytes": 8192,
+    "unknown_bytes": 0,
+    "reconstruction_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+    "prior_writer_bytes": 352,
+    "prior_writer_ranges": [
+      "$07F0-$081F",
+      "$0A90-$0ADF",
+      "$0C80-$0CEF",
+      "$0FB0-$0FFF",
+      "$1D00-$1D1F"
+    ],
+    "prior_writer_operations": {
+      "OP-V02-CLEAR-001": 272,
+      "OP-V02-DE1C-013": 32,
+      "OP-V02-FA45-001": 32,
+      "OP-V02-INLINE-004": 16
+    },
+    "prior_writer_bytes_after_return": 336
+  },
+  "after_return_room0": {
+    "known_bytes": 8192,
+    "unknown_bytes": 0,
+    "reconstruction_sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc"
+  },
+  "equals_full_scenario_state": true,
+  "fresh_unknown_state": {
+    "operations": 19,
+    "known_bytes": 7840,
+    "unknown_bytes": 352,
+    "unknown_ranges": [
+      "$07F0-$081F",
+      "$0A90-$0ADF",
+      "$0C80-$0CEF",
+      "$0FB0-$0FFF",
+      "$1D00-$1D1F"
+    ],
+    "reconstruction_emitted": false,
+    "known_mask_sha256": "cff25549f02d863a8ee42fc6815089d82fd9a8d68b76733b2472107b999bb04a",
+    "known_bytes_vs_snapshot_0914": {
+      "outcome": "partial_unknown",
+      "compared_known_bytes": 7840,
+      "unknown_skipped_bytes": 352,
+      "matches": 7840,
+      "mismatches": 0
+    }
+  }
+}

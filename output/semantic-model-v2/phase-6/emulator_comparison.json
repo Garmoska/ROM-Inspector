@@ -1,0 +1,106 @@
+{
+  "schema": "rom-inspector-emulator-comparison/1",
+  "module": "rom_inspector.chr_ram_timeline",
+  "module_version": "1.0.0",
+  "fceux": {
+    "emulator": "FCEUX",
+    "version": "2.8.1 (win64 portable)",
+    "artifact_path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+    "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "size_bytes": 8192,
+    "capture_conditions": {
+      "session": "1200-frame scripted session",
+      "snapshot_frame": 960,
+      "input_schedule": "Start at frames 620/820/920/1000; Right held frames 1060-1140",
+      "per_write_trace": "not available (snapshots and sparse CPU traces only)"
+    }
+  },
+  "mesence": {
+    "emulator": "MesenCE (Mesen.exe)",
+    "version": "2.2.1+d4fd23ec48806984f741be6bc186a648815c8ca2",
+    "artifact_path": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+    "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "size_bytes": 8192,
+    "capture_conditions": {
+      "capture_id": "companion-capture-01",
+      "product_version": "2.2.1+d4fd23ec48806984f741be6bc186a648815c8ca2",
+      "source_commit": "d4fd23ec48806984f741be6bc186a648815c8ca2",
+      "snapshot_artifact": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+      "snapshot_frame": 960,
+      "per_write_trace": "69,132 PPU-bus writes and CPU $2007 writes paired 1:1; 31,648 CHR-RAM writes; capture not truncated.",
+      "run_id": "run-a",
+      "frames_captured": 1205,
+      "snapshot_frames": [
+        240,
+        600,
+        960,
+        1200,
+        1205
+      ],
+      "input_windows": [
+        {
+          "start": 620,
+          "end": 623,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 820,
+          "end": 823,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 920,
+          "end": 923,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 1000,
+          "end": 1003,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 1060,
+          "end": 1140,
+          "buttons": [
+            "right"
+          ]
+        }
+      ],
+      "truncated_flags": {
+        "ppu_bus_writes": false,
+        "cpu_ppu_reg_writes": false,
+        "apu_writes": false,
+        "mapper_writes": false,
+        "state_ram_writes": false,
+        "queue_flushes": false,
+        "exec_events": false,
+        "exec_highfreq": false,
+        "per_frame_ram": false
+      }
+    }
+  },
+  "comparison": {
+    "bytes_compared": 8192,
+    "fceux_size_bytes": 8192,
+    "mesen_size_bytes": 8192,
+    "sizes_equal": true,
+    "hashes_equal": true,
+    "differing_bytes": 0,
+    "differing_offsets_sample": [],
+    "fully_identical": true
+  },
+  "epistemic_distinction": {
+    "emulator_agreement": "FCEUX 2.8.1 and MesenCE 2.2.1+d4fd23ec agree byte-for-byte on all 8,192 bytes of the frame-960 CHR-RAM snapshot for room 0 under the captured input script.",
+    "independent_rom_reconstruction": "This agreement is separate from the independent ROM-only temporal reconstruction in chr_ram_reconstruction.bin; that reconstruction uses ROM tables/decoders and only compares against captures afterwards.",
+    "hardware_behavior": "Emulator agreement is not hardware proof; neither emulator capture nor the reconstruction independently establishes real-hardware timing or behavior."
+  },
+  "status": "passed"
+}

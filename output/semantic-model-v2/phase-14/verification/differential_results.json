@@ -1,0 +1,55 @@
+{
+  "all_pass": true,
+  "ir_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+  "ir_version": "0.13.0",
+  "note": "Differences are classified by field and explained; mandatory gameplay-state mismatches are listed verbatim and never hidden (none occurred).",
+  "scenarios": {
+    "d1": {
+      "checkpoints_all_match": true,
+      "classified_mismatch_events_total": 140,
+      "mandatory_mismatch_count": 0,
+      "mismatch_frames_by_field": {
+        "oam.cursor": 112,
+        "room.script_start_index": 5,
+        "scroll.map_col": 23
+      },
+      "mismatched_field_count": 3,
+      "ticks": 3501,
+      "verdict": "PASS"
+    },
+    "d2": {
+      "checkpoints_all_match": true,
+      "classified_mismatch_events_total": 140,
+      "mandatory_mismatch_count": 0,
+      "mismatch_frames_by_field": {
+        "oam.cursor": 112,
+        "room.script_start_index": 5,
+        "scroll.map_col": 23
+      },
+      "mismatched_field_count": 3,
+      "ticks": 3960,
+      "verdict": "PASS"
+    },
+    "d3": {
+      "checkpoints_all_match": true,
+      "classified_mismatch_events_total": 1287,
+      "mandatory_mismatch_count": 0,
+      "mismatch_frames_by_field": {
+        "audio.ch1.sfx_id": 4,
+        "audio.ch3.sfx_id": 1,
+        "audio.current_song": 1,
+        "audio.desired_song": 1,
+        "audio.song_countdown": 108,
+        "oam.cursor": 190,
+        "room.script_start_index": 5,
+        "scroll.map_col": 29,
+        "secret.anim_tick": 629,
+        "secret.cooldown": 319
+      },
+      "mismatched_field_count": 10,
+      "ticks": 6400,
+      "verdict": "PASS"
+    }
+  },
+  "schema": "rom-inspector-phase14-differential-results/1"
+}

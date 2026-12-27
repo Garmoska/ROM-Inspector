@@ -1,0 +1,51 @@
+{
+ "$id": "https://rom-inspector.local/schemas/phase14/package_manifest.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "file_count": {
+   "minimum": 0,
+   "type": "integer"
+  },
+  "files": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "bytes": {
+      "minimum": 0,
+      "type": "integer"
+     },
+     "path": {
+      "type": "string"
+     },
+     "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path",
+     "bytes",
+     "sha256"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "schema": {
+   "const": "phase14-package-manifest/1"
+  },
+  "total_bytes": {
+   "minimum": 0,
+   "type": "integer"
+  }
+ },
+ "required": [
+  "schema",
+  "file_count",
+  "total_bytes",
+  "files"
+ ],
+ "title": "Phase 14 extracted game package manifest",
+ "type": "object"
+}

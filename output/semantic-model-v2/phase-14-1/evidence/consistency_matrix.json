@@ -1,0 +1,337 @@
+{
+  "audit_date": "2026-12-27",
+  "distinctions": {
+    "decoded_handlers_vs_unused_indices": "32 in-table handler indices 0-31 (30 decoded, 2 stub: 0 noop, 4 dispatch-guard) all referenced by the 64 T13 records; 8 out-of-table indices 32-39 are unused and not dispatch targets (bank0 $8C7D+ is code).",
+    "implemented_vs_capture_exercised": "Implementation exists for all reconstructed T02 kinds and all 32 item-use descriptors; natural-capture exercise is limited as listed above and never inferred from implementation alone.",
+    "static_only_vs_runtime_confirmed": "Runtime capture evidence is D1/D2/D3 only. Capture-confirmed mechanics: scratch room-entry clear, $B252 overlap/meter, $BEFC cursor-coupled RNG, $FC11 popup counter/draw law, frame-counter freeze, item handlers 1/4/31 dispatch, lift ride 0x2D->0x2E, room_change persistence, T02 h0/h2/h3/h5/h6/h8/h9/h10 state/trigger evolution. STATIC_ONLY: $B43F active branches, $B129 active path, $B9FA active path, on-screen $D63F usage, death animation progression/respawn/game-over, reset profiles P1-P4, room 0x2F lift, T02 h12 trigger, 29 item-use handlers, T02 handler 1/4/7/11/13 (out of scope).",
+    "t02_handler3_table": "Bank1 $8C18-$8C8C holds 39 3-byte records (params 0-38); IR/package table asset extracts params 0-11 (36 bytes) only; params 12-38 are used by non-target rooms and not extracted. Not the bank0 $8C3D T13 jump table.",
+    "total_vs_mapped_variables": {
+      "mapped_differential": 757,
+      "total": 799,
+      "unmapped": 42
+    }
+  },
+  "headline_facts": [
+    {
+      "actual": "0.13.0",
+      "fact": "Game IR version 0.13.0",
+      "reported": "0.13.0",
+      "result": "MATCH",
+      "source": "vertical_slice/game_ir.json $.ir_version"
+    },
+    {
+      "actual": 799,
+      "fact": "799 state variables",
+      "note": "757 of 799 are mapped differential variables (ram_address, non-ephemeral, non-ram_mapping); 42 are tmp/ephemeral/ram_mapping variables.",
+      "reported": 799,
+      "result": "MATCH",
+      "source": "$.state.variables length"
+    },
+    {
+      "actual": [
+        "room_0",
+        "room_0e",
+        "room_13",
+        "room_15",
+        "room_11",
+        "room_2d",
+        "room_2e",
+        "room_2f"
+      ],
+      "fact": "8 scenes: rooms 0x00,0x0E,0x0D,0x0F,0x11,0x2D,0x2E,0x2F",
+      "reported": [
+        "room_0",
+        "room_0e",
+        "room_13",
+        "room_15",
+        "room_11",
+        "room_2d",
+        "room_2e",
+        "room_2f"
+      ],
+      "result": "MATCH",
+      "room_ids_hex": [
+        "0x0",
+        "0xe",
+        "0xd",
+        "0xf",
+        "0x11",
+        "0x2d",
+        "0x2e",
+        "0x2f"
+      ],
+      "source": "$.scenes[].id + room_id"
+    },
+    {
+      "actual": 71,
+      "fact": "71 tables",
+      "reported": 71,
+      "result": "MATCH",
+      "source": "$.resources.tables length"
+    },
+    {
+      "actual": {
+        "count": 32,
+        "decoded": 30,
+        "stub": 2
+      },
+      "fact": "32 item-use handler descriptors (30 decoded, 2 stub)",
+      "note": "8 'unused' refers to out-of-table indices 32-39 (no T13 record references them), not to descriptors.",
+      "reported": "32 (30 decoded, 2 stub)",
+      "result": "MATCH",
+      "source": "$.resources.item_use_handlers + $.extensions.phase14.item_use_classification"
+    },
+    {
+      "actual": {
+        "asset_descriptors": 121,
+        "ir_descriptor_count": 121,
+        "sprites": 1047,
+        "subdescriptors": 431
+      },
+      "fact": "121 metasprite descriptors",
+      "reported": 121,
+      "result": "MATCH",
+      "source": "$.resources.metasprite_descriptors[0] + assets/metasprite/metasprite_descriptors.json"
+    },
+    {
+      "actual": [
+        "cold_reset",
+        "soft_reset",
+        "death_respawn",
+        "game_over_new_game",
+        "room_change"
+      ],
+      "fact": "5 reset profiles",
+      "reported": [
+        "cold_reset",
+        "soft_reset",
+        "death_respawn",
+        "game_over_new_game",
+        "room_change"
+      ],
+      "result": "MATCH",
+      "source": "$.reset_profiles[].profile_kind"
+    },
+    {
+      "actual": {
+        "ir": 56,
+        "package": 56
+      },
+      "fact": "56 unresolved registry entries",
+      "reported": 56,
+      "result": "MATCH",
+      "source": "$.unresolved + metadata/unresolved_registry.json"
+    },
+    {
+      "actual": {
+        "PARTIAL": 3,
+        "PASS": 24
+      },
+      "fact": "Quality Gates 24 PASS, 3 PARTIAL, 0 FAIL",
+      "partial_gates": [
+        "QG-14",
+        "QG-18",
+        "QG-22"
+      ],
+      "reported": "24 PASS, 3 PARTIAL, 0 FAIL",
+      "result": "MATCH",
+      "source": "quality-gates/quality_gates.json tally + individual QG files"
+    },
+    {
+      "actual": {
+        "failed": 6,
+        "passed": 469,
+        "unexpected": []
+      },
+      "fact": "469 passed, 6 known historical test failures",
+      "note": "Phase 14 baseline. Phase 14.1 rerun: 468 passed, 7 failed (6 unchanged historical + test_no_new_files_outside_phase14_tools_tests failing solely due to the new phase-14-1/ directory).",
+      "reported": "469 passed, 6 failed",
+      "result": "MATCH",
+      "source": "verification/pytest_results.json"
+    },
+    {
+      "actual": {
+        "d1": {
+          "compared_variables": 757,
+          "mandatory_mismatch_count": 0,
+          "ticks": 3501,
+          "verdict": "PASS"
+        },
+        "d2": {
+          "compared_variables": 757,
+          "mandatory_mismatch_count": 0,
+          "ticks": 3960,
+          "verdict": "PASS"
+        },
+        "d3": {
+          "compared_variables": 757,
+          "mandatory_mismatch_count": 0,
+          "ticks": 6400,
+          "verdict": "PASS"
+        }
+      },
+      "fact": "D1/D2/D3 zero mandatory gameplay-state mismatches",
+      "note": "757 mapped variables each; ticks 3501/3960/6400; checkpoints all match; classified residual events 140/140/1287.",
+      "reported": 0,
+      "result": "MATCH",
+      "source": "verification/differential_d{1,2,3}.json + differential_results.json"
+    },
+    {
+      "actual": {
+        "all_identical": true,
+        "rom_inspector_imported": false,
+        "runs_per_scenario": 3,
+        "scenarios": {
+          "d1": {
+            "identical": true,
+            "run_count": 3
+          },
+          "d2": {
+            "identical": true,
+            "run_count": 3
+          },
+          "d3": {
+            "identical": true,
+            "run_count": 3
+          }
+        }
+      },
+      "fact": "Three isolated deterministic executions per scenario",
+      "reported": 3,
+      "result": "MATCH",
+      "source": "verification/determinism_report.json"
+    },
+    {
+      "actual": {
+        "bytes": 1552144,
+        "files": 171,
+        "indexed_bytes": 1523328,
+        "indexed_files": 169,
+        "manifest_bytes": 27973,
+        "readme_bytes": 843
+      },
+      "fact": "171 package files, 1,543,334 bytes (Phase 14 baseline)",
+      "note": "Verified at Phase 14.1 audit start: 171 files / 1,543,334 bytes (169 indexed 1,514,518 + manifest 27,973 + README 843). After the approved Phase 14.1 correction of metadata/unresolved_registry.json the indexed total is 1,523,328 and the package total is 1,552,144 bytes; file count remains 171.",
+      "reported": {
+        "bytes": 1543334,
+        "files": 171
+      },
+      "result": "MATCH_STARTING",
+      "source": "game_package/** actual files + metadata/package_manifest.json"
+    },
+    {
+      "actual": {
+        "bad": 0,
+        "entries": 440,
+        "file_count": 440,
+        "missing": 0,
+        "sum_bytes": 8588188,
+        "total_bytes": 8588188
+      },
+      "coverage": {
+        "phase14_files": 423,
+        "shared_files": 4,
+        "tests_files": 4,
+        "tools_files": 9
+      },
+      "fact": "Artifact manifest coverage and consistency (440 files)",
+      "reported": 440,
+      "result": "MATCH",
+      "source": "artifact_manifest.json"
+    },
+    {
+      "actual": {
+        "copies_identical": true,
+        "sha256": "59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf",
+        "size": 252598
+      },
+      "fact": "Schema 252,598 bytes SHA-256 59480c...; copies byte-identical",
+      "reported": "252598 / 59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf",
+      "result": "MATCH",
+      "source": "src/game_ir/schema/game-ir.schema.json + docs/game-ir/game-ir.schema.json"
+    },
+    {
+      "actual": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "fact": "ROM SHA-256 6bc07e1f... unchanged",
+      "reported": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "result": "MATCH",
+      "source": "ROM input file"
+    },
+    {
+      "actual": "2739015244b3c0df6a62e03babb9e5ae0afb49390a9ca8e3a62a43cc5d42f7f7",
+      "fact": "Accepted v0.12.0 IR SHA-256 27390152... unchanged",
+      "reported": "2739015244b3c0df6a62e03babb9e5ae0afb49390a9ca8e3a62a43cc5d42f7f7",
+      "result": "MATCH",
+      "source": "phase-12/vertical_slice/game_ir.json"
+    },
+    {
+      "actual": "b0cb721952b466a6cbe24fff5bc6a2310b0528421a1586fdffe1c65e3ab411ed",
+      "fact": "resources.py SHA-256 b0cb7219... unchanged",
+      "reported": "b0cb721952b466a6cbe24fff5bc6a2310b0528421a1586fdffe1c65e3ab411ed",
+      "result": "MATCH",
+      "source": "src/game_ir/systems/resources.py"
+    },
+    {
+      "actual": {
+        "entries": 8572,
+        "sha256": "04ddd9aba3920f13173ea995d99c4029620a4e0fe886084caad4e42b2f5e4cbd"
+      },
+      "fact": "Phase 14 starting-state manifest 8572 entries, SHA-256 04ddd9ab...",
+      "reported": {
+        "entries": 8572,
+        "sha256": "04ddd9aba3920f13173ea995d99c4029620a4e0fe886084caad4e42b2f5e4cbd"
+      },
+      "result": "MATCH",
+      "source": "phase-14/evidence/phase14_starting_state.sha256.json"
+    },
+    {
+      "actual": {
+        "animations": 1,
+        "audio": 11,
+        "decor": 1,
+        "files": 8,
+        "palettes": 17,
+        "sprite_tables": 1,
+        "tilemaps": 9
+      },
+      "fact": "Resource counts: 8 CHR, 9 tilemaps, 17 palettes, 1 sprite table, 1 animation, 1 decor, 11 audio",
+      "reported": "8/9/17/1/1/1/11",
+      "result": "MATCH",
+      "source": "$.resources.*"
+    },
+    {
+      "actual": {
+        "metasprite_descriptors": 121,
+        "procedures": 23,
+        "script_handlers": 61,
+        "t13_records": 64,
+        "tables": 71,
+        "world_objects": 20
+      },
+      "fact": "Package components: 20 world objects, 61 script handlers, 64 T13 records, 23 procedures, 71 tables, 121 metasprite descriptors",
+      "reported": "20/61/64/23/71/121",
+      "result": "MATCH",
+      "source": "game_package/metadata/completeness.json"
+    },
+    {
+      "actual": {
+        "all_ok": true,
+        "documents": [
+          "0.8.0:True",
+          "0.9.0:True",
+          "0.10.0:True",
+          "0.11.0:True",
+          "0.12.0:True",
+          "0.13.0:True"
+        ],
+        "schema_copies_identical": true
+      },
+      "fact": "Compatibility v0.8.0-v0.13.0 documents load/validate/run",
+      "reported": "all OK",
+      "result": "MATCH",
+      "source": "verification/compatibility_report.json"
+    }
+  ],
+  "headline_facts_all_match": true,
+  "schema": "rom-inspector-phase14-1-consistency-matrix/1"
+}

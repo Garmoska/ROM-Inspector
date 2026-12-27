@@ -1,0 +1,441 @@
+{
+  "schema": "rom-inspector-phase7-scenario/1",
+  "scenario_id": "scenario_room0e_carryover",
+  "description": "Prior-state carryover scenario: starts from the reconstructed room-0 state (scenario_room0_phase6_regression) and applies only V03 (room 0x0E room_change) and V04 (return room 0 room_change). Demonstrates 352 CHR-RAM bytes whose final writers remain prior room-0 operations.",
+  "initial_state": {
+    "kind": "prior_scenario_state",
+    "prior_scenario_id": "scenario_room0_phase6_regression",
+    "description": "State carried from scenario_room0_phase6_regression (31 operations, 8,192 known bytes, frame 960 equivalent). Prior operations are re-applied through the unchanged Phase 6 engine."
+  },
+  "initial_room": 14,
+  "input_script": {
+    "windows": [
+      {
+        "start": 620,
+        "end": 623,
+        "buttons": [
+          "start"
+        ]
+      },
+      {
+        "start": 820,
+        "end": 823,
+        "buttons": [
+          "start"
+        ]
+      },
+      {
+        "start": 920,
+        "end": 923,
+        "buttons": [
+          "start"
+        ]
+      },
+      {
+        "start": 1000,
+        "end": 1003,
+        "buttons": [
+          "start"
+        ]
+      }
+    ]
+  },
+  "frame_policy": {
+    "multi_frame_operation_policy": "report_in_progress",
+    "frame_targets_require_complete_schedule": true
+  },
+  "steps": [
+    {
+      "step_id": "V03",
+      "visit_index": 2,
+      "room_id": 14,
+      "path": "room_change",
+      "transition_reason": "scripted_transition_record_0_state_injected",
+      "include_intro_prelude": false,
+      "operation_frames": [
+        {
+          "frame_start": 904,
+          "frame_end": 905,
+          "call_frame": 904,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 905,
+          "frame_end": 907,
+          "call_frame": 905,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 907,
+          "frame_end": 908,
+          "call_frame": 907,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 908,
+          "frame_end": 908,
+          "call_frame": 908,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 908,
+          "frame_end": 912,
+          "call_frame": 908,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 912,
+          "frame_end": 912,
+          "call_frame": 912,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 912,
+          "frame_end": 912,
+          "call_frame": 912,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 912,
+          "frame_end": 912,
+          "call_frame": 912,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 912,
+          "frame_end": 912,
+          "call_frame": 912,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 912,
+          "frame_end": 912,
+          "call_frame": 912,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 913,
+          "frame_end": 913,
+          "call_frame": 913,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 913,
+          "frame_end": 913,
+          "call_frame": 913,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 913,
+          "frame_end": 913,
+          "call_frame": 913,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 913,
+          "frame_end": 913,
+          "call_frame": 913,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 913,
+          "frame_end": 913,
+          "call_frame": 913,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 913,
+          "frame_end": 913,
+          "call_frame": 913,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 913,
+          "frame_end": 913,
+          "call_frame": 913,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 913,
+          "frame_end": 913,
+          "call_frame": 913,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 913,
+          "frame_end": 913,
+          "call_frame": 913,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        }
+      ],
+      "notes": "State-injected harness transition $A54D record 0 (0x00 -> 0x0E). Observed execution: room id changes at frame 900; room-enter loader hooks C1E3/DE1C at 904-908, C6C2 inline list at 908-912, 888D/8920/DEA2 HUD+T13 objects at 913. The loader set matches the static room_change path (no $92AA, $8001, DE1C(6) or final DE1C(4))."
+    },
+    {
+      "step_id": "V04",
+      "visit_index": 3,
+      "room_id": 0,
+      "path": "room_change",
+      "transition_reason": "scripted_transition_record_8_return_state_injected",
+      "include_intro_prelude": false,
+      "operation_frames": [
+        {
+          "frame_start": 919,
+          "frame_end": 920,
+          "call_frame": 919,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 920,
+          "frame_end": 922,
+          "call_frame": 920,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 922,
+          "frame_end": 923,
+          "call_frame": 922,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 923,
+          "frame_end": 923,
+          "call_frame": 923,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 923,
+          "frame_end": 926,
+          "call_frame": 923,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 926,
+          "frame_end": 926,
+          "call_frame": 926,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 926,
+          "frame_end": 926,
+          "call_frame": 926,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 926,
+          "frame_end": 927,
+          "call_frame": 926,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 928,
+          "frame_end": 928,
+          "call_frame": 928,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 928,
+          "frame_end": 928,
+          "call_frame": 928,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 928,
+          "frame_end": 928,
+          "call_frame": 928,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 928,
+          "frame_end": 928,
+          "call_frame": 928,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        },
+        {
+          "frame_start": 928,
+          "frame_end": 928,
+          "call_frame": 928,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0027"
+          ]
+        }
+      ],
+      "notes": "Reverse scripted transition $A54D record 8 (0x0E -> 0x00) fires at frame 915 under the same injected action state; room-0 room-change loader set observed 919-928."
+    }
+  ],
+  "snapshot_targets": [
+    {
+      "frame": 899,
+      "capture_ref_id": "EXP_B_INJECTED",
+      "snapshot_file": "snapshots/chr_0899.bin",
+      "expected_status": "unknown",
+      "description": "Experiment B (state-injected) CHR-RAM snapshot at frame 899"
+    },
+    {
+      "frame": 914,
+      "capture_ref_id": "EXP_B_INJECTED",
+      "snapshot_file": "snapshots/chr_0914.bin",
+      "expected_status": "unknown",
+      "description": "Experiment B (state-injected) CHR-RAM snapshot at frame 914"
+    },
+    {
+      "frame": 915,
+      "capture_ref_id": "EXP_B_INJECTED",
+      "snapshot_file": "snapshots/chr_0915.bin",
+      "expected_status": "unknown",
+      "description": "Experiment B (state-injected) CHR-RAM snapshot at frame 915"
+    },
+    {
+      "frame": 928,
+      "capture_ref_id": "EXP_B_INJECTED",
+      "snapshot_file": "snapshots/chr_0928.bin",
+      "expected_status": "unknown",
+      "description": "Experiment B (state-injected) CHR-RAM snapshot at frame 928"
+    },
+    {
+      "frame": 960,
+      "capture_ref_id": "EXP_B_INJECTED",
+      "snapshot_file": "snapshots/chr_0960.bin",
+      "expected_status": "unknown",
+      "description": "Experiment B (state-injected) CHR-RAM snapshot at frame 960"
+    },
+    {
+      "frame": 1000,
+      "capture_ref_id": "EXP_B_INJECTED",
+      "snapshot_file": "snapshots/chr_1000.bin",
+      "expected_status": "unknown",
+      "description": "Experiment B (state-injected) CHR-RAM snapshot at frame 1000"
+    }
+  ],
+  "reconstruction_targets": [
+    {
+      "target_id": "after_room0e_entry",
+      "description": "State after V03 (19 scenario operations, combined index 50)",
+      "operation_index": 19,
+      "capture_ref_id": "EXP_B_INJECTED",
+      "snapshot_file": "snapshots/chr_0914.bin"
+    },
+    {
+      "target_id": "after_return_room0",
+      "description": "State after V04 (32 scenario operations, combined index 63)",
+      "operation_index": 32,
+      "capture_ref_id": "EXP_B_INJECTED",
+      "snapshot_file": "snapshots/chr_1000.bin"
+    }
+  ],
+  "capture_refs": [
+    {
+      "capture_ref_id": "EXP_B_INJECTED",
+      "kind": "state_injected_harness",
+      "experiment_id": "phase7-room0e-01",
+      "experiment_relpath": "experiments/phase7-room0e-01",
+      "run_id": "run-injected",
+      "description": "Experiment B room 0x0E capture. STATE-INJECTED HARNESS: at frame 900 at hook $8AE4, emu.write sets transition-record-0 preconditions ($9C/$9D=$01AE, $A3=$B0, $A5=$11, $A9=0, $95-$97=0, $073D=1, $AA=0). The game's own $A54D trigger then sets $93=0x0E at frame 900; the reverse record 8 fires at frame 915. This validates the room loading mechanism only and does NOT prove natural gameplay reachability.",
+      "reachability_class": "state_injected_harness_not_natural_reachability",
+      "evidence_id": "EVD-0027"
+    },
+    {
+      "capture_ref_id": "EXP_B_NATURAL_ATTEMPT",
+      "kind": "mesence_capture",
+      "experiment_id": "phase7-room0e-01",
+      "experiment_relpath": "experiments/phase7-room0e-01",
+      "run_id": "natural",
+      "description": "Bounded natural-input exploration attempt (1,750 frames, scripted movement and A/B/Up/Down/Left/Right windows). Room 0x0E was NOT reached; visited flag $073D[0] was never set. Recorded as evidence of the natural reachability attempt only.",
+      "reachability_class": "natural_input_attempt_not_reached",
+      "evidence_id": "EVD-0027"
+    }
+  ]
+}

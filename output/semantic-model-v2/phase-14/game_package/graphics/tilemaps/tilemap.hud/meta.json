@@ -1,0 +1,21 @@
+{
+ "attributes_format": "u8_attribute_bytes",
+ "attributes_package_path": "graphics/tilemaps/tilemap.hud/hud_attributes.bin",
+ "attributes_path": "assets/tilemaps/hud_attributes.bin",
+ "evidence": [
+  "fixed:$D24F-$D2AE HUD tile data",
+  "fixed:$D2D3-$D2DA HUD attributes",
+  "fixed:$C6AC row marker"
+ ],
+ "height_tiles": 4,
+ "id": "tilemap.hud",
+ "kind": "hud",
+ "notes": "4 HUD rows (24..27) at y=192..223; score digit cells row 3 cols 5..8 are overlaid from semantic score at runtime.",
+ "palette_ref": "palette.room0_bg",
+ "pattern_table": 1,
+ "tiles_format": "u8_tile_ids_row_major",
+ "tiles_package_path": "graphics/tilemaps/tilemap.hud/hud_tiles.bin",
+ "tiles_path": "assets/tilemaps/hud_tiles.bin",
+ "tileset_ref": "chr.room0",
+ "width_tiles": 32
+}

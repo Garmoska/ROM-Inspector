@@ -1,0 +1,100 @@
+{
+  "schema": "rom-inspector-phase13a-source-retrieval-log/1",
+  "phase": "13A",
+  "accessed_date": "2026-12-26",
+  "network_available": true,
+  "method": "curl (HTTPS GET) from the workspace; responses hashed and inspected read-only; no downloaded executable or archive was run.",
+  "retrievals": [
+    {
+      "source_id": "KGifford-GameFAQs-1998",
+      "url": "https://gamefaqs.gamespot.com/nes/587269-the-fantastic-adventures-of-dizzy/faqs/3004",
+      "http_status": 403,
+      "result": "blocked",
+      "notes": "GameFAQs returned a 'Just a moment...' anti-bot interstitial (HTTP 403, 5,223 bytes). The FAQ body was not retrieved directly. All KGifford content in this phase is taken from the internal research document's transcription (docs/DIZZY_EXTERNAL_GAMEPLAY_KNOWLEDGE_RESEARCH.md sections 1-5, 9), not from a fresh download.",
+      "used_for_claims": true
+    },
+    {
+      "source_id": "Yolkfolk-GameArchive",
+      "url": "https://yolkfolk.com/game/fantastic-dizzy-the-fantastic-adventures-of-dizzy/",
+      "http_status": 200,
+      "bytes": 35361,
+      "sha256": "1c7671b9618695b23fbffffbdc3a9250982781dee341b68d8c3516b4d800432c",
+      "result": "fetched",
+      "map_category_entries": [
+        {"category": "Beach Area", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Blackheart's Pirate Ship", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Bubble Dizzy", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Graveyard Area", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Keldor Town", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Keldor Castle Area", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Mine Area", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Mine Cart Ride", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "The Other Side", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "The Rapids", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": null},
+        {"category": "The Road", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Yolkfolk Treehouse Village", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Yolkfolk Treehouses: Interors (site spelling)", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"},
+        {"category": "Zaks' Castle", "nes_link": "assets/images/placeholders/generic.svg", "sixteen_bit_link": "assets/images/placeholders/generic.svg"}
+      ],
+      "map_retrieval_conclusion": "All 14 NES map entries resolve to the identical site placeholder assets/images/placeholders/generic.svg. No actual NES map image was retrievable from the live archive page on 2026-12-26; the map index is confirmed, map images are not. No substitute map from another platform or edition was used.",
+      "walkthrough_links_on_page": [
+        {"label": "Aladdin and 16-bit versions", "path": "assets/archive/yolkfolk-original/games/official/fantastic-dizzy-the-fantastic-adventures-of-dizzy/document/Walkthrough_FantasticDizzy16bit-c61945f4.txt", "fetch_status": 403},
+        {"label": "Helpline Transcript", "path": "assets/archive/yolkfolk-original/games/official/fantastic-dizzy-the-fantastic-adventures-of-dizzy/document/Walkthrough_FantasticDizzyHelpline-38bc3584.txt", "fetch_status": 200}
+      ],
+      "key_quotes": [
+        "You start the game with 3 lives, a damage bar and can carry up to 3 items. One of the major objectives of the game is to find all 250 magic stars (or 100 magic stars on the original NES cartridge version) scattered around the map. Finding all the stars will remove the force-field blocking the way to Zaks' Tower where Daisy is being held captive.",
+        "There are several places for Dizzy to visit, such as: -- The Yolkfolk Treehouse Village -- The countryside -- Keldor town -- Keldor castle -- The abandoned mine -- The graveyard -- Blackheart's pirate ship -- Carber Bay -- Zaks' castle",
+        "Also scattered around the map are scrolls where you get to play a sliding puzzle mini-game called \"Puzzle Swap\". Upon completing the mini-game, Dizzy will be given an extra life by Theodore.",
+        "There are also other mini-games you will come across along the way: -- The Mine Cart Ride -- Bubble Dizzy (like the original Bubble Dizzy game) -- The Archery Game (you will need the Crossbow in your inventory to complete the mini-game) -- Dizzy Down the Rapids (NES version only) -- Showdown in Zaks' Tower NOTE: ALL magic stars that appear in the mini-games must be collected too.",
+        "The cheat menu features an unused mini-game called \"Puzzle Hole\" which is similar to the \"Puzzle Swap\" extra life game. But this mini-game appears to be impossible to beat, because you can only move one tile at a time, with a time limit on top of that.",
+        "On the 8-bit versions, a volcano can seen in the background near the mine entrance. To make the area more challenging, the volcano endlessly fires rocks that Dizzy must dodge to prevent damage. The volcano does not appear in the 16-bit versions.",
+        "The Mega Drive version has a secret bonus involving an item called \"Prince's Secret Sign\", which can only be found by giving the \"Pigmy Cow\" to Prince Clumsy after giving the \"Gold Coin\" to the Shopkeeper to obtain the \"Green Bean\". The Secret Sign can be used in the secret cave underneath the graveyard. When used, purple rain appears in the cave and the player is rewarded with a high score (its known as the \"Purple Rain\" bonus)."
+      ],
+      "used_for_claims": true
+    },
+    {
+      "source_id": "Yolkfolk-HelplineTranscript-1993",
+      "url": "https://yolkfolk.com/assets/archive/yolkfolk-original/games/official/fantastic-dizzy-the-fantastic-adventures-of-dizzy/document/Walkthrough_FantasticDizzyHelpline-38bc3584.txt",
+      "http_status": 200,
+      "bytes": 20448,
+      "sha256": "3553291a8f9b8ba1ac6a8ce227874c82fe0557de8833967f7afd33647e8630aa",
+      "result": "fetched",
+      "declared_scope_quote": "FANTASTIC DIZZY / This walkthrough is a transcript from the old Codemasters Helpline. / (For All Versions - 19.8.93)",
+      "edition_caveat": "Header declares 'For All Versions' and is dated 1993 (after the 1993 Aladdin NES release); its content describes the 250-star/one-wrench ruleset. Treated as a corroborating comparative source with GUIDE_REPORTED status, never as sole proof of target-ROM behavior.",
+      "key_quotes": [
+        "You will need all 250 stars to rescue Daisy.",
+        "The mine is closed off normally because the elevators don't work. You can fix the elevator machine by using the machine wrench which is found to the right of the bridge near the mine entrance.",
+        "Grand Dizzy is ill in bed and needs you to make some medicine for him. The recipe is in his room and you can examine it. You'll need a Star Plant which can be found just below Grand Dizzy's hut, the Mushroom which is next to the mine entrance and an Empty Bottle which is also very close to Grand Dizzy's hut.",
+        "As you walk right from the cliff you will find the broken bridge over the Rocky Pool, with a dead-wood log sunk in it. If you drop the Bag of salt, found on the beach, into the water the buoyancy will be increased and the log will float.",
+        "In Keldor village, you will have probably noticed a Grave Diggers Spade to the far left of Bridge Street which is too high to get. This can be reached by completing the mine cart game which starts in the mine."
+      ],
+      "used_for_claims": true
+    },
+    {
+      "source_id": "rcarter2-Vizzed-2013",
+      "url": "https://www.vizzed.com/boards/thread.php?id=65819",
+      "http_status": null,
+      "result": "fetch_failed",
+      "notes": "curl failed with 'A value or data field grew larger than allowed' (response header/transfer limit). Not retrieved; comparative gold-cartridge content comes from the research document summary only.",
+      "used_for_claims": true
+    },
+    {
+      "source_id": "Yolkfolk-Forum-Poster-2026",
+      "url": "https://yolkfolk.com/topic.php?id=6893",
+      "http_status": 403,
+      "result": "blocked",
+      "notes": "HTTP 403 Forbidden (239 bytes). Candidate PAL NES poster-map thread not retrieved; remains a candidate reference only.",
+      "used_for_claims": true
+    },
+    {
+      "source_id": "MobyGames-NES-Releases",
+      "url": "https://www.mobygames.com/game/3142/the-fantastic-adventures-of-dizzy/releases/nes/",
+      "http_status": null,
+      "result": "not_attempted",
+      "notes": "Secondary corroboration cited by the research document (separate 1991 gold-cart and 1993 Aladdin Compact Cartridge NES releases); not fetched in this phase.",
+      "used_for_claims": true
+    }
+  ],
+  "classification": "RUNTIME_OBSERVED_RETRIEVAL_METADATA",
+  "note": "Retrieval results are recorded observations of network state on 2026-12-26. The knowledge build script does not depend on live network; these logs are static provenance inputs."
+}

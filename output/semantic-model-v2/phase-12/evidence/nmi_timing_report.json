@@ -1,0 +1,108 @@
+{
+  "classification": "Confirmed state-dependent for presence/absence at each observed exit record+commit world_x (repeatable across natural captures and probe instrumentations). The exact cycle/vblank mechanism is not established; the threshold numeric values are INFERRED bounds: Room 0x0D bottom exit in (526,1326] modelled 1024; Room 0x0F top exit in (1253,2147] modelled 2048; Room 0x0E bottom exit and observed Room 0x0F bottom exits show NMI present (no threshold rule).",
+  "model_changes": {
+    "phase11_rule": "resume_nmi_skip_world_x_lt 1024 on Room 0x0D bottom exit record; verified unchanged by Phase 12.",
+    "phase12_additions": "Room 0x0F top exit record declares resume_nmi_skip_world_x_lt 2048 (bounded by observed wx1253 skip and wx2147 no-skip) and audio_pause_step 13 (zero-APU step13 frame on this target load)."
+  },
+  "observations": [
+    {
+      "apu_writes_resume_frame": 0,
+      "case": "Room 0x0D bottom -> Room 0x0E (Phase 11 + Scenario A prefix)",
+      "classification": "Confirmed state-dependent (observed skip)",
+      "commit_frame": 2094,
+      "commit_world_x": 526,
+      "evidence": "EV-P12-001",
+      "nmi_present_on_resume": false,
+      "resume_frame": 2108,
+      "resume_tick": 1209
+    },
+    {
+      "apu_writes_resume_frame": 10,
+      "case": "Room 0x0D bottom -> Room 0x0E (Phase 11 + Scenario A prefix)",
+      "classification": "Confirmed state-dependent (observed present)",
+      "commit_frame": 2522,
+      "commit_world_x": 1326,
+      "evidence": "EV-P12-001",
+      "nmi_present_on_resume": true,
+      "resume_frame": 2536
+    },
+    {
+      "case": "Room 0x0D bottom -> Room 0x0E upper exits",
+      "commit_frame": 1979,
+      "commit_world_x": 452,
+      "evidence": "EV-P12-001",
+      "nmi_present_on_resume": true,
+      "note": "target room13 top-exit load: NMI present even though wx<1024 (record-specific rule)",
+      "resume_frame": 1993
+    },
+    {
+      "apu_writes_resume_frame": 8,
+      "case": "Room 0x0E bottom -> Room 0x0F (Scenario B left entry)",
+      "commit_frame": 1843,
+      "commit_world_x": 1107,
+      "evidence": "EV-P12-002",
+      "nmi_present_on_resume": true,
+      "resume_frame": 1858
+    },
+    {
+      "apu_writes_resume_frame": 8,
+      "case": "Room 0x0E bottom -> Room 0x0F (Scenario A right entry)",
+      "commit_frame": 3689,
+      "commit_world_x": 1837,
+      "evidence": "EV-P12-001",
+      "nmi_present_on_resume": true,
+      "resume_frame": 3704
+    },
+    {
+      "apu_writes_resume_frame": 0,
+      "audio_pause_frame": 2769,
+      "case": "Room 0x0F top -> Room 0x0E (Scenario B left slope)",
+      "commit_frame": 2756,
+      "commit_world_x": 1253,
+      "evidence": "EV-P12-002",
+      "nmi_present_on_resume": false,
+      "resume_frame": 2771
+    },
+    {
+      "apu_writes_resume_frame": 7,
+      "audio_pause_frame": 3870,
+      "case": "Room 0x0F top -> Room 0x0E (Scenario A right slope)",
+      "commit_frame": 3857,
+      "commit_world_x": 2147,
+      "evidence": "EV-P12-001",
+      "nmi_present_on_resume": true,
+      "resume_frame": 3872
+    },
+    {
+      "case": "Room 0x0F bottom -> Room 0x13 (left-edge natural probe)",
+      "commit_frame": 2421,
+      "commit_world_x": 121,
+      "evidence": "EV-P12-020",
+      "nmi_present_on_resume": true,
+      "note": "Unmodeled target record has no threshold; NMI observed present.",
+      "resume_frame": 2435
+    },
+    {
+      "case": "Room 0x0F bottom -> Room 0x11 (right-end natural probe)",
+      "commit_frame": 4126,
+      "commit_world_x": 2591,
+      "evidence": "EV-P12-021",
+      "nmi_present_on_resume": true,
+      "resume_frame": 4140
+    },
+    {
+      "case": "Room 0x0F -> Room 0x0E second visit + right exit traversal (Scenario A)",
+      "commit_frame": 3941,
+      "commit_world_x": 2158,
+      "nmi_present_on_resume": true,
+      "note": "re-entry load; audio_pause_step applies only when target room is room14 (exit record $C769)",
+      "resume_frame": 3956
+    }
+  ],
+  "outputs": {
+    "comparison_a": "output/semantic-model-v2/phase-12/verification/comparison_a.json",
+    "comparison_b": "output/semantic-model-v2/phase-12/verification/comparison_b.json"
+  },
+  "question": "Reassess the Phase 11 inferred resume_nmi_skip_world_x_lt: 1024 rule with Phase 12 natural captures around transitions, world X below/above thresholds, room entry, camera movement and VRAM activity.",
+  "schema": "rom-inspector-phase12-nmi-timing-report/1"
+}

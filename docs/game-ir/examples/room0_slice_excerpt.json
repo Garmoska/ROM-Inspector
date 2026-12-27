@@ -1,0 +1,50 @@
+{
+  "example_kind": "excerpt_from_verified_room0_slice",
+  "note": "Illustrative excerpt (not a standalone IR document). The normative document is output/semantic-model-v2/phase-8/vertical_slice/game_ir.json.",
+  "state_variable_example": {
+    "id": "player.world_x", "type": "u16", "init": 160,
+    "description": "Player horizontal world position / camera-follow anchor ($9C low, $9D high).",
+    "ram_address": "$009C", "ram_address_high": "$009D",
+    "evidence": ["disasm:bank0:$8130-$8725", "validation:natural capture ref-explore-06"]
+  },
+  "scene_room_script_example": {
+    "entry_index": 0, "handler_index": 2, "handler_cpu": "$9365", "parameter": 11,
+    "table_cpu": "$8BA0", "table_entry_index": 11,
+    "world_x": 80, "object_y": 134, "draw_y_offset": -8,
+    "overlap_y_a": 150, "overlap_y_extent": 10, "overlap_x_center": 88, "overlap_x_extent": 12,
+    "flag_word_var": "script.flag_word", "flag_bit": 0, "flag_mask": 1,
+    "tile_base": 207, "sprite_attr": 1, "pattern_table": 0,
+    "trigger_pending_var": "pickup.pending",
+    "evidence": ["bank1:$8BA0+11*3=$8BC1", "bank1:$9365-$93C9", "fixed:$F84C"]
+  },
+  "behavior_example_overlap_then_flag_toggle": [
+    {"op": "set", "target": "tmp.a", "value": {"var": "script.flag_word"}},
+    {"op": "and", "target": "tmp.a", "value": {"lit": 1}, "width": 8},
+    {"op": "if", "cond": {"kind": "compare", "left": {"var": "tmp.a"}, "op": "ne", "right": {"lit": 0}, "width": 8, "signed": false},
+     "then": [
+       {"op": "if", "cond": {"kind": "all", "conditions": [
+         {"kind": "compare", "left": {"var": "player.screen_y"}, "op": "gt", "right": {"lit": 140}, "width": 8, "signed": false},
+         {"kind": "compare", "left": {"var": "player.screen_y"}, "op": "le", "right": {"lit": 160}, "width": 8, "signed": false},
+         {"kind": "compare", "left": {"var": "player.world_x"}, "op": "gt", "right": {"lit": 76}, "width": 16, "signed": false},
+         {"kind": "compare", "left": {"var": "player.world_x"}, "op": "le", "right": {"lit": 100}, "width": 16, "signed": false}]},
+        "then": [
+          {"op": "xor", "target": "script.flag_word", "value": {"lit": 1}, "width": 8},
+          {"op": "set", "target": "pickup.pending", "value": {"lit": 1}},
+          {"op": "emit", "event": "script_object.triggered", "values": {"entry": {"lit": 0}, "world_x": {"var": "player.world_x"}, "flag_word": {"var": "script.flag_word"}}}
+        ]}
+     ]}
+  ],
+  "domain_instruction_example": {
+    "op": "collision_pixel", "x": {"var": "tmp.a"}, "y": {"var": "tmp.b"},
+    "scroll_left": "scroll.left_x", "scroll_left_hi": "scroll.left_x_hi",
+    "collision_map": "tilemap.room0", "result": "tmp.solid"
+  },
+  "rendering_player_example": {
+    "id": "sprite.player", "kind": "metasprite",
+    "metasprite_table_ref": "sprites.player_metasprites",
+    "frame_var": "player.anim_tile", "flip_var": "player.anim_flip",
+    "x_var": "player.screen_x", "y_var": "player.screen_y",
+    "pattern_table": 0, "palette_ref": "palette.room0_sprites",
+    "idle_composite": {"threshold": 2, "frame_a": {"var": "frame", "shift": 3, "mask": 1}, "frame_b_base": 2, "frame_b_add_var": "player.b5", "y_b_bump": {"var": "frame", "shift": 3, "mask": 1}}
+  }
+}

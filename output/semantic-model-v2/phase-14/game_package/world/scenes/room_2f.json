@@ -1,0 +1,620 @@
+{
+ "background_tilemap_ref": "tilemap.room2f",
+ "camera": {
+  "bounds_note": "0x2F exit-list entry adjusts world_x by start-coord delta (start_coord $8840); 32-iteration centering yields left=world_x-128; max_left_x=1664.",
+  "follow_center_x": 128,
+  "initial_left_x": 0,
+  "max_left_x": 1664,
+  "mode": "horizontal_follow",
+  "viewport_height": 192,
+  "viewport_width": 256
+ },
+ "collision_map_ref": "tilemap.room2f",
+ "exit_lists": {
+  "bottom": {
+   "evidence": [
+    "phase7:exit_lists[0x2F]",
+    "fixed:$C865-$C867"
+   ],
+   "list_pointer_cpu": "$C865",
+   "records": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x2F][1]",
+      "fixed:$C865",
+      "self-loop default record",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C865",
+     "target_room": 47,
+     "target_scene": "room_2f",
+     "threshold": 65535
+    }
+   ]
+  },
+  "top": {
+   "evidence": [
+    "phase7:exit_lists[0x2F]",
+    "fixed:$C862-$C864"
+   ],
+   "list_pointer_cpu": "$C862",
+   "records": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x2F][0]",
+      "fixed:$C862",
+      "v0.13 load_ticks=14: capture-verified 14-tick load (D3 0x11->0x2D frames 5725-5738, 0x2D->0x2E 7016-7029; D1 0x0E->0x0F 14 ticks); other mine-room records by same CHR class (STATIC_ONLY)"
+     ],
+     "load_ticks": 14,
+     "modeled": true,
+     "record_cpu": "$C862",
+     "target_room": 46,
+     "target_scene": "room_2e",
+     "threshold": 65535
+    }
+   ]
+  }
+ },
+ "height_tiles": 24,
+ "id": "room_2f",
+ "item_use_rules": [
+  {
+   "center_y": 72,
+   "clear_display_slot": true,
+   "deferred_tile_updates": [],
+   "evidence": [
+    "bank0:$9CF2-$9D1A item-use handler 25 (dynamite) room 0x2F F84C(center 1500,72 half 20x32): $8C30, $0732=1, score +10",
+    "bank0:$8BC0-$8C2C dispatch SFX 12/timers"
+   ],
+   "f2_var": "queue.f2",
+   "half_x": 20,
+   "half_y": 32,
+   "handler_cpu": "$9CF2",
+   "handler_index": 25,
+   "handler_kind": "hitbox_room_action",
+   "id": "room2f.record61_dynamite",
+   "inventory_record_var": "queue.b3",
+   "last_sfx_var": "last_sfx_id",
+   "required_record_index": 61,
+   "room_guard": 47,
+   "score_add": 10,
+   "score_digits": 4,
+   "score_var": "score",
+   "set_vars": [
+    {
+     "value": 1,
+     "var": "mine.dynamite_state"
+    }
+   ],
+   "sfx_id": 12,
+   "sfx_resource": "audio.sfx_12",
+   "source_room": 47,
+   "timers_vars": [
+    "queue.timer0",
+    "queue.timer1",
+    "queue.timer2",
+    "queue.timer3"
+   ],
+   "trigger_x": 1500
+  }
+ ],
+ "load": {
+  "adjust_iterations": 32,
+  "column_fine_mask": 7,
+  "evidence": [
+   "phase7:room_descriptor_inventory.json#room_headers[room_id=47]",
+   "fixed:$C500-$C712",
+   "bank0:$83F2/$845E/$84EC-$852C",
+   "phase13:0x2F load metadata"
+  ],
+  "left_boundary_fine_mask": 31,
+  "left_limit_map_col": 8,
+  "loader": "ordinary_room_change",
+  "queue_reset_a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "queue_reset_b": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ring_init": 32,
+  "room_entry_init": {
+   "decor_state_value": 250,
+   "decor_state_var": "script.decor_state_b1",
+   "popup_var": "secret.popup",
+   "scratch_vars": [
+    "scratch.0517",
+    "scratch.0518",
+    "scratch.0519",
+    "scratch.051A",
+    "scratch.051B",
+    "scratch.051C",
+    "scratch.051D",
+    "scratch.051E",
+    "scratch.051F",
+    "scratch.0520",
+    "scratch.0521",
+    "scratch.0522",
+    "scratch.0523",
+    "scratch.0524",
+    "scratch.0525",
+    "scratch.0526",
+    "scratch.0527",
+    "scratch.0528",
+    "scratch.0529",
+    "scratch.052A",
+    "scratch.052B",
+    "scratch.052C",
+    "scratch.052D",
+    "scratch.052E"
+   ],
+   "submode_var": "player.submode"
+  },
+  "script_table_end_index": 320,
+  "script_table_start_index": 315,
+  "skip_room_change_reset": false,
+  "start_coord": 34880,
+  "stream_columns": 32,
+  "t02_init_handlers": [
+   {
+    "evidence": [
+     "bank1:$9FA9[12]=$9FC3 stub"
+    ],
+    "handler_index": 12,
+    "init_kind": "noop_no_advance"
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[12]=$9FC3 stub"
+    ],
+    "handler_index": 12,
+    "init_kind": "noop_no_advance"
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[12]=$9FC3 stub"
+    ],
+    "handler_index": 12,
+    "init_kind": "noop_no_advance"
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[0]=$9FC3 stub"
+    ],
+    "handler_index": 0,
+    "init_kind": "noop_no_advance"
+   },
+   {
+    "evidence": [
+     "bank1:$9FA9[0]=$9FC3 stub"
+    ],
+    "handler_index": 0,
+    "init_kind": "noop_no_advance"
+   }
+  ],
+  "ticks": 14,
+  "width_blocks": 60
+ },
+ "name": "Room 0x2F: deepest and least charted tunnels of the diamond mines (dynamite blast, lifts)",
+ "out_of_scope": [
+  "0x2F save/checkpoint state outside CPU RAM is not modeled (no battery RAM).",
+  "OAM sprite cursor accounting for the new mine drawings (T13 objects, T02 handlers 5/9/10/12, meter bonus groups, control machine, bridge, bonus entity groups, ambient fill) is not modeled; oam.cursor differs are classified PRESENTATION_DIFFERENCE in differential verification.",
+  "Bonus entity groups ($B252 room 0x11, $B129 room 0x2F) and the dragon egg lair effect ($B43F room 0x2E) are declared as unmodeled_script_handler entries with static semantics; their RAM state is not mapped or compared.",
+  "Tile updates queued by $9754 (axe bridge, dynamite blast) are presentation-only nametable writes in this model; dynamic background changes are not reflected in the static tilemap resources.",
+  "Special stub 0x7D (mine cart ride) target scene is not reconstructed; the 0x2E top exit record threshold 200 is declared unmodeled."
+ ],
+ "room_id": 47,
+ "room_script_stream": {
+  "dispatch_bank": "fixed",
+  "dispatch_cpu": "$F48A",
+  "entries": [
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "bank0:$B129-$B24F"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$B129",
+    "handler_shim_cpu": "$B129",
+    "id": "room2f.script.00",
+    "kind": "bonus_entity_group_room2f",
+    "order": 0,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$B129-$B24F six bonus entities in shared scratch: RNG spawn with rejection sampling, displacement, despawn, F81A overlap -> F328(8), $D7BF draw (+4 cursor).",
+    "stream_offset": 0,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "bank0:$8966-$8A62"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$8966",
+    "handler_shim_cpu": "$8966",
+    "id": "room2f.script.01",
+    "kind": "t13_slot_scan",
+    "order": 1,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$8966 T13 slot setup/scan (scans 10 slots by $89CC; collectibles handled by world_objects_tick).",
+    "stream_offset": 2,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "fixed:$F4DB-$F4DE"
+    ],
+    "handler_bank": 8,
+    "handler_cpu": "$B8D3",
+    "handler_shim_cpu": "$F4DB",
+    "id": "room2f.script.02",
+    "kind": "oam_priority_pass_alt",
+    "order": 2,
+    "parameter_bytes_hex": "73",
+    "parameters": {
+     "priority_threshold": 115
+    },
+    "presentation_only": true,
+    "semantics": "$F4DB shim reads one byte and jumps to bank 8 $B8D3 (OAM priority pass variant); presentation-only.",
+    "stream_offset": 4,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "bank0:$87E4-$882C"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$87E4",
+    "handler_shim_cpu": "$F4E1",
+    "id": "room2f.script.03",
+    "kind": "meter_bonus_object",
+    "order": 3,
+    "parameter_bytes_hex": "4c0126",
+    "parameters": {
+     "screen_y": 38,
+     "world_x": 332
+    },
+    "presentation_only": false,
+    "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+    "stream_offset": 7,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "bank0:$87E4-$882C"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$87E4",
+    "handler_shim_cpu": "$F4E1",
+    "id": "room2f.script.04",
+    "kind": "meter_bonus_object",
+    "order": 4,
+    "parameter_bytes_hex": "ec0126",
+    "parameters": {
+     "screen_y": 38,
+     "world_x": 492
+    },
+    "presentation_only": false,
+    "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+    "stream_offset": 12,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "bank0:$87E4-$882C"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$87E4",
+    "handler_shim_cpu": "$F4E1",
+    "id": "room2f.script.05",
+    "kind": "meter_bonus_object",
+    "order": 5,
+    "parameter_bytes_hex": "cc0226",
+    "parameters": {
+     "screen_y": 38,
+     "world_x": 716
+    },
+    "presentation_only": false,
+    "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+    "stream_offset": 17,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "bank0:$87E4-$882C"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$87E4",
+    "handler_shim_cpu": "$F4E1",
+    "id": "room2f.script.06",
+    "kind": "meter_bonus_object",
+    "order": 6,
+    "parameter_bytes_hex": "8c0326",
+    "parameters": {
+     "screen_y": 38,
+     "world_x": 908
+    },
+    "presentation_only": false,
+    "semantics": "$F4E1 shim reads 3 parameter bytes (world_x lo/hi, screen_y) then switches to bank 0 and calls $87E4; visible when (world_x-left) high byte is 0; F81A overlap trigger_y=screen_y+8, half_x=9, y_extent=26; on overlap $F328(+2) meter add.",
+    "stream_offset": 22,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "bank0:$9DDC-$9FED"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$9DDC",
+    "handler_shim_cpu": "$9DDC",
+    "id": "room2f.script.07",
+    "kind": "vertical_lift_object",
+    "order": 7,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "render_config": {
+     "chain_attr_override": 34,
+     "sprite_attr": 2,
+     "state_y_var": "script.lift.pos_y",
+     "table_resource": "table.script_lift_rooms",
+     "table_stride": 6,
+     "tiles": {
+      "chain": 200,
+      "left_bottom": 204,
+      "left_top": 201,
+      "mid_bottom": 205,
+      "mid_top": 202,
+      "right_bottom": 206,
+      "right_top": 203
+     }
+    },
+    "semantics": "$9DDC-$9FED room table ($9DA6 stride 6) vertical lift object; overlap F81A(x,state_y,9,26), proximity/armed/ride state machine, SFX 14/18, player anim 0x12 ride, flag-gated by $0733+entry index (the four mine lifts use $0738-$073B).",
+    "stream_offset": 27,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "bank0:$A2F9-$A3C5"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$A2F9",
+    "handler_shim_cpu": "$A2F9",
+    "id": "room2f.script.08",
+    "kind": "decor_animation",
+    "order": 8,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": true,
+    "semantics": "$A2F9/$A319 animated decor list ($A456, count $17), state $B2 only; presentation-only.",
+    "stream_offset": 29,
+    "trigger": "every_normal_frame"
+   },
+   {
+    "evidence": [
+     "bank1:$B793",
+     "fixed:$F482-$F4B7",
+     "bank0:$9D1B-$9D86"
+    ],
+    "handler_bank": 0,
+    "handler_cpu": "$9D1B",
+    "handler_shim_cpu": "$9D1B",
+    "id": "room2f.script.09",
+    "kind": "dynamite_blast_sequence",
+    "order": 9,
+    "parameter_bytes_hex": "",
+    "parameters": {},
+    "presentation_only": false,
+    "semantics": "$9D1B-$9D86: when room 0x2F, world_x_hi==6, anim_state==$10, $0732==1 and F84C(center 1595,72 half 20x32) overlap -> SFX 8, $0732=2; state 1 draws held object; states 2..$16 count and at $16 queue two $9754 tile updates and reset $0732=0.",
+    "stream_offset": 31,
+    "trigger": "every_normal_frame"
+   }
+  ],
+  "evidence": [
+   "fixed:$F482-$F4B7",
+   "bank1:$B793",
+   "phase13:evidence/room_script_handlers.json"
+  ],
+  "stream_bank": 1,
+  "stream_cpu": "$B793",
+  "stream_resource": "table.aux_script_stream_room2f",
+  "terminator_hex": "0000"
+ },
+ "room_scripts": [],
+ "scene_transitions": [],
+ "script_handlers": [
+  {
+   "entry_index": 315,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=47,handler=12,param=6]",
+    "fixed:$C200[59]=$07 -> $077B; fixed:$F918[3]=$08",
+    "bank1:$9F13-$9F89",
+    "bank1:$9074+param*3",
+    "bank1:$9167-$918F",
+    "fixed:$F328-$F373",
+    "fixed:$D3F4-$D413"
+   ],
+   "flag_mask": 8,
+   "flag_word_var": "script.flag_word7",
+   "handler_cpu": "$9F13",
+   "handler_index": 12,
+   "id": "room2f.h12.p6",
+   "kind": "visited_bonus_pickup",
+   "meter_add": 206,
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "parameter": 6,
+   "pickup_sfx_id": 16,
+   "pickup_sfx_resource": "audio.sfx_16",
+   "score_add": 10,
+   "table_cpu": "$9074",
+   "table_entry_index": 6,
+   "table_resource": "table.t02_handler12_visited_bonus",
+   "table_stride": 3
+  },
+  {
+   "entry_index": 316,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=47,handler=12,param=7]",
+    "fixed:$C200[60]=$07 -> $077B; fixed:$F918[4]=$10",
+    "bank1:$9F13-$9F89",
+    "bank1:$9074+param*3",
+    "bank1:$9167-$918F",
+    "fixed:$F328-$F373",
+    "fixed:$D3F4-$D413"
+   ],
+   "flag_mask": 16,
+   "flag_word_var": "script.flag_word7",
+   "handler_cpu": "$9F13",
+   "handler_index": 12,
+   "id": "room2f.h12.p7",
+   "kind": "visited_bonus_pickup",
+   "meter_add": 206,
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "parameter": 7,
+   "pickup_sfx_id": 16,
+   "pickup_sfx_resource": "audio.sfx_16",
+   "score_add": 10,
+   "table_cpu": "$9074",
+   "table_entry_index": 7,
+   "table_resource": "table.t02_handler12_visited_bonus",
+   "table_stride": 3
+  },
+  {
+   "entry_index": 317,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=47,handler=12,param=8]",
+    "fixed:$C200[61]=$07 -> $077B; fixed:$F918[5]=$20",
+    "bank1:$9F13-$9F89",
+    "bank1:$9074+param*3",
+    "bank1:$9167-$918F",
+    "fixed:$F328-$F373",
+    "fixed:$D3F4-$D413"
+   ],
+   "flag_mask": 32,
+   "flag_word_var": "script.flag_word7",
+   "handler_cpu": "$9F13",
+   "handler_index": 12,
+   "id": "room2f.h12.p8",
+   "kind": "visited_bonus_pickup",
+   "meter_add": 206,
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "parameter": 8,
+   "pickup_sfx_id": 16,
+   "pickup_sfx_resource": "audio.sfx_16",
+   "score_add": 10,
+   "table_cpu": "$9074",
+   "table_entry_index": 8,
+   "table_resource": "table.t02_handler12_visited_bonus",
+   "table_stride": 3
+  },
+  {
+   "chain_tile": 155,
+   "draw_chain_y_offset": -8,
+   "entry_index": 318,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=47,handler=0,param=55]",
+    "fixed:$C200[62]=$07 -> $077B; fixed:$F918[6]=$40",
+    "bank1:$919E-$9220",
+    "bank1:$8AB3+param*4",
+    "fixed:$F84C-$F882",
+    "fixed:$F328-$F373"
+   ],
+   "handler_cpu": "$919E",
+   "handler_index": 0,
+   "id": "room2f.h0.p55",
+   "kind": "oscillating_meter_object",
+   "meter_add": 20,
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "overlap_x_half_width": 16,
+   "overlap_x_offset": 8,
+   "overlap_y_half_height": 12,
+   "overlap_y_offset": 20,
+   "parameter": 55,
+   "pattern_table": 0,
+   "rng_trigger_max": 5,
+   "sprite_attr": 2,
+   "state_dir_var": "t02.state_04E6",
+   "state_y_var": "t02.state_04E5",
+   "table_cpu": "$8AB3",
+   "table_entry_index": 55,
+   "table_resource": "table.t02_handler0_oscillating",
+   "table_stride": 4,
+   "tile_base_high": 151,
+   "tile_base_low": 147,
+   "tile_base_switch_mask": 4,
+   "visibility_margin": 8
+  },
+  {
+   "chain_tile": 155,
+   "draw_chain_y_offset": -8,
+   "entry_index": 319,
+   "evidence": [
+    "phase7:t02_script_table.entries[room_id=47,handler=0,param=56]",
+    "fixed:$C200[63]=$07 -> $077B; fixed:$F918[7]=$80",
+    "bank1:$919E-$9220",
+    "bank1:$8AB3+param*4",
+    "fixed:$F84C-$F882",
+    "fixed:$F328-$F373"
+   ],
+   "handler_cpu": "$919E",
+   "handler_index": 0,
+   "id": "room2f.h0.p56",
+   "kind": "oscillating_meter_object",
+   "meter_add": 20,
+   "meter_display_var": "meter.display",
+   "meter_value_var": "meter.value",
+   "overlap_x_half_width": 16,
+   "overlap_x_offset": 8,
+   "overlap_y_half_height": 12,
+   "overlap_y_offset": 20,
+   "parameter": 56,
+   "pattern_table": 0,
+   "rng_trigger_max": 5,
+   "sprite_attr": 2,
+   "state_dir_var": "t02.state_04E8",
+   "state_y_var": "t02.state_04E7",
+   "table_cpu": "$8AB3",
+   "table_entry_index": 56,
+   "table_resource": "table.t02_handler0_oscillating",
+   "table_stride": 4,
+   "tile_base_high": 151,
+   "tile_base_low": 147,
+   "tile_base_switch_mask": 4,
+   "visibility_margin": 8
+  }
+ ],
+ "sprite_palette_ref": "palette.room2f_sprites",
+ "unmodeled_room_scripts": [],
+ "width_tiles": 240,
+ "world_objects": []
+}

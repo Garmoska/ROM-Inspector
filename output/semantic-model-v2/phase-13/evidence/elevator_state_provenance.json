@@ -1,0 +1,773 @@
+{
+  "classification": "STATIC + differential runtime verification",
+  "control_machine_draw_disassembly": [
+    {
+      "bank": 0,
+      "bytes": "ad3807",
+      "cpu": "$BAFC",
+      "text": " BAFC: AD 38 07 LDA $0738"
+    },
+    {
+      "bank": 0,
+      "bytes": "f042",
+      "cpu": "$BAFF",
+      "text": " BAFF: F0 42    BEQ $BB43"
+    },
+    {
+      "bank": 0,
+      "bytes": "a59d",
+      "cpu": "$BB01",
+      "text": " BB01: A5 9D    LDA $9D"
+    },
+    {
+      "bank": 0,
+      "bytes": "c902",
+      "cpu": "$BB03",
+      "text": " BB03: C9 02    CMP #$02"
+    },
+    {
+      "bank": 0,
+      "bytes": "903c",
+      "cpu": "$BB05",
+      "text": " BB05: 90 3C    BCC $BB43"
+    },
+    {
+      "bank": 0,
+      "bytes": "c905",
+      "cpu": "$BB07",
+      "text": " BB07: C9 05    CMP #$05"
+    },
+    {
+      "bank": 0,
+      "bytes": "b038",
+      "cpu": "$BB09",
+      "text": " BB09: B0 38    BCS $BB43"
+    },
+    {
+      "bank": 0,
+      "bytes": "a900",
+      "cpu": "$BB0B",
+      "text": " BB0B: A9 00    LDA #$00"
+    },
+    {
+      "bank": 0,
+      "bytes": "8532",
+      "cpu": "$BB0D",
+      "text": " BB0D: 85 32    STA $32"
+    },
+    {
+      "bank": 0,
+      "bytes": "a900",
+      "cpu": "$BB0F",
+      "text": " BB0F: A9 00    LDA #$00"
+    },
+    {
+      "bank": 0,
+      "bytes": "8534",
+      "cpu": "$BB11",
+      "text": " BB11: 85 34    STA $34"
+    },
+    {
+      "bank": 0,
+      "bytes": "a9e8",
+      "cpu": "$BB13",
+      "text": " BB13: A9 E8    LDA #$E8"
+    },
+    {
+      "bank": 0,
+      "bytes": "8524",
+      "cpu": "$BB15",
+      "text": " BB15: 85 24    STA $24"
+    },
+    {
+      "bank": 0,
+      "bytes": "a903",
+      "cpu": "$BB17",
+      "text": " BB17: A9 03    LDA #$03"
+    },
+    {
+      "bank": 0,
+      "bytes": "8525",
+      "cpu": "$BB19",
+      "text": " BB19: 85 25    STA $25"
+    },
+    {
+      "bank": 0,
+      "bytes": "a524",
+      "cpu": "$BB1B",
+      "text": " BB1B: A5 24    LDA $24"
+    },
+    {
+      "bank": 0,
+      "bytes": "38",
+      "cpu": "$BB1D",
+      "text": " BB1D: 38       SEC"
+    },
+    {
+      "bank": 0,
+      "bytes": "edbb03",
+      "cpu": "$BB1E",
+      "text": " BB1E: ED BB 03 SBC $03BB"
+    },
+    {
+      "bank": 0,
+      "bytes": "851c",
+      "cpu": "$BB21",
+      "text": " BB21: 85 1C    STA $1C"
+    },
+    {
+      "bank": 0,
+      "bytes": "a525",
+      "cpu": "$BB23",
+      "text": " BB23: A5 25    LDA $25"
+    },
+    {
+      "bank": 0,
+      "bytes": "edbc03",
+      "cpu": "$BB25",
+      "text": " BB25: ED BC 03 SBC $03BC"
+    },
+    {
+      "bank": 0,
+      "bytes": "851d",
+      "cpu": "$BB28",
+      "text": " BB28: 85 1D    STA $1D"
+    },
+    {
+      "bank": 0,
+      "bytes": "2046bb",
+      "cpu": "$BB2A",
+      "text": " BB2A: 20 46 BB JSR $BB46"
+    },
+    {
+      "bank": 0,
+      "bytes": "e634",
+      "cpu": "$BB2D",
+      "text": " BB2D: E6 34    INC $34"
+    },
+    {
+      "bank": 0,
+      "bytes": "a51c",
+      "cpu": "$BB2F",
+      "text": " BB2F: A5 1C    LDA $1C"
+    },
+    {
+      "bank": 0,
+      "bytes": "18",
+      "cpu": "$BB31",
+      "text": " BB31: 18       CLC"
+    },
+    {
+      "bank": 0,
+      "bytes": "6908",
+      "cpu": "$BB32",
+      "text": " BB32: 69 08    ADC #$08"
+    },
+    {
+      "bank": 0,
+      "bytes": "851c",
+      "cpu": "$BB34",
+      "text": " BB34: 85 1C    STA $1C"
+    },
+    {
+      "bank": 0,
+      "bytes": "9002",
+      "cpu": "$BB36",
+      "text": " BB36: 90 02    BCC $BB3A"
+    },
+    {
+      "bank": 0,
+      "bytes": "e61d",
+      "cpu": "$BB38",
+      "text": " BB38: E6 1D    INC $1D"
+    },
+    {
+      "bank": 0,
+      "bytes": "2046bb",
+      "cpu": "$BB3A",
+      "text": " BB3A: 20 46 BB JSR $BB46"
+    },
+    {
+      "bank": 0,
+      "bytes": "a534",
+      "cpu": "$BB3D",
+      "text": " BB3D: A5 34    LDA $34"
+    },
+    {
+      "bank": 0,
+      "bytes": "c903",
+      "cpu": "$BB3F",
+      "text": " BB3F: C9 03    CMP #$03"
+    },
+    {
+      "bank": 0,
+      "bytes": "d0ea",
+      "cpu": "$BB41",
+      "text": " BB41: D0 EA    BNE $BB2D"
+    },
+    {
+      "bank": 0,
+      "bytes": "4caff4",
+      "cpu": "$BB43",
+      "text": " BB43: 4C AF F4 JMP $F4AF"
+    },
+    {
+      "bank": 0,
+      "bytes": "a51d",
+      "cpu": "$BB46",
+      "text": " BB46: A5 1D    LDA $1D"
+    },
+    {
+      "bank": 0,
+      "bytes": "d02f",
+      "cpu": "$BB48",
+      "text": " BB48: D0 2F    BNE $BB79"
+    },
+    {
+      "bank": 0,
+      "bytes": "a648",
+      "cpu": "$BB4A",
+      "text": " BB4A: A6 48    LDX $48"
+    },
+    {
+      "bank": 0,
+      "bytes": "bd00c2",
+      "cpu": "$BB4C",
+      "text": " BB4C: BD 00 C2 LDA $C200,X"
+    },
+    {
+      "bank": 0,
+      "bytes": "2903",
+      "cpu": "$BB4F",
+      "text": " BB4F: 29 03    AND #$03"
+    },
+    {
+      "bank": 0,
+      "bytes": "aa",
+      "cpu": "$BB51",
+      "text": " BB51: AA       TAX"
+    },
+    {
+      "bank": 0,
+      "bytes": "bd7abb",
+      "cpu": "$BB52",
+      "text": " BB52: BD 7A BB LDA $BB7A,X"
+    },
+    {
+      "bank": 0,
+      "bytes": "8532",
+      "cpu": "$BB55",
+      "text": " BB55: 85 32    STA $32"
+    },
+    {
+      "bank": 0,
+      "bytes": "a61c",
+      "cpu": "$BB57",
+      "text": " BB57: A6 1C    LDX $1C"
+    },
+    {
+      "bank": 0,
+      "bytes": "a088",
+      "cpu": "$BB59",
+      "text": " BB59: A0 88    LDY #$88"
+    },
+    {
+      "bank": 0,
+      "bytes": "a992",
+      "cpu": "$BB5B",
+      "text": " BB5B: A9 92    LDA #$92"
+    },
+    {
+      "bank": 0,
+      "bytes": "20bfd7",
+      "cpu": "$BB5D",
+      "text": " BB5D: 20 BF D7 JSR $D7BF"
+    },
+    {
+      "bank": 0,
+      "bytes": "a548",
+      "cpu": "$BB60",
+      "text": " BB60: A5 48    LDA $48"
+    },
+    {
+      "bank": 0,
+      "bytes": "4a",
+      "cpu": "$BB62",
+      "text": " BB62: 4A       LSR A"
+    },
+    {
+      "bank": 0,
+      "bytes": "4a",
+      "cpu": "$BB63",
+      "text": " BB63: 4A       LSR A"
+    },
+    {
+      "bank": 0,
+      "bytes": "4a",
+      "cpu": "$BB64",
+      "text": " BB64: 4A       LSR A"
+    },
+    {
+      "bank": 0,
+      "bytes": "4a",
+      "cpu": "$BB65",
+      "text": " BB65: 4A       LSR A"
+    },
+    {
+      "bank": 0,
+      "bytes": "2903",
+      "cpu": "$BB66",
+      "text": " BB66: 29 03    AND #$03"
+    },
+    {
+      "bank": 0,
+      "bytes": "c534",
+      "cpu": "$BB68",
+      "text": " BB68: C5 34    CMP $34"
+    },
+    {
+      "bank": 0,
+      "bytes": "d00d",
+      "cpu": "$BB6A",
+      "text": " BB6A: D0 0D    BNE $BB79"
+    },
+    {
+      "bank": 0,
+      "bytes": "a901",
+      "cpu": "$BB6C",
+      "text": " BB6C: A9 01    LDA #$01"
+    },
+    {
+      "bank": 0,
+      "bytes": "8532",
+      "cpu": "$BB6E",
+      "text": " BB6E: 85 32    STA $32"
+    },
+    {
+      "bank": 0,
+      "bytes": "a07b",
+      "cpu": "$BB70",
+      "text": " BB70: A0 7B    LDY #$7B"
+    },
+    {
+      "bank": 0,
+      "bytes": "a61c",
+      "cpu": "$BB72",
+      "text": " BB72: A6 1C    LDX $1C"
+    },
+    {
+      "bank": 0,
+      "bytes": "a991",
+      "cpu": "$BB74",
+      "text": " BB74: A9 91    LDA #$91"
+    },
+    {
+      "bank": 0,
+      "bytes": "20bfd7",
+      "cpu": "$BB76",
+      "text": " BB76: 20 BF D7 JSR $D7BF"
+    },
+    {
+      "bank": 0,
+      "bytes": "60",
+      "cpu": "$BB79",
+      "text": " BB79: 60       RTS"
+    }
+  ],
+  "direct_absolute_reference_scan": [
+    {
+      "access": "write",
+      "address": "$0738",
+      "bank": 0,
+      "classification": "CODE_WRITER_OR_READER",
+      "context_hex": "308ca9018d38078d39078d",
+      "hit_cpu": "$BAEA",
+      "instruction": " BAEA: 8D 38 07 STA $0738",
+      "opcode_byte": "$8D"
+    },
+    {
+      "access": "read",
+      "address": "$0738",
+      "bank": 0,
+      "classification": "CODE_WRITER_OR_READER",
+      "context_hex": "20f4d360ad3807f042a59d",
+      "hit_cpu": "$BAFC",
+      "instruction": " BAFC: AD 38 07 LDA $0738",
+      "opcode_byte": "$AD"
+    },
+    {
+      "access": "write",
+      "address": "$0738",
+      "bank": 7,
+      "classification": "DATA_REGION_FALSE_POSITIVE",
+      "context_hex": "bfbebe5f5f38077c7d383b",
+      "hit_cpu": "$AF71",
+      "instruction": " AF71: 5F 38 07 SRE $0738,X",
+      "opcode_byte": "$5F"
+    },
+    {
+      "access": "write",
+      "address": "$0739",
+      "bank": 0,
+      "classification": "CODE_WRITER_OR_READER",
+      "context_hex": "018d38078d39078d3a078d",
+      "hit_cpu": "$BAED",
+      "instruction": " BAED: 8D 39 07 STA $0739",
+      "opcode_byte": "$8D"
+    },
+    {
+      "access": "write",
+      "address": "$073A",
+      "bank": 0,
+      "classification": "CODE_WRITER_OR_READER",
+      "context_hex": "078d39078d3a078d3b07a0",
+      "hit_cpu": "$BAF0",
+      "instruction": " BAF0: 8D 3A 07 STA $073A",
+      "opcode_byte": "$8D"
+    },
+    {
+      "access": "read-write",
+      "address": "$073A",
+      "bank": "fixed",
+      "classification": "DATA_REGION_FALSE_POSITIVE",
+      "context_hex": "1ca083002e3a0778bda117",
+      "hit_cpu": "$F7D3",
+      "instruction": " F7D3: 2E 3A 07 ROL $073A",
+      "opcode_byte": "$2E"
+    },
+    {
+      "access": "write",
+      "address": "$073B",
+      "bank": 0,
+      "classification": "CODE_WRITER_OR_READER",
+      "context_hex": "078d3a078d3b07a00220f4",
+      "hit_cpu": "$BAF3",
+      "instruction": " BAF3: 8D 3B 07 STA $073B",
+      "opcode_byte": "$8D"
+    },
+    {
+      "access": "read",
+      "address": "$073B",
+      "bank": 13,
+      "classification": "DATA_REGION_FALSE_POSITIVE (bank 13 is code only from ~$B31F; hit lies in tile/CHR data; not a reachable instruction)",
+      "context_hex": "462022c81d3b07ac1fb3f6",
+      "hit_cpu": "$8F77",
+      "instruction": " 8F77: 1D 3B 07 ORA $073B,X",
+      "opcode_byte": "$1D"
+    }
+  ],
+  "indirect_read_mechanism": "The $9DDC vertical lift routine indexes the flag-byte array by the lift table entry index: LDA $0733,Y with Y=5..8 for entries 5..8; therefore $0738-$073B are read as the shared flag bytes of the four mine lifts.",
+  "lift_table_entries": [
+    {
+      "entry_index": 0,
+      "flag_enable": 1,
+      "flag_ram": "$0733",
+      "room_hex": "0x0F",
+      "room_id": 15,
+      "world_x": 1044,
+      "y_alt": 175,
+      "y_top": 55
+    },
+    {
+      "entry_index": 1,
+      "flag_enable": 1,
+      "flag_ram": "$0734",
+      "room_hex": "0x0C",
+      "room_id": 12,
+      "world_x": 1580,
+      "y_alt": 183,
+      "y_top": 87
+    },
+    {
+      "entry_index": 2,
+      "flag_enable": 1,
+      "flag_ram": "$0735",
+      "room_hex": "0x0B",
+      "room_id": 11,
+      "world_x": 180,
+      "y_alt": 183,
+      "y_top": 119
+    },
+    {
+      "entry_index": 3,
+      "flag_enable": 1,
+      "flag_ram": "$0736",
+      "room_hex": "0x0A",
+      "room_id": 10,
+      "world_x": 748,
+      "y_alt": 183,
+      "y_top": 87
+    },
+    {
+      "entry_index": 4,
+      "flag_enable": 1,
+      "flag_ram": "$0737",
+      "room_hex": "0x24",
+      "room_id": 36,
+      "world_x": 235,
+      "y_alt": 159,
+      "y_top": 49
+    },
+    {
+      "entry_index": 5,
+      "flag_enable": 0,
+      "flag_ram": "$0738",
+      "room_hex": "0x2D",
+      "room_id": 45,
+      "world_x": 180,
+      "y_alt": 159,
+      "y_top": 63
+    },
+    {
+      "entry_index": 6,
+      "flag_enable": 0,
+      "flag_ram": "$0739",
+      "room_hex": "0x2E",
+      "room_id": 46,
+      "world_x": 1076,
+      "y_alt": 159,
+      "y_top": 63
+    },
+    {
+      "entry_index": 7,
+      "flag_enable": 0,
+      "flag_ram": "$073A",
+      "room_hex": "0x2F",
+      "room_id": 47,
+      "world_x": 1204,
+      "y_alt": 167,
+      "y_top": 95
+    },
+    {
+      "entry_index": 8,
+      "flag_enable": 0,
+      "flag_ram": "$073B",
+      "room_hex": "0x2F",
+      "room_id": 47,
+      "world_x": 1812,
+      "y_alt": 167,
+      "y_top": 87
+    }
+  ],
+  "repeated_activation": "Handler 31 sets all four flags to 1 unconditionally; a second successful use writes 1 again (values unchanged) and awards +10 score again only if the player re-obtains the wrench record 2 (the T13 record is cleared on pickup and persists cleared; no respawn source exists).",
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase13-elevator-state-provenance/1",
+  "use_outside_room_2d": "Handler 31 begins LDA $93; CMP #$2D; BNE $BAFB (RTS): outside room 0x2D the handler returns immediately. The dispatch has already played SFX 12, set timers $95-$98=1 / F2=1 and spawned the thrown-item display slot ($8BC0). The item queue shift caused by the timers consumes the wrench even on a failed use (all other records behave the same way).",
+  "variables": [
+    {
+      "lift_table_entry_index": 5,
+      "lift_world_x": 180,
+      "persistence": "Persists in CPU RAM across room transitions for the lifetime of the game session; not saved to battery (no PRG-RAM).",
+      "ram_address": "$0738",
+      "readers": [
+        "bank0:$9E0F LDA $0733,Y (Y=lift table entry index 5) in $9DDC vertical lift placement/init: when flag==0, y_enable is 0 so lift starts at y_top (63); when flag!=0 and player screen_y>=0x5A, y_enable=0 keeps y_top",
+        "bank0:$9E84 LDA $0733,Y in $9DDC mode $80 auto-move search: flag==0 disables auto-move/activation",
+        "bank0:$9EC3 LDA $0733,Y in $9DDC activation gate: requires flag!=0 && anim_state==0x11 && overlap",
+        "bank0:$BAFC-$BAFF LDA $0738 in control-machine draw routine $BAFC (room script stream entry for room 0x2D): when nonzero and 2<=world_x_hi<5 draws the enabled control-machine sprites via $D7BF (presentation only)"
+      ],
+      "reset_conditions": [
+        "Initialised 0 at boot (RAM $0733-$073B = 0); no room-change or load routine writes $0738-$073B",
+        "Not reset by room transitions or lift table re-init ($84C2-$84CC resets $03C7-$03C9 only)",
+        "Death/reset behaviour not statically located in room-change paths; see runtime notes"
+      ],
+      "room": "0x2D",
+      "semantic_id": "script.special_flag_05 -> elevator.room2d_lift_enabled",
+      "verified_effect": "Enables room 0x2D vertical lift at x=180 (y_top 63, y_alt 159). Without the flag the lift is drawn/positioned but cannot be engaged by player state $11 or auto-moved.",
+      "writers": [
+        "bank0:$BAEA-$BAEC STA $0738 in item-use handler 31 (wrench, room 0x2D only; value 1)",
+        "bank0:$A030 ($0733+X generic item-handler-3 write; requires a T13 record with special_flag_index 5 and handler 3 \u2014 none exists in the T13 table)"
+      ],
+      "y_alt": 159,
+      "y_top": 63
+    },
+    {
+      "lift_table_entry_index": 6,
+      "lift_world_x": 1076,
+      "persistence": "Persists in CPU RAM across room transitions.",
+      "ram_address": "$0739",
+      "readers": [
+        "bank0:$9E0F/$9E84/$9EC3 LDA $0733,Y with Y=6 (room 0x2E lift table entry)"
+      ],
+      "reset_conditions": [
+        "Initialised 0 at boot; not reset by room transitions"
+      ],
+      "room": "0x2E",
+      "semantic_id": "script.special_flag_06 -> elevator.room2e_lift_enabled",
+      "verified_effect": "Enables room 0x2E vertical lift at x=1076 (y_top 63, y_alt 159).",
+      "writers": [
+        "bank0:$BAED-$BAEF STA $0739 in item-use handler 31 (wrench, room 0x2D only; value 1)"
+      ],
+      "y_alt": 159,
+      "y_top": 63
+    },
+    {
+      "lift_table_entry_index": 7,
+      "lift_world_x": 1204,
+      "persistence": "Persists in CPU RAM across room transitions.",
+      "ram_address": "$073A",
+      "readers": [
+        "bank0:$9E0F/$9E84/$9EC3 LDA $0733,Y with Y=7 (room 0x2F first lift entry, world_x_hi<6)"
+      ],
+      "reset_conditions": [
+        "Initialised 0 at boot; not reset by room transitions"
+      ],
+      "room": "0x2F",
+      "semantic_id": "script.special_flag_07 -> elevator.room2f_lift_enabled",
+      "verified_effect": "Enables room 0x2F left vertical lift at x=1204 (y_top 95, y_alt 167), selected when player world_x high byte < 6.",
+      "writers": [
+        "bank0:$BAF0-$BAF2 STA $073A in item-use handler 31 (wrench, room 0x2D only; value 1)",
+        "bank0:$A030 generic item-handler-3 write if a T13 record had special_flag_index 7 and handler 3 (record 17 has index 5 but handler 1; record 62 index 7 but handler 1 \u2014 none)"
+      ],
+      "y_alt": 167,
+      "y_top": 95
+    },
+    {
+      "lift_table_entry_index": 8,
+      "lift_world_x": 1812,
+      "persistence": "Persists in CPU RAM across room transitions.",
+      "ram_address": "$073B",
+      "readers": [
+        "bank0:$9E0F/$9E84/$9EC3 LDA $0733,Y with Y=8 (room 0x2F second lift entry, selected when world_x_hi>=6 in $9DEF-$9DFF)"
+      ],
+      "reset_conditions": [
+        "Initialised 0 at boot; not reset by room transitions"
+      ],
+      "room": "0x2F",
+      "semantic_id": "script.special_flag_08 -> elevator.room2f_right_lift_enabled",
+      "verified_effect": "Enables room 0x2F right vertical lift at x=1812 (y_top 87, y_alt 167), selected when player world_x high byte >= 6.",
+      "writers": [
+        "bank0:$BAF3-$BAF5 STA $073B in item-use handler 31 (wrench, room 0x2D only; value 1)"
+      ],
+      "y_alt": 167,
+      "y_top": 87
+    }
+  ],
+  "wrench_handler_disassembly": [
+    {
+      "bank": 0,
+      "bytes": "a593",
+      "cpu": "$BACC",
+      "text": " BACC: A5 93    LDA $93"
+    },
+    {
+      "bank": 0,
+      "bytes": "c92d",
+      "cpu": "$BACE",
+      "text": " BACE: C9 2D    CMP #$2D"
+    },
+    {
+      "bank": 0,
+      "bytes": "d029",
+      "cpu": "$BAD0",
+      "text": " BAD0: D0 29    BNE $BAFB"
+    },
+    {
+      "bank": 0,
+      "bytes": "a9f9",
+      "cpu": "$BAD2",
+      "text": " BAD2: A9 F9    LDA #$F9"
+    },
+    {
+      "bank": 0,
+      "bytes": "8520",
+      "cpu": "$BAD4",
+      "text": " BAD4: 85 20    STA $20"
+    },
+    {
+      "bank": 0,
+      "bytes": "a903",
+      "cpu": "$BAD6",
+      "text": " BAD6: A9 03    LDA #$03"
+    },
+    {
+      "bank": 0,
+      "bytes": "8521",
+      "cpu": "$BAD8",
+      "text": " BAD8: 85 21    STA $21"
+    },
+    {
+      "bank": 0,
+      "bytes": "a9a0",
+      "cpu": "$BADA",
+      "text": " BADA: A9 A0    LDA #$A0"
+    },
+    {
+      "bank": 0,
+      "bytes": "a00a",
+      "cpu": "$BADC",
+      "text": " BADC: A0 0A    LDY #$0A"
+    },
+    {
+      "bank": 0,
+      "bytes": "a218",
+      "cpu": "$BADE",
+      "text": " BADE: A2 18    LDX #$18"
+    },
+    {
+      "bank": 0,
+      "bytes": "204cf8",
+      "cpu": "$BAE0",
+      "text": " BAE0: 20 4C F8 JSR $F84C"
+    },
+    {
+      "bank": 0,
+      "bytes": "9016",
+      "cpu": "$BAE3",
+      "text": " BAE3: 90 16    BCC $BAFB"
+    },
+    {
+      "bank": 0,
+      "bytes": "20308c",
+      "cpu": "$BAE5",
+      "text": " BAE5: 20 30 8C JSR $8C30"
+    },
+    {
+      "bank": 0,
+      "bytes": "a901",
+      "cpu": "$BAE8",
+      "text": " BAE8: A9 01    LDA #$01"
+    },
+    {
+      "bank": 0,
+      "bytes": "8d3807",
+      "cpu": "$BAEA",
+      "text": " BAEA: 8D 38 07 STA $0738"
+    },
+    {
+      "bank": 0,
+      "bytes": "8d3907",
+      "cpu": "$BAED",
+      "text": " BAED: 8D 39 07 STA $0739"
+    },
+    {
+      "bank": 0,
+      "bytes": "8d3a07",
+      "cpu": "$BAF0",
+      "text": " BAF0: 8D 3A 07 STA $073A"
+    },
+    {
+      "bank": 0,
+      "bytes": "8d3b07",
+      "cpu": "$BAF3",
+      "text": " BAF3: 8D 3B 07 STA $073B"
+    },
+    {
+      "bank": 0,
+      "bytes": "a002",
+      "cpu": "$BAF6",
+      "text": " BAF6: A0 02    LDY #$02"
+    },
+    {
+      "bank": 0,
+      "bytes": "20f4d3",
+      "cpu": "$BAF8",
+      "text": " BAF8: 20 F4 D3 JSR $D3F4"
+    },
+    {
+      "bank": 0,
+      "bytes": "60",
+      "cpu": "$BAFB",
+      "text": " BAFB: 60       RTS"
+    }
+  ]
+}

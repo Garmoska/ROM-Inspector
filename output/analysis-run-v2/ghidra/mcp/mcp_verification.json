@@ -1,0 +1,120 @@
+{
+  "schema": "rom-inspector-mcp-bank-aware-verification/1",
+  "status": "verified_with_notes",
+  "verified_at_utc": "2026-12-21T22:15:00+00:00",
+  "backend": "Existing GhidraMCP extension HeadlessBackend served read-only on 127.0.0.1:8080 by src/rom_inspector/ghidra_scripts/StartGhidraMcpBackend.java via analyzeHeadless.bat -process <program> -noanalysis -readOnly; no Ghidra/MCP configuration changed",
+  "project": {
+    "directory": "ghidra/projects",
+    "name": "ROMInspectorBankAware_6bc07e1f",
+    "program_name": "fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin"
+  },
+  "program_info": {
+    "name": "fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin",
+    "executable_format": "Raw Binary",
+    "language_id": "6502:LE:16:default",
+    "processor": "6502",
+    "endian": "little",
+    "pointer_size": 2,
+    "min_address": "0000",
+    "max_address": "bank14::bfff",
+    "memory_size": 279040,
+    "function_count": 278,
+    "entry_points": ["fffa", "fffc", "fffe"],
+    "md5": "5d97aeb58c192445de2f079d607e88ba",
+    "sha256": "a054bab5e0bd4e19de2ca390b8f48c227192d1e319cbdeec7329abc870f06d17"
+  },
+  "checks": [
+    {
+      "name": "Overlay address spaces present",
+      "tool": "list_segments",
+      "result": "pass",
+      "evidence": "18 blocks: ZERO_PAGE, STACK, PRG_32K (8000-ffff rwx) plus 15 overlay blocks bank00..bank14 (each bankNN::8000-bankNN::bfff, 16384 bytes, r--)"
+    },
+    {
+      "name": "Overlay memory read bank 11 $BBB6",
+      "tool": "read_memory(\"bank11:bbb6\", 32)",
+      "result": "pass",
+      "evidence": "hex starts a2 20 bd 98 bc 95 00 e8 d0 f8 8e 00 20 8e 01 20 ...; LDX #$20 / LDA $BC98,X matches bank-relative offset 0x3BB6 (PRG 0x2FBB6, file 0x02FBC6) and runtime opcode bytes A220"
+    },
+    {
+      "name": "Overlay function bank 11 $BBB6",
+      "tool": "get_function_by_address(\"bank11:bbb6\")",
+      "result": "pass_with_note",
+      "evidence": "name bank11_FUN_bbb6, address bank11::bbb6, body bank11::bbb6-bank11::bbf8 (67 bytes in MCP view; driver export recorded bank11::bbb6-bank11::bddc / 206 bytes). Function exists in overlay space with the driver-assigned name."
+    },
+    {
+      "name": "Overlay decompilation bank 11 $BBB6",
+      "tool": "decompile_function_by_address(\"bank11:bbb6\")",
+      "result": "pass",
+      "evidence": "C pseudocode returned for bank11_FUN_bbb6 (truncated=false), with bank-local references such as FUN_bank11__bc96, FUN_bank11__bca3, FUN_bank11__bd52"
+    },
+    {
+      "name": "Overlay memory read bank 12 $B500",
+      "tool": "read_memory(\"bank12:b500\", 16)",
+      "result": "pass",
+      "evidence": "hex a2 00 8e 00 20 8e 01 20 a0 97 ad fe 07 29 3f c9 (LDX #$00; STX $2000; STX $2001; LDY #$97; LDA $07FE; AND #$3F; CMP #$04)"
+    },
+    {
+      "name": "Overlay function bank 12 $B500",
+      "tool": "get_function_by_address(\"bank12:b500\")",
+      "result": "pass",
+      "evidence": "name bank12_FUN_b500, body bank12::b500-bank12::b679, 378 bytes (matches driver export body_size 378)"
+    },
+    {
+      "name": "Overlay memory read bank 8 $92B2",
+      "tool": "read_memory(\"bank08:92b2\", 16)",
+      "result": "pass",
+      "evidence": "hex ae 02 20 10 fb a9 01 20 45 fa a9 07 20 1c de a9; LDX $2002; BPL -5 matches runtime opcode bytes AE0220 and 10FB"
+    },
+    {
+      "name": "Overlay function bank 8 $92AA",
+      "tool": "get_function_by_address(\"bank08:92aa\")",
+      "result": "pass",
+      "evidence": "name bank08_FUN_92aa, body bank08::92aa-bank08::93a1, 248 bytes"
+    },
+    {
+      "name": "Cross-bank reference at fixed-bank call site $EE73",
+      "tool": "get_xrefs_from(\"ee73\")",
+      "result": "pass",
+      "evidence": "two UNCONDITIONAL_CALL references: to bbb6 (FUN_bbb6, default physical) and to bank11::bbb6 (bank11_FUN_bbb6, explicit overlay); matches driver export refs_from_caller_after"
+    },
+    {
+      "name": "References to overlay target bank11::bbb6",
+      "tool": "get_xrefs_to(\"bank11:bbb6\")",
+      "result": "pass",
+      "evidence": "from ee73: UNCONDITIONAL_CALL to bbb6 (FUN_bbb6) and to bank11::bbb6 (bank11_FUN_bbb6)"
+    },
+    {
+      "name": "Cross-bank reference at fixed-bank call site $EE7B",
+      "tool": "get_xrefs_from(\"ee7b\")",
+      "result": "pass",
+      "evidence": "two UNCONDITIONAL_CALL references: to b500 (FUN_b500, default physical) and to bank12::b500 (bank12_FUN_b500, explicit overlay)"
+    },
+    {
+      "name": "References to bank12:b500",
+      "tool": "get_xrefs_to(\"bank12:b500\")",
+      "result": "partial_observation",
+      "evidence": "returned one reference from ee7b (default target); the explicit overlay reference bank12::b500 is returned by get_xrefs_from(\"ee7b\") and appears in get_function_calls(\"ee69\"). Recorded as an MCP response-view difference, not a missing reference in the project."
+    },
+    {
+      "name": "Call graph of caller FUN_ee69",
+      "tool": "get_function_calls(\"ee69\", direction=callees, limit=100)",
+      "result": "pass",
+      "evidence": "41 callee entries (default + explicit overlay refs), including overlay targets bank11::bbb6, bank12::b500, bank08::92aa, bank08::93a2, bank09::ba89, bank13::b31f, bank01::8650, bank00::8001, bank00::874f, bank12::9edb, bank11::a127"
+    },
+    {
+      "name": "Overlay function inventory in bank11",
+      "tool": "list_functions(filter=\"bank11\", limit=100)",
+      "result": "note",
+      "evidence": "48 functions in bank11 overlay: driver-named bank11_FUN_a127, bank11_FUN_bbb6 plus 46 Ghidra default-named FUN_bank11__* functions; driver export records the 14 explicitly created overlay functions. The saved project contains additional auto-named functions in overlay spaces."
+    }
+  ],
+  "stopped": "Stop file ghidra/mcp_backend.stop was written; script printed GHIDRA_MCP_BACKEND_STOPPING, then the Java process (PID 32720) was terminated with Stop-Process and TCP port 8080 confirmed closed. No pre-existing process or configuration was modified.",
+  "artifacts": {
+    "captured_responses": "ghidra/mcp/mcp_verification.md",
+    "driver_export": "ghidra/export/ghidra_bank_sites.json",
+    "driver_functions": "ghidra/export/ghidra_bank_functions.json",
+    "backend_stdout_log": "logs/mcp_backend_stdout.log",
+    "backend_stderr_log": "logs/mcp_backend_stderr.log"
+  }
+}

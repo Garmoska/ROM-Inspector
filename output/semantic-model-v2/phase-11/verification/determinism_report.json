@@ -1,0 +1,61 @@
+{
+  "compared_fields": [
+    "final_state_sha256",
+    "per_tick_state_hashes_sha256",
+    "events_sha256",
+    "apu_writes_sha256",
+    "audio_state_sha256",
+    "summary_sha256"
+  ],
+  "environment": "Three separate Python processes, each with PYTHONPATH removed, PYTHONHASHSEED=1001/1002/1003, cwd set to a copied IR directory containing only game_ir.json, scenario.json and assets/** (no ROM, emulator, Ghidra or ROM Inspector files present in cwd).",
+  "identical_across_isolated_processes": true,
+  "isolated_runs": [
+    {
+      "apu_writes_sha256": "8f5ea3b95f4347f27e4e2759f73e589c0a9618e6ea33160217a4dea40fccdd1d",
+      "audio_state_sha256": "9f547722121f8a32e68d163ee7990e3a9e2e423ac1cc8c45922bd83b7232d188",
+      "cwd": "output/semantic-model-v2/phase-11/verification/determinism/isolated_input",
+      "events_sha256": "29c2b23e8d7f6edf2b49b19c77c1fcfc8c2f66a0efd491d5c0ca5a920a44fc57",
+      "final_state_sha256": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+      "output": "output/semantic-model-v2/phase-11/verification/determinism/run1.json",
+      "per_tick_state_hashes_sha256": "0f12d4ea8faefe7a125842b3d046dd07c7ae6baa451a019c164789c8d96517e0",
+      "pythonhashseed": "1001",
+      "returncode": 0,
+      "run": 1,
+      "stderr": "",
+      "stdout": "ran ticks=2701 final=8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8 events=25010 apu=24924",
+      "summary_sha256": "8ef2d581b794486d08d2b5867cbb1c62551a63ace7c095506e6402ac5667cc7c"
+    },
+    {
+      "apu_writes_sha256": "8f5ea3b95f4347f27e4e2759f73e589c0a9618e6ea33160217a4dea40fccdd1d",
+      "audio_state_sha256": "9f547722121f8a32e68d163ee7990e3a9e2e423ac1cc8c45922bd83b7232d188",
+      "cwd": "output/semantic-model-v2/phase-11/verification/determinism/isolated_input",
+      "events_sha256": "29c2b23e8d7f6edf2b49b19c77c1fcfc8c2f66a0efd491d5c0ca5a920a44fc57",
+      "final_state_sha256": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+      "output": "output/semantic-model-v2/phase-11/verification/determinism/run2.json",
+      "per_tick_state_hashes_sha256": "0f12d4ea8faefe7a125842b3d046dd07c7ae6baa451a019c164789c8d96517e0",
+      "pythonhashseed": "1002",
+      "returncode": 0,
+      "run": 2,
+      "stderr": "",
+      "stdout": "ran ticks=2701 final=8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8 events=25010 apu=24924",
+      "summary_sha256": "8ef2d581b794486d08d2b5867cbb1c62551a63ace7c095506e6402ac5667cc7c"
+    },
+    {
+      "apu_writes_sha256": "8f5ea3b95f4347f27e4e2759f73e589c0a9618e6ea33160217a4dea40fccdd1d",
+      "audio_state_sha256": "9f547722121f8a32e68d163ee7990e3a9e2e423ac1cc8c45922bd83b7232d188",
+      "cwd": "output/semantic-model-v2/phase-11/verification/determinism/isolated_input",
+      "events_sha256": "29c2b23e8d7f6edf2b49b19c77c1fcfc8c2f66a0efd491d5c0ca5a920a44fc57",
+      "final_state_sha256": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+      "output": "output/semantic-model-v2/phase-11/verification/determinism/run3.json",
+      "per_tick_state_hashes_sha256": "0f12d4ea8faefe7a125842b3d046dd07c7ae6baa451a019c164789c8d96517e0",
+      "pythonhashseed": "1003",
+      "returncode": 0,
+      "run": 3,
+      "stderr": "",
+      "stdout": "ran ticks=2701 final=8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8 events=25010 apu=24924",
+      "summary_sha256": "8ef2d581b794486d08d2b5867cbb1c62551a63ace7c095506e6402ac5667cc7c"
+    }
+  ],
+  "runs": 3,
+  "schema": "rom-inspector-phase11-determinism/1"
+}

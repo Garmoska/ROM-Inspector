@@ -1,0 +1,409 @@
+{
+  "baseline_reproduction": {
+    "qg01_phase10": {
+      "exit": 0,
+      "expected": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+      "hash": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+      "match": true
+    },
+    "qg01_phase11": {
+      "exit": 0,
+      "expected": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+      "hash": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+      "match": true
+    },
+    "qg01_phase8": {
+      "exit": 0,
+      "expected": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+      "hash": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+      "match": true
+    },
+    "qg01_phase9": {
+      "exit": 0,
+      "expected": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+      "hash": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+      "match": true
+    }
+  },
+  "failed": 0,
+  "passed": 15,
+  "preservation": {
+    "protected_unchanged": true,
+    "result": "PASS",
+    "shared_modifications": 10
+  },
+  "pytest": {
+    "command": [
+      "C:\\Users\\borim\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "--override-ini",
+      "addopts=",
+      "-q"
+    ],
+    "errors": 0,
+    "exit": 0,
+    "failed_names": [],
+    "failures": 0,
+    "junit_xml": "output/semantic-model-v2/phase-12/verification/pytest_results.xml",
+    "log": "output/semantic-model-v2/phase-12/verification/test_run.log",
+    "passed": 414,
+    "skipped": 0,
+    "tests": 414
+  },
+  "qg_total": 15,
+  "quality_gates": [
+    {
+      "details": {
+        "ir_v0_11_sha_ok": true,
+        "phase8_11_reproductions": {
+          "qg01_phase10": {
+            "exit": 0,
+            "expected": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+            "hash": "fa37b3171e1bbb43dc8ab1115d11825a930f05fb54cd7b4e8b13c698f0384f37",
+            "match": true
+          },
+          "qg01_phase11": {
+            "exit": 0,
+            "expected": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+            "hash": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+            "match": true
+          },
+          "qg01_phase8": {
+            "exit": 0,
+            "expected": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+            "hash": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+            "match": true
+          },
+          "qg01_phase9": {
+            "exit": 0,
+            "expected": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+            "hash": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+            "match": true
+          }
+        },
+        "rom_sha_ok": true
+      },
+      "evidence": [
+        "evidence/baseline_verification.json",
+        "evidence/rom",
+        "quality-gates/qg01_phase*.log"
+      ],
+      "id": "QG-01",
+      "status": "PASS",
+      "title": "Baseline verification"
+    },
+    {
+      "details": {
+        "natural_entry_frames": [
+          1843,
+          3689
+        ],
+        "static_header": "bank1:$A821"
+      },
+      "evidence": [
+        "evidence/world_graph.json",
+        "verification/reference_a/reference_manifest.json",
+        "verification/reference_b/reference_manifest.json",
+        "work/probe_lift"
+      ],
+      "id": "QG-02",
+      "status": "PASS",
+      "title": "Room 0x0F natural discovery and static architecture"
+    },
+    {
+      "details": {
+        "scenario_a_mandatory": 0,
+        "scenario_b_mandatory": 0
+      },
+      "evidence": [
+        "verification/comparison_a.json",
+        "verification/comparison_b.json",
+        "work/probe_oamwrite",
+        "work/probe_popup"
+      ],
+      "id": "QG-03",
+      "status": "PASS",
+      "title": "Room 0x0F dynamic correlation and diagnostics"
+    },
+    {
+      "details": {
+        "handlers": [
+          "oscillating_meter_object",
+          "oscillating_meter_object",
+          "oscillating_meter_object",
+          "oscillating_meter_object",
+          "oscillating_meter_object",
+          "overlap_toggle_object",
+          "overlap_toggle_object",
+          "bouncing_meter_object"
+        ],
+        "scenario_b_classified": {
+          "PRESENTATION_DIFFERENCE": 151,
+          "TIMING_DIFFERENCE": 47
+        }
+      },
+      "evidence": [
+        "vertical_slice/game_ir.json",
+        "verification/comparison_b.json"
+      ],
+      "id": "QG-04",
+      "status": "PASS",
+      "title": "Room 0x0F gameplay reconstruction"
+    },
+    {
+      "details": {
+        "scenario_a_exits": 7,
+        "scenario_b_exits": 2
+      },
+      "evidence": [
+        "verification/comparison_a.json",
+        "verification/comparison_b.json"
+      ],
+      "id": "QG-05",
+      "status": "PASS",
+      "title": "Scene transitions and persistent state"
+    },
+    {
+      "details": {
+        "edges_modeled": 6,
+        "edges_observed_unmodeled": 2,
+        "edges_static_unresolved": 5,
+        "edges_total": 15,
+        "room15_t02_entries": [
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70
+        ],
+        "rooms_modeled": 4,
+        "t02_entries_observed_naturally": [
+          58,
+          61,
+          62,
+          70
+        ],
+        "t13_records_not_reached": [
+          26,
+          52,
+          18,
+          51,
+          17,
+          33,
+          37,
+          56
+        ],
+        "t13_records_observed_naturally": [
+          7,
+          9,
+          59
+        ]
+      },
+      "evidence": [
+        "evidence/world_graph.json"
+      ],
+      "id": "QG-06",
+      "status": "PASS",
+      "title": "World graph expansion"
+    },
+    {
+      "details": {
+        "claims": 15,
+        "discrepancies": 13
+      },
+      "evidence": [
+        "evidence/world_graph.json",
+        "evidence/claims_register.json",
+        "evidence/discrepancy_register.json"
+      ],
+      "id": "QG-07",
+      "status": "PASS",
+      "title": "Room 0x0D/0x0E branch investigations"
+    },
+    {
+      "details": {
+        "background_total_a": 18,
+        "chr_exact_checkpoints_a": 10
+      },
+      "evidence": [
+        "vertical_slice/resource_manifest.json",
+        "verification/comparison_a.json"
+      ],
+      "id": "QG-08",
+      "status": "PASS",
+      "title": "Room 0x0D CHR-RAM temporal reconstruction"
+    },
+    {
+      "details": {
+        "oam_blocks_a": 50,
+        "oam_blocks_b": 54,
+        "palette_exact_a": 13,
+        "palette_exact_b": 13
+      },
+      "evidence": [
+        "verification/comparison_a.json",
+        "verification/comparison_b.json"
+      ],
+      "id": "QG-09",
+      "status": "PASS",
+      "title": "Background, palette and OAM reconstruction"
+    },
+    {
+      "details": {
+        "classification": "Confirmed state-dependent for presence/absence at each observed exit record+commit world_x (repeatable across natural ca",
+        "observations": 10
+      },
+      "evidence": [
+        "evidence/nmi_timing_report.json",
+        "verification/comparison_a.json",
+        "verification/comparison_b.json"
+      ],
+      "id": "QG-10",
+      "status": "PASS",
+      "title": "NMI timing reassessment"
+    },
+    {
+      "details": {
+        "ir_sha256": "2739015244b3c0df6a62e03babb9e5ae0afb49390a9ca8e3a62a43cc5d42f7f7",
+        "ir_version": "0.12.0",
+        "scenes": [
+          "room_0",
+          "room_0e",
+          "room_13",
+          "room_15"
+        ],
+        "variables": 347
+      },
+      "evidence": [
+        "vertical_slice/game_ir.json",
+        "src/game_ir/schema/game-ir.schema.json",
+        "docs/game-ir/game-ir.schema.json"
+      ],
+      "id": "QG-11",
+      "status": "PASS",
+      "title": "Game IR v0.12.0 architecture and schema"
+    },
+    {
+      "details": {
+        "all_assets_identical": true,
+        "files_count": 113,
+        "manifest_identical": true,
+        "manifest_sha256": "35be445ffe6059d5c8b3bcb291d3df0d53c72a628056d95515d09344753f7957",
+        "resource_count": 112
+      },
+      "evidence": [
+        "verification/reextraction_check.json",
+        "vertical_slice/resource_manifest.json"
+      ],
+      "id": "QG-12",
+      "status": "PASS",
+      "title": "Resource extraction, provenance and re-extraction"
+    },
+    {
+      "details": {
+        "scenario_a": {
+          "all_ok": true,
+          "audio_match": true,
+          "determinism_match": true,
+          "events_match": true,
+          "graphics_mandatory_match": true,
+          "oam_match": true,
+          "reference_repeat_match": true,
+          "scripts_match": true,
+          "state_mandatory_match": true
+        },
+        "scenario_b": {
+          "all_ok": true,
+          "audio_match": true,
+          "determinism_match": true,
+          "events_match": true,
+          "graphics_mandatory_match": true,
+          "oam_match": true,
+          "reference_repeat_match": true,
+          "scripts_match": true,
+          "state_mandatory_match": true
+        }
+      },
+      "evidence": [
+        "verification/comparison_a.json",
+        "verification/comparison_b.json",
+        "verification/reference_a",
+        "verification/reference_b"
+      ],
+      "id": "QG-13",
+      "status": "PASS",
+      "title": "Integrated runtime and reference capture repeatability"
+    },
+    {
+      "details": {
+        "apu_a": 28764,
+        "apu_b": 16245,
+        "determinism_a": true,
+        "determinism_b": true,
+        "driver_checks_a": 512961,
+        "driver_checks_b": 309048
+      },
+      "evidence": [
+        "verification/comparison_a.json",
+        "verification/comparison_b.json",
+        "evidence/baseline_verification.json"
+      ],
+      "id": "QG-14",
+      "status": "PASS",
+      "title": "Differential verification, audio regression and determinism"
+    },
+    {
+      "details": {
+        "errors": 0,
+        "evidence_items": 28,
+        "failures": 0,
+        "passed": 414,
+        "protected_unchanged": true,
+        "shared_modifications": 10,
+        "skipped": 0,
+        "tests": 414
+      },
+      "evidence": [
+        "verification/test_results.phase12.json",
+        "verification/preservation_report.json",
+        "evidence/evidence_index.json"
+      ],
+      "id": "QG-15",
+      "status": "PASS",
+      "title": "Full regression, preservation and audit"
+    }
+  ],
+  "reextraction": {
+    "all_assets_identical": true,
+    "asset_files_differing": [],
+    "capture_bytes_used_as_reconstruction_input": false,
+    "commands": [
+      "python tools/game_ir/extract_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract",
+      "python tools/game_ir/extract_phase9_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract",
+      "python tools/game_ir/extract_phase10_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract",
+      "python tools/game_ir/extract_phase11_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract",
+      "python tools/game_ir/extract_phase12_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract"
+    ],
+    "files_count": 113,
+    "manifest_identical": true,
+    "manifest_sha256_reextract": "35be445ffe6059d5c8b3bcb291d3df0d53c72a628056d95515d09344753f7957",
+    "manifest_sha256_shipped": "35be445ffe6059d5c8b3bcb291d3df0d53c72a628056d95515d09344753f7957",
+    "resource_count": 112,
+    "result": "PASS",
+    "schema": "rom-inspector-phase12-reextraction-check/1"
+  },
+  "schema": "rom-inspector-phase12-quality-gates/1",
+  "test_counts": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 414,
+    "skipped": 0,
+    "total": 414
+  }
+}

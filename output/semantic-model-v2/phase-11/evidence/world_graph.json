@@ -1,0 +1,758 @@
+{
+  "address_model": "five-field provenance: source_rom_sha256/bank/CPU address/bank-relative PRG offset/ROM file offset",
+  "edges": [
+    {
+      "edge_id": "room0_to_room0e_scripted",
+      "evidence": [
+        "bank0:$A54D-$A5C5",
+        "bank0:$845E-$852C",
+        "fixed:$F8E6-$F908",
+        "EV-P11-001",
+        "EV-P11-006"
+      ],
+      "kind": "scripted_transition",
+      "modeled": true,
+      "observed_frames": [
+        1571,
+        1585
+      ],
+      "reachability": "dynamically_observed_natural",
+      "record_cpu": "$A5E1",
+      "record_index": 0,
+      "runtime_load_ticks": [
+        673,
+        686
+      ],
+      "runtime_ticks": [
+        672
+      ],
+      "side_effects": [
+        "room_visit_reward +10 first visit",
+        "SFX15 ($F98D A=15)",
+        "deferred song request Room14 (countdown 120)",
+        "scripted load 14 ticks"
+      ],
+      "source_room": 0,
+      "source_scene": "room_0",
+      "spawn": {
+        "screen_y": 184,
+        "world_x": 720
+      },
+      "target_room": 14,
+      "target_scene": "room_0e",
+      "trigger": {
+        "half_extent": 9,
+        "x": 430,
+        "y": 170,
+        "y_extent": 26
+      }
+    },
+    {
+      "edge_id": "room0e_to_room0_scripted",
+      "evidence": [
+        "bank0:$A54D-$A5C5",
+        "phase10:PHASE10_HOLISTIC_REPORT.md return capture",
+        "EV-P11-016"
+      ],
+      "kind": "scripted_transition",
+      "modeled": true,
+      "observed_frames": [
+        2701,
+        2717
+      ],
+      "reachability": "dynamically_observed_natural_phase10",
+      "record_cpu": "$A649",
+      "record_index": 8,
+      "runtime_ticks": [
+        1802
+      ],
+      "side_effects": [
+        "flag index $FF skips visit check",
+        "SFX15",
+        "deferred song request Room0",
+        "scripted load 14 ticks"
+      ],
+      "source_room": 14,
+      "source_scene": "room_0e",
+      "spawn": {
+        "screen_y": 176,
+        "world_x": 430
+      },
+      "target_room": 0,
+      "target_scene": "room_0",
+      "trigger": {
+        "half_extent": 9,
+        "x": 720,
+        "y": 184,
+        "y_extent": 26
+      }
+    },
+    {
+      "edge_id": "room0e_top_to_room13",
+      "evidence": [
+        "fixed:$C713-$C73B",
+        "bank0:$83A0-$83C7",
+        "bank0:$888D-$8965",
+        "fixed:$C500-$C712",
+        "EV-P11-001",
+        "EV-P11-006"
+      ],
+      "kind": "exit_list_top",
+      "list_pointer_cpu": "$C763",
+      "modeled": true,
+      "observed_frames": [
+        1979,
+        1992,
+        2279,
+        2292
+      ],
+      "reachability": "dynamically_observed_natural",
+      "record_cpu": "$C763",
+      "runtime_load_ticks": [
+        [
+          1081,
+          1093
+        ],
+        [
+          1381,
+          1393
+        ]
+      ],
+      "runtime_ticks": [
+        1080,
+        1380
+      ],
+      "side_effects": [
+        "room_visit_reward byte group/mask ($F8E6)",
+        "no SFX15",
+        "deferred song request Room13",
+        "exit-list load 13 ticks",
+        "resume tick skips input/frame/scroll/player_update"
+      ],
+      "source_room": 14,
+      "source_scene": "room_0e",
+      "spawn": {
+        "observed_after_load": [
+          {
+            "frame": 1980,
+            "screen_y": 187,
+            "world_x": 324
+          },
+          {
+            "frame": 2280,
+            "screen_y": 187,
+            "world_x": 868
+          }
+        ],
+        "world_x_adjust": "world_x + old_start_coord - new_start_coord"
+      },
+      "target_room": 13,
+      "target_scene": "room_13",
+      "threshold": 65535,
+      "trigger": {
+        "condition": "screen_y < 28 (jump anim states 3-5 require screen_y < 20)",
+        "player_lock_required": true
+      }
+    },
+    {
+      "edge_id": "room13_bottom_to_room0e",
+      "evidence": [
+        "fixed:$C713-$C73B",
+        "bank0:$83CA-$83F0",
+        "bank0:$888D-$8965",
+        "fixed:$C500-$C712",
+        "EV-P11-014",
+        "EV-P11-006"
+      ],
+      "kind": "exit_list_bottom",
+      "list_pointer_cpu": "$C760",
+      "modeled": true,
+      "observed_frames": [
+        2094,
+        2107,
+        2522,
+        2535
+      ],
+      "reachability": "dynamically_observed_natural",
+      "record_cpu": "$C760",
+      "resume_nmi_skip_rule": {
+        "classification": "DERIVED_TIMING_MODEL_INFERRED_THRESHOLD",
+        "field": "resume_nmi_skip_world_x_lt",
+        "observed_non_trigger_frame": 2536,
+        "observed_non_trigger_world_x": 1326,
+        "observed_trigger_frame": 2108,
+        "observed_trigger_world_x": 526,
+        "value": 1024
+      },
+      "runtime_load_ticks": [
+        [
+          1196,
+          1208
+        ],
+        [
+          1624,
+          1636
+        ]
+      ],
+      "runtime_ticks": [
+        1195,
+        1623
+      ],
+      "side_effects": [
+        "room_visit_reward (already visited after first entry: no score add)",
+        "no SFX15",
+        "deferred song request Room14",
+        "exit-list load 13 ticks",
+        "resume tick skips input/frame/scroll/player_update",
+        "resume NMI suppression rule when commit world_x < 1024 (observed frame 2108)"
+      ],
+      "source_room": 13,
+      "source_scene": "room_13",
+      "spawn": {
+        "observed_after_load": [
+          {
+            "frame": 2095,
+            "screen_y": 30,
+            "world_x": 654
+          },
+          {
+            "frame": 2523,
+            "screen_y": 30,
+            "world_x": 1454
+          }
+        ]
+      },
+      "target_room": 14,
+      "target_scene": "room_0e",
+      "threshold": 65535,
+      "trigger": {
+        "condition": "screen_y >= 190",
+        "player_lock_required": true
+      }
+    },
+    {
+      "edge_id": "room0e_bottom_to_room0f",
+      "evidence": [
+        "EV-P11-009",
+        "EV-P11-008",
+        "fixed:$C713-$C73B",
+        "phase7:exit_lists[0x0E][1]"
+      ],
+      "kind": "exit_list_bottom",
+      "list_pointer_cpu": "$C766",
+      "modeled": false,
+      "observed_frames": [
+        1843,
+        1857
+      ],
+      "reachability": "dynamically_observed_natural_scene_not_implemented",
+      "record_cpu": "$C766",
+      "runtime_ticks": null,
+      "source_room": 14,
+      "source_scene": "room_0e",
+      "target_room": 15,
+      "target_scene": null,
+      "threshold": 65535,
+      "trigger": {
+        "condition": "screen_y >= 190"
+      }
+    },
+    {
+      "edge_id": "room0f_to_room0e_probe_back15",
+      "evidence": [
+        "EV-P11-010"
+      ],
+      "kind": "observed_return_not_static_inventory",
+      "modeled": false,
+      "note": "target scene Room 14 is modeled, but Room 15 scene and its exit list are not; edge is recorded as observed world-graph information only.",
+      "observed_frames": [
+        1900,
+        1913
+      ],
+      "reachability": "dynamically_observed_natural_diagnostic_probe",
+      "source_room": 15,
+      "source_scene": null,
+      "target_room": 14,
+      "target_scene": "room_0e",
+      "trigger": "natural left/routing inside Room 15 returned to Room 14 at frame 1900 (probe_back15)"
+    },
+    {
+      "edge_id": "room13_top_to_room12",
+      "evidence": [
+        "phase7:exit_lists[0x0D][0]",
+        "fixed:$C713-$C73B"
+      ],
+      "kind": "exit_list_top",
+      "list_pointer_cpu": "$C75D",
+      "modeled": false,
+      "observed_frames": [],
+      "reachability": "statically_defined_unobserved",
+      "record_cpu": "$C75D",
+      "source_room": 13,
+      "source_scene": "room_13",
+      "target_room": 12,
+      "target_scene": null,
+      "threshold": 65535,
+      "trigger": {
+        "condition": "screen_y < 28"
+      }
+    },
+    {
+      "edge_id": "room13_scripted_6_to_room2",
+      "evidence": [
+        "phase7:room_descriptor_inventory.json#scripted_transitions[6]",
+        "bank0:$A54D-$A5C5"
+      ],
+      "kind": "scripted_transition_static",
+      "modeled": false,
+      "observed_frames": [],
+      "reachability": "statically_defined_unobserved",
+      "record_cpu": "$A5E1",
+      "record_index": 6,
+      "source_room": 13,
+      "source_scene": "room_13",
+      "target_room": 2,
+      "target_scene": null,
+      "trigger": {
+        "x": 1904,
+        "y": 136
+      },
+      "visited_flag_index": 6
+    },
+    {
+      "edge_id": "room13_scripted_14_to_room3",
+      "evidence": [
+        "phase7:room_descriptor_inventory.json#scripted_transitions[14]",
+        "bank0:$A54D-$A5C5"
+      ],
+      "kind": "scripted_transition_static",
+      "modeled": false,
+      "observed_frames": [],
+      "reachability": "statically_defined_unobserved",
+      "record_cpu": "$A5E1",
+      "record_index": 14,
+      "source_room": 13,
+      "source_scene": "room_13",
+      "target_room": 3,
+      "target_scene": null,
+      "trigger": {
+        "x": 1136,
+        "y": 152
+      },
+      "visited_flag_index": 255
+    },
+    {
+      "edge_id": "room0_top_special_255",
+      "evidence": [
+        "phase7:exit_lists[0x00][0]",
+        "fixed:$C713-$C73B"
+      ],
+      "kind": "exit_list_top_stub",
+      "list_pointer_cpu": "$C73C",
+      "modeled": false,
+      "observed_frames": [],
+      "reachability": "unresolved_static_stub_unobserved",
+      "source_room": 0,
+      "source_scene": "room_0",
+      "target_room": 255,
+      "target_scene": null,
+      "threshold": 65535
+    },
+    {
+      "edge_id": "room0_bottom_special_122",
+      "evidence": [
+        "phase7:exit_lists[0x00][1]",
+        "phase7:special_stubs $7A-$7F",
+        "fixed:$C713-$C73B"
+      ],
+      "kind": "exit_list_bottom_stub",
+      "list_pointer_cpu": "$C73F",
+      "modeled": false,
+      "observed_frames": [],
+      "reachability": "unresolved_static_stub_unobserved",
+      "source_room": 0,
+      "source_scene": "room_0",
+      "target_room": 122,
+      "target_scene": null,
+      "threshold": 65535
+    }
+  ],
+  "game_ir_version": "0.11.0",
+  "natural_vs_injected": {
+    "natural_input_evidence": [
+      "EV-P11-001",
+      "EV-P11-008",
+      "EV-P11-009",
+      "EV-P11-010",
+      "EV-P11-011",
+      "EV-P11-012",
+      "EV-P11-013"
+    ],
+    "note": "No state-injected experiments were used; NOT_REACHED classifications reflect natural-input exploration limits only.",
+    "state_injected_diagnostics": []
+  },
+  "objects": {
+    "room0e_t02": [
+      {
+        "entry_index": 54,
+        "handler": 0,
+        "note": "handler-0 entries54-58 share $919E; entry54/55/56/57 not individually triggered as meter bonus in main scenario; state/table verified",
+        "object": "x=1400?, static table $8AB3,+2/+3",
+        "parameter": 25,
+        "reachability": "reachable_in_principle_not_in_main_scenario"
+      },
+      {
+        "entry_index": 55,
+        "handler": 0,
+        "note": "right-side/upper area; not triggered by final natural input budget",
+        "parameter": 26,
+        "reachability": "NOT_REACHED"
+      },
+      {
+        "entry_index": 56,
+        "handler": 0,
+        "note": "right-side; not triggered by final natural input budget",
+        "parameter": 27,
+        "reachability": "NOT_REACHED"
+      },
+      {
+        "entry_index": 57,
+        "handler": 0,
+        "note": "x=2018, beyond right gap explored",
+        "parameter": 28,
+        "reachability": "NOT_REACHED"
+      },
+      {
+        "effect": "meter+20 overlap bonus; SFX19 chain 20 frames; final meter20/display20",
+        "entry_index": 58,
+        "handler": 0,
+        "observed_frames": [
+          3511,
+          3530
+        ],
+        "parameter": 29,
+        "reachability": "dynamically_observed_natural",
+        "runtime_ticks": [
+          2612,
+          2631
+        ]
+      },
+      {
+        "entry_index": 59,
+        "handler": 2,
+        "parameter": 8,
+        "reachability": "statically_defined_not_individually_triggered_in_phase11_but_phase10_verified_handler"
+      },
+      {
+        "entry_index": 60,
+        "handler": 3,
+        "parameter": 8,
+        "reachability": "statically_defined_not_individually_triggered_in_phase11_but_phase10_verified_handler"
+      },
+      {
+        "effect": "T02 overlap flag $077A bits; SFX9 chain frames2928-2984; score +8 (4x +2)",
+        "entry_index": 61,
+        "handler": 2,
+        "observed_frames": [
+          2888
+        ],
+        "parameter": 9,
+        "reachability": "dynamically_observed_natural",
+        "runtime_ticks": [
+          1989
+        ]
+      },
+      {
+        "effect": "T02 overlap flag $077A bits -> $9F; SFX9 chain frames3240-3296; score +8",
+        "entry_index": 62,
+        "handler": 3,
+        "observed_frames": [
+          3174
+        ],
+        "parameter": 9,
+        "reachability": "dynamically_observed_natural",
+        "runtime_ticks": [
+          2275
+        ]
+      }
+    ],
+    "room0e_t13": [
+      {
+        "note": "picked naturally; cleared 104->0; SFX12; queue B0 record cross-check; shares generic T13 collectible path with record9",
+        "persistent_byte": "$05F3",
+        "pickup_frame": 2857,
+        "pickup_tick": 1958,
+        "reachability": "dynamically_observed_natural",
+        "record_index": 7,
+        "screen_y": 104,
+        "world_x": 1320
+      },
+      {
+        "note": "beyond right-side gap; persistent byte $0652 unchanged 104",
+        "reachability": "NOT_REACHED",
+        "record_index": 26,
+        "screen_y": 104,
+        "world_x": 2372
+      },
+      {
+        "note": "persistent byte $06D4 unchanged 240",
+        "reachability": "NOT_REACHED",
+        "record_index": 52,
+        "screen_y": 240,
+        "world_x": 2380
+      },
+      {
+        "reachability": "statically_defined_not_picked_in_phase11",
+        "record_index": 11,
+        "screen_y": 136,
+        "world_x": 300
+      },
+      {
+        "reachability": "statically_defined_not_picked_in_phase11",
+        "record_index": 60,
+        "screen_y": 168,
+        "world_x": 500
+      }
+    ],
+    "room13_t02": [
+      {
+        "entry_index": 44,
+        "handler": 0,
+        "parameter": 19,
+        "reachability": "room_traversed_naturally; individual overlap state verified in state comparison"
+      },
+      {
+        "entry_index": 45,
+        "handler": 0,
+        "parameter": 20
+      },
+      {
+        "entry_index": 46,
+        "handler": 0,
+        "parameter": 21
+      },
+      {
+        "entry_index": 47,
+        "handler": 0,
+        "parameter": 22
+      },
+      {
+        "entry_index": 48,
+        "handler": 0,
+        "parameter": 23
+      },
+      {
+        "entry_index": 49,
+        "handler": 2,
+        "parameter": 6
+      },
+      {
+        "entry_index": 50,
+        "handler": 3,
+        "parameter": 6
+      },
+      {
+        "entry_index": 51,
+        "handler": 2,
+        "parameter": 7
+      },
+      {
+        "entry_index": 52,
+        "handler": 3,
+        "parameter": 7
+      },
+      {
+        "entry_index": 53,
+        "handler": 6,
+        "observed_frames_meter_adds": [
+          2356,
+          2361,
+          2366
+        ],
+        "parameter": 3,
+        "reachability": "dynamically_observed_natural",
+        "state_bytes": "$04EF-$04F2 exact; init residue at room load; movement interval clamping verified"
+      }
+    ],
+    "room13_t13": [
+      {
+        "note": "byte remains 30; generic collectible declared",
+        "persistent_byte": "$062A",
+        "reachability": "NOT_REACHED",
+        "record_index": 18,
+        "screen_y": 30,
+        "world_x": 1610
+      },
+      {
+        "note": "byte remains 240; generic collectible declared",
+        "persistent_byte": "$06CF",
+        "reachability": "NOT_REACHED",
+        "record_index": 51,
+        "screen_y": 240,
+        "world_x": 2380
+      }
+    ]
+  },
+  "reachability_classifications": [
+    "statically_defined_unobserved",
+    "dynamically_observed_natural",
+    "dynamically_observed_natural_phase10",
+    "dynamically_observed_natural_scene_not_implemented",
+    "dynamically_observed_natural_diagnostic_probe",
+    "unresolved_static_stub_unobserved",
+    "NOT_REACHED"
+  ],
+  "rooms": {
+    "room_0": {
+      "exit_lists": {
+        "bottom": {
+          "modeled": false,
+          "pointer_cpu": "$C73F",
+          "target_room": 122
+        },
+        "top": {
+          "modeled": false,
+          "pointer_cpu": "$C73C",
+          "target_room": 255
+        }
+      },
+      "modeled": true,
+      "name": "Room 0 (start/tutorial)",
+      "room_id": 0,
+      "scene_id": "room_0",
+      "script_table_range": [
+        0,
+        2
+      ],
+      "t02_entry_range": [
+        0,
+        1
+      ]
+    },
+    "room_0e": {
+      "exit_lists": {
+        "bottom": {
+          "modeled": false,
+          "pointer_cpu": "$C766",
+          "target_room": 15
+        },
+        "top": {
+          "modeled": true,
+          "pointer_cpu": "$C763",
+          "target_room": 13
+        }
+      },
+      "modeled": true,
+      "name": "Room 0x0E (right-side objects)",
+      "room_id": 14,
+      "scene_id": "room_0e",
+      "script_table_range": [
+        54,
+        63
+      ],
+      "t02_entries": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    "room_0f": {
+      "modeled": false,
+      "name": "Room 0x0F (below Room 0x0E)",
+      "note": "naturally reachable and observed; CHR/scripts/collision not reconstructed",
+      "observed_frames_probe_botexit": [
+        1843,
+        1857
+      ],
+      "room_id": 15,
+      "scene_id": null
+    },
+    "room_12": {
+      "modeled": false,
+      "name": "Room 12 (above Room 0x0D, static exit-list target)",
+      "room_id": 12,
+      "scene_id": null
+    },
+    "room_13": {
+      "exit_lists": {
+        "bottom": {
+          "modeled": true,
+          "pointer_cpu": "$C760",
+          "target_room": 14
+        },
+        "top": {
+          "modeled": false,
+          "pointer_cpu": "$C75D",
+          "target_room": 12
+        }
+      },
+      "modeled": true,
+      "name": "Room 0x0D (vertical loop / handler-6 platform)",
+      "rendering_modeled": false,
+      "room_id": 13,
+      "scene_id": "room_13",
+      "script_table_range": [
+        44,
+        54
+      ],
+      "t02_entries": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    "room_2": {
+      "modeled": false,
+      "name": "Room 2 (Room 0x0D A5E1 scripted transition 6 target)",
+      "room_id": 2,
+      "scene_id": null
+    },
+    "room_3": {
+      "modeled": false,
+      "name": "Room 3 (Room 0x0D A5E1 scripted transition 14 target)",
+      "room_id": 3,
+      "scene_id": null
+    }
+  },
+  "schema": "rom-inspector-phase11-world-graph/1",
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "summary": {
+    "edges_modeled": 4,
+    "edges_observed_unmodeled": 2,
+    "edges_static_unresolved": 4,
+    "rooms_modeled": 3,
+    "rooms_observed_not_modeled": 1,
+    "t02_entries_not_reached": [
+      55,
+      56,
+      57
+    ],
+    "t02_entries_observed_naturally": [
+      58,
+      61,
+      62
+    ],
+    "t13_records_not_reached": [
+      26,
+      52,
+      18,
+      51
+    ],
+    "t13_records_observed_naturally": [
+      7
+    ]
+  }
+}

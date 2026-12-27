@@ -1,0 +1,2174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rom-inspector.local/schemas/phase-13a/knowledge-catalog/1",
+  "title": "Phase 13A Gameplay Knowledge Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "phase",
+    "generated",
+    "source_rom_sha256",
+    "target_edition",
+    "evidence_status_vocabulary",
+    "edition_scope_vocabulary",
+    "edition_differences",
+    "items",
+    "rom_only_items",
+    "rom_item_text_index",
+    "unmatched_item_texts",
+    "t13_record_index",
+    "characters",
+    "regions",
+    "minigames",
+    "keldor_topology",
+    "corroborating_claims",
+    "claim_index",
+    "counts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rom-inspector-phase13a-knowledge-catalog/1"
+    },
+    "phase": {
+      "const": "13A"
+    },
+    "generated": {
+      "type": "string"
+    },
+    "source_rom_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "target_edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edition_id",
+        "label",
+        "confidence",
+        "evidence_file",
+        "supporting_indicators",
+        "unresolved_indicators"
+      ],
+      "properties": {
+        "edition_id": {
+          "enum": [
+            "NES_GOLD_1991",
+            "NES_ALADDIN_1993",
+            "NES_BOTH_EDITIONS",
+            "UNSPECIFIED"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "none"
+          ]
+        },
+        "evidence_file": {
+          "type": "string"
+        },
+        "supporting_indicators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unresolved_indicators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence_status_vocabulary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "GUIDE_REPORTED",
+        "MAP_REFERENCE",
+        "STATICALLY_CONFIRMED",
+        "RUNTIME_OBSERVED",
+        "IR_IMPLEMENTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "properties": {
+        "GUIDE_REPORTED": {
+          "type": "string",
+          "minLength": 1
+        },
+        "MAP_REFERENCE": {
+          "type": "string",
+          "minLength": 1
+        },
+        "STATICALLY_CONFIRMED": {
+          "type": "string",
+          "minLength": 1
+        },
+        "RUNTIME_OBSERVED": {
+          "type": "string",
+          "minLength": 1
+        },
+        "IR_IMPLEMENTED": {
+          "type": "string",
+          "minLength": 1
+        },
+        "DIFFERENTIALLY_VERIFIED": {
+          "type": "string",
+          "minLength": 1
+        },
+        "CONFLICTING_EVIDENCE": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "edition_scope_vocabulary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "NES_GOLD_1991",
+        "NES_ALADDIN_1993",
+        "NES_BOTH_EDITIONS",
+        "UNSPECIFIED"
+      ],
+      "properties": {
+        "NES_GOLD_1991": {
+          "type": "string",
+          "minLength": 1
+        },
+        "NES_ALADDIN_1993": {
+          "type": "string",
+          "minLength": 1
+        },
+        "NES_BOTH_EDITIONS": {
+          "type": "string",
+          "minLength": 1
+        },
+        "UNSPECIFIED": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "edition_differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "difference_id",
+          "feature",
+          "gold_1991",
+          "aladdin_1993",
+          "target_rom_static_evidence",
+          "target_rom_evidence_status",
+          "indicator_id",
+          "notes",
+          "claims"
+        ],
+        "properties": {
+          "difference_id": {
+            "type": "string"
+          },
+          "feature": {
+            "type": "string"
+          },
+          "gold_1991": {
+            "type": "string"
+          },
+          "aladdin_1993": {
+            "type": "string"
+          },
+          "target_rom_static_evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_rom_evidence_status": {
+            "enum": [
+              "GUIDE_REPORTED",
+              "MAP_REFERENCE",
+              "STATICALLY_CONFIRMED",
+              "RUNTIME_OBSERVED",
+              "IR_IMPLEMENTED",
+              "DIFFERENTIALLY_VERIFIED",
+              "CONFLICTING_EVIDENCE",
+              "UNRESOLVED"
+            ]
+          },
+          "indicator_id": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "subject_type",
+                "subject_id",
+                "claim_type",
+                "statement",
+                "source_id",
+                "source_url",
+                "source_section",
+                "edition_scope",
+                "evidence_status",
+                "notes",
+                "conflicts"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "claim_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "edition_scope": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "NES_GOLD_1991",
+                      "NES_ALADDIN_1993",
+                      "NES_BOTH_EDITIONS",
+                      "UNSPECIFIED"
+                    ]
+                  }
+                },
+                "evidence_status": {
+                  "enum": [
+                    "GUIDE_REPORTED",
+                    "MAP_REFERENCE",
+                    "STATICALLY_CONFIRMED",
+                    "RUNTIME_OBSERVED",
+                    "IR_IMPLEMENTED",
+                    "DIFFERENTIALLY_VERIFIED",
+                    "CONFLICTING_EVIDENCE"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "conflicts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "knowledge_id",
+          "guide_order",
+          "name",
+          "edition_scope",
+          "claims",
+          "rom_identity",
+          "reconciliation"
+        ],
+        "properties": {
+          "knowledge_id": {
+            "type": "string",
+            "pattern": "^(GUIDE-ITEM-[0-9]{3}|ROM-ITEM-[0-9]{3})$"
+          },
+          "guide_order": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition_scope": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "NES_GOLD_1991",
+                "NES_ALADDIN_1993",
+                "NES_BOTH_EDITIONS",
+                "UNSPECIFIED"
+              ]
+            }
+          },
+          "guide": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "location_text",
+              "location_gold",
+              "location_aladdin",
+              "purpose_text",
+              "edition_note"
+            ],
+            "properties": {
+              "location_text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "location_gold": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "location_aladdin": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "purpose_text": {
+                "type": "string"
+              },
+              "edition_note": {
+                "type": "string"
+              }
+            }
+          },
+          "claims": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "subject_type",
+                "subject_id",
+                "claim_type",
+                "statement",
+                "source_id",
+                "source_url",
+                "source_section",
+                "edition_scope",
+                "evidence_status",
+                "notes",
+                "conflicts"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "claim_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "edition_scope": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "NES_GOLD_1991",
+                      "NES_ALADDIN_1993",
+                      "NES_BOTH_EDITIONS",
+                      "UNSPECIFIED"
+                    ]
+                  }
+                },
+                "evidence_status": {
+                  "enum": [
+                    "GUIDE_REPORTED",
+                    "MAP_REFERENCE",
+                    "STATICALLY_CONFIRMED",
+                    "RUNTIME_OBSERVED",
+                    "IR_IMPLEMENTED",
+                    "DIFFERENTIALLY_VERIFIED",
+                    "CONFLICTING_EVIDENCE"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "conflicts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "rom_identity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_text_index",
+              "item_text_cpu_address",
+              "item_text_file_offset",
+              "rom_item_text",
+              "raw_rom_text_bytes_hex",
+              "t13_records"
+            ],
+            "properties": {
+              "item_text_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "item_text_cpu_address": {
+                "type": "string"
+              },
+              "item_text_file_offset": {
+                "type": "string"
+              },
+              "rom_item_text": {
+                "type": "string"
+              },
+              "raw_rom_text_bytes_hex": {
+                "type": "string"
+              },
+              "t13_records": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "record_index",
+                    "table_cpu_address",
+                    "room_id",
+                    "room_hex",
+                    "world_x",
+                    "screen_y",
+                    "item_use_handler_index",
+                    "item_use_handler_cpu",
+                    "special_flag_index",
+                    "room_description"
+                  ],
+                  "properties": {
+                    "record_index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "table_cpu_address": {
+                      "type": "string"
+                    },
+                    "room_id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "room_hex": {
+                      "type": "string"
+                    },
+                    "world_x": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "screen_y": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "item_use_handler_index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "item_use_handler_cpu": {
+                      "type": "string"
+                    },
+                    "special_flag_index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "room_description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "reconciliation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "exists_in_target_edition",
+              "identity_match",
+              "location_known",
+              "location_agreement",
+              "location_agreement_note",
+              "rom_rooms",
+              "use_understanding",
+              "item_use_handler_indices",
+              "use_naturally_observed",
+              "runtime_observations",
+              "game_ir",
+              "effect_in_game_ir",
+              "differentially_verified",
+              "differential_evidence",
+              "open_questions"
+            ],
+            "properties": {
+              "exists_in_target_edition": {
+                "enum": [
+                  "confirmed_static",
+                  "guide_only",
+                  "unresolved"
+                ]
+              },
+              "identity_match": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location_known": {
+                "enum": [
+                  "rom_static_room",
+                  "guide_only",
+                  "conflicting",
+                  "unresolved"
+                ]
+              },
+              "location_agreement": {
+                "enum": [
+                  "consistent",
+                  "consistent_with_caveat",
+                  "consistent_with_corroboration",
+                  "wording_differs",
+                  "conflict",
+                  "not_comparable",
+                  "unresolved"
+                ]
+              },
+              "location_agreement_note": {
+                "type": "string"
+              },
+              "rom_rooms": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "use_understanding": {
+                "type": "string",
+                "minLength": 1
+              },
+              "item_use_handler_indices": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "use_naturally_observed": {
+                "type": "boolean"
+              },
+              "runtime_observations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "game_ir": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "world_object_scenes",
+                  "world_object_ids",
+                  "item_use_rules"
+                ],
+                "properties": {
+                  "world_object_scenes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "world_object_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "item_use_rules": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "scene_id",
+                        "room_id",
+                        "rule_id",
+                        "handler_kind"
+                      ],
+                      "properties": {
+                        "scene_id": {
+                          "type": "string"
+                        },
+                        "room_id": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "rule_id": {
+                          "type": "string"
+                        },
+                        "handler_kind": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "effect_in_game_ir": {
+                "enum": [
+                  "modeled",
+                  "partially_modeled",
+                  "not_modeled"
+                ]
+              },
+              "differentially_verified": {
+                "type": "boolean"
+              },
+              "differential_evidence": {
+                "type": "string"
+              },
+              "open_questions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rom_only_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "knowledge_id",
+          "guide_order",
+          "name",
+          "edition_scope",
+          "claims",
+          "rom_identity",
+          "reconciliation"
+        ],
+        "properties": {
+          "knowledge_id": {
+            "type": "string",
+            "pattern": "^(GUIDE-ITEM-[0-9]{3}|ROM-ITEM-[0-9]{3})$"
+          },
+          "guide_order": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition_scope": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "NES_GOLD_1991",
+                "NES_ALADDIN_1993",
+                "NES_BOTH_EDITIONS",
+                "UNSPECIFIED"
+              ]
+            }
+          },
+          "guide": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "location_text",
+              "location_gold",
+              "location_aladdin",
+              "purpose_text",
+              "edition_note"
+            ],
+            "properties": {
+              "location_text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "location_gold": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "location_aladdin": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "purpose_text": {
+                "type": "string"
+              },
+              "edition_note": {
+                "type": "string"
+              }
+            }
+          },
+          "claims": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "subject_type",
+                "subject_id",
+                "claim_type",
+                "statement",
+                "source_id",
+                "source_url",
+                "source_section",
+                "edition_scope",
+                "evidence_status",
+                "notes",
+                "conflicts"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "claim_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "edition_scope": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "NES_GOLD_1991",
+                      "NES_ALADDIN_1993",
+                      "NES_BOTH_EDITIONS",
+                      "UNSPECIFIED"
+                    ]
+                  }
+                },
+                "evidence_status": {
+                  "enum": [
+                    "GUIDE_REPORTED",
+                    "MAP_REFERENCE",
+                    "STATICALLY_CONFIRMED",
+                    "RUNTIME_OBSERVED",
+                    "IR_IMPLEMENTED",
+                    "DIFFERENTIALLY_VERIFIED",
+                    "CONFLICTING_EVIDENCE"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "conflicts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "rom_identity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_text_index",
+              "item_text_cpu_address",
+              "item_text_file_offset",
+              "rom_item_text",
+              "raw_rom_text_bytes_hex",
+              "t13_records"
+            ],
+            "properties": {
+              "item_text_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "item_text_cpu_address": {
+                "type": "string"
+              },
+              "item_text_file_offset": {
+                "type": "string"
+              },
+              "rom_item_text": {
+                "type": "string"
+              },
+              "raw_rom_text_bytes_hex": {
+                "type": "string"
+              },
+              "t13_records": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "record_index",
+                    "table_cpu_address",
+                    "room_id",
+                    "room_hex",
+                    "world_x",
+                    "screen_y",
+                    "item_use_handler_index",
+                    "item_use_handler_cpu",
+                    "special_flag_index",
+                    "room_description"
+                  ],
+                  "properties": {
+                    "record_index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "table_cpu_address": {
+                      "type": "string"
+                    },
+                    "room_id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "room_hex": {
+                      "type": "string"
+                    },
+                    "world_x": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "screen_y": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "item_use_handler_index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "item_use_handler_cpu": {
+                      "type": "string"
+                    },
+                    "special_flag_index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "room_description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "reconciliation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "exists_in_target_edition",
+              "identity_match",
+              "location_known",
+              "location_agreement",
+              "location_agreement_note",
+              "rom_rooms",
+              "use_understanding",
+              "item_use_handler_indices",
+              "use_naturally_observed",
+              "runtime_observations",
+              "game_ir",
+              "effect_in_game_ir",
+              "differentially_verified",
+              "differential_evidence",
+              "open_questions"
+            ],
+            "properties": {
+              "exists_in_target_edition": {
+                "enum": [
+                  "confirmed_static",
+                  "guide_only",
+                  "unresolved"
+                ]
+              },
+              "identity_match": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location_known": {
+                "enum": [
+                  "rom_static_room",
+                  "guide_only",
+                  "conflicting",
+                  "unresolved"
+                ]
+              },
+              "location_agreement": {
+                "enum": [
+                  "consistent",
+                  "consistent_with_caveat",
+                  "consistent_with_corroboration",
+                  "wording_differs",
+                  "conflict",
+                  "not_comparable",
+                  "unresolved"
+                ]
+              },
+              "location_agreement_note": {
+                "type": "string"
+              },
+              "rom_rooms": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "use_understanding": {
+                "type": "string",
+                "minLength": 1
+              },
+              "item_use_handler_indices": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "use_naturally_observed": {
+                "type": "boolean"
+              },
+              "runtime_observations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "game_ir": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "world_object_scenes",
+                  "world_object_ids",
+                  "item_use_rules"
+                ],
+                "properties": {
+                  "world_object_scenes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "world_object_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "item_use_rules": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "scene_id",
+                        "room_id",
+                        "rule_id",
+                        "handler_kind"
+                      ],
+                      "properties": {
+                        "scene_id": {
+                          "type": "string"
+                        },
+                        "room_id": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "rule_id": {
+                          "type": "string"
+                        },
+                        "handler_kind": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "effect_in_game_ir": {
+                "enum": [
+                  "modeled",
+                  "partially_modeled",
+                  "not_modeled"
+                ]
+              },
+              "differentially_verified": {
+                "type": "boolean"
+              },
+              "differential_evidence": {
+                "type": "string"
+              },
+              "open_questions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rom_item_text_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text_index",
+          "cpu_address",
+          "file_offset",
+          "decoded_text",
+          "matched_knowledge_id",
+          "matched_kind",
+          "t13_records"
+        ],
+        "properties": {
+          "text_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cpu_address": {
+            "type": "string"
+          },
+          "file_offset": {
+            "type": "string"
+          },
+          "decoded_text": {
+            "type": "string"
+          },
+          "matched_knowledge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "matched_kind": {
+            "enum": [
+              "guide_item",
+              "rom_only_item",
+              "unmatched"
+            ]
+          },
+          "t13_records": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "unmatched_item_texts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text_index",
+          "decoded_text",
+          "cpu_address",
+          "t13_records",
+          "note"
+        ],
+        "properties": {
+          "text_index": {
+            "type": "integer"
+          },
+          "decoded_text": {
+            "type": "string"
+          },
+          "cpu_address": {
+            "type": "string"
+          },
+          "t13_records": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "t13_record_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_index",
+          "room_id",
+          "room_hex",
+          "world_x",
+          "screen_y",
+          "item_text_index",
+          "item_text",
+          "item_use_handler_index",
+          "item_use_handler_cpu",
+          "special_flag_index",
+          "claimed_knowledge_id",
+          "claimed_kind"
+        ],
+        "properties": {
+          "record_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 63
+          },
+          "room_id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "room_hex": {
+            "type": "string"
+          },
+          "world_x": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "screen_y": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "item_text_index": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "item_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "item_use_handler_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "item_use_handler_cpu": {
+            "type": "string"
+          },
+          "special_flag_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "claimed_knowledge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "claimed_kind": {
+            "enum": [
+              "guide_item",
+              "rom_only_item",
+              "unmatched_nothing_placeholder"
+            ]
+          }
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "knowledge_id",
+          "name",
+          "role",
+          "related_item_ids",
+          "claims"
+        ],
+        "properties": {
+          "knowledge_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "related_item_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "subject_type",
+                "subject_id",
+                "claim_type",
+                "statement",
+                "source_id",
+                "source_url",
+                "source_section",
+                "edition_scope",
+                "evidence_status",
+                "notes",
+                "conflicts"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "claim_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "edition_scope": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "NES_GOLD_1991",
+                      "NES_ALADDIN_1993",
+                      "NES_BOTH_EDITIONS",
+                      "UNSPECIFIED"
+                    ]
+                  }
+                },
+                "evidence_status": {
+                  "enum": [
+                    "GUIDE_REPORTED",
+                    "MAP_REFERENCE",
+                    "STATICALLY_CONFIRMED",
+                    "RUNTIME_OBSERVED",
+                    "IR_IMPLEMENTED",
+                    "DIFFERENTIALLY_VERIFIED",
+                    "CONFLICTING_EVIDENCE"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "conflicts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "region_id",
+          "name",
+          "yolkfolk_map_category",
+          "overview_place_names",
+          "mapping_status",
+          "confidence",
+          "crosswalk_ref",
+          "claims"
+        ],
+        "properties": {
+          "region_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "yolkfolk_map_category": {
+            "type": "string"
+          },
+          "overview_place_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mapping_status": {
+            "enum": [
+              "mapped",
+              "ambiguous",
+              "unresolved"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "none"
+            ]
+          },
+          "crosswalk_ref": {
+            "type": "string"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "subject_type",
+                "subject_id",
+                "claim_type",
+                "statement",
+                "source_id",
+                "source_url",
+                "source_section",
+                "edition_scope",
+                "evidence_status",
+                "notes",
+                "conflicts"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "claim_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "edition_scope": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "NES_GOLD_1991",
+                      "NES_ALADDIN_1993",
+                      "NES_BOTH_EDITIONS",
+                      "UNSPECIFIED"
+                    ]
+                  }
+                },
+                "evidence_status": {
+                  "enum": [
+                    "GUIDE_REPORTED",
+                    "MAP_REFERENCE",
+                    "STATICALLY_CONFIRMED",
+                    "RUNTIME_OBSERVED",
+                    "IR_IMPLEMENTED",
+                    "DIFFERENTIALLY_VERIFIED",
+                    "CONFLICTING_EVIDENCE"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "conflicts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "minigames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "knowledge_id",
+          "name",
+          "source_edition_scope",
+          "description",
+          "entry_exit",
+          "guide_refs",
+          "rom_static_evidence",
+          "notes",
+          "claims"
+        ],
+        "properties": {
+          "knowledge_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source_edition_scope": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "NES_GOLD_1991",
+                "NES_ALADDIN_1993",
+                "NES_BOTH_EDITIONS",
+                "UNSPECIFIED"
+              ]
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "entry_exit": {
+            "type": "string"
+          },
+          "guide_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rom_static_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "subject_type",
+                "subject_id",
+                "claim_type",
+                "statement",
+                "source_id",
+                "source_url",
+                "source_section",
+                "edition_scope",
+                "evidence_status",
+                "notes",
+                "conflicts"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "claim_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "edition_scope": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "NES_GOLD_1991",
+                      "NES_ALADDIN_1993",
+                      "NES_BOTH_EDITIONS",
+                      "UNSPECIFIED"
+                    ]
+                  }
+                },
+                "evidence_status": {
+                  "enum": [
+                    "GUIDE_REPORTED",
+                    "MAP_REFERENCE",
+                    "STATICALLY_CONFIRMED",
+                    "RUNTIME_OBSERVED",
+                    "IR_IMPLEMENTED",
+                    "DIFFERENTIALLY_VERIFIED",
+                    "CONFLICTING_EVIDENCE"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "conflicts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "keldor_topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "guide_summary_ref",
+        "guide_nodes",
+        "guide_statements",
+        "rom_static_nodes",
+        "rom_static_links",
+        "comparison",
+        "open_questions"
+      ],
+      "properties": {
+        "guide_summary_ref": {
+          "type": "string"
+        },
+        "guide_nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "node_id",
+              "name",
+              "note"
+            ],
+            "properties": {
+              "node_id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "guide_statements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "statement_id",
+              "statement",
+              "kind",
+              "source_section"
+            ],
+            "properties": {
+              "statement_id": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "source_section": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rom_static_nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "room_id",
+              "room_hex",
+              "name",
+              "rom_description"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "integer"
+              },
+              "room_hex": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "rom_description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rom_static_links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "link_id",
+              "from_room",
+              "from_name",
+              "to_room",
+              "to_name",
+              "mechanism",
+              "detail"
+            ],
+            "properties": {
+              "link_id": {
+                "type": "string"
+              },
+              "from_room": {
+                "type": "integer"
+              },
+              "from_name": {
+                "type": "string"
+              },
+              "to_room": {
+                "type": "integer"
+              },
+              "to_name": {
+                "type": "string"
+              },
+              "mechanism": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "comparison": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "guide_connectors_corroborated",
+            "guide_shopkeeper_lower_street",
+            "guide_portcullis_near_castle_street",
+            "guide_exits",
+            "all_guide_exit_directions_statically_corroborated",
+            "tunnel_description_vs_link_agreement"
+          ],
+          "properties": {
+            "guide_connectors_corroborated": {
+              "type": "boolean"
+            },
+            "guide_shopkeeper_lower_street": {
+              "type": "string"
+            },
+            "guide_portcullis_near_castle_street": {
+              "type": "string"
+            },
+            "guide_exits": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "graveyard",
+                "pirate_ship",
+                "rapids",
+                "village"
+              ],
+              "properties": {
+                "graveyard": {
+                  "type": "string"
+                },
+                "pirate_ship": {
+                  "type": "string"
+                },
+                "rapids": {
+                  "type": "string"
+                },
+                "village": {
+                  "type": "string"
+                }
+              }
+            },
+            "all_guide_exit_directions_statically_corroborated": {
+              "type": "boolean"
+            },
+            "tunnel_description_vs_link_agreement": {
+              "type": "string"
+            }
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "corroborating_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "subject_type",
+          "subject_id",
+          "claim_type",
+          "statement",
+          "source_id",
+          "source_url",
+          "source_section",
+          "edition_scope",
+          "evidence_status",
+          "notes",
+          "conflicts"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition_scope": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "NES_GOLD_1991",
+                "NES_ALADDIN_1993",
+                "NES_BOTH_EDITIONS",
+                "UNSPECIFIED"
+              ]
+            }
+          },
+          "evidence_status": {
+            "enum": [
+              "GUIDE_REPORTED",
+              "MAP_REFERENCE",
+              "STATICALLY_CONFIRMED",
+              "RUNTIME_OBSERVED",
+              "IR_IMPLEMENTED",
+              "DIFFERENTIALLY_VERIFIED",
+              "CONFLICTING_EVIDENCE"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "claim_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "subject_type",
+          "subject_id",
+          "claim_type",
+          "statement",
+          "source_id",
+          "source_url",
+          "source_section",
+          "edition_scope",
+          "evidence_status",
+          "notes",
+          "conflicts"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition_scope": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "NES_GOLD_1991",
+                "NES_ALADDIN_1993",
+                "NES_BOTH_EDITIONS",
+                "UNSPECIFIED"
+              ]
+            }
+          },
+          "evidence_status": {
+            "enum": [
+              "GUIDE_REPORTED",
+              "MAP_REFERENCE",
+              "STATICALLY_CONFIRMED",
+              "RUNTIME_OBSERVED",
+              "IR_IMPLEMENTED",
+              "DIFFERENTIALLY_VERIFIED",
+              "CONFLICTING_EVIDENCE"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "guide_items",
+        "rom_only_items",
+        "rom_item_text_records",
+        "rom_item_texts_matched_to_guide_items",
+        "rom_item_texts_rom_only",
+        "rom_item_texts_unmatched",
+        "t13_records",
+        "t13_records_with_resolved_item_text",
+        "items_with_static_room_placement",
+        "items_location_agreement_counts",
+        "items_use_naturally_observed",
+        "items_differentially_verified",
+        "items_effect_in_game_ir_counts",
+        "characters",
+        "regions",
+        "minigames",
+        "edition_differences",
+        "claims_total",
+        "claims_by_evidence_status",
+        "claims_by_source"
+      ],
+      "properties": {
+        "guide_items": {
+          "type": "integer"
+        },
+        "rom_only_items": {
+          "type": "integer"
+        },
+        "rom_item_text_records": {
+          "type": "integer"
+        },
+        "rom_item_texts_matched_to_guide_items": {
+          "type": "integer"
+        },
+        "rom_item_texts_rom_only": {
+          "type": "integer"
+        },
+        "rom_item_texts_unmatched": {
+          "type": "integer"
+        },
+        "t13_records": {
+          "type": "integer"
+        },
+        "t13_records_with_resolved_item_text": {
+          "type": "integer"
+        },
+        "items_with_static_room_placement": {
+          "type": "integer"
+        },
+        "items_location_agreement_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "items_use_naturally_observed": {
+          "type": "integer"
+        },
+        "items_differentially_verified": {
+          "type": "integer"
+        },
+        "items_effect_in_game_ir_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "characters": {
+          "type": "integer"
+        },
+        "regions": {
+          "type": "integer"
+        },
+        "minigames": {
+          "type": "integer"
+        },
+        "edition_differences": {
+          "type": "integer"
+        },
+        "claims_total": {
+          "type": "integer"
+        },
+        "claims_by_evidence_status": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "claims_by_source": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

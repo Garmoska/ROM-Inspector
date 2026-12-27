@@ -1,0 +1,38 @@
+{
+  "schema": "rom-inspector-phase7-scenario/1",
+  "scenario_id": "scenario_room0e_fresh_unknown",
+  "description": "Room 0x0E ordinary room-change loader set applied from an all-unknown CHR-RAM state: 19 operations, 8,032 writes, 7,840 known bytes and 352 bytes that remain explicitly unknown because no prior state is supplied.",
+  "initial_state": {
+    "kind": "power_on_unknown",
+    "description": "All 8,192 CHR-RAM bytes start unknown; no prior scenario state."
+  },
+  "initial_room": 14,
+  "input_script": {
+    "windows": []
+  },
+  "frame_policy": {
+    "multi_frame_operation_policy": "report_in_progress",
+    "frame_targets_require_complete_schedule": false
+  },
+  "steps": [
+    {
+      "step_id": "V01",
+      "visit_index": 1,
+      "room_id": 14,
+      "path": "room_change",
+      "transition_reason": "static_room_change_set_fresh_unknown",
+      "include_intro_prelude": false,
+      "operation_frames": null,
+      "notes": "Static room-enter operation set only; no runtime timing attached. Unwritten bytes remain explicitly unknown (never zero-filled)."
+    }
+  ],
+  "snapshot_targets": [],
+  "reconstruction_targets": [
+    {
+      "target_id": "after_fresh_room0e_load",
+      "description": "State after 19 room-change operations from unknown initial state",
+      "operation_index": 19
+    }
+  ],
+  "capture_refs": []
+}

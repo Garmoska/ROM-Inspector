@@ -1,0 +1,4746 @@
+{
+ "schema": "mesence-companion-capture-manifest/1",
+ "capture_id": "companion-capture-01",
+ "scope": "Isolated MesenCE runtime evidence capture for The Fantastic Adventures of Dizzy (USA) (Aladdin Compact Cartridge) (Unl); evidence collection only, no integration/adapter implemented.",
+ "isolation": {
+  "experiment_root": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01",
+  "docs_deliverable_root": "C:\\Leonov\\rom-inspector\\docs\\mesence-reconnaissance\\companion-capture-01",
+  "emulator_runtime_copy": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\emulator-runtime",
+  "runtime_copy_reason": "TestRunner writes <home>\\Debugger\\NES\\dizzy.nes.cdl on exit; a byte-identical runtime copy in the experiment directory kept the pre-existing dist/Debugger/NES/dizzy.nes.cdl untouched.",
+  "messaging": "Used only standalone Mesen.exe and its public Lua API (--testRunner); no MesenCore.dll linkage, no C ABI, no MesenCE source adaptation.",
+  "original_artifacts_unchanged": {
+   "dist_mesen_exe": {
+    "path": "C:\\Leonov\\mesence-recon\\dist\\mesen-nightly\\Mesen.exe",
+    "size": 65702400,
+    "sha256": "ad982b4613e8847bff695d4c71b236a46fa46da1f09b3daaf0b20d7ecf2645ec"
+   },
+   "dist_mesencore_dll": {
+    "path": "C:\\Leonov\\mesence-recon\\dist\\mesen-nightly\\MesenCore.dll",
+    "size": 7187968,
+    "sha256": "e231c3f7ab496aeda4238780f189441d6d246ceb8263aae258ef06c467b98757"
+   },
+   "dist_download_zip": {
+    "path": "C:\\Leonov\\mesence-recon\\dist\\download\\mesen-windows-aot.zip",
+    "size": 33020562,
+    "sha256": "2c966ff56de6ac6c70399d41d652d783fd23dc217dcee9bab8da262c419a7bc9"
+   },
+   "original_rom": {
+    "path": "C:\\Leonov\\rom-inspector\\input\\Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "size": 262160,
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+   },
+   "existing_mesence_rom_copy": {
+    "path": "C:\\Leonov\\mesence-recon\\run\\rom\\dizzy.nes",
+    "size": 262160,
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+   },
+   "existing_mesence_cdl": {
+    "path": "C:\\Leonov\\mesence-recon\\dist\\mesen-nightly\\Debugger\\NES\\dizzy.nes.cdl",
+    "size": 262153,
+    "sha256": "484e43561875c92c68f850053fab39364662cccb8cb5341a75785e60f8514eb9"
+   },
+   "existing_fceux_cdl": {
+    "path": "C:\\Leonov\\rom-inspector\\output\\phase-3a-external-tools\\cdl\\dizzy_session.cdl",
+    "size": 262144,
+    "sha256": "cb253b854a40aa9f3c0df2eb3d63ffa0240cd96ac54db1b8cb006a482cef3918"
+   },
+   "existing_fceux_runtime_state": {
+    "path": "C:\\Leonov\\rom-inspector\\output\\analysis-run-v2\\traces\\runtime_state.txt",
+    "size": 158593,
+    "sha256": "44b47c88d38a02a9d207c0831686808c073eb4ff006611623d1083dcd54edd2c"
+   },
+   "existing_fceux_bank_trace": {
+    "path": "C:\\Leonov\\rom-inspector\\output\\analysis-run-v2\\traces\\bank_trace_events.ndjson",
+    "size": 25247969,
+    "sha256": "1f24a5d585f75141f89600131dbb536f2c39afd2eb70d11f4b2e111d999f98b3"
+   },
+   "note": "Original dist CDL SHA-256 484e4356... and mtime 2026-12-25 11:39:43 were verified unchanged after all runs; no existing FCEUX/Phase/Ghidra/ROM artifact was written."
+  }
+ },
+ "build_identity": {
+  "source_commit": "d4fd23ec48806984f741be6bc186a648815c8ca2",
+  "product_version": "2.2.1+d4fd23ec48806984f741be6bc186a648815c8ca2",
+  "file_version": "2.2.1",
+  "file_description": "Mesen",
+  "original_executable": {
+   "path": "C:\\Leonov\\mesence-recon\\dist\\mesen-nightly\\Mesen.exe",
+   "size": 65702400,
+   "sha256": "ad982b4613e8847bff695d4c71b236a46fa46da1f09b3daaf0b20d7ecf2645ec"
+  },
+  "runtime_copy_executable": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\emulator-runtime\\Mesen.exe",
+   "size": 65702400,
+   "sha256": "ad982b4613e8847bff695d4c71b236a46fa46da1f09b3daaf0b20d7ecf2645ec"
+  },
+  "runtime_copy_core_dll": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\emulator-runtime\\MesenCore.dll",
+   "size": 7187968,
+   "sha256": "e231c3f7ab496aeda4238780f189441d6d246ceb8263aae258ef06c467b98757"
+  },
+  "runtime_settings_json": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\emulator-runtime\\settings.json",
+   "size": 3,
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "rom": {
+   "path": "C:\\Leonov\\mesence-recon\\run\\rom\\dizzy.nes",
+   "size": 262160,
+   "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "rom_matches_source_rom_sha256": true,
+  "rom_header_from_stdout": "NES 2.0, Mapper 71 Sub 0, PRG 256 KB, CHR ROM 0 KB, CHR RAM 8 KB, vertical mirroring, no battery; CRC32 0x1A93CBFC; PRG CRC32 0xF732C8FD"
+ },
+ "capture_configuration": {
+  "command_main_run_a": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\emulator-runtime\\Mesen.exe --testRunner --timeout=300 --doNotSaveSettings --enableStdout --debug.scriptWindow.allowIoOsAccess=true scripts\\run-a.lua C:\\Leonov\\mesence-recon\\run\\rom\\dizzy.nes",
+  "command_main_run_b": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\emulator-runtime\\Mesen.exe --testRunner --timeout=300 --doNotSaveSettings --enableStdout --debug.scriptWindow.allowIoOsAccess=true scripts\\run-b.lua C:\\Leonov\\mesence-recon\\run\\rom\\dizzy.nes",
+  "allow_io_os_access": {
+   "flag": "--debug.scriptWindow.allowIoOsAccess=true",
+   "required": true,
+   "reason": "Lua capture scripts use io.open to write NDJSON/binary outputs; default sandbox omits io/os/package (Core/Debugger/ScriptingContext.cpp LuaOpenLibs/LoadScript; Core/Shared/SettingTypes.h ScriptAllowIoOsAccess=false). No network access enabled."
+  },
+  "test_runner": "Mesen.exe --testRunner is a CI/batch headless runner, not a stable bidirectional IPC interface; scripts run synchronously on the emulation thread at MaximumSpeed and call emu.stop(0).",
+  "frames": 1205,
+  "main_frames": 1200,
+  "tail_frames": 5,
+  "snapshot_frames": [
+   240,
+   600,
+   960,
+   1200,
+   1205
+  ],
+  "input_windows": [
+   {
+    "start": 620,
+    "end": 623,
+    "buttons": [
+     "start"
+    ]
+   },
+   {
+    "start": 820,
+    "end": 823,
+    "buttons": [
+     "start"
+    ]
+   },
+   {
+    "start": 920,
+    "end": 923,
+    "buttons": [
+     "start"
+    ]
+   },
+   {
+    "start": 1000,
+    "end": 1003,
+    "buttons": [
+     "start"
+    ]
+   },
+   {
+    "start": 1060,
+    "end": 1140,
+    "buttons": [
+     "right"
+    ]
+   }
+  ],
+  "input_application": "emu.setInput(buttonsFor(frame), 0) in eventType.inputPolled (scanline 241), identical prefix to prior FCEUX/MesenCE experiments.",
+  "frame_numbering": "Counter initialized 1; incremented at end of endFrame callback. At endFrame(N) counter == getState().frameCount == N; events between endFrame(N-1) and endFrame(N) (including vblank NMI with frameCount=N) are labelled N. EndFrame is scanline 240 cycle 0 (before that vblank NMI); InputPolled is scanline 241. Previous probe5 counter labels events one lower; FCEUX callback labels differ by convention/phase as documented in CROSS_EMULATOR_COMPARISON.md.",
+  "script_hash": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\capture_main.lua",
+   "size": 20093,
+   "sha256": "019fd4598860c878aefd413e615926deb3bd0d11f386b374d7ca3c91f16156ad"
+  },
+  "wrapper_run_a": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\run-a.lua",
+   "size": 190,
+   "sha256": "cbfc1850646bbb9de95eff55be4561df28e1dc8feeac440eded4cf9d9e35ad92"
+  },
+  "wrapper_run_b": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\run-b.lua",
+   "size": 190,
+   "sha256": "ea0ac026c102a5d03f78251656af262d89fb3872e156e937dc8ebb0235bdc800"
+  },
+  "baseline_script": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\baseline.lua",
+   "size": 1201,
+   "sha256": "77191442e76b21647c7f253c1de6fa39d1f3f8bfd9a9b333aa4379a88df97c9c"
+  },
+  "calibration_script": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\calibration.lua",
+   "size": 6642,
+   "sha256": "aa287b70bb46e4630ba5fbd1edaaa187bbc7ef0473bf91bc09c4d21830bfa1d6"
+  },
+  "calibration_output": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\calib\\calibration.txt",
+   "size": 12029,
+   "sha256": "60cb7c5bb0b4350248caa70798bdb6900f3e374117e4e370c9c6818c7003a141"
+  },
+  "calibration_key_facts": {
+   "cpu_write_callback_mutation_order": "pre-write (calibrated old_read=00 with val=07; source NesMemoryManager.cpp:125-129)",
+   "ppu_write_callback_mutation_order": "pre-write (BaseMapper.cpp:997-1000; NesPpu.cpp:1602-1605)",
+   "cpu_write_pc": "next-instruction PC (STA $2007 at $FB40 -> PC $FB43; at $FB52 -> PC $FB55)",
+   "ppu_write_pc": "mid-fetch after next instruction; CPU/PPU pair value match 100% and cycle delta +1 for all 69,132 pairs",
+   "bench_2000_calls": {
+    "getCpuState_s": 0.001,
+    "getState_s": 0.082,
+    "getCpuCycleCount_s": "below clock resolution",
+    "read_s": "below clock resolution"
+   },
+   "boundary_excerpt": [
+    "SUMMARY frames=45 mapWrites=86 cpuRegWrites(excl2004)=7345 ppuBusWrites=7149",
+    "ENDFRAME our=1 frameCount=1 cpu.cycleCount=27278 ppu.scanline=240 ppu.cycle=0",
+    "INPUTPOLLED our=2 cpu.pc=EE63 cpu.cycleCount=27392",
+    "STARTFRAME our=2 frameCount=2 cpu.cycleCount=29665 ppu.scanline=-1 ppu.cycle=0",
+    "PPUBUS f=20 c=585295 pc=FB44 ppu=0012 val=07 old_read=00 region=chr"
+   ]
+  },
+  "known_callback_limits": {
+   "ppu_scanline_per_event": "not serialized (only CPU cycleCount per event; scanline/cycle in snapshots/calibration); getState per event rejected (41 us/call)",
+   "cpu_write_pc": "next-instruction PC; store instruction addresses derived by static decode",
+   "ppu_write_pc": "mid-fetch; attribution via ordered CPU $2007 stream",
+   "exec_hooks": "CPU address hooks resolve physical bank via convertAddress at callback; switchable-bank collisions recorded with actual bank and filtered offline",
+   "aggregation": "$80E7 (705,577 hits) and $8001 (229,313 hits) aggregated per frame, split by bank for $8001; not truncated/dropped",
+   "intentional_exclusions": [
+    "$2004 OAMDATA/DMA writes",
+    "PPU/OAM read callbacks",
+    "APU channel state per write (snapshots only)"
+   ]
+  }
+ },
+ "event_counts": {
+  "ppu_bus_writes": 69132,
+  "cpu_ppu_reg_writes": 113478,
+  "apu_writes": 10314,
+  "mapper_writes": 11744,
+  "state_ram_writes": 203235,
+  "queue_flushes": 851,
+  "exec_events": 11698,
+  "hf_80e7_total_hits": 705577,
+  "hf_80e7_frames": 347,
+  "agg_8001_total_hits": 229313,
+  "nmi_events": 1120,
+  "irq_events": 0,
+  "reset_events": 0
+ },
+ "outputs": {
+  "run_a": {
+   "root": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a",
+   "files": {
+    "ppu_bus_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\ppu_bus_writes.ndjson",
+     "size": 3436962,
+     "sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+     "relative_path": "ppu_bus_writes.ndjson"
+    },
+    "cpu_ppu_reg_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\cpu_ppu_reg_writes.ndjson",
+     "size": 5641617,
+     "sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+     "relative_path": "cpu_ppu_reg_writes.ndjson"
+    },
+    "apu_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\apu_writes.ndjson",
+     "size": 523795,
+     "sha256": "74208c6c05a991119cf5bd20c01e72b06035c7ab8c600905cf44821bb05a5f26",
+     "relative_path": "apu_writes.ndjson"
+    },
+    "mapper_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\mapper_writes.ndjson",
+     "size": 677854,
+     "sha256": "68c160a95b18df55dc6ab865aa2d77ea694e2fbb0030f7494a760bcc94514a66",
+     "relative_path": "mapper_writes.ndjson"
+    },
+    "state_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\state_writes.ndjson",
+     "size": 9691491,
+     "sha256": "4aedae1e7c25a17564d7a0e09e38f07a782c06810cb5de3d24daa562b40967e6",
+     "relative_path": "state_writes.ndjson"
+    },
+    "ppu_queue_flushes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\ppu_queue_flushes.ndjson",
+     "size": 106195,
+     "sha256": "33fa85b7ec966f9e1653bf00bf176d135675da06a016f31a08611f6d2f8a19ea",
+     "relative_path": "ppu_queue_flushes.ndjson"
+    },
+    "exec_events.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\exec_events.ndjson",
+     "size": 1234199,
+     "sha256": "b034cbece7805161c6439c141efb94bb5a2719b0bbbc616ba7a814e808dc5362",
+     "relative_path": "exec_events.ndjson"
+    },
+    "exec_highfreq.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\exec_highfreq.ndjson",
+     "size": 41641,
+     "sha256": "5d2158b803b4baafe57217c2ed5b2bb797e8ba0abee7b82e42b303c590cd2dcf",
+     "relative_path": "exec_highfreq.ndjson"
+    },
+    "per_frame_state.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\per_frame_state.ndjson",
+     "size": 376368,
+     "sha256": "62f2b4bc67bd0fcf4ae57561b88d8bc8b1192ad6bb63d9534981b167418c0cb1",
+     "relative_path": "per_frame_state.ndjson"
+    },
+    "ram_per_frame.bin": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\ram_per_frame.bin",
+     "size": 2467840,
+     "sha256": "22ef8ff54d1fc6b5cb5582a087b700f91e2544c78fe0ed2c6a8a644aaaf40ad4",
+     "relative_path": "ram_per_frame.bin"
+    },
+    "run_meta.json": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-a\\run_meta.json",
+     "size": 5615,
+     "sha256": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272",
+     "relative_path": "run_meta.json"
+    }
+   },
+   "snapshots": {
+    "chr_0240.bin": {
+     "size": 8192,
+     "sha256": "f9722dcc1f0e37e2233d49aff3412cdc2bf8bfcdd004bd17d1d2b2c26d18acb5"
+    },
+    "chr_0600.bin": {
+     "size": 8192,
+     "sha256": "657268fbddc563e3c31a2d9518d8fcd8023eb286225572f1c40a95afe91deb01"
+    },
+    "chr_0960.bin": {
+     "size": 8192,
+     "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "chr_1200.bin": {
+     "size": 8192,
+     "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "chr_1205.bin": {
+     "size": 8192,
+     "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "ntphys_0240.bin": {
+     "size": 2048,
+     "sha256": "1db7c0963f372cfae4d556adad9597fee201bd237dd87186a55b2a79c701d0aa"
+    },
+    "ntphys_0600.bin": {
+     "size": 2048,
+     "sha256": "9625ae67f3d8516c0cd6aa075b182df998bce3dac4905be19ad5d355b51e04ba"
+    },
+    "ntphys_0960.bin": {
+     "size": 2048,
+     "sha256": "4787f80f5409feec8bd80a1feaf6c420592b637cd1bc6e9f5ad07b20f3092aef"
+    },
+    "ntphys_1200.bin": {
+     "size": 2048,
+     "sha256": "ef0c102d81319794871434f362e748e349a71a49771e1c09cffad2d6094c7b56"
+    },
+    "ntphys_1205.bin": {
+     "size": 2048,
+     "sha256": "ef0c102d81319794871434f362e748e349a71a49771e1c09cffad2d6094c7b56"
+    },
+    "ntppu_0240.bin": {
+     "size": 4096,
+     "sha256": "831dd80c3e22e80c5f09bf02baf95a095ca34cb061876cd900d95c519506aeac"
+    },
+    "ntppu_0600.bin": {
+     "size": 4096,
+     "sha256": "032d31bc4a276060413aa83fecb16d19502bf45db9df9127943b792cf6c513d4"
+    },
+    "ntppu_0960.bin": {
+     "size": 4096,
+     "sha256": "cd0d135d1d83dc699cc1c3ea95ca449e0d62444e6e8d1fbd366ab133bc8a6156"
+    },
+    "ntppu_1200.bin": {
+     "size": 4096,
+     "sha256": "ddcadfb5e754f858f414807eafef2bd8ff681bc5f3486bb82d5d9647d5ce240d"
+    },
+    "ntppu_1205.bin": {
+     "size": 4096,
+     "sha256": "ddcadfb5e754f858f414807eafef2bd8ff681bc5f3486bb82d5d9647d5ce240d"
+    },
+    "oam_0240.bin": {
+     "size": 256,
+     "sha256": "5daa6f92104d4d489cc5dd770b333b262f54e5feb3737a0b6b2a874c06f3ee3d"
+    },
+    "oam_0600.bin": {
+     "size": 256,
+     "sha256": "493798dc407120550fe366a45b3cc140d50874a78d60a76875dbfd050ef73552"
+    },
+    "oam_0960.bin": {
+     "size": 256,
+     "sha256": "afb67163693d7fddb3f486184a3f2181c2e6835740234ebc6afce2d5e70b5bc2"
+    },
+    "oam_1200.bin": {
+     "size": 256,
+     "sha256": "c82564c2fd39af8cd8815258e27d177e775aaa1503fe904f21884e83b5a7004b"
+    },
+    "oam_1205.bin": {
+     "size": 256,
+     "sha256": "48279da64223fb3315a8029a4e370f5a0144b8a8d5867ed4b84f0a22797f8296"
+    },
+    "pal_0240.bin": {
+     "size": 32,
+     "sha256": "50d562d189cb9fbdc256230b3accb896dd0772455219e05ca4fb6865cb8c4499"
+    },
+    "pal_0600.bin": {
+     "size": 32,
+     "sha256": "a59e04b29305eed1ae638620ae1366f644a989ab0d68bf05e2d7798ecdb74e7a"
+    },
+    "pal_0960.bin": {
+     "size": 32,
+     "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+    },
+    "pal_1200.bin": {
+     "size": 32,
+     "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+    },
+    "pal_1205.bin": {
+     "size": 32,
+     "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+    },
+    "ram_0240.bin": {
+     "size": 2048,
+     "sha256": "fb1f2414537940a8ab5d1fa32fe8d6a6fb9871085d70b2b579a7c46e7f6acd0c"
+    },
+    "ram_0600.bin": {
+     "size": 2048,
+     "sha256": "54029ec11fffcfbd11b29d106d3582fa7ac597f7480d2dc27fea6b88e805ad08"
+    },
+    "ram_0960.bin": {
+     "size": 2048,
+     "sha256": "eabc47f5a3cf613879a54100457fbfd34fd162f6a08a89a46610a51679e7d52d"
+    },
+    "ram_1200.bin": {
+     "size": 2048,
+     "sha256": "d8e0823034054a451c8a62d1e7cdbbb5f077ef693e79e72c2377f81635b2630d"
+    },
+    "ram_1205.bin": {
+     "size": 2048,
+     "sha256": "8d805f86ccf22a535004ae6d1fc09d5766bde04dc6d9156fcd8889a7f8083b65"
+    },
+    "state_0240.json": {
+     "size": 8968,
+     "sha256": "b29d6e030f228f80d286b6d7eaea0d5267d76102e0071d99c63a84ee1c0542b4"
+    },
+    "state_0600.json": {
+     "size": 8988,
+     "sha256": "737b901ae5a669117f916a44dae013120d4c65a7b16751b30848baf4270ba4af"
+    },
+    "state_0960.json": {
+     "size": 8972,
+     "sha256": "6a17befc6dcd744d12fcf89329ead091ef0cd8ae286c3ef17c3cb8609b278e48"
+    },
+    "state_1200.json": {
+     "size": 8986,
+     "sha256": "24c3dc5257fe75b5aa94e30e010c1097ada05f7a4338981b056beb3a55af73ff"
+    },
+    "state_1205.json": {
+     "size": 8982,
+     "sha256": "c9c64a6b0ee7a4faa844876961b9381dc1a7a7476d2d9c82908b9461aecde195"
+    }
+   }
+  },
+  "run_b": {
+   "root": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b",
+   "files": {
+    "ppu_bus_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\ppu_bus_writes.ndjson",
+     "size": 3436962,
+     "sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+     "relative_path": "ppu_bus_writes.ndjson"
+    },
+    "cpu_ppu_reg_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\cpu_ppu_reg_writes.ndjson",
+     "size": 5641617,
+     "sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+     "relative_path": "cpu_ppu_reg_writes.ndjson"
+    },
+    "apu_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\apu_writes.ndjson",
+     "size": 523795,
+     "sha256": "74208c6c05a991119cf5bd20c01e72b06035c7ab8c600905cf44821bb05a5f26",
+     "relative_path": "apu_writes.ndjson"
+    },
+    "mapper_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\mapper_writes.ndjson",
+     "size": 677854,
+     "sha256": "68c160a95b18df55dc6ab865aa2d77ea694e2fbb0030f7494a760bcc94514a66",
+     "relative_path": "mapper_writes.ndjson"
+    },
+    "state_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\state_writes.ndjson",
+     "size": 9691491,
+     "sha256": "4aedae1e7c25a17564d7a0e09e38f07a782c06810cb5de3d24daa562b40967e6",
+     "relative_path": "state_writes.ndjson"
+    },
+    "ppu_queue_flushes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\ppu_queue_flushes.ndjson",
+     "size": 106195,
+     "sha256": "33fa85b7ec966f9e1653bf00bf176d135675da06a016f31a08611f6d2f8a19ea",
+     "relative_path": "ppu_queue_flushes.ndjson"
+    },
+    "exec_events.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\exec_events.ndjson",
+     "size": 1234199,
+     "sha256": "b034cbece7805161c6439c141efb94bb5a2719b0bbbc616ba7a814e808dc5362",
+     "relative_path": "exec_events.ndjson"
+    },
+    "exec_highfreq.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\exec_highfreq.ndjson",
+     "size": 41641,
+     "sha256": "5d2158b803b4baafe57217c2ed5b2bb797e8ba0abee7b82e42b303c590cd2dcf",
+     "relative_path": "exec_highfreq.ndjson"
+    },
+    "per_frame_state.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\per_frame_state.ndjson",
+     "size": 376368,
+     "sha256": "62f2b4bc67bd0fcf4ae57561b88d8bc8b1192ad6bb63d9534981b167418c0cb1",
+     "relative_path": "per_frame_state.ndjson"
+    },
+    "ram_per_frame.bin": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\ram_per_frame.bin",
+     "size": 2467840,
+     "sha256": "22ef8ff54d1fc6b5cb5582a087b700f91e2544c78fe0ed2c6a8a644aaaf40ad4",
+     "relative_path": "ram_per_frame.bin"
+    },
+    "run_meta.json": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\run-b\\run_meta.json",
+     "size": 5615,
+     "sha256": "e1d4798ced6bf523d06434914276ec4f570391cba5ea37a139d2d107d7598129",
+     "relative_path": "run_meta.json"
+    }
+   },
+   "snapshots": {
+    "chr_0240.bin": {
+     "size": 8192,
+     "sha256": "f9722dcc1f0e37e2233d49aff3412cdc2bf8bfcdd004bd17d1d2b2c26d18acb5"
+    },
+    "chr_0600.bin": {
+     "size": 8192,
+     "sha256": "657268fbddc563e3c31a2d9518d8fcd8023eb286225572f1c40a95afe91deb01"
+    },
+    "chr_0960.bin": {
+     "size": 8192,
+     "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "chr_1200.bin": {
+     "size": 8192,
+     "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "chr_1205.bin": {
+     "size": 8192,
+     "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "ntphys_0240.bin": {
+     "size": 2048,
+     "sha256": "1db7c0963f372cfae4d556adad9597fee201bd237dd87186a55b2a79c701d0aa"
+    },
+    "ntphys_0600.bin": {
+     "size": 2048,
+     "sha256": "9625ae67f3d8516c0cd6aa075b182df998bce3dac4905be19ad5d355b51e04ba"
+    },
+    "ntphys_0960.bin": {
+     "size": 2048,
+     "sha256": "4787f80f5409feec8bd80a1feaf6c420592b637cd1bc6e9f5ad07b20f3092aef"
+    },
+    "ntphys_1200.bin": {
+     "size": 2048,
+     "sha256": "ef0c102d81319794871434f362e748e349a71a49771e1c09cffad2d6094c7b56"
+    },
+    "ntphys_1205.bin": {
+     "size": 2048,
+     "sha256": "ef0c102d81319794871434f362e748e349a71a49771e1c09cffad2d6094c7b56"
+    },
+    "ntppu_0240.bin": {
+     "size": 4096,
+     "sha256": "831dd80c3e22e80c5f09bf02baf95a095ca34cb061876cd900d95c519506aeac"
+    },
+    "ntppu_0600.bin": {
+     "size": 4096,
+     "sha256": "032d31bc4a276060413aa83fecb16d19502bf45db9df9127943b792cf6c513d4"
+    },
+    "ntppu_0960.bin": {
+     "size": 4096,
+     "sha256": "cd0d135d1d83dc699cc1c3ea95ca449e0d62444e6e8d1fbd366ab133bc8a6156"
+    },
+    "ntppu_1200.bin": {
+     "size": 4096,
+     "sha256": "ddcadfb5e754f858f414807eafef2bd8ff681bc5f3486bb82d5d9647d5ce240d"
+    },
+    "ntppu_1205.bin": {
+     "size": 4096,
+     "sha256": "ddcadfb5e754f858f414807eafef2bd8ff681bc5f3486bb82d5d9647d5ce240d"
+    },
+    "oam_0240.bin": {
+     "size": 256,
+     "sha256": "5daa6f92104d4d489cc5dd770b333b262f54e5feb3737a0b6b2a874c06f3ee3d"
+    },
+    "oam_0600.bin": {
+     "size": 256,
+     "sha256": "493798dc407120550fe366a45b3cc140d50874a78d60a76875dbfd050ef73552"
+    },
+    "oam_0960.bin": {
+     "size": 256,
+     "sha256": "afb67163693d7fddb3f486184a3f2181c2e6835740234ebc6afce2d5e70b5bc2"
+    },
+    "oam_1200.bin": {
+     "size": 256,
+     "sha256": "c82564c2fd39af8cd8815258e27d177e775aaa1503fe904f21884e83b5a7004b"
+    },
+    "oam_1205.bin": {
+     "size": 256,
+     "sha256": "48279da64223fb3315a8029a4e370f5a0144b8a8d5867ed4b84f0a22797f8296"
+    },
+    "pal_0240.bin": {
+     "size": 32,
+     "sha256": "50d562d189cb9fbdc256230b3accb896dd0772455219e05ca4fb6865cb8c4499"
+    },
+    "pal_0600.bin": {
+     "size": 32,
+     "sha256": "a59e04b29305eed1ae638620ae1366f644a989ab0d68bf05e2d7798ecdb74e7a"
+    },
+    "pal_0960.bin": {
+     "size": 32,
+     "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+    },
+    "pal_1200.bin": {
+     "size": 32,
+     "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+    },
+    "pal_1205.bin": {
+     "size": 32,
+     "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+    },
+    "ram_0240.bin": {
+     "size": 2048,
+     "sha256": "fb1f2414537940a8ab5d1fa32fe8d6a6fb9871085d70b2b579a7c46e7f6acd0c"
+    },
+    "ram_0600.bin": {
+     "size": 2048,
+     "sha256": "54029ec11fffcfbd11b29d106d3582fa7ac597f7480d2dc27fea6b88e805ad08"
+    },
+    "ram_0960.bin": {
+     "size": 2048,
+     "sha256": "eabc47f5a3cf613879a54100457fbfd34fd162f6a08a89a46610a51679e7d52d"
+    },
+    "ram_1200.bin": {
+     "size": 2048,
+     "sha256": "d8e0823034054a451c8a62d1e7cdbbb5f077ef693e79e72c2377f81635b2630d"
+    },
+    "ram_1205.bin": {
+     "size": 2048,
+     "sha256": "8d805f86ccf22a535004ae6d1fc09d5766bde04dc6d9156fcd8889a7f8083b65"
+    },
+    "state_0240.json": {
+     "size": 8968,
+     "sha256": "b29d6e030f228f80d286b6d7eaea0d5267d76102e0071d99c63a84ee1c0542b4"
+    },
+    "state_0600.json": {
+     "size": 8988,
+     "sha256": "737b901ae5a669117f916a44dae013120d4c65a7b16751b30848baf4270ba4af"
+    },
+    "state_0960.json": {
+     "size": 8972,
+     "sha256": "6a17befc6dcd744d12fcf89329ead091ef0cd8ae286c3ef17c3cb8609b278e48"
+    },
+    "state_1200.json": {
+     "size": 8986,
+     "sha256": "24c3dc5257fe75b5aa94e30e010c1097ada05f7a4338981b056beb3a55af73ff"
+    },
+    "state_1205.json": {
+     "size": 8982,
+     "sha256": "c9c64a6b0ee7a4faa844876961b9381dc1a7a7476d2d9c82908b9461aecde195"
+    }
+   }
+  },
+  "docs_data_copy": {
+   "root": "C:\\Leonov\\rom-inspector\\docs\\mesence-reconnaissance\\companion-capture-01\\data",
+   "files": {
+    "data/derived/apu.json": {
+     "size": 25375,
+     "sha256": "514071842273f6f9d12a31a9d78b4e7f92e255d241363df1a96ec1dc04430936"
+    },
+    "data/derived/cdl.json": {
+     "size": 3911,
+     "sha256": "829bde9afbcc523244a00ad336a667010ae1e9555ef7b852ecf7434dada17ba5"
+    },
+    "data/derived/chr.json": {
+     "size": 12268,
+     "sha256": "8cb7f76df43f5d67a84e6301eeba8e6a70844d50c9df0d78f2c1476139eb7a83"
+    },
+    "data/derived/hud_cells.json": {
+     "size": 18567,
+     "sha256": "1187622cd6b3ef63516c06d74f166a036bf3fc501219b1d1afa46172b8f2012a"
+    },
+    "data/derived/mapper_exec_summary.json": {
+     "size": 9628,
+     "sha256": "40f6800b545f5beb1eceb6e63264270a51fe5010544a6696d02932ac95cbb74d"
+    },
+    "data/derived/palette.json": {
+     "size": 32985,
+     "sha256": "20b4abee815e4cbd2bf65b91d5b32ec9b52a88d30f2fc8fc5da2dde480a670d3"
+    },
+    "data/derived/ppu_basics.json": {
+     "size": 500,
+     "sha256": "9ab942d81faa21fd569acd158dc28e5f1f6f0fe8868ec91e54ebb94c1c0527f9"
+    },
+    "data/derived/reproducibility.json": {
+     "size": 2613,
+     "sha256": "8e5f374f1d043e513c053f2fa6bb9c3ebe9010ab673225a1a16be121ded4dc32"
+    },
+    "data/derived/sfx.json": {
+     "size": 7994,
+     "sha256": "27118038b1ac9bb89e2cf2673f8e012fd4fd58421e0972551cc080fd9b49dd15"
+    },
+    "data/main/apu_writes.ndjson": {
+     "size": 523795,
+     "sha256": "74208c6c05a991119cf5bd20c01e72b06035c7ab8c600905cf44821bb05a5f26"
+    },
+    "data/main/cpu_ppu_reg_writes.ndjson": {
+     "size": 5641617,
+     "sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a"
+    },
+    "data/main/exec_events.ndjson": {
+     "size": 1234199,
+     "sha256": "b034cbece7805161c6439c141efb94bb5a2719b0bbbc616ba7a814e808dc5362"
+    },
+    "data/main/exec_highfreq.ndjson": {
+     "size": 41641,
+     "sha256": "5d2158b803b4baafe57217c2ed5b2bb797e8ba0abee7b82e42b303c590cd2dcf"
+    },
+    "data/main/mapper_writes.ndjson": {
+     "size": 677854,
+     "sha256": "68c160a95b18df55dc6ab865aa2d77ea694e2fbb0030f7494a760bcc94514a66"
+    },
+    "data/main/per_frame_state.ndjson": {
+     "size": 376368,
+     "sha256": "62f2b4bc67bd0fcf4ae57561b88d8bc8b1192ad6bb63d9534981b167418c0cb1"
+    },
+    "data/main/ppu_bus_writes.ndjson": {
+     "size": 3436962,
+     "sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457"
+    },
+    "data/main/ppu_queue_flushes.ndjson": {
+     "size": 106195,
+     "sha256": "33fa85b7ec966f9e1653bf00bf176d135675da06a016f31a08611f6d2f8a19ea"
+    },
+    "data/main/ram_per_frame.bin": {
+     "size": 2467840,
+     "sha256": "22ef8ff54d1fc6b5cb5582a087b700f91e2544c78fe0ed2c6a8a644aaaf40ad4"
+    },
+    "data/main/run_meta.json": {
+     "size": 5615,
+     "sha256": "2c1ad58e5aa6aafd18f5d2fd9e1886de7efcdd3577551bac2332f21a87ca9272"
+    },
+    "data/main/snapshots/chr_0240.bin": {
+     "size": 8192,
+     "sha256": "f9722dcc1f0e37e2233d49aff3412cdc2bf8bfcdd004bd17d1d2b2c26d18acb5"
+    },
+    "data/main/snapshots/chr_0600.bin": {
+     "size": 8192,
+     "sha256": "657268fbddc563e3c31a2d9518d8fcd8023eb286225572f1c40a95afe91deb01"
+    },
+    "data/main/snapshots/chr_0960.bin": {
+     "size": 8192,
+     "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "data/main/snapshots/chr_1200.bin": {
+     "size": 8192,
+     "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "data/main/snapshots/chr_1205.bin": {
+     "size": 8192,
+     "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "data/main/snapshots/ntphys_0240.bin": {
+     "size": 2048,
+     "sha256": "1db7c0963f372cfae4d556adad9597fee201bd237dd87186a55b2a79c701d0aa"
+    },
+    "data/main/snapshots/ntphys_0600.bin": {
+     "size": 2048,
+     "sha256": "9625ae67f3d8516c0cd6aa075b182df998bce3dac4905be19ad5d355b51e04ba"
+    },
+    "data/main/snapshots/ntphys_0960.bin": {
+     "size": 2048,
+     "sha256": "4787f80f5409feec8bd80a1feaf6c420592b637cd1bc6e9f5ad07b20f3092aef"
+    },
+    "data/main/snapshots/ntphys_1200.bin": {
+     "size": 2048,
+     "sha256": "ef0c102d81319794871434f362e748e349a71a49771e1c09cffad2d6094c7b56"
+    },
+    "data/main/snapshots/ntphys_1205.bin": {
+     "size": 2048,
+     "sha256": "ef0c102d81319794871434f362e748e349a71a49771e1c09cffad2d6094c7b56"
+    },
+    "data/main/snapshots/ntppu_0240.bin": {
+     "size": 4096,
+     "sha256": "831dd80c3e22e80c5f09bf02baf95a095ca34cb061876cd900d95c519506aeac"
+    },
+    "data/main/snapshots/ntppu_0600.bin": {
+     "size": 4096,
+     "sha256": "032d31bc4a276060413aa83fecb16d19502bf45db9df9127943b792cf6c513d4"
+    },
+    "data/main/snapshots/ntppu_0960.bin": {
+     "size": 4096,
+     "sha256": "cd0d135d1d83dc699cc1c3ea95ca449e0d62444e6e8d1fbd366ab133bc8a6156"
+    },
+    "data/main/snapshots/ntppu_1200.bin": {
+     "size": 4096,
+     "sha256": "ddcadfb5e754f858f414807eafef2bd8ff681bc5f3486bb82d5d9647d5ce240d"
+    },
+    "data/main/snapshots/ntppu_1205.bin": {
+     "size": 4096,
+     "sha256": "ddcadfb5e754f858f414807eafef2bd8ff681bc5f3486bb82d5d9647d5ce240d"
+    },
+    "data/main/snapshots/oam_0240.bin": {
+     "size": 256,
+     "sha256": "5daa6f92104d4d489cc5dd770b333b262f54e5feb3737a0b6b2a874c06f3ee3d"
+    },
+    "data/main/snapshots/oam_0600.bin": {
+     "size": 256,
+     "sha256": "493798dc407120550fe366a45b3cc140d50874a78d60a76875dbfd050ef73552"
+    },
+    "data/main/snapshots/oam_0960.bin": {
+     "size": 256,
+     "sha256": "afb67163693d7fddb3f486184a3f2181c2e6835740234ebc6afce2d5e70b5bc2"
+    },
+    "data/main/snapshots/oam_1200.bin": {
+     "size": 256,
+     "sha256": "c82564c2fd39af8cd8815258e27d177e775aaa1503fe904f21884e83b5a7004b"
+    },
+    "data/main/snapshots/oam_1205.bin": {
+     "size": 256,
+     "sha256": "48279da64223fb3315a8029a4e370f5a0144b8a8d5867ed4b84f0a22797f8296"
+    },
+    "data/main/snapshots/pal_0240.bin": {
+     "size": 32,
+     "sha256": "50d562d189cb9fbdc256230b3accb896dd0772455219e05ca4fb6865cb8c4499"
+    },
+    "data/main/snapshots/pal_0600.bin": {
+     "size": 32,
+     "sha256": "a59e04b29305eed1ae638620ae1366f644a989ab0d68bf05e2d7798ecdb74e7a"
+    },
+    "data/main/snapshots/pal_0960.bin": {
+     "size": 32,
+     "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+    },
+    "data/main/snapshots/pal_1200.bin": {
+     "size": 32,
+     "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+    },
+    "data/main/snapshots/pal_1205.bin": {
+     "size": 32,
+     "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73"
+    },
+    "data/main/snapshots/ram_0240.bin": {
+     "size": 2048,
+     "sha256": "fb1f2414537940a8ab5d1fa32fe8d6a6fb9871085d70b2b579a7c46e7f6acd0c"
+    },
+    "data/main/snapshots/ram_0600.bin": {
+     "size": 2048,
+     "sha256": "54029ec11fffcfbd11b29d106d3582fa7ac597f7480d2dc27fea6b88e805ad08"
+    },
+    "data/main/snapshots/ram_0960.bin": {
+     "size": 2048,
+     "sha256": "eabc47f5a3cf613879a54100457fbfd34fd162f6a08a89a46610a51679e7d52d"
+    },
+    "data/main/snapshots/ram_1200.bin": {
+     "size": 2048,
+     "sha256": "d8e0823034054a451c8a62d1e7cdbbb5f077ef693e79e72c2377f81635b2630d"
+    },
+    "data/main/snapshots/ram_1205.bin": {
+     "size": 2048,
+     "sha256": "8d805f86ccf22a535004ae6d1fc09d5766bde04dc6d9156fcd8889a7f8083b65"
+    },
+    "data/main/snapshots/state_0240.json": {
+     "size": 8968,
+     "sha256": "b29d6e030f228f80d286b6d7eaea0d5267d76102e0071d99c63a84ee1c0542b4"
+    },
+    "data/main/snapshots/state_0600.json": {
+     "size": 8988,
+     "sha256": "737b901ae5a669117f916a44dae013120d4c65a7b16751b30848baf4270ba4af"
+    },
+    "data/main/snapshots/state_0960.json": {
+     "size": 8972,
+     "sha256": "6a17befc6dcd744d12fcf89329ead091ef0cd8ae286c3ef17c3cb8609b278e48"
+    },
+    "data/main/snapshots/state_1200.json": {
+     "size": 8986,
+     "sha256": "24c3dc5257fe75b5aa94e30e010c1097ada05f7a4338981b056beb3a55af73ff"
+    },
+    "data/main/snapshots/state_1205.json": {
+     "size": 8982,
+     "sha256": "c9c64a6b0ee7a4faa844876961b9381dc1a7a7476d2d9c82908b9461aecde195"
+    },
+    "data/sfx/p1-sweep/apu_writes.ndjson": {
+     "size": 3451322,
+     "sha256": "81a0628ffddb87bfa1f317ce6aa691d7fed1d830d61efaae9de28b50ca4d45ac"
+    },
+    "data/sfx/p1-sweep/run_meta.json": {
+     "size": 4007,
+     "sha256": "cdf48dcda7bda893e455be791e0a62e4854415de10210ba244e587514845996c"
+    },
+    "data/sfx/p1-sweep/sfx_frame_state.ndjson": {
+     "size": 642641,
+     "sha256": "9087a80b6d90014542c62894dfca9b8104283bd568bd3bac2e6ac43b5cdd5923"
+    },
+    "data/sfx/p1-sweep/sfx_hits.ndjson": {
+     "size": 685339,
+     "sha256": "374d8b1307d52383aa7ebfa601bd57b0a0e73c6c48045718d0f8b5e7ee310040"
+    },
+    "data/sfx/p1-sweep/sfx_ram_writes.ndjson": {
+     "size": 6566850,
+     "sha256": "68acaa175c41c8239c783ab82b4695e2f576b5565e509045067fbcdfcdce7cd1"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_0240.bin": {
+     "size": 2048,
+     "sha256": "fb1f2414537940a8ab5d1fa32fe8d6a6fb9871085d70b2b579a7c46e7f6acd0c"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_0600.bin": {
+     "size": 2048,
+     "sha256": "54029ec11fffcfbd11b29d106d3582fa7ac597f7480d2dc27fea6b88e805ad08"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_0960.bin": {
+     "size": 2048,
+     "sha256": "eabc47f5a3cf613879a54100457fbfd34fd162f6a08a89a46610a51679e7d52d"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1200.bin": {
+     "size": 2048,
+     "sha256": "d8e0823034054a451c8a62d1e7cdbbb5f077ef693e79e72c2377f81635b2630d"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1246.bin": {
+     "size": 2048,
+     "sha256": "1d99276499af90d725872cc99fe6116b0bc8855d997ee9b32c461455a243f827"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1247.bin": {
+     "size": 2048,
+     "sha256": "48b6217e372a2d7993db639494ebd7c0804e5056f48d071fd913ce7cdb6c5a96"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1248.bin": {
+     "size": 2048,
+     "sha256": "37f49e3377e8925fe38ad88d684b327c905ae8089d8a08de7f8759fbf1956b84"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1249.bin": {
+     "size": 2048,
+     "sha256": "6b58d1573866e491d0e019d1f65971bcb5ceb32e9365a6b59f4c220fe1973aa5"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1251.bin": {
+     "size": 2048,
+     "sha256": "2f4e80b22f5c7bd69aca0ee691229f752fe35e1655d8b89bca1806a848c5d7cc"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1256.bin": {
+     "size": 2048,
+     "sha256": "404febf02ef8f1d5cc0a2f75fc233369688b277d6caff575caba0d42328a75e9"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1266.bin": {
+     "size": 2048,
+     "sha256": "ab51ca44a65a47b8fde00fa9df4ce633456dffc4d600419405588f9ce5ea28ba"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1270.bin": {
+     "size": 2048,
+     "sha256": "16713b3b958f1958174b30d3eab04fa0c1ffe48b4b3f030aa587c7bd9ac24487"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1271.bin": {
+     "size": 2048,
+     "sha256": "6ab3efd397ba0374d87723883312b70273e296afdba421dc7ff80447732c97d8"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_2159.bin": {
+     "size": 2048,
+     "sha256": "dad90b1a3523fdac9e2cfca4a7de08b9c2f7c69ee10c0d23d920afa6529a86e4"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_2160.bin": {
+     "size": 2048,
+     "sha256": "c3e54c1c63e9e291799fcc0a6ae2e8f3fa8955f25e4b909f555c1b6cbd86d663"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3621.bin": {
+     "size": 2048,
+     "sha256": "088ebf8b6f78042c2f2f446239a79172fd10c86741cdd532712b0ad9c5278b4f"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3622.bin": {
+     "size": 2048,
+     "sha256": "f1adc4e8a8144e8df210062a2362dc369871e8f5d51e0f7110ac3b7c43408bc7"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3623.bin": {
+     "size": 2048,
+     "sha256": "f739f8a65be32ea490237ae68d4f58d98a8138ab4afc8f8b8d16874492084404"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3624.bin": {
+     "size": 2048,
+     "sha256": "9b4170bf4460ce5c7bce29e52744ef07c8ba9f7729b4dc540f3f27288797ad67"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3631.bin": {
+     "size": 2048,
+     "sha256": "7fe66630e16c5edbbdee83bc04d7a73e12cfb12672d6f9a57e511093e73c91d5"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3651.bin": {
+     "size": 2048,
+     "sha256": "c03188b1ba26fc74921921fee06fd9eaf6de976edcd57025a676b74be30eadd6"
+    },
+    "data/sfx/p1-sweep/snapshots/state_0240.json": {
+     "size": 8891,
+     "sha256": "9bd0d1ef87160c0137ad3200a3f26a80bca80906285cf36e2a8664316f53c290"
+    },
+    "data/sfx/p1-sweep/snapshots/state_0600.json": {
+     "size": 8911,
+     "sha256": "e55c7f724461f935480520e81d5d722a93f84ff6c77a8569efa4aae8d0284e9e"
+    },
+    "data/sfx/p1-sweep/snapshots/state_0960.json": {
+     "size": 8895,
+     "sha256": "c2cade64738657d60667e4d679d3d458db9f8ffca0315e8ce46b60f8373b510b"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1200.json": {
+     "size": 8909,
+     "sha256": "fedb3b5b04f5b4d2e9b7585a146c7177ba3bee94812a0cf49ae658d70b12d095"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1246.json": {
+     "size": 8908,
+     "sha256": "93608389468f1812e2720feecaaa65c978511ed674a5543828b94883b0ec64ad"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1247.json": {
+     "size": 8911,
+     "sha256": "26975d26491e543ccb58d8dd8a52076bde61b71d8f08f09ab802f5e30e3ec40b"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1248.json": {
+     "size": 8909,
+     "sha256": "25f6523f5f5128975d7de7517d62dd50eb4cbe12ad5de25d5aa58ca3796079e6"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1249.json": {
+     "size": 8904,
+     "sha256": "aff9869102757a7ee885b8ddd499cbf9bd3591d23379d950f236661ffeeff5ec"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1251.json": {
+     "size": 8906,
+     "sha256": "56be6c7a4644e949ad51b3935027ab428afd19bb36988b81301d7b7debd137fa"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1256.json": {
+     "size": 8906,
+     "sha256": "7b3534d97455a88e584c2f0c94f8b1f85d7763ff82302ca16b26cf7055fb4ba7"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1266.json": {
+     "size": 8914,
+     "sha256": "f80c7de4496933f2ee84b1e10700d6e173a6bd581edd77aea94bd7f12790c94a"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1270.json": {
+     "size": 8911,
+     "sha256": "5dd64980f58411c3f7617079fe88ada018cd629013d27419fa854d47af4874a7"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1271.json": {
+     "size": 8910,
+     "sha256": "aebb3c732602585f189b3ac5e9437adf773dd0b9deffc6d9e9f2a8c440f40664"
+    },
+    "data/sfx/p1-sweep/snapshots/state_2159.json": {
+     "size": 8909,
+     "sha256": "936699f4b6a47e4a1bd16cc289f4b06a4c19e3cc95b69212bff46a96ca83df58"
+    },
+    "data/sfx/p1-sweep/snapshots/state_2160.json": {
+     "size": 8917,
+     "sha256": "b55bcdc1bf37bf5845ead6828bee11c790a923f41d2b6f5bc34772b0b0522f28"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3621.json": {
+     "size": 8931,
+     "sha256": "c2cd24523ab733edefa66d247dba2932eb03287022fce749beca42377d4a475d"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3622.json": {
+     "size": 8930,
+     "sha256": "14bfd75744785381283585f5f9090941cb89c4dc01121639b51b9ba284d01f8a"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3623.json": {
+     "size": 8929,
+     "sha256": "b7671fd03abde8281fdc3b9652936ee2ce653a4ae585f63be09d57b5d0e310b9"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3624.json": {
+     "size": 8926,
+     "sha256": "0f6279bf2aeefb027dfe7f99fe2ec19f4867972991dcaf5a38b0b6755c7f562b"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3631.json": {
+     "size": 8925,
+     "sha256": "8f344158387fabbf0ed06c72f480cbb046629953d85b4c4a255e0c1ff0051d9d"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3651.json": {
+     "size": 8923,
+     "sha256": "90b669f92763b5f4312b72817cfb0ec91369866edbb9879713e9acf84adf68d4"
+    },
+    "data/sfx/p2-sweep-interact/run_meta.json": {
+     "size": 12939,
+     "sha256": "6f123a7bdeebb9398999776dfbd159edca2add772c4c17306a64810fb8d2932c"
+    },
+    "data/sfx/p2-sweep-interact/sfx_hits.ndjson": {
+     "size": 1264124,
+     "sha256": "d32ce6d059a8f2f1c955c456d01837027e5db56cb6162c9775c27e74cc934655"
+    }
+   },
+   "sfx_p1_listing": {
+    "data/sfx/p1-sweep/apu_writes.ndjson": {
+     "size": 3451322,
+     "sha256": "81a0628ffddb87bfa1f317ce6aa691d7fed1d830d61efaae9de28b50ca4d45ac"
+    },
+    "data/sfx/p1-sweep/run_meta.json": {
+     "size": 4007,
+     "sha256": "cdf48dcda7bda893e455be791e0a62e4854415de10210ba244e587514845996c"
+    },
+    "data/sfx/p1-sweep/sfx_frame_state.ndjson": {
+     "size": 642641,
+     "sha256": "9087a80b6d90014542c62894dfca9b8104283bd568bd3bac2e6ac43b5cdd5923"
+    },
+    "data/sfx/p1-sweep/sfx_hits.ndjson": {
+     "size": 685339,
+     "sha256": "374d8b1307d52383aa7ebfa601bd57b0a0e73c6c48045718d0f8b5e7ee310040"
+    },
+    "data/sfx/p1-sweep/sfx_ram_writes.ndjson": {
+     "size": 6566850,
+     "sha256": "68acaa175c41c8239c783ab82b4695e2f576b5565e509045067fbcdfcdce7cd1"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_0240.bin": {
+     "size": 2048,
+     "sha256": "fb1f2414537940a8ab5d1fa32fe8d6a6fb9871085d70b2b579a7c46e7f6acd0c"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_0600.bin": {
+     "size": 2048,
+     "sha256": "54029ec11fffcfbd11b29d106d3582fa7ac597f7480d2dc27fea6b88e805ad08"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_0960.bin": {
+     "size": 2048,
+     "sha256": "eabc47f5a3cf613879a54100457fbfd34fd162f6a08a89a46610a51679e7d52d"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1200.bin": {
+     "size": 2048,
+     "sha256": "d8e0823034054a451c8a62d1e7cdbbb5f077ef693e79e72c2377f81635b2630d"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1246.bin": {
+     "size": 2048,
+     "sha256": "1d99276499af90d725872cc99fe6116b0bc8855d997ee9b32c461455a243f827"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1247.bin": {
+     "size": 2048,
+     "sha256": "48b6217e372a2d7993db639494ebd7c0804e5056f48d071fd913ce7cdb6c5a96"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1248.bin": {
+     "size": 2048,
+     "sha256": "37f49e3377e8925fe38ad88d684b327c905ae8089d8a08de7f8759fbf1956b84"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1249.bin": {
+     "size": 2048,
+     "sha256": "6b58d1573866e491d0e019d1f65971bcb5ceb32e9365a6b59f4c220fe1973aa5"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1251.bin": {
+     "size": 2048,
+     "sha256": "2f4e80b22f5c7bd69aca0ee691229f752fe35e1655d8b89bca1806a848c5d7cc"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1256.bin": {
+     "size": 2048,
+     "sha256": "404febf02ef8f1d5cc0a2f75fc233369688b277d6caff575caba0d42328a75e9"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1266.bin": {
+     "size": 2048,
+     "sha256": "ab51ca44a65a47b8fde00fa9df4ce633456dffc4d600419405588f9ce5ea28ba"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1270.bin": {
+     "size": 2048,
+     "sha256": "16713b3b958f1958174b30d3eab04fa0c1ffe48b4b3f030aa587c7bd9ac24487"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_1271.bin": {
+     "size": 2048,
+     "sha256": "6ab3efd397ba0374d87723883312b70273e296afdba421dc7ff80447732c97d8"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_2159.bin": {
+     "size": 2048,
+     "sha256": "dad90b1a3523fdac9e2cfca4a7de08b9c2f7c69ee10c0d23d920afa6529a86e4"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_2160.bin": {
+     "size": 2048,
+     "sha256": "c3e54c1c63e9e291799fcc0a6ae2e8f3fa8955f25e4b909f555c1b6cbd86d663"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3621.bin": {
+     "size": 2048,
+     "sha256": "088ebf8b6f78042c2f2f446239a79172fd10c86741cdd532712b0ad9c5278b4f"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3622.bin": {
+     "size": 2048,
+     "sha256": "f1adc4e8a8144e8df210062a2362dc369871e8f5d51e0f7110ac3b7c43408bc7"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3623.bin": {
+     "size": 2048,
+     "sha256": "f739f8a65be32ea490237ae68d4f58d98a8138ab4afc8f8b8d16874492084404"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3624.bin": {
+     "size": 2048,
+     "sha256": "9b4170bf4460ce5c7bce29e52744ef07c8ba9f7729b4dc540f3f27288797ad67"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3631.bin": {
+     "size": 2048,
+     "sha256": "7fe66630e16c5edbbdee83bc04d7a73e12cfb12672d6f9a57e511093e73c91d5"
+    },
+    "data/sfx/p1-sweep/snapshots/ram_3651.bin": {
+     "size": 2048,
+     "sha256": "c03188b1ba26fc74921921fee06fd9eaf6de976edcd57025a676b74be30eadd6"
+    },
+    "data/sfx/p1-sweep/snapshots/state_0240.json": {
+     "size": 8891,
+     "sha256": "9bd0d1ef87160c0137ad3200a3f26a80bca80906285cf36e2a8664316f53c290"
+    },
+    "data/sfx/p1-sweep/snapshots/state_0600.json": {
+     "size": 8911,
+     "sha256": "e55c7f724461f935480520e81d5d722a93f84ff6c77a8569efa4aae8d0284e9e"
+    },
+    "data/sfx/p1-sweep/snapshots/state_0960.json": {
+     "size": 8895,
+     "sha256": "c2cade64738657d60667e4d679d3d458db9f8ffca0315e8ce46b60f8373b510b"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1200.json": {
+     "size": 8909,
+     "sha256": "fedb3b5b04f5b4d2e9b7585a146c7177ba3bee94812a0cf49ae658d70b12d095"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1246.json": {
+     "size": 8908,
+     "sha256": "93608389468f1812e2720feecaaa65c978511ed674a5543828b94883b0ec64ad"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1247.json": {
+     "size": 8911,
+     "sha256": "26975d26491e543ccb58d8dd8a52076bde61b71d8f08f09ab802f5e30e3ec40b"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1248.json": {
+     "size": 8909,
+     "sha256": "25f6523f5f5128975d7de7517d62dd50eb4cbe12ad5de25d5aa58ca3796079e6"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1249.json": {
+     "size": 8904,
+     "sha256": "aff9869102757a7ee885b8ddd499cbf9bd3591d23379d950f236661ffeeff5ec"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1251.json": {
+     "size": 8906,
+     "sha256": "56be6c7a4644e949ad51b3935027ab428afd19bb36988b81301d7b7debd137fa"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1256.json": {
+     "size": 8906,
+     "sha256": "7b3534d97455a88e584c2f0c94f8b1f85d7763ff82302ca16b26cf7055fb4ba7"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1266.json": {
+     "size": 8914,
+     "sha256": "f80c7de4496933f2ee84b1e10700d6e173a6bd581edd77aea94bd7f12790c94a"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1270.json": {
+     "size": 8911,
+     "sha256": "5dd64980f58411c3f7617079fe88ada018cd629013d27419fa854d47af4874a7"
+    },
+    "data/sfx/p1-sweep/snapshots/state_1271.json": {
+     "size": 8910,
+     "sha256": "aebb3c732602585f189b3ac5e9437adf773dd0b9deffc6d9e9f2a8c440f40664"
+    },
+    "data/sfx/p1-sweep/snapshots/state_2159.json": {
+     "size": 8909,
+     "sha256": "936699f4b6a47e4a1bd16cc289f4b06a4c19e3cc95b69212bff46a96ca83df58"
+    },
+    "data/sfx/p1-sweep/snapshots/state_2160.json": {
+     "size": 8917,
+     "sha256": "b55bcdc1bf37bf5845ead6828bee11c790a923f41d2b6f5bc34772b0b0522f28"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3621.json": {
+     "size": 8931,
+     "sha256": "c2cd24523ab733edefa66d247dba2932eb03287022fce749beca42377d4a475d"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3622.json": {
+     "size": 8930,
+     "sha256": "14bfd75744785381283585f5f9090941cb89c4dc01121639b51b9ba284d01f8a"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3623.json": {
+     "size": 8929,
+     "sha256": "b7671fd03abde8281fdc3b9652936ee2ce653a4ae585f63be09d57b5d0e310b9"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3624.json": {
+     "size": 8926,
+     "sha256": "0f6279bf2aeefb027dfe7f99fe2ec19f4867972991dcaf5a38b0b6755c7f562b"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3631.json": {
+     "size": 8925,
+     "sha256": "8f344158387fabbf0ed06c72f480cbb046629953d85b4c4a255e0c1ff0051d9d"
+    },
+    "data/sfx/p1-sweep/snapshots/state_3651.json": {
+     "size": 8923,
+     "sha256": "90b669f92763b5f4312b72817cfb0ec91369866edbb9879713e9acf84adf68d4"
+    }
+   },
+   "sfx_p2_listing": {
+    "data/sfx/p2-sweep-interact/run_meta.json": {
+     "size": 12939,
+     "sha256": "6f123a7bdeebb9398999776dfbd159edca2add772c4c17306a64810fb8d2932c"
+    },
+    "data/sfx/p2-sweep-interact/sfx_hits.ndjson": {
+     "size": 1264124,
+     "sha256": "d32ce6d059a8f2f1c955c456d01837027e5db56cb6162c9775c27e74cc934655"
+    }
+   }
+  },
+  "derived_analysis": {
+   "apu.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\apu.json",
+    "size": 25375,
+    "sha256": "514071842273f6f9d12a31a9d78b4e7f92e255d241363df1a96ec1dc04430936"
+   },
+   "cdl.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl.json",
+    "size": 3911,
+    "sha256": "829bde9afbcc523244a00ad336a667010ae1e9555ef7b852ecf7434dada17ba5"
+   },
+   "cdl_cumulative_main_plus_sfx.cdl": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_cumulative_main_plus_sfx.cdl",
+    "size": 262153,
+    "sha256": "27b959a75ee7d0f20eab49bdcb91d5d4071889836e20fecb6f7fc046afb1dc25"
+   },
+   "cdl_main_only.cdl": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_only.cdl",
+    "size": 262153,
+    "sha256": "5d85d1dca7b1a6ff4e0ee20eab9475fc044fceac8d5a61e47760a79b2b0f6a1c"
+   },
+   "chr.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\chr.json",
+    "size": 12268,
+    "sha256": "8cb7f76df43f5d67a84e6301eeba8e6a70844d50c9df0d78f2c1476139eb7a83"
+   },
+   "evidence_summary.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\evidence_summary.json",
+    "size": 1869553,
+    "sha256": "d23c5e3df28e4f84b55fe1c8d6bb9e3f540ca73d216003dce93b495f293f8b65"
+   },
+   "hud_cells.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\hud_cells.json",
+    "size": 18567,
+    "sha256": "1187622cd6b3ef63516c06d74f166a036bf3fc501219b1d1afa46172b8f2012a"
+   },
+   "mapper_exec.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\mapper_exec.json",
+    "size": 1657337,
+    "sha256": "0a9d3fe301793b90968083d0eac90f272128d8ecdd3ac98b62c76fd8ef044dfa"
+   },
+   "palette.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\palette.json",
+    "size": 32985,
+    "sha256": "20b4abee815e4cbd2bf65b91d5b32ec9b52a88d30f2fc8fc5da2dde480a670d3"
+   },
+   "ppu_basics.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\ppu_basics.json",
+    "size": 500,
+    "sha256": "9ab942d81faa21fd569acd158dc28e5f1f6f0fe8868ec91e54ebb94c1c0527f9"
+   },
+   "reproducibility.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\reproducibility.json",
+    "size": 2613,
+    "sha256": "8e5f374f1d043e513c053f2fa6bb9c3ebe9010ab673225a1a16be121ded4dc32"
+   },
+   "sfx.json": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\sfx.json",
+    "size": 7994,
+    "sha256": "27118038b1ac9bb89e2cf2673f8e012fd4fd58421e0972551cc080fd9b49dd15"
+   },
+   "sound_state_writes.ndjson": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\sound_state_writes.ndjson",
+    "size": 9894726,
+    "sha256": "377da18cae539d20db2abc9fadb3e77834636d09e5ec820c149ecac1f9621a4a"
+   },
+   "tempo_sound_state_writes.ndjson": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\tempo_sound_state_writes.ndjson",
+    "size": 7158368,
+    "sha256": "0c6fdf4c957aaa3913cb8ed659cf315ae0a5a97be510d9ca19aa4e5e4f36d266"
+   }
+  },
+  "cdl_main_only": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_only.cdl",
+   "size": 262153,
+   "sha256": "5d85d1dca7b1a6ff4e0ee20eab9475fc044fceac8d5a61e47760a79b2b0f6a1c"
+  },
+  "cdl_cumulative_main_plus_sfx": {
+   "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_cumulative_main_plus_sfx.cdl",
+   "size": 262153,
+   "sha256": "27b959a75ee7d0f20eab49bdcb91d5d4071889836e20fecb6f7fc046afb1dc25"
+  },
+  "baseline_run": {
+   "script": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\baseline.lua",
+   "wall_seconds": 1.774,
+   "script_cpu_clock_line": "frames=1205 cpu.clock=1.6540",
+   "output": {
+    "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\runs\\baseline\\baseline.txt",
+    "size": 30,
+    "sha256": "2e684fe0d392dcb1e02b3bbd35e738f892703c25e5265087eedfe57664e280d8"
+   }
+  },
+  "third_main_run_cdl_check": {
+   "root": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out",
+   "note": "Independent third main run reproduced raw streams byte-identically and produced clean main-session-only CDL.",
+   "files": {
+    "ppu_bus_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\ppu_bus_writes.ndjson",
+     "size": 3436962,
+     "sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457"
+    },
+    "cpu_ppu_reg_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\cpu_ppu_reg_writes.ndjson",
+     "size": 5641617,
+     "sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a"
+    },
+    "apu_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\apu_writes.ndjson",
+     "size": 523795,
+     "sha256": "74208c6c05a991119cf5bd20c01e72b06035c7ab8c600905cf44821bb05a5f26"
+    },
+    "mapper_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\mapper_writes.ndjson",
+     "size": 677854,
+     "sha256": "68c160a95b18df55dc6ab865aa2d77ea694e2fbb0030f7494a760bcc94514a66"
+    },
+    "state_writes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\state_writes.ndjson",
+     "size": 9691491,
+     "sha256": "4aedae1e7c25a17564d7a0e09e38f07a782c06810cb5de3d24daa562b40967e6"
+    },
+    "ppu_queue_flushes.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\ppu_queue_flushes.ndjson",
+     "size": 106195,
+     "sha256": "33fa85b7ec966f9e1653bf00bf176d135675da06a016f31a08611f6d2f8a19ea"
+    },
+    "exec_events.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\exec_events.ndjson",
+     "size": 1234199,
+     "sha256": "b034cbece7805161c6439c141efb94bb5a2719b0bbbc616ba7a814e808dc5362"
+    },
+    "exec_highfreq.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\exec_highfreq.ndjson",
+     "size": 41641,
+     "sha256": "5d2158b803b4baafe57217c2ed5b2bb797e8ba0abee7b82e42b303c590cd2dcf"
+    },
+    "per_frame_state.ndjson": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\per_frame_state.ndjson",
+     "size": 376368,
+     "sha256": "62f2b4bc67bd0fcf4ae57561b88d8bc8b1192ad6bb63d9534981b167418c0cb1"
+    },
+    "ram_per_frame.bin": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\ram_per_frame.bin",
+     "size": 2467840,
+     "sha256": "22ef8ff54d1fc6b5cb5582a087b700f91e2544c78fe0ed2c6a8a644aaaf40ad4"
+    },
+    "run_meta.json": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\analysis\\cdl_main_session_out\\run_meta.json",
+     "size": 5626,
+     "sha256": "0a021ec127ffabe0c4608725dfcac1e3e9420bd93d44cd0e0f7c7376bc437c70"
+    }
+   }
+  }
+ },
+ "truncation": {
+  "capped_or_truncated_streams": [],
+  "flags": {
+   "ppu_bus_writes": false,
+   "cpu_ppu_reg_writes": false,
+   "apu_writes": false,
+   "mapper_writes": false,
+   "state_ram_writes": false,
+   "queue_flushes": false,
+   "exec_events": false,
+   "exec_highfreq": false,
+   "per_frame_ram": false
+  },
+  "intentionally_filtered": {
+   "cpu_ppu_reg_writes": "$2004 OAMDATA (OAM DMA writes) excluded",
+   "exec_events": "$80E7 and $8001 spin-loop hits aggregated per frame (split by bank for $8001) in exec_highfreq.ndjson; $2004 OAM/Sprite RAM writes not logged"
+  },
+  "statement": "All event streams are complete for their declared scopes. No stream reached a cap or was dropped. Only declared exclusions/aggregations apply ($2004 OAM DMA writes excluded; $80E7/$8001 per-frame aggregate; snapshots selected frames)."
+ },
+ "reproducibility": {
+  "main_run_a_vs_run_b": {
+   "all_data_files_identical": true,
+   "files": {
+    "ppu_bus_writes.ndjson": {
+     "run_a_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+     "run_b_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+     "identical": true,
+     "size": 3436962
+    },
+    "cpu_ppu_reg_writes.ndjson": {
+     "run_a_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+     "run_b_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+     "identical": true,
+     "size": 5641617
+    },
+    "apu_writes.ndjson": {
+     "run_a_sha256": "74208c6c05a991119cf5bd20c01e72b06035c7ab8c600905cf44821bb05a5f26",
+     "run_b_sha256": "74208c6c05a991119cf5bd20c01e72b06035c7ab8c600905cf44821bb05a5f26",
+     "identical": true,
+     "size": 523795
+    },
+    "mapper_writes.ndjson": {
+     "run_a_sha256": "68c160a95b18df55dc6ab865aa2d77ea694e2fbb0030f7494a760bcc94514a66",
+     "run_b_sha256": "68c160a95b18df55dc6ab865aa2d77ea694e2fbb0030f7494a760bcc94514a66",
+     "identical": true,
+     "size": 677854
+    },
+    "state_writes.ndjson": {
+     "run_a_sha256": "4aedae1e7c25a17564d7a0e09e38f07a782c06810cb5de3d24daa562b40967e6",
+     "run_b_sha256": "4aedae1e7c25a17564d7a0e09e38f07a782c06810cb5de3d24daa562b40967e6",
+     "identical": true,
+     "size": 9691491
+    },
+    "ppu_queue_flushes.ndjson": {
+     "run_a_sha256": "33fa85b7ec966f9e1653bf00bf176d135675da06a016f31a08611f6d2f8a19ea",
+     "run_b_sha256": "33fa85b7ec966f9e1653bf00bf176d135675da06a016f31a08611f6d2f8a19ea",
+     "identical": true,
+     "size": 106195
+    },
+    "exec_events.ndjson": {
+     "run_a_sha256": "b034cbece7805161c6439c141efb94bb5a2719b0bbbc616ba7a814e808dc5362",
+     "run_b_sha256": "b034cbece7805161c6439c141efb94bb5a2719b0bbbc616ba7a814e808dc5362",
+     "identical": true,
+     "size": 1234199
+    },
+    "exec_highfreq.ndjson": {
+     "run_a_sha256": "5d2158b803b4baafe57217c2ed5b2bb797e8ba0abee7b82e42b303c590cd2dcf",
+     "run_b_sha256": "5d2158b803b4baafe57217c2ed5b2bb797e8ba0abee7b82e42b303c590cd2dcf",
+     "identical": true,
+     "size": 41641
+    },
+    "per_frame_state.ndjson": {
+     "run_a_sha256": "62f2b4bc67bd0fcf4ae57561b88d8bc8b1192ad6bb63d9534981b167418c0cb1",
+     "run_b_sha256": "62f2b4bc67bd0fcf4ae57561b88d8bc8b1192ad6bb63d9534981b167418c0cb1",
+     "identical": true,
+     "size": 376368
+    },
+    "ram_per_frame.bin": {
+     "run_a_sha256": "22ef8ff54d1fc6b5cb5582a087b700f91e2544c78fe0ed2c6a8a644aaaf40ad4",
+     "run_b_sha256": "22ef8ff54d1fc6b5cb5582a087b700f91e2544c78fe0ed2c6a8a644aaaf40ad4",
+     "identical": true,
+     "size": 2467840
+    }
+   },
+   "snapshots_count": 35,
+   "snapshots_identical": true,
+   "run_meta_normalized_differences": [
+    "run_id",
+    "elapsed_cpu_seconds"
+   ]
+  },
+  "third_main_run_identical": true,
+  "sfx_p1_replay_identical_streams": [
+   "sfx_hits.ndjson",
+   "apu_writes.ndjson",
+   "sfx_frame_state.ndjson",
+   "sfx_ram_writes.ndjson"
+  ],
+  "timing_wall_seconds": {
+   "run_a": 3.344,
+   "run_b": 3.342,
+   "baseline_no_memory_callbacks": 1.774,
+   "overhead_factor": 1.89
+  },
+  "watchdog_timeouts_or_lua_errors": 0,
+  "original_artifacts_modified": false
+ },
+ "sfx_experiment": {
+  "separate_from_main_capture": true,
+  "rom_modified": false,
+  "code_or_ram_patched": false,
+  "target_meanings_source": "docs/phase-4/SEMANTIC_RECONSTRUCTION_REPORT.md + static disassembly of unmodified PRG (see SFX_REACHABILITY.md)",
+  "plans": {
+   "p1-sweep": {
+    "meta": {
+     "run_id": "p1-sweep",
+     "plan_description": "prefix 1-1200 identical to main capture; 1201-6000 60/120-frame sweep of single buttons and direction+A/B/up/down/select combos (no start).",
+     "frames_captured": 6000,
+     "counts": {
+      "f98d_hits": 72,
+      "sfx_988f_hits": 49,
+      "sfx_993e_hits": 15,
+      "sfx_9962_hits": 0,
+      "sfx_97fd_hits": 10,
+      "sfx_975b_hits": 7263,
+      "other_bank_975b_ignored": 0,
+      "apu_writes": 65886,
+      "ram_watch_writes": 132068,
+      "snapshots": 629
+     },
+     "hooks": {
+      "975B": {
+       "count": 7263,
+       "first_frame": 341
+      },
+      "97FD": {
+       "count": 10,
+       "first_frame": 3621
+      },
+      "988F": {
+       "count": 49,
+       "first_frame": 1247
+      },
+      "993E": {
+       "count": 15,
+       "first_frame": 1263
+      },
+      "9962": {
+       "count": 0,
+       "first_frame": -1
+      },
+      "F98D": {
+       "count": 72,
+       "first_frame": 1246
+      }
+     },
+     "input_windows": [
+      {
+       "start": 620,
+       "end": 623,
+       "buttons": [
+        "start"
+       ]
+      },
+      {
+       "start": 820,
+       "end": 823,
+       "buttons": [
+        "start"
+       ]
+      },
+      {
+       "start": 920,
+       "end": 923,
+       "buttons": [
+        "start"
+       ]
+      },
+      {
+       "start": 1000,
+       "end": 1003,
+       "buttons": [
+        "start"
+       ]
+      },
+      {
+       "start": 1060,
+       "end": 1140,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1201,
+       "end": 1260,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 1261,
+       "end": 1320,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1321,
+       "end": 1380,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 1381,
+       "end": 1440,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 1441,
+       "end": 1500,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 1501,
+       "end": 1620,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 1621,
+       "end": 1680,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 1681,
+       "end": 1740,
+       "buttons": [
+        "left",
+        "b"
+       ]
+      },
+      {
+       "start": 1741,
+       "end": 1800,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 1801,
+       "end": 1860,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 1861,
+       "end": 1920,
+       "buttons": [
+        "up",
+        "a"
+       ]
+      },
+      {
+       "start": 1921,
+       "end": 1980,
+       "buttons": [
+        "down",
+        "a"
+       ]
+      },
+      {
+       "start": 1981,
+       "end": 2040,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 2041,
+       "end": 2160,
+       "buttons": [
+        "right",
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 2161,
+       "end": 2220,
+       "buttons": [
+        "right",
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 2221,
+       "end": 2340,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 2341,
+       "end": 2400,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 2401,
+       "end": 2460,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 2461,
+       "end": 2520,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 2521,
+       "end": 2700,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 2701,
+       "end": 2760,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 2761,
+       "end": 2820,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 2821,
+       "end": 2940,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 2941,
+       "end": 3000,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 3001,
+       "end": 3060,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 3061,
+       "end": 3120,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 3121,
+       "end": 3240,
+       "buttons": [
+        "left",
+        "b"
+       ]
+      },
+      {
+       "start": 3241,
+       "end": 3300,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 3301,
+       "end": 3360,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 3361,
+       "end": 3420,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 3421,
+       "end": 3480,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 3481,
+       "end": 3540,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 3541,
+       "end": 3600,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 3601,
+       "end": 3660,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 3661,
+       "end": 3780,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 3781,
+       "end": 3840,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 3841,
+       "end": 3900,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 3901,
+       "end": 3960,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 3961,
+       "end": 4020,
+       "buttons": [
+        "left",
+        "b"
+       ]
+      },
+      {
+       "start": 4021,
+       "end": 4080,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 4081,
+       "end": 4140,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 4141,
+       "end": 4200,
+       "buttons": [
+        "up",
+        "a"
+       ]
+      },
+      {
+       "start": 4201,
+       "end": 4320,
+       "buttons": [
+        "down",
+        "a"
+       ]
+      },
+      {
+       "start": 4321,
+       "end": 4380,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 4381,
+       "end": 4440,
+       "buttons": [
+        "right",
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 4441,
+       "end": 4500,
+       "buttons": [
+        "right",
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 4501,
+       "end": 4620,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 4621,
+       "end": 4680,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 4681,
+       "end": 4740,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 4741,
+       "end": 4860,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 4861,
+       "end": 4980,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 4981,
+       "end": 5040,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 5041,
+       "end": 5100,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 5101,
+       "end": 5220,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 5221,
+       "end": 5280,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 5281,
+       "end": 5400,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 5401,
+       "end": 5460,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 5461,
+       "end": 5520,
+       "buttons": [
+        "left",
+        "b"
+       ]
+      },
+      {
+       "start": 5521,
+       "end": 5580,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 5581,
+       "end": 5640,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 5641,
+       "end": 5700,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 5701,
+       "end": 5760,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 5761,
+       "end": 5820,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 5821,
+       "end": 5940,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 5941,
+       "end": 6000,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      }
+     ],
+     "elapsed_cpu_seconds": 10.926
+    },
+    "hits": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p1-sweep\\sfx_hits.ndjson",
+     "size": 685339,
+     "sha256": "374d8b1307d52383aa7ebfa601bd57b0a0e73c6c48045718d0f8b5e7ee310040"
+    },
+    "apu_writes": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p1-sweep\\apu_writes.ndjson",
+     "size": 3451322,
+     "sha256": "81a0628ffddb87bfa1f317ce6aa691d7fed1d830d61efaae9de28b50ca4d45ac"
+    },
+    "sfx_ram_writes": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p1-sweep\\sfx_ram_writes.ndjson",
+     "size": 6566850,
+     "sha256": "68acaa175c41c8239c783ab82b4695e2f576b5565e509045067fbcdfcdce7cd1"
+    },
+    "sfx_frame_state": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p1-sweep\\sfx_frame_state.ndjson",
+     "size": 642641,
+     "sha256": "9087a80b6d90014542c62894dfca9b8104283bd568bd3bac2e6ac43b5cdd5923"
+    },
+    "snapshots_file_count": 1258,
+    "wrapper_script": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\sfx_p1-sweep.lua",
+     "size": 3574,
+     "sha256": "6e34ffa2e83629bbed67382ca3142af3dc85e9fe16a2f5b0dd9e39db6cb43fca"
+    },
+    "probe_script": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\sfx_probe.lua",
+     "size": 11653,
+     "sha256": "8647229f5da3ad3e80be274686b60a760e21ef5601c81f0f187def9279673dc5"
+    },
+    "analysis": {
+     "meta": {
+      "run_id": "p1-sweep",
+      "plan_description": "prefix 1-1200 identical to main capture; 1201-6000 60/120-frame sweep of single buttons and direction+A/B/up/down/select combos (no start).",
+      "frames_captured": 6000,
+      "counts": {
+       "f98d_hits": 72,
+       "sfx_988f_hits": 49,
+       "sfx_993e_hits": 15,
+       "sfx_9962_hits": 0,
+       "sfx_97fd_hits": 10,
+       "sfx_975b_hits": 7263,
+       "other_bank_975b_ignored": 0,
+       "apu_writes": 65886,
+       "ram_watch_writes": 132068,
+       "snapshots": 629
+      },
+      "hooks": {
+       "975B": {
+        "count": 7263,
+        "first_frame": 341
+       },
+       "97FD": {
+        "count": 10,
+        "first_frame": 3621
+       },
+       "988F": {
+        "count": 49,
+        "first_frame": 1247
+       },
+       "993E": {
+        "count": 15,
+        "first_frame": 1263
+       },
+       "9962": {
+        "count": 0,
+        "first_frame": -1
+       },
+       "F98D": {
+        "count": 72,
+        "first_frame": 1246
+       }
+      }
+     },
+     "f98d_groups": [
+      {
+       "call_site": "0x8203",
+       "caller_bank": 0,
+       "sfx_id": 9,
+       "count": 16,
+       "first_frame": 2159,
+       "last_frame": 2583,
+       "frames_sample": [
+        2159,
+        2167,
+        2175,
+        2183,
+        2191,
+        2199,
+        2207,
+        2215,
+        2527,
+        2535,
+        2543,
+        2551
+       ]
+      },
+      {
+       "call_site": "0xB3B8",
+       "caller_bank": 13,
+       "sfx_id": 20,
+       "count": 2,
+       "first_frame": 1246,
+       "last_frame": 1928,
+       "frames_sample": [
+        1246,
+        1928
+       ]
+      },
+      {
+       "call_site": "0xEFE4",
+       "caller_bank": 15,
+       "sfx_id": 20,
+       "count": 4,
+       "first_frame": 1981,
+       "last_frame": 5701,
+       "frames_sample": [
+        1981,
+        3421,
+        4321,
+        5701
+       ]
+      },
+      {
+       "call_site": "0xF1EC",
+       "caller_bank": 15,
+       "sfx_id": 20,
+       "count": 4,
+       "first_frame": 2036,
+       "last_frame": 5754,
+       "frames_sample": [
+        2036,
+        3475,
+        4376,
+        5754
+       ]
+      },
+      {
+       "call_site": "0xF3A6",
+       "caller_bank": 15,
+       "sfx_id": 19,
+       "count": 46,
+       "first_frame": 1270,
+       "last_frame": 5645,
+       "frames_sample": [
+        1270,
+        1271,
+        1271,
+        1272,
+        1272,
+        1273,
+        5203,
+        5204,
+        5204,
+        5205,
+        5205,
+        5206
+       ]
+      }
+     ],
+     "other_hit_frames": {
+      "988F": {
+       "count": 49,
+       "first_frame": 1247,
+       "last_frame": 5755,
+       "sample_frames": [
+        1247,
+        1271,
+        1272,
+        1273,
+        1929,
+        1982,
+        2037,
+        2160,
+        2168,
+        2176,
+        2184,
+        2192
+       ],
+       "banks": [
+        8
+       ]
+      },
+      "993E": {
+       "count": 15,
+       "first_frame": 1263,
+       "last_frame": 5768,
+       "sample_frames": [
+        1263,
+        1333,
+        1935,
+        1991,
+        2049,
+        2274,
+        2638,
+        3437,
+        3494,
+        4336,
+        4394,
+        5276
+       ],
+       "banks": [
+        8
+       ]
+      },
+      "97FD": {
+       "count": 10,
+       "first_frame": 3621,
+       "last_frame": 4408,
+       "sample_frames": [
+        3621,
+        3733,
+        3782,
+        3845,
+        3957,
+        4069,
+        4181,
+        4230,
+        4293,
+        4408
+       ],
+       "banks": [
+        8
+       ]
+      },
+      "975B": {
+       "count": 7263,
+       "first_frame": 341,
+       "last_frame": 6000,
+       "sample_frames": [
+        341,
+        341,
+        341,
+        343,
+        344,
+        344,
+        344,
+        344,
+        345,
+        345,
+        345,
+        345
+       ],
+       "banks": [
+        8
+       ]
+      }
+     },
+     "hit_banks_975b": {
+      "8": 7263
+     },
+     "ram_0301_writes": {
+      "count": 25,
+      "max_frame": 292
+     },
+     "ram_0304_nonzero": {
+      "count": 22,
+      "frames": [
+       34,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58
+      ]
+     },
+     "bend_body_apu_writes": 0
+    }
+   },
+   "p2-sweep-interact": {
+    "meta": {
+     "run_id": "p2-sweep-interact",
+     "plan_description": "prefix 1-1200 identical to main capture; 1201-11000 systematic right/left step sweep with A/B/up/down/select probes, then long right holds with periodic A/B/up/down/select.",
+     "frames_captured": 11000,
+     "counts": {
+      "f98d_hits": 51,
+      "sfx_988f_hits": 49,
+      "sfx_993e_hits": 35,
+      "sfx_9962_hits": 0,
+      "sfx_97fd_hits": 23,
+      "sfx_975b_hits": 13515,
+      "other_bank_975b_ignored": 0,
+      "apu_writes": 122330,
+      "ram_watch_writes": 222807,
+      "snapshots": 1098
+     },
+     "hooks": {
+      "975B": {
+       "count": 13515,
+       "first_frame": 341
+      },
+      "97FD": {
+       "count": 23,
+       "first_frame": 3625
+      },
+      "988F": {
+       "count": 49,
+       "first_frame": 1247
+      },
+      "993E": {
+       "count": 35,
+       "first_frame": 1263
+      },
+      "9962": {
+       "count": 0,
+       "first_frame": -1
+      },
+      "F98D": {
+       "count": 51,
+       "first_frame": 1246
+      }
+     },
+     "input_windows": [
+      {
+       "start": 620,
+       "end": 623,
+       "buttons": [
+        "start"
+       ]
+      },
+      {
+       "start": 820,
+       "end": 823,
+       "buttons": [
+        "start"
+       ]
+      },
+      {
+       "start": 920,
+       "end": 923,
+       "buttons": [
+        "start"
+       ]
+      },
+      {
+       "start": 1000,
+       "end": 1003,
+       "buttons": [
+        "start"
+       ]
+      },
+      {
+       "start": 1060,
+       "end": 1140,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1201,
+       "end": 1224,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 1225,
+       "end": 1234,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 1235,
+       "end": 1244,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 1245,
+       "end": 1268,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1269,
+       "end": 1278,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 1279,
+       "end": 1288,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 1289,
+       "end": 1312,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 1313,
+       "end": 1322,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 1323,
+       "end": 1332,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 1333,
+       "end": 1356,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1357,
+       "end": 1366,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 1367,
+       "end": 1376,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 1377,
+       "end": 1400,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 1401,
+       "end": 1410,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 1411,
+       "end": 1420,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 1421,
+       "end": 1444,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1445,
+       "end": 1454,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 1455,
+       "end": 1464,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 1465,
+       "end": 1488,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 1489,
+       "end": 1498,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 1499,
+       "end": 1508,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 1509,
+       "end": 1532,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1533,
+       "end": 1542,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 1543,
+       "end": 1552,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 1553,
+       "end": 1576,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 1577,
+       "end": 1586,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 1587,
+       "end": 1596,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 1597,
+       "end": 1620,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1621,
+       "end": 1630,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 1631,
+       "end": 1640,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 1641,
+       "end": 1664,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 1665,
+       "end": 1674,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 1675,
+       "end": 1684,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 1685,
+       "end": 1708,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1709,
+       "end": 1718,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 1719,
+       "end": 1728,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 1729,
+       "end": 1752,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 1753,
+       "end": 1762,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 1763,
+       "end": 1772,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 1773,
+       "end": 1796,
+       "buttons": [
+        "right"
+       ]
+      },
+      {
+       "start": 1797,
+       "end": 1806,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 1807,
+       "end": 1816,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 1817,
+       "end": 1840,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 1841,
+       "end": 1850,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 1851,
+       "end": 1860,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 1861,
+       "end": 1884,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 1885,
+       "end": 1894,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 1895,
+       "end": 1904,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 1905,
+       "end": 1928,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 1929,
+       "end": 1938,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 1939,
+       "end": 1948,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 1949,
+       "end": 1972,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 1973,
+       "end": 1982,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 1983,
+       "end": 1992,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 1993,
+       "end": 2016,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 2017,
+       "end": 2026,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 2027,
+       "end": 2036,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 2037,
+       "end": 2060,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 2061,
+       "end": 2070,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 2071,
+       "end": 2080,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 2081,
+       "end": 2104,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 2105,
+       "end": 2114,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 2115,
+       "end": 2124,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 2125,
+       "end": 2148,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 2149,
+       "end": 2158,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 2159,
+       "end": 2168,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 2169,
+       "end": 2192,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 2193,
+       "end": 2202,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 2203,
+       "end": 2212,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 2213,
+       "end": 2236,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 2237,
+       "end": 2246,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 2247,
+       "end": 2256,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 2257,
+       "end": 2280,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 2281,
+       "end": 2290,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 2291,
+       "end": 2300,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 2301,
+       "end": 2324,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 2325,
+       "end": 2334,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 2335,
+       "end": 2344,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 2345,
+       "end": 2368,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 2369,
+       "end": 2378,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 2379,
+       "end": 2388,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 2389,
+       "end": 2412,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 2413,
+       "end": 2422,
+       "buttons": [
+        "down",
+        "b"
+       ]
+      },
+      {
+       "start": 2423,
+       "end": 2432,
+       "buttons": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "start": 2433,
+       "end": 2456,
+       "buttons": [
+        "left"
+       ]
+      },
+      {
+       "start": 2457,
+       "end": 2466,
+       "buttons": [
+        "up"
+       ]
+      },
+      {
+       "start": 2467,
+       "end": 2476,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 2477,
+       "end": 2500,
+       "buttons": [
+        "left",
+        "a"
+       ]
+      },
+      {
+       "start": 2501,
+       "end": 2510,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 2511,
+       "end": 2520,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 2521,
+       "end": 2720,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 2721,
+       "end": 2760,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 2761,
+       "end": 2800,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 2801,
+       "end": 2820,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 2821,
+       "end": 2840,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 2841,
+       "end": 2860,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 2861,
+       "end": 2880,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 2881,
+       "end": 3080,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 3081,
+       "end": 3120,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 3121,
+       "end": 3160,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 3161,
+       "end": 3180,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 3181,
+       "end": 3200,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 3201,
+       "end": 3220,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 3221,
+       "end": 3240,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 3241,
+       "end": 3440,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 3441,
+       "end": 3480,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 3481,
+       "end": 3520,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 3521,
+       "end": 3540,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 3541,
+       "end": 3560,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 3561,
+       "end": 3580,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 3581,
+       "end": 3600,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 3601,
+       "end": 3800,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 3801,
+       "end": 3840,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 3841,
+       "end": 3880,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 3881,
+       "end": 3900,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 3901,
+       "end": 3920,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 3921,
+       "end": 3940,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 3941,
+       "end": 3960,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 3961,
+       "end": 4160,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 4161,
+       "end": 4200,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 4201,
+       "end": 4240,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 4241,
+       "end": 4260,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 4261,
+       "end": 4280,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 4281,
+       "end": 4300,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 4301,
+       "end": 4320,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 4321,
+       "end": 4520,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 4521,
+       "end": 4560,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 4561,
+       "end": 4600,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 4601,
+       "end": 4620,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 4621,
+       "end": 4640,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 4641,
+       "end": 4660,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 4661,
+       "end": 4680,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 4681,
+       "end": 4880,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 4881,
+       "end": 4920,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 4921,
+       "end": 4960,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 4961,
+       "end": 4980,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 4981,
+       "end": 5000,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 5001,
+       "end": 5020,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 5021,
+       "end": 5040,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 5041,
+       "end": 5240,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 5241,
+       "end": 5280,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 5281,
+       "end": 5320,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 5321,
+       "end": 5340,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 5341,
+       "end": 5360,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 5361,
+       "end": 5380,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 5381,
+       "end": 5400,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 5401,
+       "end": 5600,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 5601,
+       "end": 5640,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 5641,
+       "end": 5680,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 5681,
+       "end": 5700,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 5701,
+       "end": 5720,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 5721,
+       "end": 5740,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 5741,
+       "end": 5760,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 5761,
+       "end": 5960,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 5961,
+       "end": 6000,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 6001,
+       "end": 6040,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 6041,
+       "end": 6060,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 6061,
+       "end": 6080,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 6081,
+       "end": 6100,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 6101,
+       "end": 6120,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 6121,
+       "end": 6320,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 6321,
+       "end": 6360,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 6361,
+       "end": 6400,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 6401,
+       "end": 6420,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 6421,
+       "end": 6440,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 6441,
+       "end": 6460,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 6461,
+       "end": 6480,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 6481,
+       "end": 6680,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 6681,
+       "end": 6720,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 6721,
+       "end": 6760,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 6761,
+       "end": 6780,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 6781,
+       "end": 6800,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 6801,
+       "end": 6820,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 6821,
+       "end": 6840,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 6841,
+       "end": 7040,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 7041,
+       "end": 7080,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 7081,
+       "end": 7120,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 7121,
+       "end": 7140,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 7141,
+       "end": 7160,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 7161,
+       "end": 7180,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 7181,
+       "end": 7200,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 7201,
+       "end": 7400,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 7401,
+       "end": 7440,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 7441,
+       "end": 7480,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 7481,
+       "end": 7500,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 7501,
+       "end": 7520,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 7521,
+       "end": 7540,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 7541,
+       "end": 7560,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 7561,
+       "end": 7760,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 7761,
+       "end": 7800,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 7801,
+       "end": 7840,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 7841,
+       "end": 7860,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 7861,
+       "end": 7880,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 7881,
+       "end": 7900,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 7901,
+       "end": 7920,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 7921,
+       "end": 8120,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 8121,
+       "end": 8160,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 8161,
+       "end": 8200,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 8201,
+       "end": 8220,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 8221,
+       "end": 8240,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 8241,
+       "end": 8260,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 8261,
+       "end": 8280,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 8281,
+       "end": 8480,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 8481,
+       "end": 8520,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 8521,
+       "end": 8560,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 8561,
+       "end": 8580,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 8581,
+       "end": 8600,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 8601,
+       "end": 8620,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 8621,
+       "end": 8640,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 8641,
+       "end": 8840,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 8841,
+       "end": 8880,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 8881,
+       "end": 8920,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 8921,
+       "end": 8940,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 8941,
+       "end": 8960,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 8961,
+       "end": 8980,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 8981,
+       "end": 9000,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 9001,
+       "end": 9200,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 9201,
+       "end": 9240,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 9241,
+       "end": 9280,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 9281,
+       "end": 9300,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 9301,
+       "end": 9320,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 9321,
+       "end": 9340,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 9341,
+       "end": 9360,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 9361,
+       "end": 9560,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 9561,
+       "end": 9600,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 9601,
+       "end": 9640,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 9641,
+       "end": 9660,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 9661,
+       "end": 9680,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 9681,
+       "end": 9700,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 9701,
+       "end": 9720,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 9721,
+       "end": 9920,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 9921,
+       "end": 9960,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 9961,
+       "end": 10000,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 10001,
+       "end": 10020,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 10021,
+       "end": 10040,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 10041,
+       "end": 10060,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 10061,
+       "end": 10080,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 10081,
+       "end": 10280,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 10281,
+       "end": 10320,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 10321,
+       "end": 10360,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 10361,
+       "end": 10380,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 10381,
+       "end": 10400,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 10401,
+       "end": 10420,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 10421,
+       "end": 10440,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 10441,
+       "end": 10640,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 10641,
+       "end": 10680,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 10681,
+       "end": 10720,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 10721,
+       "end": 10740,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 10741,
+       "end": 10760,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 10761,
+       "end": 10780,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 10781,
+       "end": 10800,
+       "buttons": [
+        "select"
+       ]
+      },
+      {
+       "start": 10801,
+       "end": 11000,
+       "buttons": [
+        "right",
+        "a"
+       ]
+      },
+      {
+       "start": 11001,
+       "end": 11040,
+       "buttons": [
+        "right",
+        "b"
+       ]
+      },
+      {
+       "start": 11041,
+       "end": 11080,
+       "buttons": [
+        "up",
+        "b"
+       ]
+      },
+      {
+       "start": 11081,
+       "end": 11100,
+       "buttons": [
+        "b"
+       ]
+      },
+      {
+       "start": 11101,
+       "end": 11120,
+       "buttons": [
+        "a"
+       ]
+      },
+      {
+       "start": 11121,
+       "end": 11140,
+       "buttons": [
+        "down"
+       ]
+      },
+      {
+       "start": 11141,
+       "end": 11160,
+       "buttons": [
+        "select"
+       ]
+      }
+     ],
+     "elapsed_cpu_seconds": 19.548
+    },
+    "hits": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p2-sweep-interact\\sfx_hits.ndjson",
+     "size": 1264124,
+     "sha256": "d32ce6d059a8f2f1c955c456d01837027e5db56cb6162c9775c27e74cc934655"
+    },
+    "apu_writes": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p2-sweep-interact\\apu_writes.ndjson",
+     "size": 6461517,
+     "sha256": "f117e41093a0fa14501c1585e033fd5663df34e46320e935b20982fab227a0b6"
+    },
+    "sfx_ram_writes": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p2-sweep-interact\\sfx_ram_writes.ndjson",
+     "size": 11180044,
+     "sha256": "73f1b253c8a504a9c0f141ffe441e17c9915ba2421452b4a14b327dde29d09d8"
+    },
+    "sfx_frame_state": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p2-sweep-interact\\sfx_frame_state.ndjson",
+     "size": 1184643,
+     "sha256": "e0d7f618cf3d730ef786ddc836660188334a7533339bc3704f97e2755bb7fab1"
+    },
+    "snapshots_file_count": 2196,
+    "wrapper_script": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\sfx_p2-sweep-interact.lua",
+     "size": 12198,
+     "sha256": "ba6f1d678bf8f4f0d6f9b325b2ef190442e799a3c13862b6799d475e8d25754e"
+    },
+    "probe_script": {
+     "path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\scripts\\sfx_probe.lua",
+     "size": 11653,
+     "sha256": "8647229f5da3ad3e80be274686b60a760e21ef5601c81f0f187def9279673dc5"
+    },
+    "analysis": {
+     "meta": {
+      "run_id": "p2-sweep-interact",
+      "plan_description": "prefix 1-1200 identical to main capture; 1201-11000 systematic right/left step sweep with A/B/up/down/select probes, then long right holds with periodic A/B/up/down/select.",
+      "frames_captured": 11000,
+      "counts": {
+       "f98d_hits": 51,
+       "sfx_988f_hits": 49,
+       "sfx_993e_hits": 35,
+       "sfx_9962_hits": 0,
+       "sfx_97fd_hits": 23,
+       "sfx_975b_hits": 13515,
+       "other_bank_975b_ignored": 0,
+       "apu_writes": 122330,
+       "ram_watch_writes": 222807,
+       "snapshots": 1098
+      },
+      "hooks": {
+       "975B": {
+        "count": 13515,
+        "first_frame": 341
+       },
+       "97FD": {
+        "count": 23,
+        "first_frame": 3625
+       },
+       "988F": {
+        "count": 49,
+        "first_frame": 1247
+       },
+       "993E": {
+        "count": 35,
+        "first_frame": 1263
+       },
+       "9962": {
+        "count": 0,
+        "first_frame": -1
+       },
+       "F98D": {
+        "count": 51,
+        "first_frame": 1246
+       }
+      }
+     },
+     "f98d_groups": [
+      {
+       "call_site": "0x8203",
+       "caller_bank": 0,
+       "sfx_id": 9,
+       "count": 16,
+       "first_frame": 2097,
+       "last_frame": 3058,
+       "frames_sample": [
+        2097,
+        2105,
+        2113,
+        2121,
+        2129,
+        2137,
+        2145,
+        2358,
+        3002,
+        3010,
+        3018,
+        3026
+       ]
+      },
+      {
+       "call_site": "0xB3B8",
+       "caller_bank": 13,
+       "sfx_id": 20,
+       "count": 1,
+       "first_frame": 1246,
+       "last_frame": 1246,
+       "frames_sample": [
+        1246
+       ]
+      },
+      {
+       "call_site": "0xEFE4",
+       "caller_bank": 15,
+       "sfx_id": 20,
+       "count": 15,
+       "first_frame": 1375,
+       "last_frame": 10421,
+       "frames_sample": [
+        1375,
+        1719,
+        2149,
+        2501,
+        3221,
+        3941,
+        4661,
+        5381,
+        6101,
+        6821,
+        7541,
+        8261
+       ]
+      },
+      {
+       "call_site": "0xF1EC",
+       "caller_bank": 15,
+       "sfx_id": 20,
+       "count": 15,
+       "first_frame": 1543,
+       "last_frame": 10781,
+       "frames_sample": [
+        1543,
+        1973,
+        2325,
+        2861,
+        3581,
+        4301,
+        5021,
+        5741,
+        6461,
+        7181,
+        7901,
+        8621
+       ]
+      },
+      {
+       "call_site": "0xF3A6",
+       "caller_bank": 15,
+       "sfx_id": 19,
+       "count": 4,
+       "first_frame": 3723,
+       "last_frame": 3725,
+       "frames_sample": [
+        3723,
+        3724,
+        3724,
+        3725
+       ]
+      }
+     ],
+     "other_hit_frames": {
+      "988F": {
+       "count": 49,
+       "first_frame": 1247,
+       "last_frame": 10782,
+       "sample_frames": [
+        1247,
+        1376,
+        1544,
+        1720,
+        1974,
+        2098,
+        2106,
+        2114,
+        2122,
+        2130,
+        2138,
+        2146
+       ],
+       "banks": [
+        8
+       ]
+      },
+      "993E": {
+       "count": 35,
+       "first_frame": 1263,
+       "last_frame": 10788,
+       "sample_frames": [
+        1263,
+        1390,
+        1560,
+        1728,
+        1981,
+        2165,
+        2207,
+        2334,
+        2418,
+        2517,
+        2867,
+        3106
+       ],
+       "banks": [
+        8
+       ]
+      },
+      "97FD": {
+       "count": 23,
+       "first_frame": 3625,
+       "last_frame": 10978,
+       "sample_frames": [
+        3625,
+        3737,
+        3786,
+        3849,
+        3962,
+        4076,
+        4188,
+        4237,
+        4300,
+        4412,
+        7221,
+        7333
+       ],
+       "banks": [
+        8
+       ]
+      },
+      "975B": {
+       "count": 13515,
+       "first_frame": 341,
+       "last_frame": 11000,
+       "sample_frames": [
+        341,
+        341,
+        341,
+        343,
+        344,
+        344,
+        344,
+        344,
+        345,
+        345,
+        345,
+        345
+       ],
+       "banks": [
+        8
+       ]
+      }
+     },
+     "hit_banks_975b": {
+      "8": 13515
+     },
+     "ram_0301_writes": {
+      "count": 25,
+      "max_frame": 292
+     },
+     "ram_0304_nonzero": {
+      "count": 22,
+      "frames": [
+       34,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58
+      ]
+     },
+     "bend_body_apu_writes": 0
+    }
+   }
+  },
+  "full_outputs_not_copied_to_docs": {
+   "p1_snapshots_dir": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p1-sweep\\snapshots",
+   "p1_sfx_ram_writes_in_docs": true,
+   "p2_apu_writes_path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p2-sweep-interact\\apu_writes.ndjson",
+   "p2_sfx_ram_writes_path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p2-sweep-interact\\sfx_ram_writes.ndjson",
+   "p2_sfx_frame_state_path": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p2-sweep-interact\\sfx_frame_state.ndjson",
+   "p2_snapshots_dir": "C:\\Leonov\\mesence-recon\\experiments\\companion-capture-01\\sfx\\p2-sweep-interact\\snapshots",
+   "note": "Docs data includes p1-sweep core raw files + representative snapshots, and p2 run_meta/hits; full p2 and full snapshot sets remain in the experiment directory with hashes below."
+  }
+ },
+ "deliverables": {
+  "CAPTURE_METHODOLOGY.md": {
+   "path": "C:\\Leonov\\rom-inspector\\docs\\mesence-reconnaissance\\companion-capture-01\\CAPTURE_METHODOLOGY.md",
+   "size": 22071,
+   "sha256": "67b8d53ad2934f0084d8e140d329542ad09f178ef941585fcee842bc03304979"
+  },
+  "PPU_WRITE_ANALYSIS.md": {
+   "path": "C:\\Leonov\\rom-inspector\\docs\\mesence-reconnaissance\\companion-capture-01\\PPU_WRITE_ANALYSIS.md",
+   "size": 21936,
+   "sha256": "3704c8c7b2fbf422230b2fe3692ec8f2ef00ef8c7c5fde0df2ccf267f068ece0"
+  },
+  "APU_WRITE_ANALYSIS.md": {
+   "path": "C:\\Leonov\\rom-inspector\\docs\\mesence-reconnaissance\\companion-capture-01\\APU_WRITE_ANALYSIS.md",
+   "size": 17877,
+   "sha256": "a519db969c586310b36ba1ec9378ebf1474aa5f12a89a0cae30c912055f376ff"
+  },
+  "SFX_REACHABILITY.md": {
+   "path": "C:\\Leonov\\rom-inspector\\docs\\mesence-reconnaissance\\companion-capture-01\\SFX_REACHABILITY.md",
+   "size": 17402,
+   "sha256": "366f5167575bb4ec2d2ba998a5d23d5d03817a0e9a046f8703f9eb073141f246"
+  },
+  "CROSS_EMULATOR_COMPARISON.md": {
+   "path": "C:\\Leonov\\rom-inspector\\docs\\mesence-reconnaissance\\companion-capture-01\\CROSS_EMULATOR_COMPARISON.md",
+   "size": 18016,
+   "sha256": "08a97bdbca34f8f553600d12ddfe205a00cc6558be44332a1127c017043a1855"
+  },
+  "capture_manifest.json": "C:\\Leonov\\rom-inspector\\docs\\mesence-reconnaissance\\companion-capture-01\\capture_manifest.json"
+ },
+ "raw_data_in_docs": {
+  "main": [
+   "data/main/*",
+   "data/main/snapshots/*"
+  ],
+  "derived": [
+   "data/derived/*.json"
+  ],
+  "sfx": [
+   "data/sfx/p1-sweep/{run_meta.json,sfx_hits.ndjson,apu_writes.ndjson,sfx_frame_state.ndjson,sfx_ram_writes.ndjson,snapshots/selected}",
+   "data/sfx/p2-sweep-interact/{run_meta.json,sfx_hits.ndjson}"
+  ]
+ }
+}

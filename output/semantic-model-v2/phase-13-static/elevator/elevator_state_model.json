@@ -1,0 +1,559 @@
+{
+  "controller_handler_31": {
+    "bank": 0,
+    "cpu": "$BACC-$BAFB",
+    "guards": [
+      "$93 == $2D (room 0x2D)"
+    ],
+    "hitbox": {
+      "args_evidence": "LDA #$F9; STA $20; LDA #$03; STA $21; LDA #$A0; LDY #$0A; LDX #$18; JSR $F84C",
+      "center_x": 1017,
+      "center_y": 160,
+      "half_x": 24,
+      "half_y": 10,
+      "routine": "$F84C"
+    },
+    "invalid_use": "outside room 0x2D returns immediately after dispatch already consumed timers/display slot; item queue shift ($8AA4) still removes the active item after timers expire",
+    "on_hit": [
+      "JSR $8C30 clear thrown-item display slot",
+      "STA $0738..$073B = 1",
+      "LDA #1; LDY #2; JSR $D3F4 (score digit update; +10 in the Phase 13 draft run)"
+    ],
+    "sfx": "handler itself calls no $F98D; dispatch ($8BC6) calls $F98D with A=0x0C = SFX 12 before jumping to handler"
+  },
+  "flag_references_code": [
+    {
+      "bank": 0,
+      "context": "item-use handler 31 (wrench) on hit",
+      "cpu": "$BAEA",
+      "instruction": "STA $0738",
+      "kind": "write"
+    },
+    {
+      "bank": 0,
+      "context": "item-use handler 31 (wrench) on hit",
+      "cpu": "$BAED",
+      "instruction": "STA $0739",
+      "kind": "write"
+    },
+    {
+      "bank": 0,
+      "context": "item-use handler 31 (wrench) on hit",
+      "cpu": "$BAF0",
+      "instruction": "STA $073A",
+      "kind": "write"
+    },
+    {
+      "bank": 0,
+      "context": "item-use handler 31 (wrench) on hit",
+      "cpu": "$BAF3",
+      "instruction": "STA $073B",
+      "kind": "write"
+    },
+    {
+      "bank": 0,
+      "context": "room-script $BAFC control-machine draw",
+      "cpu": "$BAFC",
+      "instruction": "LDA $0738",
+      "kind": "read"
+    },
+    {
+      "bank": 0,
+      "context": "lift lookup initial y selection (Y=lift index 0..8)",
+      "cpu": "$9E0F",
+      "instruction": "LDA $0733,Y",
+      "kind": "indexed_read"
+    },
+    {
+      "bank": 0,
+      "context": "lift auto-move downward decision (mode 0x80, y!=y_top branch)",
+      "cpu": "$9E84",
+      "instruction": "LDA $0733,Y",
+      "kind": "indexed_read"
+    },
+    {
+      "bank": 0,
+      "context": "lift boarding gate (mode 0, player anim $A5==$11, overlap)",
+      "cpu": "$9EC3",
+      "instruction": "LDA $0733,Y",
+      "kind": "indexed_read"
+    },
+    {
+      "bank": 0,
+      "context": "generic item-use handler 3 ($9FF0) writes lift flag for record special_flag_index X; only records whose T13 byte 9 is 5..8 could touch $0738-$073B",
+      "cpu": "$A030",
+      "instruction": "STA $0733,X",
+      "kind": "indexed_write"
+    }
+  ],
+  "flag_references_data_false_positives": [
+    {
+      "bank": 13,
+      "bytes_hex": "1d3b07",
+      "classification": "DATA (bank 13 is CHR/secret data; no code region at $8F77)",
+      "cpu": "$8F77",
+      "note": "false positive for ORA $073B,X"
+    },
+    {
+      "bank": 15,
+      "bytes_hex": "2e3a07",
+      "classification": "DATA (inside T13 record 58 at $F7D1..$F7DA)",
+      "cpu": "$F7D3",
+      "note": "false positive for ROL $073A"
+    }
+  ],
+  "flags": [
+    {
+      "cpu": "$0738",
+      "lift_index": 5,
+      "room": "0x2D",
+      "world_x": 180,
+      "y_alt": 159,
+      "y_top": 63
+    },
+    {
+      "cpu": "$0739",
+      "lift_index": 6,
+      "room": "0x2E",
+      "world_x": 1076,
+      "y_alt": 159,
+      "y_top": 63
+    },
+    {
+      "cpu": "$073A",
+      "lift_index": 7,
+      "room": "0x2F",
+      "world_x": 1204,
+      "y_alt": 167,
+      "y_top": 95
+    },
+    {
+      "cpu": "$073B",
+      "lift_index": 8,
+      "room": "0x2F",
+      "world_x": 1812,
+      "y_alt": 167,
+      "y_top": 87
+    }
+  ],
+  "generic_handler3_records": [
+    {
+      "lift_entry": 3,
+      "record": 10,
+      "room": 11,
+      "special_flag_index": 3,
+      "targets_mine_flag_window": false,
+      "writes_flag": "$0736"
+    },
+    {
+      "lift_entry": 1,
+      "record": 11,
+      "room": 14,
+      "special_flag_index": 1,
+      "targets_mine_flag_window": false,
+      "writes_flag": "$0734"
+    },
+    {
+      "lift_entry": 2,
+      "record": 12,
+      "room": 45,
+      "special_flag_index": 2,
+      "targets_mine_flag_window": false,
+      "writes_flag": "$0735"
+    },
+    {
+      "lift_entry": 4,
+      "record": 34,
+      "room": 23,
+      "special_flag_index": 4,
+      "targets_mine_flag_window": false,
+      "writes_flag": "$0737"
+    },
+    {
+      "lift_entry": 0,
+      "record": 59,
+      "room": 15,
+      "special_flag_index": 0,
+      "targets_mine_flag_window": false,
+      "writes_flag": "$0733"
+    }
+  ],
+  "lift_state_machine": {
+    "drawing": "$9F25-$9FDF: car tiles C9/CC, CA/CD, CB/CE up to 6 sprites via $D7BF when screen_x high==0; ladder tile C8 chain via $D7BF from lift_y-40 down to y_top-40 step 8; direct OAM write at $15-2 stores y byte $22 (not cursor-affecting)",
+    "entry": "room script shim $9DDC",
+    "initialization": "if $03C7==0: set $03C7=y_top; if y_enable!=0 and (flag==0 or player_y>=$5A): set $03C7=y_alt. Mine lifts 5-8 have y_enable=0 so always start at y_top.",
+    "lookup": "scan table stride 6 from $9DA6 for room==$93; for room 0x2F re-select next entry when world_x_hi($9D) >= 6 (so $073A lift used at x<1536, $073B at x>=1536... check: world_x_hi>=6 means world_x>=1536; lift 7 at x=1204, lift 8 at x=1812)",
+    "routine": "$9DDC-$9FED (bank 0)",
+    "sfx": {
+      "arrival": 18,
+      "board": 14,
+      "dispatch_item_use": 12,
+      "evidence": "$9ED3/$9F19/$8BC6 + $F98D request routine"
+    },
+    "state_variables": {
+      "$03C7": "current lift y (shared across lifts; reset to 0 on every room change at $84C2-$84C6, causing re-init from table y_top/y_alt)",
+      "$03C8": "mode: $80 inactive/standby, $00 idle, $01 moving down, $FF moving up, $02 auto-descend, $FE auto-ascend (set from player y when flag set)",
+      "$03C9": "overlap flag (0/1) from F81A($20/$21=world_x, A=$03C7 lift y, half 9x26)",
+      "$0733+Y": "lift enabled flag (Y = table index; mine lifts Y=5..8 -> $0738-$073B)",
+      "$2B": "lift index Y",
+      "$30": "table byte offset (X register, 6*index)",
+      "$A3": "player screen_y",
+      "$A5": "player anim state (0x11 standing/use, 0x12 riding lift)",
+      "$B5": "player anim/priority value"
+    },
+    "table_fields": [
+      "room_id (0)",
+      "world_x_lo (1)",
+      "world_x_hi (2)",
+      "y_top (3)",
+      "y_alt (4)",
+      "y_enable (5)"
+    ],
+    "transitions": [
+      {
+        "action": "toggle standby/idle",
+        "from": "state 0/$80",
+        "guard": "overlap flag 0->1 when mode==$80 -> mode=0; overlap 1->0 when mode==0 -> mode=$80"
+      },
+      {
+        "action": "auto-move toward player level",
+        "from": "mode $80 & screen_x_high==0 & flag!=0",
+        "guard": "lift y==y_top and player_y > y_alt+0xCE -> mode=2; lift y!=y_top and player_y <= y_top+0x1E -> mode=$FE"
+      },
+      {
+        "action": "SFX 14 ($F98D A=0x0E); $B5=6; $D0C8($12) sets riding anim; mode=1 if lift_y==y_top else -1 ($FF) with $B5 decremented to 5",
+        "from": "mode 0 & flag!=0 & player anim $A5==$11 & overlap($03C9)!=0",
+        "guard": "board"
+      },
+      {
+        "action": "new_y = lift_y + mode; if new_y == y_top or new_y == y_alt: lift_y=new_y; mode=0; if overlap: SFX 18 ($F98D A=0x12); $B5=0; $D0C8(A=0) ends riding; else lift_y=new_y",
+        "from": "mode != 0/$80",
+        "guard": "every frame"
+      },
+      {
+        "action": "player screen_y $A3 = lift_y + 2 (coupling)",
+        "from": "player anim $A5==$12",
+        "guard": "every frame at $9FDF-$9FEB"
+      },
+      {
+        "action": "lift moves one pixel per frame while active (no sub-frame cadence; each frame the routine runs once)",
+        "from": "mode +1/-1",
+        "guard": "movement 1 px/frame"
+      }
+    ]
+  },
+  "lift_table": [
+    {
+      "flag_cpu": "$0733",
+      "index": 0,
+      "is_mine_lift": false,
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$9DA6",
+        "cpu_address_int": 40358,
+        "length": 6,
+        "prg_offset": 7590,
+        "prg_offset_hex": "0x01DA6",
+        "rom_file_offset": 7606,
+        "rom_file_offset_hex": "0x01DB6"
+      },
+      "room": 15,
+      "world_x": 1044,
+      "y_alt": 175,
+      "y_enable": 1,
+      "y_top": 55
+    },
+    {
+      "flag_cpu": "$0734",
+      "index": 1,
+      "is_mine_lift": false,
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$9DAC",
+        "cpu_address_int": 40364,
+        "length": 6,
+        "prg_offset": 7596,
+        "prg_offset_hex": "0x01DAC",
+        "rom_file_offset": 7612,
+        "rom_file_offset_hex": "0x01DBC"
+      },
+      "room": 12,
+      "world_x": 1580,
+      "y_alt": 183,
+      "y_enable": 1,
+      "y_top": 87
+    },
+    {
+      "flag_cpu": "$0735",
+      "index": 2,
+      "is_mine_lift": false,
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$9DB2",
+        "cpu_address_int": 40370,
+        "length": 6,
+        "prg_offset": 7602,
+        "prg_offset_hex": "0x01DB2",
+        "rom_file_offset": 7618,
+        "rom_file_offset_hex": "0x01DC2"
+      },
+      "room": 11,
+      "world_x": 180,
+      "y_alt": 183,
+      "y_enable": 1,
+      "y_top": 119
+    },
+    {
+      "flag_cpu": "$0736",
+      "index": 3,
+      "is_mine_lift": false,
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$9DB8",
+        "cpu_address_int": 40376,
+        "length": 6,
+        "prg_offset": 7608,
+        "prg_offset_hex": "0x01DB8",
+        "rom_file_offset": 7624,
+        "rom_file_offset_hex": "0x01DC8"
+      },
+      "room": 10,
+      "world_x": 748,
+      "y_alt": 183,
+      "y_enable": 1,
+      "y_top": 87
+    },
+    {
+      "flag_cpu": "$0737",
+      "index": 4,
+      "is_mine_lift": false,
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$9DBE",
+        "cpu_address_int": 40382,
+        "length": 6,
+        "prg_offset": 7614,
+        "prg_offset_hex": "0x01DBE",
+        "rom_file_offset": 7630,
+        "rom_file_offset_hex": "0x01DCE"
+      },
+      "room": 36,
+      "world_x": 235,
+      "y_alt": 159,
+      "y_enable": 1,
+      "y_top": 49
+    },
+    {
+      "flag_cpu": "$0738",
+      "index": 5,
+      "is_mine_lift": true,
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$9DC4",
+        "cpu_address_int": 40388,
+        "length": 6,
+        "prg_offset": 7620,
+        "prg_offset_hex": "0x01DC4",
+        "rom_file_offset": 7636,
+        "rom_file_offset_hex": "0x01DD4"
+      },
+      "room": 45,
+      "world_x": 180,
+      "y_alt": 159,
+      "y_enable": 0,
+      "y_top": 63
+    },
+    {
+      "flag_cpu": "$0739",
+      "index": 6,
+      "is_mine_lift": true,
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$9DCA",
+        "cpu_address_int": 40394,
+        "length": 6,
+        "prg_offset": 7626,
+        "prg_offset_hex": "0x01DCA",
+        "rom_file_offset": 7642,
+        "rom_file_offset_hex": "0x01DDA"
+      },
+      "room": 46,
+      "world_x": 1076,
+      "y_alt": 159,
+      "y_enable": 0,
+      "y_top": 63
+    },
+    {
+      "flag_cpu": "$073A",
+      "index": 7,
+      "is_mine_lift": true,
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$9DD0",
+        "cpu_address_int": 40400,
+        "length": 6,
+        "prg_offset": 7632,
+        "prg_offset_hex": "0x01DD0",
+        "rom_file_offset": 7648,
+        "rom_file_offset_hex": "0x01DE0"
+      },
+      "room": 47,
+      "world_x": 1204,
+      "y_alt": 167,
+      "y_enable": 0,
+      "y_top": 95
+    },
+    {
+      "flag_cpu": "$073B",
+      "index": 8,
+      "is_mine_lift": true,
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$9DD6",
+        "cpu_address_int": 40406,
+        "length": 6,
+        "prg_offset": 7638,
+        "prg_offset_hex": "0x01DD6",
+        "rom_file_offset": 7654,
+        "rom_file_offset_hex": "0x01DE6"
+      },
+      "room": 47,
+      "world_x": 1812,
+      "y_alt": 167,
+      "y_enable": 0,
+      "y_top": 87
+    }
+  ],
+  "lift_table_provenance": {
+    "bank": 0,
+    "cpu_address": "$9DA6",
+    "cpu_address_int": 40358,
+    "length": 54,
+    "prg_offset": 7590,
+    "prg_offset_hex": "0x01DA6",
+    "rom_file_offset": 7606,
+    "rom_file_offset_hex": "0x01DB6"
+  },
+  "module": {
+    "identity": "rom_inspector.phase13_analysis",
+    "version": "1.0.0"
+  },
+  "persistence": {
+    "death_reset": "UNKNOWN (not proven from static code; covers full-RAM clear only at new-game start; see D4 if feasible)",
+    "new_game": {
+      "behavior": "new-game start fills RAM $0000-$07FF with 0 (includes $0733-$073B)",
+      "evidence": "fixed $EE8C-$EEA0 loop STA ($1E),Y for pages $00..$07",
+      "range": "fixed $EE87-$EEA0"
+    },
+    "room_change": "CONFIRMED: $8444/$84C2-$84CC resets $03C7=0, $03C9=0, $03C8=$80 but does NOT touch $0733-$073B; flags persist across room changes"
+  },
+  "record12_anomaly": {
+    "conclusion": "CONFIRMED: record 12 does not control the four mine lifts ($0738-$073B); it controls lift entry 2 (room 0x0B). Used in room 0x2D it fails the room check. The English name is misleading; no speculative resolution needed.",
+    "handler": 3,
+    "handler_behavior": "$9FF0 computes lift table entry = special_flag_index 2 ($9DA6+12) = room 0x0B, world_x 180; requires current room==0x0B; sets flag $0733+2=$0735; score digit; F81A hitbox at lift current y $03C7",
+    "record": 12,
+    "room": "0x2D",
+    "screen_y": 120,
+    "special_flag_index": 2,
+    "text": "THE KEY FOR GRAND / dIZZY'S ELEVATOR",
+    "world_x": 726
+  },
+  "schema": "rom-inspector-phase13-elevator-state-model/1",
+  "source_rom": {
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "verification_checks": [
+    {
+      "actual_hex": "0f140437af010c2c0657b7010bb40077b7010aec0257b70124eb00319f012db4003f9f002e34043f9f002fb4045fa7002f140757a700",
+      "bank": 0,
+      "cpu": "$9DA6",
+      "expected_hex": "0f140437af010c2c0657b7010bb40077b7010aec0257b70124eb00319f012db4003f9f002e34043f9f002fb4045fa7002f140757a700",
+      "name": "lift_table_9DA6_9DDB",
+      "ok": true
+    },
+    {
+      "actual_hex": "a593c92dd029",
+      "bank": 0,
+      "cpu": "$BACC",
+      "expected_hex": "a593c92dd029",
+      "name": "handler31_room_check",
+      "ok": true
+    },
+    {
+      "actual_hex": "a9f98520a9038521a9a0a00aa218204cf8",
+      "bank": 0,
+      "cpu": "$BAD2",
+      "expected_hex": "a9f98520a9038521a9a0a00aa218204cf8",
+      "name": "handler31_hitbox_args",
+      "ok": true
+    },
+    {
+      "actual_hex": "a9018d38078d39078d3a078d3b07",
+      "bank": 0,
+      "cpu": "$BAE8",
+      "expected_hex": "a9018d38078d39078d3a078d3b07",
+      "name": "handler31_flag_writes",
+      "ok": true
+    },
+    {
+      "actual_hex": "a9008dc7038dc903a9808dc803",
+      "bank": 0,
+      "cpu": "$84C2",
+      "expected_hex": "a9008dc7038dc903a9808dc803",
+      "name": "room_change_reset_03C7_03C9",
+      "ok": true
+    },
+    {
+      "actual_hex": "a90e208df9",
+      "bank": 0,
+      "cpu": "$9ED3",
+      "expected_hex": "a90e208df9",
+      "name": "lift_sfx_board",
+      "ok": true
+    },
+    {
+      "actual_hex": "a912208df9",
+      "bank": 0,
+      "cpu": "$9F19",
+      "expected_hex": "a912208df9",
+      "name": "lift_sfx_arrive",
+      "ok": true
+    },
+    {
+      "actual_hex": "a90c208df9",
+      "bank": 0,
+      "cpu": "$8BC6",
+      "expected_hex": "a90c208df9",
+      "name": "dispatch_sfx12",
+      "ok": true
+    },
+    {
+      "actual_hex": "aaa9019d3307",
+      "bank": 0,
+      "cpu": "$A02D",
+      "expected_hex": "aaa9019d3307",
+      "name": "generic_handler3_flag_write",
+      "ok": true
+    },
+    {
+      "actual_hex": "ad3807f042",
+      "bank": 0,
+      "cpu": "$BAFC",
+      "expected_hex": "ad3807f042",
+      "name": "control_machine_read_0738",
+      "ok": true
+    }
+  ],
+  "wrench": {
+    "handler_cpu": "$BACC",
+    "item_text": "A SOLID METAL / WRENCH",
+    "item_use_handler_index": 31,
+    "jump_table": "$8C3D[31]",
+    "room": "0x11",
+    "screen_y": 120,
+    "source": "fixed $F599 + 2*10 = $F5AD; jump table bank 0 $8C3D",
+    "t13_record": 2,
+    "world_x": 1382
+  }
+}

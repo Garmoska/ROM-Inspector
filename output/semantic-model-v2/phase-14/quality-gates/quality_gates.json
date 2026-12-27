@@ -1,0 +1,146 @@
+{
+  "gate_count": 27,
+  "gates": {
+    "QG-01": {
+      "evidence": "8572 entries; manifest sha256 04ddd9aba3920f13173ea995d99c4029620a4e0fe886084caad4e42b2f5e4cbd",
+      "explanation": "Phase 14 starting-state manifest present and every entry re-hashed against the working tree.",
+      "status": "PASS"
+    },
+    "QG-02": {
+      "evidence": "changed=['docs/game-ir/game-ir.schema.json', 'src/game_ir/loader/__init__.py', 'src/game_ir/runtime/engine.py', 'src/game_ir/schema/game-ir.schema.json']; resources_restored=True",
+      "explanation": "Only the four approved shared files differ from the starting state; resources.py is byte-identical to its starting hash.",
+      "status": "PASS"
+    },
+    "QG-03": {
+      "evidence": "pytest: 469 passed, 6 failed; unexpected=[]",
+      "explanation": "Historical test failures are exactly the known schema-$id / Phase 13A-hash / obsolete-whitelist set; no regressions.",
+      "status": "PASS"
+    },
+    "QG-04": {
+      "evidence": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "explanation": "ROM SHA-256 unchanged.",
+      "status": "PASS"
+    },
+    "QG-05": {
+      "evidence": "evidence/b43f_branch_ledger.json; reports/B43F_OAM_RNG_ANALYSIS.md",
+      "explanation": "$B43F branch ledger complete and bounded in IR tables/procedures (21 nodes / 30 stages / 14 checks); active branches are STATIC_ONLY pending D4 natural capture.",
+      "status": "PASS"
+    },
+    "QG-06": {
+      "evidence": "resources.metasprite_descriptors; graphics/metasprites",
+      "explanation": "$D63F metasprite descriptor inventory round-tripped into IR resource (121 descriptors / 431 sub-descriptors / 1047 sprites) with exact cursor/clipping law.",
+      "status": "PASS"
+    },
+    "QG-07": {
+      "evidence": "variables scratch.0517..052E; D1 differential",
+      "explanation": "Shared scratch $0517-$052E modelled as 24 canonical room-scope variables, cleared at room entry ($8782); D1 $B252 cross-check matches mandatory state.",
+      "status": "PASS"
+    },
+    "QG-08": {
+      "evidence": "ir_version=0.13.0; schema_valid=True",
+      "explanation": "Final v0.13.0 Game IR is schema-valid and semantic-reference-valid with extensions.phase14 gate.",
+      "status": "PASS"
+    },
+    "QG-09": {
+      "evidence": "sha256=59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf",
+      "explanation": "Both schema copies are byte-identical.",
+      "status": "PASS"
+    },
+    "QG-10": {
+      "evidence": "physics/collision.json; differential results",
+      "explanation": "Collision tables/aux masks integrated for target rooms; mandatory differential fields match in D1/D2/D3.",
+      "status": "PASS"
+    },
+    "QG-11": {
+      "evidence": "scripts/procedures.json; differential results",
+      "explanation": "Dynamic tile updates/PPU queue separated from collision aux masks; mandatory state matches.",
+      "status": "PASS"
+    },
+    "QG-12": {
+      "evidence": "objects/t02_state.json; differential results",
+      "explanation": "Canonical T02 state cells (18) and handler variants integrated; all mapped T02 state bytes match in D1/D2/D3.",
+      "status": "PASS"
+    },
+    "QG-13": {
+      "evidence": "scripts/procedures.json; world/room_scripts.json",
+      "explanation": "Room script streams/global handlers integrated incl. bridge, cart, dynamite, control-machine, $B9FA scratch particles, $B252/$B129 bonus groups and $B43F lair.",
+      "status": "PASS"
+    },
+    "QG-14": {
+      "evidence": "loading_frame_checks and classified_events in verification/differential_d*.json",
+      "explanation": "OAM/RNG execution order, cursor-coupled RNG branches and frame-counter ownership are reproduced and mandatory state matches; however OAM cursor ($15, presentation-only) still differs on blocking-load/exit-resume frames, on frames inside the capture's $0590 cooldown window (unmodeled $CFC6 write), and on D1/D3 frame 3775. All are classified presentation/timing differences; no RNG or gameplay field mismatches.",
+      "status": "PARTIAL"
+    },
+    "QG-15": {
+      "evidence": "differential results; D1 checkpoints",
+      "explanation": "Bonus meter ($F328/$F374), dialog/retry gates and $AA mode axis reproduced; D1/D2/D3 mandatory fields match.",
+      "status": "PASS"
+    },
+    "QG-16": {
+      "evidence": "D3 differential; physics/movement.json; U44",
+      "explanation": "Mine elevator state machine (vertical_lift_object $9DDC-$9FED, lift table $9DA6 entries 5-8) reproduced; rooms 0x2D/0x2E lifts are runtime-verified in D3 (ride coverage 6720-7030), room 0x2F lift is statically modelled only (no 0x2F capture, U44); item handler 3/31 etc.; D3 mandatory state matches.",
+      "status": "PASS"
+    },
+    "QG-17": {
+      "evidence": "items/*.json; differential results; U21/U51",
+      "explanation": "Record->handler item-use dispatch table (32 descriptors: 30 decoded, 2 stub; 8 out-of-table indices 32-39 unused) and the inventory queue/display slots are reproduced; D1/D2/D3 item-use and D3 lift mandatory fields match (handlers 1, 4 and 31 dispatched in D1-D3; other handlers static-only, U21/U51).",
+      "status": "PASS"
+    },
+    "QG-18": {
+      "evidence": "reset_profiles; metadata/completeness.json; U31/U42/U48",
+      "explanation": "Five reset profiles (cold, soft, death_respawn, game_over_new_game, room_change) are encoded and schema-validated; room_change is runtime-verified in D3. death_respawn_tick and $8162 respawn are implemented from static decode and game over emits game.over only (game-over -> title/new-game reset not wired), but no capture exercises death, game over or reset; death/game-over/soft/cold profiles remain runtime_verified=false (U31, U42, U48).",
+      "status": "PARTIAL"
+    },
+    "QG-19": {
+      "evidence": "verification/differential_d1.json",
+      "explanation": "D1 differential: 757 mapped variables over 3501 ticks; mandatory mismatches=0; 140 classified timing/presentation events.",
+      "status": "PASS"
+    },
+    "QG-20": {
+      "evidence": "verification/differential_d2.json",
+      "explanation": "D2 differential: 757 mapped variables over 3960 ticks; mandatory mismatches=0; 140 classified timing/presentation events.",
+      "status": "PASS"
+    },
+    "QG-21": {
+      "evidence": "verification/differential_d3.json",
+      "explanation": "D3 differential: 757 mapped variables over 6400 ticks; mandatory mismatches=0; 1287 classified timing/presentation events.",
+      "status": "PASS"
+    },
+    "QG-22": {
+      "evidence": "unresolved registry U45/U46/U47/U49/U62; reports/B43F_OAM_RNG_ANALYSIS.md",
+      "explanation": "OAM/RNG branches validated on D1 (cursor/RNG couplings) and D3 (skip branch); no D4 natural-input capture was made, so $B43F active animation branches (U45/U62), $B129 active path (U47), on-screen $D63F usage (U49) and the $B9FA active path (U46) remain STATIC_ONLY.",
+      "status": "PARTIAL"
+    },
+    "QG-23": {
+      "evidence": "verification/determinism_report.json",
+      "explanation": "Three isolated subprocess runs per scenario are byte-identical; runtime check confirms rom_inspector is never imported.",
+      "status": "PASS"
+    },
+    "QG-24": {
+      "evidence": "verification/compatibility_report.json",
+      "explanation": "v0.8.0\u2013v0.12.0 documents load, validate and execute in the v0.13 runtime; v0.13 document validates under the 0.13 schema.",
+      "status": "PASS"
+    },
+    "QG-25": {
+      "evidence": "469 passed, 6 failed",
+      "explanation": "Full pytest suite: all historical failures classified and explained; no unexpected failures.",
+      "status": "PASS"
+    },
+    "QG-26": {
+      "evidence": "verification/preservation_report.json",
+      "explanation": "Protected artifacts preserved (ROM, accepted v0.12 IR, Phase 13A baseline, Phase 13 static evidence, starting-state files); no Git repository created; additive package/tests/tools only.",
+      "status": "PASS"
+    },
+    "QG-27": {
+      "evidence": "artifact_manifest.json",
+      "explanation": "Complete SHA-256 artifact manifest generated covering Phase 14 outputs, shared-file changes, tools and tests.",
+      "status": "PASS"
+    }
+  },
+  "note": "Statuses reflect verified evidence only: PASS requires executed evidence; PARTIAL marks represented/static-only or unresolved coverage; no unverified gate is marked PASS.",
+  "schema": "rom-inspector-phase14-quality-gates/1",
+  "tally": {
+    "PARTIAL": 3,
+    "PASS": 24
+  }
+}

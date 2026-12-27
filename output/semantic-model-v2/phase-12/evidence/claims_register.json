@@ -1,0 +1,268 @@
+{
+  "items": [
+    {
+      "addresses_bank_context": [
+        "bank1:$A821 header",
+        "bank2:$8B95 map",
+        "bank5:$86A5 descriptors",
+        "bank1:$BA18 aux",
+        "bank1:$B9EE palette",
+        "bank1:$A8A4 stream"
+      ],
+      "claim_id": "CL-P12-001",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Room 0x0F is naturally reachable from Room 0x0E bottom exit $C766 and its header/map/collision/T02/T13/script stream/CHR/bg/palette are decoded from bank-qualified ROM provenance.",
+      "runtime_observation": "Scenario B entry frame 1843/load 1844-1857; Scenario A entry frame 3689/load 3690-3703; entry world_x 1107\u21921235 / 1837\u21921965.",
+      "supporting_evidence": [
+        "EV-P12-004",
+        "EV-P12-005",
+        "EV-P12-006",
+        "EV-P12-008"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank0:$9DDC-$9FED",
+        "bank0:$8BC0-$8C3C",
+        "bank0:$9FF0-$A03A",
+        "bank0:$82C1-$82E4"
+      ],
+      "claim_id": "CL-P12-002",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Room 0x0F left-basin route naturally picks up hidden secret 48 and T13 record 59, shifts the inventory queue, uses item record 59 at the lift, rides the $9DDC vertical lift (SFX 14/3/18), reaches the top exit and returns to Room 0x0E.",
+      "runtime_observation": "Scenario B: pickup tick1277, item use tick1597 score 32\u219242 flag $0733=1, activation tick1598 mode 255, arrival tick1717 pos_y55 mode0, return commit tick1857; reference identical events/audio.",
+      "supporting_evidence": [
+        "EV-P12-002",
+        "EV-P12-009",
+        "EV-P12-025"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank0:$8BC0-$8C2C",
+        "bank0:$8C3D jump table",
+        "bank0:$9FF0-$A03A",
+        "bank0:$8C30-$8C3C"
+      ],
+      "claim_id": "CL-P12-003",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Item-use dispatch $8BC0 selects handler via record byte6 through jump table $8C3D; record 59 byte6=3 maps to room-table handler $9FF0 which sets script.special_flag_00 ($0733) and adds +10 score.",
+      "runtime_observation": "Reference 8BC0 hook fires tick1597, 9FF0 tick1597; state $0733 0\u21921, score 42, timer/f2 matched.",
+      "supporting_evidence": [
+        "EV-P12-002",
+        "EV-P12-011"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank0:$8312-$8335",
+        "bank0:$8338-$8378",
+        "fixed:$D02C-$D0C8"
+      ],
+      "claim_id": "CL-P12-004",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [
+        "early hand-plan assumption of auto-slide on states 21/22 was disproved by the natural reference capture"
+      ],
+      "description": "Room 0x0F right-basin entry produces a long fall: fall.counter $03CC increments in $831E-$832A with air_frames $AD saturated at 63; landing requests state 21 and fixed $D02C stun for ~50 frames (b5=8 then 0), then normal walking climbs to top exit $C769 -> Room 0x0E.",
+      "runtime_observation": "Scenario A frames 3725-3775 state21/22 stationary wx2011, resume state2 frame 3776; top exit commit frame 3857 wx2148.",
+      "supporting_evidence": [
+        "EV-P12-001",
+        "EV-P12-017"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "fixed:$C76C-$C771",
+        "fixed:$C713-$C73B"
+      ],
+      "claim_id": "CL-P12-005",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Room 0x0F bottom exit records $C76C (threshold 500 \u2192 room 19 / 0x13) and $C76F (\u2192 room 17 / 0x11) are naturally reachable.",
+      "runtime_observation": "Left probe commit frame 2421 wx121 C500 2422 888D 2434 room19 wrapper; right probe commit frame 4126 wx2591 C500 4127 888D 4139 room17 wrapper.",
+      "supporting_evidence": [
+        "EV-P12-020",
+        "EV-P12-021"
+      ],
+      "verification_status": "VERIFIED_TARGET_UNMODELED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank1:$9991-$9A70",
+        "bank1:$9924-$99xx",
+        "bank1:$8D4B",
+        "bank1:$9AB4"
+      ],
+      "claim_id": "CL-P12-006",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "T02 handler 8 ($9991 per-frame, init $9924) implements the Room 0x0F bouncing object entry 70 param 1 using table $8D4B (stride 7), vector table $9AB4, state $04EF-$04F3, D8D8 2-sprite draw, F84C overlap +2 meter.",
+      "runtime_observation": "Scenario B state ticks 1858-2794: counter/position/RNG/draw cursor match reference; overlap meter additions observed during left-basin descent and matched.",
+      "supporting_evidence": [
+        "EV-P12-002",
+        "EV-P12-016"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "fixed:$DD59/$DE1C/$DEBF/$DEA2/$DF48",
+        "bank1:$A837 room15 inline CHR list"
+      ],
+      "claim_id": "CL-P12-007",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "ROM-only CHR-RAM temporal reconstruction (ChrRamTimeline over loader op timeline) reproduces Room 0x0F and Room 0x0D CHR bytes.",
+      "runtime_observation": "chr.room15 SHA matches Scenario B reference frames 1857-2700 exactly; Scenario A differs only 39 bytes in tiles 227-230 carryover (classified); chr.room13 matches Phase 11 and Scenario A Room 0x0D checkpoints.",
+      "supporting_evidence": [
+        "EV-P12-005",
+        "EV-P12-006",
+        "EV-P12-001",
+        "EV-P12-002"
+      ],
+      "verification_status": "VERIFIED_WITH_CLASSIFIED_CARRYOVER"
+    },
+    {
+      "addresses_bank_context": [
+        "bank1:$B9EE",
+        "bank1:$BDD6",
+        "fixed:$C1D2",
+        "fixed:$D7DD/$D7BF/$D8D8/$D931"
+      ],
+      "claim_id": "CL-P12-008",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Room 0x0D rendering (background/attributes/HUD/palette/CHR, sprite palette override) and semantic OAM sources match the natural reference at checkpoints; Room 0x0F background/HUD/palette match except one classified left-edge VRAM column timing at frame 1900.",
+      "runtime_observation": "Scenario A 17/18 background exact (1570 door overlay classified), 16/18 HUD rows1-3 exact, 13/18 palette exact (5 room0 unused palette checkpoints classified); Scenario B 12/13 background exact, 13/13 palette exact.",
+      "supporting_evidence": [
+        "EV-P12-001",
+        "EV-P12-002",
+        "EV-P12-010"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "bank8:$93A2-$9961",
+        "fixed:$F98D",
+        "fixed:$F9AE"
+      ],
+      "claim_id": "CL-P12-009",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Bank-8 APU driver model remains exact for both Phase 12 scenarios including new SFX 14/18/3/20 and the room15->room0E load audio pause: sound events, driver state and per-frame APU register writes match the reference.",
+      "runtime_observation": "Scenario A 28,764 writes / 512,961 state checks / 0 mismatches; Scenario B 16,245 writes / 309,048 checks / 0 mismatches; sound events exact (A 60, B 132).",
+      "supporting_evidence": [
+        "EV-P12-001",
+        "EV-P12-002",
+        "EV-P12-013"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "fixed:$D427-$D432 NMI entry"
+      ],
+      "claim_id": "CL-P12-010",
+      "classification": "INFERRED",
+      "contradictory_evidence": [],
+      "description": "Exit-resume NMI suppression is state-dependent on the exit record and commit world_x. Bounds: room13 bottom exit threshold in (526,1326] modelled 1024; room15 top exit threshold in (1253,2147] modelled 2048. No cycle-exact mechanism was established.",
+      "runtime_observation": "Zero APU/NMI at resume frames 2108 (wx526), 2771 (wx1253); NMI present at resume frames 1993 (wx324 top exit), 2293 (wx868), 2536 (wx1326), 1858, 3704, 3872 (wx2020), 2435, 4140.",
+      "supporting_evidence": [
+        "EV-P12-025",
+        "EV-P12-020",
+        "EV-P12-021"
+      ],
+      "verification_status": "VERIFIED_AGAINST_OBSERVED_CASES"
+    },
+    {
+      "addresses_bank_context": [
+        "bank0:$8C3D jump table"
+      ],
+      "claim_id": "CL-P12-011",
+      "classification": "UNRESOLVED",
+      "contradictory_evidence": [],
+      "description": "The other item-use jump-table entries of $8C3D are statically recorded but not reconstructed; only record 59 handler $9FF0 and Room 0 record 9 scripted rule are dynamically modeled.",
+      "runtime_observation": "Only records 9 (tick576) and 59 (tick1597) used by natural inputs.",
+      "supporting_evidence": [
+        "EV-P12-011"
+      ],
+      "verification_status": "PARTIAL_STATIC"
+    },
+    {
+      "addresses_bank_context": [
+        "bank0:$A5E1",
+        "fixed:$C75D",
+        "bank1:$8AB3",
+        "bank0:$05CD T13 compact table"
+      ],
+      "claim_id": "CL-P12-012",
+      "classification": "STATICALLY_DEFINED",
+      "contradictory_evidence": [],
+      "description": "Branch investigations: Room 0x0D A5E1 records 6/14 and top exit $C75D remain static/unreached; Room 0x0E T02 entries 55/56/57 are naturally dispatched with state verified each tick but no meter overlap trigger observed; T13 records 26/52 (room14) and 18/51 (room13) are not picked up in explored natural routes while persistent bytes match reference every tick.",
+      "runtime_observation": "No F883/A59B events for records 6/14/top exit in any capture; T02 entries 55-57 states matched; T13 bytes for 26/52/18/51 unchanged.",
+      "supporting_evidence": [
+        "EV-P12-004",
+        "EV-P12-001"
+      ],
+      "verification_status": "VERIFIED_NO_EVENT"
+    },
+    {
+      "addresses_bank_context": [
+        "bank3:$B8ED-$BA2F",
+        "bank14:$BF1A-$BF46"
+      ],
+      "claim_id": "CL-P12-013",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Hidden-secret popup font drawing (bank-3 $B8ED-$BA2F) and several secondary draw routines are presentation-only and not modeled in OAM cursor accounting; their state-level side effect is limited to bank-14 $BEE1 ambient RNG consumption in Room 0x0F world_x_hi>=8 (Scenario A frames 3997-4045).",
+      "runtime_observation": "probe_popup: 27 popup sprites/frame for value 249, cursor saturation at $FC; Scenario A 739 presentation cursor diffs classified, 227 popup-derived RNG/T02/b5 state diffs classified; mandatory gameplay state 0 mismatches.",
+      "supporting_evidence": [
+        "EV-P12-015",
+        "EV-P12-023",
+        "EV-P12-001"
+      ],
+      "verification_status": "CLASSIFIED_PRESENTATION_DIFFERENCE"
+    },
+    {
+      "addresses_bank_context": [
+        "fixed:$C763-$C771"
+      ],
+      "claim_id": "CL-P12-014",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "World graph extended with Room 0x0F edges: 0x0E bottom\u21920x0F (modeled), 0x0F top\u21920x0E (modeled), 0x0F bottom\u21920x13 and \u21920x11 (observed natural, targets unmodeled), static Room 0x0D branches retained; evidence vocabulary applied.",
+      "runtime_observation": "See world_graph.json summary.",
+      "supporting_evidence": [
+        "EV-P12-004",
+        "EV-P12-020",
+        "EV-P12-021"
+      ],
+      "verification_status": "VERIFIED"
+    },
+    {
+      "addresses_bank_context": [
+        "n/a"
+      ],
+      "claim_id": "CL-P12-015",
+      "classification": "CONFIRMED",
+      "contradictory_evidence": [],
+      "description": "Phase 8-11 protected artifacts and historical shared Test updated only where documented; baseline files (4,712) verified, 3,686 protected artifacts unchanged.",
+      "runtime_observation": "preservation_report.json PASS.",
+      "supporting_evidence": [
+        "EV-P12-024",
+        "EV-P12-028"
+      ],
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "schema": "rom-inspector-phase12-claims-register/1"
+}

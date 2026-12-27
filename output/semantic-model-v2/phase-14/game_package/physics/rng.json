@@ -1,0 +1,41 @@
+{
+ "algorithm": "3-byte LFSR at $0A-$0C, routine $FC9E; result = $0B ^ $0C (A register)",
+ "engine_reference": "game_ir.runtime.engine.Engine._rng_step / instruction rng_step",
+ "evidence": [
+  "fixed:$FC9E-$FCD5"
+ ],
+ "schema": "phase14-package-rng/1",
+ "state_vars": [
+  {
+   "description": "LFSR state byte 0 ($0A) of the original $FC9E 3-byte random generator; initial value is the documented frame-899 state.",
+   "evidence": [
+    "fixed:$FC9E-$FCB5",
+    "validation:frame 899 RAM $0A-$0C = 8D AA B0"
+   ],
+   "id": "rng.a",
+   "init": 141,
+   "ram_address": "$000A",
+   "type": "u8"
+  },
+  {
+   "description": "LFSR state byte 1 ($0B) of $FC9E; also returned as part of the result ($0B ^ $0C).",
+   "evidence": [
+    "fixed:$FC9E-$FCB5"
+   ],
+   "id": "rng.b",
+   "init": 170,
+   "ram_address": "$000B",
+   "type": "u8"
+  },
+  {
+   "description": "LFSR state byte 2 ($0C) of $FC9E.",
+   "evidence": [
+    "fixed:$FC9E-$FCB5"
+   ],
+   "id": "rng.c",
+   "init": 176,
+   "ram_address": "$000C",
+   "type": "u8"
+  }
+ ]
+}

@@ -1,0 +1,882 @@
+{
+ "procedures": [
+  "ambient_b8c5_tick",
+  "ambient_decor_tick",
+  "animation_step",
+  "apply_vertical",
+  "fine_scroll_correction",
+  "hidden_secrets",
+  "horizontal_move",
+  "inventory_and_use",
+  "land",
+  "landing_stun_tick",
+  "meter_tick",
+  "nmi_tick",
+  "player_update",
+  "request_animation_state",
+  "rng_step",
+  "room_scripts",
+  "scene_load_step",
+  "scroll_follow",
+  "set_animation_state",
+  "start_scene_transition",
+  "sync_screen",
+  "t02_dispatch",
+  "world_objects"
+ ],
+ "schema": "phase14-package-script-index/1",
+ "tables": [
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$86F5-$8725"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.move_speed",
+   "length": 49,
+   "path": "scripts/tables/table_move_speed.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$919E-$9220",
+    "bank1:$8AB3-$8B96",
+    "phase7:t02_script_table"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler0_oscillating",
+   "length": 228,
+   "path": "scripts/tables/table_t02_handler0_oscillating.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9365-$93C9",
+    "bank1:$8BA0-$8C17",
+    "phase7:t02_script_table"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler2_toggle",
+   "length": 120,
+   "path": "scripts/tables/table_t02_handler2_toggle.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$93CA-$942E",
+    "bank1:$8C18-$8C3B",
+    "phase7:t02_script_table"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler3_toggle",
+   "length": 36,
+   "path": "scripts/tables/table_t02_handler3_toggle.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$8456-$845C",
+    "bank0:$84D7-$84E6",
+    "fixed:$D4F6-$D508"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.song_request_by_room",
+   "length": 50,
+   "path": "scripts/tables/table_song_request_by_room.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "fixed:$F8E6-$F908",
+    "bank1:$9167-$918F"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room_visit_group",
+   "length": 256,
+   "path": "scripts/tables/table_room_visit_group.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "fixed:$F918-$F91F",
+    "fixed:$F8E6-$F908"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room_visit_bit_masks",
+   "length": 8,
+   "path": "scripts/tables/table_room_visit_bit_masks.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$B8C5-$B8F9",
+    "bank0:$B7EA-$B84F"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b8c5_effects",
+   "length": 102,
+   "path": "scripts/tables/table_b8c5_effects.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$B948-$B975",
+    "bank0:$B84F-$B86E"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b8c5_moves",
+   "length": 32,
+   "path": "scripts/tables/table_b8c5_moves.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$997A-$998F",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_arp_pointers",
+   "length": 22,
+   "path": "scripts/tables/table_audio_arp_pointers.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9990-$9C31",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_arp_sequences",
+   "length": 674,
+   "path": "scripts/tables/table_audio_arp_sequences.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$ADB1-$AE60",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_music_instruments",
+   "length": 176,
+   "path": "scripts/tables/table_audio_music_instruments.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9A48-$9AD1",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_pattern_ptr_hi",
+   "length": 138,
+   "path": "scripts/tables/table_audio_pattern_ptr_hi.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$99BE-$9A47",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_pattern_ptr_lo",
+   "length": 138,
+   "path": "scripts/tables/table_audio_pattern_ptr_lo.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:pattern grammar exact tiling $9CF8-$ADB0",
+    "bank8:$9CF8-$ADB0",
+    "phase11:audio capture differential"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_pattern_region",
+   "length": 4281,
+   "path": "scripts/tables/table_audio_pattern_region.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9BC6-$9C25",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_period_high",
+   "length": 96,
+   "path": "scripts/tables/table_audio_period_high.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B66-$9BC5",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_period_low",
+   "length": 96,
+   "path": "scripts/tables/table_audio_period_low.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:SFX trigger API / fixed tables",
+    "fixed:$F9C3-$F9D5",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_channel_by_song",
+   "length": 19,
+   "path": "scripts/tables/table_audio_sfx_channel_by_song.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:SFX trigger API / fixed tables",
+    "fixed:$F9AE-$F9C2",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_channel_fixed",
+   "length": 21,
+   "path": "scripts/tables/table_audio_sfx_channel_fixed.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:SFX trigger API / fixed tables",
+    "fixed:$FF00-$FF29",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_fixed_table",
+   "length": 42,
+   "path": "scripts/tables/table_audio_sfx_fixed_table.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9C32-$9CD9",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_instruments",
+   "length": 168,
+   "path": "scripts/tables/table_audio_sfx_instruments.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank8:$9962-$9979",
+    "phase4:SFX request reader (no caller found)"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_request_map",
+   "length": 10,
+   "path": "scripts/tables/table_audio_sfx_request_map.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9AE6-$9AF9",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch0_hi",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch0_hi.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9AD2-$9AE5",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch0_lo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch0_lo.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B0E-$9B21",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch1_hi",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch1_hi.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9AFA-$9B0D",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch1_lo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch1_lo.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B36-$9B49",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch2_hi",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch2_hi.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B22-$9B35",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch2_lo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch2_lo.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B5E-$9B71",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch3_hi",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch3_hi.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B4A-$9B5D",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch3_lo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch3_lo.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9CE4-$9CF7",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_tempo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_tempo.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9FDC-$9FED",
+    "fixed:$F482-$F4B7 dispatcher",
+    "phase11:entry dispatch",
+    "bank1:$BDE3"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room0",
+   "length": 18,
+   "path": "scripts/tables/table_aux_script_stream_room0.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$A790-$A7B0",
+    "fixed:$F482-$F4B7 dispatcher",
+    "phase11:entry dispatch",
+    "bank1:$F4E1"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room0e",
+   "length": 33,
+   "path": "scripts/tables/table_aux_script_stream_room0e.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$A75B-$A779",
+    "fixed:$F482-$F4B7 dispatcher",
+    "phase11:entry dispatch",
+    "bank1:$F4E1"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room13",
+   "length": 31,
+   "path": "scripts/tables/table_aux_script_stream_room13.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank13:$B31F-$B3CC",
+    "fixed:$EF88-$EF9C main-loop call via bank select $C017=13",
+    "fixed:$C200/$F918 group/mask tables",
+    "bank13:$B3CC-$B49E  211-byte room-id list scanned by bank13 $B31F; 210 secret entries indexed by table position, $FF terminator"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_rooms",
+   "length": 211,
+   "path": "scripts/tables/table_secret_rooms.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank13:$B31F-$B3CC",
+    "fixed:$EF88-$EF9C main-loop call via bank select $C017=13",
+    "fixed:$C200/$F918 group/mask tables",
+    "bank13:$B572-$B644  211-byte world X high-byte table for hidden secrets (bank13 $B31F)"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_x_hi",
+   "length": 211,
+   "path": "scripts/tables/table_secret_x_hi.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank13:$B31F-$B3CC",
+    "fixed:$EF88-$EF9C main-loop call via bank select $C017=13",
+    "fixed:$C200/$F918 group/mask tables",
+    "bank13:$B49F-$B571  211-byte world X low-byte table for hidden secrets (bank13 $B31F)"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_x_lo",
+   "length": 211,
+   "path": "scripts/tables/table_secret_x_lo.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank13:$B31F-$B3CC",
+    "fixed:$EF88-$EF9C main-loop call via bank select $C017=13",
+    "fixed:$C200/$F918 group/mask tables",
+    "bank13:$B645-$B717  211-byte screen Y table for hidden secrets (bank13 $B31F)"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_y",
+   "length": 211,
+   "path": "scripts/tables/table_secret_y.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$969A-$9734 init",
+    "bank1:$9734-$985F per-frame",
+    "bank1:$8E94-$8F13"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler6_meters",
+   "length": 128,
+   "path": "scripts/tables/table_t02_handler6_meters.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9924-$9AAB",
+    "bank1:$8D4B-$8DBB",
+    "fixed:$C200[70]=8",
+    "phase12:Room 0x0F T02 entry 70"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler8_bouncing",
+   "length": 112,
+   "path": "scripts/tables/table_t02_handler8_bouncing.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9AB4-$9ACB",
+    "bank1:$9991-$9AAB"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler8_vectors",
+   "length": 24,
+   "path": "scripts/tables/table_t02_handler8_vectors.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$9DA6-$9DDB",
+    "bank0:$9DDC-$9FED"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.script_lift_rooms",
+   "length": 54,
+   "path": "scripts/tables/table_script_lift_rooms.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$A8A4-$A8C1",
+    "fixed:$F482-$F4B7",
+    "bank0:$8966",
+    "bank0:$87E4"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room15",
+   "length": 30,
+   "path": "scripts/tables/table_aux_script_stream_room15.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$BA4B-$BAC9",
+    "bank0:$B86E-$B87D"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b8c5_cooldown_y_offsets",
+   "length": 16,
+   "path": "scripts/tables/table_b8c5_cooldown_y_offsets.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank13:$B360-$B36B",
+    "bank13:$B31F-$B32E",
+    "fixed:$FCB6-$FCBC"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_tile_sequence",
+   "length": 7,
+   "path": "scripts/tables/table_secret_tile_sequence.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$A949-$A958",
+    "fixed:$F482-$F4B7",
+    "handler:$95DA",
+    "handler:$87A5",
+    "handler:$B9FA",
+    "handler:$A30D"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room11",
+   "length": 16,
+   "path": "scripts/tables/table_aux_script_stream_room11.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$B62D-$B663",
+    "fixed:$F482-$F4B7",
+    "handler:$BAFC",
+    "handler:$8966",
+    "handler:$B8D3",
+    "handler:$87E4"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room2d",
+   "length": 55,
+   "path": "scripts/tables/table_aux_script_stream_room2d.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$B6C1-$B704",
+    "fixed:$F482-$F4B7",
+    "handler:$99A2",
+    "handler:$8966",
+    "handler:$B8D3",
+    "handler:$87E4"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room2e",
+   "length": 68,
+   "path": "scripts/tables/table_aux_script_stream_room2e.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$B793-$B7B5",
+    "fixed:$F482-$F4B7",
+    "handler:$B129",
+    "handler:$8966",
+    "handler:$B8D3",
+    "handler:$87E4"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room2f",
+   "length": 35,
+   "path": "scripts/tables/table_aux_script_stream_room2f.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9C51-$9D59",
+    "bank1:$8F94-$9073",
+    "phase13:T02 handler 10"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler10_moving",
+   "length": 224,
+   "path": "scripts/tables/table_t02_handler10_moving.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9F13-$9F89",
+    "bank1:$9074-$908E",
+    "phase13:T02 handler 12"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler12_visited_bonus",
+   "length": 27,
+   "path": "scripts/tables/table_t02_handler12_visited_bonus.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$95D5-$9697",
+    "bank1:$8C8D-$8D22",
+    "phase13:T02 handler 5"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler5_oscillating",
+   "length": 150,
+   "path": "scripts/tables/table_t02_handler5_oscillating.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9924-$9AAB",
+    "bank1:$8D4B-$8E00",
+    "phase13:Room 0x2E T02 entry 314 param 25"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler8_bouncing_26",
+   "length": 182,
+   "path": "scripts/tables/table_t02_handler8_bouncing_26.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9C2B-$9C42",
+    "bank1:$9ADA-$9C22"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler9_vectors",
+   "length": 24,
+   "path": "scripts/tables/table_t02_handler9_vectors.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9ADA-$9C22",
+    "bank1:$8E01-$8E93",
+    "phase13:T02 handler 9"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler9_wander",
+   "length": 147,
+   "path": "scripts/tables/table_t02_handler9_wander.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9167-$918F",
+    "fixed:$C200-$C2FF",
+    "phase13:T02 visited-bit wrap analysis"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_visited_flag_groups",
+   "length": 256,
+   "path": "scripts/tables/table_t02_visited_flag_groups.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank1:$9167-$918F",
+    "fixed:$F918-$F91F",
+    "phase13:T02 visited-bit analysis"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_visited_flag_masks",
+   "length": 8,
+   "path": "scripts/tables/table_t02_visited_flag_masks.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "fixed:$F599-$F81E",
+    "bank0:$8BC0-$8C2C byte6 handler index",
+    "bank0:$882D-$888A new-game compact copy"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t13_records",
+   "length": 640,
+   "path": "scripts/tables/table_t13_records.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$8C80-$8CF1 item handler 1",
+    "bank0:$A54D-$A5D3 scripted transition scan"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t13_door_transitions",
+   "length": 403,
+   "path": "scripts/tables/table_t13_door_transitions.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$B344-$B39D",
+    "bank0:$B39E-$B3D9 pointer table (palindromic 1..15/16..30)",
+    "evidence:phase14/evidence/b43f_branch_ledger.json#tables"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b43f_nest_descriptors",
+   "length": 90,
+   "path": "scripts/tables/table_b43f_nest_descriptors.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$B3DA-$B3E1",
+    "evidence:phase14/evidence/b43f_branch_ledger.json#tables"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b43f_stage_masks",
+   "length": 8,
+   "path": "scripts/tables/table_b43f_stage_masks.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$B7E2-$B7E9",
+    "evidence:phase14/evidence/b43f_branch_ledger.json#tables"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b43f_egg_motion",
+   "length": 8,
+   "path": "scripts/tables/table_b43f_egg_motion.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank3:$BA32-$BA4F",
+    "bank3:$B9D8-$BA31 digit draw routine"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.fc11_digit_masks",
+   "length": 30,
+   "path": "scripts/tables/table_fc11_digit_masks.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$BAFC-$BB79",
+    "bank0:$BB7A-$BB7D"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.control_machine_attrs",
+   "length": 4,
+   "path": "scripts/tables/table_control_machine_attrs.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "fixed:$E03B-$E042",
+    "evidence:phase13-static/evidence/collision_evidence.json"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.collision_mask_e03b",
+   "length": 8,
+   "path": "scripts/tables/table_collision_mask_e03b.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "fixed:$C200-$C2FF",
+    "evidence:phase13-static/evidence/collision_evidence.json"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.collision_group_c200",
+   "length": 256,
+   "path": "scripts/tables/table_collision_group_c200.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase13:room11 collision",
+    "fixed:$DFE0-$E03A"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room11_aux",
+   "length": 32,
+   "path": "scripts/tables/table_room11_aux.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase13:room2d collision",
+    "fixed:$DFE0-$E03A"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room2d_aux",
+   "length": 32,
+   "path": "scripts/tables/table_room2d_aux.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase13:room2e collision",
+    "fixed:$DFE0-$E03A"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room2e_aux",
+   "length": 32,
+   "path": "scripts/tables/table_room2e_aux.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "phase13:room2f collision",
+    "fixed:$DFE0-$E03A"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room2f_aux",
+   "length": 32,
+   "path": "scripts/tables/table_room2f_aux.json"
+  },
+  {
+   "element_type": "u8",
+   "evidence": [
+    "bank0:$B3E2-$B417",
+    "bank0:$B5D8-$B721",
+    "evidence:phase14/evidence/b43f_branch_ledger.json#stage_table"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b43f_stage_draws",
+   "length": 750,
+   "path": "scripts/tables/table_b43f_stage_draws.json"
+  }
+ ],
+ "tick_step_count": 2
+}

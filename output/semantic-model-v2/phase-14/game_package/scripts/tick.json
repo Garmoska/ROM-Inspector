@@ -1,0 +1,362 @@
+{
+ "schema": "phase14-package-behavior-tick/1",
+ "steps": [
+  {
+   "cond": {
+    "conditions": [
+     {
+      "conditions": [
+       {
+        "kind": "compare",
+        "left": {
+         "var": "loader.exit_resume"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "loader.nmi_skip"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       }
+      ],
+      "kind": "all"
+     },
+     {
+      "conditions": [
+       {
+        "kind": "compare",
+        "left": {
+         "var": "scene.loading"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "loader.audio_pause_left"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "scene.load_ticks_left"
+        },
+        "op": "eq",
+        "right": {
+         "var": "loader.audio_pause_left"
+        },
+        "signed": false,
+        "width": 8
+       }
+      ],
+      "kind": "all"
+     }
+    ],
+    "kind": "any"
+   },
+   "else": [
+    {
+     "op": "call",
+     "process": "nmi_tick"
+    }
+   ],
+   "op": "if",
+   "then": []
+  },
+  {
+   "cond": {
+    "kind": "compare",
+    "left": {
+     "var": "scene.loading"
+    },
+    "op": "ne",
+    "right": {
+     "lit": 0
+    },
+    "signed": false,
+    "width": 8
+   },
+   "else": [
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "loader.exit_resume"
+      },
+      "op": "ne",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "else": [
+      {
+       "op": "sample_input",
+       "target": "input_raw"
+      },
+      {
+       "op": "call",
+       "process": "scroll_follow"
+      },
+      {
+       "op": "call",
+       "process": "player_update"
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "scene.loading"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "op": "return"
+        }
+       ]
+      }
+     ],
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "loader.exit_resume",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "loader.nmi_skip",
+       "value": {
+        "lit": 0
+       }
+      }
+     ]
+    },
+    {
+     "op": "set",
+     "target": "tmp.a",
+     "value": {
+      "var": "frame"
+     }
+    },
+    {
+     "op": "and",
+     "target": "tmp.a",
+     "value": {
+      "lit": 1
+     },
+     "width": 8
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.a"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "attr_base": 16,
+       "col_count": 5,
+       "cursor_limit_rule": "wrap_to_zero_stops",
+       "cursor_var": "oam.cursor",
+       "digit_thresholds": [
+        100,
+        10,
+        1
+       ],
+       "emit_event": "oam.fc11_draw",
+       "frame_var": "frame",
+       "mask_table": "table.fc11_digit_masks",
+       "max_stride": 7,
+       "op": "fc11_tick",
+       "popup_step_var": "secret.popup_step",
+       "popup_tile_var": "secret.popup_tile",
+       "popup_value_var": "secret.popup_value",
+       "popup_var": "secret.popup",
+       "popup_x_var": "secret.popup_x",
+       "popup_y_var": "secret.popup_y",
+       "row_count": 3,
+       "script_mode_var": "system.script_mode_8e",
+       "wrap_value": 150
+      }
+     ]
+    },
+    {
+     "op": "call",
+     "process": "hidden_secrets"
+    },
+    {
+     "fine_var": "scroll.fine",
+     "left_x_hi_var": "scroll.left_x_hi",
+     "left_x_var": "scroll.left_x",
+     "map_col_var": "scroll.map_col",
+     "op": "camera_sync",
+     "ring_col_var": "scroll.ring_col"
+    },
+    {
+     "op": "call",
+     "process": "t02_dispatch"
+    },
+    {
+     "op": "call",
+     "process": "ambient_decor_tick"
+    },
+    {
+     "op": "call",
+     "process": "room_scripts"
+    },
+    {
+     "op": "set",
+     "target": "tmp.a",
+     "value": {
+      "var": "frame"
+     }
+    },
+    {
+     "op": "and",
+     "target": "tmp.a",
+     "value": {
+      "lit": 1
+     },
+     "width": 8
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.a"
+      },
+      "op": "ne",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "attr_base": 16,
+       "col_count": 5,
+       "cursor_limit_rule": "wrap_to_zero_stops",
+       "cursor_var": "oam.cursor",
+       "digit_thresholds": [
+        100,
+        10,
+        1
+       ],
+       "emit_event": "oam.fc11_draw",
+       "frame_var": "frame",
+       "mask_table": "table.fc11_digit_masks",
+       "max_stride": 7,
+       "op": "fc11_tick",
+       "popup_step_var": "secret.popup_step",
+       "popup_tile_var": "secret.popup_tile",
+       "popup_value_var": "secret.popup_value",
+       "popup_var": "secret.popup",
+       "popup_x_var": "secret.popup_x",
+       "popup_y_var": "secret.popup_y",
+       "row_count": 3,
+       "script_mode_var": "system.script_mode_8e",
+       "wrap_value": 150
+      }
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "player.life_count"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 255
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "event": "game.over",
+       "op": "emit",
+       "values": {
+        "lives": {
+         "var": "player.life_count"
+        }
+       }
+      },
+      {
+       "op": "return"
+      }
+     ]
+    },
+    {
+     "op": "call",
+     "process": "inventory_and_use"
+    },
+    {
+     "consumed_count_var": "ppu.tile_queue_consumed",
+     "emit_event": "ppu.tile_update_consumed",
+     "op": "ppu_tile_queue_tick",
+     "queue_count_var": "ppu.tile_queue_count"
+    },
+    {
+     "cooldown_value": 152,
+     "cooldown_var": "secret.cooldown",
+     "enable_cooldown_write": false,
+     "op": "vblank_wait_tick",
+     "popup_var": "secret.popup"
+    }
+   ],
+   "op": "if",
+   "then": [
+    {
+     "op": "call",
+     "process": "scene_load_step"
+    }
+   ]
+  }
+ ]
+}

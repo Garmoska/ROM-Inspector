@@ -1,0 +1,583 @@
+{
+ "edge_count": 41,
+ "edges": [
+  {
+   "edge_id": "room_0:transition:room0_to_room0e",
+   "from_room": 0,
+   "from_scene": "room_0",
+   "kind": "scripted_scene_transition",
+   "sfx_id": 15,
+   "spawn_screen_y": 184,
+   "spawn_world_x": 720,
+   "target_room": 14,
+   "target_scene": "room_0e",
+   "transition_id": "room0_to_room0e",
+   "trigger_x": 430,
+   "trigger_y": 170,
+   "visited_flag_index": 0
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_0e:top:0",
+   "from_room": 14,
+   "from_scene": "room_0e",
+   "kind": "exit_list",
+   "load_ticks": 13,
+   "record_cpu": "$C763",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "top",
+   "target_room": 13,
+   "target_scene": "room_13",
+   "threshold": 65535
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_0e:bottom:0",
+   "from_room": 14,
+   "from_scene": "room_0e",
+   "kind": "exit_list",
+   "load_ticks": 14,
+   "record_cpu": "$C766",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "bottom",
+   "target_room": 15,
+   "target_scene": "room_15",
+   "threshold": 65535
+  },
+  {
+   "edge_id": "room_0e:transition:room0e_to_room0",
+   "from_room": 14,
+   "from_scene": "room_0e",
+   "kind": "scripted_scene_transition",
+   "sfx_id": 15,
+   "spawn_screen_y": 176,
+   "spawn_world_x": 430,
+   "target_room": 0,
+   "target_scene": "room_0",
+   "transition_id": "room0e_to_room0",
+   "trigger_x": 720,
+   "trigger_y": 184,
+   "visited_flag_index": 255
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_13:bottom:0",
+   "from_room": 13,
+   "from_scene": "room_13",
+   "kind": "exit_list",
+   "load_ticks": 13,
+   "record_cpu": "$C760",
+   "resume_nmi_skip_world_x_lt": 1024,
+   "side": "bottom",
+   "target_room": 14,
+   "target_scene": "room_0e",
+   "threshold": 65535
+  },
+  {
+   "audio_pause_step": 13,
+   "edge_id": "room_15:top:0",
+   "from_room": 15,
+   "from_scene": "room_15",
+   "kind": "exit_list",
+   "load_ticks": 14,
+   "record_cpu": "$C769",
+   "resume_nmi_skip_world_x_lt": 2048,
+   "side": "top",
+   "target_room": 14,
+   "target_scene": "room_0e",
+   "threshold": 65535
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_11:top:0",
+   "from_room": 17,
+   "from_scene": "room_11",
+   "kind": "exit_list",
+   "load_ticks": 14,
+   "record_cpu": "$C778",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "top",
+   "target_room": 15,
+   "target_scene": "room_15",
+   "threshold": 65535
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_11:bottom:0",
+   "from_room": 17,
+   "from_scene": "room_11",
+   "kind": "exit_list",
+   "load_ticks": 14,
+   "record_cpu": "$C77B",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "bottom",
+   "target_room": 45,
+   "target_scene": "room_2d",
+   "threshold": 1000
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_2d:top:0",
+   "from_room": 45,
+   "from_scene": "room_2d",
+   "kind": "exit_list",
+   "load_ticks": 13,
+   "record_cpu": "$C853",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "top",
+   "target_room": 17,
+   "target_scene": "room_11",
+   "threshold": 65535
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_2d:bottom:0",
+   "from_room": 45,
+   "from_scene": "room_2d",
+   "kind": "exit_list",
+   "load_ticks": 14,
+   "record_cpu": "$C856",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "bottom",
+   "target_room": 46,
+   "target_scene": "room_2e",
+   "threshold": 65535
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_2e:top:1",
+   "from_room": 46,
+   "from_scene": "room_2e",
+   "kind": "exit_list",
+   "load_ticks": 14,
+   "record_cpu": "$C85C",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "top",
+   "target_room": 45,
+   "target_scene": "room_2d",
+   "threshold": 65535
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_2e:bottom:0",
+   "from_room": 46,
+   "from_scene": "room_2e",
+   "kind": "exit_list",
+   "load_ticks": 14,
+   "record_cpu": "$C85F",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "bottom",
+   "target_room": 47,
+   "target_scene": "room_2f",
+   "threshold": 65535
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_2f:top:0",
+   "from_room": 47,
+   "from_scene": "room_2f",
+   "kind": "exit_list",
+   "load_ticks": 14,
+   "record_cpu": "$C862",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "top",
+   "target_room": 46,
+   "target_scene": "room_2e",
+   "threshold": 65535
+  },
+  {
+   "audio_pause_step": null,
+   "edge_id": "room_2f:bottom:0",
+   "from_room": 47,
+   "from_scene": "room_2f",
+   "kind": "exit_list",
+   "load_ticks": 14,
+   "record_cpu": "$C865",
+   "resume_nmi_skip_world_x_lt": null,
+   "side": "bottom",
+   "target_room": 47,
+   "target_scene": "room_2f",
+   "threshold": 65535
+  },
+  {
+   "edge_id": "itemhandler:02",
+   "execution": "full",
+   "handler_index": 2,
+   "handler_kind": "room_animation_effect",
+   "item_records": [
+    4,
+    5,
+    6
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 5
+  },
+  {
+   "edge_id": "itemhandler:05",
+   "execution": "full",
+   "handler_index": 5,
+   "handler_kind": "scripted_room_gate",
+   "item_records": [
+    8
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 9
+  },
+  {
+   "edge_id": "itemhandler:06",
+   "execution": "full",
+   "handler_index": 6,
+   "handler_kind": "hitbox_room_action",
+   "item_records": [
+    19
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 17
+  },
+  {
+   "edge_id": "itemhandler:07",
+   "execution": "full",
+   "handler_index": 7,
+   "handler_kind": "sliding_tile_effect",
+   "item_records": [
+    29
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 24
+  },
+  {
+   "edge_id": "itemhandler:08",
+   "execution": "full",
+   "handler_index": 8,
+   "handler_kind": "room_animation_effect",
+   "item_records": [
+    30
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 24
+  },
+  {
+   "edge_id": "itemhandler:09",
+   "execution": "full",
+   "handler_index": 9,
+   "handler_kind": "world_x_flag_handler",
+   "item_records": [
+    33
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 19
+  },
+  {
+   "edge_id": "itemhandler:10",
+   "execution": "full",
+   "handler_index": 10,
+   "handler_kind": "hitbox_room_action",
+   "item_records": [
+    35
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 18
+  },
+  {
+   "edge_id": "itemhandler:11",
+   "execution": "full",
+   "handler_index": 11,
+   "handler_kind": "slot_scan_handler",
+   "item_records": [
+    36
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 15
+  },
+  {
+   "edge_id": "itemhandler:12",
+   "execution": "full",
+   "handler_index": 12,
+   "handler_kind": "sliding_tile_effect",
+   "item_records": [
+    38
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 27
+  },
+  {
+   "edge_id": "itemhandler:13",
+   "execution": "full",
+   "handler_index": 13,
+   "handler_kind": "flag_room_action",
+   "item_records": [
+    39
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 35
+  },
+  {
+   "edge_id": "itemhandler:14",
+   "execution": "full",
+   "handler_index": 14,
+   "handler_kind": "slot_scan_handler",
+   "item_records": [
+    3
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 5
+  },
+  {
+   "edge_id": "itemhandler:15",
+   "execution": "full",
+   "handler_index": 15,
+   "handler_kind": "flag_room_action",
+   "item_records": [
+    40
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 29
+  },
+  {
+   "edge_id": "itemhandler:16",
+   "execution": "full",
+   "handler_index": 16,
+   "handler_kind": "sliding_tile_effect",
+   "item_records": [
+    41
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 23
+  },
+  {
+   "edge_id": "itemhandler:17",
+   "execution": "full",
+   "handler_index": 17,
+   "handler_kind": "sliding_tile_effect",
+   "item_records": [
+    42
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 23
+  },
+  {
+   "edge_id": "itemhandler:18",
+   "execution": "full",
+   "handler_index": 18,
+   "handler_kind": "flag_room_action",
+   "item_records": [
+    45
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 22
+  },
+  {
+   "edge_id": "itemhandler:19",
+   "execution": "full",
+   "handler_index": 19,
+   "handler_kind": "slot_scan_handler",
+   "item_records": [
+    46,
+    47
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 29
+  },
+  {
+   "edge_id": "itemhandler:20",
+   "execution": "descriptive",
+   "handler_index": 20,
+   "handler_kind": "slot_scan_handler",
+   "item_records": [
+    50
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": [
+    13,
+    14
+   ]
+  },
+  {
+   "edge_id": "itemhandler:22",
+   "execution": "full",
+   "handler_index": 22,
+   "handler_kind": "slot_scan_handler",
+   "item_records": [
+    51,
+    52
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 1
+  },
+  {
+   "edge_id": "itemhandler:23",
+   "execution": "full",
+   "handler_index": 23,
+   "handler_kind": "room_animation_effect",
+   "item_records": [
+    57
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 24
+  },
+  {
+   "edge_id": "itemhandler:24",
+   "execution": "descriptive",
+   "handler_index": 24,
+   "handler_kind": "cymbals_handler",
+   "item_records": [
+    58
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 6
+  },
+  {
+   "edge_id": "itemhandler:25",
+   "execution": "full",
+   "handler_index": 25,
+   "handler_kind": "hitbox_room_action",
+   "item_records": [
+    61
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 47
+  },
+  {
+   "edge_id": "itemhandler:26",
+   "execution": "full",
+   "handler_index": 26,
+   "handler_kind": "room_animation_effect",
+   "item_records": [
+    28
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 43
+  },
+  {
+   "edge_id": "itemhandler:27",
+   "execution": "full",
+   "handler_index": 27,
+   "handler_kind": "room_animation_effect",
+   "item_records": [
+    63
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 31
+  },
+  {
+   "edge_id": "itemhandler:28",
+   "execution": "full",
+   "handler_index": 28,
+   "handler_kind": "room_animation_effect",
+   "item_records": [
+    56
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 14
+  },
+  {
+   "edge_id": "itemhandler:29",
+   "execution": "full",
+   "handler_index": 29,
+   "handler_kind": "sliding_tile_effect",
+   "item_records": [
+    60
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 15
+  },
+  {
+   "edge_id": "itemhandler:30",
+   "execution": "full",
+   "handler_index": 30,
+   "handler_kind": "room_animation_effect",
+   "item_records": [
+    32
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 36
+  },
+  {
+   "edge_id": "itemhandler:31",
+   "execution": "full",
+   "handler_index": 31,
+   "handler_kind": "hitbox_room_action",
+   "item_records": [
+    2
+   ],
+   "kind": "item_handler_room_action",
+   "required_room": 45
+  }
+ ],
+ "node_count": 8,
+ "nodes": [
+  {
+   "background_tilemap_ref": "tilemap.room0",
+   "collision_map_ref": "tilemap.room0",
+   "height_tiles": 24,
+   "name": "Dizzy's house (starting room)",
+   "room_id": 0,
+   "scene_id": "room_0",
+   "width_tiles": 60
+  },
+  {
+   "background_tilemap_ref": "tilemap.room0e",
+   "collision_map_ref": "tilemap.room0e",
+   "height_tiles": 24,
+   "name": "Room 0x0E (house exit room)",
+   "room_id": 14,
+   "scene_id": "room_0e",
+   "width_tiles": 312
+  },
+  {
+   "background_tilemap_ref": "tilemap.room13",
+   "collision_map_ref": "tilemap.room13",
+   "height_tiles": 24,
+   "name": "Room 0x0D: forest, top exit from Room 0x0E (visual reconstruction)",
+   "room_id": 13,
+   "scene_id": "room_13",
+   "width_tiles": 276
+  },
+  {
+   "background_tilemap_ref": "tilemap.room15",
+   "collision_map_ref": "tilemap.room15",
+   "height_tiles": 24,
+   "name": "Room 0x0F: long hillside room reached from Room 0x0E bottom exit",
+   "room_id": 15,
+   "scene_id": "room_15",
+   "width_tiles": 340
+  },
+  {
+   "background_tilemap_ref": "tilemap.room11",
+   "collision_map_ref": "tilemap.room11",
+   "height_tiles": 24,
+   "name": "Room 0x11: countryside near the old wooden bridge over Silver Stream (wrench pickup, axe bridge)",
+   "room_id": 17,
+   "scene_id": "room_11",
+   "width_tiles": 224
+  },
+  {
+   "background_tilemap_ref": "tilemap.room2d",
+   "collision_map_ref": "tilemap.room2d",
+   "height_tiles": 24,
+   "name": "Room 0x2D: diamond mines near the elevator control machines (wrench controller, lifts)",
+   "room_id": 45,
+   "scene_id": "room_2d",
+   "width_tiles": 240
+  },
+  {
+   "background_tilemap_ref": "tilemap.room2e",
+   "collision_map_ref": "tilemap.room2e",
+   "height_tiles": 24,
+   "name": "Room 0x2E: underground mines near the disused railway track (mine cart trigger, dragon egg)",
+   "room_id": 46,
+   "scene_id": "room_2e",
+   "width_tiles": 240
+  },
+  {
+   "background_tilemap_ref": "tilemap.room2f",
+   "collision_map_ref": "tilemap.room2f",
+   "height_tiles": 24,
+   "name": "Room 0x2F: deepest and least charted tunnels of the diamond mines (dynamite blast, lifts)",
+   "room_id": 47,
+   "scene_id": "room_2f",
+   "width_tiles": 240
+  }
+ ],
+ "schema": "phase14-package-world-graph/1"
+}

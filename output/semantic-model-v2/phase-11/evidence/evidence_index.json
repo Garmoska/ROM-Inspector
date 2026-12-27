@@ -1,0 +1,267 @@
+{
+  "items": [
+    {
+      "description": "Phase 11 natural-input reference capture (MesenCE 2.2.1, frames 1-3600, 2,701-tick scenario, states/events/apu_writes/audio_state/snapshots)",
+      "evidence_id": "EV-P11-001",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/verification/reference/states.ndjson",
+      "sha256": "fc58310a7f7ef8f81ed889f86a6814145be50c69304caf53d33e6313dbd06113",
+      "tags": [
+        "natural_input_reference",
+        "capture"
+      ]
+    },
+    {
+      "description": "Phase 11 reference repeat capture (byte-identical repeat run)",
+      "evidence_id": "EV-P11-002",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/verification/reference-repeat/states.ndjson",
+      "sha256": "fc58310a7f7ef8f81ed889f86a6814145be50c69304caf53d33e6313dbd06113",
+      "tags": [
+        "repeatability"
+      ]
+    },
+    {
+      "description": "Phase 11 game IR v0.11.0",
+      "evidence_id": "EV-P11-003",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/vertical_slice/game_ir.json",
+      "sha256": "9eaa2d15372ffad9f97cc544bc739ee64f8ead5bb9f1df66ee9affd081a4d363",
+      "tags": [
+        "game_ir"
+      ]
+    },
+    {
+      "description": "Phase 11 integrated scenario",
+      "evidence_id": "EV-P11-004",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/vertical_slice/scenario.json",
+      "sha256": "4d7d92b42007e07025f0d534147c884f8ee98077f26e466a0af4c0555ccb5a8b",
+      "tags": [
+        "scenario"
+      ]
+    },
+    {
+      "description": "Phase 11 resource manifest (88 resources, 89 files)",
+      "evidence_id": "EV-P11-005",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/vertical_slice/resource_manifest.json",
+      "sha256": "d12b61641da19528e806d5c968d3fdcdd707707da0ba9bd982002fa0c9a4fbba",
+      "tags": [
+        "resource_provenance"
+      ]
+    },
+    {
+      "description": "Differential comparison results JSON",
+      "evidence_id": "EV-P11-006",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/verification/comparison_results.json",
+      "sha256": "11e346259000fede177096af0096bc0c864684c917ddb4e89b38b602286968ea",
+      "tags": [
+        "differential_verification"
+      ]
+    },
+    {
+      "description": "Stage 0 preservation baseline hash manifest",
+      "evidence_id": "EV-P11-007",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/preservation_baseline.sha256.json",
+      "sha256": "a31af90e31ae7d4ddefd93d35e9b08751346a7530d341d92b2957b7c1d9f237c",
+      "tags": [
+        "preservation"
+      ]
+    },
+    {
+      "description": "Natural exploration capture probe_loop2 (Room 0->14->13->14 loop; Room15 observed frames 2728-2900)",
+      "evidence_id": "EV-P11-008",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/probe_loop2/events.ndjson",
+      "sha256": "e94929c0c6acd299e77ec22c4a7ef2b54935119eb8400f1ddb0fc6a4dde17488",
+      "tags": [
+        "natural_exploration"
+      ]
+    },
+    {
+      "description": "Natural exploration capture probe_botexit (Room 14 bottom exit -> Room 15 frames 1843-1857)",
+      "evidence_id": "EV-P11-009",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/probe_botexit/events.ndjson",
+      "sha256": "b8047c3b13b340138650220e78828ceb624aec590eb38c445dc0c7e514331481",
+      "tags": [
+        "natural_exploration"
+      ]
+    },
+    {
+      "description": "Natural exploration capture probe_back15 (Room 15 -> Room 14 return frames 1843-1913)",
+      "evidence_id": "EV-P11-010",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/probe_back15/events.ndjson",
+      "sha256": "6e522b759f4789daedc22ddc2a45b7d387082fcb386b5c0c17adba0147d46c3e",
+      "tags": [
+        "natural_exploration"
+      ]
+    },
+    {
+      "description": "Natural exploration capture probe_h6 (Room 13 handler-6 traversal frames 1980-2500)",
+      "evidence_id": "EV-P11-011",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/probe_h6/events.ndjson",
+      "sha256": "c7429808d775d3e349f13db2d3a1520b8c7fc81bc5f40e6f8add7f64ab9db699",
+      "tags": [
+        "natural_exploration"
+      ]
+    },
+    {
+      "description": "Natural exploration capture probe_topexit3 (first Room 14 top exit -> Room 13)",
+      "evidence_id": "EV-P11-012",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/probe_topexit3/events.ndjson",
+      "sha256": "233d5d8481ce790262fb7eb29341ba01438657db763314e66ee9cb95885b0638",
+      "tags": [
+        "natural_exploration"
+      ]
+    },
+    {
+      "description": "Natural exploration captures probe_rs1..probe_rs6 (right-side attempt series)",
+      "evidence_id": "EV-P11-013",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/probe_rs6/events.ndjson",
+      "sha256": "b0a6631554e993c4a85acf5233bb3fc58d213b239adca5312f2078fe2ac795da",
+      "tags": [
+        "natural_exploration"
+      ]
+    },
+    {
+      "description": "NMI/resume timing probe (frames 1975-2530; $07FE/$0091/$008E, $2000-$2001 writes, F883 loop)",
+      "evidence_id": "EV-P11-014",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/probe_nmi2/out.ndjson",
+      "sha256": "6c3b5f392462b83afddbc6223eb8043e5e85e336a49b9f8a8f7866ecc2562af0",
+      "tags": [
+        "timing_diagnostic"
+      ]
+    },
+    {
+      "description": "F883 $03D1 scan timing probe",
+      "evidence_id": "EV-P11-015",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/probe_d1/out.ndjson",
+      "sha256": "64ee80336ccbb558ae5710060abac444cc850d05d936819a484ed3f5c90b437b",
+      "tags": [
+        "timing_diagnostic"
+      ]
+    },
+    {
+      "description": "Phase 10 holistic report (unchanged protected baseline)",
+      "evidence_id": "EV-P11-016",
+      "exists": true,
+      "path": "docs/phase-10/PHASE10_HOLISTIC_REPORT.md",
+      "sha256": "c6c0d5b4204b4e8f5e73aa8b5115652aac4a4ea9ff06870aa7c22d90efba7494",
+      "tags": [
+        "phase10_baseline"
+      ]
+    },
+    {
+      "description": "Phase 11 differential verification report",
+      "evidence_id": "EV-P11-017",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/verification/DIFFERENTIAL_VERIFICATION_REPORT.md",
+      "sha256": "ac44b52b682abf52c6c05daefaec92c73cd13cc732cd7053af6b4f127cf4cc0c",
+      "tags": [
+        "differential_verification"
+      ]
+    },
+    {
+      "description": "Isolated determinism report",
+      "evidence_id": "EV-P11-018",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/verification/determinism_report.json",
+      "sha256": "43559de521b9125db1b4a809f2805119432a5cf86f0a83170d882c95f1f70fc2",
+      "tags": [
+        "determinism"
+      ]
+    },
+    {
+      "description": "Audio driver static disassembly notes (bank 8 $93A2-$9961)",
+      "evidence_id": "EV-P11-019",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/bank8_driver.asm",
+      "sha256": "7e76624d5e73609d82b25838e85bcd8091ff7e14d17603c92c691d0af1bf25ee",
+      "tags": [
+        "audio_static"
+      ]
+    },
+    {
+      "description": "ApuDriverCore unit/model validation scripts",
+      "evidence_id": "EV-P11-020",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/work/test_audio_full.py",
+      "sha256": "26c669413bf7b31d0ecbeb122b8fd7f7bb94de2093de46bfb890e6c9783e3d98",
+      "tags": [
+        "audio_model_validation"
+      ]
+    },
+    {
+      "description": "Clean re-extraction equality check (88 resources / 89 files)",
+      "evidence_id": "EV-P11-021",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/verification/reextraction_check.json",
+      "sha256": "139407d8389ac8a628cffe4de9f5d0f2f481f79a00a1d21f8223a04039fb3965",
+      "tags": [
+        "resource_provenance"
+      ]
+    },
+    {
+      "description": "Preservation report vs Stage 0 baseline",
+      "evidence_id": "EV-P11-022",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/verification/preservation_report.json",
+      "sha256": "631f3edd23e01f51960288749f7edf3e2580d5f10e1df7df0eb743975e332ab7",
+      "tags": [
+        "preservation"
+      ]
+    },
+    {
+      "description": "Quality gate results QG-01..QG-15",
+      "evidence_id": "EV-P11-023",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/quality-gates/quality_gates_results.json",
+      "sha256": "1a869819798106219199d4458a4765dd38b3adc541855965e125c6fbe7e199f4",
+      "tags": [
+        "quality_gates"
+      ]
+    },
+    {
+      "description": "Full test results (392 passed)",
+      "evidence_id": "EV-P11-024",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/verification/test_results.phase11.json",
+      "sha256": "4efe0e14e3103524a618b23d26588d7dbacc84967565b2c7a6152d73e76d8138",
+      "tags": [
+        "tests"
+      ]
+    },
+    {
+      "description": "Audio reconstruction summary",
+      "evidence_id": "EV-P11-025",
+      "exists": true,
+      "path": "output/semantic-model-v2/phase-11/audio/audio_reconstruction_summary.json",
+      "sha256": "84e8071489acce344b70357f900260472bc257ffad5a06ab9af40ec61808b98a",
+      "tags": [
+        "audio"
+      ]
+    },
+    {
+      "description": "Phase 11 holistic report (34 sections)",
+      "evidence_id": "EV-P11-026",
+      "exists": true,
+      "path": "docs/phase-11/PHASE11_HOLISTIC_REPORT.md",
+      "sha256": "13bcb3356885f9b2772e03e656923f3ae1f25ae8bee7610e6eabf5e74c5adb4c",
+      "tags": [
+        "report"
+      ]
+    }
+  ],
+  "schema": "rom-inspector-phase11-evidence-index/1",
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+}

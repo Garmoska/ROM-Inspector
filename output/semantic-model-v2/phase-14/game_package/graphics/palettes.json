@@ -1,0 +1,2037 @@
+{
+ "palette_count": 17,
+ "palettes": [
+  {
+   "colors": [
+    13,
+    44,
+    22,
+    6,
+    13,
+    32,
+    41,
+    6,
+    13,
+    6,
+    22,
+    38,
+    13,
+    6,
+    29,
+    16
+   ],
+   "data": {
+    "colors": [
+     13,
+     44,
+     22,
+     6,
+     13,
+     32,
+     41,
+     6,
+     13,
+     6,
+     22,
+     38,
+     13,
+     6,
+     29,
+     16
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "room palette block: 3 x 13-byte variants; variant 0 expanded to 16-entry BG palette per $BDD6",
+    "evidence_refs": [
+     "bank1:$B983-$B9A9",
+     "bank1:$BDD6-$BE6D",
+     "fixed:$C19F/$C1D0",
+     "validation:pol_0899/phase7 pal_0858"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room0_bg",
+    "source": {
+     "bank": 1,
+     "cpu": "$B983-$B9A9",
+     "prg_offset": 31107,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    "variant_selected_initially": 0,
+    "variants": [
+     [
+      13,
+      44,
+      22,
+      6,
+      32,
+      41,
+      6,
+      6,
+      22,
+      38,
+      6,
+      29,
+      16
+     ],
+     [
+      13,
+      1,
+      22,
+      6,
+      32,
+      41,
+      6,
+      6,
+      22,
+      38,
+      6,
+      29,
+      16
+     ],
+     [
+      13,
+      13,
+      22,
+      6,
+      32,
+      41,
+      6,
+      6,
+      22,
+      38,
+      6,
+      29,
+      16
+     ]
+    ]
+   },
+   "evidence": [
+    "bank1:$B983-$B9A9",
+    "fixed:$BDD6-$BE6D"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room0_bg",
+   "role": "background"
+  },
+  {
+   "colors": [
+    13,
+    13,
+    16,
+    32,
+    13,
+    13,
+    21,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    16,
+    60,
+    32
+   ],
+   "data": {
+    "colors": [
+     13,
+     13,
+     16,
+     32,
+     13,
+     13,
+     21,
+     38,
+     13,
+     6,
+     22,
+     38,
+     13,
+     16,
+     60,
+     32
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "final static sprite palette after $C19F stream and $BDD6 $3F1D-$3F1F overwrite",
+    "evidence_refs": [
+     "bank1:$B980-$B982",
+     "fixed:$C19F-$C1CE",
+     "fixed:$C1D0-$C1E0",
+     "validation:palette frame 858"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room0_sprites",
+    "source": {
+     "bank": 1,
+     "cpu": "$B980-$B982 + $C1D0 sprite palette stream (fixed)",
+     "detail": "first three bytes B980 queued to $3F1D-$3F1F by $BDD6; $C19F loads base sprite palettes from $C1D0-$C1E0",
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+   },
+   "evidence": [
+    "bank1:$B980-$B982",
+    "fixed:$C19F/$C1D0"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room0_sprites",
+   "role": "sprites"
+  },
+  {
+   "colors": [
+    [
+     116,
+     116,
+     116
+    ],
+    [
+     36,
+     24,
+     140
+    ],
+    [
+     0,
+     0,
+     168
+    ],
+    [
+     68,
+     0,
+     156
+    ],
+    [
+     140,
+     0,
+     116
+    ],
+    [
+     168,
+     0,
+     16
+    ],
+    [
+     164,
+     0,
+     0
+    ],
+    [
+     124,
+     8,
+     0
+    ],
+    [
+     64,
+     44,
+     0
+    ],
+    [
+     0,
+     68,
+     0
+    ],
+    [
+     0,
+     80,
+     0
+    ],
+    [
+     0,
+     60,
+     20
+    ],
+    [
+     24,
+     60,
+     92
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     188,
+     188,
+     188
+    ],
+    [
+     0,
+     112,
+     236
+    ],
+    [
+     32,
+     56,
+     236
+    ],
+    [
+     128,
+     0,
+     240
+    ],
+    [
+     188,
+     0,
+     188
+    ],
+    [
+     228,
+     0,
+     88
+    ],
+    [
+     216,
+     40,
+     0
+    ],
+    [
+     200,
+     76,
+     12
+    ],
+    [
+     136,
+     112,
+     0
+    ],
+    [
+     0,
+     148,
+     0
+    ],
+    [
+     0,
+     168,
+     0
+    ],
+    [
+     0,
+     144,
+     56
+    ],
+    [
+     0,
+     128,
+     136
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     252,
+     252,
+     252
+    ],
+    [
+     60,
+     188,
+     252
+    ],
+    [
+     92,
+     148,
+     252
+    ],
+    [
+     204,
+     136,
+     252
+    ],
+    [
+     244,
+     120,
+     252
+    ],
+    [
+     252,
+     116,
+     180
+    ],
+    [
+     252,
+     116,
+     96
+    ],
+    [
+     252,
+     152,
+     56
+    ],
+    [
+     240,
+     188,
+     60
+    ],
+    [
+     128,
+     208,
+     16
+    ],
+    [
+     76,
+     220,
+     72
+    ],
+    [
+     88,
+     248,
+     152
+    ],
+    [
+     0,
+     232,
+     216
+    ],
+    [
+     120,
+     120,
+     120
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     252,
+     252,
+     252
+    ],
+    [
+     168,
+     228,
+     252
+    ],
+    [
+     196,
+     212,
+     252
+    ],
+    [
+     212,
+     200,
+     252
+    ],
+    [
+     252,
+     196,
+     252
+    ],
+    [
+     252,
+     196,
+     216
+    ],
+    [
+     252,
+     188,
+     176
+    ],
+    [
+     252,
+     216,
+     168
+    ],
+    [
+     252,
+     228,
+     160
+    ],
+    [
+     224,
+     252,
+     160
+    ],
+    [
+     168,
+     240,
+     188
+    ],
+    [
+     176,
+     252,
+     204
+    ],
+    [
+     156,
+     252,
+     240
+    ],
+    [
+     196,
+     196,
+     196
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "colors": [
+     [
+      116,
+      116,
+      116
+     ],
+     [
+      36,
+      24,
+      140
+     ],
+     [
+      0,
+      0,
+      168
+     ],
+     [
+      68,
+      0,
+      156
+     ],
+     [
+      140,
+      0,
+      116
+     ],
+     [
+      168,
+      0,
+      16
+     ],
+     [
+      164,
+      0,
+      0
+     ],
+     [
+      124,
+      8,
+      0
+     ],
+     [
+      64,
+      44,
+      0
+     ],
+     [
+      0,
+      68,
+      0
+     ],
+     [
+      0,
+      80,
+      0
+     ],
+     [
+      0,
+      60,
+      20
+     ],
+     [
+      24,
+      60,
+      92
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      188,
+      188,
+      188
+     ],
+     [
+      0,
+      112,
+      236
+     ],
+     [
+      32,
+      56,
+      236
+     ],
+     [
+      128,
+      0,
+      240
+     ],
+     [
+      188,
+      0,
+      188
+     ],
+     [
+      228,
+      0,
+      88
+     ],
+     [
+      216,
+      40,
+      0
+     ],
+     [
+      200,
+      76,
+      12
+     ],
+     [
+      136,
+      112,
+      0
+     ],
+     [
+      0,
+      148,
+      0
+     ],
+     [
+      0,
+      168,
+      0
+     ],
+     [
+      0,
+      144,
+      56
+     ],
+     [
+      0,
+      128,
+      136
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      252,
+      252,
+      252
+     ],
+     [
+      60,
+      188,
+      252
+     ],
+     [
+      92,
+      148,
+      252
+     ],
+     [
+      204,
+      136,
+      252
+     ],
+     [
+      244,
+      120,
+      252
+     ],
+     [
+      252,
+      116,
+      180
+     ],
+     [
+      252,
+      116,
+      96
+     ],
+     [
+      252,
+      152,
+      56
+     ],
+     [
+      240,
+      188,
+      60
+     ],
+     [
+      128,
+      208,
+      16
+     ],
+     [
+      76,
+      220,
+      72
+     ],
+     [
+      88,
+      248,
+      152
+     ],
+     [
+      0,
+      232,
+      216
+     ],
+     [
+      120,
+      120,
+      120
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      252,
+      252,
+      252
+     ],
+     [
+      168,
+      228,
+      252
+     ],
+     [
+      196,
+      212,
+      252
+     ],
+     [
+      212,
+      200,
+      252
+     ],
+     [
+      252,
+      196,
+      252
+     ],
+     [
+      252,
+      196,
+      216
+     ],
+     [
+      252,
+      188,
+      176
+     ],
+     [
+      252,
+      216,
+      168
+     ],
+     [
+      252,
+      228,
+      160
+     ],
+     [
+      224,
+      252,
+      160
+     ],
+     [
+      168,
+      240,
+      188
+     ],
+     [
+      176,
+      252,
+      204
+     ],
+     [
+      156,
+      252,
+      240
+     ],
+     [
+      196,
+      196,
+      196
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "format": "64x3 rgb",
+    "notes": "Presentation-only RGB mapping for NES colour indices. Not used for semantic verification of colour indices.",
+    "palette_id": "presentation.nes_rgb_fceux",
+    "source": {
+     "kind": "presentation_non_rom",
+     "path": "tools/fceux/palettes/FCEUX.pal",
+     "sha256": "bbb0355bcadc4be771efeb81930b09b17d97dcb8c70167a652902a789158c5f8"
+    }
+   },
+   "evidence": [
+    "tools/fceux/palettes/FCEUX.pal"
+   ],
+   "format": "json_64x3_rgb",
+   "id": "presentation.nes_rgb_fceux",
+   "role": "presentation_rgb"
+  },
+  {
+   "colors": [
+    13,
+    25,
+    41,
+    13,
+    13,
+    39,
+    38,
+    13,
+    13,
+    22,
+    38,
+    13,
+    13,
+    25,
+    22,
+    13
+   ],
+   "data": {
+    "colors": [
+     13,
+     25,
+     41,
+     13,
+     13,
+     39,
+     38,
+     13,
+     13,
+     22,
+     38,
+     13,
+     13,
+     25,
+     22,
+     13
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "room palette block: 3 x 13-byte variants; $BDD6 expansion with universal backdrop $0D (variant byte 0 is palette-animation scratch, not BG colour 0)",
+    "evidence_refs": [
+     "bank1:$B9C4-$B9FA",
+     "bank1:$BDD6-$BE6D",
+     "validation:pal_1590/pal_1700"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room0e_bg",
+    "source": {
+     "bank": 1,
+     "cpu": "$B9C4=variant block; variant0 $B9C7-$B9D3",
+     "prg_offset": 31172,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    "variant_selected_initially": 0,
+    "variants": [
+     [
+      44,
+      25,
+      41,
+      13,
+      39,
+      38,
+      13,
+      22,
+      38,
+      13,
+      25,
+      22,
+      13
+     ],
+     [
+      1,
+      9,
+      25,
+      13,
+      38,
+      22,
+      13,
+      6,
+      22,
+      13,
+      9,
+      6,
+      13
+     ],
+     [
+      13,
+      9,
+      25,
+      13,
+      38,
+      22,
+      13,
+      6,
+      22,
+      13,
+      9,
+      6,
+      13
+     ]
+    ]
+   },
+   "evidence": [
+    "bank1:$B9C4-$B9FA",
+    "bank1:$BDD6-$BE6D"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room0e_bg",
+   "role": "background"
+  },
+  {
+   "colors": [
+    13,
+    13,
+    16,
+    32,
+    13,
+    13,
+    21,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    13,
+    16,
+    35
+   ],
+   "data": {
+    "colors": [
+     13,
+     13,
+     16,
+     32,
+     13,
+     13,
+     21,
+     38,
+     13,
+     6,
+     22,
+     38,
+     13,
+     13,
+     16,
+     35
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "direct fixed-bank palette stream bytes loaded by $C19F/$D98B",
+    "evidence_refs": [
+     "fixed:$C19F-$C1D0",
+     "fixed:$C1D2-$C1E1",
+     "validation:pal_1590"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room0e_sprites",
+    "source": {
+     "bank": 15,
+     "cpu": "$C1D0-$C1E1 static palette stream ($C19F)",
+     "detail": "16 sprite bytes at $C1D2-$C1E1; matches room 0x0E captured active sprite palette",
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+   },
+   "evidence": [
+    "fixed:$C1D2-$C1E1",
+    "fixed:$C19F-$C1D0"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room0e_sprites",
+   "role": "sprites"
+  },
+  {
+   "colors": [
+    13,
+    25,
+    41,
+    13,
+    13,
+    39,
+    38,
+    13,
+    13,
+    22,
+    38,
+    13,
+    13,
+    25,
+    22,
+    13
+   ],
+   "data": {
+    "colors": [
+     13,
+     25,
+     41,
+     13,
+     13,
+     39,
+     38,
+     13,
+     13,
+     22,
+     38,
+     13,
+     13,
+     25,
+     22,
+     13
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "room palette block: 3 x 13-byte variants; $BDD6 expansion with universal backdrop $0D",
+    "evidence_refs": [
+     "bank1:$B9C4-$B9ED",
+     "bank1:$BDD6-$BE6D"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room13_bg",
+    "source": {
+     "bank": 1,
+     "cpu": "$B9C4=variant block; variant0 $B9C7-$B9D3",
+     "prg_offset": 31172,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    "variant_selected_initially": 0,
+    "variants": [
+     [
+      44,
+      25,
+      41,
+      13,
+      39,
+      38,
+      13,
+      22,
+      38,
+      13,
+      25,
+      22,
+      13
+     ],
+     [
+      1,
+      9,
+      25,
+      13,
+      38,
+      22,
+      13,
+      6,
+      22,
+      13,
+      9,
+      6,
+      13
+     ],
+     [
+      13,
+      9,
+      25,
+      13,
+      38,
+      22,
+      13,
+      6,
+      22,
+      13,
+      9,
+      6,
+      13
+     ]
+    ]
+   },
+   "evidence": [
+    "bank1:$B9C4-$B9ED",
+    "bank1:$BDD6-$BE6D"
+   ],
+   "format": "nes_2c02_color_indices",
+   "id": "palette.room13_bg",
+   "role": null
+  },
+  {
+   "colors": [
+    13,
+    13,
+    16,
+    32,
+    13,
+    13,
+    21,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    13,
+    16,
+    35
+   ],
+   "data": {
+    "colors": [
+     13,
+     13,
+     16,
+     32,
+     13,
+     13,
+     21,
+     38,
+     13,
+     6,
+     22,
+     38,
+     13,
+     13,
+     16,
+     35
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "direct fixed-bank palette stream bytes loaded by $C19F/$D98B",
+    "evidence_refs": [
+     "fixed:$C19F-$C1D0",
+     "fixed:$C1D2-$C1E1"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room13_sprites",
+    "source": {
+     "bank": 15,
+     "cpu": "$C1D2-$C1E1 static palette stream ($C19F)",
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+   },
+   "evidence": [
+    "fixed:$C19F-$C1D0",
+    "fixed:$C1D2-$C1E1"
+   ],
+   "format": "nes_2c02_color_indices",
+   "id": "palette.room13_sprites",
+   "role": null
+  },
+  {
+   "colors": [
+    13,
+    25,
+    41,
+    13,
+    13,
+    39,
+    21,
+    13,
+    13,
+    22,
+    38,
+    13,
+    13,
+    25,
+    22,
+    13
+   ],
+   "data": {
+    "colors": [
+     13,
+     25,
+     41,
+     13,
+     13,
+     39,
+     21,
+     13,
+     13,
+     22,
+     38,
+     13,
+     13,
+     25,
+     22,
+     13
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "room palette block ($BDD6): 3-byte sprite override + 3 x 13-byte variants; variant expanded with backdrop $0D",
+    "evidence_refs": [
+     "bank1:$B9EE-$BA17",
+     "bank1:$BDD6-$BE6D"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room15_bg",
+    "source": {
+     "bank": 1,
+     "cpu": "$B9EE=block; variant0 $B9F1-$B9FD",
+     "prg_offset": 31214,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    "variant_selected_initially": 0,
+    "variants": [
+     [
+      44,
+      25,
+      41,
+      13,
+      39,
+      21,
+      13,
+      22,
+      38,
+      13,
+      25,
+      22,
+      13
+     ],
+     [
+      1,
+      9,
+      25,
+      13,
+      38,
+      5,
+      13,
+      6,
+      22,
+      13,
+      9,
+      6,
+      13
+     ],
+     [
+      13,
+      9,
+      25,
+      13,
+      22,
+      5,
+      13,
+      6,
+      22,
+      13,
+      9,
+      6,
+      13
+     ]
+    ]
+   },
+   "evidence": [
+    "bank1:$B9EE-$BA17",
+    "bank1:$BDD6-$BE6D"
+   ],
+   "format": "nes_2c02_color_indices",
+   "id": "palette.room15_bg",
+   "role": null
+  },
+  {
+   "colors": [
+    13,
+    13,
+    16,
+    32,
+    13,
+    13,
+    21,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    13,
+    38,
+    32
+   ],
+   "data": {
+    "colors": [
+     13,
+     13,
+     16,
+     32,
+     13,
+     13,
+     21,
+     38,
+     13,
+     6,
+     22,
+     38,
+     13,
+     13,
+     38,
+     32
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "fixed-bank $C1D0/$D98B sprite palette stream with $BDD6 room block bytes 0..2 override at palette indices 29..31",
+    "evidence_refs": [
+     "fixed:$C19F-$C1D0",
+     "fixed:$C1D2-$C1E1",
+     "bank1:$BDD6-$BE6D",
+     "bank1:$B9EE-$B9F0"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room15_sprites",
+    "source": {
+     "bank": "15,1",
+     "cpu": "$C1D2-$C1E1 base stream + bank1 $B9EE-$B9F0 room override",
+     "prg_offset": 246226,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+   },
+   "evidence": [
+    "fixed:$C19F-$C1D0",
+    "fixed:$C1D2-$C1E1",
+    "bank1:$BDD6-$BE6D",
+    "bank1:$B9EE-$B9F0"
+   ],
+   "format": "nes_2c02_color_indices",
+   "id": "palette.room15_sprites",
+   "role": null
+  },
+  {
+   "colors": [
+    13,
+    25,
+    41,
+    44,
+    13,
+    25,
+    41,
+    28,
+    13,
+    32,
+    28,
+    44,
+    13,
+    22,
+    38,
+    44
+   ],
+   "data": {
+    "colors": [
+     13,
+     25,
+     41,
+     44,
+     13,
+     25,
+     41,
+     28,
+     13,
+     32,
+     28,
+     44,
+     13,
+     22,
+     38,
+     44
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "room palette block: 3-byte sprite override + 3 x 13-byte variants; variant expanded with universal backdrop $0D",
+    "evidence_refs": [
+     "bank1:$BA32-$BA5B"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room11_bg",
+    "source": {
+     "bank": 1,
+     "cpu": "$BA32=block; variant0 $BA35-$BA41",
+     "prg_offset": 31282,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    "variant_selected_initially": 0,
+    "variants": [
+     [
+      13,
+      25,
+      41,
+      44,
+      25,
+      41,
+      28,
+      32,
+      28,
+      44,
+      22,
+      38,
+      44
+     ],
+     [
+      13,
+      9,
+      25,
+      1,
+      9,
+      25,
+      12,
+      16,
+      12,
+      1,
+      6,
+      22,
+      1
+     ],
+     [
+      13,
+      9,
+      25,
+      13,
+      9,
+      25,
+      12,
+      0,
+      12,
+      13,
+      6,
+      22,
+      13
+     ]
+    ]
+   },
+   "evidence": [
+    "phase13:palette.room11_bg",
+    "bank1:$BA32"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room11_bg",
+   "role": "background"
+  },
+  {
+   "colors": [
+    13,
+    13,
+    16,
+    32,
+    13,
+    13,
+    21,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    13,
+    41,
+    55
+   ],
+   "data": {
+    "colors": [
+     13,
+     13,
+     16,
+     32,
+     13,
+     13,
+     21,
+     38,
+     13,
+     6,
+     22,
+     38,
+     13,
+     13,
+     41,
+     55
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "fixed-bank $C1D2 sprite palette stream with room block bytes 0..2 override at palette indices 29..31",
+    "evidence_refs": [
+     "fixed:$C19F-$C1D0",
+     "fixed:$C1D2-$C1E1",
+     "bank1:$BA32-$BA34"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room11_sprites",
+    "source": {
+     "bank": "15,1",
+     "cpu": "$C1D2-$C1E1 base stream + bank1 $BA32-$BA34 room override",
+     "prg_offset": 246226,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+   },
+   "evidence": [
+    "phase13:palette.room11_sprites",
+    "bank1:$C1D2+room override"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room11_sprites",
+   "role": "sprites"
+  },
+  {
+   "colors": [
+    13,
+    9,
+    25,
+    40,
+    13,
+    25,
+    41,
+    28,
+    13,
+    22,
+    38,
+    28,
+    13,
+    22,
+    38,
+    13
+   ],
+   "data": {
+    "colors": [
+     13,
+     9,
+     25,
+     40,
+     13,
+     25,
+     41,
+     28,
+     13,
+     22,
+     38,
+     28,
+     13,
+     22,
+     38,
+     13
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "room palette block: 3-byte sprite override + 3 x 13-byte variants; variant expanded with universal backdrop $0D",
+    "evidence_refs": [
+     "bank1:$BD3E-$BD67"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room2d_bg",
+    "source": {
+     "bank": 1,
+     "cpu": "$BD3E=block; variant0 $BD41-$BD4D",
+     "prg_offset": 32062,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    "variant_selected_initially": 0,
+    "variants": [
+     [
+      13,
+      9,
+      25,
+      40,
+      25,
+      41,
+      28,
+      22,
+      38,
+      28,
+      22,
+      38,
+      13
+     ],
+     [
+      13,
+      9,
+      25,
+      40,
+      25,
+      41,
+      12,
+      22,
+      38,
+      12,
+      22,
+      38,
+      13
+     ],
+     [
+      13,
+      9,
+      25,
+      40,
+      25,
+      41,
+      12,
+      22,
+      38,
+      12,
+      22,
+      38,
+      13
+     ]
+    ]
+   },
+   "evidence": [
+    "phase13:palette.room2d_bg",
+    "bank1:$BD3E"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2d_bg",
+   "role": "background"
+  },
+  {
+   "colors": [
+    13,
+    13,
+    16,
+    32,
+    13,
+    13,
+    21,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    9,
+    25,
+    41
+   ],
+   "data": {
+    "colors": [
+     13,
+     13,
+     16,
+     32,
+     13,
+     13,
+     21,
+     38,
+     13,
+     6,
+     22,
+     38,
+     13,
+     9,
+     25,
+     41
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "fixed-bank $C1D2 sprite palette stream with room block bytes 0..2 override at palette indices 29..31",
+    "evidence_refs": [
+     "fixed:$C19F-$C1D0",
+     "fixed:$C1D2-$C1E1",
+     "bank1:$BD3E-$BD40"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room2d_sprites",
+    "source": {
+     "bank": "15,1",
+     "cpu": "$C1D2-$C1E1 base stream + bank1 $BD3E-$BD40 room override",
+     "prg_offset": 246226,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+   },
+   "evidence": [
+    "phase13:palette.room2d_sprites",
+    "bank1:$C1D2+room override"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2d_sprites",
+   "role": "sprites"
+  },
+  {
+   "colors": [
+    13,
+    9,
+    25,
+    40,
+    13,
+    25,
+    41,
+    28,
+    13,
+    22,
+    38,
+    28,
+    13,
+    22,
+    38,
+    13
+   ],
+   "data": {
+    "colors": [
+     13,
+     9,
+     25,
+     40,
+     13,
+     25,
+     41,
+     28,
+     13,
+     22,
+     38,
+     28,
+     13,
+     22,
+     38,
+     13
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "room palette block: 3-byte sprite override + 3 x 13-byte variants; variant expanded with universal backdrop $0D",
+    "evidence_refs": [
+     "bank1:$BD3E-$BD67"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room2e_bg",
+    "source": {
+     "bank": 1,
+     "cpu": "$BD3E=block; variant0 $BD41-$BD4D",
+     "prg_offset": 32062,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    "variant_selected_initially": 0,
+    "variants": [
+     [
+      13,
+      9,
+      25,
+      40,
+      25,
+      41,
+      28,
+      22,
+      38,
+      28,
+      22,
+      38,
+      13
+     ],
+     [
+      13,
+      9,
+      25,
+      40,
+      25,
+      41,
+      12,
+      22,
+      38,
+      12,
+      22,
+      38,
+      13
+     ],
+     [
+      13,
+      9,
+      25,
+      40,
+      25,
+      41,
+      12,
+      22,
+      38,
+      12,
+      22,
+      38,
+      13
+     ]
+    ]
+   },
+   "evidence": [
+    "phase13:palette.room2e_bg",
+    "bank1:$BD3E"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2e_bg",
+   "role": "background"
+  },
+  {
+   "colors": [
+    13,
+    13,
+    16,
+    32,
+    13,
+    13,
+    21,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    9,
+    25,
+    41
+   ],
+   "data": {
+    "colors": [
+     13,
+     13,
+     16,
+     32,
+     13,
+     13,
+     21,
+     38,
+     13,
+     6,
+     22,
+     38,
+     13,
+     9,
+     25,
+     41
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "fixed-bank $C1D2 sprite palette stream with room block bytes 0..2 override at palette indices 29..31",
+    "evidence_refs": [
+     "fixed:$C19F-$C1D0",
+     "fixed:$C1D2-$C1E1",
+     "bank1:$BD3E-$BD40"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room2e_sprites",
+    "source": {
+     "bank": "15,1",
+     "cpu": "$C1D2-$C1E1 base stream + bank1 $BD3E-$BD40 room override",
+     "prg_offset": 246226,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+   },
+   "evidence": [
+    "phase13:palette.room2e_sprites",
+    "bank1:$C1D2+room override"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2e_sprites",
+   "role": "sprites"
+  },
+  {
+   "colors": [
+    13,
+    9,
+    25,
+    40,
+    13,
+    25,
+    41,
+    21,
+    13,
+    22,
+    38,
+    21,
+    13,
+    22,
+    38,
+    13
+   ],
+   "data": {
+    "colors": [
+     13,
+     9,
+     25,
+     40,
+     13,
+     25,
+     41,
+     21,
+     13,
+     22,
+     38,
+     21,
+     13,
+     22,
+     38,
+     13
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "room palette block: 3-byte sprite override + 3 x 13-byte variants; variant expanded with universal backdrop $0D",
+    "evidence_refs": [
+     "bank1:$BD68-$BD91"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room2f_bg",
+    "source": {
+     "bank": 1,
+     "cpu": "$BD68=block; variant0 $BD6B-$BD77",
+     "prg_offset": 32104,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    "variant_selected_initially": 0,
+    "variants": [
+     [
+      13,
+      9,
+      25,
+      40,
+      25,
+      41,
+      21,
+      22,
+      38,
+      21,
+      22,
+      38,
+      13
+     ],
+     [
+      13,
+      9,
+      25,
+      40,
+      25,
+      41,
+      21,
+      22,
+      38,
+      21,
+      22,
+      38,
+      13
+     ],
+     [
+      13,
+      9,
+      25,
+      40,
+      25,
+      41,
+      21,
+      22,
+      38,
+      21,
+      22,
+      38,
+      13
+     ]
+    ]
+   },
+   "evidence": [
+    "phase13:palette.room2f_bg",
+    "bank1:$BD68"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2f_bg",
+   "role": "background"
+  },
+  {
+   "colors": [
+    13,
+    13,
+    16,
+    32,
+    13,
+    13,
+    21,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    18,
+    5,
+    39
+   ],
+   "data": {
+    "colors": [
+     13,
+     13,
+     16,
+     32,
+     13,
+     13,
+     21,
+     38,
+     13,
+     6,
+     22,
+     38,
+     13,
+     18,
+     5,
+     39
+    ],
+    "confidence": "STATIC",
+    "decoding_method": "fixed-bank $C1D2 sprite palette stream with room block bytes 0..2 override at palette indices 29..31",
+    "evidence_refs": [
+     "fixed:$C19F-$C1D0",
+     "fixed:$C1D2-$C1E1",
+     "bank1:$BD68-$BD6A"
+    ],
+    "format": "nes_2c02_color_indices",
+    "palette_id": "palette.room2f_sprites",
+    "source": {
+     "bank": "15,1",
+     "cpu": "$C1D2-$C1E1 base stream + bank1 $BD68-$BD6A room override",
+     "prg_offset": 246226,
+     "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    }
+   },
+   "evidence": [
+    "phase13:palette.room2f_sprites",
+    "bank1:$C1D2+room override"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2f_sprites",
+   "role": "sprites"
+  }
+ ],
+ "schema": "phase14-package-palettes/1"
+}

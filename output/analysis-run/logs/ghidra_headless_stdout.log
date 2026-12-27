@@ -1,0 +1,132 @@
+INFO  Using log config file: jar:file:/C:/Leonov/ghidra_12.1.4_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Leonov\rom-inspector\output\analysis-run\logs\ghidra_headless.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\borim\AppData\Roaming\ghidra\ghidra_12.1.4_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (541 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2184 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 211 extension points (114 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Leonov\rom-inspector\src\rom_inspector\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\Leonov\rom-inspector\output\analysis-run\ghidra\projects\ROMInspector_6bc07e1f (HeadlessAnalyzer)  
+INFO  Opening project: C:\Leonov\rom-inspector\output\analysis-run\ghidra\projects\ROMInspector_6bc07e1f (HeadlessProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: C:\Leonov\rom-inspector\output\analysis-run\ghidra\projects\ROMInspector_6bc07e1f (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///C:/Leonov/rom-inspector/output/analysis-run/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin (HeadlessAnalyzer)  
+INFO  Successfully applied "-loader-baseAddr" to "Base Address" (old: "null", new: "0x8000") (ProgramLoader)  
+INFO  Successfully applied "-loader-blockName" to "Block Name" (old: "", new: "PRG_32K") (ProgramLoader)  
+INFO  Using Loader: Raw Binary (ProgramLoader)  
+INFO  Using Language/Compiler: 6502:LE:16:default:default (ProgramLoader)  
+INFO  Using Library Search Path: [., C:\Windows\SysWOW64, C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin, C:\Windows\Sun\Java\bin, C:\Windows\system32, C:\Windows, C:\Windows\System32\Wbem, C:\Windows\System32\WindowsPowerShell\v1.0\, C:\Windows\System32\OpenSSH\, C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common, C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR, C:\Program Files\dotnet\, C:\Users\borim\.local\bin, C:\Program Files\nodejs\, C:\Program Files\Git\cmd, C:\Program Files\Amazon\AWSCLIV2\, C:\Program Files (x86)\Microsoft SQL Server\170\Tools\Binn\, C:\Program Files\Microsoft SQL Server\170\Tools\Binn\, C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\180\Tools\Binn\, C:\Program Files\Microsoft SQL Server\170\DTS\Binn\, C:\Users\borim\AppData\Local\Microsoft\WindowsApps, C:\Program Files\JetBrains\WebStorm 2026.1.4\bin, C:\Program Files\JetBrains\PyCharm 2026.1.4\bin, C:\Users\borim\AppData\Local\GitHubDesktop\bin, C:\Users\borim\AppData\Local\Programs\Ollama, C:\Users\borim\AppData\Roaming\npm, C:\Users\borim\.lmstudio\bin, C:\Users\borim\AppData\Local\Microsoft\WinGet\Links, C:\Users\borim\AppData\Local\Programs\cursor\resources\app\bin, C:\Users\borim\.local/share/ego\active_version_dir, C:\Users\borim\.dotnet\tools] (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  /fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin: file deleted (borim) (LocalFileSystem)  
+INFO  Deleted local file fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin (GhidraFileData)  
+WARN  REPORT: Removed conflicting program file from project: /fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///C:/Leonov/rom-inspector/output/analysis-run/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin (HeadlessAnalyzer)  
+WARN  Decompiling 8aa4, pcode error at 218e: Could not follow disassembly flow into non-existing memory at 218e (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 1d85: Could not follow disassembly flow into non-existing memory at 1d85 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at c6a5: Unable to resolve constructor at c6a5 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 1c85: Could not follow disassembly flow into non-existing memory at 1c85 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 60f9: Could not follow disassembly flow into non-existing memory at 60f9 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 06a9: Could not follow disassembly flow into non-existing memory at 06a9 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 2003: Could not follow disassembly flow into non-existing memory at 2003 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 8520: Unable to resolve constructor at 8520 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 858d: Unable to resolve constructor at 858d (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 8507: Unable to resolve constructor at 8507 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 21ad: Could not follow disassembly flow into non-existing memory at 21ad (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at e69d: Unable to resolve constructor at e69d (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at e6a3: Unable to resolve constructor at e6a3 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 2010: Could not follow disassembly flow into non-existing memory at 2010 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at c993: Unable to resolve constructor at c993 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at a562: Unable to resolve constructor at a562 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at a513: Unable to resolve constructor at a513 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at a004: Unable to resolve constructor at a004 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 5420: Could not follow disassembly flow into non-existing memory at 5420 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 34a5: Could not follow disassembly flow into non-existing memory at 34a5 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at aa6c: Unable to resolve constructor at aa6c (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at c831: Unable to resolve constructor at c831 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at a497: Unable to resolve constructor at a497 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 33a5: Could not follow disassembly flow into non-existing memory at 33a5 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 31a4: Could not follow disassembly flow into non-existing memory at 31a4 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 3485: Could not follow disassembly flow into non-existing memory at 3485 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 22b1: Could not follow disassembly flow into non-existing memory at 22b1 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at c833: Unable to resolve constructor at c833 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 3185: Could not follow disassembly flow into non-existing memory at 3185 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at c8aa: Unable to resolve constructor at c8aa (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 4822: Could not follow disassembly flow into non-existing memory at 4822 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 3d9d: Could not follow disassembly flow into non-existing memory at 3d9d (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 01a9: Disassembly not permitted within uninitialized memory block (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 3020: Could not follow disassembly flow into non-existing memory at 3020 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 3a90: Could not follow disassembly flow into non-existing memory at 3a90 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 2022: Could not follow disassembly flow into non-existing memory at 2022 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 2185: Could not follow disassembly flow into non-existing memory at 2185 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at c820: Unable to resolve constructor at c820 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at b100: Unable to resolve constructor at b100 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at d095: Unable to resolve constructor at d095 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at a0f4: Unable to resolve constructor at a0f4 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 23e6: Could not follow disassembly flow into non-existing memory at 23e6 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 0290: Could not follow disassembly flow into non-existing memory at 0290 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 2285: Could not follow disassembly flow into non-existing memory at 2285 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 0d69: Could not follow disassembly flow into non-existing memory at 0d69 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 1822: Could not follow disassembly flow into non-existing memory at 1822 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at a5eb: Unable to resolve constructor at a5eb (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at 85a9: Unable to resolve constructor at 85a9 (DecompileCallback)  
+WARN  Decompiling 8aa4, pcode error at b84c: Unable to resolve constructor at b84c (DecompileCallback)  
+INFO  Packed database cache: C:\Users\borim\AppData\Local\ghidra\packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.208 secs
+    Apply Data Archives                        0.460 secs
+    Basic Constant Reference Analyzer          0.140 secs
+    Call-Fixup Installer                       0.001 secs
+    Create Function                            0.063 secs
+    Decompiler Switch Analysis                 6.211 secs
+    Demangler GNU                              0.028 secs
+    Disassemble Entry Points                   0.180 secs
+    Embedded Media                             0.008 secs
+    External Entry References                  0.001 secs
+    Function ID                                0.045 secs
+    Non-Returning Functions - Discovered       0.020 secs
+    Shared Return Calls                        0.019 secs
+    Stack                                      0.081 secs
+    Subroutine References                      0.009 secs
+-----------------------------------------------------
+     Total Time   7 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///C:/Leonov/rom-inspector/output/analysis-run/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: NesRomExport.java 'C:\Leonov\rom-inspector\output\analysis-run\ghidra\export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\Leonov\rom-inspector\src\rom_inspector\ghidra_scripts\NesRomExport.java (HeadlessAnalyzer)  
+INFO  NesRomExport.java> NesRomExport: exporting fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin to C:\Leonov\rom-inspector\output\analysis-run\ghidra\export (GhidraScript)  
+INFO  NesRomExport.java> NesRomExport: done (functions=156, callgraph=156) (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///C:/Leonov/rom-inspector/output/analysis-run/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///C:/Leonov/rom-inspector/output/analysis-run/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin (HeadlessAnalyzer)  
+INFO  /fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin: file created (borim) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin (ROMInspector_6bc07e1f:/fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

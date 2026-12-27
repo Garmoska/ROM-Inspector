@@ -1,0 +1,94 @@
+{
+  "schema": "rom-inspector-phase7-scenarios-index/1",
+  "module": "rom_inspector.phase7_verify",
+  "module_version": "1.0.0",
+  "scenarios": [
+    {
+      "file": "scenario_room0_phase6_regression.json",
+      "scenario_id": "scenario_room0_phase6_regression",
+      "description": "Room-0 Phase 6 regression through the generic scenario layer: intro prelude (V01) followed by the new-game/transition path and room-0 enter (V02), with observed Companion Capture 01 execution intervals. 31 operations, 31,648 writes.",
+      "initial_state_kind": "power_on_unknown",
+      "step_ids": [
+        "V01",
+        "V02"
+      ],
+      "step_rooms": [
+        0,
+        0
+      ],
+      "paths": [
+        "intro_prelude",
+        "new_game_transition"
+      ],
+      "capture_ref_ids": [
+        "EXP_A"
+      ]
+    },
+    {
+      "file": "scenario_room0e_carryover.json",
+      "scenario_id": "scenario_room0e_carryover",
+      "description": "Prior-state carryover scenario: starts from the reconstructed room-0 state (scenario_room0_phase6_regression) and applies only V03 (room 0x0E room_change) and V04 (return room 0 room_change). Demonstrates 352 CHR-RAM bytes whose final writers remain prior room-0 operations.",
+      "initial_state_kind": "prior_scenario_state",
+      "step_ids": [
+        "V03",
+        "V04"
+      ],
+      "step_rooms": [
+        14,
+        0
+      ],
+      "paths": [
+        "room_change",
+        "room_change"
+      ],
+      "capture_ref_ids": [
+        "EXP_B_INJECTED",
+        "EXP_B_NATURAL_ATTEMPT"
+      ]
+    },
+    {
+      "file": "scenario_room0e_fresh_unknown.json",
+      "scenario_id": "scenario_room0e_fresh_unknown",
+      "description": "Room 0x0E ordinary room-change loader set applied from an all-unknown CHR-RAM state: 19 operations, 8,032 writes, 7,840 known bytes and 352 bytes that remain explicitly unknown because no prior state is supplied.",
+      "initial_state_kind": "power_on_unknown",
+      "step_ids": [
+        "V01"
+      ],
+      "step_rooms": [
+        14
+      ],
+      "paths": [
+        "room_change"
+      ],
+      "capture_ref_ids": []
+    },
+    {
+      "file": "scenario_room0e_state_injected.json",
+      "scenario_id": "scenario_room0e_state_injected",
+      "description": "Full room 0 -> room 0x0E -> return to room 0 scenario captured with the STATE-INJECTED Experiment B harness. 63 operations, 47,392 writes. Natural gameplay reachability of room 0x0E is NOT claimed.",
+      "initial_state_kind": "power_on_unknown",
+      "step_ids": [
+        "V01",
+        "V02",
+        "V03",
+        "V04"
+      ],
+      "step_rooms": [
+        0,
+        0,
+        14,
+        0
+      ],
+      "paths": [
+        "intro_prelude",
+        "new_game_transition",
+        "room_change",
+        "room_change"
+      ],
+      "capture_ref_ids": [
+        "EXP_B_INJECTED",
+        "EXP_B_NATURAL_ATTEMPT"
+      ]
+    }
+  ]
+}

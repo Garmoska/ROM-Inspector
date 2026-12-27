@@ -1,0 +1,8 @@
+{
+  "function": {
+    "name": "FUN_ee20",
+    "address": "ee20"
+  },
+  "code": "\nvoid FUN_ee20(void)\n\n{\n  short sVar1;\n  \n  sVar1 = CONCAT11((char)((ushort)&stack0x0000 >> 8),0xff);\n  DAT_0072 = '\\n';\n  DAT_0070 = 0xdf;\n  DAT_0071 = '\\b';\n  do {\n    DAT_fff0 = 4;\n    DAT_07f0 = '\\x04';\n    do {\n      *(undefined2 *)(sVar1 + -1) = 0xee3c;\n      DAT_fff1 = FUN_ee5c();\n      *(undefined2 *)(sVar1 + -1) = 0xee42;\n      DAT_fff0 = FUN_ee5c();\n      DAT_07f0 = DAT_07f0 + -1;\n    } while (DAT_07f0 != '\\0');\n    DAT_fff0 = DAT_0070 + 0x80;\n    if (((~DAT_0070 & 0x80) == 0 && (DAT_fff0 & 0x80) == 0) && (DAT_fff0 & ~DAT_0070 & 0x80) == 0) {\n      DAT_0071 = DAT_0071 + -1;\n    }\n    DAT_0072 = DAT_0072 + -1;\n    DAT_0070 = DAT_fff0;\n  } while (DAT_0072 != '\\0');\n  FUN_ee69();\n  return;\n}\n",
+  "truncated": false
+}

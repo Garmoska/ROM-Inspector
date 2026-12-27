@@ -1,0 +1,1706 @@
+{
+  "schema": "rom-inspector-phase7-runtime-capture-manifest/1",
+  "module": "rom_inspector.phase7_verify",
+  "module_version": "1.0.0",
+  "external_capture_root_relative": "../mesence-recon/experiments",
+  "capture_rule": "Runtime captures are independent validation/corroboration artifacts only. No capture or trace byte is ever an input to static decoding or reconstruction. Copies of snapshots, metadata and scripts are stored under capture_artifacts/; large write streams remain external and are identified by SHA-256.",
+  "experiments": {
+    "experiment_a_intermediate_snapshots": {
+      "experiment_id": "phase7-intermediate-snapshots-01",
+      "purpose": "Experiment A: intermediate CHR-RAM snapshots with identical input schedule and emulator build as Companion Capture 01.",
+      "capture_classification": "natural_scripted_input_schedule",
+      "emulator": {
+        "name": "MesenCE (Mesen.exe) --testRunner",
+        "version": "2.2.1+d4fd23ec48806984f741be6bc186a648815c8ca2",
+        "executable_sha256": "ad982b4613e8847bff695d4c71b236a46fa46da1f09b3daaf0b20d7ecf2645ec",
+        "core_dll_sha256": "e231c3f7ab496aeda4238780f189441d6d246ceb8263aae258ef06c467b98757"
+      },
+      "rom": {
+        "path": "rom/dizzy.nes (isolated copy)",
+        "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "matches_source_rom": true
+      },
+      "scripts": {
+        "capture_intermediate.lua": {
+          "sha256": "34d3e1b30b52c0333714ec8904276a5702900947e85ec6803121852fb9eb09cb"
+        },
+        "run-a.lua": {
+          "sha256": "4a82d6ad9995bf8c9a52f5d6d1eab1827f55449c8db5868b0cff6ce71f7fb30e"
+        }
+      },
+      "command": "Mesen.exe --testRunner --timeout=300 --doNotSaveSettings --enableStdout --debug.scriptWindow.allowIoOsAccess=true scripts/run-a.lua rom/dizzy.nes",
+      "run_id": "run-a",
+      "frames_captured": 1205,
+      "frame_numbering_convention": "Frame 1 is the first endFrame; snapshots are written in endFrame(N) at scanline 240 cycle 0 before the vblank NMI; controller input is applied in inputPolled (scanline 241); a snapshot at frame N includes writes executed during frame N.",
+      "input_windows": [
+        {
+          "start": 620,
+          "end": 623,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 820,
+          "end": 823,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 920,
+          "end": 923,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 1000,
+          "end": 1003,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 1060,
+          "end": 1140,
+          "buttons": [
+            "right"
+          ]
+        }
+      ],
+      "trace_completeness": {
+        "truncated": {
+          "ppu_bus_writes": false,
+          "cpu_ppu_reg_writes": false,
+          "apu_writes": false,
+          "mapper_writes": false,
+          "state_ram_writes": false,
+          "queue_flushes": false,
+          "exec_events": false,
+          "exec_highfreq": false,
+          "per_frame_ram": false
+        },
+        "complete": true,
+        "counts": {
+          "ppu_bus_writes": 69132,
+          "cpu_ppu_reg_writes": 113478,
+          "apu_writes": 10314,
+          "mapper_writes": 11744,
+          "state_ram_writes": 203235,
+          "queue_flushes": 851,
+          "exec_events": 11698,
+          "hf_80e7_total_hits": 705577,
+          "hf_80e7_frames": 347,
+          "agg_8001_total_hits": 229313,
+          "nmi_events": 1120,
+          "irq_events": 0,
+          "reset_events": 0
+        }
+      },
+      "hooks": {
+        "83E9": {
+          "count": 0,
+          "first_frame": -1,
+          "last_frame": -1
+        },
+        "8444": {
+          "count": 1,
+          "first_frame": 845,
+          "last_frame": 845
+        },
+        "C500": {
+          "count": 1,
+          "first_frame": 845,
+          "last_frame": 845
+        },
+        "C1E3": {
+          "count": 3,
+          "first_frame": 304,
+          "last_frame": 848
+        },
+        "DE1C": {
+          "count": 18,
+          "first_frame": 304,
+          "last_frame": 858
+        },
+        "C6C2": {
+          "count": 5,
+          "first_frame": 852,
+          "last_frame": 856
+        },
+        "888D": {
+          "count": 1,
+          "first_frame": 857,
+          "last_frame": 857
+        },
+        "DEA2": {
+          "count": 5,
+          "first_frame": 857,
+          "last_frame": 857
+        },
+        "FA45": {
+          "count": 3,
+          "first_frame": 20,
+          "last_frame": 621
+        },
+        "92AA": {
+          "count": 1,
+          "first_frame": 620,
+          "last_frame": 620
+        }
+      },
+      "trace_files": {
+        "ppu_bus_writes.ndjson": {
+          "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/ppu_bus_writes.ndjson",
+          "size_bytes": 3436962,
+          "sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457"
+        },
+        "cpu_ppu_reg_writes.ndjson": {
+          "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/cpu_ppu_reg_writes.ndjson",
+          "size_bytes": 5641617,
+          "sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a"
+        },
+        "per_frame_state.ndjson": {
+          "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/per_frame_state.ndjson",
+          "size_bytes": 376368,
+          "sha256": "62f2b4bc67bd0fcf4ae57561b88d8bc8b1192ad6bb63d9534981b167418c0cb1"
+        },
+        "mapper_writes.ndjson": {
+          "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/mapper_writes.ndjson",
+          "size_bytes": 677854,
+          "sha256": "68c160a95b18df55dc6ab865aa2d77ea694e2fbb0030f7494a760bcc94514a66"
+        },
+        "exec_events.ndjson": {
+          "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/exec_events.ndjson",
+          "size_bytes": 1234199,
+          "sha256": "b034cbece7805161c6439c141efb94bb5a2719b0bbbc616ba7a814e808dc5362"
+        },
+        "ram_per_frame.bin": {
+          "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/ram_per_frame.bin",
+          "size_bytes": 2467840,
+          "sha256": "22ef8ff54d1fc6b5cb5582a087b700f91e2544c78fe0ed2c6a8a644aaaf40ad4"
+        }
+      },
+      "snapshot_count": 17,
+      "snapshots": {
+        "20": {
+          "frame": 20,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0020.bin",
+          "chr_sha256": "c868bdd1c394fe7e269d3019f7b11388882d5a3de617251ed0717617e56d6fd6",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0020.bin",
+          "ram_sha256": "2f9ad43365c06c652011021599602c25ee3f08cb1a6d5ad2c8f8171a1a13d57b"
+        },
+        "240": {
+          "frame": 240,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0240.bin",
+          "chr_sha256": "f9722dcc1f0e37e2233d49aff3412cdc2bf8bfcdd004bd17d1d2b2c26d18acb5",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0240.bin",
+          "ram_sha256": "fb1f2414537940a8ab5d1fa32fe8d6a6fb9871085d70b2b579a7c46e7f6acd0c"
+        },
+        "308": {
+          "frame": 308,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0308.bin",
+          "chr_sha256": "eb5a971c9e60d1420394f23e2202668cc88401c13daea989ae3767bf7624da6f",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0308.bin",
+          "ram_sha256": "688b894f82e09fb3d83460ac38c192f2a0f4179290c9da61d25d460acb97c97a"
+        },
+        "600": {
+          "frame": 600,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0600.bin",
+          "chr_sha256": "657268fbddc563e3c31a2d9518d8fcd8023eb286225572f1c40a95afe91deb01",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0600.bin",
+          "ram_sha256": "54029ec11fffcfbd11b29d106d3582fa7ac597f7480d2dc27fea6b88e805ad08"
+        },
+        "621": {
+          "frame": 621,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0621.bin",
+          "chr_sha256": "48aa76404f2b0d30955b96554e48751ef87d835001a97f8670dfe244befb5705",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0621.bin",
+          "ram_sha256": "90cfc668281444fff37bce993c76f1129509d925f24170f852dd70b385753210"
+        },
+        "639": {
+          "frame": 639,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0639.bin",
+          "chr_sha256": "e447e0cf73bce9731a2a2d931a677f962a72b8a653b2caa6edaab5997c6303d5",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0639.bin",
+          "ram_sha256": "3a2e66433becf784f657017530903baffa787b88660a9c2a1b0cf85751e1e810"
+        },
+        "640": {
+          "frame": 640,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0640.bin",
+          "chr_sha256": "ea3702d220c82993725e2bc4fae1d0c42011a49dbbf66dc1f29d0716018c1053",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0640.bin",
+          "ram_sha256": "6fa2fcf3b3f2be154dcce6fc0a45bf0f9916f72ba0930bd59c3a71edeaa51f8a"
+        },
+        "641": {
+          "frame": 641,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0641.bin",
+          "chr_sha256": "6ae881cdecd22920f38c8d37cba289cfbd0b3ae317546e1307809d37ace663d5",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0641.bin",
+          "ram_sha256": "f04ddadb25ec5717013af55a157c290f6a6eaaaf5c597e5f847d3778fcb6a2ab"
+        },
+        "821": {
+          "frame": 821,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0821.bin",
+          "chr_sha256": "6ae881cdecd22920f38c8d37cba289cfbd0b3ae317546e1307809d37ace663d5",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0821.bin",
+          "ram_sha256": "d0189dad321ddd3f74e3af46605d79f2a3dc1643784f51a5efbc1932f1de873d"
+        },
+        "831": {
+          "frame": 831,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0831.bin",
+          "chr_sha256": "f0e1aeb77fc85189b5ed918d38a252c4a00c57a3bd895b14e6f4e5c165718226",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0831.bin",
+          "ram_sha256": "5f390d2f82593d0e0a7b3a41d8c629672006ba9275419eea2638f13596e56da3"
+        },
+        "845": {
+          "frame": 845,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0845.bin",
+          "chr_sha256": "5fceb1dcc21fb5b4fed615f515c85046137f3dd6f9d5483ea77194c2efbb9bbf",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0845.bin",
+          "ram_sha256": "7739aec77792fbe5b8ed28133b937a88f0b4afb9a7b8a3910b3af6a946dd4080"
+        },
+        "852": {
+          "frame": 852,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0852.bin",
+          "chr_sha256": "8edd4283d02c1b2e1b97f05432b4058e5ecc624d0b00392588701f661467d3d6",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0852.bin",
+          "ram_sha256": "412085957fa4f98b2858fef267541fb69249483e5b986356560adfe188744e58"
+        },
+        "857": {
+          "frame": 857,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0857.bin",
+          "chr_sha256": "94d542930a4a4b83d6f68451567c16f5cce31dae1194ea661803d664ecb5c801",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0857.bin",
+          "ram_sha256": "0a78f6402c690e5105f6332aa57000f81a4113840a2fb48f54185f56ba20ed98"
+        },
+        "858": {
+          "frame": 858,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0858.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0858.bin",
+          "ram_sha256": "d8b88bbffaa6bbb893e8cdf491fb0cd94fddae211094ad331d96bbe572ff4e9c"
+        },
+        "960": {
+          "frame": 960,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0960.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0960.bin",
+          "ram_sha256": "eabc47f5a3cf613879a54100457fbfd34fd162f6a08a89a46610a51679e7d52d"
+        },
+        "1200": {
+          "frame": 1200,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_1200.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_1200.bin",
+          "ram_sha256": "d8e0823034054a451c8a62d1e7cdbbb5f077ef693e79e72c2377f81635b2630d"
+        },
+        "1205": {
+          "frame": 1205,
+          "chr_artifact_path": "capture_artifacts/experiment-a/snapshots/chr_1205.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-a/snapshots/ram_1205.bin",
+          "ram_sha256": "8d805f86ccf22a535004ae6d1fc09d5766bde04dc6d9156fcd8889a7f8083b65"
+        }
+      },
+      "snapshot_frames": [
+        20,
+        240,
+        308,
+        600,
+        621,
+        639,
+        640,
+        641,
+        821,
+        831,
+        845,
+        852,
+        857,
+        858,
+        960,
+        1200,
+        1205
+      ],
+      "overlap_reproduction_vs_companion_capture_01": {
+        "checks": [
+          {
+            "artifact": "stream:ppu_bus_writes.ndjson",
+            "experiment_a_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+            "companion_capture_01_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+            "match": true
+          },
+          {
+            "artifact": "stream:cpu_ppu_reg_writes.ndjson",
+            "experiment_a_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+            "companion_capture_01_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+            "match": true
+          },
+          {
+            "artifact": "stream:per_frame_state.ndjson",
+            "experiment_a_sha256": "62f2b4bc67bd0fcf4ae57561b88d8bc8b1192ad6bb63d9534981b167418c0cb1",
+            "companion_capture_01_sha256": "62f2b4bc67bd0fcf4ae57561b88d8bc8b1192ad6bb63d9534981b167418c0cb1",
+            "match": true
+          },
+          {
+            "artifact": "stream:mapper_writes.ndjson",
+            "experiment_a_sha256": "68c160a95b18df55dc6ab865aa2d77ea694e2fbb0030f7494a760bcc94514a66",
+            "companion_capture_01_sha256": "68c160a95b18df55dc6ab865aa2d77ea694e2fbb0030f7494a760bcc94514a66",
+            "match": true
+          },
+          {
+            "artifact": "stream:exec_events.ndjson",
+            "experiment_a_sha256": "b034cbece7805161c6439c141efb94bb5a2719b0bbbc616ba7a814e808dc5362",
+            "companion_capture_01_sha256": "b034cbece7805161c6439c141efb94bb5a2719b0bbbc616ba7a814e808dc5362",
+            "match": true
+          },
+          {
+            "artifact": "snapshot:chr_0240.bin",
+            "experiment_a_sha256": "f9722dcc1f0e37e2233d49aff3412cdc2bf8bfcdd004bd17d1d2b2c26d18acb5",
+            "companion_capture_01_sha256": "f9722dcc1f0e37e2233d49aff3412cdc2bf8bfcdd004bd17d1d2b2c26d18acb5",
+            "match": true
+          },
+          {
+            "artifact": "snapshot:chr_0600.bin",
+            "experiment_a_sha256": "657268fbddc563e3c31a2d9518d8fcd8023eb286225572f1c40a95afe91deb01",
+            "companion_capture_01_sha256": "657268fbddc563e3c31a2d9518d8fcd8023eb286225572f1c40a95afe91deb01",
+            "match": true
+          },
+          {
+            "artifact": "snapshot:chr_0960.bin",
+            "experiment_a_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "companion_capture_01_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "match": true
+          },
+          {
+            "artifact": "snapshot:chr_1200.bin",
+            "experiment_a_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "companion_capture_01_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "match": true
+          },
+          {
+            "artifact": "snapshot:chr_1205.bin",
+            "experiment_a_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "companion_capture_01_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "match": true
+          }
+        ],
+        "all_overlaps_reproduced": true,
+        "note": "All overlapping streams and snapshots (chromatic RAM, CPU RAM, per-frame state, mapper, exec events and CHR snapshots at 240/600/960/1200/1205) are byte-identical to Companion Capture 01."
+      }
+    },
+    "experiment_b_room0e": {
+      "experiment_id": "phase7-room0e-01",
+      "purpose": "Experiment B: room 0 -> 0x0E -> room 0 transition capture with state-injected harness.",
+      "capture_classification": "state_injected_harness",
+      "natural_gameplay_reachability": false,
+      "emulator": {
+        "name": "MesenCE (Mesen.exe) --testRunner",
+        "version": "2.2.1+d4fd23ec48806984f741be6bc186a648815c8ca2",
+        "executable_sha256": "ad982b4613e8847bff695d4c71b236a46fa46da1f09b3daaf0b20d7ecf2645ec",
+        "core_dll_sha256": "e231c3f7ab496aeda4238780f189441d6d246ceb8263aae258ef06c467b98757"
+      },
+      "rom": {
+        "path": "rom/dizzy.nes (isolated copy)",
+        "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "matches_source_rom": true
+      },
+      "scripts": {
+        "capture_room0e_injected.lua": {
+          "sha256": "f01ceb09da5a691750e4efd60b9b5eac094bd18105aebb49821a3cb7b924ad2e",
+          "artifact_path": "capture_artifacts/experiment-b/scripts/capture_room0e_injected.lua"
+        },
+        "run-injected.lua": {
+          "sha256": "777299872c27cbeaf154dfa0a548e2dadd13ece24d1ec538553a121e4a2127fe",
+          "artifact_path": "capture_artifacts/experiment-b/scripts/run-injected.lua"
+        },
+        "probe_room0e.lua": {
+          "sha256": "b2c27fdc128e10edacba09e9a981118f82b132bd4390a392146593bf058513b9",
+          "artifact_path": "capture_artifacts/experiment-b/scripts/probe_room0e.lua"
+        }
+      },
+      "command": "Mesen.exe --testRunner --timeout=300 --doNotSaveSettings --enableStdout --debug.scriptWindow.allowIoOsAccess=true scripts/run-injected.lua rom/dizzy.nes",
+      "run_id": "run-injected",
+      "frames_captured": 1000,
+      "frame_numbering_convention": "Frame 1 is the first endFrame; snapshots are written in endFrame(N) at scanline 240 cycle 0 before the vblank NMI; controller input is applied in inputPolled (scanline 241); a snapshot at frame N includes writes executed during frame N.",
+      "input_windows": [
+        {
+          "start": 620,
+          "end": 623,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 820,
+          "end": 823,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 920,
+          "end": 923,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 1000,
+          "end": 1003,
+          "buttons": [
+            "start"
+          ]
+        },
+        {
+          "start": 1060,
+          "end": 1140,
+          "buttons": [
+            "right"
+          ]
+        }
+      ],
+      "state_injection": {
+        "experiment_id": "phase7-room0e-01",
+        "capture_classification": "state_injected_harness",
+        "natural_gameplay_reachability": false,
+        "injection": {
+          "frame": 900,
+          "hook_pc": "$8AE4",
+          "method": "emu.write nesInternalRam one-shot preconditions",
+          "preconditions": {
+            "$9C/$9D": "$01AE",
+            "$A3": "$B0",
+            "$A5": "$11",
+            "$A9": "$00",
+            "$95-$97": "$00",
+            "$073D": "$01",
+            "$AA": "$00"
+          },
+          "natural_reachability_note": "A separate bounded natural-input attempt (1750 frames) did not reach room 0x0E; see runs/natural/natural_log.ndjson"
+        },
+        "snapshot_frames": [
+          20,
+          240,
+          308,
+          600,
+          621,
+          639,
+          640,
+          641,
+          821,
+          831,
+          845,
+          852,
+          857,
+          858,
+          899,
+          900,
+          901,
+          904,
+          905,
+          908,
+          912,
+          913,
+          914,
+          915,
+          916,
+          919,
+          923,
+          927,
+          928,
+          930,
+          960,
+          1000
+        ],
+        "room_transition_hooks": [
+          "A54D",
+          "8AE4",
+          "944A",
+          "A199",
+          "8B09",
+          "F883",
+          "868F",
+          "C500",
+          "C1E3",
+          "DE1C",
+          "C6C2",
+          "888D",
+          "8920",
+          "DEA2"
+        ],
+        "truncated": false
+      },
+      "trace_completeness": {
+        "truncated": {
+          "ppu_bus_writes": false,
+          "cpu_ppu_reg_writes": false,
+          "apu_writes": false,
+          "mapper_writes": false,
+          "state_ram_writes": false,
+          "queue_flushes": false,
+          "exec_events": false,
+          "exec_highfreq": false,
+          "per_frame_ram": false
+        },
+        "complete": true,
+        "counts": {
+          "ppu_bus_writes": 79286,
+          "cpu_ppu_reg_writes": 116754,
+          "apu_writes": 8548,
+          "mapper_writes": 6606,
+          "state_ram_writes": 186141,
+          "queue_flushes": 754,
+          "exec_events": 9579,
+          "hf_80e7_total_hits": 222895,
+          "hf_80e7_frames": 116,
+          "agg_8001_total_hits": 229313,
+          "nmi_events": 915,
+          "irq_events": 0,
+          "reset_events": 0
+        }
+      },
+      "hooks": {
+        "83E9": {
+          "count": 0,
+          "first_frame": -1,
+          "last_frame": -1
+        },
+        "8444": {
+          "count": 1,
+          "first_frame": 845,
+          "last_frame": 845
+        },
+        "C500": {
+          "count": 3,
+          "first_frame": 845,
+          "last_frame": 916
+        },
+        "C1E3": {
+          "count": 5,
+          "first_frame": 304,
+          "last_frame": 919
+        },
+        "DE1C": {
+          "count": 26,
+          "first_frame": 304,
+          "last_frame": 923
+        },
+        "C6C2": {
+          "count": 17,
+          "first_frame": 852,
+          "last_frame": 927
+        },
+        "888D": {
+          "count": 3,
+          "first_frame": 857,
+          "last_frame": 928
+        },
+        "8920": {
+          "count": 19,
+          "first_frame": 857,
+          "last_frame": 928
+        },
+        "DEA2": {
+          "count": 19,
+          "first_frame": 857,
+          "last_frame": 928
+        },
+        "FA45": {
+          "count": 3,
+          "first_frame": 20,
+          "last_frame": 621
+        },
+        "92AA": {
+          "count": 1,
+          "first_frame": 620,
+          "last_frame": 620
+        },
+        "F883": {
+          "count": 3,
+          "first_frame": 845,
+          "last_frame": 915
+        },
+        "868F": {
+          "count": 3,
+          "first_frame": 845,
+          "last_frame": 915
+        },
+        "A54D": {
+          "count": 2,
+          "first_frame": 900,
+          "last_frame": 915
+        },
+        "8AE4": {
+          "count": 114,
+          "first_frame": 859,
+          "last_frame": 1000
+        },
+        "944A": {
+          "count": 2,
+          "first_frame": 901,
+          "last_frame": 916
+        }
+      },
+      "room_transition_findings": {
+        "room_0x0E_entered_frame": 900,
+        "room_0x0E_in_id_frames": [
+          900,
+          914
+        ],
+        "return_to_room_0_frame": 915,
+        "room_loader_hooks_for_0x0E": {
+          "C1E3_frames": [
+            904
+          ],
+          "DE1C_frames": [
+            904,
+            905,
+            907,
+            908
+          ],
+          "C6C2_frames": [
+            908,
+            912
+          ],
+          "888D_frame": 913,
+          "8920_DEA2_count_at_frame_913": 9
+        },
+        "room_loader_hooks_for_return_room_0": {
+          "C1E3_frames": [
+            919
+          ],
+          "DE1C_frames": [
+            919,
+            920,
+            922,
+            923
+          ],
+          "C6C2_frames": [
+            923,
+            926,
+            927
+          ],
+          "888D_frame": 928,
+          "8920_DEA2_count_at_frame_928": 5
+        },
+        "loader_set_observation": "The scripted transition path executed the room-enter loader set (C1E3/DE1C(0..3), C6C2 inline list, 888D/8920/DEA2 HUD+T13 objects) without $92AA, $8001 init, DE1C(6), or final DE1C(4); it entered via $F883/$868F/$C500 rather than $8444. This matches the modelled static room_change operation set."
+      },
+      "trace_files": {
+        "ppu_bus_writes.ndjson": {
+          "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/ppu_bus_writes.ndjson",
+          "size_bytes": 3932018,
+          "sha256": "5ccf3acc7432d407f49ddd77eb215e5cd2bd999b9523265e9baa1c0e42d0220c"
+        },
+        "cpu_ppu_reg_writes.ndjson": {
+          "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/cpu_ppu_reg_writes.ndjson",
+          "size_bytes": 5798732,
+          "sha256": "c0d71833c7b65c4e7f0582cee416fcdf694f603d42c775f641f0e8baf2af823c"
+        },
+        "per_frame_state.ndjson": {
+          "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/per_frame_state.ndjson",
+          "size_bytes": 312069,
+          "sha256": "fa93e9d3be031b86d03732ffc71d79ae15748e81f938cde7a0e321d5ea4feaf6"
+        },
+        "state_writes.ndjson": {
+          "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/state_writes.ndjson",
+          "size_bytes": 8849512,
+          "sha256": "28600a6f9e83165ce4fffef17891b9ba9bc14d200aecbb4c833bc0abd3a8aeb5"
+        },
+        "exec_events.ndjson": {
+          "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/exec_events.ndjson",
+          "size_bytes": 1008249,
+          "sha256": "5d00dcca8f178214faec80af57f4b7b6c2244b1f53e81d2a07660b479c3fd028"
+        },
+        "ram_per_frame.bin": {
+          "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/ram_per_frame.bin",
+          "size_bytes": 2048000,
+          "sha256": "f51b6d09f7be4e54f80462a6fc573dfa30237481f9a6ed3477f4f564c747e961"
+        }
+      },
+      "snapshot_count": 32,
+      "snapshots": {
+        "20": {
+          "frame": 20,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0020.bin",
+          "chr_sha256": "c868bdd1c394fe7e269d3019f7b11388882d5a3de617251ed0717617e56d6fd6",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0020.bin",
+          "ram_sha256": "2f9ad43365c06c652011021599602c25ee3f08cb1a6d5ad2c8f8171a1a13d57b"
+        },
+        "240": {
+          "frame": 240,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0240.bin",
+          "chr_sha256": "f9722dcc1f0e37e2233d49aff3412cdc2bf8bfcdd004bd17d1d2b2c26d18acb5",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0240.bin",
+          "ram_sha256": "fb1f2414537940a8ab5d1fa32fe8d6a6fb9871085d70b2b579a7c46e7f6acd0c"
+        },
+        "308": {
+          "frame": 308,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0308.bin",
+          "chr_sha256": "eb5a971c9e60d1420394f23e2202668cc88401c13daea989ae3767bf7624da6f",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0308.bin",
+          "ram_sha256": "688b894f82e09fb3d83460ac38c192f2a0f4179290c9da61d25d460acb97c97a"
+        },
+        "600": {
+          "frame": 600,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0600.bin",
+          "chr_sha256": "657268fbddc563e3c31a2d9518d8fcd8023eb286225572f1c40a95afe91deb01",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0600.bin",
+          "ram_sha256": "54029ec11fffcfbd11b29d106d3582fa7ac597f7480d2dc27fea6b88e805ad08"
+        },
+        "621": {
+          "frame": 621,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0621.bin",
+          "chr_sha256": "48aa76404f2b0d30955b96554e48751ef87d835001a97f8670dfe244befb5705",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0621.bin",
+          "ram_sha256": "90cfc668281444fff37bce993c76f1129509d925f24170f852dd70b385753210"
+        },
+        "639": {
+          "frame": 639,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0639.bin",
+          "chr_sha256": "e447e0cf73bce9731a2a2d931a677f962a72b8a653b2caa6edaab5997c6303d5",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0639.bin",
+          "ram_sha256": "3a2e66433becf784f657017530903baffa787b88660a9c2a1b0cf85751e1e810"
+        },
+        "640": {
+          "frame": 640,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0640.bin",
+          "chr_sha256": "ea3702d220c82993725e2bc4fae1d0c42011a49dbbf66dc1f29d0716018c1053",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0640.bin",
+          "ram_sha256": "6fa2fcf3b3f2be154dcce6fc0a45bf0f9916f72ba0930bd59c3a71edeaa51f8a"
+        },
+        "641": {
+          "frame": 641,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0641.bin",
+          "chr_sha256": "6ae881cdecd22920f38c8d37cba289cfbd0b3ae317546e1307809d37ace663d5",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0641.bin",
+          "ram_sha256": "f04ddadb25ec5717013af55a157c290f6a6eaaaf5c597e5f847d3778fcb6a2ab"
+        },
+        "821": {
+          "frame": 821,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0821.bin",
+          "chr_sha256": "6ae881cdecd22920f38c8d37cba289cfbd0b3ae317546e1307809d37ace663d5",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0821.bin",
+          "ram_sha256": "d0189dad321ddd3f74e3af46605d79f2a3dc1643784f51a5efbc1932f1de873d"
+        },
+        "831": {
+          "frame": 831,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0831.bin",
+          "chr_sha256": "f0e1aeb77fc85189b5ed918d38a252c4a00c57a3bd895b14e6f4e5c165718226",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0831.bin",
+          "ram_sha256": "5f390d2f82593d0e0a7b3a41d8c629672006ba9275419eea2638f13596e56da3"
+        },
+        "845": {
+          "frame": 845,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0845.bin",
+          "chr_sha256": "5fceb1dcc21fb5b4fed615f515c85046137f3dd6f9d5483ea77194c2efbb9bbf",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0845.bin",
+          "ram_sha256": "7739aec77792fbe5b8ed28133b937a88f0b4afb9a7b8a3910b3af6a946dd4080"
+        },
+        "852": {
+          "frame": 852,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0852.bin",
+          "chr_sha256": "8edd4283d02c1b2e1b97f05432b4058e5ecc624d0b00392588701f661467d3d6",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0852.bin",
+          "ram_sha256": "412085957fa4f98b2858fef267541fb69249483e5b986356560adfe188744e58"
+        },
+        "857": {
+          "frame": 857,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0857.bin",
+          "chr_sha256": "94d542930a4a4b83d6f68451567c16f5cce31dae1194ea661803d664ecb5c801",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0857.bin",
+          "ram_sha256": "0a78f6402c690e5105f6332aa57000f81a4113840a2fb48f54185f56ba20ed98"
+        },
+        "858": {
+          "frame": 858,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0858.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0858.bin",
+          "ram_sha256": "d8b88bbffaa6bbb893e8cdf491fb0cd94fddae211094ad331d96bbe572ff4e9c"
+        },
+        "899": {
+          "frame": 899,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0899.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0899.bin",
+          "ram_sha256": "14de9cec9a51341bb2f5f91b156de59dab7c65c505501d5a92a5e771d24b68d8"
+        },
+        "900": {
+          "frame": 900,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0900.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0900.bin",
+          "ram_sha256": "0e902df7a2ea1b93ea5081176fd1ad7408472878e58e4d4141cec7054fefbfa2"
+        },
+        "901": {
+          "frame": 901,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0901.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0901.bin",
+          "ram_sha256": "f60ab0a8c74070fc5aea87c8166359ec527630485de584c9da5130b55207c222"
+        },
+        "904": {
+          "frame": 904,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0904.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0904.bin",
+          "ram_sha256": "9beffd2683d092076ec4f25a380934169135efbbc71556ffa62527837839f4aa"
+        },
+        "905": {
+          "frame": 905,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0905.bin",
+          "chr_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0905.bin",
+          "ram_sha256": "269a3664f63be5138eb0ce180d018b82f7236677fa4559965f28ff2b31a93161"
+        },
+        "908": {
+          "frame": 908,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0908.bin",
+          "chr_sha256": "c3b4c25f6350817e4534d29521450d95c433e181e4f2900711d3232f41af9819",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0908.bin",
+          "ram_sha256": "a558939a7545375bc1930793c755481361e9992e1977a99717a58a488baa7ed2"
+        },
+        "912": {
+          "frame": 912,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0912.bin",
+          "chr_sha256": "107c3452d3419cc780bbb64d4108d3b8c30bbc78f5a8df3c53dde817fba95e5b",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0912.bin",
+          "ram_sha256": "00e90423901df1044e62e434daa6e60f65443df7123040f7401beaf9b4767864"
+        },
+        "913": {
+          "frame": 913,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0913.bin",
+          "chr_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0913.bin",
+          "ram_sha256": "bf094bf0f20c13d11975c4c127aa9958b0a8971218485f2b4c3b21cd17c1f934"
+        },
+        "914": {
+          "frame": 914,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0914.bin",
+          "chr_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0914.bin",
+          "ram_sha256": "74fe5ace5be4b7f5beb0639b789a6c188da3c112d18c9305611d8bbb84b65282"
+        },
+        "915": {
+          "frame": 915,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0915.bin",
+          "chr_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0915.bin",
+          "ram_sha256": "c407b3899f9a23618cc98d239314adde148ed42680df3f9e53b2df65fc658881"
+        },
+        "916": {
+          "frame": 916,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0916.bin",
+          "chr_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0916.bin",
+          "ram_sha256": "117615991246c461fa63e10c321e141e5655bec526348e61469eb1dad2c48324"
+        },
+        "919": {
+          "frame": 919,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0919.bin",
+          "chr_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0919.bin",
+          "ram_sha256": "aaa0083a8f232aad07d68c55095d3975aed0f319cf9a8f8e9f2711bc7e0a0105"
+        },
+        "923": {
+          "frame": 923,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0923.bin",
+          "chr_sha256": "41e09ab4b7a964f46e53b7eb3ac97d24b1c693ecc9f87a39d1a69ad6e3fc2d78",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0923.bin",
+          "ram_sha256": "deeb00eb649ba7d9a7d934d16030acd070255b8f9380ad69202319ef7f0cae9f"
+        },
+        "927": {
+          "frame": 927,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0927.bin",
+          "chr_sha256": "40126663cb778031f50fd7edea3f74d65f8cbade1959dcc76ee97a9f7d9723d7",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0927.bin",
+          "ram_sha256": "4f612cdf374e97538b99a6409438c96233e8c5e47858abbc247d30e50861d72b"
+        },
+        "928": {
+          "frame": 928,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0928.bin",
+          "chr_sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0928.bin",
+          "ram_sha256": "3e54678907418fc383413d4fe9d2ec679aa008dd0792899a188c189bbc422819"
+        },
+        "930": {
+          "frame": 930,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0930.bin",
+          "chr_sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0930.bin",
+          "ram_sha256": "ba415f0d493560713cd42c141fd1bba041e296a177cb8ffde7ad4419a8b37ed2"
+        },
+        "960": {
+          "frame": 960,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0960.bin",
+          "chr_sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0960.bin",
+          "ram_sha256": "c843bf0703a3c216f0a8b79650553047f6106bbd823386c679a3e416bb18ae91"
+        },
+        "1000": {
+          "frame": 1000,
+          "chr_artifact_path": "capture_artifacts/experiment-b/snapshots/chr_1000.bin",
+          "chr_sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc",
+          "ram_artifact_path": "capture_artifacts/experiment-b/snapshots/ram_1000.bin",
+          "ram_sha256": "defb2993523464cd990e17c24cace1fce89eef1f9d0a292898daae36bb37ea2a"
+        }
+      },
+      "snapshot_frames": [
+        20,
+        240,
+        308,
+        600,
+        621,
+        639,
+        640,
+        641,
+        821,
+        831,
+        845,
+        852,
+        857,
+        858,
+        899,
+        900,
+        901,
+        904,
+        905,
+        908,
+        912,
+        913,
+        914,
+        915,
+        916,
+        919,
+        923,
+        927,
+        928,
+        930,
+        960,
+        1000
+      ],
+      "natural_reachability_attempt": {
+        "run_id": "natural",
+        "purpose": "Bounded natural-input reachability attempt for room 0x0E (before state-injected fallback).",
+        "capture_classification": "natural_input_attempt",
+        "scripts": {
+          "natural_room0e.lua": {
+            "sha256": "6ebb1b70c2cf29d7c33149100576005f670b4b24a5d86f30a0d470e31d138819",
+            "artifact_path": "capture_artifacts/experiment-b/scripts/natural_room0e.lua"
+          },
+          "run-natural.lua": {
+            "sha256": "e969286a3ea90570733c98333b7580418c2d54be403b3778748dad4f5271a35e",
+            "artifact_path": "capture_artifacts/experiment-b/scripts/run-natural.lua"
+          }
+        },
+        "input_exploration_summary": "Known Companion Capture 01 prefix through room 0 load, then 1,750-frame bounded exploration using Right/Left/Up/Down/A/B windows; the script stopped at frame 1,750. This is a bounded heuristic search, not an exhaustive reachability proof.",
+        "frames_explored": 1750,
+        "log_file": {
+          "external_relative_path": "experiments/phase7-room0e-01/runs/natural/natural_log.ndjson",
+          "artifact_path": "capture_artifacts/experiment-b/runs/natural/natural_log.ndjson",
+          "size_bytes": 14611,
+          "sha256": "3bc3c2fb43223d36bb78dc71f1e7481f26f77ccfd6a8c830953f3b9ee0f0d69f"
+        },
+        "result": {
+          "reached_room_0x0E": false,
+          "rooms_observed": [
+            0
+          ],
+          "action_state_values_observed": [
+            0,
+            1,
+            2,
+            3,
+            16,
+            17
+          ],
+          "player_x_range": [
+            160,
+            447
+          ],
+          "visited_flag_073D_values_observed": [
+            0
+          ],
+          "summary_record": {
+            "summary": true,
+            "reached_room_0e": false,
+            "entered_0e_frame": -1,
+            "max_x": 0,
+            "a5_values": null,
+            "final_room": 0
+          }
+        },
+        "conclusion": "Room 0x0E was NOT reached by natural input in this bounded attempt; visited flag $073D[0] was never set. Natural gameplay reachability remains UNKNOWN / not established. The state-injected harness was used only to validate the room loading mechanism."
+      }
+    }
+  },
+  "copied_artifacts": [
+    {
+      "artifact_path": "capture_artifacts/experiment-a/scripts/capture_intermediate.lua",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/scripts/capture_intermediate.lua",
+      "size_bytes": 20307,
+      "sha256": "34d3e1b30b52c0333714ec8904276a5702900947e85ec6803121852fb9eb09cb"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/scripts/run-a.lua",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/scripts/run-a.lua",
+      "size_bytes": 225,
+      "sha256": "4a82d6ad9995bf8c9a52f5d6d1eab1827f55449c8db5868b0cff6ce71f7fb30e"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/experiment_manifest.json",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/experiment_manifest.json",
+      "size_bytes": 1809,
+      "sha256": "7fc9de51834e0f937754c3b9b20a3abb4ccf186b29b5e23271380a7cb04318c2"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/runs/run-a/run_meta.json",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/run_meta.json",
+      "size_bytes": 5662,
+      "sha256": "b8b848ec9c00271b9399fb1aaca67154a7c12f96cea4a0cdd6b230f2b033296c"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0020.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0020.bin",
+      "size_bytes": 8192,
+      "sha256": "c868bdd1c394fe7e269d3019f7b11388882d5a3de617251ed0717617e56d6fd6"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0020.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0020.bin",
+      "size_bytes": 2048,
+      "sha256": "2f9ad43365c06c652011021599602c25ee3f08cb1a6d5ad2c8f8171a1a13d57b"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0240.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0240.bin",
+      "size_bytes": 8192,
+      "sha256": "f9722dcc1f0e37e2233d49aff3412cdc2bf8bfcdd004bd17d1d2b2c26d18acb5"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0240.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0240.bin",
+      "size_bytes": 2048,
+      "sha256": "fb1f2414537940a8ab5d1fa32fe8d6a6fb9871085d70b2b579a7c46e7f6acd0c"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0308.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0308.bin",
+      "size_bytes": 8192,
+      "sha256": "eb5a971c9e60d1420394f23e2202668cc88401c13daea989ae3767bf7624da6f"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0308.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0308.bin",
+      "size_bytes": 2048,
+      "sha256": "688b894f82e09fb3d83460ac38c192f2a0f4179290c9da61d25d460acb97c97a"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0600.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0600.bin",
+      "size_bytes": 8192,
+      "sha256": "657268fbddc563e3c31a2d9518d8fcd8023eb286225572f1c40a95afe91deb01"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0600.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0600.bin",
+      "size_bytes": 2048,
+      "sha256": "54029ec11fffcfbd11b29d106d3582fa7ac597f7480d2dc27fea6b88e805ad08"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0621.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0621.bin",
+      "size_bytes": 8192,
+      "sha256": "48aa76404f2b0d30955b96554e48751ef87d835001a97f8670dfe244befb5705"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0621.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0621.bin",
+      "size_bytes": 2048,
+      "sha256": "90cfc668281444fff37bce993c76f1129509d925f24170f852dd70b385753210"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0639.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0639.bin",
+      "size_bytes": 8192,
+      "sha256": "e447e0cf73bce9731a2a2d931a677f962a72b8a653b2caa6edaab5997c6303d5"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0639.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0639.bin",
+      "size_bytes": 2048,
+      "sha256": "3a2e66433becf784f657017530903baffa787b88660a9c2a1b0cf85751e1e810"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0640.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0640.bin",
+      "size_bytes": 8192,
+      "sha256": "ea3702d220c82993725e2bc4fae1d0c42011a49dbbf66dc1f29d0716018c1053"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0640.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0640.bin",
+      "size_bytes": 2048,
+      "sha256": "6fa2fcf3b3f2be154dcce6fc0a45bf0f9916f72ba0930bd59c3a71edeaa51f8a"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0641.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0641.bin",
+      "size_bytes": 8192,
+      "sha256": "6ae881cdecd22920f38c8d37cba289cfbd0b3ae317546e1307809d37ace663d5"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0641.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0641.bin",
+      "size_bytes": 2048,
+      "sha256": "f04ddadb25ec5717013af55a157c290f6a6eaaaf5c597e5f847d3778fcb6a2ab"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0821.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0821.bin",
+      "size_bytes": 8192,
+      "sha256": "6ae881cdecd22920f38c8d37cba289cfbd0b3ae317546e1307809d37ace663d5"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0821.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0821.bin",
+      "size_bytes": 2048,
+      "sha256": "d0189dad321ddd3f74e3af46605d79f2a3dc1643784f51a5efbc1932f1de873d"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0831.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0831.bin",
+      "size_bytes": 8192,
+      "sha256": "f0e1aeb77fc85189b5ed918d38a252c4a00c57a3bd895b14e6f4e5c165718226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0831.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0831.bin",
+      "size_bytes": 2048,
+      "sha256": "5f390d2f82593d0e0a7b3a41d8c629672006ba9275419eea2638f13596e56da3"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0845.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0845.bin",
+      "size_bytes": 8192,
+      "sha256": "5fceb1dcc21fb5b4fed615f515c85046137f3dd6f9d5483ea77194c2efbb9bbf"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0845.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0845.bin",
+      "size_bytes": 2048,
+      "sha256": "7739aec77792fbe5b8ed28133b937a88f0b4afb9a7b8a3910b3af6a946dd4080"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0852.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0852.bin",
+      "size_bytes": 8192,
+      "sha256": "8edd4283d02c1b2e1b97f05432b4058e5ecc624d0b00392588701f661467d3d6"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0852.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0852.bin",
+      "size_bytes": 2048,
+      "sha256": "412085957fa4f98b2858fef267541fb69249483e5b986356560adfe188744e58"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0857.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0857.bin",
+      "size_bytes": 8192,
+      "sha256": "94d542930a4a4b83d6f68451567c16f5cce31dae1194ea661803d664ecb5c801"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0857.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0857.bin",
+      "size_bytes": 2048,
+      "sha256": "0a78f6402c690e5105f6332aa57000f81a4113840a2fb48f54185f56ba20ed98"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0858.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0858.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0858.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0858.bin",
+      "size_bytes": 2048,
+      "sha256": "d8b88bbffaa6bbb893e8cdf491fb0cd94fddae211094ad331d96bbe572ff4e9c"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_0960.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_0960.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_0960.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_0960.bin",
+      "size_bytes": 2048,
+      "sha256": "eabc47f5a3cf613879a54100457fbfd34fd162f6a08a89a46610a51679e7d52d"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_1200.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_1200.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_1200.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_1200.bin",
+      "size_bytes": 2048,
+      "sha256": "d8e0823034054a451c8a62d1e7cdbbb5f077ef693e79e72c2377f81635b2630d"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/chr_1205.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/chr_1205.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-a/snapshots/ram_1205.bin",
+      "external_relative_path": "experiments/phase7-intermediate-snapshots-01/runs/run-a/snapshots/ram_1205.bin",
+      "size_bytes": 2048,
+      "sha256": "8d805f86ccf22a535004ae6d1fc09d5766bde04dc6d9156fcd8889a7f8083b65"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/scripts/capture_room0e_injected.lua",
+      "external_relative_path": "experiments/phase7-room0e-01/scripts/capture_room0e_injected.lua",
+      "size_bytes": 23488,
+      "sha256": "f01ceb09da5a691750e4efd60b9b5eac094bd18105aebb49821a3cb7b924ad2e"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/scripts/run-injected.lua",
+      "external_relative_path": "experiments/phase7-room0e-01/scripts/run-injected.lua",
+      "size_bytes": 229,
+      "sha256": "777299872c27cbeaf154dfa0a548e2dadd13ece24d1ec538553a121e4a2127fe"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/scripts/natural_room0e.lua",
+      "external_relative_path": "experiments/phase7-room0e-01/scripts/natural_room0e.lua",
+      "size_bytes": 2659,
+      "sha256": "6ebb1b70c2cf29d7c33149100576005f670b4b24a5d86f30a0d470e31d138819"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/scripts/run-natural.lua",
+      "external_relative_path": "experiments/phase7-room0e-01/scripts/run-natural.lua",
+      "size_bytes": 91,
+      "sha256": "e969286a3ea90570733c98333b7580418c2d54be403b3778748dad4f5271a35e"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/scripts/probe_room0e.lua",
+      "external_relative_path": "experiments/phase7-room0e-01/scripts/probe_room0e.lua",
+      "size_bytes": 3597,
+      "sha256": "b2c27fdc128e10edacba09e9a981118f82b132bd4390a392146593bf058513b9"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/runs/run-injected/run_meta.json",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/run_meta.json",
+      "size_bytes": 6053,
+      "sha256": "a732e316f1372f1a7677ae34ac062477b8617391bd62e929abeaecdb98709c9e"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/runs/run-injected/room0e_capture_metadata.json",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/room0e_capture_metadata.json",
+      "size_bytes": 800,
+      "sha256": "6f673fa9a769304086e7f4c3db8438c8551bc67d3178a131f863136367b8ce3c"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/runs/run-injected/room0e_state.ndjson",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/room0e_state.ndjson",
+      "size_bytes": 97561,
+      "sha256": "b8550bab461da8a9cf2c0c48c3e509f82b2535671db23a0ce41457979c0964f3"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/runs/natural/natural_log.ndjson",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/natural/natural_log.ndjson",
+      "size_bytes": 14611,
+      "sha256": "3bc3c2fb43223d36bb78dc71f1e7481f26f77ccfd6a8c830953f3b9ee0f0d69f"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0020.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0020.bin",
+      "size_bytes": 8192,
+      "sha256": "c868bdd1c394fe7e269d3019f7b11388882d5a3de617251ed0717617e56d6fd6"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0020.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0020.bin",
+      "size_bytes": 2048,
+      "sha256": "2f9ad43365c06c652011021599602c25ee3f08cb1a6d5ad2c8f8171a1a13d57b"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0240.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0240.bin",
+      "size_bytes": 8192,
+      "sha256": "f9722dcc1f0e37e2233d49aff3412cdc2bf8bfcdd004bd17d1d2b2c26d18acb5"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0240.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0240.bin",
+      "size_bytes": 2048,
+      "sha256": "fb1f2414537940a8ab5d1fa32fe8d6a6fb9871085d70b2b579a7c46e7f6acd0c"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0308.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0308.bin",
+      "size_bytes": 8192,
+      "sha256": "eb5a971c9e60d1420394f23e2202668cc88401c13daea989ae3767bf7624da6f"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0308.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0308.bin",
+      "size_bytes": 2048,
+      "sha256": "688b894f82e09fb3d83460ac38c192f2a0f4179290c9da61d25d460acb97c97a"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0600.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0600.bin",
+      "size_bytes": 8192,
+      "sha256": "657268fbddc563e3c31a2d9518d8fcd8023eb286225572f1c40a95afe91deb01"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0600.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0600.bin",
+      "size_bytes": 2048,
+      "sha256": "54029ec11fffcfbd11b29d106d3582fa7ac597f7480d2dc27fea6b88e805ad08"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0621.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0621.bin",
+      "size_bytes": 8192,
+      "sha256": "48aa76404f2b0d30955b96554e48751ef87d835001a97f8670dfe244befb5705"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0621.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0621.bin",
+      "size_bytes": 2048,
+      "sha256": "90cfc668281444fff37bce993c76f1129509d925f24170f852dd70b385753210"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0639.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0639.bin",
+      "size_bytes": 8192,
+      "sha256": "e447e0cf73bce9731a2a2d931a677f962a72b8a653b2caa6edaab5997c6303d5"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0639.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0639.bin",
+      "size_bytes": 2048,
+      "sha256": "3a2e66433becf784f657017530903baffa787b88660a9c2a1b0cf85751e1e810"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0640.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0640.bin",
+      "size_bytes": 8192,
+      "sha256": "ea3702d220c82993725e2bc4fae1d0c42011a49dbbf66dc1f29d0716018c1053"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0640.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0640.bin",
+      "size_bytes": 2048,
+      "sha256": "6fa2fcf3b3f2be154dcce6fc0a45bf0f9916f72ba0930bd59c3a71edeaa51f8a"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0641.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0641.bin",
+      "size_bytes": 8192,
+      "sha256": "6ae881cdecd22920f38c8d37cba289cfbd0b3ae317546e1307809d37ace663d5"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0641.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0641.bin",
+      "size_bytes": 2048,
+      "sha256": "f04ddadb25ec5717013af55a157c290f6a6eaaaf5c597e5f847d3778fcb6a2ab"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0821.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0821.bin",
+      "size_bytes": 8192,
+      "sha256": "6ae881cdecd22920f38c8d37cba289cfbd0b3ae317546e1307809d37ace663d5"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0821.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0821.bin",
+      "size_bytes": 2048,
+      "sha256": "d0189dad321ddd3f74e3af46605d79f2a3dc1643784f51a5efbc1932f1de873d"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0831.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0831.bin",
+      "size_bytes": 8192,
+      "sha256": "f0e1aeb77fc85189b5ed918d38a252c4a00c57a3bd895b14e6f4e5c165718226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0831.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0831.bin",
+      "size_bytes": 2048,
+      "sha256": "5f390d2f82593d0e0a7b3a41d8c629672006ba9275419eea2638f13596e56da3"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0845.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0845.bin",
+      "size_bytes": 8192,
+      "sha256": "5fceb1dcc21fb5b4fed615f515c85046137f3dd6f9d5483ea77194c2efbb9bbf"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0845.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0845.bin",
+      "size_bytes": 2048,
+      "sha256": "7739aec77792fbe5b8ed28133b937a88f0b4afb9a7b8a3910b3af6a946dd4080"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0852.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0852.bin",
+      "size_bytes": 8192,
+      "sha256": "8edd4283d02c1b2e1b97f05432b4058e5ecc624d0b00392588701f661467d3d6"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0852.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0852.bin",
+      "size_bytes": 2048,
+      "sha256": "412085957fa4f98b2858fef267541fb69249483e5b986356560adfe188744e58"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0857.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0857.bin",
+      "size_bytes": 8192,
+      "sha256": "94d542930a4a4b83d6f68451567c16f5cce31dae1194ea661803d664ecb5c801"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0857.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0857.bin",
+      "size_bytes": 2048,
+      "sha256": "0a78f6402c690e5105f6332aa57000f81a4113840a2fb48f54185f56ba20ed98"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0858.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0858.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0858.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0858.bin",
+      "size_bytes": 2048,
+      "sha256": "d8b88bbffaa6bbb893e8cdf491fb0cd94fddae211094ad331d96bbe572ff4e9c"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0899.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0899.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0899.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0899.bin",
+      "size_bytes": 2048,
+      "sha256": "14de9cec9a51341bb2f5f91b156de59dab7c65c505501d5a92a5e771d24b68d8"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0900.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0900.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0900.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0900.bin",
+      "size_bytes": 2048,
+      "sha256": "0e902df7a2ea1b93ea5081176fd1ad7408472878e58e4d4141cec7054fefbfa2"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0901.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0901.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0901.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0901.bin",
+      "size_bytes": 2048,
+      "sha256": "f60ab0a8c74070fc5aea87c8166359ec527630485de584c9da5130b55207c222"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0904.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0904.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0904.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0904.bin",
+      "size_bytes": 2048,
+      "sha256": "9beffd2683d092076ec4f25a380934169135efbbc71556ffa62527837839f4aa"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0905.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0905.bin",
+      "size_bytes": 8192,
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0905.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0905.bin",
+      "size_bytes": 2048,
+      "sha256": "269a3664f63be5138eb0ce180d018b82f7236677fa4559965f28ff2b31a93161"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0908.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0908.bin",
+      "size_bytes": 8192,
+      "sha256": "c3b4c25f6350817e4534d29521450d95c433e181e4f2900711d3232f41af9819"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0908.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0908.bin",
+      "size_bytes": 2048,
+      "sha256": "a558939a7545375bc1930793c755481361e9992e1977a99717a58a488baa7ed2"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0912.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0912.bin",
+      "size_bytes": 8192,
+      "sha256": "107c3452d3419cc780bbb64d4108d3b8c30bbc78f5a8df3c53dde817fba95e5b"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0912.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0912.bin",
+      "size_bytes": 2048,
+      "sha256": "00e90423901df1044e62e434daa6e60f65443df7123040f7401beaf9b4767864"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0913.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0913.bin",
+      "size_bytes": 8192,
+      "sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0913.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0913.bin",
+      "size_bytes": 2048,
+      "sha256": "bf094bf0f20c13d11975c4c127aa9958b0a8971218485f2b4c3b21cd17c1f934"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0914.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0914.bin",
+      "size_bytes": 8192,
+      "sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0914.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0914.bin",
+      "size_bytes": 2048,
+      "sha256": "74fe5ace5be4b7f5beb0639b789a6c188da3c112d18c9305611d8bbb84b65282"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0915.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0915.bin",
+      "size_bytes": 8192,
+      "sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0915.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0915.bin",
+      "size_bytes": 2048,
+      "sha256": "c407b3899f9a23618cc98d239314adde148ed42680df3f9e53b2df65fc658881"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0916.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0916.bin",
+      "size_bytes": 8192,
+      "sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0916.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0916.bin",
+      "size_bytes": 2048,
+      "sha256": "117615991246c461fa63e10c321e141e5655bec526348e61469eb1dad2c48324"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0919.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0919.bin",
+      "size_bytes": 8192,
+      "sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0919.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0919.bin",
+      "size_bytes": 2048,
+      "sha256": "aaa0083a8f232aad07d68c55095d3975aed0f319cf9a8f8e9f2711bc7e0a0105"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0923.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0923.bin",
+      "size_bytes": 8192,
+      "sha256": "41e09ab4b7a964f46e53b7eb3ac97d24b1c693ecc9f87a39d1a69ad6e3fc2d78"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0923.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0923.bin",
+      "size_bytes": 2048,
+      "sha256": "deeb00eb649ba7d9a7d934d16030acd070255b8f9380ad69202319ef7f0cae9f"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0927.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0927.bin",
+      "size_bytes": 8192,
+      "sha256": "40126663cb778031f50fd7edea3f74d65f8cbade1959dcc76ee97a9f7d9723d7"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0927.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0927.bin",
+      "size_bytes": 2048,
+      "sha256": "4f612cdf374e97538b99a6409438c96233e8c5e47858abbc247d30e50861d72b"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0928.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0928.bin",
+      "size_bytes": 8192,
+      "sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0928.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0928.bin",
+      "size_bytes": 2048,
+      "sha256": "3e54678907418fc383413d4fe9d2ec679aa008dd0792899a188c189bbc422819"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0930.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0930.bin",
+      "size_bytes": 8192,
+      "sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0930.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0930.bin",
+      "size_bytes": 2048,
+      "sha256": "ba415f0d493560713cd42c141fd1bba041e296a177cb8ffde7ad4419a8b37ed2"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_0960.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_0960.bin",
+      "size_bytes": 8192,
+      "sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_0960.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_0960.bin",
+      "size_bytes": 2048,
+      "sha256": "c843bf0703a3c216f0a8b79650553047f6106bbd823386c679a3e416bb18ae91"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/chr_1000.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/chr_1000.bin",
+      "size_bytes": 8192,
+      "sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc"
+    },
+    {
+      "artifact_path": "capture_artifacts/experiment-b/snapshots/ram_1000.bin",
+      "external_relative_path": "experiments/phase7-room0e-01/runs/run-injected/snapshots/ram_1000.bin",
+      "size_bytes": 2048,
+      "sha256": "defb2993523464cd990e17c24cace1fce89eef1f9d0a292898daae36bb37ea2a"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "additional_observed_sfx": {
+    "20": {
+      "counts": {
+        "reference": 1,
+        "runtime": 1
+      },
+      "role": "hidden-secret overlap reward (bank13)"
+    },
+    "6": {
+      "counts": {
+        "reference": 0,
+        "runtime": 0
+      },
+      "role": "9390 ambient overlap cooldown (unobserved, count0)"
+    }
+  },
+  "apu_register_model": {
+    "compared_frame_range": [
+      900,
+      3600
+    ],
+    "compared_frames": 2701,
+    "excluded_registers": [
+      "$4014 OAM DMA",
+      "$4016/$4017 controller ports"
+    ],
+    "frame899_note": "Reference frame 899 has 7 driver writes already reflected in the v0.11 IR audio driver initial state (audio_init_match=true); register-stream comparison starts at frame 900 (runtime tick 1).",
+    "match": true,
+    "mismatch_frames": 0,
+    "reference_register_counts": {
+      "$4000": 2700,
+      "$4001": 116,
+      "$4002": 1093,
+      "$4003": 116,
+      "$4004": 2716,
+      "$4005": 199,
+      "$4006": 2706,
+      "$4007": 1940,
+      "$4008": 2701,
+      "$4009": 326,
+      "$400A": 2701,
+      "$400B": 326,
+      "$400C": 2760,
+      "$400D": 254,
+      "$400E": 1309,
+      "$400F": 258,
+      "$4011": 1,
+      "$4015": 2702
+    },
+    "runtime_register_counts": {
+      "$4000": 2700,
+      "$4001": 116,
+      "$4002": 1093,
+      "$4003": 116,
+      "$4004": 2716,
+      "$4005": 199,
+      "$4006": 2706,
+      "$4007": 1940,
+      "$4008": 2701,
+      "$4009": 326,
+      "$400A": 2701,
+      "$400B": 326,
+      "$400C": 2760,
+      "$400D": 254,
+      "$400E": 1309,
+      "$400F": 258,
+      "$4011": 1,
+      "$4015": 2702
+    },
+    "runtime_write_count": 24924,
+    "writes_compared": 24924
+  },
+  "deferred_song": {
+    "countdown_after_request": 0,
+    "desired_song_at_1691_after_tick": 8,
+    "match": true,
+    "reference_EFF0": [
+      {
+        "song": 8,
+        "tick": 792
+      }
+    ],
+    "runtime_requests": [
+      {
+        "resource": null,
+        "song": 8,
+        "tick": 792
+      }
+    ]
+  },
+  "driver_state": {
+    "checks": 440426,
+    "mapped_driver_variables": 163,
+    "match": true,
+    "mismatch_frames": 0,
+    "mismatch_vars": {}
+  },
+  "entry_cpu": "$93A2",
+  "event_contract": {
+    "exact_match": true,
+    "reference": null,
+    "reference_by_id": {
+      "12": 3,
+      "15": 1,
+      "19": 38,
+      "20": 1,
+      "9": 16
+    },
+    "reference_total": 59,
+    "runtime": null,
+    "runtime_by_id": {
+      "12": 3,
+      "15": 1,
+      "19": 38,
+      "20": 1,
+      "9": 16
+    },
+    "runtime_total": 59
+  },
+  "evidence": [
+    "output/semantic-model-v2/phase-11/verification/comparison_results.json",
+    "output/semantic-model-v2/phase-11/verification/DIFFERENTIAL_VERIFICATION_REPORT.md",
+    "output/semantic-model-v2/phase-11/work/bank8_driver.asm",
+    "tools/game_ir/extract_phase11_assets.py"
+  ],
+  "ir_version": "0.11.0",
+  "layer_status": {
+    "layer_a_event_contract": "CONFIRMED EXACT (59 F98D calls, EFF0 requests, deferred song countdown)",
+    "layer_b_driver_channel_state": "CONFIRMED EXACT (175 mapped driver RAM bytes x 2702 frames; channel fields, instruments, envelope, arpeggio, vibrato, bend, SFX override/restore)",
+    "layer_c_apu_register_writes": "CONFIRMED EXACT (24,924 filtered writes frames900-3600)",
+    "layer_d_waveform_synthesis": "DEFERRED / NOT IMPLEMENTED"
+  },
+  "model": "bank8_apu_driver_register_model",
+  "schema": "rom-inspector-phase11-audio-summary/1",
+  "sfx_api_cpu": "$F98D-$F9AD (fixed SFX table $F9AE, fallback $F9C3)",
+  "song_api_cpu": "$EFF0-$F003",
+  "state_base_cpu": "$0300",
+  "targets": {
+    "sfx_12": {
+      "event_exact": true,
+      "reference_count": 3,
+      "register_stream_exact": true,
+      "role": "T13 pickup SFX",
+      "runtime_count": 3
+    },
+    "sfx_15": {
+      "event_exact": true,
+      "reference_count": 1,
+      "register_stream_exact": true,
+      "role": "scripted room transition SFX",
+      "runtime_count": 1
+    },
+    "sfx_19": {
+      "event_exact": true,
+      "reference_count": 38,
+      "register_stream_exact": true,
+      "role": "meter increase / handler6 platform / entry58 bonus",
+      "runtime_count": 38
+    },
+    "sfx_9": {
+      "event_exact": true,
+      "reference_count": 16,
+      "register_stream_exact": true,
+      "role": "T02 handler-2/3 param9 entry61/62 score reward sequence",
+      "runtime_count": 16
+    },
+    "song_11": {
+      "apu_registers_exact": true,
+      "boot_reference_frames": [
+        845
+      ],
+      "driver_state_at_frame899_exact": true,
+      "driver_state_exact": true,
+      "role": "boot song still active at frame 899; switched off by deferred request frame 620 countdown reaching 0? state init derived; EFF0 frame845 requests song11 during load",
+      "runtime_initial": [
+        {
+          "event": "music.start",
+          "music_id": 11,
+          "resource": "audio.music_song_11",
+          "tick": 0,
+          "type": "music"
+        }
+      ]
+    },
+    "song_8": {
+      "apu_registers_exact": true,
+      "driver_state_exact": true,
+      "event_exact": true,
+      "request_frame": [
+        1691
+      ],
+      "role": "right-side Room 0x0E deferred song request on entering Room 0x0E",
+      "runtime_tick": [
+        792
+      ]
+    }
+  },
+  "waveform_synthesis": {
+    "evidence": [
+      "APU register-write stream exact for 2,701 frames / 24,924 writes",
+      "no oscillator/LFSR/envelope-clock audio-rate synthesis implemented or claimed"
+    ],
+    "status": "DEFERRED_NOT_IMPLEMENTED"
+  }
+}

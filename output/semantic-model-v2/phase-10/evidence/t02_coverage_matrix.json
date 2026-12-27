@@ -1,0 +1,209 @@
+{
+  "categories": [
+    "STATICALLY_IDENTIFIED",
+    "DYNAMICALLY_REACHED",
+    "EFFECT_OBSERVED",
+    "RECONSTRUCTED",
+    "DIFFERENTIALLY_VERIFIED",
+    "UNRESOLVED",
+    "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+  ],
+  "room_0_entries": [
+    {
+      "entry_index": 0,
+      "handler_cpu": "$9365",
+      "handler_index": 2,
+      "notes": "Declarative v0.10 handler replaces the Phase 9 hand-expanded procedure; rendered quad matches at Room-0 OAM checkpoints; overlap not triggered in this scenario (flag word stays 255).",
+      "parameter": 11,
+      "screen_y": 134,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "EFFECT_OBSERVED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED"
+      ],
+      "world_x": 80
+    },
+    {
+      "entry_index": 1,
+      "handler_cpu": "$93CA",
+      "handler_index": 3,
+      "notes": "High object off-screen/unreachable in Room 0 scenario; flag bit verified unchanged.",
+      "parameter": 11,
+      "screen_y": 46,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "world_x": 356
+    }
+  ],
+  "room_0e_entries": [
+    {
+      "entry_index": 54,
+      "handler_cpu": "$919E",
+      "handler_index": 0,
+      "max_y": 146,
+      "min_y": 52,
+      "notes": "Visible frames ~1899-2705; state $04E5/$04E6 modelled/mapped; rendering (head+chain) in 38 OAM checkpoints; meter +20 at tick 1237 with 20 SFX 19 events.",
+      "parameter": 25,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "EFFECT_OBSERVED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED"
+      ],
+      "world_x": 400
+    },
+    {
+      "entry_index": 55,
+      "handler_cpu": "$919E",
+      "handler_index": 0,
+      "max_y": 130,
+      "min_y": 80,
+      "notes": "Handler executes every Room-0E frame; object never enters the 256px view (player max world_x 841, min 272; left edge 144..595) so no effect beyond unchanged state $04E7/$04E8 is observable in the scenario.",
+      "parameter": 26,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "world_x": 1096
+    },
+    {
+      "entry_index": 56,
+      "handler_cpu": "$919E",
+      "handler_index": 0,
+      "max_y": 165,
+      "min_y": 110,
+      "notes": "Off-screen for the whole scenario; state $04E9/$04EA verified constant 0.",
+      "parameter": 27,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "world_x": 1170
+    },
+    {
+      "entry_index": 57,
+      "handler_cpu": "$919E",
+      "handler_index": 0,
+      "max_y": 100,
+      "min_y": 65,
+      "notes": "Off-screen for the whole scenario; state $04EB/$04EC verified constant 0.",
+      "parameter": 28,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "world_x": 2018
+    },
+    {
+      "entry_index": 58,
+      "handler_cpu": "$919E",
+      "handler_index": 0,
+      "max_y": 40,
+      "min_y": 8,
+      "notes": "Off-screen for the whole scenario; state $04ED/$04EE verified constant 0.",
+      "parameter": 29,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "world_x": 1650
+    },
+    {
+      "entry_index": 59,
+      "flag_bit": 3,
+      "flag_mask": 8,
+      "flag_var": "script.flag_word7",
+      "handler_cpu": "$9365",
+      "handler_index": 2,
+      "notes": "Jump overlap at tick 1465 toggles $077B bit3 (0xFF->0xF7); pickup state $1C with 8 SFX 9 and +8 score; OAM quads match including wrap draw while entering from the right.",
+      "parameter": 8,
+      "screen_y": 116,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "EFFECT_OBSERVED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED"
+      ],
+      "world_x": 377
+    },
+    {
+      "entry_index": 60,
+      "flag_bit": 4,
+      "flag_mask": 16,
+      "flag_var": "script.flag_word7",
+      "handler_cpu": "$93CA",
+      "handler_index": 3,
+      "notes": "Visible at spawn; overlap at tick 774 toggles $077B bit4 (0xFF->0xEF); pickup state $1C with 8 SFX 9 and +8 score; OAM block match at ticks 0..774 incl. overlap tick and absence at 775+.",
+      "parameter": 8,
+      "screen_y": 150,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "EFFECT_OBSERVED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED"
+      ],
+      "world_x": 835
+    },
+    {
+      "entry_index": 61,
+      "flag_bit": 5,
+      "flag_mask": 32,
+      "flag_var": "script.flag_word7",
+      "handler_cpu": "$9365",
+      "handler_index": 2,
+      "notes": "Handler executes and draws only when visible; object never enters the view; flag bit verified unchanged.",
+      "parameter": 9,
+      "screen_y": 80,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "world_x": 1330
+    },
+    {
+      "entry_index": 62,
+      "flag_bit": 6,
+      "flag_mask": 64,
+      "flag_var": "script.flag_word7",
+      "handler_cpu": "$93CA",
+      "handler_index": 3,
+      "notes": "Off-screen; flag bit verified unchanged.",
+      "parameter": 9,
+      "screen_y": 55,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "world_x": 1456
+    }
+  ],
+  "schema": "rom-inspector-phase10-t02-coverage/1"
+}

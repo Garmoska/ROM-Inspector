@@ -1,0 +1,58 @@
+{
+  "claims_by_evidence_status": {
+    "CONFLICTING_EVIDENCE": 3,
+    "DIFFERENTIALLY_VERIFIED": 5,
+    "GUIDE_REPORTED": 178,
+    "IR_IMPLEMENTED": 11,
+    "MAP_REFERENCE": 14,
+    "RUNTIME_OBSERVED": 6,
+    "STATICALLY_CONFIRMED": 76
+  },
+  "claims_by_source": {
+    "KGifford-GameFAQs-1998": 157,
+    "PHASE13A-EVIDENCE": 66,
+    "PROJECT-PHASE10-REPORT": 6,
+    "PROJECT-PHASE11-REPORT": 1,
+    "PROJECT-PHASE12-GAME-IR": 11,
+    "PROJECT-PHASE12-REPORT": 4,
+    "PROJECT-PHASE7-INVENTORY": 13,
+    "Yolkfolk-GameArchive": 29,
+    "Yolkfolk-HelplineTranscript-1993": 6
+  },
+  "claims_missing_source": [],
+  "claims_total": 293,
+  "differentially_verified_claims": [
+    {
+      "claim_id": "CLM-GUIDE-ITEM-001-DIFF",
+      "statement": "Phase 10 differential verification: 3 T13 pickups exact (records 9/60/11), 0 mandatory mismatches. | Phase 10 differential verification: item use exact (record 9, Room 0).",
+      "subject_id": "GUIDE-ITEM-001"
+    },
+    {
+      "claim_id": "CLM-GUIDE-ITEM-003-DIFF",
+      "statement": "Phase 10 differential verification: 3 T13 pickups exact (records 9/60/11), 0 mandatory mismatches.",
+      "subject_id": "GUIDE-ITEM-003"
+    },
+    {
+      "claim_id": "CLM-GUIDE-ITEM-011-DIFF",
+      "statement": "Phase 10 differential verification: 3 T13 pickups exact (records 9/60/11), 0 mandatory mismatches.",
+      "subject_id": "GUIDE-ITEM-011"
+    },
+    {
+      "claim_id": "CLM-GUIDE-ITEM-013-DIFF",
+      "statement": "Phase 11 differential verification: record 7 pickup exact, 0 mandatory mismatches; re-verified in Phase 12 Scenario A.",
+      "subject_id": "GUIDE-ITEM-013"
+    },
+    {
+      "claim_id": "CLM-ROM-ITEM-001-DIFF",
+      "statement": "Phase 12 Scenario B differential verification: pickup tick 1277, item use tick 1597 and lift events exact; 0 mandatory mismatches. Phase 12 Scenario B differential verification: item use and lift activation/ride/arrival exact; 0 mandatory mismatches.",
+      "subject_id": "ROM-ITEM-001"
+    }
+  ],
+  "generated": "2026-12-26",
+  "guide_claims_with_edition_scope": 192,
+  "guide_reported_claims_total": 192,
+  "phase": "13A",
+  "promotion_rule": "Guide-derived claims remain GUIDE_REPORTED/MAP_REFERENCE. Stronger statuses are attached only to separate records backed by independent static/runtime/IR evidence, and every such record cites an internal source.",
+  "schema": "rom-inspector-phase13a-claims-audit/1",
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+}

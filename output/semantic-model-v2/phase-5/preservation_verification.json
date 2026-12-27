@@ -1,0 +1,121 @@
+{
+  "schema": "rom-inspector-semantic-model-v2-preservation-verification/1",
+  "baseline_path": "output/semantic-model-v2/phase-5/preservation_baseline.sha256.json",
+  "verification_method": "Recompute SHA-256 for every file in preservation_baseline.sha256.json and compare byte-for-byte; list files added since baseline outside cache directories.",
+  "expected_modified_files": [
+    "pyproject.toml",
+    "requirements.txt"
+  ],
+  "files_baseline_count": 946,
+  "files_unchanged_count": 944,
+  "modified_existing_files": [
+    {
+      "path": "pyproject.toml",
+      "category": "project_config",
+      "before_sha256": "8af1c1f1d5d7a7c58afeab5da098ae910a67f167a2695f3550bb1f665147d258",
+      "after_sha256": "7e90f34b13abcebc908fcb468c01ea0df7be47f4fdc3cedf55ac384a1c472b77",
+      "expected_allowed": true
+    },
+    {
+      "path": "requirements.txt",
+      "category": "project_config",
+      "before_sha256": "6311ab0f9345e56c83860af6581da5547146905bd7d25ee1c88e473a8e0a8fb1",
+      "after_sha256": "c0dc7ca8127a72f02254767e021e1ed92ad8cf7a2f0181f29c5972d1ca54f55f",
+      "expected_allowed": true
+    }
+  ],
+  "missing_baseline_files": [],
+  "new_files_outside_approved_scope": [],
+  "new_files_in_approved_implementation_scope": [
+    {
+      "path": "docs/semantic-model-v2/SEMANTIC_MODEL_V2.md",
+      "size_bytes": 15071,
+      "sha256": "a387a946d509f768958494262dc3677f546baf996ddb8a37e64147550e5d78d7"
+    },
+    {
+      "path": "src/rom_inspector/semantic_model_v2.py",
+      "size_bytes": 129000,
+      "sha256": "1f84dd4f702f3f83870cedeac50906dc9d89a580b6bb5574c1f0f658bf8d7074"
+    },
+    {
+      "path": "src/rom_inspector/semantic_model_v2.schema.json",
+      "size_bytes": 57737,
+      "sha256": "18643bab2a1716133113d3e6897ac2d256ab6414949414adf350f35d317f1c10"
+    },
+    {
+      "path": "tests/test_semantic_model_v2.py",
+      "size_bytes": 26459,
+      "sha256": "677486b5a7959615955768330540b5f1820f93f03b141e1cfa09607c5ecc5557"
+    }
+  ],
+  "category_verification": {
+    "captures": {
+      "baseline_files": 340,
+      "unchanged": 340,
+      "modified": 0,
+      "missing": 0
+    },
+    "docs_and_reports": {
+      "baseline_files": 12,
+      "unchanged": 12,
+      "modified": 0,
+      "missing": 0
+    },
+    "existing_pipeline_outputs": {
+      "baseline_files": 443,
+      "unchanged": 443,
+      "modified": 0,
+      "missing": 0
+    },
+    "existing_source_and_tests": {
+      "baseline_files": 38,
+      "unchanged": 38,
+      "modified": 0,
+      "missing": 0
+    },
+    "phase4_artifacts": {
+      "baseline_files": 3,
+      "unchanged": 3,
+      "modified": 0,
+      "missing": 0
+    },
+    "phase5_artifacts": {
+      "baseline_files": 3,
+      "unchanged": 3,
+      "modified": 0,
+      "missing": 0
+    },
+    "project_config": {
+      "baseline_files": 3,
+      "unchanged": 1,
+      "modified": 2,
+      "missing": 0
+    },
+    "rom_files": {
+      "baseline_files": 7,
+      "unchanged": 7,
+      "modified": 0,
+      "missing": 0
+    },
+    "tools": {
+      "baseline_files": 97,
+      "unchanged": 97,
+      "modified": 0,
+      "missing": 0
+    }
+  },
+  "protected_categories": [
+    "phase4_artifacts",
+    "phase5_artifacts",
+    "rom_files",
+    "captures",
+    "existing_pipeline_outputs",
+    "existing_source_and_tests",
+    "tools",
+    "docs_and_reports"
+  ],
+  "protected_files_changed_or_missing": [],
+  "all_protected_categories_byte_identical": true,
+  "discrepancies": [],
+  "result": "passed"
+}

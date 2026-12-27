@@ -1,0 +1,87 @@
+-- Phase 9 deterministic natural-input reference capture (Room 0 key/door -> Room 0x0E).
+-- Runs in MesenCE 2.2.1 headless: Mesen.exe --testRunner --timeout=180 --doNotSaveSettings
+--   --enableStdout --debug.scriptWindow.allowIoOsAccess=true capture_phase9.lua <rom.nes>
+-- No memory/state injection. Fixed controller windows only.
+local OUT = "__OUT__/"
+local MAX_FRAMES = 1749
+local frame = 1
+local mt = emu.memType
+local ct = emu.cpuType
+local rb = function(a) return emu.read(a, mt.nesInternalRam) end
+local function wx() return rb(0x9C) | (rb(0x9D) << 8) end
+-- Fixed input windows (frame indices; same as Phase 9 scenario translated by frame=899+tick)
+local WINDOWS = {
+  {s=620, e=623, b={"start"}},   -- natural boot: leave title/intro
+  {s=820, e=823, b={"start"}},   -- natural boot: advance narration
+  {s=900, e=956, b={"right"}},
+  {s=957, e=981, b={"a","right"}},
+  {s=982, e=1010, b={"a","left"}},
+  {s=1011, e=1042, b={"left"}},
+  {s=1043, e=1100, b={"a"}},
+  {s=1108, e=1150, b={"left"}},
+  {s=1152, e=1174, b={"a","left"}},
+  {s=1175, e=1205, b={"left"}},
+  {s=1207, e=1208, b={"b"}},
+  {s=1237, e=1431, b={"right"}},
+  {s=1453, e=1454, b={"b"}},
+  {s=1549, e=1550, b={"b"}},
+}
+local CHECKPOINT_FRAMES = {899,900,901,948,952,971,987,994,1019,1101,1149,1231,1475,1570,1571,1575,1584,1585,1586,1590,1619,1649,1699,1749}
+local CHECKPOINT_SET = {}
+for _,f in ipairs(CHECKPOINT_FRAMES) do CHECKPOINT_SET[f] = true end
+local function buttonsFor(n)
+  local t = { a=false,b=false,start=false,select=false,up=false,down=false,left=false,right=false }
+  for _,w in ipairs(WINDOWS) do
+    if n >= w.s and n <= w.e then for _,nm in ipairs(w.b) do t[nm] = true end end
+  end
+  return t
+end
+local function setButtons(t) emu.setInput(t, 0) end
+emu.addEventCallback(function() setButtons(buttonsFor(frame)) end, emu.eventType.inputPolled)
+local f = io.open(OUT.."states.ndjson","w")
+local fe = io.open(OUT.."events.ndjson","w")
+local function ev(kind, extra)
+  local c = emu.getCpuState()
+  fe:write(string.format('{"f":%d,"pc":%d,"c":%d,"k":"%s","a":%d,"x":%d,"y":%d,"m":%d,"room":%d,"wxp":%d,"syp":%d,"st":%d,"ai":%d,"flag":%d,%s}\n',
+    frame, c.pc or 0, c.cycleCount or 0, kind, c.a or 0, c.x or 0, c.y or 0, rb(0x0D), rb(0x93), wx(), rb(0xA3), rb(0xA5), rb(0xA9), rb(0x73D), extra or '"ret":0'))
+end
+local function hook(name, addr)
+  emu.addMemoryCallback(function(a, v)
+    local c = emu.getCpuState(); local sp = c.sp or 0
+    local lo = rb(0x100 + ((sp + 1) & 0xFF)); local hi = rb(0x100 + ((sp + 2) & 0xFF))
+    ev(name, string.format('"ret":%d,"sp":%d', lo | (hi << 8), sp))
+  end, emu.callbackType.exec, addr, addr, ct.nes, mt.nesMemory)
+end
+for _,p in ipairs({0xF98D,0xD3F4,0x917A,0xA54D,0x8C80,0x8B22,0x8BC0,0x8C19,0xF2B0,0x9754,0x83F2,0x8444,0xF883,0xC500,0x868F,0x944A,0xA199,0x8B0E,0x8B09,0x9365,0x93CA,0xEFF0,0x8650,0xA59B,0x83E9}) do hook(string.format('%04X', p), p) end
+local FIELDS = {0x000D,0x0011,0x0048,0x004B,0x004E,0x004F,0x005B,0x0091,0x0092,0x0093,0x0095,0x0096,0x0097,0x0098,0x0099,0x009C,0x009D,0x009E,0x009F,0x00A0,0x00A1,0x00A2,0x00A3,0x00A4,0x00A5,0x00A6,0x00A9,0x00AA,0x00AB,0x00AC,0x00AD,0x00AE,0x00AF,0x00B0,0x00B1,0x00B5,0x00B6,0x00B7,0x00B8,0x00B9,0x00BA,0x00BF,0x00CF,0x00D0,0x00D1,0x00D2,0x00F2,0x00F3,0x00F4,0x00F5,0x03B4,0x03BB,0x03BC,0x03BF,0x03C0,0x03C1,0x03C6,0x03CC,0x03D1,0x03D2,0x03D3,0x03D5,0x03E2,0x03E3,0x03E4,0x03E5,0x0580,0x0581,0x0582,0x0583,0x0584,0x0585,0x0586,0x0587,0x0588,0x0589,0x0592,0x0593,0x0594,0x0595,0x0596,0x0597,0x0598,0x0599,0x059A,0x05AF,0x05B0,0x05B1,0x05B2,0x05B3,0x073D,0x073E,0x074B,0x0774,0x0775,0x0776,0x0777}
+local function writeHex(name, getter, n)
+  local fh = io.open(OUT..name, "w"); local t = {}
+  for i=0,n-1 do t[#t+1] = string.format("%02X", getter(i)) end
+  fh:write(table.concat(t)); fh:close()
+end
+local function writeBin(name, getter, n)
+  local fh = io.open(OUT..name, "wb"); local buf = {}
+  for i=0,n-1 do
+    buf[#buf+1] = string.char(getter(i) & 0xFF)
+    if #buf >= 256 then fh:write(table.concat(buf)); buf = {} end
+  end
+  if #buf > 0 then fh:write(table.concat(buf)) end
+  fh:close()
+end
+local function snap(n)
+  local p = string.format("%04d", n)
+  writeHex("oam_"..p..".hex", function(i) return rb(0x0200+i) end, 256)
+  writeHex("pal_"..p..".hex", function(i) return emu.read(i, mt.nesPaletteRam) end, 32)
+  writeHex("ntphys_"..p..".hex", function(i) return emu.read(i, mt.nesNametableRam) end, 2048)
+  writeHex("ntppu_"..p..".hex", function(i) return emu.read(0x2000+i, mt.nesPpuDebug) end, 4096)
+  writeBin("ram_"..p..".bin", function(i) return rb(i) end, 2048)
+  writeBin("chr_"..p..".bin", function(i) return emu.read(i, mt.nesChrRam) end, 8192)
+end
+emu.addEventCallback(function()
+  local parts = {}
+  for _,a in ipairs(FIELDS) do parts[#parts+1] = string.format('"%04X":%d', a, rb(a)) end
+  f:write(string.format('{"f":%d,%s}\n', frame, table.concat(parts, ",")))
+  if CHECKPOINT_SET[frame] then snap(frame) end
+  if frame >= MAX_FRAMES then f:close(); fe:close(); emu.stop() end
+  frame = frame + 1
+end, emu.eventType.endFrame)

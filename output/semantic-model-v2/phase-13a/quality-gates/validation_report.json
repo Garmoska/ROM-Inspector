@@ -1,0 +1,351 @@
+{
+  "checks": [
+    {
+      "check": "schema_valid:GAMEPLAY_KNOWLEDGE_SOURCE_REGISTRY.json",
+      "detail": "0 errors (strict Draft 2020-12)",
+      "ok": true
+    },
+    {
+      "check": "schema_valid:GAMEPLAY_KNOWLEDGE_CATALOG.json",
+      "detail": "0 errors (strict Draft 2020-12)",
+      "ok": true
+    },
+    {
+      "check": "schema_valid:GAMEPLAY_REGION_ROOM_CROSSWALK.json",
+      "detail": "0 errors (strict Draft 2020-12)",
+      "ok": true
+    },
+    {
+      "check": "schema_valid:GAMEPLAY_QUEST_DEPENDENCY_GRAPH.json",
+      "detail": "0 errors (strict Draft 2020-12)",
+      "ok": true
+    },
+    {
+      "check": "registry_source_ids_unique",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "registry_has_primary_kgifford",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "registry_has_yolkfolk",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "registry_has_gold_comparative",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "claim_ids_unique",
+      "detail": "293 claims",
+      "ok": true
+    },
+    {
+      "check": "claims_total_matches_counts",
+      "detail": "293 vs 293",
+      "ok": true
+    },
+    {
+      "check": "claim_sources_registered",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "claims_have_source_url",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "claims_have_source_section",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "claim_statuses_valid",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "claim_edition_scopes_valid",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "external_claims_not_promoted",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "guide_claims_have_edition_scope",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "strong_claims_cite_internal_sources_only",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "differential_verified_claims_are_internal_and_few",
+      "detail": "5 claims",
+      "ok": true
+    },
+    {
+      "check": "conflicting_evidence_claims_present",
+      "detail": "3 claims",
+      "ok": true
+    },
+    {
+      "check": "guide_item_count_53",
+      "detail": "53",
+      "ok": true
+    },
+    {
+      "check": "guide_item_ids_unique",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "rom_only_item_count_1",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "every_guide_item_has_location_claim",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "every_guide_item_has_purpose_claim",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "every_guide_item_has_guide_reported_claim",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "every_guide_item_matched_to_rom_text",
+      "detail": "all guide items have >=1 T13 placement record",
+      "ok": true
+    },
+    {
+      "check": "every_guide_item_has_static_placement",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "gold_only_claims_scoped_and_guide_reported",
+      "detail": "10 gold-only claims",
+      "ok": true
+    },
+    {
+      "check": "wrench_is_aladdin_scoped",
+      "detail": "['NES_ALADDIN_1993']",
+      "ok": true
+    },
+    {
+      "check": "pygmy_cow_use_preserved_unknown",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "rom_item_text_index_55_unique",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "rom_item_texts_matched_53",
+      "detail": "53",
+      "ok": true
+    },
+    {
+      "check": "unmatched_item_text_only_nothing",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "t13_index_64_unique",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "t13_claims_reference_known_items",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "catalog_counts_consistent",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "target_edition_aladdin_catalog",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "target_edition_aladdin_evidence",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "edition_indicators_present",
+      "detail": "['ED-01', 'ED-02', 'ED-03', 'ED-04', 'ED-05', 'ED-06', 'ED-07']",
+      "ok": true
+    },
+    {
+      "check": "edition_evidence_has_gold_expectations",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "edition_evidence_has_ambiguity_fields",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "edition_verification_rom_sha",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "edition_differences_keep_gold_and_aladdin_separate",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_regions_14",
+      "detail": "14",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_rooms_50_unique",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_region_ids_unique",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_rooms_region_ids_valid",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_mapping_sets_consistent_and_in_range",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_all_50_rooms_assigned_once",
+      "detail": "50 mapped room ids",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_every_region_has_rationale_and_confidence",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_unresolved_regions_explicit",
+      "detail": "['REG-03', 'REG-09']",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_coverage_counts",
+      "detail": "{\"guide_regions_total\": 14, \"normal_rooms_total\": 50, \"regions_ambiguous\": 1, \"regions_mapped\": 11, \"regions_unresolved\": 2, \"rooms_in_crosswalk\": 50, \"rooms_mapped_to_exactly_one_region\": 50, \"rooms_static_only\": 44, \"rooms_with_game_ir_scene\": 4, \"rooms_with_rom_description_text\": 50, \"rooms_with_runtime_observation\": 6}",
+      "ok": true
+    },
+    {
+      "check": "crosswalk_all_rooms_have_rom_description",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "world_graph_all_edges_match_static",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "world_graph_duplicates_identified",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "world_graph_no_promotions",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "world_graph_conflicts_recorded",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "world_graph_missing_edges_listed",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "quest_count_12",
+      "detail": "12",
+      "ok": true
+    },
+    {
+      "check": "quest_ids_unique",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "quest_edge_ids_unique",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "quest_edges_have_required_fields",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "quest_required_items_resolve",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "check": "quest_edges_attributed_to_kgifford",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "quest_edges_remain_guide_reported",
+      "detail": "{'GUIDE_REPORTED'}",
+      "ok": true
+    },
+    {
+      "check": "quest_summary_consistent",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "quest_conflicts_register_present",
+      "detail": "",
+      "ok": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_passed": 68,
+  "checks_total": 68,
+  "failures": [],
+  "phase": "13A",
+  "result": "PASS",
+  "schema": "rom-inspector-phase13a-validation-report/1"
+}

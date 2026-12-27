@@ -1,0 +1,166 @@
+{
+  "epistemic_policy": "STATIC = ROM/disassembly/table; OBSERVED = direct natural-input capture/trace; DERIVED = computed from identified evidence; HYPOTHESIS = unverified; UNKNOWN = not established. Reference captures validate, never reconstruct.",
+  "items": [
+    {
+      "description": "T02 script table bank1 $86CE (332 x 3-byte [room, handler_index, parameter]) scanned by $F883/$868F and dispatched per frame by $8650/$8684 over handler pointer tables $9F8C (per-frame) / $9FA9 (init). Room 0x0E occupies indices 54..62; init handlers for indices 0/2/3 are the $9FC3 no-op advance stub.",
+      "id": "E01",
+      "kind": "STATIC",
+      "refs": [
+        "bank1:$8650-$86CD",
+        "fixed:$F883-$F8E5",
+        "bank1:$9F8C-$9FC2",
+        "phase7:room_descriptor_inventory.json#t02_script_table"
+      ]
+    },
+    {
+      "description": "T02 handler 0 ($919E): 4-byte table $8AB3 [world_x_lo, world_x_hi, min_y, max_y] indexed by parameter; 2-byte RAM state per invocation in $04E5+2k; visibility rule (hi==0 or hi==$FF && lo>=$F8); vertical clamp + 1px/frame movement + $FC9E RNG trigger (<5) while idle; $F84C overlap (center y=cur+20, x=world_x+8, half 16x12) -> $F328 meter_add(+20) when $F3==$F4; head drawn by $D7DD (tiles $93/$97 by cur&4, attr 2), chain tile $9B down to min_y via $D7BF.",
+      "id": "E02",
+      "kind": "STATIC",
+      "refs": [
+        "bank1:$919E-$9220",
+        "bank1:$8AB3-$8B96",
+        "fixed:$F84C-$F882",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ]
+    },
+    {
+      "description": "T02 handlers 2/3 ($9365/$93CA): 3-byte tables $8BA0 (40 entries) and $8C18 (12 entries before the $8C3D jump table) [world_x_lo, world_x_hi, screen_y]; visited bit via $9167/$917A using $C200[T02 index] and $F918[index&7]; $D7DD quad tile base $CF (handler 2) / $D3 (handler 3) attr 1; $F84C overlap (center y=screen_y+16, x=world_x+8, half 12x10) toggles the bit and sets $03D3=1 (pickup state 0x1C in player_update).",
+      "id": "E03",
+      "kind": "STATIC",
+      "refs": [
+        "bank1:$9167-$918F",
+        "bank1:$9365-$942E",
+        "bank1:$8BA0-$8C3B",
+        "fixed:$C200-$C2FF",
+        "fixed:$F918-$F91F",
+        "fixed:$F84C-$F882"
+      ]
+    },
+    {
+      "description": "T13 room object system: $882D copies 64 x 5 bytes of the T13 table ($F599, 10-byte stride) into RAM $05CD; $888D clears 10 slots ($059B+5s), copies 4-tile objects from bank 3 via $8420/$8920 to CHR tile $D7+4*slot (4 HUD slots from entry 0, room matches slots 4+), per-frame $8966/$89CC draws active objects (slot Y != 0) with $D7DD tile base $D7+4*slot attr 0 and tests overlap in states $11 (index 0) or 3..5 with B held; pickup $F2B0 clears slot Y and compact byte 3, queues (object_index, record_index), timer0=1, then SFX 12.",
+      "id": "E04",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$882D-$8965",
+        "bank0:$8966-$8A62",
+        "bank0:$8B22-$8BA8",
+        "fixed:$F2B0-$F2CC"
+      ]
+    },
+    {
+      "description": "$FC9E 3-byte LFSR (rng.a/b/c = $0A-$0C). Calls in the verified rooms come from: T02 handler 0 ($91FF), $874F decorative tick ($8764, frame&$3F==0, $B5 in 0..5, $03C9==0; $B5==8 resets B5=0 when $F5!=0), and the $B88B B8C5 script entry ($B89E, $0585==0, $0589==0, frame&$0F==0 -> sets $0589=(a&$3F)+$32 when result>=$FA and $0587<8).",
+      "id": "E05",
+      "kind": "STATIC",
+      "refs": [
+        "fixed:$FC9E-$FCB5",
+        "bank0:$874F-$877B",
+        "bank0:$B88B-$B8B9"
+      ]
+    },
+    {
+      "description": "B8C5 ambient state machine ($B88B-$BA4B): 51-pair effect sequence table $B7EA terminated by $FF (reset position $02F4/$47, seq=0), move table $B84F, state $0581-$058A, per-effect movement for ids 1,2,3,5,6,7,9,10,11,12; drawing at $BA4B-$BAC9 is presentation-only. The $9390 room script checks state $10 + $0585/$058A/$0599/$0584 and $F84C overlap, setting $058A=$1C and SFX 6 (never triggered in the scenario).",
+      "id": "E06",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$B88B-$BA50",
+        "bank0:$B7EA-$B86E",
+        "bank0:$9390-$93DC"
+      ]
+    },
+    {
+      "description": "NMI handler $D4CD runs $F374 meter_tick every frame; $F374 on a display increment sets $B5=8 ($F3A0) and requests SFX 19 via $F98D ($03D5); $D4F6 decrements $03D0 and at zero calls $EFF0 with $03CF when different from $03CE. Room enter $845E ($84D7-$84E6) sets $03CF=$899A[room] and $03D0=120 when different.",
+      "id": "E07",
+      "kind": "STATIC",
+      "refs": [
+        "fixed:$D4CD-$D50A",
+        "fixed:$F374-$F3AB",
+        "fixed:$EFF0-$F003",
+        "bank0:$8456-$845C",
+        "bank0:$84D7-$84E6",
+        "bank0:$899A-$89CB"
+      ]
+    },
+    {
+      "description": "Room visit bitmap $F8E6: group = $C200[room], mask = $F918[room&7]; if bit clear in $0712+group set it and add +10 score via $D3F4(A=1,Y=2). $0712 initialized to 1 at boot ($F908-$F917) so Room 0 is visited; Room 14 sets $0713 bit 6 ($40).",
+      "id": "E08",
+      "kind": "STATIC",
+      "refs": [
+        "fixed:$F8E6-$F918",
+        "bank0:$8865-$888A"
+      ]
+    },
+    {
+      "description": "Scripted transition record 8 ($A649): source room 14, trigger (720,184), half-extent 9, Y extent 26, flag index $FF (always armed, $A56B-$A56D), dest room 0, spawn (430,176), SFX 15, no first-visit reward (Room 0 already visited); $83F2 room<0x78 -> $845E path (no $EFF0 at enter, visits/song handled as E07/E08); Room 0 header width 15, start $8080, T02 indices 0/2.",
+      "id": "E09",
+      "kind": "STATIC",
+      "refs": [
+        "phase7:room_descriptor_inventory.json#scripted_transitions[8]",
+        "bank0:$A54D-$A5C5",
+        "bank0:$83F2-$8443",
+        "bank0:$845E-$852C",
+        "bank1:$9FC6-$9FDC"
+      ]
+    },
+    {
+      "description": "Player sprite renderer $D02C-$D0C5: idle composite when $A1<2 (frame_a=($48>>3)&1, frame_b=2+$B5, Y bump from $C200[$48] bit0); for $A1 in $13-$17 with $B5>=4 draws frame $A1+5; $D02C is called at $8382 inside $8130 player_update, before $8650 T02, $874F and $8AE4 B action.",
+      "id": "E10",
+      "kind": "STATIC",
+      "refs": [
+        "fixed:$D02C-$D0C5",
+        "bank0:$837F-$8385",
+        "fixed:$D522-$D63A"
+      ]
+    },
+    {
+      "description": "Room load sequence resets only queue A slots [0,1,2,3] ($888D HUD loop writes $0592..$0595); queue B slots $0596..$0599 persist across room changes. $888D also populates HUD tiles from T13 entries indexed by the current queue B values.",
+      "id": "E11",
+      "kind": "STATIC",
+      "refs": [
+        "bank0:$888D-$88D5",
+        "bank0:$8920-$8965",
+        "bank0:$C500-$C712"
+      ]
+    },
+    {
+      "description": "Natural-input Room 0x0E capture frames 1..2900 (2900 state rows, 16,334 hook events, 561 artifacts); two independent MesenCE processes produced byte-identical states.ndjson and events.ndjson. Keywords observed: T02 overlap ticks 774 (entry 60) and 1465 (entry 59), T13 pickups ticks 1094 (record 60) and 1322 (record 11) plus room-0 key tick 332, handler-0 meter +20 at tick 1237, return transition tick 1802 to room 0 (430,176), deferred song 8 at tick 792 and song 11 at tick 1922, SFX 9/12/15/19 events.",
+      "id": "E12",
+      "kind": "OBSERVED",
+      "refs": [
+        "verification/reference/",
+        "verification/reference-repeat/",
+        "verification/DIFFERENTIAL_VERIFICATION_REPORT.md"
+      ]
+    },
+    {
+      "description": "Differential verification: 224,224 state checks (106 mapped RAM/score fields x 2002 ticks + 12,012 T13 active-flag checks), 8 classified timing differences (6 load-stream map_col ticks, 2 return-transition script-index fields), 0 mandatory mismatches; 42 SFX, 10 score transitions, 3 T13 pickups, 2 T02 overlaps, 2 transitions, 1 item use, 2 music requests exact; semantic OAM 86 present blocks + 276 absence checks exact; graphics 20 checkpoints with only classified presentation/timing differences; final state exact.",
+      "id": "E13",
+      "kind": "OBSERVED",
+      "refs": [
+        "verification/comparison_results.json"
+      ]
+    },
+    {
+      "description": "Game IR v0.10.0 additive constructs and runtime implementations; v0.8.0/v0.9.0 artifacts unchanged and executable (Phase 8 hash 33d749...8140, Phase 9 hash 659185...c358).",
+      "id": "E14",
+      "kind": "STATIC",
+      "refs": [
+        "docs/game-ir/GAME_IR_DESIGN.md",
+        "docs/game-ir/SEMANTICS.md",
+        "src/game_ir",
+        "tests/game_ir/test_phase10_runtime.py"
+      ]
+    },
+    {
+      "description": "Phase 10 ROM-only resource extraction: 44 resources (33 reused + 8 tables + 3 metadata). Re-extraction into a clean directory reproduces every file and the manifest byte-for-byte.",
+      "id": "E15",
+      "kind": "STATIC",
+      "refs": [
+        "tools/game_ir/extract_phase10_assets.py",
+        "vertical_slice/resource_manifest.json",
+        "tests/game_ir/test_phase10_extraction.py"
+      ]
+    }
+  ],
+  "schema": "rom-inspector-phase10-evidence-index/1"
+}

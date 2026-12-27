@@ -1,0 +1,89 @@
+{
+  "gate": "QG-02",
+  "status": "PASS",
+  "command": "python runtime/run_vertical_slice.py --headless",
+  "result": {
+    "ticks": 250,
+    "final_state_sha256": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+    "score": 8,
+    "flag_word": 254,
+    "player_world_x": 32,
+    "player_screen_x": 34,
+    "player_screen_y": 144,
+    "sounds": [
+      [
+        95,
+        9
+      ],
+      [
+        103,
+        9
+      ],
+      [
+        111,
+        9
+      ],
+      [
+        119,
+        9
+      ],
+      [
+        127,
+        9
+      ],
+      [
+        135,
+        9
+      ],
+      [
+        143,
+        9
+      ],
+      [
+        151,
+        9
+      ]
+    ],
+    "score_events": [
+      [
+        92,
+        2
+      ],
+      [
+        93,
+        4
+      ],
+      [
+        94,
+        6
+      ],
+      [
+        95,
+        8
+      ]
+    ],
+    "emit_events": [
+      [
+        53,
+        "script_object.triggered"
+      ],
+      [
+        194,
+        "hud.refresh"
+      ]
+    ]
+  },
+  "expected": {
+    "ticks": 250,
+    "final_state_sha256": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+    "score": 8,
+    "flag_word": 254,
+    "player_world_x": 32,
+    "player_screen_x": 34,
+    "player_screen_y": 144,
+    "sound_count": 8,
+    "score_event_count": 4
+  },
+  "baseline_test_count": 300,
+  "note": "Phase 8 IR SHA-256 unchanged. 300 baseline tests are included in the 332-test Phase 9 suite."
+}

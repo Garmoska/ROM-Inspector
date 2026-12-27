@@ -1,0 +1,38 @@
+{
+  "ROM structure": {
+    "rating": "High",
+    "explanation": "NES 2.0 header, mirrors, mapper 71, 16x16 KiB PRG banks, CHR-RAM 8 KiB, vectors and bank-ID signature byte were extracted deterministically and validated; flat 32 KiB Ghidra image verified byte-identical to the source slice. Bank behaviour is inferred from the mapper database but was confirmed dynamically (bank-table writes at $C00A-$C019)."
+  },
+  "Code analysis": {
+    "rating": "Medium",
+    "explanation": "Ghidra 12.1.4 (6502 language) produced 156 functions / 7,213 instructions / 303 call-graph edges on the 32 KiB flat image, and the Python recursive descent decoded 1,381 instructions (17.27%) in the fixed bank with 61 candidate entries. MCP disassembly and decompilation work. However there is no mapper-aware loader: $8000-$BFFF is analysed as bank 0 only, so cross-bank calls (e.g. JSR $BBB6 under bank 11) resolve to the wrong bank, and only 14/16 banks are reached at runtime in this capture."
+  },
+  "Graphics extraction": {
+    "rating": "Medium",
+    "explanation": "The cartridge is CHR-RAM (no static CHR-ROM). Emulator capture recovered both 4 KiB pattern tables at 4 frames, palette RAM, nametables and rendered title/logo/gameplay background reconstructions (256x240, background layer only) plus grayscale tile contact sheets. Sprites/metasprites, animation sequences, tilemaps for other rooms and compressed source graphics are not reconstructed."
+  },
+  "Audio extraction": {
+    "rating": "Unknown",
+    "explanation": "Not attempted. APU register writes ($4000-$4013/$4015) were not logged in the capture, no music/SFX data was located and no audio output was recorded. The Ghidra xref export lists only a small number of APU-region references because analysis covers only the flat image."
+  },
+  "Level reconstruction": {
+    "rating": "Low",
+    "explanation": "Single-room background snapshots were reconstructed at frames 600 (title) and 960/1200 (starting hut) from nametable 0 at scroll (0,0); horizontal room scrolling was observed visually but the scrolled view is not reflected in the nametable-0 render. Room/level data structures, compression and camera logic were not identified."
+  },
+  "Gameplay mechanics": {
+    "rating": "Low",
+    "explanation": "Confirmed: Start advances title -> intro -> gameplay; holding Right moves the player sprite and scrolls the room; HUD (SCORE, LIVES, key icon) is visible; bank-1 plaintext item/location text exists. Not established: collision, pickups, damage, inventory UI, scoring, NPC/dialogue logic or the variables implementing them. No mechanics were inferred beyond observed behaviour."
+  },
+  "Runtime behavior": {
+    "rating": "Medium",
+    "explanation": "FCEUX 2.8.1 Lua automation ran 1,200 frames in 2.4 s: 21 screenshots, 4 full RAM/PPU state captures, 4 bounded CPU traces (2,000 instructions each), 11,581 mapper-region writes logged, plus PPU/OAM-DMA/controller access counters. Traces are short windows and cannot attribute $8000-$BFFF PCs to physical banks; screenshots are 256x224 (overscan cropped by FCEUX)."
+  },
+  "Ghidra MCP integration": {
+    "rating": "Medium",
+    "explanation": "The existing bridge + GhidraMCP extension worked for every read/query operation exercised (program info, segments, exports, functions, disassembly, decompilation, xrefs, call graph, memory reads, data items, lists) once the installed HeadlessBackend served the analyzed project on 127.0.0.1:8080. Missing open/import/script/export tools, GUI-only tools unsupported headlessly, no bank awareness, and decompiler calling-convention artifacts keep this at Medium; all tool results were captured to ghidra/mcp/."
+  },
+  "AI-assisted interpretation": {
+    "rating": "Medium",
+    "explanation": "Claude correlated static disassembly, Ghidra MCP decompilation/xrefs, bank-table writes and emulator screenshots to classify findings (Confirmed / Strongly inferred / Hypothesized / Unknown). The approach works for triage and evidence collection, but semantic claims still require manual hypotheses and runtime verification; no automated reasoning loop or semantic naming was implemented."
+  }
+}

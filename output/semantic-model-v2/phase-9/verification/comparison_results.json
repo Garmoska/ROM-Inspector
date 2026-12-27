@@ -1,0 +1,2841 @@
+{
+  "all_mandatory_checks_match": true,
+  "classified_differences": [
+    {
+      "classification": "TIMING_DIFFERENCE",
+      "detail": "scroll.map_col transient during room-load streaming frames 1572-1574 (runtime 15 vs reference 20/22/25); frame 1575+ exact (26).",
+      "id": "P9-DIFF-01",
+      "scope": "state"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "Door-opening nametable effect at frame 1570 (18 tiles + 12 attribute palette entries cleared/changed in doorway region); opening visual from deferred $9754 records is not rendered (U15).",
+      "id": "P9-DIFF-02",
+      "scope": "rendering"
+    },
+    {
+      "classification": "TIMING_DIFFERENCE",
+      "detail": "HUD score-digit tile write lags semantic score by a few frames (frame 1475 units digit 0 vs semantic 2); HUD matches at frame 1570 (0002) and 1590+ (0012). HUD digits are rendered live from semantic score.",
+      "id": "P9-DIFF-03",
+      "scope": "rendering"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "HUD top-border row 24 ($D2 marker/background row) is not static after scrolling; HUD rows 25-27 and attributes match at every checkpoint.",
+      "id": "P9-DIFF-04",
+      "scope": "rendering"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "Room-0 unused sprite palettes 2-3 change during original runtime; sprites use palettes 0-1 (exact match); Room-0E all 16 sprite palette bytes match.",
+      "id": "P9-DIFF-05",
+      "scope": "rendering"
+    },
+    {
+      "classification": "OUT_OF_SCOPE_ROOM_0E_HANDLER",
+      "detail": "Reference frame 1691 (tick 792) calls $EFF0 with song 8 from an unmodeled Room-0x0E T02 handler; runtime does not emit this music request. No mapped state or rendering difference.",
+      "id": "P9-DIFF-06",
+      "scope": "events/audio"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "$0582 changes 2->3 at frame 1252 as part of B8C5 ambient decorative-animation/timer state; not mapped as gameplay state (Phase 8 mislabeled lives). HUD life icons remain 2 static tiles and match.",
+      "id": "P9-DIFF-07",
+      "scope": "state_excluded"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "Room-0E CHR/nametable streaming over load frames 1572-1589 is applied atomically; stable frames 1590+ match exactly (CHR SHA-256, background and HUD).",
+      "id": "P9-DIFF-08",
+      "scope": "rendering"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "detail": "Unmodeled Room-0/0x0E decorative OAM/HUD sprite groups and ambient effects remain excluded from semantic OAM (same scope as Phase 8).",
+      "id": "P9-DIFF-09",
+      "scope": "rendering"
+    }
+  ],
+  "events_comparison": {
+    "item_use": {
+      "match": true,
+      "reference_hooks": [
+        {
+          "frame": 1475,
+          "pc": 35776,
+          "tick": 576
+        },
+        {
+          "frame": 1475,
+          "pc": 35865,
+          "tick": 576
+        },
+        {
+          "frame": 1475,
+          "pc": 35968,
+          "tick": 576
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 1475,
+          "tick": 576,
+          "values": {
+            "flag_index": 0,
+            "record_index": 9,
+            "rule_room": 0
+          }
+        }
+      ]
+    },
+    "key_pickup": {
+      "match": true,
+      "reference_f2b0": [
+        {
+          "cpu_x": 20,
+          "cpu_y": 40,
+          "frame": 1231,
+          "tick": 332
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 1231,
+          "tick": 332,
+          "values": {
+            "object_index": 4,
+            "record_index": 9
+          }
+        }
+      ]
+    },
+    "music_requests": {
+      "differences": [
+        {
+          "classification": "OUT_OF_SCOPE_ROOM_0E_HANDLER",
+          "explanation": "At frame 1691 (tick 792) an unmodeled Room 0x0E T02 handler requests song 8 ($EFF0 via handler path). Room 0x0E per-frame handlers are outside Phase 9 IR scope (U16); gameplay/mapped state and HUD/rendering are unaffected. Song 8 request is reported as a known audio/scripting difference, not an event-match failure.",
+          "reference_music_requests_after_frame0": [
+            {
+              "frame": 1691,
+              "ret": 54538,
+              "room": 14,
+              "song": 8,
+              "tick": 792
+            }
+          ],
+          "runtime_music_events": [
+            {
+              "event": "music.start",
+              "music_id": 11,
+              "tick": 0
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "frame": 1691,
+          "ret": 54538,
+          "room": 14,
+          "song": 8,
+          "tick": 792
+        }
+      ],
+      "runtime": [
+        {
+          "event": "music.start",
+          "music_id": 11,
+          "tick": 0
+        }
+      ]
+    },
+    "runtime_unresolved_events": [],
+    "scene_transition": {
+      "match": true,
+      "reference_hooks": [
+        {
+          "frame": 1475,
+          "k": "A54D",
+          "room": 0,
+          "tick": 576
+        },
+        {
+          "frame": 1571,
+          "k": "A54D",
+          "room": 0,
+          "tick": 672
+        },
+        {
+          "frame": 1571,
+          "k": "A59B",
+          "room": 0,
+          "tick": 672
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 1571,
+          "tick": 672,
+          "values": {
+            "room": 14,
+            "spawn_x": 720,
+            "transition_index": 0
+          }
+        }
+      ]
+    },
+    "score_events": {
+      "reference_d3f4_calls": [
+        {
+          "a": 2,
+          "amount": 2,
+          "frame": 1475,
+          "tick": 576,
+          "y": 3
+        },
+        {
+          "a": 1,
+          "amount": 10,
+          "frame": 1571,
+          "tick": 672,
+          "y": 2
+        },
+        {
+          "a": 0,
+          "amount": 0,
+          "frame": 1584,
+          "tick": 685,
+          "y": 0
+        }
+      ],
+      "reference_nonzero": [
+        {
+          "a": 2,
+          "amount": 2,
+          "frame": 1475,
+          "tick": 576,
+          "y": 3
+        },
+        {
+          "a": 1,
+          "amount": 10,
+          "frame": 1571,
+          "tick": 672,
+          "y": 2
+        }
+      ],
+      "reference_zero_display_refresh": [
+        {
+          "a": 0,
+          "amount": 0,
+          "frame": 1584,
+          "tick": 685,
+          "y": 0
+        }
+      ],
+      "runtime": [
+        {
+          "amount": 2,
+          "frame": 1475,
+          "score": 2,
+          "tick": 576
+        },
+        {
+          "amount": 10,
+          "frame": 1571,
+          "score": 12,
+          "tick": 672
+        }
+      ],
+      "ticks_match": true,
+      "values_match": true
+    },
+    "sound_events": {
+      "match": true,
+      "reference": [
+        {
+          "caller_ret": 35425,
+          "frame": 1231,
+          "sfx_id": 12,
+          "tick": 332
+        },
+        {
+          "caller_ret": 35786,
+          "frame": 1475,
+          "sfx_id": 12,
+          "tick": 576
+        },
+        {
+          "caller_ret": 42419,
+          "frame": 1571,
+          "sfx_id": 15,
+          "tick": 672
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 1231,
+          "resource": "audio.sfx_12",
+          "sfx_id": 12,
+          "tick": 332
+        },
+        {
+          "frame": 1475,
+          "resource": "audio.sfx_12",
+          "sfx_id": 12,
+          "tick": 576
+        },
+        {
+          "frame": 1571,
+          "resource": "audio.sfx_15",
+          "sfx_id": 15,
+          "tick": 672
+        }
+      ]
+    }
+  },
+  "events_mandatory_match": true,
+  "final_state": {
+    "reference": {
+      "fine": 16,
+      "flag_word": 255,
+      "left_edge": 592,
+      "map_col": 26,
+      "ring_col": 34,
+      "room": 14,
+      "room_ready": 1,
+      "score": 12,
+      "screen_x": 128,
+      "screen_y": 184,
+      "visited_flag0": 1,
+      "world_x": 720
+    },
+    "runtime": {
+      "fine": 16,
+      "flag_word": 255,
+      "key_active": 0,
+      "left_edge": 592,
+      "map_col": 26,
+      "ring_col": 34,
+      "room": 14,
+      "room_ready": 1,
+      "score": 12,
+      "screen_x": 128,
+      "screen_y": 184,
+      "visited_flag0": 1,
+      "world_x": 720
+    },
+    "runtime_final_state_sha256": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358"
+  },
+  "final_state_match": true,
+  "game_ir_version": "0.9.0",
+  "graphics_comparison": {
+    "checkpoints": [
+      0,
+      576,
+      671,
+      691,
+      800,
+      850
+    ],
+    "mandatory_match_with_classified_differences": true,
+    "results": [
+      {
+        "background": {
+          "difference_classification": null,
+          "door_overlay_region": {
+            "cols": [
+              24,
+              26
+            ],
+            "rows": [
+              16,
+              21
+            ]
+          },
+          "door_palette_differences": 0,
+          "door_tile_differences": 0,
+          "exact_match": true,
+          "match_with_classified_door_overlay": true,
+          "palette_entries_compared": 768,
+          "palette_mismatches": 0,
+          "ring_offset": 0,
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "match": true,
+          "reference_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+        },
+        "frame": 899,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "difference_classification": null,
+          "row0_mismatches": 0,
+          "row0_tiles_compared": 32,
+          "rows1_3_match_except_timing": true,
+          "rows1_3_mismatches": [],
+          "rows1_3_tiles_compared": 96
+        },
+        "palette": {
+          "background_match": true,
+          "difference_classification": "PRESENTATION_DIFFERENCE: Room-0 unused sprite palettes 2-3 are modified by original runtime/HUD palette effects; sprites used in Room 0 use palettes 0-1 which match. Room-0E all 16 sprite palette bytes match.",
+          "sprite_all_16_match": false,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0",
+        "tick": 0
+      },
+      {
+        "background": {
+          "difference_classification": null,
+          "door_overlay_region": {
+            "cols": [
+              24,
+              26
+            ],
+            "rows": [
+              16,
+              21
+            ]
+          },
+          "door_palette_differences": 0,
+          "door_tile_differences": 0,
+          "exact_match": true,
+          "match_with_classified_door_overlay": true,
+          "palette_entries_compared": 768,
+          "palette_mismatches": 0,
+          "ring_offset": 24,
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "match": true,
+          "reference_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+        },
+        "frame": 1475,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "difference_classification": "TIMING_DIFFERENCE at tick 576: original HUD score digits update via a separate display-refresh path and still show units digit 0 while semantic score is 2; by tick 671 HUD shows 0002 and matches. PRESENTATION_DIFFERENCE: HUD top-border row 24 ($D2 marker row) is not static after camera scrolling; rows 25-27 and attributes are the actual HUD content compared.",
+          "row0_mismatches": 24,
+          "row0_tiles_compared": 32,
+          "rows1_3_match_except_timing": true,
+          "rows1_3_mismatches": [
+            {
+              "col": 8,
+              "reference": 212,
+              "row": 3,
+              "runtime": 214
+            }
+          ],
+          "rows1_3_tiles_compared": 96
+        },
+        "palette": {
+          "background_match": true,
+          "difference_classification": "PRESENTATION_DIFFERENCE: Room-0 unused sprite palettes 2-3 are modified by original runtime/HUD palette effects; sprites used in Room 0 use palettes 0-1 which match. Room-0E all 16 sprite palette bytes match.",
+          "sprite_all_16_match": false,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0",
+        "tick": 576
+      },
+      {
+        "background": {
+          "difference_classification": "PRESENTATION_DIFFERENCE: $9754 deferred door-opening nametable effect clears 3x6 tiles and sets attribute palette 0 in screen rows 16-21 / cols 24-26 at frame 1570; all other visible tiles/attributes match.",
+          "door_overlay_region": {
+            "cols": [
+              24,
+              26
+            ],
+            "rows": [
+              16,
+              21
+            ]
+          },
+          "door_palette_differences": 12,
+          "door_tile_differences": 18,
+          "exact_match": false,
+          "match_with_classified_door_overlay": true,
+          "palette_entries_compared": 768,
+          "palette_mismatches": 12,
+          "ring_offset": 24,
+          "tile_mismatches": 18,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "match": true,
+          "reference_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+        },
+        "frame": 1570,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "difference_classification": "TIMING_DIFFERENCE at tick 576: original HUD score digits update via a separate display-refresh path and still show units digit 0 while semantic score is 2; by tick 671 HUD shows 0002 and matches. PRESENTATION_DIFFERENCE: HUD top-border row 24 ($D2 marker row) is not static after camera scrolling; rows 25-27 and attributes are the actual HUD content compared.",
+          "row0_mismatches": 24,
+          "row0_tiles_compared": 32,
+          "rows1_3_match_except_timing": true,
+          "rows1_3_mismatches": [],
+          "rows1_3_tiles_compared": 96
+        },
+        "palette": {
+          "background_match": true,
+          "difference_classification": "PRESENTATION_DIFFERENCE: Room-0 unused sprite palettes 2-3 are modified by original runtime/HUD palette effects; sprites used in Room 0 use palettes 0-1 which match. Room-0E all 16 sprite palette bytes match.",
+          "sprite_all_16_match": false,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0",
+        "tick": 671
+      },
+      {
+        "background": {
+          "difference_classification": null,
+          "door_overlay_region": {
+            "cols": [
+              24,
+              26
+            ],
+            "rows": [
+              16,
+              21
+            ]
+          },
+          "door_palette_differences": 0,
+          "door_tile_differences": 0,
+          "exact_match": true,
+          "match_with_classified_door_overlay": true,
+          "palette_entries_compared": 768,
+          "palette_mismatches": 0,
+          "ring_offset": 2,
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "match": true,
+          "reference_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+        },
+        "frame": 1590,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "difference_classification": "TIMING_DIFFERENCE at tick 576: original HUD score digits update via a separate display-refresh path and still show units digit 0 while semantic score is 2; by tick 671 HUD shows 0002 and matches. PRESENTATION_DIFFERENCE: HUD top-border row 24 ($D2 marker row) is not static after camera scrolling; rows 25-27 and attributes are the actual HUD content compared.",
+          "row0_mismatches": 24,
+          "row0_tiles_compared": 32,
+          "rows1_3_match_except_timing": true,
+          "rows1_3_mismatches": [],
+          "rows1_3_tiles_compared": 96
+        },
+        "palette": {
+          "background_match": true,
+          "difference_classification": null,
+          "sprite_all_16_match": true,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0e",
+        "tick": 691
+      },
+      {
+        "background": {
+          "difference_classification": null,
+          "door_overlay_region": {
+            "cols": [
+              24,
+              26
+            ],
+            "rows": [
+              16,
+              21
+            ]
+          },
+          "door_palette_differences": 0,
+          "door_tile_differences": 0,
+          "exact_match": true,
+          "match_with_classified_door_overlay": true,
+          "palette_entries_compared": 768,
+          "palette_mismatches": 0,
+          "ring_offset": 2,
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "match": true,
+          "reference_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+        },
+        "frame": 1699,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "difference_classification": "TIMING_DIFFERENCE at tick 576: original HUD score digits update via a separate display-refresh path and still show units digit 0 while semantic score is 2; by tick 671 HUD shows 0002 and matches. PRESENTATION_DIFFERENCE: HUD top-border row 24 ($D2 marker row) is not static after camera scrolling; rows 25-27 and attributes are the actual HUD content compared.",
+          "row0_mismatches": 24,
+          "row0_tiles_compared": 32,
+          "rows1_3_match_except_timing": true,
+          "rows1_3_mismatches": [],
+          "rows1_3_tiles_compared": 96
+        },
+        "palette": {
+          "background_match": true,
+          "difference_classification": null,
+          "sprite_all_16_match": true,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0e",
+        "tick": 800
+      },
+      {
+        "background": {
+          "difference_classification": null,
+          "door_overlay_region": {
+            "cols": [
+              24,
+              26
+            ],
+            "rows": [
+              16,
+              21
+            ]
+          },
+          "door_palette_differences": 0,
+          "door_tile_differences": 0,
+          "exact_match": true,
+          "match_with_classified_door_overlay": true,
+          "palette_entries_compared": 768,
+          "palette_mismatches": 0,
+          "ring_offset": 2,
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "match": true,
+          "reference_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+        },
+        "frame": 1749,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "difference_classification": "TIMING_DIFFERENCE at tick 576: original HUD score digits update via a separate display-refresh path and still show units digit 0 while semantic score is 2; by tick 671 HUD shows 0002 and matches. PRESENTATION_DIFFERENCE: HUD top-border row 24 ($D2 marker row) is not static after camera scrolling; rows 25-27 and attributes are the actual HUD content compared.",
+          "row0_mismatches": 24,
+          "row0_tiles_compared": 32,
+          "rows1_3_match_except_timing": true,
+          "rows1_3_mismatches": [],
+          "rows1_3_tiles_compared": 96
+        },
+        "palette": {
+          "background_match": true,
+          "difference_classification": null,
+          "sprite_all_16_match": true,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0e",
+        "tick": 850
+      }
+    ],
+    "summary": {
+      "background_attribute_palette_mismatches": 12,
+      "background_palette_checks": 96,
+      "background_palette_entries_compared": 4608,
+      "background_palette_mismatches": 0,
+      "background_tile_mismatches": 18,
+      "background_tiles_compared": 4608,
+      "chr_comparisons": 6,
+      "chr_mismatches": 0,
+      "classified_differences": [
+        "PRESENTATION_DIFFERENCE: frame 1570 door-opening nametable overlay (18 tiles + 12 attribute palette indices in screen rows 16-21 cols 24-26).",
+        "TIMING_DIFFERENCE: frame 1475 HUD units digit still 0 while semantic score is 2 (1 HUD tile); HUD matches 0002 by frame 1570.",
+        "PRESENTATION_DIFFERENCE: HUD top-border marker row 24 is not static after camera scrolling; actual HUD rows 25-27 and 8 attribute bytes match.",
+        "PRESENTATION_DIFFERENCE: Room-0 unused sprite palette entries 2-3 change via original runtime effects; used palettes 0-1 match; Room-0E all 16 match."
+      ],
+      "hud_attr_checks": 48,
+      "hud_attr_mismatches": 0,
+      "hud_row0_mismatches": 120,
+      "hud_row0_tiles_compared": 192,
+      "hud_rows1_3_mismatches": 1,
+      "hud_rows1_3_tiles_compared": 576,
+      "sprite_palette_used_checks": 48,
+      "sprite_palette_used_mismatches": 0
+    }
+  },
+  "oam_comparison": {
+    "absent_checks": 21,
+    "all_mandatory_sources_match": true,
+    "checkpoints": [
+      0,
+      1,
+      2,
+      49,
+      72,
+      88,
+      95,
+      120,
+      202,
+      250,
+      332,
+      576,
+      671,
+      691,
+      720,
+      750,
+      800,
+      850
+    ],
+    "present_blocks_checked": 36,
+    "results": [
+      {
+        "frame": 899,
+        "sources": {
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                157,
+                5,
+                129,
+                112
+              ],
+              [
+                157,
+                5,
+                193,
+                135
+              ],
+              [
+                168,
+                9,
+                1,
+                120
+              ],
+              [
+                168,
+                9,
+                65,
+                127
+              ],
+              [
+                150,
+                30,
+                0,
+                120
+              ],
+              [
+                158,
+                61,
+                0,
+                120
+              ],
+              [
+                166,
+                73,
+                0,
+                120
+              ],
+              [
+                150,
+                30,
+                64,
+                127
+              ],
+              [
+                158,
+                61,
+                64,
+                127
+              ],
+              [
+                166,
+                73,
+                64,
+                127
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                48
+              ],
+              [
+                134,
+                209,
+                1,
+                48
+              ],
+              [
+                126,
+                208,
+                1,
+                56
+              ],
+              [
+                134,
+                210,
+                1,
+                56
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x84",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                68
+              ],
+              [
+                48,
+                233,
+                0,
+                68
+              ],
+              [
+                40,
+                232,
+                0,
+                76
+              ],
+              [
+                48,
+                234,
+                0,
+                76
+              ]
+            ]
+          }
+        },
+        "tick": 0
+      },
+      {
+        "frame": 900,
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                21,
+                1,
+                120
+              ],
+              [
+                168,
+                22,
+                1,
+                128
+              ],
+              [
+                161,
+                23,
+                1,
+                127
+              ],
+              [
+                150,
+                40,
+                0,
+                120
+              ],
+              [
+                150,
+                41,
+                0,
+                128
+              ],
+              [
+                158,
+                75,
+                0,
+                120
+              ],
+              [
+                158,
+                76,
+                0,
+                128
+              ],
+              [
+                166,
+                73,
+                0,
+                120
+              ],
+              [
+                166,
+                73,
+                64,
+                128
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                48
+              ],
+              [
+                134,
+                209,
+                1,
+                48
+              ],
+              [
+                126,
+                208,
+                1,
+                56
+              ],
+              [
+                134,
+                210,
+                1,
+                56
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x80",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                68
+              ],
+              [
+                48,
+                233,
+                0,
+                68
+              ],
+              [
+                40,
+                232,
+                0,
+                76
+              ],
+              [
+                48,
+                234,
+                0,
+                76
+              ]
+            ]
+          }
+        },
+        "tick": 1
+      },
+      {
+        "frame": 901,
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                21,
+                1,
+                120
+              ],
+              [
+                168,
+                22,
+                1,
+                128
+              ],
+              [
+                161,
+                23,
+                1,
+                127
+              ],
+              [
+                150,
+                40,
+                0,
+                120
+              ],
+              [
+                150,
+                41,
+                0,
+                128
+              ],
+              [
+                158,
+                75,
+                0,
+                120
+              ],
+              [
+                158,
+                76,
+                0,
+                128
+              ],
+              [
+                166,
+                73,
+                0,
+                120
+              ],
+              [
+                166,
+                73,
+                64,
+                128
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                48
+              ],
+              [
+                134,
+                209,
+                1,
+                48
+              ],
+              [
+                126,
+                208,
+                1,
+                56
+              ],
+              [
+                134,
+                210,
+                1,
+                56
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x80",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                68
+              ],
+              [
+                48,
+                233,
+                0,
+                68
+              ],
+              [
+                40,
+                232,
+                0,
+                76
+              ],
+              [
+                48,
+                234,
+                0,
+                76
+              ]
+            ]
+          }
+        },
+        "tick": 2
+      },
+      {
+        "frame": 948,
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                21,
+                1,
+                120
+              ],
+              [
+                168,
+                22,
+                1,
+                128
+              ],
+              [
+                159,
+                27,
+                1,
+                121
+              ],
+              [
+                150,
+                40,
+                0,
+                120
+              ],
+              [
+                150,
+                41,
+                0,
+                128
+              ],
+              [
+                158,
+                75,
+                0,
+                120
+              ],
+              [
+                158,
+                76,
+                0,
+                128
+              ],
+              [
+                166,
+                73,
+                0,
+                120
+              ],
+              [
+                166,
+                73,
+                64,
+                128
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                1
+              ],
+              [
+                48,
+                233,
+                0,
+                1
+              ],
+              [
+                40,
+                232,
+                0,
+                9
+              ],
+              [
+                48,
+                234,
+                0,
+                9
+              ]
+            ]
+          }
+        },
+        "tick": 49
+      },
+      {
+        "frame": 971,
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                111,
+                73,
+                128,
+                119
+              ],
+              [
+                111,
+                73,
+                192,
+                127
+              ],
+              [
+                120,
+                1,
+                1,
+                126
+              ],
+              [
+                111,
+                24,
+                193,
+                129
+              ],
+              [
+                111,
+                25,
+                193,
+                121
+              ],
+              [
+                127,
+                40,
+                192,
+                127
+              ],
+              [
+                127,
+                41,
+                192,
+                119
+              ],
+              [
+                119,
+                75,
+                192,
+                127
+              ],
+              [
+                119,
+                76,
+                192,
+                119
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                38,
+                211,
+                1,
+                221
+              ],
+              [
+                46,
+                213,
+                1,
+                221
+              ],
+              [
+                38,
+                212,
+                1,
+                229
+              ],
+              [
+                46,
+                214,
+                1,
+                229
+              ]
+            ]
+          },
+          "sprite.world_object_key": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "key tiles 231-234 absent from visible reference OAM at key Y=40/48 (HUD reuse at Y=204/212 ignored)",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 72
+      },
+      {
+        "frame": 987,
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                136,
+                21,
+                1,
+                120
+              ],
+              [
+                136,
+                22,
+                1,
+                128
+              ],
+              [
+                129,
+                23,
+                1,
+                127
+              ],
+              [
+                118,
+                40,
+                0,
+                120
+              ],
+              [
+                118,
+                41,
+                0,
+                128
+              ],
+              [
+                126,
+                75,
+                0,
+                120
+              ],
+              [
+                126,
+                76,
+                0,
+                128
+              ],
+              [
+                134,
+                73,
+                0,
+                120
+              ],
+              [
+                134,
+                73,
+                64,
+                128
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                38,
+                211,
+                1,
+                189
+              ],
+              [
+                46,
+                213,
+                1,
+                189
+              ],
+              [
+                38,
+                212,
+                1,
+                197
+              ],
+              [
+                46,
+                214,
+                1,
+                197
+              ]
+            ]
+          },
+          "sprite.world_object_key": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "key tiles 231-234 absent from visible reference OAM at key Y=40/48 (HUD reuse at Y=204/212 ignored)",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 88
+      },
+      {
+        "frame": 994,
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                136,
+                21,
+                1,
+                120
+              ],
+              [
+                136,
+                22,
+                1,
+                128
+              ],
+              [
+                129,
+                23,
+                1,
+                127
+              ],
+              [
+                118,
+                40,
+                0,
+                120
+              ],
+              [
+                118,
+                41,
+                0,
+                128
+              ],
+              [
+                126,
+                75,
+                0,
+                120
+              ],
+              [
+                126,
+                76,
+                0,
+                128
+              ],
+              [
+                134,
+                73,
+                0,
+                120
+              ],
+              [
+                134,
+                73,
+                64,
+                128
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                38,
+                211,
+                1,
+                175
+              ],
+              [
+                46,
+                213,
+                1,
+                175
+              ],
+              [
+                38,
+                212,
+                1,
+                183
+              ],
+              [
+                46,
+                214,
+                1,
+                183
+              ]
+            ]
+          },
+          "sprite.world_object_key": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "key tiles 231-234 absent from visible reference OAM at key Y=40/48 (HUD reuse at Y=204/212 ignored)",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 95
+      },
+      {
+        "frame": 1019,
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                99,
+                2,
+                65,
+                124
+              ],
+              [
+                100,
+                12,
+                193,
+                114
+              ],
+              [
+                92,
+                15,
+                65,
+                114
+              ],
+              [
+                93,
+                54,
+                64,
+                124
+              ],
+              [
+                93,
+                55,
+                64,
+                116
+              ],
+              [
+                101,
+                45,
+                128,
+                126
+              ],
+              [
+                101,
+                46,
+                128,
+                134
+              ],
+              [
+                93,
+                53,
+                64,
+                129
+              ],
+              [
+                101,
+                44,
+                128,
+                122
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                38,
+                211,
+                1,
+                201
+              ],
+              [
+                46,
+                213,
+                1,
+                201
+              ],
+              [
+                38,
+                212,
+                1,
+                209
+              ],
+              [
+                46,
+                214,
+                1,
+                209
+              ]
+            ]
+          },
+          "sprite.world_object_key": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "key tiles 231-234 absent from visible reference OAM at key Y=40/48 (HUD reuse at Y=204/212 ignored)",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 120
+      },
+      {
+        "frame": 1101,
+        "sources": {
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                51,
+                19,
+                1,
+                119
+              ],
+              [
+                51,
+                19,
+                65,
+                128
+              ],
+              [
+                53,
+                58,
+                0,
+                120
+              ],
+              [
+                61,
+                59,
+                0,
+                120
+              ],
+              [
+                69,
+                73,
+                0,
+                120
+              ],
+              [
+                53,
+                58,
+                64,
+                127
+              ],
+              [
+                61,
+                59,
+                64,
+                127
+              ],
+              [
+                69,
+                73,
+                64,
+                127
+              ],
+              [
+                60,
+                8,
+                1,
+                113
+              ],
+              [
+                60,
+                8,
+                65,
+                134
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                38,
+                211,
+                1,
+                244
+              ],
+              [
+                46,
+                213,
+                1,
+                244
+              ],
+              [
+                38,
+                212,
+                1,
+                252
+              ],
+              [
+                46,
+                214,
+                1,
+                252
+              ]
+            ]
+          },
+          "sprite.world_object_key": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "key tiles 231-234 absent from visible reference OAM at key Y=40/48 (HUD reuse at Y=204/212 ignored)",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 202
+      },
+      {
+        "frame": 1149,
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                72,
+                21,
+                65,
+                128
+              ],
+              [
+                72,
+                22,
+                65,
+                120
+              ],
+              [
+                65,
+                23,
+                65,
+                121
+              ],
+              [
+                54,
+                40,
+                64,
+                128
+              ],
+              [
+                54,
+                41,
+                64,
+                120
+              ],
+              [
+                62,
+                75,
+                64,
+                128
+              ],
+              [
+                62,
+                76,
+                64,
+                120
+              ],
+              [
+                70,
+                73,
+                64,
+                128
+              ],
+              [
+                70,
+                73,
+                0,
+                120
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x6C",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                0
+              ],
+              [
+                134,
+                209,
+                1,
+                0
+              ],
+              [
+                126,
+                208,
+                1,
+                8
+              ],
+              [
+                134,
+                210,
+                1,
+                8
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x7C",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                20
+              ],
+              [
+                48,
+                233,
+                0,
+                20
+              ],
+              [
+                40,
+                232,
+                0,
+                28
+              ],
+              [
+                48,
+                234,
+                0,
+                28
+              ]
+            ]
+          }
+        },
+        "tick": 250
+      },
+      {
+        "frame": 1231,
+        "sources": {
+          "sprite.player": {
+            "count": 8,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                48,
+                9,
+                1,
+                100
+              ],
+              [
+                48,
+                9,
+                65,
+                107
+              ],
+              [
+                32,
+                40,
+                0,
+                100
+              ],
+              [
+                40,
+                59,
+                0,
+                100
+              ],
+              [
+                48,
+                73,
+                0,
+                100
+              ],
+              [
+                32,
+                40,
+                64,
+                107
+              ],
+              [
+                40,
+                59,
+                64,
+                107
+              ],
+              [
+                48,
+                73,
+                64,
+                107
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x6C",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                80
+              ],
+              [
+                134,
+                209,
+                1,
+                80
+              ],
+              [
+                126,
+                208,
+                1,
+                88
+              ],
+              [
+                134,
+                210,
+                1,
+                88
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x7C",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          }
+        },
+        "tick": 332
+      },
+      {
+        "frame": 1475,
+        "sources": {
+          "sprite.player": {
+            "count": 8,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                9,
+                1,
+                197
+              ],
+              [
+                168,
+                9,
+                65,
+                204
+              ],
+              [
+                152,
+                40,
+                0,
+                197
+              ],
+              [
+                160,
+                59,
+                0,
+                197
+              ],
+              [
+                168,
+                73,
+                0,
+                197
+              ],
+              [
+                152,
+                40,
+                64,
+                204
+              ],
+              [
+                160,
+                59,
+                64,
+                204
+              ],
+              [
+                168,
+                73,
+                64,
+                204
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x6C",
+            "records": [
+              [
+                38,
+                211,
+                1,
+                132
+              ],
+              [
+                46,
+                213,
+                1,
+                132
+              ],
+              [
+                38,
+                212,
+                1,
+                140
+              ],
+              [
+                46,
+                214,
+                1,
+                140
+              ]
+            ]
+          },
+          "sprite.world_object_key": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "key tiles 231-234 absent from visible reference OAM at key Y=40/48 (HUD reuse at Y=204/212 ignored)",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 576
+      },
+      {
+        "frame": 1570,
+        "sources": {
+          "sprite.player": {
+            "count": 8,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                9,
+                1,
+                197
+              ],
+              [
+                168,
+                9,
+                65,
+                204
+              ],
+              [
+                152,
+                40,
+                0,
+                197
+              ],
+              [
+                160,
+                59,
+                0,
+                197
+              ],
+              [
+                168,
+                73,
+                0,
+                197
+              ],
+              [
+                152,
+                40,
+                64,
+                204
+              ],
+              [
+                160,
+                59,
+                64,
+                204
+              ],
+              [
+                168,
+                73,
+                64,
+                204
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "source not active in this scene/tick",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x6C",
+            "records": [
+              [
+                38,
+                211,
+                1,
+                132
+              ],
+              [
+                46,
+                213,
+                1,
+                132
+              ],
+              [
+                38,
+                212,
+                1,
+                140
+              ],
+              [
+                46,
+                214,
+                1,
+                140
+              ]
+            ]
+          },
+          "sprite.world_object_key": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "key tiles 231-234 absent from visible reference OAM at key Y=40/48 (HUD reuse at Y=204/212 ignored)",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 671
+      },
+      {
+        "frame": 1590,
+        "sources": {
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                165,
+                5,
+                129,
+                112
+              ],
+              [
+                165,
+                5,
+                193,
+                135
+              ],
+              [
+                176,
+                9,
+                1,
+                120
+              ],
+              [
+                176,
+                9,
+                65,
+                127
+              ],
+              [
+                158,
+                30,
+                0,
+                120
+              ],
+              [
+                166,
+                61,
+                0,
+                120
+              ],
+              [
+                174,
+                73,
+                0,
+                120
+              ],
+              [
+                158,
+                30,
+                64,
+                127
+              ],
+              [
+                166,
+                61,
+                64,
+                127
+              ],
+              [
+                174,
+                73,
+                64,
+                127
+              ]
+            ]
+          }
+        },
+        "tick": 691
+      },
+      {
+        "frame": 1619,
+        "sources": {
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                165,
+                5,
+                129,
+                112
+              ],
+              [
+                165,
+                5,
+                193,
+                135
+              ],
+              [
+                176,
+                9,
+                1,
+                120
+              ],
+              [
+                176,
+                9,
+                65,
+                127
+              ],
+              [
+                158,
+                30,
+                0,
+                120
+              ],
+              [
+                166,
+                61,
+                0,
+                120
+              ],
+              [
+                174,
+                73,
+                0,
+                120
+              ],
+              [
+                158,
+                30,
+                64,
+                127
+              ],
+              [
+                166,
+                61,
+                64,
+                127
+              ],
+              [
+                174,
+                73,
+                64,
+                127
+              ]
+            ]
+          }
+        },
+        "tick": 720
+      },
+      {
+        "frame": 1649,
+        "sources": {
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                165,
+                5,
+                129,
+                112
+              ],
+              [
+                165,
+                5,
+                193,
+                135
+              ],
+              [
+                176,
+                9,
+                1,
+                120
+              ],
+              [
+                176,
+                9,
+                65,
+                127
+              ],
+              [
+                158,
+                30,
+                0,
+                120
+              ],
+              [
+                166,
+                61,
+                0,
+                120
+              ],
+              [
+                174,
+                73,
+                0,
+                120
+              ],
+              [
+                158,
+                30,
+                64,
+                127
+              ],
+              [
+                166,
+                61,
+                64,
+                127
+              ],
+              [
+                174,
+                73,
+                64,
+                127
+              ]
+            ]
+          }
+        },
+        "tick": 750
+      },
+      {
+        "frame": 1699,
+        "sources": {
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                165,
+                5,
+                129,
+                112
+              ],
+              [
+                165,
+                5,
+                193,
+                135
+              ],
+              [
+                176,
+                9,
+                1,
+                120
+              ],
+              [
+                176,
+                9,
+                65,
+                127
+              ],
+              [
+                158,
+                30,
+                0,
+                120
+              ],
+              [
+                166,
+                61,
+                0,
+                120
+              ],
+              [
+                174,
+                73,
+                0,
+                120
+              ],
+              [
+                158,
+                30,
+                64,
+                127
+              ],
+              [
+                166,
+                61,
+                64,
+                127
+              ],
+              [
+                174,
+                73,
+                64,
+                127
+              ]
+            ]
+          }
+        },
+        "tick": 800
+      },
+      {
+        "frame": 1749,
+        "sources": {
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                165,
+                5,
+                129,
+                112
+              ],
+              [
+                165,
+                5,
+                193,
+                135
+              ],
+              [
+                176,
+                9,
+                1,
+                120
+              ],
+              [
+                176,
+                9,
+                65,
+                127
+              ],
+              [
+                158,
+                30,
+                0,
+                120
+              ],
+              [
+                166,
+                61,
+                0,
+                120
+              ],
+              [
+                174,
+                73,
+                0,
+                120
+              ],
+              [
+                158,
+                30,
+                64,
+                127
+              ],
+              [
+                166,
+                61,
+                64,
+                127
+              ],
+              [
+                174,
+                73,
+                64,
+                127
+              ]
+            ]
+          }
+        },
+        "tick": 850
+      }
+    ]
+  },
+  "reference_capture": {
+    "classification": "natural_input_no_state_injection",
+    "dir": "verification/reference",
+    "frame0": 899,
+    "frames": [
+      899,
+      1749
+    ],
+    "notes": "Boot Start 620-623/820-823 then fixed natural controller windows; no state/RAM injection."
+  },
+  "reference_repeatability": {
+    "events_sha256_official": "124928cfe22e393bc96884c0be41825725141a39414d079c2ed1ed6bc0b5d19b",
+    "events_sha256_repeat": "124928cfe22e393bc96884c0be41825725141a39414d079c2ed1ed6bc0b5d19b",
+    "identical_events": true,
+    "identical_states": true,
+    "repeat_dir": "output/semantic-model-v2/phase-9/verification/reference-repeat",
+    "repeat_events_identical_values": true,
+    "repeat_states_identical_values": true,
+    "states_rows": 1749,
+    "states_sha256_official": "9b29746d343cb94b226705eeb287109d4e098d7220964a1a64d8c69214cac76b",
+    "states_sha256_repeat": "9b29746d343cb94b226705eeb287109d4e098d7220964a1a64d8c69214cac76b"
+  },
+  "runtime_determinism": {
+    "all_deterministic": true,
+    "events_identical_run1_run2": true,
+    "final_state_sha256_run1": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+    "final_state_sha256_run2": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+    "final_state_sha256_run3": "659185b903d0840f1830f1e47888cff82bc2d9cd3a4380206307cfa7e822c358",
+    "state_hashes_identical_run1_run3": true
+  },
+  "scenario_id": "room0_key_door_room0e",
+  "schema": "rom-inspector-phase9-comparison-results/1",
+  "state_comparison": {
+    "classified_differences": [
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "C500 streams 32 map columns across frames 1572-1574 with CPU/PPU-cycle-dependent pacing (observed 20,22,25); IR sets header/ring/fine at frame 1572 and the exact final scroll state (26) at frame 1575, holding pre-stream map_col 15 during the 3 streaming ticks.",
+        "field": "scroll.map_col",
+        "frame": 1572,
+        "ram": "004E",
+        "reference": 20,
+        "runtime": 15,
+        "tick": 673
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "C500 streams 32 map columns across frames 1572-1574 with CPU/PPU-cycle-dependent pacing (observed 20,22,25); IR sets header/ring/fine at frame 1572 and the exact final scroll state (26) at frame 1575, holding pre-stream map_col 15 during the 3 streaming ticks.",
+        "field": "scroll.map_col",
+        "frame": 1573,
+        "ram": "004E",
+        "reference": 22,
+        "runtime": 15,
+        "tick": 674
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "C500 streams 32 map columns across frames 1572-1574 with CPU/PPU-cycle-dependent pacing (observed 20,22,25); IR sets header/ring/fine at frame 1572 and the exact final scroll state (26) at frame 1575, holding pre-stream map_col 15 during the 3 streaming ticks.",
+        "field": "scroll.map_col",
+        "frame": 1574,
+        "ram": "004E",
+        "reference": 25,
+        "runtime": 15,
+        "tick": 675
+      }
+    ],
+    "fields_per_tick": 70,
+    "mandatory_mismatch_count": 0,
+    "mapped_fields": [
+      "accel",
+      "dialog.active",
+      "dir.active",
+      "dir.request",
+      "fall.counter",
+      "frame",
+      "input.a",
+      "input.a_press",
+      "input.a_prev",
+      "input.left",
+      "input.right",
+      "input_raw",
+      "last_sfx_id",
+      "loader.spawn_adjust_flag",
+      "meter.display",
+      "meter.timer",
+      "meter.value",
+      "pickup.pending",
+      "player.air_frames",
+      "player.anim_desired",
+      "player.anim_index",
+      "player.anim_state",
+      "player.anim_tile",
+      "player.b5",
+      "player.frac_x",
+      "player.grounded",
+      "player.lock",
+      "player.mode",
+      "player.screen_x",
+      "player.screen_x_prev",
+      "player.screen_y",
+      "player.screen_y_prev",
+      "player.submode",
+      "player.vel_y",
+      "player.world_x",
+      "player.world_x_prev",
+      "progress.visited_flag0",
+      "queue.a0",
+      "queue.a1",
+      "queue.a2",
+      "queue.a3",
+      "queue.b0",
+      "queue.b1",
+      "queue.b2",
+      "queue.b3",
+      "queue.f2",
+      "queue.guard",
+      "queue.timer0",
+      "queue.timer1",
+      "queue.timer2",
+      "queue.timer3",
+      "room.script_end_index",
+      "room.script_start_index",
+      "room.start_coord_hi",
+      "room.start_coord_lo",
+      "room.width_blocks",
+      "saved.player_screen_y",
+      "saved.player_world_x_hi",
+      "saved.player_world_x_lo",
+      "scene.room_id",
+      "scene.room_ready",
+      "score",
+      "script.flag_word",
+      "scroll.boundary",
+      "scroll.fine",
+      "scroll.left_x",
+      "scroll.left_x_hi",
+      "scroll.map_col",
+      "scroll.pending",
+      "scroll.ring_col"
+    ],
+    "match": true,
+    "mismatch_count": 3,
+    "mismatch_fields": {
+      "scroll.map_col": 3
+    },
+    "note": "59,570 mapped-field checks across 851 ticks; only 3 transient scroll.map_col checks in load frames 1572-1574 differ, classified TIMING_DIFFERENCE (U14). All other 59,567 checks match exactly.",
+    "semantic_variables_not_ram_compared": [
+      "hud.life_icons",
+      "object.room0.key_active",
+      "player.anim_flip",
+      "progress.room0e_visit_bonus_paid",
+      "scene.load_ticks_left",
+      "scene.loading",
+      "score"
+    ],
+    "ticks_compared": 851,
+    "total_checks": 59570,
+    "unclassified_mismatches": []
+  }
+}

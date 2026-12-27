@@ -1,0 +1,1462 @@
+{
+  "capture_cross_checks": [
+    {
+      "A3_range": [
+        30,
+        153
+      ],
+      "B1_values_observed": [
+        200,
+        250
+      ],
+      "B9FA_03C5_reset_condition_frames": 259,
+      "B9FA_continue_past_gate_frames": 0,
+      "frame_range": [
+        4126,
+        4400
+      ],
+      "frames": 275,
+      "room": "0x11",
+      "run": "d1_run1",
+      "scratch_all_zero_frames": 14
+    },
+    {
+      "A3_range": [
+        30,
+        176
+      ],
+      "B1_values_observed": [
+        152,
+        200,
+        250
+      ],
+      "B9FA_03C5_reset_condition_frames": 718,
+      "B9FA_continue_past_gate_frames": 0,
+      "frame_range": [
+        4126,
+        4859
+      ],
+      "frames": 734,
+      "room": "0x11",
+      "run": "d2_run1",
+      "scratch_all_zero_frames": 14
+    },
+    {
+      "A3_range": [
+        30,
+        187
+      ],
+      "B1_values_observed": [
+        152,
+        200,
+        250
+      ],
+      "B9FA_03C5_reset_condition_frames": 1582,
+      "B9FA_continue_past_gate_frames": 0,
+      "frame_range": [
+        4126,
+        5723
+      ],
+      "frames": 1598,
+      "room": "0x11",
+      "run": "d3_run1",
+      "scratch_all_zero_frames": 14
+    },
+    {
+      "A3_range": [
+        28,
+        189
+      ],
+      "B1_values_observed": [
+        200,
+        250
+      ],
+      "B9FA_03C5_reset_condition_frames": 1259,
+      "B9FA_continue_past_gate_frames": 0,
+      "frame_range": [
+        5724,
+        7014
+      ],
+      "frames": 1291,
+      "room": "0x2D",
+      "run": "d3_run1",
+      "scratch_all_zero_frames": 1291
+    },
+    {
+      "A3_range": [
+        32,
+        64
+      ],
+      "B1_values_observed": [
+        250
+      ],
+      "B9FA_03C5_reset_condition_frames": 262,
+      "B9FA_continue_past_gate_frames": 0,
+      "frame_range": [
+        7015,
+        7299
+      ],
+      "frames": 285,
+      "room": "0x2E",
+      "run": "d3_run1",
+      "scratch_all_zero_frames": 285
+    }
+  ],
+  "game_ir_representation": {
+    "history_dependence": "No prior-room dependence (room entry clears). Deterministic within room given stream order and RNG.",
+    "rationale": "The region is written with different layouts by different handlers and is read/written by current-frame stream order; a shared byte-array state cell preserves exact cross-writer behavior without inventing separate variables that cannot alias.",
+    "recommended": "Model $0517-$052E as explicit room-scoped scratch bytes (24 u8 cells) that are zeroed at room load; implement $B9FA, $B252, $B129, $B43F as procedures operating on the same byte array in room-script stream order; represent $B1 and $03C5 as explicit variables."
+  },
+  "initialization": {
+    "cold_reset_clear": {
+      "behavior": "clears pages 0 and 2..7 (skips page 1); saves/restores $07FE/$07FF",
+      "effect_on_0738_073B": "zeroes (page 7)",
+      "effect_on_scratch": "zeroes $0517-$052E",
+      "routine": "fixed $EE87-$EEA0 (entered via reset vector $EE20 or NMI reset combo $D4D8-$D4E6 JMP $EE20)"
+    },
+    "game_over_path": {
+      "flags_0738_073B": "not touched (no RAM clear on $EEC0 path) -> preserved statically; runtime unverified",
+      "scratch": "cleared by later room load $8782",
+      "trigger": "fixed $EFC1: if $94 == $FF -> JMP $EEC0"
+    },
+    "new_game_init_8001": {
+      "clears_scratch": false,
+      "note": "explicit zero list does not include $0517-$052E or $0738-$073B; room load $8444 -> $84CF -> $8782 zeroes scratch afterwards",
+      "range": "bank0 $8001-$812F"
+    },
+    "respawn_path": {
+      "entry": "$8162 (player mode $AA reaches 0x80)",
+      "flags_0738_073B": "not touched -> preserved",
+      "scratch": "immediately jumps to $84CF -> $8782 clears $0517-$052E"
+    },
+    "room_entry_clear": {
+      "also_writes": {
+        "$AE": "$00",
+        "$B1": "$FA"
+      },
+      "caller": "$84CF (first instruction of room-entry continuation, reached from $8444 room change and from respawn $81B7 JMP $84CF)",
+      "clears": "$0517-$052E (24 bytes), exactly",
+      "code": "LDX #$18; LDA #$00; loop: STA $0516,X; DEX; BNE loop (X = 0x18..0x01 -> addresses $052E..$0517)",
+      "not_cleared": "$0516 and below; $03C7/$03C8/$03C9 are reset at $84C2-$84CC only on $8444 path, NOT on respawn JMP $84CF",
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$8782",
+        "cpu_address_int": 34690,
+        "length": 19,
+        "prg_offset": 1922,
+        "prg_offset_hex": "0x00782",
+        "rom_file_offset": 1938,
+        "rom_file_offset_hex": "0x00792",
+        "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+      },
+      "routine_cpu": "$8782"
+    }
+  },
+  "module": {
+    "identity": "tools/game_ir/build_phase14_static_completion.py",
+    "version": "1.0.0"
+  },
+  "other_shared_users_outside_target_rooms": {
+    "banks_with_references": {
+      "bank0": [
+        "$BBD1",
+        "$BBE1",
+        "$BBFD",
+        "$BC02 (room 0x0F/other handler)"
+      ],
+      "bank10": [
+        "$84DE",
+        "$84E7",
+        "$84ED",
+        "$8606",
+        "$8614",
+        "$862E",
+        "$8631",
+        "$873E",
+        "$8747",
+        "$874D",
+        "$88D5",
+        "$88DB",
+        "$88DE",
+        "$88E9",
+        "$88EF",
+        "$88FB",
+        "$88FE",
+        "$890A",
+        "$8910",
+        "$A5D0",
+        "$A61F",
+        "$A660",
+        "$A687",
+        "$A692",
+        "$A6A1",
+        "$A6A7",
+        "$A726",
+        "$A72B",
+        "$A732",
+        "$A73A"
+      ],
+      "bank11": [
+        "$80E5",
+        "$80E8",
+        "$80EB",
+        "$80EE",
+        "$8396",
+        "$839B",
+        "$83A0",
+        "$83A5",
+        "$8667",
+        "$868D",
+        "$8692",
+        "$8699",
+        "$869E",
+        "$86AA",
+        "$86B1",
+        "$86B6",
+        "$86C2",
+        "$86C5",
+        "$86D8",
+        "$86DE",
+        "$86F0",
+        "$86F3",
+        "$86F8",
+        "$86FD",
+        "$8702",
+        "$8707",
+        "$870C",
+        "$8716",
+        "$871B",
+        "$8720",
+        "$8725",
+        "$8729",
+        "$8753",
+        "$8758",
+        "$875F",
+        "$8764",
+        "$8770",
+        "$8777",
+        "$877C",
+        "$8788",
+        "$878B",
+        "$879E",
+        "$87A4",
+        "$87B6",
+        "$87B9",
+        "$87BE",
+        "$87C3",
+        "$87C8",
+        "$87CD",
+        "$87D2",
+        "$87DC",
+        "$87E1",
+        "$87E6",
+        "$87EB",
+        "$87EF",
+        "$8817",
+        "$881C",
+        "$8823",
+        "$8828",
+        "$8834",
+        "$883B",
+        "$8840",
+        "$884C",
+        "$884F",
+        "$8862",
+        "$8868",
+        "$887A",
+        "$887D",
+        "$8882",
+        "$8887",
+        "$888C",
+        "$8891",
+        "$8896",
+        "$88A0",
+        "$88A5",
+        "$88AA",
+        "$88AF",
+        "$88B3",
+        "$88DB",
+        "$88E0",
+        "$88E7",
+        "$88EC",
+        "$88F3",
+        "$88F8",
+        "$8904",
+        "$8926",
+        "$892C",
+        "$8941",
+        "$8955",
+        "$895A",
+        "$8964",
+        "$896E",
+        "$8973",
+        "$8F26",
+        "$8F2F",
+        "$8F39",
+        "$8F47",
+        "$8F54",
+        "$8F6B",
+        "$8F74",
+        "$8F7E",
+        "$8F8C",
+        "$8F99",
+        "$8FA2",
+        "$8FAB",
+        "$8FB5",
+        "$8FC3",
+        "$8FD0",
+        "$8FDA",
+        "$8FED",
+        "$8FFB",
+        "$9008",
+        "$AEB3",
+        "$AEB8"
+      ],
+      "bank12": [
+        "$8089",
+        "$808E",
+        "$8091",
+        "$80DF",
+        "$8121",
+        "$8126",
+        "$812B",
+        "$8130",
+        "$8135",
+        "$813A",
+        "$8553",
+        "$855A",
+        "$86D4",
+        "$86D9",
+        "$8700",
+        "$8703",
+        "$871B",
+        "$871E",
+        "$8721",
+        "$8745",
+        "$8748",
+        "$875C",
+        "$8761",
+        "$8766",
+        "$876B",
+        "$8770",
+        "$8775",
+        "$877A",
+        "$877F",
+        "$879D",
+        "$87A0",
+        "$87AB",
+        "$87B9",
+        "$87C8",
+        "$87D8",
+        "$87E9",
+        "$87EF",
+        "$87F2",
+        "$87F8",
+        "$87FB",
+        "$8801",
+        "$8804",
+        "$880A",
+        "$8839",
+        "$883C",
+        "$8871",
+        "$8877",
+        "$8891",
+        "$8894",
+        "$88CF",
+        "$88D2",
+        "$88D5",
+        "$88DE",
+        "$88E3",
+        "$8903",
+        "$890E",
+        "$8927",
+        "$892D",
+        "$8933",
+        "$894D",
+        "$8959",
+        "$896D",
+        "$8983",
+        "$8988",
+        "$8997",
+        "$899C",
+        "$89AA",
+        "$89AD",
+        "$89B6",
+        "$89BF",
+        "$89C2",
+        "$89F0",
+        "$8A02",
+        "$8A23",
+        "$8A28",
+        "$8A37",
+        "$8A3C",
+        "$8A4E",
+        "$8A51",
+        "$8A5A",
+        "$8A5D",
+        "$8A64",
+        "$8A67",
+        "$8A6E",
+        "$8A77",
+        "$8A7E",
+        "$907F",
+        "$9088",
+        "$9091",
+        "$909A",
+        "$909D",
+        "$90A0",
+        "$90A3",
+        "$90A6",
+        "$90A9",
+        "$90AC",
+        "$90AF",
+        "$90B2",
+        "$90C1",
+        "$90C4",
+        "$90D4",
+        "$90D7",
+        "$90E7",
+        "$90EA",
+        "$90F7",
+        "$90FA",
+        "$90FD",
+        "$910A",
+        "$910D",
+        "$9110",
+        "$911D",
+        "$9120",
+        "$9123",
+        "$9130"
+      ],
+      "bank7": [
+        "$BCED",
+        "$BCF2",
+        "$BCF7",
+        "$BD1D",
+        "$BD22",
+        "$BD3D"
+      ],
+      "bank9": [
+        "$8EC7",
+        "$8ECE",
+        "$8EE4",
+        "$8F17",
+        "$8F1A",
+        "$8F4A",
+        "$8F54"
+      ]
+    },
+    "heuristic_caveat": "address hits were filtered by preceding operand opcode but not all were individually disassembled; target-room handlers above were individually disassembled and verified.",
+    "note": "Heuristic ROM scan for absolute/indexed operands in $0517-$052E across all banks shows additional users in other rooms' handlers (banks 0,7,9,10,11,12); they cannot leak state into a target room because every room load clears the region at $8782. Listed addresses are evidence of the region's global scratch role."
+  },
+  "region": {
+    "end": "$052E",
+    "length": 24,
+    "start": "$0517"
+  },
+  "room_stream_usage": {
+    "0x11": [
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$95DA",
+        "kind": "bridge_animation",
+        "order": 0,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87A5",
+        "kind": "region_decor_b1_room11",
+        "order": 1,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 8,
+        "handler_cpu": "$B9FA",
+        "kind": "bank8_presentation",
+        "order": 2,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$A30D",
+        "kind": "decor_animation_room11",
+        "order": 3,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$8966",
+        "kind": "t13_slot_scan",
+        "order": 4,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$B252",
+        "kind": "bonus_entity_group_room11",
+        "order": 5,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 14,
+        "handler_cpu": "$BEFC",
+        "kind": "ambient_bank14_effect_befc",
+        "order": 6,
+        "parameters": {}
+      }
+    ],
+    "0x2D": [
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$BAFC",
+        "kind": "control_machine_draw",
+        "order": 0,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$8966",
+        "kind": "t13_slot_scan",
+        "order": 1,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 8,
+        "handler_cpu": "$B8D3",
+        "kind": "oam_priority_pass_alt",
+        "order": 2,
+        "parameters": {
+          "priority_threshold": 115
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 3,
+        "parameters": {
+          "screen_y": 71,
+          "world_x": 1004
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 4,
+        "parameters": {
+          "screen_y": 71,
+          "world_x": 780
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 5,
+        "parameters": {
+          "screen_y": 55,
+          "world_x": 716
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 6,
+        "parameters": {
+          "screen_y": 39,
+          "world_x": 652
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 7,
+        "parameters": {
+          "screen_y": 23,
+          "world_x": 588
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 8,
+        "parameters": {
+          "screen_y": 23,
+          "world_x": 364
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 9,
+        "parameters": {
+          "screen_y": 23,
+          "world_x": 236
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 10,
+        "parameters": {
+          "screen_y": 119,
+          "world_x": 332
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$9DDC",
+        "kind": "vertical_lift_object",
+        "order": 11,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87C7",
+        "kind": "region_decor_b1_room2d",
+        "order": 12,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 8,
+        "handler_cpu": "$B9FA",
+        "kind": "bank8_presentation",
+        "order": 13,
+        "parameters": {}
+      }
+    ],
+    "0x2E": [
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$99A2",
+        "kind": "mine_cart_trigger",
+        "order": 0,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$8966",
+        "kind": "t13_slot_scan",
+        "order": 1,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 8,
+        "handler_cpu": "$B8D3",
+        "kind": "oam_priority_pass_alt",
+        "order": 2,
+        "parameters": {
+          "priority_threshold": 115
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 3,
+        "parameters": {
+          "screen_y": 23,
+          "world_x": 1388
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 4,
+        "parameters": {
+          "screen_y": 23,
+          "world_x": 1132
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 5,
+        "parameters": {
+          "screen_y": 23,
+          "world_x": 812
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 6,
+        "parameters": {
+          "screen_y": 23,
+          "world_x": 620
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 7,
+        "parameters": {
+          "screen_y": 23,
+          "world_x": 364
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 8,
+        "parameters": {
+          "screen_y": 119,
+          "world_x": 204
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 9,
+        "parameters": {
+          "screen_y": 119,
+          "world_x": 332
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 10,
+        "parameters": {
+          "screen_y": 119,
+          "world_x": 524
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 11,
+        "parameters": {
+          "screen_y": 119,
+          "world_x": 716
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 12,
+        "parameters": {
+          "screen_y": 119,
+          "world_x": 972
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 13,
+        "parameters": {
+          "screen_y": 119,
+          "world_x": 1228
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$9DDC",
+        "kind": "vertical_lift_object",
+        "order": 14,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$B43F",
+        "kind": "dragon_egg_lair_effect",
+        "order": 15,
+        "parameters": {}
+      }
+    ],
+    "0x2F": [
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$B129",
+        "kind": "bonus_entity_group_room2f",
+        "order": 0,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$8966",
+        "kind": "t13_slot_scan",
+        "order": 1,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 8,
+        "handler_cpu": "$B8D3",
+        "kind": "oam_priority_pass_alt",
+        "order": 2,
+        "parameters": {
+          "priority_threshold": 115
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 3,
+        "parameters": {
+          "screen_y": 38,
+          "world_x": 332
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 4,
+        "parameters": {
+          "screen_y": 38,
+          "world_x": 492
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 5,
+        "parameters": {
+          "screen_y": 38,
+          "world_x": 716
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$87E4",
+        "kind": "meter_bonus_object",
+        "order": 6,
+        "parameters": {
+          "screen_y": 38,
+          "world_x": 908
+        }
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$9DDC",
+        "kind": "vertical_lift_object",
+        "order": 7,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$A2F9",
+        "kind": "decor_animation_room2f",
+        "order": 8,
+        "parameters": {}
+      },
+      {
+        "handler_bank": 0,
+        "handler_cpu": "$9D1B",
+        "kind": "dynamite_blast_sequence",
+        "order": 9,
+        "parameters": {}
+      }
+    ]
+  },
+  "schema": "rom-inspector-phase14-shared-scratch-analysis/1",
+  "shared_use_B9FA_and_B252_room_0x11": {
+    "cross_corruption_if_both_active": "if $B9FA's gate continues, the same bytes are reinterpreted by $B252 in the same frame; deterministic simulation must execute $B9FA (order 2) then $B252 (order 5) on the same byte array without isolating them",
+    "gate_formula": "continue_past_BA16 iff (((($A3 + 0xE4) & 0xFF) + 0x0A) & 0xFF) >= $B1; $B1 set by $87A5 (152 for world_x 0x30E..0x3AD else 200) / $87C7 (4 for >=0x490, 78 for 0x430..0x48F, else 200)",
+    "incompatible_layouts": "$B9FA uses 8 x 3-byte slots [$0517+3j=x, $0518+3j=y, $0519+3j=speed]; $B252 uses 6 x 4-byte slots [$0517+4i=x_lo, $0518+4i=x_hi, $0519+4i=y, $051A+4i=anim]",
+    "observed_natural_behaviour": "in all captured room 0x11 frames $B9FA returns before any scratch access (gate formula evaluated against captured $A3/$B1 gives continue=0); captured scratch matches the $B252 4-byte layout exactly (e.g., frame 4363 slot1 = x=490, y=88, anim=0 -> Phase 13 entity 1 match)",
+    "order_note": "$87A5 (order 1) sets $B1 before $B9FA (order 2); $B9FA runs before $B252 (order 5) every frame",
+    "stream_order": [
+      "$95DA",
+      "$87A5",
+      "$FC2B($B9FA)",
+      "$A30D",
+      "$8966",
+      "$B252",
+      "$F9D6"
+    ]
+  },
+  "source_rom": {
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "size": 262160
+  },
+  "summary": {
+    "conflict": "Room 0x11 has two writers with incompatible layouts: $B9FA 3-byte particle slots vs $B252 4-byte entity slots, both over $0517-$052E; $B9FA runs first in stream order each frame. In observed natural captures $B9FA's gate always returns before touching scratch.",
+    "history_dependence": "None across rooms: $8782 zeroes $0517-$052E on every room load (including respawn path $81B7 JMP $84CF and room change $8444 fall-through). Within a room all state evolves deterministically from zero + frame order + RNG.",
+    "initialization": "Cleared to 0 at every room entry by bank0 $8782 (called from $84CF); also cleared by cold reset ($EE87 loop, pages 0 and 2-7, skipping page 1).",
+    "phase13_correction": "Phase 13 stated room-change $8444 does not clear $0517-$052E. Static disassembly of bank0 $8782 (called at $84CF, reached by every room load) proves $0517-$052E is zeroed at room entry. D1/D3 captures confirm zeros at room-entry frames.",
+    "shared_writers_in_target_rooms": [
+      "$B9FA (bank 8, rooms 0x11 order 2 and 0x2D order 13)",
+      "$B252 (bank 0, room 0x11 order 5)",
+      "$B43F (bank 0, room 0x2E order 15)",
+      "$B129 (bank 0, room 0x2F order 0)"
+    ]
+  },
+  "unresolved_or_bounded": [
+    "Cross-writer corruption path (room 0x11 when $B9FA gate continues) is statically decoded in both writers but not exercised by any existing natural capture; runtime validation requires a natural route that triggers $B9FA's gate while in room 0x11 (Stage D optional/bounded).",
+    "Other-room handlers using $0517-$052E are listed by address only; they cannot influence target rooms because of the room-entry clear."
+  ],
+  "verification_checks": [
+    {
+      "detail": "a218a9009d1605cad0faa9fa85b1a90085ae60",
+      "name": "scratch_clear_8782_bytes",
+      "ok": true
+    },
+    {
+      "name": "scratch_clear_8782_clears_0517_052E",
+      "ok": true
+    },
+    {
+      "name": "room_load_calls_8782",
+      "ok": true
+    },
+    {
+      "name": "respawn_jumps_84CF",
+      "ok": true
+    },
+    {
+      "detail": "aeff07a000841e841f98911ec8d0fbe61fa51fc901f0f8c908d0",
+      "name": "cold_reset_clear_loop_bytes",
+      "ok": true
+    },
+    {
+      "name": "respawn_path_8162",
+      "ok": true
+    },
+    {
+      "name": "lives_decrement_D365",
+      "ok": true
+    },
+    {
+      "name": "game_over_jump_EFC7",
+      "ok": true
+    },
+    {
+      "name": "nmi_reset_combo_D4D8",
+      "ok": true
+    },
+    {
+      "detail": "no STA $0738-$073B in bank0 $8001-$812F",
+      "name": "gate_0738_073B_no_clear_in_8001",
+      "ok": true
+    },
+    {
+      "name": "B9FA_entry_bytes",
+      "ok": true
+    },
+    {
+      "name": "B252_entry_bytes",
+      "ok": true
+    },
+    {
+      "name": "B129_entry_bytes",
+      "ok": true
+    },
+    {
+      "name": "d1_room11_entry_scratch_zero",
+      "ok": true
+    },
+    {
+      "name": "d1_4140_first_b252_step",
+      "ok": true
+    },
+    {
+      "name": "d1_4363_slot1_matches_phase13_entity1",
+      "ok": true
+    },
+    {
+      "name": "d3_room2e_scratch_zero",
+      "ok": true
+    },
+    {
+      "name": "d3_room2e_9d_below_5",
+      "ok": true
+    },
+    {
+      "name": "d3_room2e_A5_not_riding",
+      "ok": true
+    }
+  ],
+  "writers_and_readers": {
+    "$B129": {
+      "bank": 0,
+      "bytes_used": "$0517-$052E (6 x 4 bytes)",
+      "layout": [
+        {
+          "addr": "$0517+4*i",
+          "field": "entity[i].world_x_lo",
+          "i": "0..5"
+        },
+        {
+          "addr": "$0518+4*i",
+          "field": "entity[i].world_x_hi",
+          "i": "0..5"
+        },
+        {
+          "addr": "$0519+4*i",
+          "field": "entity[i].y",
+          "i": "0..5",
+          "note": "0 = waiting RNG spawn; set to 0x96 on spawn"
+        },
+        {
+          "addr": "$051A+4*i",
+          "field": "entity[i].velocity",
+          "i": "0..5",
+          "note": "0xFB/0xFC initial; incremented every 8th frame; added to y each frame"
+        }
+      ],
+      "range": "$B129-$B24F",
+      "rng_calls": "1 + attempts per entity with $0519==0 per frame (attempt loop calls $FC9E once per try)",
+      "role": "bonus entity group room 0x2F: 6 entities; overlap adds meter +8 (JSR $F328 with A=$08 at $B23F) when $F5==0 and $03CC==0",
+      "room_presence": {
+        "0x2F": "order 0"
+      },
+      "spawn": "when $0519==0: RNG#1; if bit7 set skip; else velocity=(A&1)+0xFB, y=0x96; loop: RNG; world_x_lo=A; world_x_hi=(($0C & 3)+1); retry while ranges fail (hi==1 and lo<0x38; hi==1 and lo>=0xF2; hi==2 and lo<0x8A; hi==3 and lo<0xCC); accepted -> active",
+      "stream": "room 0x2F order 0",
+      "update": "if $0518 (world_x_hi) == 0 skip all update/draw for that entity; else world_x += (($2D)>>1)-1 with index-dependent carry; y += velocity; despawn when y in [0xBE,0xDB] -> $0519=0; draw via $D7BF tile $B9/$BA (index parity), attr based on $0A and bit7/CPY",
+      "uses_rng_state_without_call": [
+        "$0C at $B15D (world_x high byte source)",
+        "$0A at $B1FB (attr palette bits)"
+      ]
+    },
+    "$B252": {
+      "bank": 0,
+      "bytes_used": "$0517-$052E (6 x 4 bytes)",
+      "capture_validation": {
+        "d1_run1_0x11": {
+          "4126": {
+            "A3": 30,
+            "AA": 0,
+            "B1": 250,
+            "F3": 20,
+            "slots": [
+              {
+                "anim": 0,
+                "slot": 0,
+                "world_x": 0,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 1,
+                "world_x": 0,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 2,
+                "world_x": 0,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 3,
+                "world_x": 0,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 4,
+                "world_x": 0,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 5,
+                "world_x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "4140": {
+            "A3": 30,
+            "AA": 0,
+            "B1": 200,
+            "F3": 20,
+            "slots": [
+              {
+                "anim": 0,
+                "slot": 0,
+                "world_x": 510,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 1,
+                "world_x": 511,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 2,
+                "world_x": 512,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 3,
+                "world_x": 513,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 4,
+                "world_x": 514,
+                "y": 0
+              },
+              {
+                "anim": 0,
+                "slot": 5,
+                "world_x": 515,
+                "y": 0
+              }
+            ]
+          },
+          "4200": {
+            "A3": 94,
+            "AA": 0,
+            "B1": 200,
+            "F3": 20,
+            "slots": [
+              {
+                "anim": 252,
+                "slot": 0,
+                "world_x": 495,
+                "y": 88
+              },
+              {
+                "anim": 7,
+                "slot": 1,
+                "world_x": 453,
+                "y": 200
+              },
+              {
+                "anim": 251,
+                "slot": 2,
+                "world_x": 499,
+                "y": 91
+              },
+              {
+                "anim": 251,
+                "slot": 3,
+                "world_x": 501,
+                "y": 86
+              },
+              {
+                "anim": 254,
+                "slot": 4,
+                "world_x": 501,
+                "y": 94
+              },
+              {
+                "anim": 7,
+                "slot": 5,
+                "world_x": 689,
+                "y": 200
+              }
+            ]
+          },
+          "4328": {
+            "A3": 126,
+            "AA": 0,
+            "B1": 200,
+            "F3": 20,
+            "slots": [
+              {
+                "anim": 4,
+                "slot": 0,
+                "world_x": 405,
+                "y": 158
+              },
+              {
+                "anim": 3,
+                "slot": 1,
+                "world_x": 439,
+                "y": 66
+              },
+              {
+                "anim": 2,
+                "slot": 2,
+                "world_x": 499,
+                "y": 98
+              },
+              {
+                "anim": 2,
+                "slot": 3,
+                "world_x": 532,
+                "y": 102
+              },
+              {
+                "anim": 0,
+                "slot": 4,
+                "world_x": 529,
+                "y": 86
+              },
+              {
+                "anim": 3,
+                "slot": 5,
+                "world_x": 673,
+                "y": 74
+              }
+            ]
+          },
+          "4363": {
+            "A3": 114,
+            "AA": 0,
+            "B1": 200,
+            "F3": 25,
+            "slots": [
+              {
+                "anim": 255,
+                "slot": 0,
+                "world_x": 449,
+                "y": 23
+              },
+              {
+                "anim": 0,
+                "slot": 1,
+                "world_x": 490,
+                "y": 88
+              },
+              {
+                "anim": 253,
+                "slot": 2,
+                "world_x": 499,
+                "y": 56
+              },
+              {
+                "anim": 0,
+                "slot": 3,
+                "world_x": 509,
+                "y": 86
+              },
+              {
+                "anim": 5,
+                "slot": 4,
+                "world_x": 599,
+                "y": 171
+              },
+              {
+                "anim": 0,
+                "slot": 5,
+                "world_x": 529,
+                "y": 86
+              }
+            ]
+          },
+          "4398": {
+            "A3": 108,
+            "AA": 1,
+            "B1": 200,
+            "F3": 95,
+            "slots": [
+              {
+                "anim": 3,
+                "slot": 0,
+                "world_x": 379,
+                "y": 52
+              },
+              {
+                "anim": 4,
+                "slot": 1,
+                "world_x": 455,
+                "y": 152
+              },
+              {
+                "anim": 1,
+                "slot": 2,
+                "world_x": 499,
+                "y": 15
+              },
+              {
+                "anim": 4,
+                "slot": 3,
+                "world_x": 544,
+                "y": 150
+              },
+              {
+                "anim": 2,
+                "slot": 4,
+                "world_x": 559,
+                "y": 100
+              },
+              {
+                "anim": 4,
+                "slot": 5,
+                "world_x": 634,
+                "y": 150
+              }
+            ]
+          },
+          "4400": {
+            "A3": 110,
+            "AA": 1,
+            "B1": 200,
+            "F3": 95,
+            "slots": [
+              {
+                "anim": 3,
+                "slot": 0,
+                "world_x": 375,
+                "y": 58
+              },
+              {
+                "anim": 4,
+                "slot": 1,
+                "world_x": 453,
+                "y": 160
+              },
+              {
+                "anim": 1,
+                "slot": 2,
+                "world_x": 499,
+                "y": 17
+              },
+              {
+                "anim": 4,
+                "slot": 3,
+                "world_x": 546,
+                "y": 158
+              },
+              {
+                "anim": 2,
+                "slot": 4,
+                "world_x": 563,
+                "y": 104
+              },
+              {
+                "anim": 4,
+                "slot": 5,
+                "world_x": 640,
+                "y": 158
+              }
+            ]
+          }
+        }
+      },
+      "initial_state": "at room entry zeros: each entity gets $0518=2 then x += (i-2) -> x = 0x01FE..0x0203, y=0, anim=0 on first processed frame (matches D1 frame 4140 capture exactly)",
+      "layout": [
+        {
+          "addr": "$0517+4*i",
+          "field": "entity[i].world_x_lo",
+          "i": "0..5"
+        },
+        {
+          "addr": "$0518+4*i",
+          "field": "entity[i].world_x_hi",
+          "i": "0..5"
+        },
+        {
+          "addr": "$0519+4*i",
+          "field": "entity[i].y",
+          "i": "0..5",
+          "note": "$C8 marker = waiting for RNG respawn; 0 in fresh room is treated as active with special high-byte bump (+2 when hi==0 and lo<0x40)"
+        },
+        {
+          "addr": "$051A+4*i",
+          "field": "entity[i].anim",
+          "i": "0..5",
+          "note": "tile animation counter; bit7 set suppresses overlap test ($B31B BMI skip); set to 0xFB..0xFE on RNG respawn"
+        }
+      ],
+      "per_frame_updates": [
+        "if $0519 == 0xC8: JSR $FC9E; if A>=0x80 skip entity this frame (retry next frame); else $051A=0xFB+(A&3), $0517=$F3, $0518=1, $0519=$60",
+        "if $0518==0 and $0517<0x40: INC $0518 twice",
+        "world_x += (i-2) (16-bit)",
+        "y ($0519) += anim ($051A); anim incremented every 8th frame (($48 & 7)==0)",
+        "if y in [0xBE..0xDB]: $0519 = 0xC8, skip rest of entity",
+        "if y high byte (world_x_hi) == 0: draw via $D7BF tile = 0xB8 + (($051A+5)>>2), attr = ($0A & 0xC0) | 1, Y = $0519, X = screen x low",
+        "overlap when $03CC == 0 and $051A >= 0 (bit7 clear): $20/$21 = world_x; A = $0519; JSR $F81A; on hit JSR $F328(5)"
+      ],
+      "range": "$B252-$B341",
+      "rng_calls": "1 per entity with $0519 == 0xC8 per frame (retry until result bit7 == 0); 0 otherwise",
+      "role": "bonus entity group: 6 entities, overlaps add meter +5 via $F328(5); creates the frame-4363/4398 meter events",
+      "stream": "room 0x11 order 5",
+      "uses_rng_state_without_call": [
+        "$0A at $B2F6 (attr palette bits: $0A & 0xC0 | 1)"
+      ]
+    },
+    "$B43F": {
+      "bank": 0,
+      "bytes_used": "$0517-$0528 (18 bytes); $0529-$052E untouched",
+      "detail_ref": "output/semantic-model-v2/phase-14/evidence/b43f_branch_ledger.json",
+      "layout": {
+        "$0517-$051C": "nest descriptor copy",
+        "$051D-$051E": "derived screen x",
+        "$051F": "stage",
+        "$0520": "frame mask",
+        "$0521": "egg x",
+        "$0522": "egg y",
+        "$0523": "egg state 0..4",
+        "$0524": "flash timer",
+        "$0525": "hit stun",
+        "$0526": "completion latch",
+        "$0527": "effective completion flag",
+        "$0528": "egg cluster y"
+      },
+      "range": "$B43F-$B7E1",
+      "room_presence": {
+        "0x2E": "order 15"
+      },
+      "stream": "room 0x2E order 15 (last)"
+    },
+    "$B9FA": {
+      "bank": 8,
+      "bytes_used": "$0517-$052E (8 x 3 bytes)",
+      "capture_status": "gate continues in 0 of 275 (d1_run1 0x11), 0 of 734 (d2_run1 0x11), 0 of 1598 (d3_run1 0x11), 0 of 1291 (d3_run1 0x2D) frames; $03C5 reset condition true in most frames. Scratch never written by B9FA in these captures.",
+      "entry_shim": "fixed $FC2B -> bank8 $B9FA (JSR $B9BF first)",
+      "gate": {
+        "code": "$B9FD-$BA16: A=(A3+$E4)&0xFF; if A<$B1 and A3>=$24 -> $03C5=0; A2=(A+$0A)&0xFF; if A2<$B1 -> JMP $F4AF (return before any scratch access)",
+        "continue_condition": "((($A3+$E4)&0xFF)+$0A)&0xFF >= $B1",
+        "uses": [
+          "$A3 (player y)",
+          "$B1 (region value set by $87A5/$87C7; initialized to $FA at room entry; 200/152/78/4 by region)"
+        ]
+      },
+      "layout": [
+        {
+          "addr": "$0517+3*i",
+          "bytes": 1,
+          "field": "slot[i].x",
+          "i": "0..7",
+          "role": "screen x"
+        },
+        {
+          "addr": "$0518+3*i",
+          "bytes": 1,
+          "field": "slot[i].y",
+          "i": "0..7",
+          "role": "screen y; 0 means inactive"
+        },
+        {
+          "addr": "$0519+3*i",
+          "bytes": 1,
+          "field": "slot[i].speed",
+          "i": "0..7",
+          "role": "1 or 2 (from RNG state byte $0C bit1)"
+        }
+      ],
+      "range": "$B9FA-$BB1E",
+      "rng_calls": "0 when gate returns; otherwise up to 2 per frame when $03C5==0 and $AA==0 (slot select $BA81 + spawn params $BA9C); reads RNG state $0C at $BAAA (speed bit) without consuming",
+      "role": "water/particle effect (bank8_presentation in Phase 13); gameplay-relevant branches call $F328(1) when $03C5 >= 0x80; $B9BF writes $0582/$0581/$0583/$0584/$0585",
+      "room_presence": {
+        "0x11": "order 2 (before $B252 order 5 and $F9D6 order 6)",
+        "0x2D": "order 13 (last)"
+      },
+      "uses_rng_state_without_call": [
+        "$0C at $BAAA"
+      ],
+      "writes_scratch_only_when": "gate continues; then: if inventory slots $0599/$0598/$0597 contain 0x14 -> $03C5=0 else INC $03C5; if $03C5==0 and $AA==0 spawn via 2 RNG calls and write selected slot (3-byte layout); active slots update/draw each frame"
+    }
+  }
+}

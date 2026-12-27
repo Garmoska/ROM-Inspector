@@ -1,0 +1,388 @@
+{
+ "move_speed_table": {
+  "id": "table.move_speed",
+  "values": [
+   0,
+   0,
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100,
+   105,
+   110,
+   115,
+   120,
+   125,
+   130,
+   135,
+   140,
+   145,
+   150,
+   155,
+   160,
+   165,
+   170,
+   175,
+   180,
+   185,
+   190,
+   195,
+   200,
+   205,
+   210,
+   215,
+   220,
+   225,
+   0
+  ]
+ },
+ "player_variables": [
+  {
+   "description": "Requested horizontal direction as signed byte: 0 none, 1 right, 0xFF left ($D0).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "dir.request",
+   "init": 0,
+   "ram_address": "$00D0",
+   "type": "u8"
+  },
+  {
+   "description": "Active horizontal direction used for acceleration ($D1).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "dir.active",
+   "init": 0,
+   "ram_address": "$00D1",
+   "type": "u8"
+  },
+  {
+   "description": "Horizontal acceleration index 0..0x30, 0xFF restart sentinel ($CF).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "accel",
+   "init": 0,
+   "ram_address": "$00CF",
+   "type": "u8"
+  },
+  {
+   "description": "Horizontal fractional accumulator in 1/256 pixel ($D2).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.frac_x",
+   "init": 0,
+   "ram_address": "$00D2",
+   "type": "u8"
+  },
+  {
+   "description": "Player horizontal world position / camera-follow anchor ($9C low, $9D high).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.world_x",
+   "init": 160,
+   "ram_address": "$009C",
+   "ram_address_high": "$009D",
+   "type": "u16"
+  },
+  {
+   "description": "Previous-frame player world X ($9E low, $9F high).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.world_x_prev",
+   "init": 160,
+   "ram_address": "$009E",
+   "ram_address_high": "$009F",
+   "type": "u16"
+  },
+  {
+   "description": "Player screen X pixel ($A2).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.screen_x",
+   "init": 128,
+   "ram_address": "$00A2",
+   "type": "u8"
+  },
+  {
+   "description": "Player screen Y pixel ($A3).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.screen_y",
+   "init": 176,
+   "ram_address": "$00A3",
+   "type": "u8"
+  },
+  {
+   "description": "Previous screen X scratch ($A4).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.screen_x_prev",
+   "init": 128,
+   "ram_address": "$00A4",
+   "type": "u8"
+  },
+  {
+   "description": "Previous screen Y ($A0).",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.screen_y_prev",
+   "init": 176,
+   "ram_address": "$00A0",
+   "type": "u8"
+  },
+  {
+   "description": "Player animation/action state ($A5).",
+   "evidence": [
+    "disasm:fixed:$D0C8-$D12E",
+    "fixed:$D151"
+   ],
+   "id": "player.anim_state",
+   "init": 0,
+   "ram_address": "$00A5",
+   "type": "u8"
+  },
+  {
+   "description": "Last requested animation/action state ($A6).",
+   "evidence": [
+    "disasm:fixed:$D0C8-$D12E"
+   ],
+   "id": "player.anim_desired",
+   "init": 0,
+   "ram_address": "$00A6",
+   "type": "u8"
+  },
+  {
+   "description": "Current index into the animation state script ($A9).",
+   "evidence": [
+    "disasm:fixed:$D12E",
+    "fixed:$D151"
+   ],
+   "id": "player.anim_index",
+   "init": 0,
+   "ram_address": "$00A9",
+   "type": "u8"
+  },
+  {
+   "description": "Metasprite frame selector selected by animation byte & 0x3F ($A1).",
+   "evidence": [
+    "disasm:fixed:$D12E",
+    "fixed:$E383"
+   ],
+   "id": "player.anim_tile",
+   "init": 0,
+   "ram_address": "$00A1",
+   "type": "u8"
+  },
+  {
+   "description": "Render horizontal-flip semantic flag: bit6 of animation byte shifted left 1 (0 or 0x80). Original scratch $BA is consumed/cleared by the renderer.",
+   "evidence": [
+    "disasm:fixed:$D12E",
+    "disasm:fixed:$D02C"
+   ],
+   "id": "player.anim_flip",
+   "init": 0,
+   "ram_mapping": "no direct RAM mapping; original $00BA is render scratch and ends at 0 after D02C ASL $BA",
+   "type": "u8"
+  },
+  {
+   "description": "Gameplay mode ($AA); 0 is normal. Non-zero mode paths are outside the slice.",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.mode",
+   "init": 0,
+   "ram_address": "$00AA",
+   "type": "u8"
+  },
+  {
+   "description": "Movement sub-mode ($AE); 0 is normal walking/jumping.",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.submode",
+   "init": 0,
+   "ram_address": "$00AE",
+   "type": "u8"
+  },
+  {
+   "description": "Vertical velocity accumulator ($AB): signed byte, displacement = vel_y >> 2 (arithmetic).",
+   "evidence": [
+    "disasm:bank0:$82E7-$8338",
+    "bank0:$8598"
+   ],
+   "id": "player.vel_y",
+   "init": 15,
+   "ram_address": "$00AB",
+   "type": "u8"
+  },
+  {
+   "description": "Grounded flag ($AC): 1 when standing on solid tile.",
+   "evidence": [
+    "disasm:bank0:$8338-$835C"
+   ],
+   "id": "player.grounded",
+   "init": 1,
+   "ram_address": "$00AC",
+   "type": "u8"
+  },
+  {
+   "description": "Air-time counter ($AD).",
+   "evidence": [
+    "disasm:bank0:$82F3-$8335"
+   ],
+   "id": "player.air_frames",
+   "init": 0,
+   "ram_address": "$00AD",
+   "type": "u8"
+  },
+  {
+   "description": "Exit-trigger rearm/lock scratch ($AF); 0 in the slice.",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.lock",
+   "init": 0,
+   "ram_address": "$00AF",
+   "type": "u8"
+  },
+  {
+   "description": "Animation/HUD scratch ($B5); 0 in the slice.",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "validation:natural capture ref-explore-06"
+   ],
+   "id": "player.b5",
+   "init": 0,
+   "ram_address": "$00B5",
+   "type": "u8"
+  },
+  {
+   "description": "Long-fall counter ($03CC); remains 0 in the slice.",
+   "evidence": [
+    "disasm:bank0:$831E-$8335"
+   ],
+   "id": "fall.counter",
+   "init": 0,
+   "ram_address": "$03CC",
+   "type": "u8"
+  },
+  {
+   "description": "Value of $B5 captured at the point the original calls $D02C (player metasprite draw, inside $8130 player_update before $8650 T02, $874F and $8AE4 B action can change state). The player renderer uses it for the idle composite frame_b ($02+$B5) and the $B5>=4 alternate-frame rule ($D07D-$D088).",
+   "evidence": [
+    "fixed:$D02C-$D0C5",
+    "bank0:$8382",
+    "validation:capture OAM frames 2150/2192"
+   ],
+   "id": "player.draw_b5",
+   "init": 0,
+   "type": "u8"
+  },
+  {
+   "description": "Player anim_state ($A5) captured at the $D02C player-draw point inside player_update (before the end-of-tick B action $8AE4 can request a new animation state).",
+   "evidence": [
+    "fixed:$D02C",
+    "bank0:$8382",
+    "validation:capture OAM frame 2200 idle composite while end-of-tick state is $10"
+   ],
+   "id": "player.draw_anim_state",
+   "init": 0,
+   "type": "u8"
+  },
+  {
+   "description": "Player anim_tile ($A1) captured at the $D02C player-draw point; selects the metasprite frame (idle composite when < 2; alternate +5 frames for $13-$17 when $B5>=4).",
+   "evidence": [
+    "fixed:$D02C-$D075",
+    "bank0:$8382"
+   ],
+   "id": "player.draw_anim_tile",
+   "init": 0,
+   "type": "u8"
+  },
+  {
+   "description": "Player anim_flip ($BA) captured at the $D02C player-draw point.",
+   "evidence": [
+    "fixed:$D08D",
+    "bank0:$8382"
+   ],
+   "id": "player.draw_anim_flip",
+   "init": 0,
+   "type": "u8"
+  },
+  {
+   "description": "Ephemeral per-tick count of player metasprite sprites drawn by $D5F3 (0 on the post-exit-load resume tick when player_update is skipped; used for semantic OAM and $15 accounting).",
+   "ephemeral": true,
+   "evidence": [
+    "fixed:$D5F3-$D98A",
+    "bank0:$9971 JSR $D522"
+   ],
+   "id": "player.sprite_count",
+   "init": 1,
+   "type": "u8"
+  },
+  {
+   "description": "Horizontal control inversion flag ($03CB). Toggled by the T02 handler 9 wandering hazard overlap ($9C13 EOR #$FF); horizontal_move uses it to swap acceleration/deceleration ($86BF-$86C8). 0 in earlier phases.",
+   "evidence": [
+    "bank0:$86BF-$86C8",
+    "bank1:$9C10-$9C1C"
+   ],
+   "id": "player.control_invert",
+   "init": 0,
+   "ram_address": "$03CB",
+   "type": "u8"
+  },
+  {
+   "description": "Lives/death counter ($94). $8001 sets 2 (or 3 when ($0D&$EF)==$22); $D365 DEC; $FF -> game over.",
+   "evidence": [
+    "bank0:$8001-$801E",
+    "bank0:$D365-$D3A0",
+    "bank0:$8162-$8189",
+    "evidence:phase14/evidence/death_reset_analysis.json"
+   ],
+   "id": "player.life_count",
+   "init": 2,
+   "persistence": "reset_preserved",
+   "ram_address": "$0094",
+   "type": "u8"
+  }
+ ],
+ "schema": "phase14-package-movement/1"
+}

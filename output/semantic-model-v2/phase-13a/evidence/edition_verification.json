@@ -1,0 +1,151 @@
+{
+  "conclusion": "The target ROM is the 1993 Aladdin Compact Cartridge (250-star, single wrench-operated mine elevator control) edition, not the 1991 gold cartridge.",
+  "edition_specific_item_texts_note": {
+    "ground_elevator_key_note": "ROM item text record 25 'THE KEY FOR THE GROUND ELEVATOR' has no KGifford catalogue entry; T13 record 59 (room 0x0F, world_x 651, screen_y 140) is naturally picked up and used in Phase 12 Scenario B to activate the Room 0x0F vertical lift.",
+    "ground_elevator_key_text_index": 25,
+    "medicine_recipe_text_index": 26,
+    "salt_text_index": 28,
+    "wrench_text_index": 17
+  },
+  "gold_only_facts_separation": "All gold-cartridge claims (100 stars, four interacting mine elevator toggles, item locations at broken bridge / mine, slower movement) are carried with edition_scope ['NES_GOLD_1991'] and evidence_status GUIDE_REPORTED; none is used as a target-ROM fact.",
+  "indicators": [
+    {
+      "actual_rom_evidence": "$F92A: LDA #$FA (250); $F92C: STA $0770. $FC89: DEC $0770 on each hidden-secret star pickup ($FC74). Availability flags $074F-$076E initialized to $FF at $F920.",
+      "ambiguity": "Counter init is unconditionally 250 at new-game init; no gold-cart branch observed in the target binary.",
+      "confidence": "high",
+      "evidence_sites": [
+        "fixed:$F920-$F92F (file 0x3F930-0x3F93F)",
+        "fixed:$FC74-$FC8C (file 0x3FC84-0x3FC9C)"
+      ],
+      "evidence_source": "static ROM disassembly (tools/game_ir/build_phase13a_evidence.py; disasm via src/rom_inspector/cpu6502.py)",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "expected_aladdin": "250 magic stars (counter initialises to 250 / $FA).",
+      "expected_gold": "100 magic stars (counter initialises to 100 / $64).",
+      "indicator_id": "ED-01",
+      "name": "Magic star total counter initialization",
+      "supports_edition": "NES_ALADDIN_1993"
+    },
+    {
+      "actual_rom_evidence": "Bank-1 item text record 17 'A SOLID MmETAL / WwRENCH' (CPU $8203 / file 0x4213). T13 pickup record 2 is placed in room 0x11 at world_x 1382, screen_y 120 with item-use handler index 31.",
+      "ambiguity": "None for presence; the FAQ landmark 'right of volcano' is not in the ROM room-description text but matches the countryside room 0x11 (Yolkfolk: volcano in background near the mine entrance).",
+      "confidence": "high",
+      "evidence_sites": [
+        "bank1:$8203 (item text record 17)",
+        "fixed:$F5AD (T13 record 2)",
+        "bank0:$8C3D+62 (jump-table entry 31 -> $BACC)"
+      ],
+      "evidence_source": "static ROM extraction (item text table + T13 record bytes 7-8 pointer resolution 64/64)",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "expected_aladdin": "Wrench exists (Aladdin-only item) and repairs the mine elevator control machine.",
+      "expected_gold": "Wrench not listed for the gold edition.",
+      "indicator_id": "ED-02",
+      "name": "Solid metal wrench item presence",
+      "supports_edition": "NES_ALADDIN_1993"
+    },
+    {
+      "actual_rom_evidence": "Item-use handler 31 ($BACC, jump table $8C3D[31]) is reachable only for room $2D (CMP #$2D; BNE -> RTS). On the $F84C overlap hit it clears the inventory queue ($8C30), writes 1 to $0738, $0739, $073A and $073B (the four elevator-enable flags) in one action, and awards score. $0738 is drawn as the control-machine enabled state at $BAFC; $073B is read at bank13 $8F77.",
+      "ambiguity": "Runtime pickup of record 2 and use of the wrench at the control machine have not been naturally observed; exact control-machine sprite/position and gameplay flow pending Phase 13 work.",
+      "confidence": "high",
+      "evidence_sites": [
+        "bank0:$BACC-$BAFB",
+        "bank0:$8C3D+62",
+        "bank0:$BAFC-$BB79",
+        "bank13:$8F77"
+      ],
+      "evidence_source": "static ROM disassembly",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "expected_aladdin": "Single control machine activated using a nearby item (wrench); afterwards all elevators work.",
+      "expected_gold": "Four interacting toggle machines; toggling one affects adjacent machines.",
+      "indicator_id": "ED-03",
+      "name": "Mine elevator control architecture and wrench interaction",
+      "supports_edition": "NES_ALADDIN_1993"
+    },
+    {
+      "actual_rom_evidence": "T13 record 55 = item text 26 'AN OLD MmEDICINE / RECIPE' at room 0x05, world_x 310, screen_y 62. Room 0x05 header description pointer $A293 decodes to 'IN GRAND dIZZY'S HUT NEAR A LARGE CAST IRON COOKING CAULDRON, ...'.",
+      "ambiguity": "None; the gold placement (mine) is not present in this ROM's T13 table.",
+      "confidence": "high",
+      "evidence_sites": [
+        "fixed:$F7BF (T13 record 55)",
+        "bank1:$8312 (item text record 26)",
+        "bank1:$A293 (room 0x05 description)"
+      ],
+      "evidence_source": "static ROM extraction",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "expected_aladdin": "Found in Grand Dizzy's house.",
+      "expected_gold": "Found in the mine.",
+      "indicator_id": "ED-04",
+      "name": "Medicine recipe location",
+      "supports_edition": "NES_ALADDIN_1993"
+    },
+    {
+      "actual_rom_evidence": "T13 record 30 = item text 28 'A LARGE BAG / OF SALT' at room 0x12 (width 96 four-tile blocks = 3,072 px) world_x 2616, screen_y 111 (far right). Room 0x12 description pointer $A9A9 decodes to 'AT CARBER BAY GAZING OVER GOLDEN SANDS AND PALM TREES, ...'. The broken-bridge room is 0x18 ('ON THE GRASSLANDS NEAR A BROKEN BRIDGE OVER A DANGEROUS POND').",
+      "ambiguity": "None; no salt record exists in room 0x18 in the target ROM.",
+      "confidence": "high",
+      "evidence_sites": [
+        "fixed:$F6C5 (T13 record 30)",
+        "bank1:$8347 (item text record 28)",
+        "bank1:$A9A9 (room 0x12 description)",
+        "bank1:$AC43 (room 0x18 description)"
+      ],
+      "evidence_source": "static ROM extraction",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "expected_aladdin": "Beach, right of ocean.",
+      "expected_gold": "Left of broken bridge.",
+      "indicator_id": "ED-05",
+      "name": "Large bag of salt location",
+      "supports_edition": "NES_ALADDIN_1993"
+    },
+    {
+      "actual_rom_evidence": "Inventory queue routine $8AA4-$8AE2 iterates slot index X from 3 down to 0; when slot X timer reaches $19 it copies slot X to slot X+1 ($0592+X -> $0593+X, $0596+X -> $0597+X) and clears slot X; X=3 is never shifted. Items therefore advance toward the highest (rightmost) slot. Phase 10 and Phase 12 natural captures observed the queue shifting right (e.g., Phase 10 ticks 1117/1141/1165 after record 60 pickup).",
+      "ambiguity": "Gold edition code is not available for direct comparison; behavior matches the Aladdin description ('as far right as possible').",
+      "confidence": "medium",
+      "evidence_sites": [
+        "bank0:$8AA4-$8AE2",
+        "docs/phase-10/PHASE10_HOLISTIC_REPORT.md",
+        "docs/phase-12/PHASE12_HOLISTIC_REPORT.md"
+      ],
+      "evidence_source": "static ROM disassembly + existing natural-input runtime captures",
+      "evidence_status": "STATICALLY_CONFIRMED",
+      "expected_aladdin": "Picked-up item is placed as far right as possible.",
+      "expected_gold": "Earlier ordering behavior (per source summary; details not specified).",
+      "indicator_id": "ED-06",
+      "name": "Inventory insertion / queue shift direction",
+      "supports_edition": "NES_ALADDIN_1993"
+    },
+    {
+      "actual_rom_evidence": "Target ROM has a 49-entry movement speed table (table.move_speed, bank0:$86F5-$8725) used by horizontal_move; natural captures exercise it. No gold-cartridge ROM is available in the workspace for a comparative measurement.",
+      "ambiguity": "Not edition-discriminating with the available evidence; recorded as unresolved rather than inferred from the filename.",
+      "confidence": "none",
+      "evidence_sites": [
+        "bank0:$86F5-$8725",
+        "phase-8..12 runtime captures"
+      ],
+      "evidence_source": "static table presence; comparative measurement impossible without a gold reference ROM",
+      "evidence_status": "UNRESOLVED",
+      "expected_aladdin": "Faster.",
+      "expected_gold": "Slower.",
+      "indicator_id": "ED-07",
+      "name": "Movement speed",
+      "supports_edition": null
+    }
+  ],
+  "indicators_summary": {
+    "supporting_aladdin_static": [
+      "ED-01",
+      "ED-02",
+      "ED-03",
+      "ED-04",
+      "ED-05",
+      "ED-06"
+    ],
+    "supporting_gold": [],
+    "unresolved_non_discriminating": [
+      "ED-07"
+    ]
+  },
+  "overall_confidence": "high",
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase13a-edition-verification/1",
+  "target_edition": "NES_ALADDIN_1993",
+  "target_edition_label": "Aladdin Compact Cartridge (1993)"
+}

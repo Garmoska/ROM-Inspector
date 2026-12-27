@@ -1,0 +1,404 @@
+{
+  "schema": "rom-inspector-phase12-scenario/1",
+  "scenario_id": "phase12_room0f_left_route_item_use_lift",
+  "description": "Natural-input Room 0x0F left-basin scenario (frames 899-2794): Room 0 prefix, key/door, Room 0x0E roof route, Room 0x0E bottom exit -> Room 0x0F (frame 1843, world_x 1107, 14-tick load), left descent, hidden secret 48 pickup (frame 2110), T13 record 59 pickup (frame 2176; queue shift to B3), walk to lift at x=1044, B item use at frame 2496 (item-use dispatch record 59 -> $9FF0 -> $0733[0]=1, score +10, SFX 12), lift ride frames 2497-2616 (SFX 3 each riding frame, SFX 14 engage, SFX 18 arrival, player anim 0x12), walk right up slope, Room 0x0F top exit -> Room 0x0E (frame 2756, world_x 1253, 13-tick load), 25 post-return frames.",
+  "initial_state": {
+    "kind": "documented_original_room0_interactive_state",
+    "tick_0_equivalence": "Original emulator endFrame 899 after natural boot input (Start 620-623, Start 820-823); identical to Phase 8/9/10/11 tick 0.",
+    "runtime_source": "game_ir.json state.variables init values (audio driver state derived from static boot warmup; no capture bytes copied).",
+    "evidence": [
+      "IR state.variables",
+      "reference capture states.ndjson frame 899"
+    ]
+  },
+  "ticks": 1895,
+  "input_script": {
+    "timing": "tick indices 1..1895; input listed for a tick is sampled before that tick's normal behavior execution. Loading ticks suspend input sampling as in the original blocking room load.",
+    "windows": [
+      {
+        "start_tick": 1,
+        "end_tick": 57,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          900,
+          956
+        ]
+      },
+      {
+        "start_tick": 58,
+        "end_tick": 82,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          957,
+          981
+        ]
+      },
+      {
+        "start_tick": 83,
+        "end_tick": 111,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          982,
+          1010
+        ]
+      },
+      {
+        "start_tick": 112,
+        "end_tick": 143,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1011,
+          1042
+        ]
+      },
+      {
+        "start_tick": 144,
+        "end_tick": 201,
+        "actions": [
+          "a"
+        ],
+        "source_frames": [
+          1043,
+          1100
+        ]
+      },
+      {
+        "start_tick": 209,
+        "end_tick": 251,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1108,
+          1150
+        ]
+      },
+      {
+        "start_tick": 253,
+        "end_tick": 275,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          1152,
+          1174
+        ]
+      },
+      {
+        "start_tick": 276,
+        "end_tick": 306,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1175,
+          1205
+        ]
+      },
+      {
+        "start_tick": 308,
+        "end_tick": 309,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1207,
+          1208
+        ]
+      },
+      {
+        "start_tick": 338,
+        "end_tick": 532,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1237,
+          1431
+        ]
+      },
+      {
+        "start_tick": 554,
+        "end_tick": 555,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1453,
+          1454
+        ]
+      },
+      {
+        "start_tick": 650,
+        "end_tick": 651,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1549,
+          1550
+        ]
+      },
+      {
+        "start_tick": 691,
+        "end_tick": 911,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1590,
+          1810
+        ]
+      },
+      {
+        "start_tick": 916,
+        "end_tick": 959,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1815,
+          1858
+        ]
+      },
+      {
+        "start_tick": 960,
+        "end_tick": 1250,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1859,
+          2149
+        ]
+      },
+      {
+        "start_tick": 1251,
+        "end_tick": 1255,
+        "actions": [],
+        "source_frames": [
+          2150,
+          2154
+        ]
+      },
+      {
+        "start_tick": 1256,
+        "end_tick": 1257,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          2155,
+          2156
+        ]
+      },
+      {
+        "start_tick": 1258,
+        "end_tick": 1348,
+        "actions": [],
+        "source_frames": [
+          2157,
+          2247
+        ]
+      },
+      {
+        "start_tick": 1349,
+        "end_tick": 1548,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          2248,
+          2447
+        ]
+      },
+      {
+        "start_tick": 1549,
+        "end_tick": 1573,
+        "actions": [],
+        "source_frames": [
+          2448,
+          2472
+        ]
+      },
+      {
+        "start_tick": 1574,
+        "end_tick": 1575,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          2473,
+          2474
+        ]
+      },
+      {
+        "start_tick": 1576,
+        "end_tick": 1735,
+        "actions": [],
+        "source_frames": [
+          2475,
+          2634
+        ]
+      },
+      {
+        "start_tick": 1736,
+        "end_tick": 1895,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          2635,
+          2794
+        ]
+      }
+    ],
+    "boot_frames_outside_runtime": [
+      {
+        "source_frames": [
+          620,
+          623
+        ],
+        "actions": [
+          "start"
+        ],
+        "role": "natural boot"
+      },
+      {
+        "source_frames": [
+          820,
+          823
+        ],
+        "actions": [
+          "start"
+        ],
+        "role": "natural boot"
+      }
+    ]
+  },
+  "comparison": {
+    "reference_frame_0": 899,
+    "checkpoints": [
+      899,
+      900,
+      948,
+      1100,
+      1231,
+      1475,
+      1571,
+      1572,
+      1584,
+      1585,
+      1586,
+      1700,
+      1800,
+      1840,
+      1843,
+      1844,
+      1845,
+      1857,
+      1858,
+      1859,
+      1900,
+      2000,
+      2100,
+      2109,
+      2110,
+      2111,
+      2140,
+      2150,
+      2168,
+      2175,
+      2176,
+      2177,
+      2257,
+      2258,
+      2440,
+      2470,
+      2471,
+      2472,
+      2495,
+      2496,
+      2497,
+      2498,
+      2500,
+      2520,
+      2550,
+      2600,
+      2615,
+      2616,
+      2617,
+      2619,
+      2620,
+      2621,
+      2634,
+      2635,
+      2650,
+      2700,
+      2755,
+      2756,
+      2757,
+      2768,
+      2769,
+      2770,
+      2794
+    ],
+    "render_checkpoints": [
+      1859,
+      1900,
+      2110,
+      2168,
+      2176,
+      2258,
+      2452,
+      2472,
+      2496,
+      2497,
+      2520,
+      2550,
+      2616,
+      2620,
+      2635,
+      2700,
+      2756,
+      2770,
+      2794
+    ],
+    "notes": "Room 0x0F left-basin route exercising T02 handler 8, hidden secret star/popup, T13 record 59 pickup, generic item-use dispatch ($8BC0/$8C3D record-59 handler $9FF0), vertical lift object $9DDC (item-use activation, ride, arrival), lift/player coupling ($82C1), Room 0x0F -> Room 0x0E top exit, and persistent state after return."
+  },
+  "test_targets": {
+    "t13_records": [
+      59
+    ],
+    "t02": [
+      "handler-8 entry 70 param 1 overlap",
+      "handler-2 entry 68 param 10"
+    ],
+    "scripts": [
+      "hidden secret 48 pickup",
+      "secret 53 star display",
+      "vertical lift object",
+      "item use record 59",
+      "lift ride/arrival"
+    ],
+    "exit_transitions": [
+      "room0e_bottom->room0f (frame 1843, world_x 1107, 14-tick load)",
+      "room0f_top->room0e (frame 2756, world_x 1253, 13-tick load)"
+    ]
+  },
+  "evidence": [
+    "phase12:reference capture scenario B",
+    "phase12:probe_lift"
+  ]
+}

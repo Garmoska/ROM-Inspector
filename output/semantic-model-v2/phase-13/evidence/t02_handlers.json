@@ -1,0 +1,222 @@
+{
+  "decoded_kinds": {
+    "horizontal_moving_platform": {
+      "fields": [
+        "x_min_lo",
+        "x_min_hi",
+        "x_max_lo",
+        "x_max_hi",
+        "screen_y",
+        "tile_or_attr",
+        "interval",
+        "meter_add"
+      ],
+      "frame_cpu": "$9C51-$9D59",
+      "gameplay_effect": "Horizontally oscillating bonus objects in room 0x2D (params 23,24,25; meter add 3).",
+      "handler_index": 10,
+      "semantics": "Timer++ ; when timer >= interval: timer=0; if dir_state==1 x++ ; elif dir_state==0xFF x-- ; else dir_state=1. Clamps x to [x_min,x_max] setting direction 1/FF. Visible when ((screen_x_hi+1)&0xFF)<3; draws $D7DD when dir_state negative else $D85A. Overlap when $F3==$F4 (meter settled), screen_x_hi==0 and $F81A(x+8, table.screen_y+0x10...): meter += table.meter_add.",
+      "state": "4 bytes at ($D5): [x_lo, x_hi, direction_state, timer]; pointer advances by 4",
+      "stride": 8,
+      "table_cpu": "$8F94"
+    },
+    "oscillating_bonus_object": {
+      "fields": [
+        "world_x_lo",
+        "world_x_hi",
+        "y_min",
+        "y_max",
+        "rng_threshold"
+      ],
+      "frame_cpu": "$95D5-$9697",
+      "gameplay_effect": "Collectible bonus object (+2 meter) in rooms 0x2D/0x2E; no visited flag, re-collectable whenever overlapping after meter display settles.",
+      "handler_index": 5,
+      "semantics": "Visible only when (world_x - scroll.left) high byte == 0. Clamps y to [y_min,y_max] (min: y=min+1? see disasm $9613 -> state y=min+1 then dir=0; max overshoot clamps to max+1 then dir=0; direction resumes from RNG). When dir==0 and (frame&7)==0: RNG($FC9E); if result < rng_threshold: y=min_y, then dir increments (1 down/FF up, moving 1px per visible frame); movement continues 1px/frame; when dir>=0x10 animation byte $33 animates. At $9676 $F81A(world_x, y+0x10) overlap with meter value==display ($F3==$F4) and inventory queue B slots 1..3 not containing record $2B (43): meter +2 ($F328 A=2).",
+      "state": "2 bytes at ($D5): [y, dir]; pointer advances by 2",
+      "stride": 5,
+      "table_cpu": "$8C8D"
+    },
+    "reference_existing": {
+      "handler_0": "oscillating_meter_object (Phase 10 model): $919E table $8AB3 stride 4, meter +20",
+      "handler_2_3": "overlap_toggle_object (Phase 10 model): $9365/$93CA, tables $8BA0/$8C18 stride 3, toggles visited bit, sets $03D3 pickup state",
+      "handler_6": "moving_meter_platform (Phase 11/12 model): $9734 table $8E94 stride 8, meter +6 / SFX19",
+      "handler_8": "bouncing_meter_object (Phase 12 model): $9991 table $8D4B stride 7; full table is 26 entries ($8D4B-$8E00); vectors $9AB4 (24 bytes)"
+    },
+    "visited_bonus_pickup": {
+      "fields": [
+        "world_x_lo",
+        "world_x_hi",
+        "screen_y"
+      ],
+      "frame_cpu": "$9F13-$9F89",
+      "gameplay_effect": "Hazard-like visited pickup in rooms 0x2D/0x2E/0x2F: costs 50 meter (clamped at 0), awards 10 score, disappears permanently for the session.",
+      "handler_index": 12,
+      "semantics": "JSR $9167 visited-bit test (flag byte $0774[$C200[$03D2]] & $F918[$03D2&7]); skip if clear. Visible when hi==0 or (hi==FF and lo>=F8); draws $D7DD tile base $88 (frame < $F5) / $A8. Overlap $F84C(world_x+8, table.y+0x10, half 12x10) hit -> JSR $917A toggles visited bit, meter += $CE (signed -50, saturating at 0), score +10 ($D3F4 A=1,Y=2), SFX $10 (16).",
+      "state": "none (pointer not advanced)",
+      "stride": 3,
+      "table_cpu": "$9074"
+    },
+    "wandering_hazard_object": {
+      "fields": [
+        "x_min_lo",
+        "x_min_hi",
+        "x_max_lo",
+        "x_max_hi",
+        "y_min",
+        "y_max",
+        "attr"
+      ],
+      "frame_cpu": "$9ADA-$9C2A",
+      "gameplay_effect": "Room 0x11 entry 78 param 1 is a hostile wandering object that inverts horizontal control and sets the fall/stun counter on contact.",
+      "handler_index": 9,
+      "semantics": "Clamps/wraps x,y to table bounds (RNG re-seed $23 on clamp); when (frame&0x3F)==0 RNG re-seed; movement only on even frames (frame bit0==0): dx/dy selected by nibbles of rnd masked by (frame>>1)&3 using table vectors; frame_counter++ each call; draws animated quad ($D7DD or $D85A depending on rnd&0x0F<8) with tile base from $9C33[frame_counter&0x0F]. Overlap only when $03CC==0 and screen-x hi==0: $F84C(x+0x10, half 12x12) hit -> rooms 0x15/0x16: meter +2; otherwise toggles $03CB (horizontal control inversion), sets fall counter $03CC=0x0F, SFX 14.",
+      "state": "5 bytes at ($D5): [x_lo, x_hi, y, rnd, frame_counter]; pointer advances by 5",
+      "stride": 7,
+      "table_cpu": "$8E01",
+      "vectors": "dx table $9C2B/$9C2F = -2,-1,+1,+2; bounce/animation $9C33 (16 bytes)"
+    }
+  },
+  "dispatch": {
+    "frame_handler_table_bank": 1,
+    "frame_handler_table_cpu": "$9F8C",
+    "init_handler_table_bank": 1,
+    "init_handler_table_cpu": "$9FA9",
+    "per_frame_cpu": "bank1:$8650-$86CD",
+    "scan_cpu": "fixed:$F883-$F8E5",
+    "state_pointer": "$D5/$D6 initialised to $04E5/$04 per room enter ($8650/$868F)",
+    "state_stride_by_handler": {
+      "0": 2,
+      "1": 4,
+      "10": 4,
+      "11": 4,
+      "12": 0,
+      "2": 0,
+      "3": 0,
+      "4": 4,
+      "5": 2,
+      "6": 4,
+      "7": 4,
+      "8": 5,
+      "9": 5
+    },
+    "visited_flag_init": "$0774-$0793 initialised to $FF at new game (verified boot RAM 0x774..0x793 = FF)",
+    "visited_flag_selection": "LDX $03D2 (8-bit dispatch index; wraps mod 256); LDY $C200,X -> flag byte index; LDA $0774,Y; AND/EOR $F918,X&7"
+  },
+  "evidence": [
+    "bank1:$8650-$86CD",
+    "bank1:$9167-$918F",
+    "bank1:$95D5-$9697",
+    "bank1:$9ADA-$9C2A",
+    "bank1:$9C51-$9D59",
+    "bank1:$9F13-$9F89",
+    "fixed:$C200-$C2FF",
+    "fixed:$F918-$F91F"
+  ],
+  "handlers": {
+    "0": {
+      "frame_cpu": "$919E",
+      "init_cpu": "$9FC3",
+      "kind": "oscillating_meter_object",
+      "state_bytes": 2,
+      "table_cpu": "$8AB3",
+      "table_stride": 4
+    },
+    "1": {
+      "frame_cpu": "$929A",
+      "init_cpu": "$9FC3",
+      "kind": "unmodeled",
+      "state_bytes": 4
+    },
+    "10": {
+      "frame_cpu": "$9C51",
+      "init_cpu": "$9FC3",
+      "kind": "horizontal_moving_platform",
+      "state_bytes": 4,
+      "table_cpu": "$8F94",
+      "table_stride": 8
+    },
+    "11": {
+      "frame_cpu": "$9DF6",
+      "init_cpu": "$9D5C",
+      "kind": "unmodeled",
+      "state_bytes": 4
+    },
+    "12": {
+      "frame_cpu": "$9F13",
+      "init_cpu": "$9FC3",
+      "kind": "visited_bonus_pickup",
+      "state_bytes": 0,
+      "table_cpu": "$9074",
+      "table_stride": 3
+    },
+    "2": {
+      "frame_cpu": "$9365",
+      "init_cpu": "$9FC3",
+      "kind": "overlap_toggle_object",
+      "state_bytes": 0,
+      "table_cpu": "$8BA0",
+      "table_stride": 3
+    },
+    "3": {
+      "frame_cpu": "$93CA",
+      "init_cpu": "$9FC3",
+      "kind": "overlap_toggle_object",
+      "state_bytes": 0,
+      "table_cpu": "$8C18",
+      "table_stride": 3
+    },
+    "4": {
+      "frame_cpu": "$9462",
+      "init_cpu": "$942F",
+      "kind": "unmodeled",
+      "state_bytes": 4
+    },
+    "5": {
+      "frame_cpu": "$95D5",
+      "init_cpu": "$9FC3",
+      "kind": "oscillating_bonus_object",
+      "state_bytes": 2,
+      "table_cpu": "$8C8D",
+      "table_stride": 5
+    },
+    "6": {
+      "frame_cpu": "$9734",
+      "init_cpu": "$969A",
+      "kind": "moving_meter_platform",
+      "state_bytes": 4,
+      "table_cpu": "$8E94",
+      "table_stride": 8
+    },
+    "7": {
+      "frame_cpu": "$985F",
+      "init_cpu": "$9FC3",
+      "kind": "unmodeled",
+      "state_bytes": 4
+    },
+    "8": {
+      "frame_cpu": "$9991",
+      "init_cpu": "$9924",
+      "kind": "bouncing_meter_object",
+      "state_bytes": 5,
+      "table_cpu": "$8D4B",
+      "table_stride": 7
+    },
+    "9": {
+      "frame_cpu": "$9ADA",
+      "init_cpu": "$9FC3",
+      "kind": "wandering_hazard_object",
+      "state_bytes": 5,
+      "table_cpu": "$8E01",
+      "table_stride": 7
+    }
+  },
+  "raw_tables_hex": {
+    "handler10_8F94": "9902da029b030a0284034c049b030504c800900132020404a000e60096010604c2018a026403020558022003500201049e02b603a0010204e803b004780303043205dc053c01020436011c0255020204a8022003320202043403b60370030304c003b00428010104e0068a07500202040a00820078020604b400f401840206042c01bc02980305048a02e803ac01040438047e04500203040a006e008c01012814006400aa03023250009b00aa020132900bea0b960202329204460568030203a005a4067c010203a406300740020303be0072018c020303f000400132020303",
+    "handler12_9074": "6e003230028cfb0487560496980332cc0196510446ce048ce00646",
+    "handler5_8C8D": "e10019823264000f56649600288232fa000f786418010a563254012d78649001146e64d101088264fe0108563268011c4732ae011c479608021c4764a8021c4732e4021c471e52031c476484031c473206041c470564003c781eb4003c783250003c780aa0003c780fae01083632dc0064963290016496328a026c98322c0108361e300208361ea802083632e803083628e204083614",
+    "handler8_full_8D4B": "ee0284033cb40264002c011ea0023c00a00014a002cc015802148c02e4028403148c0286063a07148c025802200314a002c800580214a0022800c800148c0228008c0014960228002e04083c0132005e01085a01e2040e060878016c07ca080878016608920908780102034c0408a001320090010878027e04aa0508a0017805400608a0012a03e80308a0025401c2015a8c012602ee024696026c0220033c6e018b013a0208780266031a046e9101bc028c05143201",
+    "handler9_8E01": "72011202147802fa05c206147801ea01b202145a01c4095a0a145f023200c8001496015e01e0011496012602ee02147801600414051478017e044605087c0190063a070864016c0234030878012e09280a085a0132005e0108b401c800f40108b4019001bc0208b4028a02b60308b4010a008c0008b4018403e80308b40158027602308c0040065e063078008403a203288201",
+    "handler9_vectors_9C2B": "feff0102ffff000000010203040506060605040302010000"
+  },
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase13-t02-handlers/1"
+}

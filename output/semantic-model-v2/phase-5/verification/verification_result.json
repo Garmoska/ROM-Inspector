@@ -1,0 +1,622 @@
+{
+  "schema": "rom-inspector-chr-ram-verification-result/1",
+  "verifier": {
+    "identity": "rom_inspector.chr_ram_verifier",
+    "version": "1.0.0",
+    "operation": "chr_ram_reconstruction_verify"
+  },
+  "obligation_id": "OBL-0001",
+  "claim_id": "CL10",
+  "source_model": {
+    "schema": "rom-inspector-semantic-model/2",
+    "schema_version": "2.0.0",
+    "claim_confidence_observed": "OBSERVED"
+  },
+  "status": "passed",
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "criterion": "Required input SHA-256 values are verified before reconstruction.",
+      "status": "passed",
+      "details": {
+        "inputs": [
+          {
+            "role": "target_rom",
+            "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+            "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+            "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+            "valid": true
+          },
+          {
+            "role": "prg_image",
+            "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+            "expected_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+            "actual_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+            "valid": true
+          },
+          {
+            "role": "ppu_chr_capture",
+            "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+            "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "AC-2",
+      "criterion": "Output buffer is exactly 8,192 bytes covering CHR-RAM $0000-$1FFF.",
+      "status": "passed",
+      "details": {
+        "reconstructed_size_bytes": 8192,
+        "chr_ram_size_bytes": 8192,
+        "all_destination_ranges_valid": true
+      }
+    },
+    {
+      "id": "AC-3",
+      "criterion": "Zero mismatches over the 7,616 covered offsets against chr_pattern_frame_0960.bin.",
+      "status": "passed",
+      "details": {
+        "expected_covered_bytes": 7616,
+        "actual_covered_bytes": 7616,
+        "expected_mismatches": 0,
+        "actual_mismatches": 0,
+        "covered_matching_bytes": 7616,
+        "expected_covered_byte_matches": 7616
+      }
+    },
+    {
+      "id": "AC-4",
+      "criterion": "Uncovered ranges are accounted for exactly (576 bytes: $07F0-$07FF, $0A90-$0AEF, $0C90-$0CEF, $0EB0-$0FFF, $1D00-$1D1F).",
+      "status": "passed",
+      "details": {
+        "expected_uncovered_bytes": 576,
+        "actual_uncovered_bytes": 576,
+        "expected_uncovered_ranges": [
+          "$07F0-$07FF",
+          "$0A90-$0AEF",
+          "$0C90-$0CEF",
+          "$0EB0-$0FFF",
+          "$1D00-$1D1F"
+        ],
+        "actual_uncovered_ranges": [
+          "$07F0-$07FF",
+          "$0A90-$0AEF",
+          "$0C90-$0CEF",
+          "$0EB0-$0FFF",
+          "$1D00-$1D1F"
+        ],
+        "actual_covered_ranges": [
+          "$0000-$07EF",
+          "$0800-$0A8F",
+          "$0AF0-$0C8F",
+          "$0CF0-$0EAF",
+          "$1000-$1CFF",
+          "$1D20-$1FFF"
+        ]
+      }
+    },
+    {
+      "id": "AC-5",
+      "criterion": "The verifier is deterministic and read-only over all inputs (no writes to ROM, PRG or captures).",
+      "status": "passed",
+      "details": {
+        "inputs_unchanged_during_run": true,
+        "timestamps_included_in_outputs": false,
+        "network_access": false,
+        "emulator_dependency": false
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "role": "target_rom",
+      "role_key": "rom",
+      "evidence_id": "EVD-0001",
+      "legacy_evidence_id": "EV01",
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "size_bytes": 262160,
+      "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "valid": true
+    },
+    {
+      "role": "prg_image",
+      "role_key": "prg",
+      "evidence_id": "EVD-0007",
+      "legacy_evidence_id": "EV07",
+      "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+      "size_bytes": 262144,
+      "expected_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "actual_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "valid": true
+    },
+    {
+      "role": "ppu_chr_capture",
+      "role_key": "capture",
+      "evidence_id": "EVD-0013",
+      "legacy_evidence_id": "EV13",
+      "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+      "size_bytes": 8192,
+      "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "valid": true
+    }
+  ],
+  "source_rom": {
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "size_bytes": 262160,
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "header_format": "NES 2.0",
+    "header_size_bytes": 16,
+    "mapper": 71,
+    "submapper": 0,
+    "mirroring": "vertical",
+    "prg_banks": 16,
+    "prg_size_bytes": 262144,
+    "chr_rom_size_bytes": 0
+  },
+  "extracted_prg": {
+    "extraction_method": "Strip 16-byte NES 2.0 header; PRG is the next prg_banks*16384 bytes.",
+    "size_bytes": 262144,
+    "sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+    "matches_reference_prg_artifact_sha": true,
+    "reference_prg_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+    "used_for_reconstruction": true
+  },
+  "capture": {
+    "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+    "size_bytes": 8192,
+    "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "valid": true,
+    "compared_offsets": 7616,
+    "excluded_uncovered_offsets": 576
+  },
+  "decoder_algorithm": {
+    "name": "DEBF byte-oriented 16-byte tile-row RLE",
+    "source_definitions": [
+      "docs/phase-5/EVIDENCE_INDEX.md section 3.2 (DEBF pseudocode and block table)",
+      "docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md GF02 and section 8.1",
+      "docs/phase-5/semantic_model.json graphics_formats[GF02]; docs/phase-5/EVIDENCE_INDEX.md GF06/GF08",
+      "Fixed-bank ROM $DEBF-$DF1D read from the extracted PRG image (not a hardcoded output table)"
+    ],
+    "implementation": "Instruction-faithful state machine: per tile read control byte; literal count = high nibble + 1; repeat count = low nibble; read literals to $2007; repeat the last literal until repeat count is exhausted or the 16-byte tile fills; repeat count 0 fills to 16 bytes; if repeats finish while the row is incomplete, continue reading subsequent bytes as literals with the literal counter wrapping 0 -> 0xFF; advance source pointer past the consumed bytes (16-bit carry); each tile emits exactly 16 bytes; $32 tile count controls loop termination.",
+    "destination_formula": "PPU address = (((region << 4) | (addr_unit >> 4)) << 8) | ((addr_unit << 4) & 0xFF); region is the carry/region bit from T12 bank_region bit7, room list selector $36 bit0, or 0 for $DEA2.",
+    "traceability": "Each block in block_results.json records its loader, table/header provenance, call context, source bank/CPU range, PRG offsets, destination PPU range, tile count and decoded size."
+  },
+  "block_definition_context": {
+    "room_id": 0,
+    "room_header": {
+      "room_id": 0,
+      "header_pointer": 40902,
+      "width_in_4tile_blocks": 15,
+      "chr_list_pointer": 40942,
+      "raw_header_hex": "0f000001803cc73fc705aab980b9ee9f04a0dc9f0180"
+    },
+    "room_inline_list_entries": [
+      {
+        "entry_index": 1,
+        "bank": 7,
+        "tile_count": 208,
+        "addr_unit": 0,
+        "region_selector": 1,
+        "region": 1,
+        "source_cpu": 32769,
+        "destination_ppu": 4096,
+        "list_cpu_address": 40942,
+        "raw_entry_hex": "07d0000180"
+      },
+      {
+        "entry_index": 2,
+        "bank": 7,
+        "tile_count": 4,
+        "addr_unit": 207,
+        "region_selector": 0,
+        "region": 0,
+        "source_cpu": 40151,
+        "destination_ppu": 3312,
+        "list_cpu_address": 40948,
+        "raw_entry_hex": "0704cfd79c"
+      },
+      {
+        "entry_index": 3,
+        "bank": 7,
+        "tile_count": 4,
+        "addr_unit": 211,
+        "region_selector": 0,
+        "region": 0,
+        "source_cpu": 40213,
+        "destination_ppu": 3376,
+        "list_cpu_address": 40953,
+        "raw_entry_hex": "0704d3159d"
+      },
+      {
+        "entry_index": 4,
+        "bank": 7,
+        "tile_count": 26,
+        "addr_unit": 175,
+        "region_selector": 0,
+        "region": 0,
+        "source_cpu": 46435,
+        "destination_ppu": 2800,
+        "list_cpu_address": 40958,
+        "raw_entry_hex": "071aaf63b5"
+      }
+    ],
+    "t12_table_cpu_start": 56665,
+    "t12_entries_parsed": 39,
+    "t13_room_scan_matches": [
+      9
+    ],
+    "schedule_policy": "Final-writer logical block schedule in documented observed/observed-load order: DE1C(6) frame 831, DE1C(0..3) second C1E3 reload frames 848-852, room inline entries 1..4 frames 852-856, object slots 0..3 + room-entry frame 857, final DE1C(4) frame 858. Repeated identical loads (first C1E3 pass, earlier DE1C(4), title/transition passes) are not separately simulated; final content is unaffected."
+  },
+  "reconstruction": {
+    "chr_ram_size_bytes": 8192,
+    "block_count": 15,
+    "bytes_written_total": 7776,
+    "unique_bytes_written": 7616,
+    "covered_bytes": 7616,
+    "uncovered_bytes": 576,
+    "overwritten_occurrences": 160,
+    "overwritten_unique_offsets": 160,
+    "final_writer_block_count": 13,
+    "matching_blocks": 14,
+    "mismatching_blocks": 1,
+    "mismatching_block_ids": [
+      "DE1C(6)"
+    ],
+    "covered_ranges": [
+      {
+        "start": 0,
+        "end": 2031,
+        "start_hex": "$0000",
+        "end_hex": "$07EF",
+        "range": "$0000-$07EF",
+        "bytes": 2032
+      },
+      {
+        "start": 2048,
+        "end": 2703,
+        "start_hex": "$0800",
+        "end_hex": "$0A8F",
+        "range": "$0800-$0A8F",
+        "bytes": 656
+      },
+      {
+        "start": 2800,
+        "end": 3215,
+        "start_hex": "$0AF0",
+        "end_hex": "$0C8F",
+        "range": "$0AF0-$0C8F",
+        "bytes": 416
+      },
+      {
+        "start": 3312,
+        "end": 3759,
+        "start_hex": "$0CF0",
+        "end_hex": "$0EAF",
+        "range": "$0CF0-$0EAF",
+        "bytes": 448
+      },
+      {
+        "start": 4096,
+        "end": 7423,
+        "start_hex": "$1000",
+        "end_hex": "$1CFF",
+        "range": "$1000-$1CFF",
+        "bytes": 3328
+      },
+      {
+        "start": 7456,
+        "end": 8191,
+        "start_hex": "$1D20",
+        "end_hex": "$1FFF",
+        "range": "$1D20-$1FFF",
+        "bytes": 736
+      }
+    ],
+    "uncovered_ranges": [
+      {
+        "start": 2032,
+        "end": 2047,
+        "start_hex": "$07F0",
+        "end_hex": "$07FF",
+        "range": "$07F0-$07FF",
+        "bytes": 16
+      },
+      {
+        "start": 2704,
+        "end": 2799,
+        "start_hex": "$0A90",
+        "end_hex": "$0AEF",
+        "range": "$0A90-$0AEF",
+        "bytes": 96
+      },
+      {
+        "start": 3216,
+        "end": 3311,
+        "start_hex": "$0C90",
+        "end_hex": "$0CEF",
+        "range": "$0C90-$0CEF",
+        "bytes": 96
+      },
+      {
+        "start": 3760,
+        "end": 4095,
+        "start_hex": "$0EB0",
+        "end_hex": "$0FFF",
+        "range": "$0EB0-$0FFF",
+        "bytes": 336
+      },
+      {
+        "start": 7424,
+        "end": 7455,
+        "start_hex": "$1D00",
+        "end_hex": "$1D1F",
+        "range": "$1D00-$1D1F",
+        "bytes": 32
+      }
+    ],
+    "covered_range_strings": [
+      "$0000-$07EF",
+      "$0800-$0A8F",
+      "$0AF0-$0C8F",
+      "$0CF0-$0EAF",
+      "$1000-$1CFF",
+      "$1D20-$1FFF"
+    ],
+    "uncovered_range_strings": [
+      "$07F0-$07FF",
+      "$0A90-$0AEF",
+      "$0C90-$0CEF",
+      "$0EB0-$0FFF",
+      "$1D00-$1D1F"
+    ],
+    "comparison": {
+      "covered_bytes_compared": 7616,
+      "matching_bytes": 7616,
+      "mismatching_bytes": 0,
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    "overlaps": [
+      {
+        "earlier_block_id": "DE1C(6)",
+        "earlier_order": 1,
+        "later_block_id": "DE1C(4)",
+        "later_order": 15,
+        "overlap_start": "$0800",
+        "overlap_end": "$081F",
+        "overlap_range": "$0800-$081F",
+        "bytes": 32,
+        "matching_bytes": 0,
+        "mismatching_bytes": 32,
+        "byte_content_equal": false
+      },
+      {
+        "earlier_block_id": "DE1C(3)",
+        "earlier_order": 5,
+        "later_block_id": "Room list 2",
+        "later_order": 7,
+        "overlap_start": "$0CF0",
+        "overlap_end": "$0D2F",
+        "overlap_range": "$0CF0-$0D2F",
+        "bytes": 64,
+        "matching_bytes": 64,
+        "mismatching_bytes": 0,
+        "byte_content_equal": true
+      },
+      {
+        "earlier_block_id": "DE1C(3)",
+        "earlier_order": 5,
+        "later_block_id": "Room list 3",
+        "later_order": 8,
+        "overlap_start": "$0D30",
+        "overlap_end": "$0D6F",
+        "overlap_range": "$0D30-$0D6F",
+        "bytes": 64,
+        "matching_bytes": 64,
+        "mismatching_bytes": 0,
+        "byte_content_equal": true
+      }
+    ],
+    "overwrite_accounting": {
+      "chr_ram_size_bytes": 8192,
+      "block_count": 15,
+      "blocks_in_final_writer_schedule": 15,
+      "final_writer_block_count": 13,
+      "matching_blocks": 14,
+      "mismatching_blocks": 1,
+      "mismatching_block_ids": [
+        "DE1C(6)"
+      ],
+      "bytes_written_total": 7776,
+      "unique_bytes_written": 7616,
+      "covered_bytes": 7616,
+      "uncovered_bytes": 576,
+      "overwritten_occurrences": 160,
+      "overwritten_unique_offsets": 160,
+      "final_writer_bytes_total": 7616,
+      "write_count_histogram": {
+        "0": 576,
+        "1": 7456,
+        "2": 160
+      },
+      "checks": {
+        "bytes_written_total_minus_overwritten_equals_covered": true,
+        "covered_plus_uncovered_equals_chr_ram_size": true,
+        "final_writer_bytes_sum_equals_covered": true,
+        "covered_range_sizes_sum": true,
+        "uncovered_range_sizes_sum": true,
+        "write_count_histogram_sum": true
+      }
+    },
+    "uncovered_capture_analysis": {
+      "uncovered_bytes": 576,
+      "compared": false,
+      "zero_bytes_in_uncovered": 552,
+      "nonzero_bytes_in_uncovered": 24,
+      "all_zero_ranges": [
+        {
+          "start": 2032,
+          "end": 2047,
+          "start_hex": "$07F0",
+          "end_hex": "$07FF",
+          "range": "$07F0-$07FF",
+          "bytes": 16,
+          "zero_bytes": 16,
+          "nonzero_bytes": 0
+        },
+        {
+          "start": 2704,
+          "end": 2799,
+          "start_hex": "$0A90",
+          "end_hex": "$0AEF",
+          "range": "$0A90-$0AEF",
+          "bytes": 96,
+          "zero_bytes": 96,
+          "nonzero_bytes": 0
+        },
+        {
+          "start": 3216,
+          "end": 3311,
+          "start_hex": "$0C90",
+          "end_hex": "$0CEF",
+          "range": "$0C90-$0CEF",
+          "bytes": 96,
+          "zero_bytes": 96,
+          "nonzero_bytes": 0
+        },
+        {
+          "start": 3760,
+          "end": 4095,
+          "start_hex": "$0EB0",
+          "end_hex": "$0FFF",
+          "range": "$0EB0-$0FFF",
+          "bytes": 336,
+          "zero_bytes": 336,
+          "nonzero_bytes": 0
+        }
+      ],
+      "nonzero_offset_ranges": [
+        {
+          "start": 7424,
+          "end": 7428,
+          "start_hex": "$1D00",
+          "end_hex": "$1D04",
+          "range": "$1D00-$1D04",
+          "bytes": 5,
+          "nonzero_bytes": 5,
+          "zero_bytes": 0,
+          "first_bytes_hex": "E8 90 60 80 80"
+        },
+        {
+          "start": 7432,
+          "end": 7434,
+          "start_hex": "$1D08",
+          "end_hex": "$1D0A",
+          "range": "$1D08-$1D0A",
+          "bytes": 3,
+          "nonzero_bytes": 3,
+          "zero_bytes": 0,
+          "first_bytes_hex": "F0 E0 80"
+        },
+        {
+          "start": 7440,
+          "end": 7455,
+          "start_hex": "$1D10",
+          "end_hex": "$1D1F",
+          "range": "$1D10-$1D1F",
+          "bytes": 16,
+          "nonzero_bytes": 16,
+          "zero_bytes": 0,
+          "first_bytes_hex": "FF FF FF FB FF FF D9 DD FF FF FF FC F1 E2 E6 E6"
+        }
+      ],
+      "zero_range_bytes_total": 544,
+      "transition_font_region_bytes": 32,
+      "note": "Uncovered offsets are not reconstructed and are excluded from the byte comparison. Capture statistics are reported for context only. Companion Capture 01 describes 544 bytes in all-zero clear-loop ranges plus a 32-byte transition-font region ($1D00-$1D1F); MesenCE PPU_WRITE_ANALYSIS reports 24/32 nonzero bytes in that region. The verifier reports the observed capture values without using them as reconstruction input."
+    },
+    "reconstructed_artifact": "reconstructed_chr_ram.bin",
+    "reconstructed_sha256": "0aecea2fdc758d69e913af21c88726a596e2ae3410bc98fcfeedc95cae9a5469",
+    "reconstructed_uncovered_fill_byte": 0,
+    "uncovered_bytes_are_not_reconstructed": true
+  },
+  "discrepancies": [
+    {
+      "id": "DISC-ROOM-LIST-4-END",
+      "topic": "Room-list-4 endpoint: $0B8F versus arithmetic endpoint $0C8F",
+      "documented_statement": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 prints Room list 4 output as $0AF0-$0B8F with 26 tiles (416 bytes).",
+      "computed_result": "Derived from ROM inline entry: destination start $0AF0, tile_count 26, decoded size 416 bytes -> computed end $0C8F. The printed end $0B8F is inconsistent with 416 bytes from $0AF0.",
+      "resolution": "Verifier uses the computed destination interval from addr_unit and tile count; the printed source typo is recorded, not silently corrected in source artifacts.",
+      "status": "recorded_and_resolved_by_computed_destination_interval"
+    },
+    {
+      "id": "DISC-BLOCK-COUNT",
+      "topic": "Fourteen decoded blocks versus fifteen block/table rows",
+      "documented_statement": "Phase 5 claim CL10 says '14 decoded CHR blocks'; EVIDENCE_INDEX.md section 3.2 describes 15 logical block rows when the Object slot 0..3 row is expanded to four destinations (4 DE1C + 4 inline + DE1C(4) + DE1C(6) + 4 object slots + room entry 9).",
+      "computed_result": "Verifier decoded 15 logical blocks; block-level comparison against capture gives 14 matching blocks and 1 mismatching block(s) (DE1C(6)); 13 blocks own final bytes. DE1C(3) matches capture at its destination but all 128 of its bytes are re-written by inline entries 2/3 with identical content, so it is not a final writer; DE1C(6) is overwritten by DE1C(4).",
+      "resolution": "Verifier reports both counts explicitly: 15 logical decoded block rows; 14 block-level matches to capture (15 minus overwritten DE1C(6)); 13 blocks contributing final bytes. Coverage (7,616) is computed from destination interval union, so no historical count is used as input to the reconstruction.",
+      "status": "recorded_both_representations"
+    },
+    {
+      "id": "DISC-OVERWRITTEN-DE1C-6",
+      "topic": "Overwritten DE1C(6) block",
+      "documented_statement": "EVIDENCE_INDEX.md lists DE1C(6) (bank 1 $9578-$9587, 16 source bytes -> 32 bytes at $0800-$081F) as 0/32 match, overwritten by DE1C(4).",
+      "computed_result": "DE1C(6) decoded 32 bytes from bank 1 $9578-$9587 (16 source bytes); block-vs-capture match 0/32; overwritten by [{'block_id': 'DE1C(4)', 'schedule_order': 15, 'range_start': '$0800', 'range_end': '$081F', 'bytes': 32, 'bytes_equal_to_reconstruction': 0, 'bytes_equal_to_later_block': 0, 'byte_content_equal': False}]. DE1C(4) decoded 32 bytes; match 32/32.",
+      "resolution": "DE1C(6) is independently decoded and compared; it is included in bytes_written_total and overwritten accounting but is not a final contributor. DE1C(4) is final.",
+      "status": "recorded_and_accounted"
+    },
+    {
+      "id": "DISC-BYTE-ACCOUNTING",
+      "topic": "Bytes written, finally covered, overwritten and uncovered",
+      "documented_statement": "Phase 5/OBL-0001 expects 7,616 covered bytes and 576 uncovered bytes; Companion Capture 01 describes 544 clear-loop zero bytes plus 32 transition-font bytes in the uncovered set.",
+      "computed_result": "bytes_written_total=7776; covered=7616; overwritten_occurrences=160; overwritten_unique_offsets=160; uncovered=576; uncovered zero bytes in capture=552; uncovered nonzero bytes=24; all-zero ranges total=544; transition-font region bytes=32.",
+      "resolution": "Uncovered bytes are not reconstructed. Ranges are calculated from the destination interval union: four all-zero capture ranges total 544 bytes, and $1D00-$1D1F is 32 bytes of leftover transition-font region (24/32 nonzero per MesenCE analysis; actual observed counts are reported above). '544 zeros plus 32 transition-font bytes' is an origin/range split, not a count of nonzero bytes.",
+      "status": "recorded_and_calculated"
+    },
+    {
+      "id": "DISC-TRANSITION-BLOCKS",
+      "topic": "Transition DE1C(7)/(8) blocks excluded from final-writer accounting",
+      "documented_statement": "EVIDENCE_INDEX.md section 3.2 notes DE1C(7) (bank 8 $892B, 1 tile -> $1FF0-$1FFF) and DE1C(8) (2 tiles -> $0000-$001F) as transition writes later overwritten by gameplay CHR blocks.",
+      "computed_result": "Excluded context blocks independently decoded: DE1C(7) -> $1FF0-$1FFF (16 bytes, source $892B-$892C = 0f80, unique decoded bytes ['0x80'], sha256 4e972baaee2ad54f...); DE1C(8) -> $0000-$001F (32 bytes, source $892B-$892E = 0f800fff, unique decoded bytes ['0x80', '0xFF'], sha256 4c2d6d4eefad0593...)",
+      "resolution": "Transition blocks are not rows of the Phase 5 final block table and are excluded from the 15-logical-block final-writer schedule, coverage accounting and final image. Their decoded context is reported separately; they are overwritten by DE1C(0)/DE1C(1) in the primary schedule.",
+      "status": "recorded_and_excluded_from_final_schedule"
+    },
+    {
+      "id": "DISC-DE1C-8-CONTENT",
+      "topic": "DE1C(8) decoded content differs from the Phase 5 prose summary ('both $80 bytes')",
+      "documented_statement": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 and docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.3 describe DE1C(8) (4 source bytes -> 32 bytes at $0000-$001F) as 32 bytes of $80 ('both $80 bytes').",
+      "computed_result": "Verifier reads bank 8 source bytes $892B-$892E = 0f800fff and decodes tile 1 = 80808080808080808080808080808080 and tile 2 = ffffffffffffffffffffffffffffffff for tile count 2. Control byte 0x0F in each tile means one literal repeated 15 times: the first tile literal is 0x80 and the second tile literal is 0xFF, so the decoded bytes are 16 x 0x80 followed by 16 x 0xFF (not 32 x 0x80).",
+      "resolution": "The verifier uses the independently decoded DE1C(8) bytes and does not copy the prose summary. DE1C(8) is an excluded transition-context block overwritten by DE1C(1) in the final-writer schedule, so the final covered reconstruction and comparison are unaffected. The discrepancy is recorded, not silently corrected in source docs.",
+      "status": "recorded_new_discrepancy_excluded_from_final_accounting"
+    }
+  ],
+  "limitations": [
+    "Verification covers the documented Phase 5 final-writer block model for room 0 at frame 960 only.",
+    "Uncovered 576 bytes are not reconstructed; the reconstructed binary fills them with 0x00 and excludes them from comparison.",
+    "Earlier title/transition/clear-loop/repeated runtime writes are not simulated; the final-writer block schedule reflects documented final content.",
+    "The frame-960 CHR capture is an emulator capture, not hardware proof.",
+    "Claim CL10 confidence is not changed by this verification; verification Evidence authority remains unclassified."
+  ],
+  "inputs_unchanged_during_run": true,
+  "deterministic": true,
+  "artifacts": [
+    "verification_result.json",
+    "verification_report.md",
+    "reconstructed_chr_ram.bin",
+    "block_results.json",
+    "coverage_report.json",
+    "verification_evidence.json",
+    "semantic_model.v2.verified.json",
+    "semantic_model.v2.verified.schema.json"
+  ],
+  "block_results_summary": {
+    "decoded_block_count": 15,
+    "excluded_transition_context_count": 2,
+    "overlap_count": 3
+  }
+}

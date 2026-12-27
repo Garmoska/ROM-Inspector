@@ -1,0 +1,148 @@
+{
+  "evidence_discipline": {
+    "DERIVED": "computed from identified evidence",
+    "HYPOTHESIS": "plausible unverified",
+    "OBSERVED": "direct runtime capture/trace or reproducible test",
+    "STATIC": "ROM bytes/disassembly/static data",
+    "UNKNOWN": "not established"
+  },
+  "observations": [
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "verification/reference/states.ndjson frames 1..899",
+        "verification/reference/ram_0899.bin"
+      ],
+      "id": "OBS-01",
+      "statement": "Natural boot inputs Start 620-623 and Start 820-823 reach an interactive Room 0 state; endFrame 899 has room id 0, world X $A0, screen X $80, screen Y $B0, scroll left edge $20, anim state 0, grounded 1, object flag word $FF, score 0, lives 2."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "states.ndjson frames 900..1100",
+        "events: D0C8/917A"
+      ],
+      "id": "OBS-02",
+      "statement": "Holding Left from frame 900 accelerates horizontal motion via acceleration index 0->0x30, fractional accumulator $D2, and camera-follow scrolling; screen X remains near 0x80 until the left boundary is reached, then decreases to 0x22 with left edge clamped at 0."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "states.ndjson frames 948..952"
+      ],
+      "id": "OBS-03",
+      "statement": "A press at frame 948 while airborne/grounded sets vertical velocity accumulator to 0xF0 (first jump displacement -4 px), grounded=0, animation state 4; jump horizontal collision blocks camera advance at world X 84 on frame 952 (table side)."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "states.ndjson frames 952..953",
+        "events 917A at frame 952",
+        "statics bank1:$8BA0/$9365"
+      ],
+      "id": "OBS-04",
+      "statement": "Scripted room-0 object handler 2 (T02 entry 0, handler $9365, parameter 0x0B -> table $8BA0 entry 11: world X $0050, Y $86) overlaps the player when screen Y is 141..160 and world X is 77..100; at frame 952 flag word $0774 changes 0xFF->0xFE via $917A and $03D3 becomes 1."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "reference:oam_0952.hex",
+        "reference:oam_0971.hex",
+        "comparison_results.json OAM checkpoints"
+      ],
+      "id": "OBS-05",
+      "statement": "The scripted object is still present in OAM on the trigger frame (frame 952) and disappears on subsequent frames (draw-before-overlap in handler), matching the runtime trigger-frame visibility rule."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "states.ndjson frames 968..975",
+        "collision map"
+      ],
+      "id": "OBS-06",
+      "statement": "Jumping left lands on the table top at screen Y 144 on frame 971 (grounded=1, air_frames=0), not on the floor Y 176; collision tile row 18 is solid across the table, row 22 is the floor."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "states.ndjson frames 986..988",
+        "statics fixed:$D0DA-$D119"
+      ],
+      "id": "OBS-07",
+      "statement": "Jump animation state 4 script completes at frame 987; because grounded and pickup pending, D0DA intercepts and sets animation state 0x1C, clears $03D3, $D0, $CF, $B6, $B7."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "events D3F4/F98D",
+        "states.ndjson 03E2..03E5, $03D5"
+      ],
+      "id": "OBS-08",
+      "statement": "In animation state 0x1C at anim_index 1 (frames 991..994), $D3F4(A=2,Y=3) is called each frame, changing score digit tile bytes $03E5 from D4 to DC (+8 total), and $F98D(9) is requested every 8 frames (frames 994..1050, 8 requests)."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "states.ndjson frames 1058..1149"
+      ],
+      "id": "OBS-09",
+      "statement": "At frame 1060 the pickup animation has ended and the player is back in idle animation state 0 at the left boundary; final frame 1149 remains stable with score 8 and flag word 0xFE."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "reference:chr_0899.bin",
+        "reference:chr_1149.bin"
+      ],
+      "id": "OBS-10",
+      "statement": "CHR-RAM at frames 899 and 1149 is byte-identical to the static Phase-7 room-0 reconstruction (SHA-256 8e4136ec...d226)."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "comparison_results.json graphics/oam sections"
+      ],
+      "id": "OBS-11",
+      "statement": "Visible Room 0 background tile identities (32x24) and attributes (6x8), HUD tile identities (4x32, including score 0000 and two life icons) and HUD attributes, background palette, used sprite palettes 0-1, and OAM records for player/scripted object/key all match between original capture and independent runtime."
+    },
+    {
+      "classification": "OBSERVED",
+      "evidence": [
+        "reference:pal_0899.hex",
+        "palette comparison"
+      ],
+      "id": "OBS-12",
+      "statement": "Original active gameplay frames show sprite palette entries 2-3 modified from the static load-time values (0D061626/0D103C20 -> 0D0D1015/0D0D2636), while entries 0-1 used by reconstructed sprites are unchanged."
+    },
+    {
+      "classification": "DERIVED",
+      "evidence": [
+        "statics handler 3 table",
+        "jump arc states.ndjson 948..971"
+      ],
+      "id": "OBS-13",
+      "statement": "Room-0 script handler 3 (table $8C18 entry 11, world X $0164, Y $2E) is far above the player's maximum jump height in Room 0 (vertical overlap would require screen Y 53..72; jump minimum screen Y is 140) and never triggers under natural input."
+    },
+    {
+      "classification": "OBSERVED (existence), UNKNOWN (semantics of decor sprite)",
+      "evidence": [
+        "reference:oam_0899.hex",
+        "reference:oam_0994.hex",
+        "reference:oam_1000.hex"
+      ],
+      "id": "OBS-14",
+      "statement": "The original OAM also contains hidden HUD sprite groups, F2CD-modified HUD overlay sprites after pickup, and an animated decorative sprite at X=12,Y=109 cycling tiles 0x4F-0x52; these are not reconstructed."
+    },
+    {
+      "classification": "OBSERVED (reproducible test)",
+      "evidence": [
+        "comparison_results.json",
+        "tests/game_ir/"
+      ],
+      "id": "OBS-15",
+      "statement": "First independent runtime replay reproduced all mapped original state fields (11,295 checks across 251 ticks including initial state), all sound/score/flag events, OAM blocks and semantic graphics exactly (0 mismatches)."
+    }
+  ],
+  "schema": "rom-inspector-phase8-vertical-slice-observations/1",
+  "slice_id": "room0_walk_jump_pickup"
+}

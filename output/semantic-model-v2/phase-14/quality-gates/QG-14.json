@@ -1,0 +1,6 @@
+{
+  "evidence": "loading_frame_checks and classified_events in verification/differential_d*.json",
+  "explanation": "OAM/RNG execution order, cursor-coupled RNG branches and frame-counter ownership are reproduced and mandatory state matches; however OAM cursor ($15, presentation-only) still differs on blocking-load/exit-resume frames, on frames inside the capture's $0590 cooldown window (unmodeled $CFC6 write), and on D1/D3 frame 3775. All are classified presentation/timing differences; no RNG or gameplay field mismatches.",
+  "gate": "QG-14",
+  "status": "PARTIAL"
+}

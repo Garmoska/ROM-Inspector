@@ -1,0 +1,997 @@
+{
+  "confidence": "high (static disassembly + helper decode)",
+  "decoded": {
+    "center_y": 160,
+    "half_x": 24,
+    "half_y": 10,
+    "kind": "hitbox_room_multi_flag_action",
+    "room_id": 45,
+    "score_add": 10,
+    "set_vars": {
+      "$0738": 1,
+      "$0739": 1,
+      "$073A": 1,
+      "$073B": 1
+    },
+    "summary": "$BACC-$BAFB (Aladdin elevator controller): LDA $93; CMP #$2D; BNE RTS (room restriction). Sets $20/$21=$03F9 (trigger_x 1017); A=$A0 (center_y 160), Y=$0A (half_h 10), X=$18 (half_w 24); JSR $F84C; BCC RTS. On overlap: JSR $8C30 (clears the thrown-item display slot + compact record byte3), sets $0738,$0739,$073A,$073B all to 1, JSR $D3F4 with A=1,Y=2 (score +10). No extra SFX (dispatch SFX 12); item consumed by the dispatch timers ($95-$98=1) queue-shift.",
+    "trigger_x": 1017
+  },
+  "disassembly": [
+    {
+      "bank": 0,
+      "bytes": "a593",
+      "cpu": "$BACC",
+      "text": " BACC: A5 93    LDA $93"
+    },
+    {
+      "bank": 0,
+      "bytes": "c92d",
+      "cpu": "$BACE",
+      "text": " BACE: C9 2D    CMP #$2D"
+    },
+    {
+      "bank": 0,
+      "bytes": "d029",
+      "cpu": "$BAD0",
+      "text": " BAD0: D0 29    BNE $BAFB"
+    },
+    {
+      "bank": 0,
+      "bytes": "a9f9",
+      "cpu": "$BAD2",
+      "text": " BAD2: A9 F9    LDA #$F9"
+    },
+    {
+      "bank": 0,
+      "bytes": "8520",
+      "cpu": "$BAD4",
+      "text": " BAD4: 85 20    STA $20"
+    },
+    {
+      "bank": 0,
+      "bytes": "a903",
+      "cpu": "$BAD6",
+      "text": " BAD6: A9 03    LDA #$03"
+    },
+    {
+      "bank": 0,
+      "bytes": "8521",
+      "cpu": "$BAD8",
+      "text": " BAD8: 85 21    STA $21"
+    },
+    {
+      "bank": 0,
+      "bytes": "a9a0",
+      "cpu": "$BADA",
+      "text": " BADA: A9 A0    LDA #$A0"
+    },
+    {
+      "bank": 0,
+      "bytes": "a00a",
+      "cpu": "$BADC",
+      "text": " BADC: A0 0A    LDY #$0A"
+    },
+    {
+      "bank": 0,
+      "bytes": "a218",
+      "cpu": "$BADE",
+      "text": " BADE: A2 18    LDX #$18"
+    },
+    {
+      "bank": 0,
+      "bytes": "204cf8",
+      "cpu": "$BAE0",
+      "text": " BAE0: 20 4C F8 JSR $F84C"
+    },
+    {
+      "bank": 0,
+      "bytes": "9016",
+      "cpu": "$BAE3",
+      "text": " BAE3: 90 16    BCC $BAFB"
+    },
+    {
+      "bank": 0,
+      "bytes": "20308c",
+      "cpu": "$BAE5",
+      "text": " BAE5: 20 30 8C JSR $8C30"
+    },
+    {
+      "bank": 0,
+      "bytes": "a901",
+      "cpu": "$BAE8",
+      "text": " BAE8: A9 01    LDA #$01"
+    },
+    {
+      "bank": 0,
+      "bytes": "8d3807",
+      "cpu": "$BAEA",
+      "text": " BAEA: 8D 38 07 STA $0738"
+    },
+    {
+      "bank": 0,
+      "bytes": "8d3907",
+      "cpu": "$BAED",
+      "text": " BAED: 8D 39 07 STA $0739"
+    },
+    {
+      "bank": 0,
+      "bytes": "8d3a07",
+      "cpu": "$BAF0",
+      "text": " BAF0: 8D 3A 07 STA $073A"
+    },
+    {
+      "bank": 0,
+      "bytes": "8d3b07",
+      "cpu": "$BAF3",
+      "text": " BAF3: 8D 3B 07 STA $073B"
+    },
+    {
+      "bank": 0,
+      "bytes": "a002",
+      "cpu": "$BAF6",
+      "text": " BAF6: A0 02    LDY #$02"
+    },
+    {
+      "bank": 0,
+      "bytes": "20f4d3",
+      "cpu": "$BAF8",
+      "text": " BAF8: 20 F4 D3 JSR $D3F4"
+    },
+    {
+      "bank": 0,
+      "bytes": "60",
+      "cpu": "$BAFB",
+      "text": " BAFB: 60       RTS"
+    }
+  ],
+  "dispatch_consequences": "Item-use dispatch ($8BC0) runs when anim_state==$11 and anim_index==0 and queue.f2==0: plays SFX 12, copies T13 record pointer via $F8B5, spawns a T13 slot display entry at the player's position, sets timers $95-$98=1, F2=1, then jumps via $8C3D[record.byte6]. The queue-shift routine $8AA4 then removes the used item after 24 frames (slot 3 overwritten by slot 2 shift).",
+  "handler_bank": 0,
+  "handler_cpu": "$BACC",
+  "helpers": {
+    "f84c_overlap": [
+      {
+        "bank": "fixed",
+        "bytes": "8432",
+        "cpu": "$F84C",
+        "text": " F84C: 84 32    STY $32"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "38",
+        "cpu": "$F84E",
+        "text": " F84E: 38       SEC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "e532",
+        "cpu": "$F84F",
+        "text": " F84F: E5 32    SBC $32"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "c5a3",
+        "cpu": "$F851",
+        "text": " F851: C5 A3    CMP $A3"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "b0f5",
+        "cpu": "$F853",
+        "text": " F853: B0 F5    BCS $F84A"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "0632",
+        "cpu": "$F855",
+        "text": " F855: 06 32    ASL $32"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "18",
+        "cpu": "$F857",
+        "text": " F857: 18       CLC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "6532",
+        "cpu": "$F858",
+        "text": " F858: 65 32    ADC $32"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "c5a3",
+        "cpu": "$F85A",
+        "text": " F85A: C5 A3    CMP $A3"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "90ed",
+        "cpu": "$F85C",
+        "text": " F85C: 90 ED    BCC $F84B"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "8622",
+        "cpu": "$F85E",
+        "text": " F85E: 86 22    STX $22"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a520",
+        "cpu": "$F860",
+        "text": " F860: A5 20    LDA $20"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "38",
+        "cpu": "$F862",
+        "text": " F862: 38       SEC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "e522",
+        "cpu": "$F863",
+        "text": " F863: E5 22    SBC $22"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "aa",
+        "cpu": "$F865",
+        "text": " F865: AA       TAX"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a521",
+        "cpu": "$F866",
+        "text": " F866: A5 21    LDA $21"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "e900",
+        "cpu": "$F868",
+        "text": " F868: E9 00    SBC #$00"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "c59d",
+        "cpu": "$F86A",
+        "text": " F86A: C5 9D    CMP $9D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "d002",
+        "cpu": "$F86C",
+        "text": " F86C: D0 02    BNE $F870"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "e49c",
+        "cpu": "$F86E",
+        "text": " F86E: E4 9C    CPX $9C"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "b0d8",
+        "cpu": "$F870",
+        "text": " F870: B0 D8    BCS $F84A"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a520",
+        "cpu": "$F872",
+        "text": " F872: A5 20    LDA $20"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "18",
+        "cpu": "$F874",
+        "text": " F874: 18       CLC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "6522",
+        "cpu": "$F875",
+        "text": " F875: 65 22    ADC $22"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "aa",
+        "cpu": "$F877",
+        "text": " F877: AA       TAX"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a521",
+        "cpu": "$F878",
+        "text": " F878: A5 21    LDA $21"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "6900",
+        "cpu": "$F87A",
+        "text": " F87A: 69 00    ADC #$00"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "c59d",
+        "cpu": "$F87C",
+        "text": " F87C: C5 9D    CMP $9D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "d002",
+        "cpu": "$F87E",
+        "text": " F87E: D0 02    BNE $F882"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "e49c",
+        "cpu": "$F880",
+        "text": " F880: E4 9C    CPX $9C"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "60",
+        "cpu": "$F882",
+        "text": " F882: 60       RTS"
+      }
+    ],
+    "item_use_dispatch_8bc0": [
+      {
+        "bank": 0,
+        "bytes": "ad9905",
+        "cpu": "$8BC0",
+        "text": " 8BC0: AD 99 05 LDA $0599"
+      },
+      {
+        "bank": 0,
+        "bytes": "d001",
+        "cpu": "$8BC3",
+        "text": " 8BC3: D0 01    BNE $8BC6"
+      },
+      {
+        "bank": 0,
+        "bytes": "60",
+        "cpu": "$8BC5",
+        "text": " 8BC5: 60       RTS"
+      },
+      {
+        "bank": 0,
+        "bytes": "a90c",
+        "cpu": "$8BC6",
+        "text": " 8BC6: A9 0C    LDA #$0C"
+      },
+      {
+        "bank": 0,
+        "bytes": "208df9",
+        "cpu": "$8BC8",
+        "text": " 8BC8: 20 8D F9 JSR $F98D"
+      },
+      {
+        "bank": 0,
+        "bytes": "ad9905",
+        "cpu": "$8BCB",
+        "text": " 8BCB: AD 99 05 LDA $0599"
+      },
+      {
+        "bank": 0,
+        "bytes": "20b5f8",
+        "cpu": "$8BCE",
+        "text": " 8BCE: 20 B5 F8 JSR $F8B5"
+      },
+      {
+        "bank": 0,
+        "bytes": "ad9505",
+        "cpu": "$8BD1",
+        "text": " 8BD1: AD 95 05 LDA $0595"
+      },
+      {
+        "bank": 0,
+        "bytes": "0a",
+        "cpu": "$8BD4",
+        "text": " 8BD4: 0A       ASL A"
+      },
+      {
+        "bank": 0,
+        "bytes": "0a",
+        "cpu": "$8BD5",
+        "text": " 8BD5: 0A       ASL A"
+      },
+      {
+        "bank": 0,
+        "bytes": "18",
+        "cpu": "$8BD6",
+        "text": " 8BD6: 18       CLC"
+      },
+      {
+        "bank": 0,
+        "bytes": "6d9505",
+        "cpu": "$8BD7",
+        "text": " 8BD7: 6D 95 05 ADC $0595"
+      },
+      {
+        "bank": 0,
+        "bytes": "aa",
+        "cpu": "$8BDA",
+        "text": " 8BDA: AA       TAX"
+      },
+      {
+        "bank": 0,
+        "bytes": "a901",
+        "cpu": "$8BDB",
+        "text": " 8BDB: A9 01    LDA #$01"
+      },
+      {
+        "bank": 0,
+        "bytes": "8595",
+        "cpu": "$8BDD",
+        "text": " 8BDD: 85 95    STA $95"
+      },
+      {
+        "bank": 0,
+        "bytes": "85f2",
+        "cpu": "$8BDF",
+        "text": " 8BDF: 85 F2    STA $F2"
+      },
+      {
+        "bank": 0,
+        "bytes": "8596",
+        "cpu": "$8BE1",
+        "text": " 8BE1: 85 96    STA $96"
+      },
+      {
+        "bank": 0,
+        "bytes": "8597",
+        "cpu": "$8BE3",
+        "text": " 8BE3: 85 97    STA $97"
+      },
+      {
+        "bank": 0,
+        "bytes": "8598",
+        "cpu": "$8BE5",
+        "text": " 8BE5: 85 98    STA $98"
+      },
+      {
+        "bank": 0,
+        "bytes": "a000",
+        "cpu": "$8BE7",
+        "text": " 8BE7: A0 00    LDY #$00"
+      },
+      {
+        "bank": 0,
+        "bytes": "a593",
+        "cpu": "$8BE9",
+        "text": " 8BE9: A5 93    LDA $93"
+      },
+      {
+        "bank": 0,
+        "bytes": "911c",
+        "cpu": "$8BEB",
+        "text": " 8BEB: 91 1C    STA ($1C),Y"
+      },
+      {
+        "bank": 0,
+        "bytes": "c8",
+        "cpu": "$8BED",
+        "text": " 8BED: C8       INY"
+      },
+      {
+        "bank": 0,
+        "bytes": "a59c",
+        "cpu": "$8BEE",
+        "text": " 8BEE: A5 9C    LDA $9C"
+      },
+      {
+        "bank": 0,
+        "bytes": "38",
+        "cpu": "$8BF0",
+        "text": " 8BF0: 38       SEC"
+      },
+      {
+        "bank": 0,
+        "bytes": "e908",
+        "cpu": "$8BF1",
+        "text": " 8BF1: E9 08    SBC #$08"
+      },
+      {
+        "bank": 0,
+        "bytes": "9d9b05",
+        "cpu": "$8BF3",
+        "text": " 8BF3: 9D 9B 05 STA $059B,X"
+      },
+      {
+        "bank": 0,
+        "bytes": "911c",
+        "cpu": "$8BF6",
+        "text": " 8BF6: 91 1C    STA ($1C),Y"
+      },
+      {
+        "bank": 0,
+        "bytes": "c8",
+        "cpu": "$8BF8",
+        "text": " 8BF8: C8       INY"
+      },
+      {
+        "bank": 0,
+        "bytes": "a59d",
+        "cpu": "$8BF9",
+        "text": " 8BF9: A5 9D    LDA $9D"
+      },
+      {
+        "bank": 0,
+        "bytes": "e900",
+        "cpu": "$8BFB",
+        "text": " 8BFB: E9 00    SBC #$00"
+      },
+      {
+        "bank": 0,
+        "bytes": "9d9c05",
+        "cpu": "$8BFD",
+        "text": " 8BFD: 9D 9C 05 STA $059C,X"
+      },
+      {
+        "bank": 0,
+        "bytes": "911c",
+        "cpu": "$8C00",
+        "text": " 8C00: 91 1C    STA ($1C),Y"
+      },
+      {
+        "bank": 0,
+        "bytes": "c8",
+        "cpu": "$8C02",
+        "text": " 8C02: C8       INY"
+      },
+      {
+        "bank": 0,
+        "bytes": "a5a3",
+        "cpu": "$8C03",
+        "text": " 8C03: A5 A3    LDA $A3"
+      },
+      {
+        "bank": 0,
+        "bytes": "38",
+        "cpu": "$8C05",
+        "text": " 8C05: 38       SEC"
+      },
+      {
+        "bank": 0,
+        "bytes": "e911",
+        "cpu": "$8C06",
+        "text": " 8C06: E9 11    SBC #$11"
+      },
+      {
+        "bank": 0,
+        "bytes": "9d9d05",
+        "cpu": "$8C08",
+        "text": " 8C08: 9D 9D 05 STA $059D,X"
+      },
+      {
+        "bank": 0,
+        "bytes": "911c",
+        "cpu": "$8C0B",
+        "text": " 8C0B: 91 1C    STA ($1C),Y"
+      },
+      {
+        "bank": 0,
+        "bytes": "c8",
+        "cpu": "$8C0D",
+        "text": " 8C0D: C8       INY"
+      },
+      {
+        "bank": 0,
+        "bytes": "b11c",
+        "cpu": "$8C0E",
+        "text": " 8C0E: B1 1C    LDA ($1C),Y"
+      },
+      {
+        "bank": 0,
+        "bytes": "9d9e05",
+        "cpu": "$8C10",
+        "text": " 8C10: 9D 9E 05 STA $059E,X"
+      },
+      {
+        "bank": 0,
+        "bytes": "ad9905",
+        "cpu": "$8C13",
+        "text": " 8C13: AD 99 05 LDA $0599"
+      },
+      {
+        "bank": 0,
+        "bytes": "9d9f05",
+        "cpu": "$8C16",
+        "text": " 8C16: 9D 9F 05 STA $059F,X"
+      },
+      {
+        "bank": 0,
+        "bytes": "8e2107",
+        "cpu": "$8C19",
+        "text": " 8C19: 8E 21 07 STX $0721"
+      },
+      {
+        "bank": 0,
+        "bytes": "a006",
+        "cpu": "$8C1C",
+        "text": " 8C1C: A0 06    LDY #$06"
+      },
+      {
+        "bank": 0,
+        "bytes": "b11e",
+        "cpu": "$8C1E",
+        "text": " 8C1E: B1 1E    LDA ($1E),Y"
+      },
+      {
+        "bank": 0,
+        "bytes": "0a",
+        "cpu": "$8C20",
+        "text": " 8C20: 0A       ASL A"
+      },
+      {
+        "bank": 0,
+        "bytes": "aa",
+        "cpu": "$8C21",
+        "text": " 8C21: AA       TAX"
+      },
+      {
+        "bank": 0,
+        "bytes": "bd3d8c",
+        "cpu": "$8C22",
+        "text": " 8C22: BD 3D 8C LDA $8C3D,X"
+      },
+      {
+        "bank": 0,
+        "bytes": "8522",
+        "cpu": "$8C25",
+        "text": " 8C25: 85 22    STA $22"
+      },
+      {
+        "bank": 0,
+        "bytes": "bd3e8c",
+        "cpu": "$8C27",
+        "text": " 8C27: BD 3E 8C LDA $8C3E,X"
+      },
+      {
+        "bank": 0,
+        "bytes": "8523",
+        "cpu": "$8C2A",
+        "text": " 8C2A: 85 23    STA $23"
+      },
+      {
+        "bank": 0,
+        "bytes": "6c2200",
+        "cpu": "$8C2C",
+        "text": " 8C2C: 6C 22 00 JMP ($0022)"
+      },
+      {
+        "bank": 0,
+        "bytes": "60",
+        "cpu": "$8C2F",
+        "text": " 8C2F: 60       RTS"
+      }
+    ],
+    "queue_slot_clear_8c30": [
+      {
+        "bank": 0,
+        "bytes": "ae2107",
+        "cpu": "$8C30",
+        "text": " 8C30: AE 21 07 LDX $0721"
+      },
+      {
+        "bank": 0,
+        "bytes": "a900",
+        "cpu": "$8C33",
+        "text": " 8C33: A9 00    LDA #$00"
+      },
+      {
+        "bank": 0,
+        "bytes": "9d9d05",
+        "cpu": "$8C35",
+        "text": " 8C35: 9D 9D 05 STA $059D,X"
+      },
+      {
+        "bank": 0,
+        "bytes": "a003",
+        "cpu": "$8C38",
+        "text": " 8C38: A0 03    LDY #$03"
+      },
+      {
+        "bank": 0,
+        "bytes": "911c",
+        "cpu": "$8C3A",
+        "text": " 8C3A: 91 1C    STA ($1C),Y"
+      },
+      {
+        "bank": 0,
+        "bytes": "60",
+        "cpu": "$8C3C",
+        "text": " 8C3C: 60       RTS"
+      }
+    ],
+    "score_add_d3f4": [
+      {
+        "bank": "fixed",
+        "bytes": "18",
+        "cpu": "$D3F4",
+        "text": " D3F4: 18       CLC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "79e203",
+        "cpu": "$D3F5",
+        "text": " D3F5: 79 E2 03 ADC $03E2,Y"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "99e203",
+        "cpu": "$D3F8",
+        "text": " D3F8: 99 E2 03 STA $03E2,Y"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "c9de",
+        "cpu": "$D3FB",
+        "text": " D3FB: C9 DE    CMP #$DE"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "900d",
+        "cpu": "$D3FD",
+        "text": " D3FD: 90 0D    BCC $D40C"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "38",
+        "cpu": "$D3FF",
+        "text": " D3FF: 38       SEC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "e90a",
+        "cpu": "$D400",
+        "text": " D400: E9 0A    SBC #$0A"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "99e203",
+        "cpu": "$D402",
+        "text": " D402: 99 E2 03 STA $03E2,Y"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a901",
+        "cpu": "$D405",
+        "text": " D405: A9 01    LDA #$01"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "88",
+        "cpu": "$D407",
+        "text": " D407: 88       DEY"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "c0ff",
+        "cpu": "$D408",
+        "text": " D408: C0 FF    CPY #$FF"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "d0e8",
+        "cpu": "$D40A",
+        "text": " D40A: D0 E8    BNE $D3F4"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a2df",
+        "cpu": "$D40C",
+        "text": " D40C: A2 DF    LDX #$DF"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a003",
+        "cpu": "$D40E",
+        "text": " D40E: A0 03    LDY #$03"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "4c5ada",
+        "cpu": "$D410",
+        "text": " D410: 4C 5A DA JMP $DA5A"
+      }
+    ],
+    "t13_record_pointer_f8b5": [
+      {
+        "bank": "fixed",
+        "bytes": "a200",
+        "cpu": "$F8B5",
+        "text": " F8B5: A2 00    LDX #$00"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "861f",
+        "cpu": "$F8B7",
+        "text": " F8B7: 86 1F    STX $1F"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "851e",
+        "cpu": "$F8B9",
+        "text": " F8B9: 85 1E    STA $1E"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "0a",
+        "cpu": "$F8BB",
+        "text": " F8BB: 0A       ASL A"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "261f",
+        "cpu": "$F8BC",
+        "text": " F8BC: 26 1F    ROL $1F"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "0a",
+        "cpu": "$F8BE",
+        "text": " F8BE: 0A       ASL A"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "261f",
+        "cpu": "$F8BF",
+        "text": " F8BF: 26 1F    ROL $1F"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "18",
+        "cpu": "$F8C1",
+        "text": " F8C1: 18       CLC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "651e",
+        "cpu": "$F8C2",
+        "text": " F8C2: 65 1E    ADC $1E"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "9002",
+        "cpu": "$F8C4",
+        "text": " F8C4: 90 02    BCC $F8C8"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "e61f",
+        "cpu": "$F8C6",
+        "text": " F8C6: E6 1F    INC $1F"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "851e",
+        "cpu": "$F8C8",
+        "text": " F8C8: 85 1E    STA $1E"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "18",
+        "cpu": "$F8CA",
+        "text": " F8CA: 18       CLC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "69cd",
+        "cpu": "$F8CB",
+        "text": " F8CB: 69 CD    ADC #$CD"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "851c",
+        "cpu": "$F8CD",
+        "text": " F8CD: 85 1C    STA $1C"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a51f",
+        "cpu": "$F8CF",
+        "text": " F8CF: A5 1F    LDA $1F"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "6905",
+        "cpu": "$F8D1",
+        "text": " F8D1: 69 05    ADC #$05"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "851d",
+        "cpu": "$F8D3",
+        "text": " F8D3: 85 1D    STA $1D"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a51e",
+        "cpu": "$F8D5",
+        "text": " F8D5: A5 1E    LDA $1E"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "0a",
+        "cpu": "$F8D7",
+        "text": " F8D7: 0A       ASL A"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "261f",
+        "cpu": "$F8D8",
+        "text": " F8D8: 26 1F    ROL $1F"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "18",
+        "cpu": "$F8DA",
+        "text": " F8DA: 18       CLC"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "6999",
+        "cpu": "$F8DB",
+        "text": " F8DB: 69 99    ADC #$99"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "851e",
+        "cpu": "$F8DD",
+        "text": " F8DD: 85 1E    STA $1E"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "a51f",
+        "cpu": "$F8DF",
+        "text": " F8DF: A5 1F    LDA $1F"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "69f5",
+        "cpu": "$F8E1",
+        "text": " F8E1: 69 F5    ADC #$F5"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "851f",
+        "cpu": "$F8E3",
+        "text": " F8E3: 85 1F    STA $1F"
+      },
+      {
+        "bank": "fixed",
+        "bytes": "60",
+        "cpu": "$F8E5",
+        "text": " F8E5: 60       RTS"
+      }
+    ]
+  },
+  "item_text_record": {
+    "text": "A SOLID MmETAL / WwRENCH",
+    "text_index": 17
+  },
+  "jump_table_address": "$8C3D",
+  "jump_table_index": 31,
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase13-wrench-handler/1",
+  "t13_record": {
+    "file_offset": "0x3F5BD",
+    "item_text": "A SOLID MmETAL / WwRENCH",
+    "item_text_index": 17,
+    "item_text_pointer_cpu": "$8203",
+    "item_text_pointer_resolves": true,
+    "item_use_handler_index": 31,
+    "raw_bytes_hex": "1166057805aa1f038200",
+    "record_index": 2,
+    "room_hex": "0x11",
+    "room_id": 17,
+    "screen_y": 120,
+    "source_tiles_cpu": "$AA05",
+    "special_flag_index": 0,
+    "table_cpu_address": "$F5AD",
+    "world_x": 1382
+  }
+}

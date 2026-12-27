@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rom-inspector.local/schemas/phase-13a/quest-dependency-graph/1",
+  "title": "Phase 13A Gameplay Quest Dependency Graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "phase",
+    "generated",
+    "source_rom_sha256",
+    "method",
+    "item_consumption_vocabulary",
+    "node_vocabulary",
+    "quests",
+    "conflicts_register",
+    "summary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rom-inspector-phase13a-quest-dependency-graph/1"
+    },
+    "phase": {
+      "const": "13A"
+    },
+    "generated": {
+      "type": "string"
+    },
+    "source_rom_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "method": {
+      "type": "string"
+    },
+    "item_consumption_vocabulary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "node_vocabulary": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "item",
+          "character",
+          "gate_or_location"
+        ]
+      }
+    },
+    "quests": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quest_id",
+          "name",
+          "summary",
+          "guide_sections",
+          "edition_scope",
+          "nodes",
+          "edges",
+          "unresolved"
+        ],
+        "properties": {
+          "quest_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "guide_sections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "edition_scope": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "NES_GOLD_1991",
+                "NES_ALADDIN_1993",
+                "NES_BOTH_EDITIONS",
+                "UNSPECIFIED"
+              ]
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "node_id",
+                "kind",
+                "label",
+                "edition_scope"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "item",
+                    "character",
+                    "gate_or_location"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "edition_scope": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "NES_GOLD_1991",
+                      "NES_ALADDIN_1993",
+                      "NES_BOTH_EDITIONS",
+                      "UNSPECIFIED"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "edges": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "edge_id",
+                "from_node",
+                "to_node",
+                "required_item",
+                "trigger_condition",
+                "item_consumption_or_persistence",
+                "resulting_world_state_change",
+                "reward",
+                "transition",
+                "source_id",
+                "source_url",
+                "source_section",
+                "edition_scope",
+                "evidence_status",
+                "rom_evidence",
+                "notes",
+                "unresolved"
+              ],
+              "properties": {
+                "edge_id": {
+                  "type": "string"
+                },
+                "from_node": {
+                  "type": "string"
+                },
+                "to_node": {
+                  "type": "string"
+                },
+                "required_item": {
+                  "type": "string"
+                },
+                "trigger_condition": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "item_consumption_or_persistence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "resulting_world_state_change": {
+                  "type": "string"
+                },
+                "reward": {
+                  "type": "string"
+                },
+                "transition": {
+                  "type": "string"
+                },
+                "source_id": {
+                  "type": "string"
+                },
+                "source_url": {
+                  "type": "string"
+                },
+                "source_section": {
+                  "type": "string"
+                },
+                "edition_scope": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "NES_GOLD_1991",
+                      "NES_ALADDIN_1993",
+                      "NES_BOTH_EDITIONS",
+                      "UNSPECIFIED"
+                    ]
+                  }
+                },
+                "evidence_status": {
+                  "enum": [
+                    "GUIDE_REPORTED",
+                    "MAP_REFERENCE",
+                    "STATICALLY_CONFIRMED",
+                    "RUNTIME_OBSERVED",
+                    "IR_IMPLEMENTED",
+                    "DIFFERENTIALLY_VERIFIED",
+                    "CONFLICTING_EVIDENCE"
+                  ]
+                },
+                "rom_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "unresolved": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "unresolved": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "conflicts_register": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "quest_id",
+          "edge_id",
+          "description",
+          "evidence_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "quest_id": {
+            "type": "string"
+          },
+          "edge_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "evidence_status": {
+            "enum": [
+              "GUIDE_REPORTED",
+              "MAP_REFERENCE",
+              "STATICALLY_CONFIRMED",
+              "RUNTIME_OBSERVED",
+              "IR_IMPLEMENTED",
+              "DIFFERENTIALLY_VERIFIED",
+              "CONFLICTING_EVIDENCE"
+            ]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quest_count",
+        "edge_count",
+        "edges_with_rom_static_evidence",
+        "edges_with_runtime_evidence",
+        "edges_by_evidence_status",
+        "edges_with_not_specified_consumption",
+        "items_referenced",
+        "guide_claimed_quests"
+      ],
+      "properties": {
+        "quest_count": {
+          "type": "integer"
+        },
+        "edge_count": {
+          "type": "integer"
+        },
+        "edges_with_rom_static_evidence": {
+          "type": "integer"
+        },
+        "edges_with_runtime_evidence": {
+          "type": "integer"
+        },
+        "edges_by_evidence_status": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "edges_with_not_specified_consumption": {
+          "type": "integer"
+        },
+        "items_referenced": {
+          "type": "integer"
+        },
+        "guide_claimed_quests": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

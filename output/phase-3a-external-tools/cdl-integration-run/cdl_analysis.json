@@ -1,0 +1,452 @@
+{
+  "schema": "rom-inspector-cdl-analysis/1",
+  "status": "ok",
+  "source": "C:\\Leonov\\rom-inspector\\output\\phase-3a-external-tools\\cdl\\dizzy_session.cdl",
+  "summary": {
+    "schema": "rom-inspector-cdl/1",
+    "source": "C:\\Leonov\\rom-inspector\\output\\phase-3a-external-tools\\cdl\\dizzy_session.cdl",
+    "sources": [
+      "C:\\Leonov\\rom-inspector\\output\\phase-3a-external-tools\\cdl\\dizzy_session.cdl"
+    ],
+    "file_sha256": "cb253b854a40aa9f3c0df2eb3d63ffa0240cd96ac54db1b8cb006a482cef3918",
+    "prg_size": 262144,
+    "chr_size": 0,
+    "prg_file_offset": "0x10",
+    "flag_semantics": {
+      "0x01": "executed as code",
+      "0x02": "read as data",
+      "0x0C": "8 KiB CPU area at first logged access (0x00=$8000, 0x04=$A000, 0x08=$C000, 0x0C=$E000)",
+      "0x10": "code reached through an indirect JMP ($nnnn)",
+      "0x20": "data read through an indirect pointer (($nn,X) / ($nn),Y)",
+      "0x40": "unused by FCEUX",
+      "0x80": "accessed while mapped below $8000 (e.g. $6000-$7FFF)"
+    },
+    "chr_flag_counts": {
+      "chr_size": 0,
+      "drawn_bytes": 0,
+      "read_2007_bytes": 0,
+      "unlogged_bytes": 0
+    },
+    "totals": {
+      "prg_size": 262144,
+      "chr_size": 0,
+      "code_bytes": 11001,
+      "data_bytes": 19351,
+      "both_bytes": 93,
+      "unlogged_bytes": 231885,
+      "indirect_code_bytes": 24,
+      "indirect_data_bytes": 17829,
+      "below_8000_bytes": 0
+    },
+    "banks": [
+      {
+        "physical_bank": 0,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x00000",
+        "file_offset_base": "0x000010",
+        "code_bytes": 1813,
+        "data_bytes": 63,
+        "both_bytes": 0,
+        "unlogged_bytes": 14508,
+        "indirect_code_bytes": 13,
+        "indirect_data_bytes": 10,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$8000-$9FFF": 1662,
+          "$A000-$BFFF": 214
+        }
+      },
+      {
+        "physical_bank": 1,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x04000",
+        "file_offset_base": "0x004010",
+        "code_bytes": 468,
+        "data_bytes": 124,
+        "both_bytes": 0,
+        "unlogged_bytes": 15792,
+        "indirect_code_bytes": 9,
+        "indirect_data_bytes": 108,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$8000-$9FFF": 421,
+          "$A000-$BFFF": 171
+        }
+      },
+      {
+        "physical_bank": 2,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x08000",
+        "file_offset_base": "0x008010",
+        "code_bytes": 0,
+        "data_bytes": 78,
+        "both_bytes": 0,
+        "unlogged_bytes": 16306,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 78,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$8000-$9FFF": 78
+        }
+      },
+      {
+        "physical_bank": 3,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x0C000",
+        "file_offset_base": "0x00C010",
+        "code_bytes": 0,
+        "data_bytes": 62,
+        "both_bytes": 0,
+        "unlogged_bytes": 16322,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 62,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$8000-$9FFF": 62
+        }
+      },
+      {
+        "physical_bank": 4,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x10000",
+        "file_offset_base": "0x010010",
+        "code_bytes": 0,
+        "data_bytes": 0,
+        "both_bytes": 0,
+        "unlogged_bytes": 16384,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 0,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {}
+      },
+      {
+        "physical_bank": 5,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x14000",
+        "file_offset_base": "0x014010",
+        "code_bytes": 0,
+        "data_bytes": 776,
+        "both_bytes": 0,
+        "unlogged_bytes": 15608,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 775,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$8000-$9FFF": 776
+        }
+      },
+      {
+        "physical_bank": 6,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x18000",
+        "file_offset_base": "0x018010",
+        "code_bytes": 0,
+        "data_bytes": 0,
+        "both_bytes": 0,
+        "unlogged_bytes": 16384,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 0,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {}
+      },
+      {
+        "physical_bank": 7,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x1C000",
+        "file_offset_base": "0x01C010",
+        "code_bytes": 0,
+        "data_bytes": 6288,
+        "both_bytes": 0,
+        "unlogged_bytes": 10096,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 6287,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$8000-$9FFF": 5908,
+          "$A000-$BFFF": 380
+        }
+      },
+      {
+        "physical_bank": 8,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x20000",
+        "file_offset_base": "0x020010",
+        "code_bytes": 1687,
+        "data_bytes": 3808,
+        "both_bytes": 0,
+        "unlogged_bytes": 10889,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 3661,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$8000-$9FFF": 5386,
+          "$A000-$BFFF": 109
+        }
+      },
+      {
+        "physical_bank": 9,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x24000",
+        "file_offset_base": "0x024010",
+        "code_bytes": 89,
+        "data_bytes": 1426,
+        "both_bytes": 89,
+        "unlogged_bytes": 14958,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 1426,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$A000-$BFFF": 1426
+        }
+      },
+      {
+        "physical_bank": 10,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x28000",
+        "file_offset_base": "0x028010",
+        "code_bytes": 0,
+        "data_bytes": 0,
+        "both_bytes": 0,
+        "unlogged_bytes": 16384,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 0,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {}
+      },
+      {
+        "physical_bank": 11,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x2C000",
+        "file_offset_base": "0x02C010",
+        "code_bytes": 63,
+        "data_bytes": 224,
+        "both_bytes": 0,
+        "unlogged_bytes": 16097,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 0,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$A000-$BFFF": 287
+        }
+      },
+      {
+        "physical_bank": 12,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x30000",
+        "file_offset_base": "0x030010",
+        "code_bytes": 2379,
+        "data_bytes": 3199,
+        "both_bytes": 0,
+        "unlogged_bytes": 10806,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 2752,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$8000-$9FFF": 399,
+          "$A000-$BFFF": 5179
+        }
+      },
+      {
+        "physical_bank": 13,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x34000",
+        "file_offset_base": "0x034010",
+        "code_bytes": 108,
+        "data_bytes": 1928,
+        "both_bytes": 0,
+        "unlogged_bytes": 14348,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 1919,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$A000-$BFFF": 2036
+        }
+      },
+      {
+        "physical_bank": 14,
+        "role": "switchable",
+        "window": "switchable",
+        "cpu_window": [
+          "0x8000",
+          "0xBFFF"
+        ],
+        "prg_offset_base": "0x38000",
+        "file_offset_base": "0x038010",
+        "code_bytes": 0,
+        "data_bytes": 0,
+        "both_bytes": 0,
+        "unlogged_bytes": 16384,
+        "indirect_code_bytes": 0,
+        "indirect_data_bytes": 0,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {}
+      },
+      {
+        "physical_bank": 15,
+        "role": "fixed",
+        "window": "fixed",
+        "cpu_window": [
+          "0xC000",
+          "0xFFFF"
+        ],
+        "prg_offset_base": "0x3C000",
+        "file_offset_base": "0x03C010",
+        "code_bytes": 4394,
+        "data_bytes": 1375,
+        "both_bytes": 4,
+        "unlogged_bytes": 10619,
+        "indirect_code_bytes": 2,
+        "indirect_data_bytes": 751,
+        "below_8000_bytes": 0,
+        "first_access_cpu_area_counts": {
+          "$C000-$DFFF": 3435,
+          "$E000-$FFFF": 2330
+        }
+      }
+    ],
+    "limitations": [
+      "CDL is cumulative (flags are only ever added): it carries no event order, cycle, frame, register, mapper-write or bank-transition evidence.",
+      "FCEUX sets flag bits (including the 0x0C 8 KiB CPU-area bits and the indirect bits) only on the first logged access per physical byte (LogCDData skips bytes already marked code/data); those bits can therefore be stale if a byte is later reached from another CPU area.",
+      "The CDL byte index is the physical PRG-ROM offset (GetPRGAddress subtracts the PRG base pointer from the mapped page pointer), not a CPU address or bank number. The file has no header, version or ROM hash; association is by filename and must be validated externally.",
+      "CHR-RAM coverage is not persisted in the .cdl file (FCEUX sets cdloggerVideoDataSize to 0 for CHR-RAM); the file for this ROM contains PRG bytes only.",
+      "Emulator-model limitation (not a change to the ROM Inspector hardware profile): FCEUX 2.8.1 mapper 71 write decoding (src/boards/71.cpp M71Write) treats writes to $8000-$BFFF other than $9000-$9FFF as bank-register writes, whereas the ROM Inspector mapper 71 submapper 0 profile treats $8000-$BFFF as monitored non-bank windows. The captured v2 trace observed zero writes to that window, so this difference was not exercised by this ROM.",
+      "Emulator-model limitation (not a change to the ROM Inspector hardware profile): FCEUX 2.8.1 does not model the $E000-$FFFF CIC stun latch; writes there still set the mapper 71 bank register in FCEUX. The ROM Inspector profile records the CIC region separately."
+    ]
+  },
+  "trace_join": {
+    "schema": "rom-inspector-cdl-join/1",
+    "trace_events_total": 56846,
+    "trace_exec_events": 45213,
+    "trace_invalid_exec_events": 0,
+    "trace_unique_prg_offsets": 1039,
+    "trace_offsets_marked_code": 1039,
+    "trace_offsets_not_marked_code": 0,
+    "agreement_ratio": 1.0,
+    "cdl_code_bytes": 11001,
+    "cdl_code_offsets_observed_in_trace_windows": 1039,
+    "cdl_code_bytes_not_observed_in_trace_windows": 9962,
+    "mismatch_total": 0,
+    "mismatch_samples": [],
+    "trace_by_bank": [
+      {
+        "physical_bank": 0,
+        "exec_events": 423,
+        "unique_prg_offsets": 232,
+        "marked_code_in_cdl": 232,
+        "not_marked_code_in_cdl": 0
+      },
+      {
+        "physical_bank": 8,
+        "exec_events": 472,
+        "unique_prg_offsets": 105,
+        "marked_code_in_cdl": 105,
+        "not_marked_code_in_cdl": 0
+      },
+      {
+        "physical_bank": 11,
+        "exec_events": 958,
+        "unique_prg_offsets": 31,
+        "marked_code_in_cdl": 31,
+        "not_marked_code_in_cdl": 0
+      },
+      {
+        "physical_bank": 12,
+        "exec_events": 16,
+        "unique_prg_offsets": 16,
+        "marked_code_in_cdl": 16,
+        "not_marked_code_in_cdl": 0
+      },
+      {
+        "physical_bank": 15,
+        "exec_events": 43344,
+        "unique_prg_offsets": 655,
+        "marked_code_in_cdl": 655,
+        "not_marked_code_in_cdl": 0
+      }
+    ],
+    "notes": [
+      "Trace EXEC windows are bounded dense windows; CDL logging covered the whole session, so CDL code bytes outside the trace windows are expected and are not disagreements.",
+      "A mismatch means the trace executed a physical PRG offset that CDL did not mark as code; with matching sessions this should be zero and is the primary physical-attribution consistency check."
+    ],
+    "trace_file": "traces/bank_trace_events.ndjson"
+  },
+  "notes": [
+    "CDL is cumulative (flags are only ever added): it carries no event order, cycle, frame, register, mapper-write or bank-transition evidence.",
+    "FCEUX sets flag bits (including the 0x0C 8 KiB CPU-area bits and the indirect bits) only on the first logged access per physical byte (LogCDData skips bytes already marked code/data); those bits can therefore be stale if a byte is later reached from another CPU area.",
+    "The CDL byte index is the physical PRG-ROM offset (GetPRGAddress subtracts the PRG base pointer from the mapped page pointer), not a CPU address or bank number. The file has no header, version or ROM hash; association is by filename and must be validated externally.",
+    "CHR-RAM coverage is not persisted in the .cdl file (FCEUX sets cdloggerVideoDataSize to 0 for CHR-RAM); the file for this ROM contains PRG bytes only.",
+    "Emulator-model limitation (not a change to the ROM Inspector hardware profile): FCEUX 2.8.1 mapper 71 write decoding (src/boards/71.cpp M71Write) treats writes to $8000-$BFFF other than $9000-$9FFF as bank-register writes, whereas the ROM Inspector mapper 71 submapper 0 profile treats $8000-$BFFF as monitored non-bank windows. The captured v2 trace observed zero writes to that window, so this difference was not exercised by this ROM.",
+    "Emulator-model limitation (not a change to the ROM Inspector hardware profile): FCEUX 2.8.1 does not model the $E000-$FFFF CIC stun latch; writes there still set the mapper 71 bank register in FCEUX. The ROM Inspector profile records the CIC region separately."
+  ],
+  "artifact": "cdl_analysis.json"
+}

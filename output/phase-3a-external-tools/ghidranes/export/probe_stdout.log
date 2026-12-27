@@ -1,0 +1,89 @@
+﻿INFO  Using log config file: jar:file:/C:/Leonov/ghidra_12.1.4_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Leonov\rom-inspector\output\phase-3a-external-tools\ghidranes\export\probe_headless.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Leonov\rom-inspector\output\phase-3a-external-tools\ghidranes\settings\borim-ghidra\ghidra_12.1.4_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (559 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1493 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 59 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Leonov\rom-inspector\output\phase-3a-external-tools\ghidranes\settings\borim-ghidra\ghidra_12.1.4_PUBLIC\Extensions\GhidraNes\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Leonov\ghidra_12.1.4_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: C:\Leonov\rom-inspector\output\phase-3a-external-tools\ghidranes\project_probe\Probe (HeadlessAnalyzer)  
+INFO  Creating project: C:\Leonov\rom-inspector\output\phase-3a-external-tools\ghidranes\project_probe\Probe (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: C:\Leonov\rom-inspector\output\phase-3a-external-tools\ghidranes\project_probe\Probe (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///C:/Leonov/rom-inspector/output/phase-3a-external-tools/ghidranes/rom/dizzy.nes (HeadlessAnalyzer)  
+INFO  PRG ROM size: 262144 bytes, 16 banks of size 16384 bytes (NesRom)  
+WARN  No CHR bank sizes found for mapper 71, returning empty list (NesMapper)  
+INFO  CHR ROM size: 0 bytes, possible bank sizes: [] (NesRom)  
+INFO  Using Loader: NES ROM (ProgramLoader)  
+INFO  Using Language/Compiler: 6502:LE:16:default:default (ProgramLoader)  
+INFO  Using Library Search Path: [., C:\Windows\SysWOW64, C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin, C:\Windows\Sun\Java\bin, C:\Windows\system32, C:\Windows, C:\Windows\System32\Wbem, C:\Windows\System32\WindowsPowerShell\v1.0\, C:\Windows\System32\OpenSSH\, C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common, C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR, C:\Program Files\dotnet\, C:\Users\borim\.local\bin, C:\Program Files\nodejs\, C:\Program Files\Git\cmd, C:\Program Files\Amazon\AWSCLIV2\, C:\Program Files (x86)\Microsoft SQL Server\170\Tools\Binn\, C:\Program Files\Microsoft SQL Server\170\Tools\Binn\, C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\180\Tools\Binn\, C:\Program Files\Microsoft SQL Server\170\DTS\Binn\, C:\Users\borim\AppData\Local\Microsoft\WindowsApps, C:\Program Files\JetBrains\WebStorm 2026.1.4\bin, C:\Program Files\JetBrains\PyCharm 2026.1.4\bin, C:\Users\borim\AppData\Local\GitHubDesktop\bin, C:\Users\borim\AppData\Local\Programs\Ollama, C:\Users\borim\AppData\Roaming\npm, C:\Users\borim\.lmstudio\bin, C:\Users\borim\AppData\Local\Microsoft\WinGet\Links, C:\Users\borim\AppData\Local\Programs\cursor\resources\app\bin, C:\Users\borim\.local/share/ego\active_version_dir, C:\Users\borim\.dotnet\tools] (ProgramLoader)  
+INFO  PRG ROM size: 262144 bytes, 16 banks of size 16384 bytes (NesRom)  
+WARN  No CHR bank sizes found for mapper 71, returning empty list (NesMapper)  
+INFO  CHR ROM size: 0 bytes, possible bank sizes: [] (NesRom)  
+INFO  Created mapper: MMC1Mapper for mapper number: 71 (NesMapper)  
+INFO  Setting PRG bank count: 16 (NesMapper)  
+INFO  Last bank name: PRG15 prgBankCount: 16 (NesMapper)  
+INFO  Last bank base address: c000 (NesMapper)  
+INFO  Returning last bank name: PRG15 (NesMapper)  
+INFO  Vector: IRQ addr PRG15::FFFE factory returned address: PRG15::fffe (NesMapper)  
+INFO  Vector: IRQ all addrs: [fffe, PRG00::fffe, PRG01::fffe, PRG02::fffe, PRG03::fffe, PRG04::fffe, PRG05::fffe, PRG06::fffe, PRG07::fffe, PRG08::fffe, PRG09::fffe, PRG10::fffe, PRG11::fffe, PRG12::fffe, PRG13::fffe, PRG14::fffe, PRG15::fffe] (NesMapper)  
+INFO  Vector: IRQ factory returned address: PRG15::fffe (NesMapper)  
+INFO  Vector: IRQ value: fff9 (NesMapper)  
+INFO  Last bank name: PRG15 prgBankCount: 16 (NesMapper)  
+INFO  Last bank base address: c000 (NesMapper)  
+INFO  Returning last bank name: PRG15 (NesMapper)  
+INFO  Vector: IRQ value address: PRG15::fff9 (NesMapper)  
+INFO  Last bank name: PRG15 prgBankCount: 16 (NesMapper)  
+INFO  Last bank base address: c000 (NesMapper)  
+INFO  Returning last bank name: PRG15 (NesMapper)  
+INFO  Vector: NMI addr PRG15::FFFA factory returned address: PRG15::fffa (NesMapper)  
+INFO  Vector: NMI all addrs: [fffa, PRG00::fffa, PRG01::fffa, PRG02::fffa, PRG03::fffa, PRG04::fffa, PRG05::fffa, PRG06::fffa, PRG07::fffa, PRG08::fffa, PRG09::fffa, PRG10::fffa, PRG11::fffa, PRG12::fffa, PRG13::fffa, PRG14::fffa, PRG15::fffa] (NesMapper)  
+INFO  Vector: NMI factory returned address: PRG15::fffa (NesMapper)  
+INFO  Vector: NMI value: c007 (NesMapper)  
+INFO  Last bank name: PRG15 prgBankCount: 16 (NesMapper)  
+INFO  Last bank base address: c000 (NesMapper)  
+INFO  Returning last bank name: PRG15 (NesMapper)  
+INFO  Vector: NMI value address: PRG15::c007 (NesMapper)  
+INFO  Last bank name: PRG15 prgBankCount: 16 (NesMapper)  
+INFO  Last bank base address: c000 (NesMapper)  
+INFO  Returning last bank name: PRG15 (NesMapper)  
+INFO  Vector: RES addr PRG15::FFFC factory returned address: PRG15::fffc (NesMapper)  
+INFO  Vector: RES all addrs: [fffc, PRG00::fffc, PRG01::fffc, PRG02::fffc, PRG03::fffc, PRG04::fffc, PRG05::fffc, PRG06::fffc, PRG07::fffc, PRG08::fffc, PRG09::fffc, PRG10::fffc, PRG11::fffc, PRG12::fffc, PRG13::fffc, PRG14::fffc, PRG15::fffc] (NesMapper)  
+INFO  Vector: RES factory returned address: PRG15::fffc (NesMapper)  
+INFO  Vector: RES value: ee20 (NesMapper)  
+INFO  Last bank name: PRG15 prgBankCount: 16 (NesMapper)  
+INFO  Last bank base address: c000 (NesMapper)  
+INFO  Returning last bank name: PRG15 (NesMapper)  
+INFO  Vector: RES value address: PRG15::ee20 (NesMapper)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  /dizzy.nes: file created (borim) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /dizzy.nes (Probe:/dizzy.nes) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

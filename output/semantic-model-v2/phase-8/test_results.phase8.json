@@ -1,0 +1,21 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider --override-ini addopts= -q",
+  "existing_baseline_failed": 0,
+  "existing_baseline_passed": 276,
+  "log": "output/semantic-model-v2/phase-8/test_run.log",
+  "new_game_ir_tests_failed": 0,
+  "new_game_ir_tests_passed": 24,
+  "new_test_files": [
+    "tests/game_ir/test_extraction.py",
+    "tests/game_ir/test_game_ir_schema.py",
+    "tests/game_ir/test_runtime.py",
+    "tests/game_ir/test_differential.py",
+    "tests/game_ir/test_preservation.py"
+  ],
+  "not_run": [],
+  "schema": "rom-inspector-phase8-test-results/1",
+  "smoke_test": "tests/game_ir/test_runtime.py::test_deterministic_execution_and_headless_cli (headless, no GUI/emulator/ROM access by runtime)",
+  "status": "passed",
+  "total_failed": 0,
+  "total_passed": 300
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "rom-inspector-chr-ram-verifier-preservation-verification/1",
+  "baseline_path": "output/semantic-model-v2/phase-5/verification/preservation_baseline.sha256.json",
+  "verification_method": "Recompute SHA-256 for every file in preservation_baseline.sha256.json and compare byte-for-byte; list files added since baseline outside cache directories.",
+  "files_baseline_count": 958,
+  "files_unchanged_count": 958,
+  "modified_existing_files": [],
+  "missing_baseline_files": [],
+  "new_files_outside_approved_scope": [],
+  "new_files_in_approved_implementation_scope": [
+    {
+      "path": "docs/semantic-model-v2/CHR_RAM_VERIFIER.md",
+      "size_bytes": 10967,
+      "sha256": "e32e23433cded8de797da8a903cbafef7f99ab055fd659cb0320517ea3ac892b"
+    },
+    {
+      "path": "src/rom_inspector/chr_ram_verifier.py",
+      "size_bytes": 132165,
+      "sha256": "de9bb226244a783729895df261b751dd51cc238aaa9311a306a2fa14c82a3cc6"
+    },
+    {
+      "path": "tests/test_chr_ram_verifier.py",
+      "size_bytes": 30161,
+      "sha256": "f9977ea30f7380953a21a7f324fc66e0aae4fad7eb7a64edb4a0de6395543cbb"
+    }
+  ],
+  "category_verification": {
+    "captures": {
+      "baseline_files": 340,
+      "unchanged": 340,
+      "modified": 0,
+      "missing": 0
+    },
+    "docs_and_reports": {
+      "baseline_files": 11,
+      "unchanged": 11,
+      "modified": 0,
+      "missing": 0
+    },
+    "existing_pipeline_outputs": {
+      "baseline_files": 443,
+      "unchanged": 443,
+      "modified": 0,
+      "missing": 0
+    },
+    "existing_source_and_tests": {
+      "baseline_files": 41,
+      "unchanged": 41,
+      "modified": 0,
+      "missing": 0
+    },
+    "phase4_artifacts": {
+      "baseline_files": 3,
+      "unchanged": 3,
+      "modified": 0,
+      "missing": 0
+    },
+    "phase5_artifacts": {
+      "baseline_files": 3,
+      "unchanged": 3,
+      "modified": 0,
+      "missing": 0
+    },
+    "prior_semantic_model_v2_outputs": {
+      "baseline_files": 8,
+      "unchanged": 8,
+      "modified": 0,
+      "missing": 0
+    },
+    "project_config": {
+      "baseline_files": 3,
+      "unchanged": 3,
+      "modified": 0,
+      "missing": 0
+    },
+    "rom_files": {
+      "baseline_files": 7,
+      "unchanged": 7,
+      "modified": 0,
+      "missing": 0
+    },
+    "semantic_model_v2_docs": {
+      "baseline_files": 2,
+      "unchanged": 2,
+      "modified": 0,
+      "missing": 0
+    },
+    "tools": {
+      "baseline_files": 97,
+      "unchanged": 97,
+      "modified": 0,
+      "missing": 0
+    }
+  },
+  "protected_categories": [
+    "phase4_artifacts",
+    "phase5_artifacts",
+    "rom_files",
+    "prior_semantic_model_v2_outputs",
+    "captures",
+    "existing_pipeline_outputs",
+    "existing_source_and_tests",
+    "tools",
+    "semantic_model_v2_docs",
+    "docs_and_reports"
+  ],
+  "all_protected_categories_byte_identical": true,
+  "input_files_of_interest": [
+    {
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "baseline_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "current_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "unchanged": true
+    },
+    {
+      "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+      "baseline_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "current_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "unchanged": true
+    },
+    {
+      "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+      "baseline_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "current_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "unchanged": true
+    },
+    {
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+      "baseline_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "current_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "unchanged": true
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/semantic_model.v2.json",
+      "baseline_sha256": "caf1aae64e5ae906dfb0bffd6ef13b47e532f98428a64cd3e5eaf91cc448bf28",
+      "current_sha256": "caf1aae64e5ae906dfb0bffd6ef13b47e532f98428a64cd3e5eaf91cc448bf28",
+      "unchanged": true
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/evidence_mapping.json",
+      "baseline_sha256": "7b1fb064dd20537588ff48b153de15a98d3880b73a5ebe5877cdd633fc82a151",
+      "current_sha256": "7b1fb064dd20537588ff48b153de15a98d3880b73a5ebe5877cdd633fc82a151",
+      "unchanged": true
+    },
+    {
+      "path": "output/semantic-model-v2/phase-5/semantic_model.v2.schema.json",
+      "baseline_sha256": "18643bab2a1716133113d3e6897ac2d256ab6414949414adf350f35d317f1c10",
+      "current_sha256": "18643bab2a1716133113d3e6897ac2d256ab6414949414adf350f35d317f1c10",
+      "unchanged": true
+    }
+  ],
+  "verification_output_deliverables": {
+    "block_results.json": {
+      "size_bytes": 39568,
+      "sha256": "a4fffb1b51284e134d8839f4e802c5fca461f6803bd07b9d6f431826720645b7"
+    },
+    "coverage_report.json": {
+      "size_bytes": 9882,
+      "sha256": "610392f4ad947000ec0cd84dfa7421d5469eee752d7848436104b9822dc322da"
+    },
+    "reconstructed_chr_ram.bin": {
+      "size_bytes": 8192,
+      "sha256": "0aecea2fdc758d69e913af21c88726a596e2ae3410bc98fcfeedc95cae9a5469"
+    },
+    "semantic_model.v2.verified.json": {
+      "size_bytes": 448236,
+      "sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94"
+    },
+    "semantic_model.v2.verified.schema.json": {
+      "size_bytes": 80706,
+      "sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e"
+    },
+    "verification_evidence.json": {
+      "size_bytes": 12666,
+      "sha256": "25f20d9d56e0bb87e79f9b1b25ee45b44a9e02ddf093a4f146991f25f5c121bf"
+    },
+    "verification_report.md": {
+      "size_bytes": 16406,
+      "sha256": "db156ecedbf6530817d99ee78a0c451b76a15beb5dc157d97e9238695736c663"
+    },
+    "verification_result.json": {
+      "size_bytes": 24987,
+      "sha256": "c6c1182b209a4d521bf448a664d1aa9b7cc72f47469c954a93d22f04691c69f4"
+    }
+  },
+  "discrepancies": [],
+  "result": "passed"
+}

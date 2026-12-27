@@ -1,0 +1,666 @@
+{
+  "schema": "rom-inspector-phase11-scenario/1",
+  "scenario_id": "room0e_room0d_right_side_scripts_audio",
+  "description": "Deterministic 2,701-tick natural-input scenario from the canonical Room 0 interactive state: Phase 8/9/10 Room 0 prefix (key, door, Room 0x0E entry), then the natural Room 0x0E -> Room 0x0D top exit, Room 0x0D -> Room 0x0E bottom exit, second Room 0x0E -> Room 0x0D top exit, Room 0x0D -> Room 0x0E right-side bottom exit, landing on the Room 0x0E right-side platform y120, T13 record 7 pickup, T02 handler-2 parameter 9 (entry 61), T02 handler-3 parameter 9 (entry 62), and T02 handler-0 parameter 29 (entry 58) meter overlap. Includes Room 0x0D T02 handler-6 moving meter object, exit-list transitions and loads, auxiliary room-script stream (F4E1/B88B/9390/AE0B avoidance/8966/F4B8), and the verified APU driver register model (Song 8 request, SFX 9/12/15/19).",
+  "initial_state": {
+    "kind": "documented_original_room0_interactive_state",
+    "tick_0_equivalence": "Original emulator endFrame 899 after natural boot input (Start 620-623, Start 820-823); identical to Phase 8/9/10 tick 0.",
+    "runtime_source": "game_ir.json state.variables init values (audio driver state derived from static boot warmup; no capture bytes copied).",
+    "evidence": [
+      "IR state.variables",
+      "reference capture states.ndjson frame 899",
+      "phase10:scenario.json"
+    ]
+  },
+  "ticks": 2701,
+  "input_script": {
+    "timing": "tick indices 1..2701; input listed for a tick is sampled before that tick's normal behavior execution. Loading ticks suspend input sampling as in the original blocking room load.",
+    "windows": [
+      {
+        "start_tick": 1,
+        "end_tick": 57,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          900,
+          956
+        ],
+        "role": "Room 0: walk toward beam"
+      },
+      {
+        "start_tick": 58,
+        "end_tick": 82,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          957,
+          981
+        ],
+        "role": "Room 0: jump right"
+      },
+      {
+        "start_tick": 83,
+        "end_tick": 111,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          982,
+          1010
+        ],
+        "role": "Room 0: jump left"
+      },
+      {
+        "start_tick": 112,
+        "end_tick": 143,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1011,
+          1042
+        ],
+        "role": "Room 0: walk left"
+      },
+      {
+        "start_tick": 144,
+        "end_tick": 201,
+        "actions": [
+          "a"
+        ],
+        "source_frames": [
+          1043,
+          1100
+        ],
+        "role": "Room 0: climb furniture"
+      },
+      {
+        "start_tick": 209,
+        "end_tick": 251,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1108,
+          1150
+        ],
+        "role": "Room 0: walk on beam"
+      },
+      {
+        "start_tick": 253,
+        "end_tick": 275,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          1152,
+          1174
+        ],
+        "role": "Room 0: jump left on beam"
+      },
+      {
+        "start_tick": 276,
+        "end_tick": 306,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1175,
+          1205
+        ],
+        "role": "Room 0: walk to key"
+      },
+      {
+        "start_tick": 308,
+        "end_tick": 309,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1207,
+          1208
+        ],
+        "role": "Room 0: pick up T13 key"
+      },
+      {
+        "start_tick": 338,
+        "end_tick": 532,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1237,
+          1431
+        ],
+        "role": "Room 0: walk/fall to door"
+      },
+      {
+        "start_tick": 554,
+        "end_tick": 555,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1453,
+          1454
+        ],
+        "role": "Room 0: use key at door"
+      },
+      {
+        "start_tick": 650,
+        "end_tick": 651,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1549,
+          1550
+        ],
+        "role": "Room 0: open door -> Room 0x0E"
+      },
+      {
+        "start_tick": 688,
+        "end_tick": 690,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1587,
+          1589
+        ],
+        "role": "Room 0x0E: begin left climb"
+      },
+      {
+        "start_tick": 691,
+        "end_tick": 691,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          1590,
+          1590
+        ],
+        "role": "Room 0x0E: first jump left"
+      },
+      {
+        "start_tick": 730,
+        "end_tick": 911,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1629,
+          1810
+        ],
+        "role": "Room 0x0E: walk left to house platform"
+      },
+      {
+        "start_tick": 912,
+        "end_tick": 912,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          1811,
+          1811
+        ],
+        "role": "Room 0x0E: jump onto roof"
+      },
+      {
+        "start_tick": 950,
+        "end_tick": 951,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1849,
+          1850
+        ],
+        "role": "Room 0x0E: reach roof edge"
+      },
+      {
+        "start_tick": 952,
+        "end_tick": 952,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          1851,
+          1851
+        ],
+        "role": "Room 0x0E: jump onto roof ramp"
+      },
+      {
+        "start_tick": 990,
+        "end_tick": 996,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1889,
+          1895
+        ],
+        "role": "Room 0x0E: walk up ramp"
+      },
+      {
+        "start_tick": 997,
+        "end_tick": 997,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          1896,
+          1896
+        ],
+        "role": "Room 0x0E: jump to higher branch"
+      },
+      {
+        "start_tick": 1034,
+        "end_tick": 1043,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1933,
+          1942
+        ],
+        "role": "Room 0x0E: approach top exit ramp"
+      },
+      {
+        "start_tick": 1044,
+        "end_tick": 1625,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1943,
+          2524
+        ],
+        "role": "Room 0x0E: climb to y<28 top exit -> Room 0x0D; hold right through Room 0x0D -> Room 0x0E -> top exit again -> Room 0x0D"
+      },
+      {
+        "start_tick": 1656,
+        "end_tick": 1709,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          2555,
+          2608
+        ],
+        "role": "Room 0x0E: step onto lower ramp"
+      },
+      {
+        "start_tick": 1710,
+        "end_tick": 1796,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          2609,
+          2695
+        ],
+        "role": "Room 0x0E: descend ramp to right platform y152"
+      },
+      {
+        "start_tick": 1797,
+        "end_tick": 1838,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          2696,
+          2737
+        ],
+        "role": "Room 0x0E: run-up right on platform"
+      },
+      {
+        "start_tick": 1839,
+        "end_tick": 1881,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          2738,
+          2780
+        ],
+        "role": "Room 0x0E: run left to platform edge"
+      },
+      {
+        "start_tick": 1882,
+        "end_tick": 1882,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          2781,
+          2781
+        ],
+        "role": "Room 0x0E: running jump left onto platform y120"
+      },
+      {
+        "start_tick": 1883,
+        "end_tick": 1921,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          2782,
+          2820
+        ],
+        "role": "Room 0x0E: continue left jump to land x~1350,y120"
+      },
+      {
+        "start_tick": 1923,
+        "end_tick": 1927,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          2822,
+          2826
+        ],
+        "role": "Room 0x0E right platform: step to x1338"
+      },
+      {
+        "start_tick": 1936,
+        "end_tick": 1937,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          2835,
+          2836
+        ],
+        "role": "Room 0x0E right platform: B action -> T13 record 7 pickup"
+      },
+      {
+        "start_tick": 1981,
+        "end_tick": 1988,
+        "actions": [
+          "a"
+        ],
+        "source_frames": [
+          2880,
+          2887
+        ],
+        "role": "Room 0x0E right platform: jump into T02 handler-2 entry 61 (param 9)"
+      },
+      {
+        "start_tick": 2102,
+        "end_tick": 2178,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3001,
+          3077
+        ],
+        "role": "Room 0x0E right side: walk off platform y120 onto platform y152"
+      },
+      {
+        "start_tick": 2179,
+        "end_tick": 2182,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          3078,
+          3081
+        ],
+        "role": "Room 0x0E right side: jump onto lower ramp"
+      },
+      {
+        "start_tick": 2183,
+        "end_tick": 2194,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3082,
+          3093
+        ],
+        "role": "Room 0x0E: land on lower ramp"
+      },
+      {
+        "start_tick": 2227,
+        "end_tick": 2260,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          3126,
+          3159
+        ],
+        "role": "Room 0x0E right ramp: run left to x1500,y104"
+      },
+      {
+        "start_tick": 2261,
+        "end_tick": 2261,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          3160,
+          3160
+        ],
+        "role": "Room 0x0E right ramp: jump to T02 handler-3 entry 62 (param 9)"
+      },
+      {
+        "start_tick": 2262,
+        "end_tick": 2280,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          3161,
+          3179
+        ],
+        "role": "Room 0x0E right: left drift during pickup"
+      },
+      {
+        "start_tick": 2404,
+        "end_tick": 2475,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3303,
+          3374
+        ],
+        "role": "Room 0x0E right: return right and jump onto lower ramp"
+      },
+      {
+        "start_tick": 2476,
+        "end_tick": 2479,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          3375,
+          3378
+        ],
+        "role": "Room 0x0E right: jump onto lower ramp"
+      },
+      {
+        "start_tick": 2480,
+        "end_tick": 2573,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3379,
+          3472
+        ],
+        "role": "Room 0x0E right: walk up ramp to platform y56 x1655"
+      },
+      {
+        "start_tick": 2619,
+        "end_tick": 2636,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3518,
+          3535
+        ],
+        "role": "Room 0x0E right platform y56: step clear of T02 handler-0 entry 58 after overlap"
+      }
+    ],
+    "boot_frames_outside_runtime": [
+      {
+        "source_frames": [
+          620,
+          623
+        ],
+        "actions": [
+          "start"
+        ],
+        "role": "natural boot: leave title/intro"
+      },
+      {
+        "source_frames": [
+          820,
+          823
+        ],
+        "actions": [
+          "start"
+        ],
+        "role": "natural boot: advance narration"
+      }
+    ]
+  },
+  "comparison": {
+    "reference_frame_0": 899,
+    "checkpoints": [
+      899,
+      900,
+      948,
+      1000,
+      1100,
+      1200,
+      1231,
+      1400,
+      1475,
+      1570,
+      1571,
+      1575,
+      1586,
+      1600,
+      1700,
+      1800,
+      1860,
+      1900,
+      1935,
+      1958,
+      1978,
+      1979,
+      1980,
+      2000,
+      2094,
+      2100,
+      2278,
+      2279,
+      2280,
+      2300,
+      2356,
+      2400,
+      2470,
+      2500,
+      2522,
+      2523,
+      2535,
+      2560,
+      2600,
+      2650,
+      2695,
+      2737,
+      2780,
+      2821,
+      2857,
+      2888,
+      2989,
+      3050,
+      3078,
+      3120,
+      3160,
+      3174,
+      3250,
+      3302,
+      3374,
+      3420,
+      3450,
+      3500,
+      3517,
+      3536,
+      3560,
+      3600
+    ],
+    "render_checkpoints": [
+      899,
+      948,
+      1100,
+      1475,
+      1570,
+      1586,
+      1700,
+      1800,
+      2560,
+      3600
+    ],
+    "room_0x0d_rendering_excluded": true,
+    "notes": "Room 0x0D interiors (frames 1993-2094 and 2293-2522, including checkpoint 2356) are excluded from rendering checkpoints because Room 0x0D CHR is not reconstructed; gameplay state, collision, scripts and audio are compared there. Renders after the Room 0x0D visits classify CHR-RAM streaming persistence as presentation differences."
+  },
+  "test_targets": {
+    "t02_entries": [
+      58,
+      61,
+      62
+    ],
+    "t13_records": [
+      7
+    ],
+    "exit_transitions": [
+      "room0e_top->room13",
+      "room13_bottom->room0e",
+      "room0e_top->room13 (2)",
+      "room13_bottom->room0e (2)"
+    ],
+    "scripts": [
+      "meter_bonus_object (stream execution)",
+      "ambient_b8c5",
+      "ambient_overlap_cooldown (conditions evaluated)",
+      "region_meter_effect (avoided)",
+      "t13_slot_scan",
+      "oam_priority_pass",
+      "room_ready_banner"
+    ],
+    "audio": [
+      "song 11 initial",
+      "song 8 deferred request",
+      "sfx 9",
+      "sfx 12",
+      "sfx 15",
+      "sfx 19"
+    ],
+    "t02_handler6": "Room 0x0D entry 53 param 3 meter adds at frames 2356/2361/2366"
+  },
+  "evidence": [
+    "phase11:natural probe_loop2",
+    "phase11:planning IR",
+    "phase11:reference capture"
+  ]
+}

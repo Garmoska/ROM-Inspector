@@ -1,0 +1,8 @@
+{
+  "function": {
+    "name": "FUN_c042",
+    "address": "c042"
+  },
+  "code": "\nvoid FUN_c042(void)\n\n{\n  byte bVar1;\n  byte bVar2;\n  byte bVar3;\n  char cVar4;\n  byte bVar5;\n  \n  DAT_0033 = 'H';\n  bVar5 = 0;\n  DAT_0034 = 8;\n  do {\n    bVar2 = DAT_0034;\n    *(undefined1 *)(DAT_0034 + 0x200) = 0xcc;\n    *(undefined1 *)(bVar2 + 0x204) = 0xcc;\n    (&DAT_0208)[bVar2] = 0xd4;\n    (&DAT_020c)[bVar2] = 0xd4;\n    (&DAT_0202)[bVar2] = 0x20;\n    *(undefined1 *)(bVar2 + 0x206) = 0x20;\n    (&DAT_020a)[bVar2] = 0x20;\n    (&DAT_020e)[bVar2] = 0x20;\n    cVar4 = DAT_0033 + *(char *)(bVar5 + 0x95);\n    (&DAT_0203)[bVar2] = cVar4;\n    (&DAT_020b)[bVar2] = cVar4;\n    *(char *)(bVar2 + 0x207) = cVar4 + '\\b';\n    (&DAT_020f)[bVar2] = cVar4 + '\\b';\n    DAT_0033 = DAT_0033 + '\\x18';\n    bVar1 = (&DAT_0592)[bVar5] * '\\x04';\n    (&DAT_0201)[bVar2] = bVar1 - 0x29;\n    bVar3 = (bVar1 - 0x28) + (0x28 < bVar1);\n    *(byte *)(bVar2 + 0x205) = bVar3;\n    cVar4 = bVar3 + 1 + (0xfe < (byte)(bVar1 - 0x29));\n    (&DAT_0209)[bVar2] = cVar4;\n    (&DAT_020d)[bVar2] = cVar4 + '\\x01' + (0xfe < bVar3);\n    DAT_0034 = DAT_0034 + 0x10;\n    bVar5 = bVar5 + 1;\n  } while (bVar5 != 4);\n  return;\n}\n",
+  "truncated": false
+}

@@ -1,0 +1,14 @@
+{"ts": "2026-12-24T22:46:44.080+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "ROM Inspector 0.1.0 - analysing C:\\Leonov\\rom-inspector\\input\\Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes"}
+{"ts": "2026-12-24T22:46:44.080+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage A: NES 2.0 header, mapper 71 (Codemasters / Camerica (mapper 71)), PRG 262144 bytes, CHR 0 bytes"}
+{"ts": "2026-12-24T22:46:44.135+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Bank-aware model: mapper 71 submapper 0, 16 PRG banks; bank_map.json written"}
+{"ts": "2026-12-24T22:46:44.135+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage B: binary structure analysis"}
+{"ts": "2026-12-24T22:46:44.147+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage D: deterministic static code analysis"}
+{"ts": "2026-12-24T22:46:44.177+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage D: 1381 instructions decoded in fixed bank (17.27% coverage), 61 candidate entries"}
+{"ts": "2026-12-24T22:46:44.177+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Bank-aware: static bank-state propagation and cross-bank resolution"}
+{"ts": "2026-12-24T22:46:44.210+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Cross-bank resolution: {'total_sites': 21, 'by_status': {'CONFIRMED': 14, 'INFERRED': 0, 'AMBIGUOUS': 1, 'UNRESOLVED': 6}}"}
+{"ts": "2026-12-24T22:46:44.210+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage E: emulator dynamic analysis"}
+{"ts": "2026-12-24T22:46:44.212+00:00", "level": "INFO", "logger": "rom_inspector.emulator", "message": "Launching FCEUX 2.8.1 for dynamic capture"}
+{"ts": "2026-12-24T22:46:47.766+00:00", "level": "INFO", "logger": "rom_inspector.emulator", "message": "Emulator capture finished in 2.6s: frames=1200 screenshots=21 errors=0"}
+{"ts": "2026-12-24T22:46:47.766+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Stage 3A: FCEUX CDL coverage mapping"}
+{"ts": "2026-12-24T22:46:48.003+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "CDL coverage: 11001 code bytes, 19351 data bytes; trace join mismatches=0"}
+{"ts": "2026-12-24T22:46:48.034+00:00", "level": "INFO", "logger": "rom_inspector.cli", "message": "Report written to C:\\Leonov\\rom-inspector\\output\\phase-3a-external-tools\\cdl-integration-run\\ROM_ANALYSIS_REPORT.md"}

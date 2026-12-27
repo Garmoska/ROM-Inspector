@@ -1,0 +1,1392 @@
+{
+  "schema": "rom-inspector-cross-bank-resolution/1",
+  "rom": {
+    "file_name": "Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "file_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "prg_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f"
+  },
+  "mapper_profile": {
+    "mapper_number": 71,
+    "submapper": 0,
+    "name": "Codemasters/Camerica mapper 71 (submapper 0, inner 4-bit bank select)",
+    "prg_bank_size": 16384,
+    "prg_bank_count": 16,
+    "fixed_bank": 15,
+    "switchable_window": [
+      "0x8000",
+      "0xBFFF"
+    ],
+    "fixed_window": [
+      "0xC000",
+      "0xFFFF"
+    ],
+    "bank_register_range": [
+      "0xC000",
+      "0xFFFF"
+    ],
+    "bank_value_mask": 15,
+    "bus_conflict_model": "none",
+    "mirroring_mode": "hardwired_header",
+    "mirroring_register_range": null,
+    "outer_bank_register_range": null,
+    "cic_region": [
+      "0xE000",
+      "0xFFFF"
+    ],
+    "prg_file_offset": 16,
+    "initial_bank": 0,
+    "initial_bank_source": "reset_assumption(bank0; MAME reset convention, hardware power-on not specified by NESdev)",
+    "monitored_regions": [
+      {
+        "start": "0x8000",
+        "end": "0xBFFF",
+        "name": "outer_bank_window",
+        "affects_prg_bank": false,
+        "affects_mirroring": false,
+        "notes": "Mapper-232/Quattro outer register or Fire Hawk mirroring register region; not used by the ALGNV11 single-game profile (logged only)."
+      },
+      {
+        "start": "0x9000",
+        "end": "0x9FFF",
+        "name": "firehawk_mirror_window",
+        "affects_prg_bank": false,
+        "affects_mirroring": false,
+        "notes": "Fire Hawk (submapper 1) single-screen mirroring register; inactive for submapper 0 (logged only)."
+      },
+      {
+        "start": "0xC000",
+        "end": "0xDFFF",
+        "name": "bank_select_window",
+        "affects_prg_bank": true,
+        "affects_mirroring": false,
+        "notes": "Bank-select register low nibble selects the 16 KiB bank at $8000-$BFFF."
+      },
+      {
+        "start": "0xE000",
+        "end": "0xFFFF",
+        "name": "bank_select_cic_window",
+        "affects_prg_bank": true,
+        "affects_mirroring": false,
+        "notes": "Same bank-select register alias plus CIC stun latch controlled by address line A0."
+      }
+    ],
+    "measured_facts": {
+      "header_format": "NES 2.0",
+      "mapper": 71,
+      "submapper": 0,
+      "mirroring_header": "vertical",
+      "prg_size": 262144,
+      "prg_bank_count": 16,
+      "chr_rom_size": 0,
+      "chr_ram_size": 8192
+    },
+    "external_documentation": [
+      "NESdev Wiki INES Mapper 071: PRG 16 KiB switchable bank at $8000-$BFFF, last bank fixed at $C000-$FFFF, 8 KiB CHR-RAM, no PRG-RAM, no bus conflicts; bank register at $C000-$FFFF with low bank bits.",
+      "NESdev Wiki NES 2.0 submappers: mapper 071 submapper 0 = hardwired horizontal/vertical mirroring; submapper 1 = Fire Hawk mapper-controlled single-screen mirroring via $8000-$9FFF register bit 4.",
+      "NESdev Wiki INES Mapper 071: $E000-$FFFF carries CIC stun control (address line A0 controls latch).",
+      "NESdev Wiki INES Mapper 071 / Mapper 232 and MAME Camerica source: outer bank register at $8000-$BFFF belongs to Quattro/mapper 232 and the Aladdin CCU; single-game Aladdin mini-carts (ALGNV11) wire the 4-bit inner register at $C000-$FFFF.",
+      "NESdev Wiki INES Mapper 071: hardware power-on bank state not specified; MAME resets prg16_89ab(0) (bank 0).",
+      "FCEU-lineage mapper 71 source: writes at $C000-$FFFF call ROM_BANK16(0x8000, V); $9000 writes set one-screen mirroring (Fire Hawk compatibility)."
+    ],
+    "hypotheses": [
+      "The $C00A-$C019 byte table (observed values 00..0F) is used as a bank-number lookup table; its exact purpose (convenience, anti-tamper or CIC-era design) is not confirmed.",
+      "The boot loop writing $FFF0/$FFF1 with value $04 and delays (PC $EE31-$EE59) is a CIC-stun/reset-delay sequence; this is consistent with A0 controlling the CIC stun latch but not directly confirmed on hardware."
+    ],
+    "notes": [
+      "Bank value is taken from the stored register value (A/X/Y), masked with 0x0F; the write address index does not select the bank on mapper 71 (no bus conflicts documented).",
+      "No mirroring control bit exists in the $C000-$FFFF bank register for submapper 0.",
+      "Upper bits of bank-register writes are ignored for bank selection; out-of-range low nibbles are reduced modulo the configured bank count by the emulator/board (logged explicitly in tracing)."
+    ],
+    "sources": [
+      "https://www.nesdev.org/wiki/INES_Mapper_071",
+      "https://www.nesdev.org/wiki/NES_2.0_submappers",
+      "https://www.nesdev.org/wiki/INES_Mapper_232",
+      "https://raw.githubusercontent.com/mamedev/mame/master/src/devices/bus/nes/camerica.cpp",
+      "https://sourceforge.net/p/tom7misc/svn/HEAD/tree/trunk/fceulib/mappers/71.cc"
+    ]
+  },
+  "status_vocabulary": {
+    "CONFIRMED": "statically proven bank value on all reaching paths from direct decoded writes; no unverified assumptions",
+    "INFERRED": "derived using a documented modelling assumption or derived constant",
+    "AMBIGUOUS": "multiple concrete candidate banks reach the site; no single target selected",
+    "UNRESOLVED": "unknown bank state, indirect target, or insufficient evidence; no speculative target"
+  },
+  "contexts": [
+    "fixed"
+  ],
+  "summary": {
+    "total_sites": 21,
+    "by_status": {
+      "CONFIRMED": 14,
+      "INFERRED": 0,
+      "AMBIGUOUS": 1,
+      "UNRESOLVED": 6
+    }
+  },
+  "sites": [
+    {
+      "site_id": "S001_CFE8",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xCFE8",
+        "bank_offset": "0x0FE8",
+        "prg_offset": "0x3CFE8",
+        "file_offset": "0x03CFF8",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xCFE8",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "20E780",
+        "text": "JSR $80E7"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x80E7",
+      "selected_bank": 8,
+      "target": {
+        "physical_bank": 8,
+        "cpu_address": "0x80E7",
+        "bank_offset": "0x00E7",
+        "prg_offset": "0x200E7",
+        "file_offset": "0x0200F7",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xCFE1",
+            "bank_offset": "0x0FE1",
+            "prg_offset": "0x3CFE1",
+            "file_offset": "0x03CFF1",
+            "window": "fixed"
+          },
+          "text": "STA $C012",
+          "raw_bytes": "8D12C0",
+          "stored_value": 8,
+          "selected_bank": 8,
+          "source": "static_immediate",
+          "write_address": "0xC012",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 8 selected from A=$08 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S002_CFEE",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xCFEE",
+        "bank_offset": "0x0FEE",
+        "prg_offset": "0x3CFEE",
+        "file_offset": "0x03CFFE",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xCFEE",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "20F990",
+        "text": "JSR $90F9"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x90F9",
+      "selected_bank": 8,
+      "target": {
+        "physical_bank": 8,
+        "cpu_address": "0x90F9",
+        "bank_offset": "0x10F9",
+        "prg_offset": "0x210F9",
+        "file_offset": "0x021109",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xCFE1",
+            "bank_offset": "0x0FE1",
+            "prg_offset": "0x3CFE1",
+            "file_offset": "0x03CFF1",
+            "window": "fixed"
+          },
+          "text": "STA $C012",
+          "raw_bytes": "8D12C0",
+          "stored_value": 8,
+          "selected_bank": 8,
+          "source": "static_immediate",
+          "write_address": "0xC012",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 8 selected from A=$08 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S003_D50B",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xD50B",
+        "bank_offset": "0x150B",
+        "prg_offset": "0x3D50B",
+        "file_offset": "0x03D51B",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xD50B",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "20A293",
+        "text": "JSR $93A2"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x93A2",
+      "selected_bank": 8,
+      "target": {
+        "physical_bank": 8,
+        "cpu_address": "0x93A2",
+        "bank_offset": "0x13A2",
+        "prg_offset": "0x213A2",
+        "file_offset": "0x0213B2",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xD4F3",
+            "bank_offset": "0x14F3",
+            "prg_offset": "0x3D4F3",
+            "file_offset": "0x03D503",
+            "window": "fixed"
+          },
+          "text": "STA $C012",
+          "raw_bytes": "8D12C0",
+          "stored_value": 8,
+          "selected_bank": 8,
+          "source": "static_immediate",
+          "write_address": "0xC012",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 8 selected from A=$08 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S004_EE73",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEE73",
+        "bank_offset": "0x2E73",
+        "prg_offset": "0x3EE73",
+        "file_offset": "0x03EE83",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEE73",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "20B6BB",
+        "text": "JSR $BBB6"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0xBBB6",
+      "selected_bank": 11,
+      "target": {
+        "physical_bank": 11,
+        "cpu_address": "0xBBB6",
+        "bank_offset": "0x3BB6",
+        "prg_offset": "0x2FBB6",
+        "file_offset": "0x02FBC6",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEE70",
+            "bank_offset": "0x2E70",
+            "prg_offset": "0x3EE70",
+            "file_offset": "0x03EE80",
+            "window": "fixed"
+          },
+          "text": "STA $C015",
+          "raw_bytes": "8D15C0",
+          "stored_value": 11,
+          "selected_bank": 11,
+          "source": "static_immediate",
+          "write_address": "0xC015",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 11 selected from A=$0B (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S005_EE7B",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEE7B",
+        "bank_offset": "0x2E7B",
+        "prg_offset": "0x3EE7B",
+        "file_offset": "0x03EE8B",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEE7B",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "2000B5",
+        "text": "JSR $B500"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0xB500",
+      "selected_bank": 12,
+      "target": {
+        "physical_bank": 12,
+        "cpu_address": "0xB500",
+        "bank_offset": "0x3500",
+        "prg_offset": "0x33500",
+        "file_offset": "0x033510",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEE78",
+            "bank_offset": "0x2E78",
+            "prg_offset": "0x3EE78",
+            "file_offset": "0x03EE88",
+            "window": "fixed"
+          },
+          "text": "STA $C016",
+          "raw_bytes": "8D16C0",
+          "stored_value": 12,
+          "selected_bank": 12,
+          "source": "static_immediate",
+          "write_address": "0xC016",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 12 selected from A=$0C (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S006_EEB8",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEEB8",
+        "bank_offset": "0x2EB8",
+        "prg_offset": "0x3EEB8",
+        "file_offset": "0x03EEC8",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEEB8",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "2089BA",
+        "text": "JSR $BA89"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0xBA89",
+      "selected_bank": 9,
+      "target": {
+        "physical_bank": 9,
+        "cpu_address": "0xBA89",
+        "bank_offset": "0x3A89",
+        "prg_offset": "0x27A89",
+        "file_offset": "0x027A99",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEEB5",
+            "bank_offset": "0x2EB5",
+            "prg_offset": "0x3EEB5",
+            "file_offset": "0x03EEC5",
+            "window": "fixed"
+          },
+          "text": "STA $C013",
+          "raw_bytes": "8D13C0",
+          "stored_value": 9,
+          "selected_bank": 9,
+          "source": "static_immediate",
+          "write_address": "0xC013",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 9 selected from A=$09 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S007_EEEA",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEEEA",
+        "bank_offset": "0x2EEA",
+        "prg_offset": "0x3EEEA",
+        "file_offset": "0x03EEFA",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEEEA",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "20DB9E",
+        "text": "JSR $9EDB"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x9EDB",
+      "selected_bank": 12,
+      "target": {
+        "physical_bank": 12,
+        "cpu_address": "0x9EDB",
+        "bank_offset": "0x1EDB",
+        "prg_offset": "0x31EDB",
+        "file_offset": "0x031EEB",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEEE7",
+            "bank_offset": "0x2EE7",
+            "prg_offset": "0x3EEE7",
+            "file_offset": "0x03EEF7",
+            "window": "fixed"
+          },
+          "text": "STA $C016",
+          "raw_bytes": "8D16C0",
+          "stored_value": 12,
+          "selected_bank": 12,
+          "source": "static_immediate",
+          "write_address": "0xC016",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 12 selected from A=$0C (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S008_EF01",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEF01",
+        "bank_offset": "0x2F01",
+        "prg_offset": "0x3EF01",
+        "file_offset": "0x03EF11",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEF01",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "2027A1",
+        "text": "JSR $A127"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0xA127",
+      "selected_bank": 11,
+      "target": {
+        "physical_bank": 11,
+        "cpu_address": "0xA127",
+        "bank_offset": "0x2127",
+        "prg_offset": "0x2E127",
+        "file_offset": "0x02E137",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEEF8",
+            "bank_offset": "0x2EF8",
+            "prg_offset": "0x3EEF8",
+            "file_offset": "0x03EF08",
+            "window": "fixed"
+          },
+          "text": "STA $C015",
+          "raw_bytes": "8D15C0",
+          "stored_value": 11,
+          "selected_bank": 11,
+          "source": "static_immediate",
+          "write_address": "0xC015",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 11 selected from A=$0B (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S009_EF2B",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEF2B",
+        "bank_offset": "0x2F2B",
+        "prg_offset": "0x3EF2B",
+        "file_offset": "0x03EF3B",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEF2B",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "20AA92",
+        "text": "JSR $92AA"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x92AA",
+      "selected_bank": 8,
+      "target": {
+        "physical_bank": 8,
+        "cpu_address": "0x92AA",
+        "bank_offset": "0x12AA",
+        "prg_offset": "0x212AA",
+        "file_offset": "0x0212BA",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEF28",
+            "bank_offset": "0x2F28",
+            "prg_offset": "0x3EF28",
+            "file_offset": "0x03EF38",
+            "window": "fixed"
+          },
+          "text": "STA $C012",
+          "raw_bytes": "8D12C0",
+          "stored_value": 8,
+          "selected_bank": 8,
+          "source": "static_immediate",
+          "write_address": "0xC012",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 8 selected from A=$08 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S010_EF3D",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEF3D",
+        "bank_offset": "0x2F3D",
+        "prg_offset": "0x3EF3D",
+        "file_offset": "0x03EF4D",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEF3D",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "200180",
+        "text": "JSR $8001"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x8001",
+      "selected_bank": 0,
+      "target": {
+        "physical_bank": 0,
+        "cpu_address": "0x8001",
+        "bank_offset": "0x0001",
+        "prg_offset": "0x00001",
+        "file_offset": "0x000011",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEF30",
+            "bank_offset": "0x2F30",
+            "prg_offset": "0x3EF30",
+            "file_offset": "0x03EF40",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S011_EF40",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEF40",
+        "bank_offset": "0x2F40",
+        "prg_offset": "0x3EF40",
+        "file_offset": "0x03EF50",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEF40",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "202D88",
+        "text": "JSR $882D"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x882D",
+      "selected_bank": null,
+      "target": null,
+      "status": "UNRESOLVED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEF30",
+            "bank_offset": "0x2F30",
+            "prg_offset": "0x3EF30",
+            "file_offset": "0x03EF40",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [
+        "callee $8001 outside analysed context may modify bank register"
+      ],
+      "notes": "bank state unknown (TOP) at call site: callee $8001 outside analysed context may modify bank register"
+    },
+    {
+      "site_id": "S012_EF4B",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEF4B",
+        "bank_offset": "0x2F4B",
+        "prg_offset": "0x3EF4B",
+        "file_offset": "0x03EF5B",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEF4B",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "204484",
+        "text": "JSR $8444"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x8444",
+      "selected_bank": null,
+      "target": null,
+      "status": "UNRESOLVED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEF30",
+            "bank_offset": "0x2F30",
+            "prg_offset": "0x3EF30",
+            "file_offset": "0x03EF40",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [
+        "callee $8001 outside analysed context may modify bank register",
+        "callee $882D outside analysed context may modify bank register",
+        "callee $C1E3 may modify bank register (conservative summary)"
+      ],
+      "notes": "bank state unknown (TOP) at call site: callee $8001 outside analysed context may modify bank register; callee $882D outside analysed context may modify bank register; callee $C1E3 may modify bank register (conservative summary)"
+    },
+    {
+      "site_id": "S013_EF70",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEF70",
+        "bank_offset": "0x2F70",
+        "prg_offset": "0x3EF70",
+        "file_offset": "0x03EF80",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEF70",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "20638A",
+        "text": "JSR $8A63"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x8A63",
+      "selected_bank": null,
+      "target": null,
+      "status": "UNRESOLVED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEF30",
+            "bank_offset": "0x2F30",
+            "prg_offset": "0x3EF30",
+            "file_offset": "0x03EF40",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [
+        "callee $8001 outside analysed context may modify bank register",
+        "callee $8444 outside analysed context may modify bank register",
+        "callee $882D outside analysed context may modify bank register",
+        "callee $8A63 outside analysed context may modify bank register",
+        "callee $C1E3 may modify bank register (conservative summary)",
+        "callee $CFC6 may modify bank register (conservative summary)",
+        "callee $DE1C may modify bank register (conservative summary)"
+      ],
+      "notes": "bank state unknown (TOP) at call site: callee $8001 outside analysed context may modify bank register; callee $8444 outside analysed context may modify bank register; callee $882D outside analysed context may modify bank register; callee $8A63 outside analysed context may modify bank register; callee $C1E3 may modify bank register (conservative summary); callee $CFC6 may modify bank register (conservative summary); callee $DE1C may modify bank register (conservative summary)"
+    },
+    {
+      "site_id": "S014_EF7C",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEF7C",
+        "bank_offset": "0x2F7C",
+        "prg_offset": "0x3EF7C",
+        "file_offset": "0x03EF8C",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEF7C",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "203081",
+        "text": "JSR $8130"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x8130",
+      "selected_bank": null,
+      "target": null,
+      "status": "UNRESOLVED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEF30",
+            "bank_offset": "0x2F30",
+            "prg_offset": "0x3EF30",
+            "file_offset": "0x03EF40",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [
+        "callee $8001 outside analysed context may modify bank register",
+        "callee $8444 outside analysed context may modify bank register",
+        "callee $882D outside analysed context may modify bank register",
+        "callee $8A63 outside analysed context may modify bank register",
+        "callee $C1E3 may modify bank register (conservative summary)",
+        "callee $C9C4 may modify bank register (conservative summary)",
+        "callee $CFC6 may modify bank register (conservative summary)",
+        "callee $DE1C may modify bank register (conservative summary)",
+        "callee $F515 may modify bank register (conservative summary)"
+      ],
+      "notes": "bank state unknown (TOP) at call site: callee $8001 outside analysed context may modify bank register; callee $8444 outside analysed context may modify bank register; callee $882D outside analysed context may modify bank register; callee $8A63 outside analysed context may modify bank register; callee $C1E3 may modify bank register (conservative summary); callee $C9C4 may modify bank register (conservative summary); callee $CFC6 may modify bank register (conservative summary); callee $DE1C may modify bank register (conservative summary); callee $F515 may modify bank register (conservative summary)"
+    },
+    {
+      "site_id": "S015_EF97",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEF97",
+        "bank_offset": "0x2F97",
+        "prg_offset": "0x3EF97",
+        "file_offset": "0x03EFA7",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEF97",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "201FB3",
+        "text": "JSR $B31F"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0xB31F",
+      "selected_bank": 13,
+      "target": {
+        "physical_bank": 13,
+        "cpu_address": "0xB31F",
+        "bank_offset": "0x331F",
+        "prg_offset": "0x3731F",
+        "file_offset": "0x03732F",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEF94",
+            "bank_offset": "0x2F94",
+            "prg_offset": "0x3EF94",
+            "file_offset": "0x03EFA4",
+            "window": "fixed"
+          },
+          "text": "STA $C017",
+          "raw_bytes": "8D17C0",
+          "stored_value": 13,
+          "selected_bank": 13,
+          "source": "static_immediate",
+          "write_address": "0xC017",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 13 selected from A=$0D (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S016_EF9F",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEF9F",
+        "bank_offset": "0x2F9F",
+        "prg_offset": "0x3EF9F",
+        "file_offset": "0x03EFAF",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEF9F",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "205F86",
+        "text": "JSR $865F"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x865F",
+      "selected_bank": null,
+      "target": null,
+      "status": "AMBIGUOUS",
+      "candidates": [
+        {
+          "bank": 0,
+          "target": {
+            "physical_bank": 0,
+            "cpu_address": "0x865F",
+            "bank_offset": "0x065F",
+            "prg_offset": "0x0065F",
+            "file_offset": "0x00066F",
+            "window": "switchable"
+          },
+          "status": "AMBIGUOUS",
+          "rationale": "candidate bank from merged/unknown static bank state"
+        }
+      ],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEF30",
+            "bank_offset": "0x2F30",
+            "prg_offset": "0x3EF30",
+            "file_offset": "0x03EF40",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        },
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEF9C",
+            "bank_offset": "0x2F9C",
+            "prg_offset": "0x3EF9C",
+            "file_offset": "0x03EFAC",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [
+        "callee $8001 outside analysed context may modify bank register",
+        "callee $8130 outside analysed context may modify bank register",
+        "callee $8444 outside analysed context may modify bank register",
+        "callee $882D outside analysed context may modify bank register",
+        "callee $8A63 outside analysed context may modify bank register",
+        "callee $C1E3 may modify bank register (conservative summary)",
+        "callee $C9C4 may modify bank register (conservative summary)",
+        "callee $CFC6 may modify bank register (conservative summary)",
+        "callee $DE1C may modify bank register (conservative summary)",
+        "callee $F515 may modify bank register (conservative summary)",
+        "callee $FC11 may modify bank register (conservative summary)"
+      ],
+      "notes": "multiple candidate banks reach this site: [0]"
+    },
+    {
+      "site_id": "S017_EFA7",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEFA7",
+        "bank_offset": "0x2FA7",
+        "prg_offset": "0x3EFA7",
+        "file_offset": "0x03EFB7",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEFA7",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "205086",
+        "text": "JSR $8650"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x8650",
+      "selected_bank": 1,
+      "target": {
+        "physical_bank": 1,
+        "cpu_address": "0x8650",
+        "bank_offset": "0x0650",
+        "prg_offset": "0x04650",
+        "file_offset": "0x004660",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEFA4",
+            "bank_offset": "0x2FA4",
+            "prg_offset": "0x3EFA4",
+            "file_offset": "0x03EFB4",
+            "window": "fixed"
+          },
+          "text": "STA $C00B",
+          "raw_bytes": "8D0BC0",
+          "stored_value": 1,
+          "selected_bank": 1,
+          "source": "static_immediate",
+          "write_address": "0xC00B",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 1 selected from A=$01 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S018_EFAF",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEFAF",
+        "bank_offset": "0x2FAF",
+        "prg_offset": "0x3EFAF",
+        "file_offset": "0x03EFBF",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEFAF",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "204F87",
+        "text": "JSR $874F"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0x874F",
+      "selected_bank": 0,
+      "target": {
+        "physical_bank": 0,
+        "cpu_address": "0x874F",
+        "bank_offset": "0x074F",
+        "prg_offset": "0x0074F",
+        "file_offset": "0x00075F",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEFAC",
+            "bank_offset": "0x2FAC",
+            "prg_offset": "0x3EFAC",
+            "file_offset": "0x03EFBC",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "site_id": "S019_EFB5",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xEFB5",
+        "bank_offset": "0x2FB5",
+        "prg_offset": "0x3EFB5",
+        "file_offset": "0x03EFC5",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xEFB5",
+        "mnemonic": "JMP",
+        "mode": "ind",
+        "raw_bytes": "6CC300",
+        "text": "JMP ($00C3)"
+      },
+      "call_kind": "JMP_INDIRECT",
+      "target_cpu_address": null,
+      "selected_bank": null,
+      "target": null,
+      "status": "UNRESOLVED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xEFAC",
+            "bank_offset": "0x2FAC",
+            "prg_offset": "0x3EFAC",
+            "file_offset": "0x03EFBC",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [
+        "callee $874F outside analysed context may modify bank register",
+        "callee $F482 may modify bank register (conservative summary)"
+      ],
+      "notes": "indirect jump target unresolved (CPU RAM / zero page pointer (runtime-dependent) at $00C3)"
+    },
+    {
+      "site_id": "S020_F4AC",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xF4AC",
+        "bank_offset": "0x34AC",
+        "prg_offset": "0x3F4AC",
+        "file_offset": "0x03F4BC",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xF4AC",
+        "mnemonic": "JMP",
+        "mode": "ind",
+        "raw_bytes": "6C1C00",
+        "text": "JMP ($001C)"
+      },
+      "call_kind": "JMP_INDIRECT",
+      "target_cpu_address": null,
+      "selected_bank": null,
+      "target": null,
+      "status": "UNRESOLVED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xF4A9",
+            "bank_offset": "0x34A9",
+            "prg_offset": "0x3F4A9",
+            "file_offset": "0x03F4B9",
+            "window": "fixed"
+          },
+          "text": "STA $C00A",
+          "raw_bytes": "8D0AC0",
+          "stored_value": 0,
+          "selected_bank": 0,
+          "source": "static_immediate",
+          "write_address": "0xC00A",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 0 selected from A=$00 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": "indirect jump target unresolved (CPU RAM / zero page pointer (runtime-dependent) at $001C)"
+    },
+    {
+      "site_id": "S021_FC23",
+      "context": "fixed",
+      "caller": {
+        "physical_bank": 15,
+        "cpu_address": "0xFC23",
+        "bank_offset": "0x3C23",
+        "prg_offset": "0x3FC23",
+        "file_offset": "0x03FC33",
+        "window": "fixed"
+      },
+      "instruction": {
+        "cpu_address": "0xFC23",
+        "mnemonic": "JSR",
+        "mode": "abs",
+        "raw_bytes": "20EDB8",
+        "text": "JSR $B8ED"
+      },
+      "call_kind": "JSR",
+      "target_cpu_address": "0xB8ED",
+      "selected_bank": 3,
+      "target": {
+        "physical_bank": 3,
+        "cpu_address": "0xB8ED",
+        "bank_offset": "0x38ED",
+        "prg_offset": "0x0F8ED",
+        "file_offset": "0x00F8FD",
+        "window": "switchable"
+      },
+      "status": "CONFIRMED",
+      "candidates": [],
+      "evidence": [
+        {
+          "instruction": {
+            "physical_bank": 15,
+            "cpu_address": "0xFC20",
+            "bank_offset": "0x3C20",
+            "prg_offset": "0x3FC20",
+            "file_offset": "0x03FC30",
+            "window": "fixed"
+          },
+          "text": "STA $C00D",
+          "raw_bytes": "8D0DC0",
+          "stored_value": 3,
+          "selected_bank": 3,
+          "source": "static_immediate",
+          "write_address": "0xC00D",
+          "region": "C000-DFFF",
+          "flags": [],
+          "notes": "bank 3 selected from A=$03 (mask 0x0F)"
+        }
+      ],
+      "evidence_sources": [
+        "static_immediate"
+      ],
+      "assumptions": [],
+      "notes": ""
+    }
+  ],
+  "assumptions": [
+    "callee $8001 outside analysed context may modify bank register",
+    "callee $8130 outside analysed context may modify bank register",
+    "callee $8444 outside analysed context may modify bank register",
+    "callee $874F outside analysed context may modify bank register",
+    "callee $882D outside analysed context may modify bank register",
+    "callee $8A63 outside analysed context may modify bank register",
+    "callee $C1E3 may modify bank register (conservative summary)",
+    "callee $C9C4 may modify bank register (conservative summary)",
+    "callee $CFC6 may modify bank register (conservative summary)",
+    "callee $DE1C may modify bank register (conservative summary)",
+    "callee $F482 may modify bank register (conservative summary)",
+    "callee $F515 may modify bank register (conservative summary)",
+    "callee $FC11 may modify bank register (conservative summary)",
+    "initial bank assumed 0 at reset (MAME reset convention; hardware power-on state is not specified by NESdev)"
+  ],
+  "notes": [
+    "Static bank-state propagation only; runtime trace corroboration is a separate artifact (cross_bank_runtime_evidence.json).",
+    "Indirect stores such as STA (zp),Y are not modelled as bank-register writes in Phase 2 v1.",
+    "Callee bank effects are summarised conservatively: JSR into the $8000-$BFFF window leaves caller bank state unknown unless a decoded callee map with a preserving summary is supplied.",
+    "Mapper 71 bank value is taken from the stored register value (A/X/Y) masked with 0x0F; the write address index does not select the bank (no bus conflicts).",
+    "Stores to $E000-$FFFF are flagged cic_region; writes to $8000-$BFFF are not bank-changing for the mapper 71 submapper 0 profile."
+  ]
+}

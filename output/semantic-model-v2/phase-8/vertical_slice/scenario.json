@@ -1,0 +1,81 @@
+{
+  "schema": "rom-inspector-phase8-scenario/1",
+  "scenario_id": "room0_walk_jump_pickup",
+  "description": "Deterministic 250-tick slice: from the statically derived room-0 initial state, hold Left, press A at tick 49 while moving left, collect the scripted wall object at tick 53, land on the table, complete the pickup animation (score +8, SFX 9 x8).",
+  "initial_state": {
+    "kind": "documented_original_room0_interactive_state",
+    "tick_0_equivalence": "Original emulator endFrame 899 after natural boot input (Start 620-623, Start 820-823), immediately before Left begins at frame 900.",
+    "runtime_source": "game_ir.json state.variables init values (statically derived; not copied from capture RAM).",
+    "evidence": [
+      "IR state.variables",
+      "reference capture states.ndjson frame 899",
+      "disasm:bank0:$8001 init + $C500 render completion"
+    ]
+  },
+  "ticks": 250,
+  "input_script": {
+    "timing": "tick indices 1..250; input listed for a tick is sampled before that tick's behavior execution",
+    "windows": [
+      {
+        "start_tick": 1,
+        "end_tick": 53,
+        "actions": [
+          "left"
+        ]
+      },
+      {
+        "start_tick": 49,
+        "end_tick": 53,
+        "actions": [
+          "a"
+        ]
+      }
+    ]
+  },
+  "expected_semantics": {
+    "pickup_trigger_tick": 53,
+    "landing_tick": 72,
+    "pickup_animation_start_tick": 88,
+    "score_events_ticks": [
+      92,
+      93,
+      94,
+      95
+    ],
+    "score_final": 8,
+    "sfx_9_ticks": [
+      95,
+      103,
+      111,
+      119,
+      127,
+      135,
+      143,
+      151
+    ],
+    "final_anim_state_tick_250": 0,
+    "final_score": 8,
+    "final_flag_word": 254,
+    "final_player_world_x": 32,
+    "final_player_screen_x": 34,
+    "final_player_screen_y": 144
+  },
+  "comparison": {
+    "reference_end_frame_mapping": "tick k <-> original emulator endFrame 899 + k",
+    "checkpoints": [
+      0,
+      1,
+      2,
+      49,
+      53,
+      72,
+      88,
+      92,
+      95,
+      120,
+      160,
+      202,
+      250
+    ]
+  }
+}

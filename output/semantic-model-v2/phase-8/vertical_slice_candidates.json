@@ -1,0 +1,80 @@
+{
+  "schema": "rom-inspector-phase8-vertical-slice-candidates/1",
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "candidates": [
+    {
+      "id": "CAND-A",
+      "name": "Room 0 basic player control, jumping and collision",
+      "description": "Start in room 0 (Dizzy's house); walk left/right with acceleration, jump, collide with floor, table and left wall; camera follows horizontally.",
+      "required_code": ["bank0 $8130 gameplay state machine", "bank0 $85D2 input decode", "bank0 $8695 horizontal acceleration/scroll", "bank0 $8624/$865F screen/camera sync", "bank0 $8598/$8338/$82F3 vertical movement", "fixed $DF48 tile collision", "fixed $D0C8/$D12E animation state/step", "fixed $D02C/$D522 player OAM builder"],
+      "required_resources": ["bank2 room 0 map", "bank5 room 0 descriptors", "bank1 room 0 header/aux collision table", "room 0 CHR-RAM image", "room 0 palettes", "fixed $E383 player metasprite table + $D191 animation scripts"],
+      "unknown_dependencies": ["exact ceiling/edge exceptions for rooms other than 0", "unused alternate animation states", "APU driver internals"],
+      "runtime_input_available": "OBSERVED: natural Start inputs reach room 0; left/A input windows in isolated Mesen capture",
+      "original_observable": "YES: player position, animation state, acceleration, OAM, camera scroll",
+      "independent_implementation_complexity": "MODERATE",
+      "validation_strength": "HIGH (frame-by-frame RAM/OAM comparison vs original emulator)",
+      "reuse_value": "HIGH (foundation for all room gameplay)",
+      "evidence_refs": ["captures/explore-01", "captures/explore-02", "Phase 7 room_descriptor_inventory.json", "Phase 5 §5"]
+    },
+    {
+      "id": "CAND-B",
+      "name": "Room 0 to room 0x0E scripted transition",
+      "description": "Reproduce the room 0 -> 0x0E trade room transition.",
+      "required_code": ["room exit/scroller", "all room-change loader paths", "room 0x0E object scripts"],
+      "required_resources": ["room 0 and 0x0E maps/descriptors/CHR/palettes", "scripted transition records", "T13 records"],
+      "unknown_dependencies": ["natural gameplay reachability of room 0x0E is UNKNOWN", "transition record tail fields unresolved", "special states/items required"],
+      "runtime_input_available": "PARTIAL: only state-injected harness exists (Phase 7 Experiment B); not natural input",
+      "original_observable": "YES (with state injection only)",
+      "independent_implementation_complexity": "HIGH",
+      "validation_strength": "MEDIUM (state-injected validation would be labelled non-natural)",
+      "reuse_value": "MEDIUM",
+      "evidence_refs": ["output/semantic-model-v2/phase-7/ACCEPTANCE_REPORT.md §8", "scenario_room0e_state_injected.json"],
+      "decision": "REJECTED: natural reachability unestablished; state injection would violate observed-gameplay discipline for a first slice"
+    },
+    {
+      "id": "CAND-C",
+      "name": "Room 0 walk-and-jump scripted object pickup",
+      "description": "Superset of CAND-A: walk left, jump under the scripted room-0 object (handler 2, table entry 11: world X $0050, Y $86), trigger the persistent object flag bit, enter animation state $1C, increment score and request SFX 9, then land on the table.",
+      "required_code": ["all CAND-A code", "bank1 $8650/$865F/$8684 room script loop", "bank1 $9365 object handler", "fixed $F84C overlap test", "bank1 $9167/$917A flag test/toggle", "fixed $D0C8 animation 0x1C", "fixed $D3F4 score add", "fixed $F328/F374 HUD counter", "fixed $F98D SFX request"],
+      "required_resources": ["all CAND-A resources", "room 0 object table bank1 $8BA0 (entry 11) and handler 3 table $8C18", "object CHR tiles $CF-$D2 (bank7 $9CD7 4 tiles)", "score digit tiles $D4-$DD", "SFX 9 request mapping ($F9AE/$F9C3)"],
+      "unknown_dependencies": ["SFX 9 APU waveform reproduction (event sequence is exact; audio synthesis can be labelled approximate/optional)", "handler 3 high object (Y $2E) is outside jump height (documented as untriggerable)"],
+      "runtime_input_available": "OBSERVED: natural input sequence in Mesen capture triggers pickup (flag $0774: 255->254, animation state $1C, score ticks, SFX request 9)",
+      "original_observable": "YES: RAM state, object flag, animation, score bytes, VRAM queue writes, sound request, OAM",
+      "independent_implementation_complexity": "MODERATE",
+      "validation_strength": "HIGH (full frame-by-frame comparison including the gameplay event)",
+      "reuse_value": "HIGH (architecture covers room scripts, entities, triggers, animation, score, audio events)",
+      "evidence_refs": ["captures/explore-04", "Phase 7 room_descriptor_inventory.json (T02 room 0 entries 0,1)", "Phase 5 room 0/CHR inline list"],
+      "decision": "SELECTED"
+    },
+    {
+      "id": "CAND-D",
+      "name": "Room 0 exit to special room 0x7A (fall out of bottom edge)",
+      "description": "Trigger room 0 exit list $C73F -> special stub 0x7A by passing the lower boundary.",
+      "required_code": ["fixed $C713 exit scan", "bank0 $839C/$83CA/$83E9 exit commit", "special room stubs $E190-$E350", "bank0 $8444 room re-enter"],
+      "required_resources": ["room 0 exit list $C73F", "special stub code/data", "next-room assets"],
+      "unknown_dependencies": ["room 0 floor is solid across the visible playfield; no natural route to A3>=$BE was found", "special room 0x7A semantics are UNKNOWN"],
+      "runtime_input_available": "NOT OBSERVED",
+      "original_observable": "UNKNOWN",
+      "independent_implementation_complexity": "HIGH",
+      "validation_strength": "LOW",
+      "reuse_value": "MEDIUM",
+      "decision": "REJECTED: exit path not naturally reproducible; semantics of special stub unknown"
+    },
+    {
+      "id": "CAND-E",
+      "name": "Multi-object / multi-room sequence",
+      "description": "Collect several objects and transition between rooms.",
+      "required_code": ["all of CAND-B and CAND-C", "additional room handlers and special-state logic"],
+      "required_resources": ["multiple rooms' full assets", "scripted transition data", "T13 object tables"],
+      "unknown_dependencies": ["most rooms have no runtime validation", "natural reachability of most interactions UNKNOWN"],
+      "runtime_input_available": "NOT OBSERVED",
+      "original_observable": "PARTIAL",
+      "independent_implementation_complexity": "HIGH",
+      "validation_strength": "LOW-MEDIUM",
+      "reuse_value": "HIGH",
+      "decision": "REJECTED for first slice: too many unresolved dependencies; would require invented behavior"
+    }
+  ],
+  "selected": "CAND-C",
+  "selection_rationale": "CAND-C is a strict superset of CAND-A, is naturally reachable with fixed controller input from a normal boot, has high-quality static and runtime evidence, exercises the full pipeline (scene, input, physics, collision, room scripts, entities, state change, animation, score, sound event, rendering), and keeps unknown dependencies bounded. CAND-B and CAND-E rely on state injection or unresolved reachability; CAND-D has no observed natural exit."
+}

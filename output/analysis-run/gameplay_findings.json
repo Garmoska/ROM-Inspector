@@ -1,0 +1,119 @@
+{
+  "notes": "This section merges deterministic stage outputs, actual Ghidra MCP responses and visual inspection of FCEUX screenshots performed by Claude during the PoC run. Screenshot-based observations are limited to what is visible in the captured frames; file paths are relative to the report directory.",
+  "findings": [
+    {
+      "id": "G1",
+      "finding": "The ROM boots through a publisher logo sequence to a title screen showing 'CAMERICA PRESENTS', 'the fantastic adventures of DIZZY' and 'PRESS START'.",
+      "evidence": "FCEUX screenshots at frame 240 (CODEMASTERS / 'ABSOLUTELY BRILLIANT!' logo, \u00a91992 Codemasters Software Co. Ltd.) and frame 600 (title screen). Background reconstruction frame 600 reproduces the title background (logo, clouds, ground) from captured PPU memory without sprites.",
+      "classification": "Confirmed",
+      "sources": "screenshots/fceux_frame_0240.png; screenshots/fceux_frame_0600.png; graphics/runtime_captured/background_reconstruction_frame_0600.png"
+    },
+    {
+      "id": "G2",
+      "finding": "Pressing Start on the title screen leads to a story/intro screen whose on-screen text begins 'Daisy has been captured by the evil wizard zaks. Only dizzy is brave and clever enough to rescue her from a terrible fate. Leaving the safety of ...'.",
+      "evidence": "Start was injected on frames 620-623; screenshots at frames 720 and 780 show the illustrated text scroll. The text is not present verbatim as plain ASCII in PRG-ROM (raw scan for 'captured'/'Daisy has'/'zaks' returned no hits), so title/intro text is stored in an encoded/compressed form or generated from tile/graphics data, unlike the plaintext bank-1 text tables.",
+      "classification": "Confirmed",
+      "sources": "screenshots/fceux_frame_0720.png; screenshots/fceux_frame_0780.png; static PRG text scan"
+    },
+    {
+      "id": "G3",
+      "finding": "After the intro the game enters an interactive room scene containing a white/pink egg-shaped player sprite that matches the Dizzy character shown on the title screen.",
+      "evidence": "Screenshots at frames 900, 960, 1020 show the room with the character sprite on the floor; frames 1080-1200 show the same sprite after movement input. The background reconstruction for frame 960 contains the room without the character, confirming the character is drawn from the sprite layer.",
+      "classification": "Confirmed",
+      "sources": "screenshots/fceux_frame_0900.png; screenshots/fceux_frame_0960.png; screenshots/fceux_frame_1080.png; graphics/runtime_captured/background_reconstruction_frame_0960.png"
+    },
+    {
+      "id": "G4",
+      "finding": "Holding the Right controller button moves the player sprite to the right and scrolls the room view horizontally (player control and room scrolling are functional).",
+      "evidence": "Right was held on frames 1060-1140 via joypad.set. Frame 1080 differs from frame 960/1020: the sprite is at a new position; by frame 1140 the view shows another section of the room (ladder, second cabinet, door) and the sprite has advanced. Nametable bytes changed by 994 between state captures 960 and 1200; 37 zero-page RAM bytes and 37 shadow-OAM bytes changed between 960 and 1200.",
+      "classification": "Confirmed",
+      "sources": "screenshots/fceux_frame_0960.png; screenshots/fceux_frame_1080.png; screenshots/fceux_frame_1140.png; traces/ram_frame_0960.bin; traces/ram_frame_1200.bin; traces/nametable_frame_0960.bin; traces/nametable_frame_1200.bin"
+    },
+    {
+      "id": "G5",
+      "finding": "The gameplay HUD shows 'SCORE 0000' at bottom-left, 'LIVES' with two life icons at bottom-right, and a white key icon near the top-left of the play area.",
+      "evidence": "Visible in FCEUX screenshots 900, 960, 1020, 1080, 1140, 1200; confirmed by upscaled HUD crops of frame 1080. No numeric value next to the key icon was legible in the captured frames.",
+      "classification": "Confirmed",
+      "sources": "screenshots/fceux_frame_1080.png; screenshots/fceux_frame_1140.png"
+    },
+    {
+      "id": "G6",
+      "finding": "The interactive scene starts in a wooden hut interior containing a bed labelled 'DIZZY', shelves with bottles/jars, cupboards, a window, a ladder and a door; this is consistent with the player's home hut in the 'treehouse village'.",
+      "evidence": "Visual: bed headboard reads 'DIZZY' in screenshots 900-1020; room furniture visible across 900-1200 and in background reconstruction 960. Static text: PRG bank 1 contains 'c   HOMmE SWwEET HOMmE!', 'YOU ARE IN YOUR VERY OWwN TREEHOUSE HUT, ...' and other treehouse-village location descriptions. Exact location name is not displayed on screen during the captured frames.",
+      "classification": "Strongly inferred",
+      "sources": "screenshots/fceux_frame_0900.png; graphics/runtime_captured/background_reconstruction_frame_0960.png; disassembly/code_analysis.json (printable_strings, PRG bank 1 offsets 0x2005+)"
+    },
+    {
+      "id": "G7",
+      "finding": "PRG bank 1 contains plaintext item-description and location-description text tables.",
+      "evidence": "Raw string scan of PRG bank 1 (file offsets 0x004079-0x007000 region): item phrases such as 'A TASTY LOOKING' / 'COOKED CHICKEN', 'A LARGE GOLD COIN', 'A LONG LENGTH OF' / 'TOUGH ROPE', \"dORA'S DOOR KEY\", \"dIZZY'S DOOR KEY\", 'A PAIR OF FLIPPERS' / 'FOR SWwIMmMmING', 'AN AQUA LUNG FOR' / 'UNDER WwATER', 'A CROSSBOWw WwITH' / 'LOTS OF BOLTS', 'A ONE TON WwEIGHT', 'A MmAGICAL STAR', 'A COMmPLETE D.I.Y.' / 'ROPE BRIDGE KIT'; location/narration strings at bank-1 offset 0x2005+ such as 'c   HOMmE SWwEET HOMmE!', 'YOU ARE IN YOUR VERY OWwN TREEHOUSE HUT, ', 'cA PEACEFUL ATMmOSPHERE ENGULFS YOU IN dYLANS HUT.', \"cOH WwOE! YOU FEEL SO SAD STANDING IN dAISY'S EMmPTY HUT, \", 'cYOU ARE AT THE VERY TOP OF THE TREEHOUSE VILLAGE...', 'NEAR AN OLD WwOODEN BRIDGE OVER SILVER STREAMm, ...'. Mixed-case sequences ('d', 'Ww', 'Mm') indicate a custom font/tile encoding, also visible in the intro screen font.",
+      "classification": "Confirmed",
+      "sources": "disassembly/code_analysis.json (printable_strings); static PRG search"
+    },
+    {
+      "id": "G8",
+      "finding": "The game has an inventory/item system with item descriptions (food, coins, character door keys, elevator keys, tools, treasures) tied to named characters and locations.",
+      "evidence": "G7 item descriptions are contiguous at PRG bank 1 offsets ~0x0069-0x0653 and include keys for Dora, Dizzy, Denzil, Daisy, Dozy, Dylan, elevators for Dylan/DenZil/Grand Dizzy/ground, and puzzle items (flippers, dynamite, aqua lung, crossbow, mushroom, etc.). The HUD shows a key icon. An inventory screen itself was not opened or observed in the captured frames, so the runtime UI structure remains unverified.",
+      "classification": "Strongly inferred",
+      "sources": "disassembly/code_analysis.json (printable_strings); screenshots/fceux_frame_1080.png (key icon)"
+    },
+    {
+      "id": "G9",
+      "finding": "The game polls controller port 1 continuously and refreshes sprite OAM via DMA ($4014) during play.",
+      "evidence": "Runtime: 6,232 reads of $4016 and 1,041 writes to $4014 over 1,200 frames; input injection changed the on-screen player position (G4). Static: Python fixed-bank analysis found JOY1 ($4016) and OAMDMA ($4014) references; Ghidra MCP get_xrefs_to($4014) returned WRITE refs at FUN_d427@d497 and FUN_dd3e@dd45; get_xrefs_to($4016) returned strobe WRITEs in FUN_ff97 and a DATA ref in FUN_ffae.",
+      "classification": "Confirmed",
+      "sources": "traces/runtime_state.txt; screenshots; disassembly/hardware_register_references.md; ghidra/mcp/xrefs_to_0x4014.json; ghidra/mcp/xrefs_to_0x4016.json"
+    },
+    {
+      "id": "G10",
+      "finding": "The game switches PRG banks very frequently through mapper-register writes using a bus-conflict-safe table at $C00A-$C019 (value n written to address $C00A+n).",
+      "evidence": "Runtime: 11,581 writes to $C000-$FFFF in 1,200 frames; values observed 0x00-0x0D (plus 0x04/0xDF during the reset delay loop at $FFF0/$FFF1); each bank-select write address equals $C00A + value (e.g. $C016 <- 0x0C, $C012 <- 0x08, $C00A <- 0x00). Static: bytes 00 01 02 ... 0F at $C00A-$C019 (bank 15 offsets 0x000A-0x0019); reset code $EE6B STA $C00A, $EE70 STA $C015 (0x0B), $EE78 STA $C016 (0x0C). Bit 4 was 0 in every observed value, so no mirroring change was observed in this run.",
+      "classification": "Confirmed",
+      "sources": "traces/mapper_writes.log; traces/runtime_state.json; disassembly/fixed_bank_recursive.asm; ghidra/mcp/decompile_FUN_ee69.json"
+    },
+    {
+      "id": "G11",
+      "finding": "Execution traverses the switchable $8000-$BFFF window constantly: CPU traces hit code pages $81-$87 and $92-$97 there, interleaved with fixed-bank pages $C0, $C9, $D0-$DF and $EF-$FF.",
+      "evidence": "cpu_trace_frame_0621 (Start press): pages 92,93,C0,D4,D5,FA,FB; cpu_trace_frame_0901/1061 (gameplay idle / holding Right): pages 81-87, 93-97, C0, C9, D0, D1, D4-D6, DA, DD, DF, E0, EF, F2, F3, F5, FC, FF. Because FCEUX memory.registerexec matches CPU addresses, the physical bank behind each $8000-$BFFF PC is not resolved by this trace.",
+      "classification": "Confirmed",
+      "sources": "traces/cpu_trace_frame_0621.txt; traces/cpu_trace_frame_0901.txt; traces/cpu_trace_frame_1061.txt"
+    },
+    {
+      "id": "G12",
+      "finding": "Shadow OAM at $0200-$02FF holds 4-byte sprite records (Y, tile, attributes, X), and Ghidra's decompilation of FUN_c042 shows exactly this record format with constants that match the captured RAM.",
+      "evidence": "Captured RAM frame 960/1200: $0200: BF 00 00 00 FF 00 00 00 CC D7 20 14 CC D8 20 14 D4 D9 20 14 D4 DA 20 14 CC DB 20 60 ...; MCP decompile/disassemble of FUN_c042 writes Y=$CC/$D4, attribute=$20 and X values into $0200-$020F. The linkage from $0200 page to PPU OAM is the standard NES OAM DMA behaviour (runtime $4014 writes counted: 1,041).",
+      "classification": "Strongly inferred",
+      "sources": "traces/ram_frame_0960.bin; ghidra/mcp/decompile_FUN_c042.json; ghidra/mcp/disassemble_FUN_c042.json"
+    },
+    {
+      "id": "G13",
+      "finding": "Gameplay routines that are run each frame include fixed-bank functions FUN_d427 (entered from the NMI vector via JMP at $C007), FUN_d3bd, FUN_dd39, FUN_c1e3 and several switchable-bank routines; the initial boot path is FUN_ee20 -> FUN_ee69.",
+      "evidence": "Vectors: NMI=$C007 (JMP $D427), RESET=$EE20, IRQ=$FFF9 (RTI). MCP decompilation: FUN_ee20 contains the boot delay loop and calls FUN_ee69; FUN_ee69 writes $C00A/$C015/$C016 and calls 31 functions. Runtime traces show page $FA-$FB and fixed-bank pages active during title/menu frames. No semantic role is asserted for these auto-named routines beyond observed behaviour.",
+      "classification": "Strongly inferred",
+      "sources": "disassembly/code_analysis.json; ghidra/mcp/decompile_FUN_ee20.json; ghidra/mcp/decompile_FUN_ee69.json"
+    },
+    {
+      "id": "G14",
+      "finding": "Certain characters in the bank-1 text are encoded as mixed-case sequences ('d' for D-like glyphs, 'Ww'/'Mm' for W/M), pointing to a variable-width or multi-tile font mapping rather than plain ASCII rendering.",
+      "evidence": "Raw strings such as 'WwEIGHT', 'MmAGICAL', 'dIZZY' and the on-screen intro font letters (large decorative capitals) are consistent with this, but the exact glyph mapping table was not located.",
+      "classification": "Hypothesized",
+      "sources": "disassembly/code_analysis.json (printable_strings); screenshots/fceux_frame_0720.png"
+    },
+    {
+      "id": "G15",
+      "finding": "Exact gameplay rules (collision, item pickup, damage, scoring, room transitions) and their implementing routines/variables were not identified in this PoC.",
+      "evidence": "No gameplay interaction beyond Right movement and Start presses was executed; RAM/zero-page variables are referenced by code but their semantics are unverified.",
+      "classification": "Unknown",
+      "sources": "scope limitation"
+    }
+  ],
+  "unknowns": [
+    "Inventory screen layout/behaviour and how item descriptions are indexed and displayed (item description table exists in bank 1, but the inventory UI was not opened in the captured run).",
+    "Level/room data structures, metatile definitions, compression/decompression routines populating CHR-RAM and nametables.",
+    "Semantics of zero-page/RAM variables used for player position, velocity, animation, room state, score and lives.",
+    "Player movement/animation routines and jump/gravity mechanics (code executing in $8000-$BFFF could not be attributed to physical banks in traces).",
+    "Audio engine, music/SFX data formats and APU register usage (not analysed; APU writes were not counted).",
+    "How title/intro text is stored (not found as plain ASCII in PRG-ROM).",
+    "Meaning of the key icon in the HUD and whether it reflects an item/keys counter."
+  ]
+}

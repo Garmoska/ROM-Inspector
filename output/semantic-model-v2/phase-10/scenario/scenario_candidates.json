@@ -1,0 +1,95 @@
+{
+  "candidates": [
+    {
+      "decision": "SELECTED",
+      "id": "P10-CAND-A",
+      "name": "Room 0x0E exploration: T02 handler-3 jump object, T13 records 60/11 via B, handler-0 oscillating meter object, T02 handler-2 jump object, return transition record 8 to Room 0",
+      "reachability": "OBSERVED with natural controller input from boot (probe captures; official + repeat)",
+      "reason": "Exercises real Room 0x0E collision/slope movement, both T02 handler kinds (entries 59-62 overlap-toggle and 54-58 oscillating), two reachable T13 world objects, meter +20/display side effects, NMI deferred music, and the natural return transition with Room 0 re-entry and persistent-state verification.",
+      "scores": {
+        "architectural_value": 5,
+        "natural_reachability": 5,
+        "reproducibility": 5,
+        "resources": 5,
+        "risk": 3,
+        "static_evidence": 5,
+        "verification_feasibility": 4
+      }
+    },
+    {
+      "decision": "REJECTED_AS_PRIMARY",
+      "id": "P10-CAND-B",
+      "name": "Room 0x0E walking-only idle/collision probe (no object interaction)",
+      "reachability": "OBSERVED (probe_left4)",
+      "reason": "Exercises collision but no T02/T13 interaction; subsumed by candidate A.",
+      "scores": {
+        "architectural_value": 2,
+        "natural_reachability": 5,
+        "reproducibility": 5,
+        "resources": 5,
+        "risk": 1,
+        "static_evidence": 4,
+        "verification_feasibility": 5
+      }
+    },
+    {
+      "decision": "SUBSUMED",
+      "id": "P10-CAND-C",
+      "name": "Immediate return transition: press B at Room 0x0E spawn (record 8)",
+      "reachability": "OBSERVED (probe_return frame 1613)",
+      "reason": "Return transition and Room 0 load are included at the end of candidate A after the exploration segment.",
+      "scores": {
+        "architectural_value": 4,
+        "natural_reachability": 5,
+        "reproducibility": 5,
+        "resources": 5,
+        "risk": 2,
+        "static_evidence": 5,
+        "verification_feasibility": 5
+      }
+    },
+    {
+      "decision": "NOT_SELECTED",
+      "id": "P10-CAND-D",
+      "name": "Right-side Room 0x0E objects beyond the pit (handler-0 params 26-29, T13 records 7/26/52, handler 2/3 param 9)",
+      "reachability": "NOT_REACHED: floor gap cols 126-139 and slope/step geometry not naturally traversed in the explored input space",
+      "reason": "Objects are statically identified and reconstructed generically; their state is verified (unchanged/off-screen) but interaction is explicitly reported NOT_REACHABLE_IN_SELECTED_SCENARIO rather than fabricated.",
+      "scores": {
+        "architectural_value": 4,
+        "natural_reachability": 1,
+        "reproducibility": 1,
+        "resources": 5,
+        "risk": 5,
+        "static_evidence": 5,
+        "verification_feasibility": 2
+      }
+    },
+    {
+      "decision": "REJECTED",
+      "id": "P10-CAND-E",
+      "name": "State-injected Room 0x0E far-right exploration",
+      "reachability": "state injection only",
+      "reason": "A natural path was found; injection would lower evidence quality.",
+      "scores": {
+        "architectural_value": 2,
+        "natural_reachability": 0,
+        "reproducibility": 4,
+        "resources": 5,
+        "risk": 4,
+        "static_evidence": 5,
+        "verification_feasibility": 3
+      }
+    }
+  ],
+  "criteria": [
+    "static_evidence",
+    "natural_reachability",
+    "capture_reproducibility",
+    "new_architectural_value",
+    "resource_availability",
+    "differential_verification_feasibility",
+    "risk"
+  ],
+  "schema": "rom-inspector-phase10-scenario-candidates/1",
+  "selected": "P10-CAND-A"
+}

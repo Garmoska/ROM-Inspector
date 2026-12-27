@@ -1,0 +1,1084 @@
+{
+  "actions": {
+    "confirmed_unchanged": 20,
+    "corrected": 36
+  },
+  "audit_date": "2026-12-27",
+  "corrected_by_classification": {
+    "ACCEPTED_LIMITATION": 9,
+    "HYPOTHESIS": 1,
+    "INFERENCE": 1,
+    "NOT_IMPLEMENTED": 1,
+    "NOT_REACHED": 1,
+    "OUT_OF_SCOPE": 10,
+    "PRESENTATION_DIFFERENCE": 11,
+    "STATIC_ONLY": 15,
+    "UNKNOWN": 3,
+    "UNRESOLVED": 4
+  },
+  "duplicate_overlap_notes": [
+    "U05 and U18 have identical APU waveform limitation text; U25 states the not-implemented status. Kept as three IDs with cross-references (IDs must remain stable across IR/package).",
+    "U43 and U53 describe the same record-58 cymbals placement conflict; both now UNRESOLVED with U53 marked as duplicate summary of U43.",
+    "U14 and U24 overlap on C500 streaming pacing; U14 covers scroll.map_col, U24 covers script-index scan timing; both retained and cross-referenced.",
+    "U21 and U51 overlap on static-only item-use handlers; U21 covers dispatch, U51 covers the 29 non-captured descriptors.",
+    "U31 and U48 overlap on death/respawn; U31 covers the path components, U48 covers runtime capture status/reset profiles.",
+    "U32 and U38 overlap on T02 handler scope; U38 carries the full coverage matrix, U32 adds handler-6 presentation tiles and dispatch clarification.",
+    "U39 (B252/B129/B43F explicit handlers) overlaps U45/U47 on active-branch static-only status."
+  ],
+  "entries": [
+    {
+      "action": "corrected",
+      "classification_changed": true,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "player.mode ($AA) != 0 axis and mode-gated input are modelled in v0.13 via death_respawn_tick ($8130/$D0C8/$8162) and $85D2 gating. The immediate transition to mode=1 (meter=$5F, timer=$64, display stepping) and the resulting mode-1 behaviour are capture-verified on D1 frames 4398-4400 (anim_state=5: world_x 555, screen_y 108->109->110). Full death animation progression (anim states 6->7/8->9 driving mode 1..$7F), $8162 respawn and game-over detection are implemented from static decode but not exercised by D1-D3 (U31, U48); game-over title/menu/new-game transition is out of scope (U58).",
+      "corrected_impact": "Mode axis, input gating and immediate transition are implemented and capture-verified (D1 4398-4400); progression/respawn remain STATIC_ONLY pending a death capture; no unresolved_behavior early return on mode!=0 in v0.13.",
+      "finding": "Stale conflict with U31/U48: mode axis and immediate mode=1 transition are implemented and capture-verified; progression/respawn static-only; game-over/title out of scope. Reclassified OUT_OF_SCOPE -> STATIC_ONLY.",
+      "id": "U01",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "player.mode ($AA) != 0 axis modelled in v0.13 via death_respawn_tick ($8130/$D0C8/$8162) and mode-gated input ($85D2); $AA=1 freeze verified on D1 frames 4398-4400.",
+      "original_impact": "No unresolved_behavior early return on mode!=0 in v0.13.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "player.submode ($AE) == 2 auto-movement branch and its jump logic are not reconstructed; player_update emits unresolved_behavior (code 4) and forces tmp.a=0 when submode != 0. The unexercised $B9FA active path can set $AE=2 (U46); D1-D3 never enter it.",
+      "corrected_impact": "Submode stays 0 in D1-D3; non-zero emits unresolved_behavior.",
+      "finding": "Clarified that the unexercised $B9FA active path can set $AE=2; the $AE==2 auto-movement branch/jump logic remains unmodelled. Classification OUT_OF_SCOPE retained.",
+      "id": "U02",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "player.submode ($AE) == 2 branch and its jump logic are not reconstructed; slice never enters it.",
+      "original_impact": "Submode stays 0; non-zero emits unresolved_behavior.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "Phase 12 corrected $03C9 from the misidentified 'column-stream/auto-move block flag' to script.lift.overlap ($9DDC-$9FED vertical-lift $F81A overlap, which also gates the $874F ambient-decor RNG); the lift state machine including auto-move modes $02/$FE and the $03CB inverted-control branch (player.control_invert, horizontal_move $86BF-$86C8) are modelled in v0.13. The remaining unmodelled auto-movement branch is the player submode $AE==2 path (U02), which emits unresolved_behavior.",
+      "corrected_impact": "No unmodelled $03C9 or $03CB branch remains; the $AE==2 auto-movement branch is tracked in U02 and is never entered in D1-D3.",
+      "finding": "Phase 10 misidentified $03C9 as an 'auto-move block flag'; Phase 12 mapped it to script.lift.overlap and the lift state machine incl. auto-move modes is modelled. Residual $AE==2 auto-movement is U02. Classification OUT_OF_SCOPE retained.",
+      "id": "U03",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "$03C9 auto-movement branch is not modeled; $03CB inverted-control branch (player.control_invert) IS modeled since v0.13 via horizontal_move ($86BF-$86C8); both are zero in the earlier slices.",
+      "original_impact": "None for verified Phase 8-12 scenarios; Phase 13 models $03CB for T02 handler 9 overlaps and keeps $03C9 unmodeled.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "ACCEPTED_LIMITATION",
+      "corrected_description": "APU waveform/sample synthesis is not reconstructed (same limitation as U18/U25); v0.13 models the bank-8 APU driver, channel state and register-write/event streams deterministically. SFX 9/12/15/19 and Songs 8/11 are exact at the register/event level since v0.11; Phase 14 adds SFX 3/6/8/14/16/18 and song-request events with the classified timing residuals in verification/differential_d*.json.",
+      "corrected_impact": "Register-write streams, channel state, envelopes, arpeggio, vibrato, SFX override/restore and event timing are exact; audible waveform rendering is not claimed.",
+      "finding": "Duplicate wording with U18/U25 and outdated Phase 11 framing updated to include the v0.13 bank-8 APU driver model. ACCEPTED_LIMITATION retained.",
+      "id": "U05",
+      "original_classification": "ACCEPTED_LIMITATION",
+      "original_description": "APU waveform/sample synthesis is not reconstructed (SFX 9/12/15/19 and Songs 8/11 are exact at the register/event level in v0.11).",
+      "original_impact": "Register-write streams, channel state, envelopes, arpeggio, vibrato, SFX override/restore and event timing are exact; audible waveform rendering is not claimed.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "F2CD/$F328 HUD sprite and nametable side effects (OAM $0208-$0247, VRAM streams $D2F5/$D2FD) are not reconstructed. Background HUD score digits are updated from semantic score.",
+      "corrected_impact": "Gameplay state and HUD score digits match; some original HUD sprite/NT overlay effects are omitted.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U06",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "F2CD/$F328 HUD sprite and nametable side effects (OAM $0208-$0247, VRAM streams $D2F5/$D2FD) are not reconstructed. Background HUD score digits are updated from semantic score.",
+      "original_impact": "Gameplay state and HUD score digits match; some original HUD sprite/NT overlay effects are omitted.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "Per-frame raster palette writes in bank-8 playfield renderer (e.g., $811E/$DAB9 at checkpoint palettes) are not reproduced; renderer uses the static room/sprite palettes.",
+      "corrected_impact": "Colour-index palette resource matches frame-858 static palette; mid-frame raster colour changes are not reproduced.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U07",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "Per-frame raster palette writes in bank-8 playfield renderer (e.g., $811E/$DAB9 at checkpoint palettes) are not reproduced; renderer uses the static room/sprite palettes.",
+      "original_impact": "Colour-index palette resource matches frame-858 static palette; mid-frame raster colour changes are not reproduced.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "UNKNOWN",
+      "corrected_description": "An animated decorative OAM sprite at X=12,Y=109 with cycling tiles 0x4F-0x52 is unidentified and omitted.",
+      "corrected_impact": "Visual decoration only; not part of player/scripted-object/key-decor semantic OAM comparison.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U08",
+      "original_classification": "UNKNOWN",
+      "original_description": "An animated decorative OAM sprite at X=12,Y=109 with cycling tiles 0x4F-0x52 is unidentified and omitted.",
+      "original_impact": "Visual decoration only; not part of player/scripted-object/key-decor semantic OAM comparison.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "ACCEPTED_LIMITATION",
+      "corrected_description": "Original player metasprite renderer scratch $BA shift and OAM clipping/carry edge behaviour are not modeled; semantic anim_flip and relative part offsets are used.",
+      "corrected_impact": "Validated OAM blocks match at all scenario checkpoints where player is on-screen.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U09",
+      "original_classification": "ACCEPTED_LIMITATION",
+      "original_description": "Original player metasprite renderer scratch $BA shift and OAM clipping/carry edge behaviour are not modeled; semantic anim_flip and relative part offsets are used.",
+      "original_impact": "Validated OAM blocks match at all scenario checkpoints where player is on-screen.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "Scroll map-cursor $52/$53, VRAM queue pointer $03E7/$03E8 and nametable ring rendering state are not modeled; gameplay scroll state $4E/$4F/$11/$03BB/$03BC is modeled exactly.",
+      "corrected_impact": "Background is rendered directly from the static world tilemap + camera; semantic tile identity matches validated captures.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U10",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "Scroll map-cursor $52/$53, VRAM queue pointer $03E7/$03E8 and nametable ring rendering state are not modeled; gameplay scroll state $4E/$4F/$11/$03BB/$03BC is modeled exactly.",
+      "original_impact": "Background is rendered directly from the static world tilemap + camera; semantic tile identity matches validated captures.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "ACCEPTED_LIMITATION",
+      "corrected_description": "Room-0 script object handler 3 (world X $0164, Y $2E) is encoded for completeness but is unreachable by normal jump height in room 0.",
+      "corrected_impact": "Never triggers in verified scenario; retained for architectural completeness.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U11",
+      "original_classification": "ACCEPTED_LIMITATION",
+      "original_description": "Room-0 script object handler 3 (world X $0164, Y $2E) is encoded for completeness but is unreachable by normal jump height in room 0.",
+      "original_impact": "Never triggers in verified scenario; retained for architectural completeness.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "Phase 8 correction: $0582 was labeled 'lives'; new natural evidence shows $0582 is high byte of B8C5 ambient decorative-animation/timer state and changes 2->3 at frame 1252 while HUD life icons remain two static $D3 tiles. HUD icons are modeled as constant 2 (hud.life_icons); $0581-$0589 ambient state is presentation-only and not state-mapped.",
+      "corrected_impact": "HUD rendering matches; $0582 is excluded from mapped gameplay-state comparison. Phase 8 v0.8.0 artifact is preserved unchanged.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U12",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "Phase 8 correction: $0582 was labeled 'lives'; new natural evidence shows $0582 is high byte of B8C5 ambient decorative-animation/timer state and changes 2->3 at frame 1252 while HUD life icons remain two static $D3 tiles. HUD icons are modeled as constant 2 (hud.life_icons); $0581-$0589 ambient state is presentation-only and not state-mapped.",
+      "original_impact": "HUD rendering matches; $0582 is excluded from mapped gameplay-state comparison. Phase 8 v0.8.0 artifact is preserved unchanged.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "Room 0x0E CHR-RAM/nametable streaming across the 14-tick blocking load (frames 1572-1589) is applied atomically by the runtime at scene switch; CHR and background are verified at stable frames 1590, 1600 and 1700.",
+      "corrected_impact": "Intermediate load-graphics frames are not compared; final static assets match exactly.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U13",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "Room 0x0E CHR-RAM/nametable streaming across the 14-tick blocking load (frames 1572-1589) is applied atomically by the runtime at scene switch; CHR and background are verified at stable frames 1590, 1600 and 1700.",
+      "original_impact": "Intermediate load-graphics frames are not compared; final static assets match exactly.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "ACCEPTED_LIMITATION",
+      "corrected_description": "Original C500 column streaming progresses scroll map_col unevenly across the first ticks of each blocking load (e.g., frames 1572-1574: 20, 22, 25, 26) with CPU/PPU cycle-dependent pacing; the IR computes the exact initial/final scroll state (frame 1572 header fields, frame 1575 final state) but holds the pre-stream initial map_col during loading.",
+      "corrected_impact": "Only transient scroll.map_col during the first 2-3 ticks of each blocking load / exit-resume differs (23 frames in D1/D2, 29 in D3; classified TIMING_DIFFERENCE); all gameplay state and final scroll/camera state match every tick.",
+      "finding": "Residual scroll.map_col counts corrected to actual Phase 14 differential evidence (23 frames D1/D2, 29 D3; 2-3 ticks per load). ACCEPTED_LIMITATION retained.",
+      "id": "U14",
+      "original_classification": "ACCEPTED_LIMITATION",
+      "original_description": "Original C500 column streaming progresses scroll map_col unevenly across frames 1572-1574 (20, 22, 25, 26) with CPU/PPU cycle-dependent pacing; the IR computes the exact initial/final scroll state (frame 1572 header fields, frame 1575 final state) but holds the pre-stream initial map_col during loading.",
+      "original_impact": "Only transient scroll.map_col during 3 loading ticks differs (classified TIMING_DIFFERENCE); all gameplay state and final scroll/camera state match every tick.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "The two deferred $9754 records registered by key/door use (tail bytes 0D 04 2C 34) drive presentation-side door-opening animation/graphics; they are recorded as event metadata only.",
+      "corrected_impact": "Flag, score, SFX, inventory timers and all gameplay state match; door-opening visuals are not rendered.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U15",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "The two deferred $9754 records registered by key/door use (tail bytes 0D 04 2C 34) drive presentation-side door-opening animation/graphics; they are recorded as event metadata only.",
+      "original_impact": "Flag, score, SFX, inventory timers and all gameplay state match; door-opening visuals are not rendered.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "ACCEPTED_LIMITATION",
+      "corrected_description": "APU waveform/sample synthesis is not reconstructed (same limitation as U05/U25); v0.13 models the bank-8 APU driver, channel state and register-write/event streams deterministically. SFX 9/12/15/19 and Songs 8/11 are exact at the register/event level since v0.11; Phase 14 adds SFX 3/6/8/14/16/18 and song-request events with the classified timing residuals in verification/differential_d*.json.",
+      "corrected_impact": "Register-write streams, channel state, envelopes, arpeggio, vibrato, SFX override/restore and event timing are exact; audible waveform rendering is not claimed.",
+      "finding": "Duplicate wording with U05/U25 and outdated Phase 11 framing updated. ACCEPTED_LIMITATION retained.",
+      "id": "U18",
+      "original_classification": "ACCEPTED_LIMITATION",
+      "original_description": "APU waveform/sample synthesis is not reconstructed (SFX 9/12/15/19 and Songs 8/11 are exact at the register/event level in v0.11).",
+      "original_impact": "Register-write streams, channel state, envelopes, arpeggio, vibrato, SFX override/restore and event timing are exact; audible waveform rendering is not claimed.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "B8C5 ambient effect sprite drawing ($BA4B-$BAC9) and T13/decorative OAM groups are presentation-only and excluded from semantic OAM.",
+      "corrected_impact": "Ambient state variables $0581-$058A are fully modeled and verified; drawn ambient sprites are not compared.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U20",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "B8C5 ambient effect sprite drawing ($BA4B-$BAC9) and T13/decorative OAM groups are presentation-only and excluded from semantic OAM.",
+      "original_impact": "Ambient state variables $0581-$058A are fully modeled and verified; drawn ambient sprites are not compared.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": true,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "T13 item-use dispatch IS implemented in v0.13: bank0 $8BC0 generic dispatch reads T13 record byte 6 ($F599 stride 10) and indexes the 32-entry jump table $8C3D-$8C7C; resources.item_use_handler_table maps all 64 records to handler indices 0-31 and resources.item_use_handlers holds 32 descriptors (30 decoded, 2 stub: 0 noop, 4 dispatch-guard no-op); indices 32-39 are out-of-table and unused. Runtime dispatch is exercised in D1/D2/D3 for handler 1 (record 9 door key, D1/D2/D3 tick 576), handler 4 (record 7 rope no-op, D3 tick 4045) and handler 31 (record 2 wrench, D3 tick 5264); the remaining 29 descriptors are static-only (U51) and no capture dispatches handler 0.",
+      "corrected_impact": "Dispatch, common effects (SFX 12, timers/F2, display slot, record->handler selection) and handlers 1/4/31 are capture-consistent with zero mandatory mismatches; other handlers remain STATIC_ONLY; 8 out-of-table indices (32-39) are not dispatch targets.",
+      "finding": "Stale: the 32-entry $8C3D jump table, record->handler map and 32 descriptors ARE implemented and dispatched in D1/D2/D3 (handlers 1/4/31). Remaining limitation is the 29 static-only descriptors (U51). Reclassified OUT_OF_SCOPE -> STATIC_ONLY.",
+      "id": "U21",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "T13 item-use jump table at bank0 $8C3D ($8BC0/$8C80 path when a pickup lands while queue slots 1-3 are all nonzero) is not modeled; not reached in the verified scenario.",
+      "original_impact": "Queue state verified exact; no $8BC0 event occurs in Room 0x0E during the scenario.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "ACCEPTED_LIMITATION",
+      "corrected_description": "T02 handler-3 toggle table: Phase 10/14 extract only params 0..11 (36 bytes, bank1 $8C18-$8C3B) of the bank-1 handler-3 table; params 12..38 used by other rooms (T02 script-table entries for rooms 0x01, 0x03, 0x04, 0x05, 0x07, 0x12, 0x13, 0x17, 0x19, 0x1A, 0x1B, 0x1C, 0x1E, 0x21, 0x22, 0x23, 0x29, 0x2B, 0x2C, 0x30) are not extracted or validated. ROM inspection shows the same bank-1 table continues at $8C3C-$8C8C with 27 further 3-byte [x_lo,x_hi,y] records (handler-3 params 12..38; 39 records total), immediately followed by the handler-5 table at $8C8D. The earlier statement that params >= 12 read into the bank-0 $8C3D T13 item-use jump table is a bank/address conflation and is incorrect. Modelled rooms use handler-3 params 0, 6, 7, 8, 9, 10, 11 only.",
+      "corrected_impact": "None for modelled rooms (all handler-3 params <= 11); non-target-room handler-3 setup for params 12..38 is not extracted. The T13 $8C3D dispatch is a separate bank-0 structure (U21); the v0.13 table asset note still repeats the old bank-conflation explanation (IR/package assets unchanged in Phase 14.1).",
+      "finding": "Bank conflation corrected: the bank-1 handler-3 table continues at $8C3C-$8C8C (27 further records, params 12-38, 39 total) before the handler-5 table at $8C8D; it does NOT read into the bank-0 $8C3D T13 jump table. Extraction limitation for non-target rooms retained. ACCEPTED_LIMITATION retained.",
+      "id": "U22",
+      "original_classification": "ACCEPTED_LIMITATION",
+      "original_description": "T02 handler-3 table extent is validated only for params 0..11 ($8C18-$8C3B); params >= 12 used by other rooms read into the $8C3D jump table and are not extracted.",
+      "original_impact": "None for Room 0 (param 11) and Room 0x0E (params 8, 9).",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "CHR-RAM T13 object tile slots ($E7-$FA) persist in original hardware across room changes; the runtime uses static per-scene CHR images (chr.room0 / chr.room0e).",
+      "corrected_impact": "After return to Room 0 the 64 bytes at tiles $E7-$EA reflect Room 0x0E record-7 tiles instead of the Room 0 key tiles; background and all other CHR bytes match.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U23",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "CHR-RAM T13 object tile slots ($E7-$FA) persist in original hardware across room changes; the runtime uses static per-scene CHR images (chr.room0 / chr.room0e).",
+      "original_impact": "After return to Room 0 the 64 bytes at tiles $E7-$EA reflect Room 0x0E record-7 tiles instead of the Room 0 key tiles; background and all other CHR bytes match.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "ACCEPTED_LIMITATION",
+      "corrected_description": "Original C500 32-column nametable streaming pace during the two blocking loads (frames 1572-1574 and 1614-1616) is CPU/PPU-cycle-dependent; IR holds the pre-stream map_col until the step-4 finalization, and the F883 script-index scan of the return transition is committed at load step 1 rather than mid-frame.",
+      "corrected_impact": "Transient scroll.map_col (3 ticks per load) and scroll/script index (1 tick) differences only; all final and subsequent values exact.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U24",
+      "original_classification": "ACCEPTED_LIMITATION",
+      "original_description": "Original C500 32-column nametable streaming pace during the two blocking loads (frames 1572-1574 and 1614-1616) is CPU/PPU-cycle-dependent; IR holds the pre-stream map_col until the step-4 finalization, and the F883 script-index scan of the return transition is committed at load step 1 rather than mid-frame.",
+      "original_impact": "Transient scroll.map_col (3 ticks per load) and scroll/script index (1 tick) differences only; all final and subsequent values exact.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "NOT_IMPLEMENTED",
+      "corrected_description": "APU waveform/sample synthesis (oscillator/noise/LFSR/envelope clocking at audio rate) is not implemented; v0.11 stops at verified APU register writes and driver/channel state.",
+      "corrected_impact": "No sample-exact audio output is claimed; deterministic APU register event streams are produced by the independent runtime.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U25",
+      "original_classification": "NOT_IMPLEMENTED",
+      "original_description": "APU waveform/sample synthesis (oscillator/noise/LFSR/envelope clocking at audio rate) is not implemented; v0.11 stops at verified APU register writes and driver/channel state.",
+      "original_impact": "No sample-exact audio output is claimed; deterministic APU register event streams are produced by the independent runtime.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "Room 0x0D A5E1 scripted transitions 6 (->Room 2 at x1904,y136, flag 6) and 14 (->Room 3 at x1136,y152, flag $FF) are outside the explored natural path and not modelled; Room 0x0D top exit ($C75D -> Room 12) likewise.",
+      "corrected_impact": "World graph lists them as unresolved/unobserved static edges; not triggered in verified scenarios.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U28",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "Room 0x0D A5E1 scripted transitions 6 (->Room 2 at x1904,y136, flag 6) and 14 (->Room 3 at x1136,y152, flag $FF) are outside the explored natural path and not modelled; Room 0x0D top exit ($C75D -> Room 12) likewise.",
+      "original_impact": "World graph lists them as unresolved/unobserved static edges; not triggered in verified scenarios.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "NOT_REACHED",
+      "corrected_description": "Room 0x0E T13 records 26 (x2372,y104) and 52 (x2380,y240) and Room 0x0D T13 records 18/51 remain unobserved beyond gaps in the explored natural input budget; Room 0x0E T02 handler-0 param 28 (x2018) is active (oscillating; mapped state $04EB/$04EC matches capture) but no player interaction/trigger was observed.",
+      "corrected_impact": "Generic T02/T13 implementation covers their static structure; pickup/interaction remains NOT_REACHED, not claimed.",
+      "finding": "Ambiguous 'state verified unchanged/active' clarified: T02 h0 param 28 is active with mapped state matching capture, but no interaction was observed. NOT_REACHED retained.",
+      "id": "U29",
+      "original_classification": "NOT_REACHED",
+      "original_description": "Room 0x0E T13 records 26 (x2372,y104) and 52 (x2380,y240), T02 handler-0 param 28 (x2018) and Room 0x0D T13 records 18/51 are beyond gaps in the explored natural input budget; state verified unchanged/active but interaction not observed.",
+      "original_impact": "Generic T02/T13 implementation covers their static structure; reachability remains NOT_REACHED, not claimed.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "UNKNOWN",
+      "corrected_description": "Room 0x0E script $AE0B prize/score branch ($C3/$C4 == $A7/$AD -> $0748 timer, score +1 at digit 2, sprite 0x75) was not reached; only the dx<3 $F328(+$60) hazard branch is observed/modelled.",
+      "corrected_impact": "Hazard branch verified including immediate mode=1/meter=95 effect; subsequent player mode-1 death/respawn path remains outside the model.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U30",
+      "original_classification": "UNKNOWN",
+      "original_description": "Room 0x0E script $AE0B prize/score branch ($C3/$C4 == $A7/$AD -> $0748 timer, score +1 at digit 2, sprite 0x75) was not reached; only the dx<3 $F328(+$60) hazard branch is observed/modelled.",
+      "original_impact": "Hazard branch verified including immediate mode=1/meter=95 effect; subsequent player mode-1 death/respawn path remains outside the model.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": true,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "Player death/respawn path, separated by component: (1) mode axis and input gating are modelled via death_respawn_tick ($8130) and $85D2 gating; (2) the immediate transition into mode=1 (meter=$5F, timer=$64, display stepping) is modelled via meter_add/$F328 and capture-verified on D1 frames 4398-4400; (3) full death animation progression (mode 1..$7F incrementing while anim_state is 7 or 9; animation states 6->7 / 8->9 from the animation scripts) is implemented from static decode but not capture-exercised; (4) $8162 respawn (checkpoint restore, DEC $94, $80F8 reset_vars, room_entry_init, song request, same-room reload) is implemented from static decode but not capture-exercised; when $94 underflows to $FF the runtime emits game.over only and does not wire game-over -> title/menu -> new-game reset (U58); (5) reset-profile semantics are encoded separately (U42, QG-18); (6) D1-D3 capture coverage is limited to the three mode=1 frames 4398-4400 and room_change in D3.",
+      "corrected_impact": "Progression/respawn/game-over path remains STATIC_ONLY pending a death capture; the mode=1 transition is capture-verified; game-over/title/menu rendering is out of scope (U58).",
+      "finding": "Stale: death/respawn progression, $8162 respawn and game-over detection are implemented from static decode (not only an immediate transition); only the mode=1 transition is capture-verified; game-over/title/new-game not wired (U58). Reclassified NOT_IMPLEMENTED -> STATIC_ONLY.",
+      "id": "U31",
+      "original_classification": "NOT_IMPLEMENTED",
+      "original_description": "Original player mode!=0 (death/respawn) path triggered by $AE0B or meter overflow is not reconstructed beyond the immediate state transition (mode=1, meter=$5F, timer=100, display stepping).",
+      "original_impact": "Diagnostic scenario stops/comparison limited at trigger tick; main natural scenario avoids $AE0B trigger.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "T02 handlers 1, 4, 7, 11 and 13 in non-target rooms remain unmodelled/out of scope; Room 0x0D handler-6 drawing tiles are presentation-only (movement/meter/cursor accounting modelled, tiles not rendered). Phase 14 models T02 handlers 0, 2, 3, 5, 6, 8, 9, 10 and 12 in the modelled rooms (including h5/h9/h10/h12 in rooms 0x11/0x2D/0x2E/0x2F); the T13 item-use jump table $8C3D/$8BC0 IS modelled (U21), not unmodelled.",
+      "corrected_impact": "None for modelled rooms/entries; handler-6 movement/meter semantics and cursor accounted; T13 dispatch covered by U21.",
+      "finding": "Stale: T13 dispatch IS modelled (U21) and T02 h5/h9/h10/h12 ARE modelled in mine rooms; only T02 handlers 1/4/7/11/13 remain out of scope; handler-6 drawing tiles remain presentation-only. OUT_OF_SCOPE retained.",
+      "id": "U32",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "T02 handler 1,4,5,7-12 and T13 item-use jump table $8C3D/$8BC0 remain unmodelled; Room 0x0D handler-6 drawing tiles are presentation-only and not rendered.",
+      "original_impact": "None for modelled rooms/entries; handler-6 movement/meter semantics verified.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "Room 0x0F bottom exit records: $C76C threshold 500 -> room 0x13 (decimal 19), $C76F threshold 65535 -> room 0x11 (decimal 17). Room 0x11 IS reconstructed as scene room_11 (room_id 17) and the $C76F exit was naturally exercised in D1 at frame 4126 (0x0F->0x11, 13-tick load, zero mandatory mismatches); room 0x13 (decimal 19) is NOT reconstructed and the $C76C exit remains unmodeled (runtime raises if triggered; Phase 12 naturally observed commit frame 2421 in probe_room15_left_exit). Natural reachability of both targets was observed in Phase 12 and recorded in phase-12/evidence/world_graph.json; the v0.13 IR exit record and package world/exits.json still carry the Phase 12 annotations modeled=false/target_scene=null and 'target Room 0x11 not reconstructed' (unchanged in Phase 14.1).",
+      "corrected_impact": "Room 0x13 target remains OUT_OF_SCOPE; the room 0x11 exit is functionally exercised in D1 via runtime target-room resolution by room_id even though the exit-record annotation remains stale; no capture claim is made for the Room 0x13 target beyond the Phase 12 probe observation.",
+      "finding": "Stale: room 0x11 (decimal 17) IS reconstructed (scene room_11) and the $C76F exit is exercised in D1 frame 4126; room 0x13 (decimal 19) is not reconstructed. Thresholds preserved; stale IR/package exit-record annotations documented. OUT_OF_SCOPE retained.",
+      "id": "U33",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "Room 0x0F bottom exit records: $C76C threshold 500 -> Room 0x13 (target room 19), $C76F threshold 65535 -> Room 0x11 (target room 17). Target scenes are not reconstructed; natural reachability investigated in Phase 12 and recorded in world_graph.json.",
+      "original_impact": "Exit records declared unmodeled; runtime raises if a bottom exit is triggered in a modeled scenario.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "UNKNOWN",
+      "corrected_description": "Room 0x0F special secret: the $99FD trigger branch (gate world_x_hi < 3, $0724==0, anim_state $10, queue.b3 != $24, buggy F84C box (464, queue.b3) half (20,10) -> request anim state $11 and increment anim_index) is modelled; the $910E pickup/prize state machine (sets $0724, queues item, awards score) is not implemented, and a natural pickup has not been observed.",
+      "corrected_impact": "Secret pickup effects beyond the modelled trigger path are not claimed.",
+      "finding": "Clarified that the $99FD trigger branch is modelled while the $910E pickup/prize state machine is not implemented and unobserved. UNKNOWN retained.",
+      "id": "U34",
+      "original_classification": "UNKNOWN",
+      "original_description": "Room 0x0F special secret routine $910E (sets $0724, queues item, score) and the $99FD trigger branch (which contains an original `LDX #$B0` overwritten by `LDX #$14` leaving A=queue.b3) are modeled to the extent supported by static and dynamic evidence; natural pickup has not been observed.",
+      "original_impact": "Secret pickup effects beyond the modeled trigger path are not claimed.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "Bank-14 $BEE1 ambient snow OAM sprites (random via $FC9E into remaining OAM slots) are not represented in semantic OAM; their RNG consumption, $B4/$B5 state effects and gate are modeled.",
+      "corrected_impact": "OAM comparisons in Room 0x0F with camera high byte >= 8 classify snow sprites as ambient presentation (not compared as gameplay sprites).",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U35",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "Bank-14 $BEE1 ambient snow OAM sprites (random via $FC9E into remaining OAM slots) are not represented in semantic OAM; their RNG consumption, $B4/$B5 state effects and gate are modeled.",
+      "original_impact": "OAM comparisons in Room 0x0F with camera high byte >= 8 classify snow sprites as ambient presentation (not compared as gameplay sprites).",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "HYPOTHESIS",
+      "corrected_description": "Exit-resume NMI suppression is modeled by the inferred record field resume_nmi_skip_world_x_lt (Room 0x0D bottom exit: 1024 from Phase 11; Room 0x0F top exit: 2048 inferred in Phase 12 from Scenario B commit world_x 1253 skipped vs Scenario A commit world_x 2147 not skipped; exact mechanism/cycle alignment not established and no cycle-exact PPU alignment model is implemented).",
+      "corrected_impact": "Exit-resume tick NMI work is either run or skipped according to the observed threshold; classified as timing approximation.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U36",
+      "original_classification": "HYPOTHESIS",
+      "original_description": "Exit-resume NMI suppression is modeled by the inferred record field resume_nmi_skip_world_x_lt (Room 0x0D bottom exit: 1024 from Phase 11; Room 0x0F top exit: 2048 inferred in Phase 12 from Scenario B commit world_x 1253 skipped vs Scenario A commit world_x 2147 not skipped; exact mechanism/cycle alignment not established and no cycle-exact PPU alignment model is implemented).",
+      "original_impact": "Exit-resume tick NMI work is either run or skipped according to the observed threshold; classified as timing approximation.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "CHR-RAM carrying after Room 0x0F -> Room 0x0E leaves room-0x0E bytes not overwritten by the 0x0F visit; a static per-scene tileset cannot represent both pre- and post-Room-0x0F states.",
+      "corrected_impact": "Render checkpoints after returning from Room 0x0F are either excluded or classified as temporal CHR carry differences.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U37",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "CHR-RAM carrying after Room 0x0F -> Room 0x0E leaves room-0x0E bytes not overwritten by the 0x0F visit; a static per-scene tileset cannot represent both pre- and post-Room-0x0F states.",
+      "original_impact": "Render checkpoints after returning from Room 0x0F are either excluded or classified as temporal CHR carry differences.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "T02 handlers 1, 4, 7, 11 and 13 (and h4 init $942F) in non-target rooms remain out of scope/unmodelled. Reconstructed T02 handlers in the 8 modelled rooms: h0, h2, h3, h5, h6, h8, h9, h10, h12 (h5/h9/h10/h12 in rooms 0x11/0x2D/0x2E/0x2F; h6 in 0x0D/0x11; h0/h2/h3/h8 across target rooms). Runtime capture exercise in D1-D3: h0/h2/h3/h6/h8/h9/h5/h10 are processed in visited rooms with mapped state or trigger effects matching capture; h12 is evaluated in rooms 0x2D/0x2E during D3 with no pickup overlap triggered; h1/h4/h7/h11/h13 are unmodelled.",
+      "corrected_impact": "None for modelled rooms; remaining out-of-scope handlers are confined to non-target rooms. See the Phase 14.1 T02 handler coverage matrix in output/semantic-model-v2/phase-14-1/PHASE14_1_AUDIT_REPORT.md.",
+      "finding": "Stale: corrected T02 handler coverage (reconstructed 0/2/3/5/6/8/9/10/12; out of scope 1/4/7/11/13) and added exact coverage matrix. OUT_OF_SCOPE retained.",
+      "id": "U38",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "T02 handlers 1, 4, 5, 7, 9-12 and additional rooms remain out of scope; only handlers 0, 2, 3, 6, 8 used by modeled rooms are reconstructed.",
+      "original_impact": "None for modeled rooms.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "ACCEPTED_LIMITATION",
+      "corrected_description": "Room 0x11 $B252, room 0x2F $B129 and room 0x2E $B43F are reconstructed as explicit handlers with shared scratch $0517-$052E (superseded Phase 13 unmodeled_script_handler).",
+      "corrected_impact": "B252 capture-validated on D1; B129/B43F active paths STATIC_ONLY.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U39",
+      "original_classification": "ACCEPTED_LIMITATION",
+      "original_description": "Room 0x11 $B252, room 0x2F $B129 and room 0x2E $B43F are reconstructed as explicit handlers with shared scratch $0517-$052E (superseded Phase 13 unmodeled_script_handler).",
+      "original_impact": "B252 capture-validated on D1; B129/B43F active paths STATIC_ONLY.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "confirmed_unchanged",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "Special stub 0x7D (mine cart ride) target of room 0x2E top exit record $C859 threshold 200 is not reconstructed; in-room cart trigger ($99A2) state $1D is modeled.",
+      "corrected_impact": "Mine-cart minigame is reached by natural play only via the 0x2E top exit; not differentially verified.",
+      "finding": "Confirmed accurate against IR/runtime/evidence; no change.",
+      "id": "U40",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "Special stub 0x7D (mine cart ride) target of room 0x2E top exit record $C859 threshold 200 is not reconstructed; in-room cart trigger ($99A2) state $1D is modeled.",
+      "original_impact": "Mine-cart minigame is reached by natural play only via the 0x2E top exit; not differentially verified.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "PRESENTATION_DIFFERENCE",
+      "corrected_description": "OAM cursor accounting is implemented for $B43F/$D63F/$B252/$B129/$B9FA/$BAFC/$95DA/$99A2/$9D1B/$FC11 and the thrown-item display slot; residual oam.cursor differences are confined to three classified presentation/timing sources: blocking-load/exit-resume frames, frames inside the capture's $0590 cooldown window (unmodeled $CFC6 write; D3 6660-6811 and 6908-7074), and D1/D3 frame 3775 (one room 0x0F draw edge). No gameplay/RNG field mismatches.",
+      "corrected_impact": "Cursor-coupled RNG ($BEFC) reconciled on D1 frames 3998-4000/4362-4364; OAM cursor residuals are presentation-only (QG-14 PARTIAL).",
+      "finding": "Incomplete: cursor residuals also include $0590 cooldown-window frames and D1/D3 frame 3775, not only blocking-load frames; fixed QM-14 typo. PRESENTATION_DIFFERENCE retained.",
+      "id": "U41",
+      "original_classification": "PRESENTATION_DIFFERENCE",
+      "original_description": "OAM cursor accounting implemented for $B43F/$D63F/$B252/$B129/$B9FA/$BAFC/$95DA/$99A2/$9D1B/$FC11 and thrown-item display slot; residual cursor differences only during blocking-load frames (TIMING_DIFFERENCE).",
+      "original_impact": "Cursor-coupled RNG ($BEFC) reconciled on D1 frames 3998-4000/4362-4364.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": true,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "Death/reset persistence of elevator flags $0738-$073B is statically resolved: P1 cold reset and P2 soft reset clear the flags; P3 death/respawn, P4 game over -> title/new game and P5 room change preserve them. Runtime validation is separate: P5 room_change is runtime-verified in D3 (frames 5724/7015/7299); P1/P2/P3/P4 are runtime_verified=false because no capture exercises reset/death/game-over. Static semantic certainty does not imply runtime verification (QG-18 PARTIAL).",
+      "corrected_impact": "reset_profiles encode the full P1-P5 clear/preserve matrix; missing runtime profile coverage is tracked by U31/U48 and QG-18.",
+      "finding": "Static persistence is fully resolved; runtime verification is separate (only P5 room_change verified in D3; P1-P4 runtime_verified=false). Reclassified UNKNOWN -> STATIC_ONLY.",
+      "id": "U42",
+      "original_classification": "UNKNOWN",
+      "original_description": "Death/reset persistence of $0738-$073B statically resolved (P1/P2 clear, P3/P4/P5 preserve); runtime_verified=false for P3/P4.",
+      "original_impact": "reset_profiles encode the matrix; no capture exercises death.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": true,
+      "corrected_classification": "UNRESOLVED",
+      "corrected_description": "Cymbals conflict: T13 record 58 is placed in room 0x2D by ROM; handler 24's room branch requires room 0x06; the guide claims the under-bridge area. The ROM placement and handler guard facts are statically decoded but the conflict is not resolved (duplicate summary in U53).",
+      "corrected_impact": "Record 58 preserved as static world object in room 0x2D; handler 24 is a statically decoded descriptive cymbals_handler descriptor with no room item-use rule and no capture dispatch.",
+      "finding": "Duplicate conflict with U53; ROM placement/handler guard facts confirmed; status reconciled to UNRESOLVED. Handler 24 descriptor/implementation wording updated.",
+      "id": "U43",
+      "original_classification": "UNKNOWN",
+      "original_description": "Cymbals conflict: T13 record 58 placed in room 0x2D by ROM; handler 24 room branch requires room 0x06; guide claims under-bridge area. Not resolved by Phase 13.",
+      "original_impact": "Record 58 preserved as static world object in room_2d; handler 24 not modeled as item-use rule.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "ACCEPTED_LIMITATION",
+      "corrected_description": "Room 0x2D/0x2E/0x2F exits and lifts beyond the naturally captured route are statically modeled but only partially runtime-observed.",
+      "corrected_impact": "See game_package/world/exits.json and output/semantic-model-v2/phase-12/evidence/world_graph.json for the observed subset.",
+      "finding": "Replaced non-existent PHASE13_OPEN_QUESTIONS.md reference with game_package/world/exits.json and phase-12 world_graph.json. ACCEPTED_LIMITATION retained.",
+      "id": "U44",
+      "original_classification": "ACCEPTED_LIMITATION",
+      "original_description": "Room 0x2D/0x2E/0x2F exits and lifts beyond the naturally captured route are statically modeled but only partially runtime-observed.",
+      "original_impact": "See PHASE13_OPEN_QUESTIONS.md for the observed subset.",
+      "runtime_verified_field": null
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "$B43F active branches in room 0x2E ($9D>=5): stages/RNG/cursor/egg/hit path modelled from the Stage A ledger; active branches not exercised by D1-D3.",
+      "corrected_impact": "Model complete from ledger; tables/config covered only by descriptor/table tests in Phase 14; D4 natural capture required for runtime claim (design \u00a716 U1).",
+      "finding": "Qualified ambiguous design U1 reference; noted Phase 14 tests cover tables/config only. STATIC_ONLY retained.",
+      "id": "U45",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "$B43F active branches in room 0x2E ($9D>=5): stages/RNG/cursor/egg/hit path modelled from the Stage A ledger; active branches not exercised by D1-D3.",
+      "original_impact": "Model complete from ledger; D4 natural capture required for runtime claim (design U1).",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "$B9FA active particle path (room 0x11/0x2D) gate early-returns in all captures; spawn/collision/scroll-adjust path modelled statically.",
+      "corrected_impact": "No gameplay divergence in D1-D3; gate early-returns in all captures (design \u00a716 U3/U4).",
+      "finding": "Qualified ambiguous design U3/U4 references. STATIC_ONLY retained.",
+      "id": "U46",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "$B9FA active particle path (room 0x11/0x2D) gate early-returns in all captures; spawn/collision/scroll-adjust path modelled statically.",
+      "original_impact": "No gameplay divergence in D1-D3 (U3/U4).",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "$B129 room 0x2F bonus group modelled; room 0x2F not visited by natural captures.",
+      "corrected_impact": "Static/config representation only; room 0x2F is not visited by D1-D3 and no synthetic test exercises the active path (design \u00a716 U4).",
+      "finding": "Unsupported 'synthetic tests only' claim removed: no synthetic or capture test exercises B129 active path; room 0x2F unvisited. STATIC_ONLY retained.",
+      "id": "U47",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "$B129 room 0x2F bonus group modelled; room 0x2F not visited by natural captures.",
+      "original_impact": "Synthetic tests only (U4).",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "Death/respawn progression ($8130/$8162/$80F8) is implemented in death_respawn_tick and reset_profiles encode P1-P5, but the death path is not capture-exercised: no capture exercises death animation progression, respawn or game over; the runtime emits game.over on life underflow without wiring the game-over -> title/menu -> new-game reset (U58). runtime_verified=false for death/game-over; only the mode=1 transition (D1 4398-4400) and room_change (D3) are capture-verified.",
+      "corrected_impact": "D1 4398-4400 exercises the mode=1 transition/freeze only; reset profiles U42; death/game-over capture pending (design \u00a716 U5/U11).",
+      "finding": "Overstatement corrected: reset_profiles exist but game-over -> title/new-game reset is not wired; death path is static-only. STATIC_ONLY retained.",
+      "id": "U48",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "Death/respawn ($8162/$80F8) and game-over/new-game reset implemented (death_respawn_tick + reset_profiles); no capture exercises death; runtime_verified=false.",
+      "original_impact": "D1 4398-4400 exercises $AA=1 freeze only (U5/U11).",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "Metasprite drawing ($D63F) implemented with 121-descriptor inventory; target call sites clipped offscreen in D3.",
+      "corrected_impact": "Synthetic draw tests cover descriptor 20 expansion/clipping/wrap; D3 target call sites are clipped offscreen; D4 capture in room 0x2E required for on-screen usage (design \u00a716 U2).",
+      "finding": "Qualified design U2 reference; synthetic descriptor-20 draw tests confirmed present. STATIC_ONLY retained.",
+      "id": "U49",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "Metasprite drawing ($D63F) implemented with 121-descriptor inventory; target call sites clipped offscreen in D3.",
+      "original_impact": "Synthetic draw tests; D4 capture room 0x2E (U2/U22).",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "Handlers $87A5/$87C7/$A30D/$A2F9/$B8D3 identity/presentation; control_machine_draw cursor modelled.",
+      "corrected_impact": "Presentation-only (design \u00a716 U10); control_machine_draw cursor modelled.",
+      "finding": "Qualified design U10 reference. STATIC_ONLY retained.",
+      "id": "U50",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "Handlers $87A5/$87C7/$A30D/$A2F9/$B8D3 identity/presentation; control_machine_draw cursor modelled.",
+      "original_impact": "Presentation-only (U10).",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "Item-use handlers other than 1/4/31 (28 decoded handlers + handler 0 stub; handler 4 stub is excluded and capture-consistent) are declarative descriptors with static semantics; non-target-room animation slots remain descriptive (handlers 20, 21, 24 are execution=descriptive).",
+      "corrected_impact": "32 descriptors + record->handler table; runtime tests cover descriptor lookup for handlers 0/1/4/31 and dispatch only for 1/4/31 in D1-D3; no per-handler synthetic tests exist for the other decoded handlers; capture-confirmed effects only for handlers 1 and 31, handler 4 no-op capture-consistent (design \u00a716 U18/U24).",
+      "finding": "Wrong handler count corrected (28 decoded + handler 0 stub, excluding 1/4/31); unsupported per-handler synthetic-test claim removed; handler 4 capture-consistent noted. STATIC_ONLY retained.",
+      "id": "U51",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "Item-use handlers other than 1/4/31 (27 decoded + handler 0 stub) are declarative descriptors with static semantics; non-target-room animation slots remain descriptive.",
+      "original_impact": "Full handler descriptors + synthetic tests; capture-confirmed only 1 and 31 (U18/U24).",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "Record 61 dynamite acquisition path is in unmodeled room 0x1C; handler 25 rule encoded for room 0x2F.",
+      "corrected_impact": "Static rule in room_2f only; record 61 acquisition is in unmodeled room 0x1C; no capture (design \u00a716 U12).",
+      "finding": "Qualified design U12 reference. STATIC_ONLY retained.",
+      "id": "U52",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "Record 61 dynamite acquisition path is in unmodeled room 0x1C; handler 25 rule encoded for room 0x2F.",
+      "original_impact": "U12.",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "UNRESOLVED",
+      "corrected_description": "Record 58 cymbals placement conflict (ROM room 0x2D vs guide) remains unresolved; this is a duplicate summary of U43.",
+      "corrected_impact": "See U43 (design \u00a716 U13).",
+      "finding": "Marked as duplicate summary of U43; design U13 reference qualified. UNRESOLVED retained.",
+      "id": "U53",
+      "original_classification": "UNRESOLVED",
+      "original_description": "Record 58 cymbals placement conflict (ROM room 0x2D vs guide) remains unresolved.",
+      "original_impact": "U13.",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "UNRESOLVED",
+      "corrected_description": "SFX 3 during lift ride ($82CF) supplement not modelled in events.",
+      "corrected_impact": "Supplementary SFX 3 during lift ride is not in the runtime event stream; lift state machine unaffected (design \u00a716 U14).",
+      "finding": "Qualified design U14 reference. UNRESOLVED retained.",
+      "id": "U54",
+      "original_classification": "UNRESOLVED",
+      "original_description": "SFX 3 during lift ride ($82CF) supplement not modelled in events.",
+      "original_impact": "U14.",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "$9754/$976C dynamic tile updates modelled as symbolic PPU queue (tile,X,Y); absolute nametable addresses depend on live scroll.",
+      "corrected_impact": "Presentation-only; no collision effect proven (design \u00a716 U15).",
+      "finding": "Qualified design U15 reference. STATIC_ONLY retained.",
+      "id": "U55",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "$9754/$976C dynamic tile updates modelled as symbolic PPU queue (tile,X,Y); absolute nametable addresses depend on live scroll.",
+      "original_impact": "Presentation-only; no collision effect proven (U15).",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "$9A/$8E pause/dialog gates modelled as variables init 0; soft-reset combo mapping and $CFC6 $0590=$98 write unresolved.",
+      "corrected_impact": "Design \u00a716 U6/U8/U16; the $CFC6 write is disabled (enable_cooldown_write=false) in the final IR and causes classified cooldown/cursor presentation residuals (U41).",
+      "finding": "Qualified design U6/U8/U16 references; linked $CFC6 to U41 residuals. STATIC_ONLY retained.",
+      "id": "U56",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "$9A/$8E pause/dialog gates modelled as variables init 0; soft-reset combo mapping and $CFC6 $0590=$98 write unresolved.",
+      "original_impact": "U6/U8/U16.",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "Room 0x2E top exit threshold 200 -> special stub 0x7D and room 0x11 bottom fallback 0x12 remain unmodeled exits.",
+      "corrected_impact": "Design \u00a716 U20; exit records kept modeled:false; no silent transition.",
+      "finding": "Qualified design U20 reference. OUT_OF_SCOPE retained.",
+      "id": "U57",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "Room 0x2E top exit threshold 200 -> special stub 0x7D and room 0x11 bottom fallback 0x12 remain unmodeled exits.",
+      "original_impact": "U20.",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "Select-menu path ($F056/$E129, $0D&0x20) and title/menu/game-over rendering unmodeled.",
+      "corrected_impact": "Design \u00a716 U21.",
+      "finding": "Qualified design U21 reference. OUT_OF_SCOPE retained.",
+      "id": "U58",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "Select-menu path ($F056/$E129, $0D&0x20) and title/menu/game-over rendering unmodeled.",
+      "original_impact": "U21.",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "OUT_OF_SCOPE",
+      "corrected_description": "Metasprite visual appearance / tile semantics not claimed.",
+      "corrected_impact": "Design \u00a716 U22 (metasprite visual meaning not claimed).",
+      "finding": "Qualified design U22 reference. OUT_OF_SCOPE retained.",
+      "id": "U59",
+      "original_classification": "OUT_OF_SCOPE",
+      "original_description": "Metasprite visual appearance / tile semantics not claimed.",
+      "original_impact": "U22.",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "UNRESOLVED",
+      "corrected_description": "$03D4/$03CD periodic NMI update, $FF97 call and PPU pipeline details unmodeled.",
+      "corrected_impact": "Design \u00a716 U23.",
+      "finding": "Qualified design U23 reference. UNRESOLVED retained.",
+      "id": "U60",
+      "original_classification": "UNRESOLVED",
+      "original_description": "$03D4/$03CD periodic NMI update, $FF97 call and PPU pipeline details unmodeled.",
+      "original_impact": "U23.",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "INFERENCE",
+      "corrected_description": "Exact ROM mechanism suppressing the $48 increment during blocking load frames is INFERENCE (gated in nmi_tick by loading/exit_resume/script_mode).",
+      "corrected_impact": "Design \u00a716 U25; frame-counter freeze is capture-aligned (D1 4127-4140, D3 7016-7030).",
+      "finding": "Qualified design U25 reference and added capture anchors. INFERENCE retained.",
+      "id": "U61",
+      "original_classification": "INFERENCE",
+      "original_description": "Exact ROM mechanism suppressing the $48 increment during blocking load frames is INFERENCE (gated in nmi_tick by loading/exit_resume/script_mode).",
+      "original_impact": "U25.",
+      "runtime_verified_field": false
+    },
+    {
+      "action": "corrected",
+      "classification_changed": false,
+      "corrected_classification": "STATIC_ONLY",
+      "corrected_description": "B43F cave-region extra trigger semantics beyond the ledger ($9D==6/$9C thresholds) implemented from ledger; not capture-exercised.",
+      "corrected_impact": "Design \u00a76.3; extra $9D==6/$9C threshold semantics implemented from the Stage A ledger, not capture-exercised.",
+      "finding": "Clarified design \u00a76.3 reference. STATIC_ONLY retained.",
+      "id": "U62",
+      "original_classification": "STATIC_ONLY",
+      "original_description": "B43F cave-region extra trigger semantics beyond the ledger ($9D==6/$9C thresholds) implemented from ledger; not capture-exercised.",
+      "original_impact": "Design \u00a76.3.",
+      "runtime_verified_field": false
+    }
+  ],
+  "entry_count": 56,
+  "original_by_classification": {
+    "ACCEPTED_LIMITATION": 9,
+    "HYPOTHESIS": 1,
+    "INFERENCE": 1,
+    "NOT_IMPLEMENTED": 2,
+    "NOT_REACHED": 1,
+    "OUT_OF_SCOPE": 12,
+    "PRESENTATION_DIFFERENCE": 11,
+    "STATIC_ONLY": 11,
+    "UNKNOWN": 5,
+    "UNRESOLVED": 3
+  },
+  "residual_ir_and_asset_inconsistencies": [
+    "Game IR v0.13.0 embedded unresolved array retains as-built descriptions/classifications for corrected entries (immutable; see per-entry original_* fields).",
+    "Game IR scene out_of_scope prose retains Phase 12/13 text (room_0E T13 jump table/T02 handlers 1,4,5,7-12; room_11/2D/2E/2F OAM cursor accounting for T02 h5/h9/h10/h12 and bonus groups declared unmodeled).",
+    "IR and package table asset t02_handler3_toggle.json note still attributes the post-$8C3B bytes to the bank-0 $8C3D jump table.",
+    "IR scene room_15 exit record $C76F (target 17) and package world/exits.json still say modeled=false/target_scene=null and 'target Room 0x11 not reconstructed'; world_graph lacks that edge.",
+    "Package docs COMPLETENESS.md/PROVENANCE.md unchanged (describe registry as reproducing the IR copy).",
+    "IR/package provenance.reconstruction_method narrates Phases 9-12 only."
+  ],
+  "runtime_verified_overclaim_findings": [
+    "U47 claimed 'Synthetic tests only' for B129: no synthetic or capture test exists for the B129 active path (corrected).",
+    "U51 claimed per-handler synthetic tests and 27 decoded non-captured handlers: actual count is 28 decoded + handler 0 stub (excluding 1/4/31) and no per-handler synthetic tests exist (corrected).",
+    "U48 claimed game-over/new-game reset implemented: runtime emits game.over only; profile application is not wired into the tick loop (corrected)."
+  ],
+  "schema": "rom-inspector-phase14-1-unresolved-registry-audit/1",
+  "special_investigations": {
+    "U01_U31_player_mode_death_respawn": {
+      "finding": "Mode axis/gating and immediate mode=1 transition implemented and capture-verified; progression/respawn static-only; game-over reset not wired.",
+      "ir_evidence": [
+        "behaviors.procedures.player_update.steps[0] death_respawn_tick config; player.mode/player.submode variables; reset_profiles runtime_verified flags"
+      ],
+      "limitation_preserved": "no death animation/respawn/game-over capture; title/menu/new-game path out of scope (U58); no unit test directly exercises death_respawn_tick.",
+      "runtime_evidence": [
+        "engine.py _meter_add_core (mode=1, meter=$5F, timer=$64), _op_death_respawn_tick (mode increments in anim states 7/9; $8162 respawn; game.over emit)",
+        "D1 checkpoints frames 4397-4400: mode 0->1 at 4398, meter 95, display 53/55/56/57, world_x 555, screen_y 108/109/110, anim_state 5"
+      ]
+    },
+    "U21_U32_item_use_dispatch": {
+      "finding": "Item-use dispatch IS modelled and runtime-exercised; U21/U32 text corrected; U21 reclassified STATIC_ONLY.",
+      "ir_evidence": [
+        "resources.item_use_handler_table[0]: entry_count=32, record_count=64, handler_table_cpu=$8C3D",
+        "assets/items/t13_handler_map.json: 64 record_handler_map entries in 0..31; 32-entry jump table",
+        "resources.item_use_handlers: 32 descriptors (30 decoded, 2 stub: 0 noop $8C2F, 4 dispatch_guard_stub $A1FC); indices 32-39 out-of-table unused",
+        "behaviors.procedures.inventory_and_use item_use_attempt: handler_table, use_handler_descriptors=true"
+      ],
+      "limitation_preserved": "29 descriptors static-only (U51); handler 0 never dispatched; non-target-room animation consumers descriptive.",
+      "runtime_evidence": [
+        "engine.py _op_item_use_attempt_handlers (dispatch) + _run_item_handler (kind dispatch)",
+        "D1/D2/D3 live replay: item.dispatch ticks 576 (handler 1, record 9), D3 tick 4045 (handler 4, record 7), D3 tick 5264 (handler 31, record 2)",
+        "differential key_event_counts item.dispatch = 1/1/3; 0 mandatory mismatches"
+      ],
+      "tests_evidence": [
+        "tests/game_ir/test_phase14_schema.py::test_metasprite_descriptors_and_item_handlers",
+        "tests/game_ir/test_phase14_runtime.py::test_item_handler_descriptors_and_lookup"
+      ]
+    },
+    "U22_t02_handler3_table": {
+      "finding": "Bank-1 handler-3 table is 39 records ($8C18-$8C8C, params 0-38), followed by handler-5 table at $8C8D; params 12-38 not extracted; old $8C3D jump-table statement is a bank conflation.",
+      "ir_evidence": [
+        "table.t02_handler3_toggle length 36 (params 0-11), completeness complete_for_params_0_11; modelled-room handler-3 params 0,6,7,8,9,10,11"
+      ],
+      "limitation_preserved": "params 12-38 not extracted or validated; asset note stale.",
+      "rom_evidence": [
+        "ROM bank1 $8C18-$8C8C === 117 bytes = 39 x 3-byte [x_lo,x_hi,y] records (params 0-38); $8C8D = start of handler-5 table e1 00 19 82 32...",
+        "Handler-3 code bank1 $93CA: LDA $45; ASL A; CLC; ADC $45; TAX; LDA $8C18,X; ... LDA $8C19,X; LDA $8C1A,X (no bounds check)",
+        "Bank0 $8C3D-$8C7C is the separate 32-entry T13 jump table; $8C7D = 4C B8 EF JMP $EFB8"
+      ]
+    },
+    "U33_room_0f_exits": {
+      "finding": "Room 0x11 (17) IS reconstructed and its $C76F exit is exercised in D1; room 0x13 (19) is not reconstructed.",
+      "ir_evidence": [
+        "scenes room_11: room_id=17; scenes room_15 exit_lists.bottom records $C76C target 19 modeled=false, $C76F target 17 modeled=false (stale annotation)"
+      ],
+      "limitation_preserved": "room 0x13 target not reconstructed; exit record annotations stale in immutable IR/package world files.",
+      "runtime_evidence": [
+        "D1 scene.exit_transition at tick 3227 (frame 4126): from_room 15 -> room 17; D1 checkpoint frame 4126 room_id 17 match"
+      ],
+      "static_evidence": [
+        "phase-12/evidence/world_graph.json: room0f_bottom_to_room13 NATURALLY_OBSERVED commit 2421; room0f_bottom_to_room11 NATURALLY_OBSERVED commit 4126"
+      ]
+    },
+    "U38_t02_handler_coverage": {
+      "finding": "Reconstructed in IR/runtime: h0,h2,h3,h5,h6,h8,h9,h10,h12; out of scope: h1,h4,h7,h11,h13. See t02_handler_coverage_matrix.",
+      "limitation_preserved": "h1/h4/h7/h11/h13 unmodelled; h12 hit path not capture-exercised.",
+      "runtime_evidence": [
+        "D1/D2/D3 visited rooms: 0x00,0x0D,0x0E,0x0F,0x11 (D1/D2); +0x2D,0x2E (D3); 0x2F not visited",
+        "state changes per visited room matched capture; trigger events h2/h3; h12 evaluated but no pickup trigger observed"
+      ]
+    },
+    "U42_mine_lift_flag_persistence": {
+      "finding": "Statically resolved P1/P2 clear, P3/P4/P5 preserve; classification STATIC_ONLY; runtime validation separate (P5 capture-verified D3; P1-P4 runtime_verified=false).",
+      "ir_evidence": [
+        "reset_profiles: cold/soft cleared_vars include elevator.room2d/2e/2f/2f_far_lift_enabled; death_respawn/game_over_new_game/room_change preserved_vars include them",
+        "runtime_verified: cold_reset=false, soft_reset=false, death_respawn=false, game_over_new_game=false, room_change=true"
+      ],
+      "static_evidence": [
+        "evidence/death_reset_analysis.json P1-P5",
+        "provenance.persistence_summary"
+      ]
+    }
+  },
+  "t02_handler_coverage_matrix": [
+    {
+      "classification": "In scope; capture-exercised (no unresolved entry)",
+      "evidence": "engine _op_t02_handlers_tick; D1-D3 mapped state match; QG-12",
+      "handler_index": 0,
+      "ir_entry_count": 19,
+      "ir_kinds": [
+        "oscillating_meter_object"
+      ],
+      "ir_rooms": [
+        13,
+        14,
+        15,
+        17,
+        47
+      ],
+      "represented_in_ir": "Yes",
+      "runtime_exercised": "Yes (D1/D2/D3; rooms 0x0D/0x0E/0x0F/0x11; state changes matched capture)",
+      "runtime_implemented": "Yes",
+      "static_semantics_decoded": "Yes: oscillating_meter_object ($919E)"
+    },
+    {
+      "classification": "OUT_OF_SCOPE (U32/U38; design \u00a716 U19)",
+      "evidence": "phase-13/evidence/t02_handlers.json; Phase 14 U32/U38",
+      "handler_index": 1,
+      "ir_entry_count": 0,
+      "ir_kinds": [],
+      "ir_rooms": [],
+      "represented_in_ir": "No",
+      "runtime_exercised": "No",
+      "runtime_implemented": "No",
+      "static_semantics_decoded": "No: kind unmodeled in Phase 13 evidence (only frame_cpu $929A/state_bytes=4)"
+    },
+    {
+      "classification": "In scope; capture-exercised (no unresolved entry)",
+      "evidence": "t02.object_triggered events; visited flag words match capture",
+      "handler_index": 2,
+      "ir_entry_count": 8,
+      "ir_kinds": [
+        "overlap_toggle_object"
+      ],
+      "ir_rooms": [
+        0,
+        13,
+        14,
+        15,
+        17
+      ],
+      "represented_in_ir": "Yes",
+      "runtime_exercised": "Yes (D1/D2/D3 trigger events room 0x0E param 9; D3 room 0x11 param 0)",
+      "runtime_implemented": "Yes",
+      "static_semantics_decoded": "Yes: overlap_toggle_object ($9365)"
+    },
+    {
+      "classification": "In scope; capture-exercised (no unresolved entry)",
+      "evidence": "t02.object_triggered events; visited flag words match capture",
+      "handler_index": 3,
+      "ir_entry_count": 7,
+      "ir_kinds": [
+        "overlap_toggle_object"
+      ],
+      "ir_rooms": [
+        0,
+        13,
+        14,
+        15,
+        17
+      ],
+      "represented_in_ir": "Yes",
+      "runtime_exercised": "Yes (D1/D2/D3 trigger events room 0x0E param 9)",
+      "runtime_implemented": "Yes",
+      "static_semantics_decoded": "Yes: overlap_toggle_object ($93CA)"
+    },
+    {
+      "classification": "OUT_OF_SCOPE (U32/U38; design \u00a716 U19)",
+      "evidence": "phase-13/evidence/t02_handlers.json; design \u00a716 U19",
+      "handler_index": 4,
+      "ir_entry_count": 0,
+      "ir_kinds": [],
+      "ir_rooms": [],
+      "represented_in_ir": "No",
+      "runtime_exercised": "No",
+      "runtime_implemented": "No",
+      "static_semantics_decoded": "No: kind unmodeled (frame_cpu $9462, init $942F; dispatch guard effective no-op not decoded as table semantics)"
+    },
+    {
+      "classification": "In scope; capture-exercised (no unresolved entry)",
+      "evidence": "D3 differential mapped state match; engine oscillating_bonus_object",
+      "handler_index": 5,
+      "ir_entry_count": 9,
+      "ir_kinds": [
+        "oscillating_bonus_object"
+      ],
+      "ir_rooms": [
+        45,
+        46
+      ],
+      "represented_in_ir": "Yes",
+      "runtime_exercised": "Yes (D3; rooms 0x2D/0x2E visited; state changes matched capture)",
+      "runtime_implemented": "Yes",
+      "static_semantics_decoded": "Yes: oscillating_bonus_object ($95D5)"
+    },
+    {
+      "classification": "In scope; capture-exercised (no unresolved entry)",
+      "evidence": "D1-D3 mapped state match; engine moving_meter_platform; QG-16",
+      "handler_index": 6,
+      "ir_entry_count": 3,
+      "ir_kinds": [
+        "moving_meter_platform"
+      ],
+      "ir_rooms": [
+        13,
+        17
+      ],
+      "represented_in_ir": "Yes",
+      "runtime_exercised": "Yes (D1/D2/D3; rooms 0x0D/0x11 visited; state changes matched capture)",
+      "runtime_implemented": "Yes",
+      "static_semantics_decoded": "Yes: moving_meter_platform ($9734)"
+    },
+    {
+      "classification": "OUT_OF_SCOPE (U32/U38; design \u00a716 U19)",
+      "evidence": "phase-13/evidence/t02_handlers.json; design \u00a716 U19",
+      "handler_index": 7,
+      "ir_entry_count": 0,
+      "ir_kinds": [],
+      "ir_rooms": [],
+      "represented_in_ir": "No",
+      "runtime_exercised": "No",
+      "runtime_implemented": "No",
+      "static_semantics_decoded": "No: kind unmodeled (frame_cpu $985F)"
+    },
+    {
+      "classification": "In scope; capture-exercised (no unresolved entry)",
+      "evidence": "D1-D3 mapped state match; engine bouncing_meter_object",
+      "handler_index": 8,
+      "ir_entry_count": 2,
+      "ir_kinds": [
+        "bouncing_meter_object"
+      ],
+      "ir_rooms": [
+        15,
+        46
+      ],
+      "represented_in_ir": "Yes",
+      "runtime_exercised": "Yes (D1/D2/D3 room 0x0F; D3 room 0x2E; state changes matched capture)",
+      "runtime_implemented": "Yes",
+      "static_semantics_decoded": "Yes: bouncing_meter_object ($9991)"
+    },
+    {
+      "classification": "In scope; capture-exercised (no unresolved entry)",
+      "evidence": "D1-D3 mapped state match; engine wandering_hazard_object; $03CB path",
+      "handler_index": 9,
+      "ir_entry_count": 1,
+      "ir_kinds": [
+        "wandering_hazard_object"
+      ],
+      "ir_rooms": [
+        17
+      ],
+      "represented_in_ir": "Yes",
+      "runtime_exercised": "Yes (D1/D2/D3 room 0x11; state changes matched capture)",
+      "runtime_implemented": "Yes",
+      "static_semantics_decoded": "Yes: wandering_hazard_object ($9ADA)"
+    },
+    {
+      "classification": "In scope; capture-exercised (no unresolved entry)",
+      "evidence": "D3 mapped state match; engine horizontal_moving_platform",
+      "handler_index": 10,
+      "ir_entry_count": 3,
+      "ir_kinds": [
+        "horizontal_moving_platform"
+      ],
+      "ir_rooms": [
+        45
+      ],
+      "represented_in_ir": "Yes",
+      "runtime_exercised": "Yes (D3 room 0x2D; state changes matched capture)",
+      "runtime_implemented": "Yes",
+      "static_semantics_decoded": "Yes: horizontal_moving_platform ($9C51)"
+    },
+    {
+      "classification": "OUT_OF_SCOPE (U32/U38; design \u00a716 U19)",
+      "evidence": "phase-13/evidence/t02_handlers.json; design \u00a716 U19",
+      "handler_index": 11,
+      "ir_entry_count": 0,
+      "ir_kinds": [],
+      "ir_rooms": [],
+      "represented_in_ir": "No",
+      "runtime_exercised": "No",
+      "runtime_implemented": "No",
+      "static_semantics_decoded": "No: kind unmodeled (frame_cpu $9DF6, init $9D5C)"
+    },
+    {
+      "classification": "In scope; STATIC_ONLY (hit path not capture-exercised)",
+      "evidence": "D3 differential flag words unchanged by h12; no t02 trigger event",
+      "handler_index": 12,
+      "ir_entry_count": 9,
+      "ir_kinds": [
+        "visited_bonus_pickup"
+      ],
+      "ir_rooms": [
+        45,
+        46,
+        47
+      ],
+      "represented_in_ir": "Yes",
+      "runtime_exercised": "Evaluated in D3 rooms 0x2D/0x2E (handler processed every frame) but no pickup overlap/flag toggle observed; state-less handler",
+      "runtime_implemented": "Yes",
+      "static_semantics_decoded": "Yes: visited_bonus_pickup ($9F13)"
+    },
+    {
+      "classification": "OUT_OF_SCOPE (U32/U38; design \u00a716 U19)",
+      "evidence": "ROM bank1 $9F8C 14-entry frame table; design \u00a716 U19",
+      "handler_index": 13,
+      "ir_entry_count": 0,
+      "ir_kinds": [],
+      "ir_rooms": [],
+      "represented_in_ir": "No",
+      "runtime_exercised": "No",
+      "runtime_implemented": "No",
+      "static_semantics_decoded": "No: not in phase-13 T02 handler table; in-table pointer $844C (design \u00a716 U19 lists h13 unmodeled)"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "detail": {
+    "conflicts_between_world_graph_and_static": 0,
+    "distinct_static_transitions_represented": 13,
+    "duplicate_world_graph_edges_for_same_static_record": 2,
+    "missing_exit_list_edges_pointing_to_special_stubs_or_specials": 8,
+    "static_exit_list_ff_target_records_in_world_graph": 1,
+    "static_exit_list_transitions_in_world_graph": 8,
+    "static_exit_list_transitions_missing_from_world_graph": 68,
+    "static_exit_list_transitions_total": 76,
+    "static_scripted_transitions_in_world_graph": 4,
+    "static_scripted_transitions_missing_from_world_graph": 27,
+    "static_scripted_transitions_total": 31,
+    "world_graph_edges_matching_static": 15,
+    "world_graph_edges_total": 15,
+    "world_graph_edges_without_static_counterpart": 0
+  },
+  "evidence": [
+    "GAMEPLAY_REGION_ROOM_CROSSWALK.json#world_graph_reconciliation",
+    "output/semantic-model-v2/phase-13a/evidence/world_graph_reconciliation.json"
+  ],
+  "id": "QG7",
+  "status": "PASS",
+  "summary": "15/15 world-graph edges match static transitions (13 distinct; 2 duplicate pairs for scripted records 6/14); 0 conflicts; missing from world graph: 68 exit-list + 27 scripted transitions; no edge promoted to runtime-observed",
+  "title": "World Graph reconciliation"
+}

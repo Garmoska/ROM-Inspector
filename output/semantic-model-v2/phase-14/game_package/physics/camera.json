@@ -1,0 +1,151 @@
+{
+ "camera_op": "camera_sync ($865F-$8694)",
+ "load_camera_configs": {
+  "room_0": {
+   "adjust_iterations": 32,
+   "column_fine_mask": 7,
+   "left_boundary_fine_mask": 31,
+   "left_limit_map_col": 8,
+   "ring_init": 32,
+   "stream_columns": 32,
+   "width_blocks": 15
+  },
+  "room_0e": {
+   "adjust_iterations": 32,
+   "column_fine_mask": 7,
+   "left_boundary_fine_mask": 31,
+   "left_limit_map_col": 8,
+   "ring_init": 32,
+   "stream_columns": 32,
+   "width_blocks": 78
+  },
+  "room_11": {
+   "adjust_iterations": 32,
+   "column_fine_mask": 7,
+   "left_boundary_fine_mask": 31,
+   "left_limit_map_col": 8,
+   "ring_init": 32,
+   "stream_columns": 32,
+   "width_blocks": 56
+  },
+  "room_13": {
+   "adjust_iterations": 32,
+   "column_fine_mask": 7,
+   "left_boundary_fine_mask": 31,
+   "left_limit_map_col": 8,
+   "ring_init": 32,
+   "stream_columns": 32,
+   "width_blocks": 69
+  },
+  "room_15": {
+   "adjust_iterations": 32,
+   "column_fine_mask": 7,
+   "left_boundary_fine_mask": 31,
+   "left_limit_map_col": 8,
+   "ring_init": 32,
+   "stream_columns": 32,
+   "width_blocks": 85
+  },
+  "room_2d": {
+   "adjust_iterations": 32,
+   "column_fine_mask": 7,
+   "left_boundary_fine_mask": 31,
+   "left_limit_map_col": 8,
+   "ring_init": 32,
+   "stream_columns": 32,
+   "width_blocks": 60
+  },
+  "room_2e": {
+   "adjust_iterations": 32,
+   "column_fine_mask": 7,
+   "left_boundary_fine_mask": 31,
+   "left_limit_map_col": 8,
+   "ring_init": 32,
+   "stream_columns": 32,
+   "width_blocks": 60
+  },
+  "room_2f": {
+   "adjust_iterations": 32,
+   "column_fine_mask": 7,
+   "left_boundary_fine_mask": 31,
+   "left_limit_map_col": 8,
+   "ring_init": 32,
+   "stream_columns": 32,
+   "width_blocks": 60
+  }
+ },
+ "schema": "phase14-package-camera/1",
+ "scroll_variables": [
+  {
+   "description": "Pending fine scroll delta in pixels, signed byte ($5B).",
+   "evidence": [
+    "disasm:bank0:$8726-$874E",
+    "fixed:$C9C4"
+   ],
+   "id": "scroll.pending",
+   "init": 0,
+   "ram_address": "$005B",
+   "type": "u8"
+  },
+  {
+   "description": "Nametable ring column ($4F).",
+   "evidence": [
+    "disasm:fixed:$C9C4-$CB59"
+   ],
+   "id": "scroll.ring_col",
+   "init": 32,
+   "ram_address": "$004F",
+   "type": "u8"
+  },
+  {
+   "description": "Room map column at ring position ($4E).",
+   "evidence": [
+    "disasm:fixed:$C9C4-$CB59"
+   ],
+   "id": "scroll.map_col",
+   "init": 9,
+   "ram_address": "$004E",
+   "type": "u8"
+  },
+  {
+   "description": "Fine scroll countdown/position byte ($11).",
+   "evidence": [
+    "disasm:fixed:$C9C4-$CB59"
+   ],
+   "id": "scroll.fine",
+   "init": 0,
+   "ram_address": "$0011",
+   "type": "u8"
+  },
+  {
+   "description": "Scroll boundary clamp status ($03B4): 0 none, 1 right, 2 left.",
+   "evidence": [
+    "disasm:fixed:$C9C4"
+   ],
+   "id": "scroll.boundary",
+   "init": 0,
+   "ram_address": "$03B4",
+   "type": "u8"
+  },
+  {
+   "description": "Left edge of the visible playfield in world X, low byte ($03BB).",
+   "evidence": [
+    "disasm:bank0:$865F-$8694"
+   ],
+   "id": "scroll.left_x",
+   "init": 32,
+   "ram_address": "$03BB",
+   "type": "u8"
+  },
+  {
+   "description": "Left edge world X, high byte ($03BC); 0 for room 0.",
+   "evidence": [
+    "disasm:bank0:$865F-$8694"
+   ],
+   "id": "scroll.left_x_hi",
+   "init": 0,
+   "ram_address": "$03BC",
+   "type": "u8"
+  }
+ ]
+}

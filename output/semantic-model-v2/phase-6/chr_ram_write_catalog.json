@@ -1,0 +1,3509 @@
+{
+  "schema": "rom-inspector-chr-ram-write-catalog/1",
+  "module": "rom_inspector.chr_ram_timeline",
+  "module_version": "1.0.0",
+  "scope": "Room 0 frame-960 observed execution path (MesenCE Companion Capture 01 input script); 31 CHR-writing sessions expanded in observed runtime order.",
+  "ordering_basis": "Observed runtime session order corroborated by CPU cycle and trace stream order; frame labels are reported but not used to sort writes.",
+  "operation_count": 31,
+  "expected_operation_count": 31,
+  "total_decoded_bytes": 31648,
+  "expected_total_decoded_bytes": 31648,
+  "operations": [
+    {
+      "operation_id": "OP-001",
+      "sequence_number": 1,
+      "operation_type": "fa45_bitstream_decode",
+      "operation_label": "FA45(0)",
+      "loader": "$FA45 -> $FA94",
+      "source_kind": "t11_fa45_table",
+      "source_function": "$FA45 -> $FA94",
+      "source_cpu_address": 47467,
+      "physical_prg_bank": 12,
+      "source_cpu_range": [
+        47467,
+        48878
+      ],
+      "source_cpu_range_hex": "$B96B-$BEEE",
+      "source_prg_offset": 211307,
+      "source_prg_end_offset": 212718,
+      "source_file_offset": 211323,
+      "source_file_end_offset": 212734,
+      "destination_start": 0,
+      "destination_end": 2511,
+      "destination_range": "$0000-$09CF",
+      "decoded_size": 2512,
+      "decoder": "FA94 bit-packed 16-byte-unit bitstream decoder (fixed bank $FA94-$FBDB)",
+      "decoded_sha256": "3ce42778542dbe982dafb87546525edd791eaeeb9cf386118fe3508f69412cca",
+      "runtime_frame_start": 20,
+      "runtime_frame_end": 34,
+      "runtime_call_frame": 20,
+      "observed_writer_pc": [
+        64323,
+        64341
+      ],
+      "observed_writer_pc_hex": [
+        "$FB43",
+        "$FB55"
+      ],
+      "observed_static_store_pcs": [
+        64320,
+        64338
+      ],
+      "observed_static_store_pcs_hex": [
+        "$FB40",
+        "$FB52"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T11 $F9FD-$FA44 entry 0",
+      "table_index": 0,
+      "call_context": "$FA45 JSR with A=0; T11 entry 0 at $F9FD",
+      "runtime_note": "Observed runtime session FA45(0) at frames 20-34; 157 units x 16 bytes = 2512 bytes; stream consumed through $BEEE.",
+      "provenance": "T11 entry 0 at $F9FD (raw 6bb9000c); bank 12 $B96B -> $0000; $FA45/$FA94 fixed-bank decoder; observed MesenCE Companion Capture 01 session FA45(0); PHASE_6_INSPECTION_REPORT.md section 5.",
+      "units_count": 157,
+      "source_bytes_consumed": 1412,
+      "runtime_corroboration": {
+        "sequence_number": 1,
+        "operation_id": "OP-001",
+        "operation_type": "fa45_bitstream_decode",
+        "label": "FA45(0)",
+        "destination_start": 0,
+        "destination_end": 2511,
+        "destination_range": "$0000-$09CF",
+        "decoded_size": 2512,
+        "observed_write_count": 2512,
+        "decoded_sha256": "3ce42778542dbe982dafb87546525edd791eaeeb9cf386118fe3508f69412cca",
+        "chr_stream_index_start": 0,
+        "chr_stream_index_end": 2511,
+        "address_matches": 2512,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2512,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$FB43": 1256,
+          "$FB55": 1256
+        },
+        "allowed_writer_pc": [
+          64323,
+          64341
+        ],
+        "allowed_writer_pc_hex": [
+          "$FB43",
+          "$FB55"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$FB40",
+          "$FB52"
+        ],
+        "cpu_cycle_start": 584378,
+        "cpu_cycle_end": 1009865,
+        "ppu_cycle_start": 584379,
+        "ppu_cycle_end": 1009866,
+        "cpu_frame_start": 20,
+        "cpu_frame_end": 34,
+        "ppu_frame_start": 20,
+        "ppu_frame_end": 34,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-002",
+      "sequence_number": 2,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(0)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 35931,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        35931,
+        36565
+      ],
+      "source_cpu_range_hex": "$8C5B-$8ED5",
+      "source_prg_offset": 117851,
+      "source_prg_end_offset": 118485,
+      "source_file_offset": 117867,
+      "source_file_end_offset": 118501,
+      "destination_start": 7456,
+      "destination_end": 8191,
+      "destination_range": "$1D20-$1FFF",
+      "decoded_size": 736,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "6d555de6897046f70371dbe6777a35f56108420e090a6c1baa97914273eac03c",
+      "runtime_frame_start": 304,
+      "runtime_frame_end": 304,
+      "runtime_call_frame": 304,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 0",
+      "table_index": 0,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; identical first pass frames 831-835 and frame 304 are not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 0",
+      "units_count": null,
+      "source_bytes_consumed": 635,
+      "runtime_corroboration": {
+        "sequence_number": 2,
+        "operation_id": "OP-002",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(0)",
+        "destination_start": 7456,
+        "destination_end": 8191,
+        "destination_range": "$1D20-$1FFF",
+        "decoded_size": 736,
+        "observed_write_count": 736,
+        "decoded_sha256": "6d555de6897046f70371dbe6777a35f56108420e090a6c1baa97914273eac03c",
+        "chr_stream_index_start": 2512,
+        "chr_stream_index_end": 3247,
+        "address_matches": 736,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 736,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 589,
+          "$DF0C": 147
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9023066,
+        "cpu_cycle_end": 9045695,
+        "ppu_cycle_start": 9023067,
+        "ppu_cycle_end": 9045696,
+        "cpu_frame_start": 304,
+        "cpu_frame_end": 304,
+        "ppu_frame_start": 304,
+        "ppu_frame_end": 304,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-003",
+      "sequence_number": 3,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(1)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 36566,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        36566,
+        38356
+      ],
+      "source_cpu_range_hex": "$8ED6-$95D4",
+      "source_prg_offset": 118486,
+      "source_prg_end_offset": 120276,
+      "source_file_offset": 118502,
+      "source_file_end_offset": 120292,
+      "destination_start": 0,
+      "destination_end": 2031,
+      "destination_range": "$0000-$07EF",
+      "decoded_size": 2032,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "48aaa2e989fef9d08012ebd832f6042394f791e9ed138c82a1921b5311ffbc6e",
+      "runtime_frame_start": 304,
+      "runtime_frame_end": 306,
+      "runtime_call_frame": 304,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 1",
+      "table_index": 1,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; identical first pass frames 831-835 and frame 304 are not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 1",
+      "units_count": null,
+      "source_bytes_consumed": 1791,
+      "runtime_corroboration": {
+        "sequence_number": 3,
+        "operation_id": "OP-003",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(1)",
+        "destination_start": 0,
+        "destination_end": 2031,
+        "destination_range": "$0000-$07EF",
+        "decoded_size": 2032,
+        "observed_write_count": 2032,
+        "decoded_sha256": "48aaa2e989fef9d08012ebd832f6042394f791e9ed138c82a1921b5311ffbc6e",
+        "chr_stream_index_start": 3248,
+        "chr_stream_index_end": 5279,
+        "address_matches": 2032,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2032,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1664,
+          "$DF0C": 368
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9045956,
+        "cpu_cycle_end": 9109115,
+        "ppu_cycle_start": 9045957,
+        "ppu_cycle_end": 9109116,
+        "cpu_frame_start": 304,
+        "cpu_frame_end": 306,
+        "ppu_frame_start": 304,
+        "ppu_frame_end": 306,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-004",
+      "sequence_number": 4,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(2)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 38268,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        38268,
+        38838
+      ],
+      "source_cpu_range_hex": "$957C-$97B6",
+      "source_prg_offset": 120188,
+      "source_prg_end_offset": 120758,
+      "source_file_offset": 120204,
+      "source_file_end_offset": 120774,
+      "destination_start": 2080,
+      "destination_end": 2703,
+      "destination_range": "$0820-$0A8F",
+      "decoded_size": 624,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "227203c7620bb570b8227ee8e6c2820c7f40d8cf70a22adc8e626057f54429d7",
+      "runtime_frame_start": 306,
+      "runtime_frame_end": 307,
+      "runtime_call_frame": 306,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 2",
+      "table_index": 2,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; identical first pass frames 831-835 are not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 2",
+      "units_count": null,
+      "source_bytes_consumed": 571,
+      "runtime_corroboration": {
+        "sequence_number": 4,
+        "operation_id": "OP-004",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(2)",
+        "destination_start": 2080,
+        "destination_end": 2703,
+        "destination_range": "$0820-$0A8F",
+        "decoded_size": 624,
+        "observed_write_count": 624,
+        "decoded_sha256": "227203c7620bb570b8227ee8e6c2820c7f40d8cf70a22adc8e626057f54429d7",
+        "chr_stream_index_start": 5280,
+        "chr_stream_index_end": 5903,
+        "address_matches": 624,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 624,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 532,
+          "$DF0C": 92
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9109376,
+        "cpu_cycle_end": 9129035,
+        "ppu_cycle_start": 9109377,
+        "ppu_cycle_end": 9129036,
+        "cpu_frame_start": 306,
+        "cpu_frame_end": 307,
+        "ppu_frame_start": 306,
+        "ppu_frame_end": 307,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-005",
+      "sequence_number": 5,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(3)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 40151,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        40151,
+        40272
+      ],
+      "source_cpu_range_hex": "$9CD7-$9D50",
+      "source_prg_offset": 122071,
+      "source_prg_end_offset": 122192,
+      "source_file_offset": 122087,
+      "source_file_end_offset": 122208,
+      "destination_start": 3312,
+      "destination_end": 3439,
+      "destination_range": "$0CF0-$0D6F",
+      "decoded_size": 128,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "a384769e733c60a073a1dab9e5d5172b45e97bcffbbc424e4395aa8c9e71b7a9",
+      "runtime_frame_start": 307,
+      "runtime_frame_end": 307,
+      "runtime_call_frame": 307,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 3",
+      "table_index": 3,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; range later overwritten in two halves by room inline list entries 2 and 3 at frame 855; identical first pass frames 831-835 not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D41; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 3",
+      "units_count": null,
+      "source_bytes_consumed": 122,
+      "runtime_corroboration": {
+        "sequence_number": 5,
+        "operation_id": "OP-005",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(3)",
+        "destination_start": 3312,
+        "destination_end": 3439,
+        "destination_range": "$0CF0-$0D6F",
+        "decoded_size": 128,
+        "observed_write_count": 128,
+        "decoded_sha256": "a384769e733c60a073a1dab9e5d5172b45e97bcffbbc424e4395aa8c9e71b7a9",
+        "chr_stream_index_start": 5904,
+        "chr_stream_index_end": 6031,
+        "address_matches": 128,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 128,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 114,
+          "$DF0C": 14
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9129293,
+        "cpu_cycle_end": 9133339,
+        "ppu_cycle_start": 9129294,
+        "ppu_cycle_end": 9133340,
+        "cpu_frame_start": 307,
+        "cpu_frame_end": 307,
+        "ppu_frame_start": 307,
+        "ppu_frame_end": 307,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-006",
+      "sequence_number": 6,
+      "operation_type": "fa45_bitstream_decode",
+      "operation_label": "FA45(14)",
+      "loader": "$FA45 -> $FA94",
+      "source_kind": "t11_fa45_table",
+      "source_function": "$FA45 -> $FA94",
+      "source_cpu_address": 43576,
+      "physical_prg_bank": 13,
+      "source_cpu_range": [
+        43576,
+        45494
+      ],
+      "source_cpu_range_hex": "$AA38-$B1B6",
+      "source_prg_offset": 223800,
+      "source_prg_end_offset": 225718,
+      "source_file_offset": 223816,
+      "source_file_end_offset": 225734,
+      "destination_start": 4096,
+      "destination_end": 8191,
+      "destination_range": "$1000-$1FFF",
+      "decoded_size": 4096,
+      "decoder": "FA94 bit-packed 16-byte-unit bitstream decoder (fixed bank $FA94-$FBDB)",
+      "decoded_sha256": "853f75da248cfa09b932077ac5be5a5c04ea3a0a0fe2910a9a9fce5057ac59c6",
+      "runtime_frame_start": 308,
+      "runtime_frame_end": 328,
+      "runtime_call_frame": 308,
+      "observed_writer_pc": [
+        64323,
+        64341
+      ],
+      "observed_writer_pc_hex": [
+        "$FB43",
+        "$FB55"
+      ],
+      "observed_static_store_pcs": [
+        64320,
+        64338
+      ],
+      "observed_static_store_pcs_hex": [
+        "$FB40",
+        "$FB52"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T11 $F9FD-$FA44 entry 14",
+      "table_index": 14,
+      "call_context": "$FA45 JSR with A=14; T11 entry 14 at $FA35",
+      "runtime_note": "Observed runtime session FA45(14) at frames 308-328; 256 units x 16 bytes = 4096 bytes; stream consumed through $B1B6.",
+      "provenance": "T11 entry 14 at $FA35 (raw 38aa008d); bank 13 $AA38 -> $1000; $FA45/$FA94 fixed-bank decoder; observed MesenCE Companion Capture 01 session FA45(14); PHASE_6_INSPECTION_REPORT.md section 5.",
+      "units_count": 256,
+      "source_bytes_consumed": 1919,
+      "runtime_corroboration": {
+        "sequence_number": 6,
+        "operation_id": "OP-006",
+        "operation_type": "fa45_bitstream_decode",
+        "label": "FA45(14)",
+        "destination_start": 4096,
+        "destination_end": 8191,
+        "destination_range": "$1000-$1FFF",
+        "decoded_size": 4096,
+        "observed_write_count": 4096,
+        "decoded_sha256": "853f75da248cfa09b932077ac5be5a5c04ea3a0a0fe2910a9a9fce5057ac59c6",
+        "chr_stream_index_start": 6032,
+        "chr_stream_index_end": 10127,
+        "address_matches": 4096,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 4096,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$FB43": 2048,
+          "$FB55": 2048
+        },
+        "allowed_writer_pc": [
+          64323,
+          64341
+        ],
+        "allowed_writer_pc_hex": [
+          "$FB43",
+          "$FB55"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$FB40",
+          "$FB52"
+        ],
+        "cpu_cycle_start": 9141030,
+        "cpu_cycle_end": 9755338,
+        "ppu_cycle_start": 9141031,
+        "ppu_cycle_end": 9755339,
+        "cpu_frame_start": 308,
+        "cpu_frame_end": 328,
+        "ppu_frame_start": 308,
+        "ppu_frame_end": 328,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-007",
+      "sequence_number": 7,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(23)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 46485,
+      "physical_prg_bank": 9,
+      "source_cpu_range": [
+        46485,
+        47910
+      ],
+      "source_cpu_range_hex": "$B595-$BB26",
+      "source_prg_offset": 161173,
+      "source_prg_end_offset": 162598,
+      "source_file_offset": 161189,
+      "source_file_end_offset": 162614,
+      "destination_start": 2048,
+      "destination_end": 4095,
+      "destination_range": "$0800-$0FFF",
+      "decoded_size": 2048,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "03d2939e916d499b20728fff408698290ac21c95519caac65d2a494470c1fb6a",
+      "runtime_frame_start": 328,
+      "runtime_frame_end": 330,
+      "runtime_call_frame": 328,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 23",
+      "table_index": 23,
+      "call_context": "$DE1C table entry 23 (generic T12 entry; not present in Phase 5 DE1C_CONTEXT subset)",
+      "runtime_note": "Observed runtime session DE1C(23); decoded generically from T12 record 23 at $DDCC.",
+      "provenance": "T12 entry 23 at $DDCC; $DE1C-$DEBF fixed-bank decoder reused from chr_ram_verifier; observed MesenCE Companion Capture 01 DE1C(23) session; PHASE_6_INSPECTION_REPORT.md section 5.",
+      "units_count": null,
+      "source_bytes_consumed": 1426,
+      "runtime_corroboration": {
+        "sequence_number": 7,
+        "operation_id": "OP-007",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(23)",
+        "destination_start": 2048,
+        "destination_end": 4095,
+        "destination_range": "$0800-$0FFF",
+        "decoded_size": 2048,
+        "observed_write_count": 2048,
+        "decoded_sha256": "03d2939e916d499b20728fff408698290ac21c95519caac65d2a494470c1fb6a",
+        "chr_stream_index_start": 10128,
+        "chr_stream_index_end": 12175,
+        "address_matches": 2048,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2048,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1298,
+          "$DF0C": 750
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 9755584,
+        "cpu_cycle_end": 9813591,
+        "ppu_cycle_start": 9755585,
+        "ppu_cycle_end": 9813592,
+        "cpu_frame_start": 328,
+        "cpu_frame_end": 330,
+        "ppu_frame_start": 328,
+        "ppu_frame_end": 330,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-008",
+      "sequence_number": 8,
+      "operation_type": "fa45_bitstream_decode",
+      "operation_label": "FA45(1)",
+      "loader": "$FA45 -> $FA94",
+      "source_kind": "t11_fa45_table",
+      "source_function": "$FA45 -> $FA94",
+      "source_cpu_address": 35119,
+      "physical_prg_bank": 8,
+      "source_cpu_range": [
+        35119,
+        36940
+      ],
+      "source_cpu_range_hex": "$892F-$904C",
+      "source_prg_offset": 133423,
+      "source_prg_end_offset": 135244,
+      "source_file_offset": 133439,
+      "source_file_end_offset": 135260,
+      "destination_start": 4096,
+      "destination_end": 8095,
+      "destination_range": "$1000-$1F9F",
+      "decoded_size": 4000,
+      "decoder": "FA94 bit-packed 16-byte-unit bitstream decoder (fixed bank $FA94-$FBDB)",
+      "decoded_sha256": "e2c98b8dfad6fc51bcf4ba960b55bf760a68bf56a013c6a3cc5526d7219a3baf",
+      "runtime_frame_start": 621,
+      "runtime_frame_end": 639,
+      "runtime_call_frame": 621,
+      "observed_writer_pc": [
+        64323,
+        64341
+      ],
+      "observed_writer_pc_hex": [
+        "$FB43",
+        "$FB55"
+      ],
+      "observed_static_store_pcs": [
+        64320,
+        64338
+      ],
+      "observed_static_store_pcs_hex": [
+        "$FB40",
+        "$FB52"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T11 $F9FD-$FA44 entry 1",
+      "table_index": 1,
+      "call_context": "$FA45 JSR with A=1; T11 entry 1 at $FA01",
+      "runtime_note": "Observed runtime session FA45(1) at frames 621-639; 250 units x 16 bytes = 4000 bytes; stream consumed through $904C.",
+      "provenance": "T11 entry 1 at $FA01 (raw 2f890088); bank 8 $892F -> $1000; $FA45/$FA94 fixed-bank decoder; observed MesenCE Companion Capture 01 session FA45(1); PHASE_6_INSPECTION_REPORT.md section 5.",
+      "units_count": 250,
+      "source_bytes_consumed": 1822,
+      "runtime_corroboration": {
+        "sequence_number": 8,
+        "operation_id": "OP-008",
+        "operation_type": "fa45_bitstream_decode",
+        "label": "FA45(1)",
+        "destination_start": 4096,
+        "destination_end": 8095,
+        "destination_range": "$1000-$1F9F",
+        "decoded_size": 4000,
+        "observed_write_count": 4000,
+        "decoded_sha256": "e2c98b8dfad6fc51bcf4ba960b55bf760a68bf56a013c6a3cc5526d7219a3baf",
+        "chr_stream_index_start": 12176,
+        "chr_stream_index_end": 16175,
+        "address_matches": 4000,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 4000,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$FB43": 2000,
+          "$FB55": 2000
+        },
+        "allowed_writer_pc": [
+          64323,
+          64341
+        ],
+        "allowed_writer_pc_hex": [
+          "$FB43",
+          "$FB55"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$FB40",
+          "$FB52"
+        ],
+        "cpu_cycle_start": 18462399,
+        "cpu_cycle_end": 19025545,
+        "ppu_cycle_start": 18462400,
+        "ppu_cycle_end": 19025546,
+        "cpu_frame_start": 621,
+        "cpu_frame_end": 639,
+        "ppu_frame_start": 621,
+        "ppu_frame_end": 639,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-009",
+      "sequence_number": 9,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(7)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 35115,
+      "physical_prg_bank": 8,
+      "source_cpu_range": [
+        35115,
+        35116
+      ],
+      "source_cpu_range_hex": "$892B-$892C",
+      "source_prg_offset": 133419,
+      "source_prg_end_offset": 133420,
+      "source_file_offset": 133435,
+      "source_file_end_offset": 133436,
+      "destination_start": 8176,
+      "destination_end": 8191,
+      "destination_range": "$1FF0-$1FFF",
+      "decoded_size": 16,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "4e972baaee2ad54f78153134ef6484cd1a8e383d21582a21a481d4d214161916",
+      "runtime_frame_start": 639,
+      "runtime_frame_end": 639,
+      "runtime_call_frame": 639,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 7",
+      "table_index": 7,
+      "call_context": "$92AA transition loader DE1C(7) before $92AA zero-clear",
+      "runtime_note": "Transition frame 639; documented as later overwritten by gameplay CHR blocks (DE1C(0) covers $1FF0-$1FFF). Excluded from the 15-row final-writer Phase 5 block model.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 transition note; T12 entry 7; MesenCE PPU_WRITE_ANALYSIS section 4.2",
+      "units_count": null,
+      "source_bytes_consumed": 2,
+      "runtime_corroboration": {
+        "sequence_number": 9,
+        "operation_id": "OP-009",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(7)",
+        "destination_start": 8176,
+        "destination_end": 8191,
+        "destination_range": "$1FF0-$1FFF",
+        "decoded_size": 16,
+        "observed_write_count": 16,
+        "decoded_sha256": "4e972baaee2ad54f78153134ef6484cd1a8e383d21582a21a481d4d214161916",
+        "chr_stream_index_start": 16176,
+        "chr_stream_index_end": 16191,
+        "address_matches": 16,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 16,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1,
+          "$DF0C": 15
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 19025791,
+        "cpu_cycle_end": 19026030,
+        "ppu_cycle_start": 19025792,
+        "ppu_cycle_end": 19026031,
+        "cpu_frame_start": 639,
+        "cpu_frame_end": 639,
+        "ppu_frame_start": 639,
+        "ppu_frame_end": 639,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-010",
+      "sequence_number": 10,
+      "operation_type": "explicit_fill",
+      "operation_label": "$92AA clear loop",
+      "loader": "$92AA clear loop",
+      "source_kind": "rom_instruction_clear_loop",
+      "source_function": "$92AA clear loop",
+      "source_cpu_address": 37580,
+      "physical_prg_bank": 8,
+      "source_cpu_range": [
+        37569,
+        37587
+      ],
+      "source_cpu_range_hex": "$92C1-$92D3",
+      "source_prg_offset": 135884,
+      "source_prg_end_offset": 135891,
+      "source_file_offset": 135900,
+      "source_file_end_offset": 135907,
+      "destination_start": 0,
+      "destination_end": 4095,
+      "destination_range": "$0000-$0FFF",
+      "decoded_size": 4096,
+      "decoder": "explicit zero fill ($92AA clear loop; 4,096 x $00)",
+      "decoded_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "runtime_frame_start": 639,
+      "runtime_frame_end": 641,
+      "runtime_call_frame": 639,
+      "observed_writer_pc": [
+        37583
+      ],
+      "observed_writer_pc_hex": [
+        "$92CF"
+      ],
+      "observed_static_store_pcs": [
+        37580
+      ],
+      "observed_static_store_pcs_hex": [
+        "$92CC"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof.",
+        "The $92AA clear loop writes PPU/CHR-RAM $0000-$0FFF, not $2000-$2FFF; the Phase 5 prose target is corrected by I09."
+      ],
+      "table_reference": "$92AA-$93A1; clear code $92C1-$92D3",
+      "table_index": 0,
+      "call_context": "$92AA transition loader: LDX #$00; LDY #$10; STA $2007 at $92CC, after DE1C(7) and before DE1C(8)",
+      "runtime_note": "Frames 639-641; 4,096 writes of value $00 to PPU/CHR-RAM $0000-$0FFF (256 outer iterations x 16 inner iterations); observed return PC $92CF.",
+      "provenance": "Bank 8 $92C1-$92D3 instruction disassembly ($92C1 LDA #$00; $92C3 STA $2006; $92C6 STA $2006; $92C9 TAX; $92CA LDY #$10; $92CC STA $2007; $92CF DEY; $92D0 BNE $92CC; $92D2 DEX; $92D3 BNE $92CA); observed MesenCE session 92AA_CLEAR frame 639-641; PHASE_6_INSPECTION_REPORT.md sections 3-4.",
+      "units_count": null,
+      "source_bytes_consumed": 19,
+      "runtime_corroboration": {
+        "sequence_number": 10,
+        "operation_id": "OP-010",
+        "operation_type": "explicit_fill",
+        "label": "$92AA clear loop",
+        "destination_start": 0,
+        "destination_end": 4095,
+        "destination_range": "$0000-$0FFF",
+        "decoded_size": 4096,
+        "observed_write_count": 4096,
+        "decoded_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+        "chr_stream_index_start": 16192,
+        "chr_stream_index_end": 20287,
+        "address_matches": 4096,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 4096,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$92CF": 4096
+        },
+        "allowed_writer_pc": [
+          37583
+        ],
+        "allowed_writer_pc_hex": [
+          "$92CF"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$92CC"
+        ],
+        "cpu_cycle_start": 19026100,
+        "cpu_cycle_end": 19064913,
+        "ppu_cycle_start": 19026101,
+        "ppu_cycle_end": 19064914,
+        "cpu_frame_start": 639,
+        "cpu_frame_end": 641,
+        "ppu_frame_start": 639,
+        "ppu_frame_end": 641,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-011",
+      "sequence_number": 11,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(8)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 35115,
+      "physical_prg_bank": 8,
+      "source_cpu_range": [
+        35115,
+        35118
+      ],
+      "source_cpu_range_hex": "$892B-$892E",
+      "source_prg_offset": 133419,
+      "source_prg_end_offset": 133422,
+      "source_file_offset": 133435,
+      "source_file_end_offset": 133438,
+      "destination_start": 0,
+      "destination_end": 31,
+      "destination_range": "$0000-$001F",
+      "decoded_size": 32,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "4c2d6d4eefad0593840fda839b6642c0101b6d1393e21ac5f2a25ed748c5d7ab",
+      "runtime_frame_start": 641,
+      "runtime_frame_end": 641,
+      "runtime_call_frame": 641,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 8",
+      "table_index": 8,
+      "call_context": "$92AA transition loader DE1C(8)",
+      "runtime_note": "Transition frame 641; documented as later overwritten by gameplay CHR blocks (DE1C(1) covers $0000-$001F). Excluded from the 15-row final-writer Phase 5 block model.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 transition note; T12 entry 8; MesenCE PPU_WRITE_ANALYSIS section 4.2",
+      "units_count": null,
+      "source_bytes_consumed": 4,
+      "runtime_corroboration": {
+        "sequence_number": 11,
+        "operation_id": "OP-011",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(8)",
+        "destination_start": 0,
+        "destination_end": 31,
+        "destination_range": "$0000-$001F",
+        "decoded_size": 32,
+        "observed_write_count": 32,
+        "decoded_sha256": "4c2d6d4eefad0593840fda839b6642c0101b6d1393e21ac5f2a25ed748c5d7ab",
+        "chr_stream_index_start": 20288,
+        "chr_stream_index_end": 20319,
+        "address_matches": 32,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 32,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 2,
+          "$DF0C": 30
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 19065129,
+        "cpu_cycle_end": 19065684,
+        "ppu_cycle_start": 19065130,
+        "ppu_cycle_end": 19065685,
+        "cpu_frame_start": 641,
+        "cpu_frame_end": 641,
+        "ppu_frame_start": 641,
+        "ppu_frame_end": 641,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-012",
+      "sequence_number": 12,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(4)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 38264,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        38264,
+        38267
+      ],
+      "source_cpu_range_hex": "$9578-$957B",
+      "source_prg_offset": 120184,
+      "source_prg_end_offset": 120187,
+      "source_file_offset": 120200,
+      "source_file_end_offset": 120203,
+      "destination_start": 2048,
+      "destination_end": 2079,
+      "destination_range": "$0800-$081F",
+      "decoded_size": 32,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "runtime_frame_start": 821,
+      "runtime_frame_end": 821,
+      "runtime_call_frame": 821,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 4",
+      "table_index": 4,
+      "call_context": "$EF5A final CHR patch (A=4); $8001 earlier call at frame 821 uses same table entry and identical content",
+      "runtime_note": "Final patch frame 858; overwrites DE1C(6) and the earlier frame-821 DE1C(4) range $0800-$081F.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D44; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 4",
+      "units_count": null,
+      "source_bytes_consumed": 4,
+      "runtime_corroboration": {
+        "sequence_number": 12,
+        "operation_id": "OP-012",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(4)",
+        "destination_start": 2048,
+        "destination_end": 2079,
+        "destination_range": "$0800-$081F",
+        "decoded_size": 32,
+        "observed_write_count": 32,
+        "decoded_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+        "chr_stream_index_start": 20320,
+        "chr_stream_index_end": 20351,
+        "address_matches": 32,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 32,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 2,
+          "$DF0C": 30
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24421741,
+        "cpu_cycle_end": 24422296,
+        "ppu_cycle_start": 24421742,
+        "ppu_cycle_end": 24422297,
+        "cpu_frame_start": 821,
+        "cpu_frame_end": 821,
+        "ppu_frame_start": 821,
+        "ppu_frame_end": 821,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-013",
+      "sequence_number": 13,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(6)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 38264,
+      "physical_prg_bank": 1,
+      "source_cpu_range": [
+        38264,
+        38279
+      ],
+      "source_cpu_range_hex": "$9578-$9587",
+      "source_prg_offset": 21880,
+      "source_prg_end_offset": 21895,
+      "source_file_offset": 21896,
+      "source_file_end_offset": 21911,
+      "destination_start": 2048,
+      "destination_end": 2079,
+      "destination_range": "$0800-$081F",
+      "decoded_size": 32,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "56df00d050f04e7163d3e7d9ee3d5e018e9d573709570169a3ed1076fe7223a1",
+      "runtime_frame_start": 831,
+      "runtime_frame_end": 831,
+      "runtime_call_frame": 831,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 6",
+      "table_index": 6,
+      "call_context": "$882D tail (bank-0 $888A JMP $DE1C with A=6)",
+      "runtime_note": "Room table init frame 831; later overwritten by final DE1C(4) at frame 858.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 6; MesenCE PPU_WRITE_ANALYSIS section 4.2",
+      "units_count": null,
+      "source_bytes_consumed": 16,
+      "runtime_corroboration": {
+        "sequence_number": 13,
+        "operation_id": "OP-013",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(6)",
+        "destination_start": 2048,
+        "destination_end": 2079,
+        "destination_range": "$0800-$081F",
+        "decoded_size": 32,
+        "observed_write_count": 32,
+        "decoded_sha256": "56df00d050f04e7163d3e7d9ee3d5e018e9d573709570169a3ed1076fe7223a1",
+        "chr_stream_index_start": 20352,
+        "chr_stream_index_end": 20383,
+        "address_matches": 32,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 32,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 14,
+          "$DF0C": 18
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24727250,
+        "cpu_cycle_end": 24727985,
+        "ppu_cycle_start": 24727251,
+        "ppu_cycle_end": 24727986,
+        "cpu_frame_start": 831,
+        "cpu_frame_end": 831,
+        "ppu_frame_start": 831,
+        "ppu_frame_end": 831,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-014",
+      "sequence_number": 14,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(0)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 35931,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        35931,
+        36565
+      ],
+      "source_cpu_range_hex": "$8C5B-$8ED5",
+      "source_prg_offset": 117851,
+      "source_prg_end_offset": 118485,
+      "source_file_offset": 117867,
+      "source_file_end_offset": 118501,
+      "destination_start": 7456,
+      "destination_end": 8191,
+      "destination_range": "$1D20-$1FFF",
+      "decoded_size": 736,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "6d555de6897046f70371dbe6777a35f56108420e090a6c1baa97914273eac03c",
+      "runtime_frame_start": 831,
+      "runtime_frame_end": 832,
+      "runtime_call_frame": 831,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 0",
+      "table_index": 0,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; identical first pass frames 831-835 and frame 304 are not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 0",
+      "units_count": null,
+      "source_bytes_consumed": 635,
+      "runtime_corroboration": {
+        "sequence_number": 14,
+        "operation_id": "OP-014",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(0)",
+        "destination_start": 7456,
+        "destination_end": 8191,
+        "destination_range": "$1D20-$1FFF",
+        "decoded_size": 736,
+        "observed_write_count": 736,
+        "decoded_sha256": "6d555de6897046f70371dbe6777a35f56108420e090a6c1baa97914273eac03c",
+        "chr_stream_index_start": 20384,
+        "chr_stream_index_end": 21119,
+        "address_matches": 736,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 736,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 589,
+          "$DF0C": 147
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24728261,
+        "cpu_cycle_end": 24751109,
+        "ppu_cycle_start": 24728262,
+        "ppu_cycle_end": 24751110,
+        "cpu_frame_start": 831,
+        "cpu_frame_end": 832,
+        "ppu_frame_start": 831,
+        "ppu_frame_end": 832,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-015",
+      "sequence_number": 15,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(1)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 36566,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        36566,
+        38356
+      ],
+      "source_cpu_range_hex": "$8ED6-$95D4",
+      "source_prg_offset": 118486,
+      "source_prg_end_offset": 120276,
+      "source_file_offset": 118502,
+      "source_file_end_offset": 120292,
+      "destination_start": 0,
+      "destination_end": 2031,
+      "destination_range": "$0000-$07EF",
+      "decoded_size": 2032,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "48aaa2e989fef9d08012ebd832f6042394f791e9ed138c82a1921b5311ffbc6e",
+      "runtime_frame_start": 832,
+      "runtime_frame_end": 834,
+      "runtime_call_frame": 832,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 1",
+      "table_index": 1,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; identical first pass frames 831-835 and frame 304 are not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 1",
+      "units_count": null,
+      "source_bytes_consumed": 1791,
+      "runtime_corroboration": {
+        "sequence_number": 15,
+        "operation_id": "OP-015",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(1)",
+        "destination_start": 0,
+        "destination_end": 2031,
+        "destination_range": "$0000-$07EF",
+        "decoded_size": 2032,
+        "observed_write_count": 2032,
+        "decoded_sha256": "48aaa2e989fef9d08012ebd832f6042394f791e9ed138c82a1921b5311ffbc6e",
+        "chr_stream_index_start": 21120,
+        "chr_stream_index_end": 23151,
+        "address_matches": 2032,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2032,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1664,
+          "$DF0C": 368
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24751370,
+        "cpu_cycle_end": 24814967,
+        "ppu_cycle_start": 24751371,
+        "ppu_cycle_end": 24814968,
+        "cpu_frame_start": 832,
+        "cpu_frame_end": 834,
+        "ppu_frame_start": 832,
+        "ppu_frame_end": 834,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-016",
+      "sequence_number": 16,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(2)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 38268,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        38268,
+        38838
+      ],
+      "source_cpu_range_hex": "$957C-$97B6",
+      "source_prg_offset": 120188,
+      "source_prg_end_offset": 120758,
+      "source_file_offset": 120204,
+      "source_file_end_offset": 120774,
+      "destination_start": 2080,
+      "destination_end": 2703,
+      "destination_range": "$0820-$0A8F",
+      "decoded_size": 624,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "227203c7620bb570b8227ee8e6c2820c7f40d8cf70a22adc8e626057f54429d7",
+      "runtime_frame_start": 834,
+      "runtime_frame_end": 835,
+      "runtime_call_frame": 834,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 2",
+      "table_index": 2,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; identical first pass frames 831-835 are not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 2",
+      "units_count": null,
+      "source_bytes_consumed": 571,
+      "runtime_corroboration": {
+        "sequence_number": 16,
+        "operation_id": "OP-016",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(2)",
+        "destination_start": 2080,
+        "destination_end": 2703,
+        "destination_range": "$0820-$0A8F",
+        "decoded_size": 624,
+        "observed_write_count": 624,
+        "decoded_sha256": "227203c7620bb570b8227ee8e6c2820c7f40d8cf70a22adc8e626057f54429d7",
+        "chr_stream_index_start": 23152,
+        "chr_stream_index_end": 23775,
+        "address_matches": 624,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 624,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 532,
+          "$DF0C": 92
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24815228,
+        "cpu_cycle_end": 24835106,
+        "ppu_cycle_start": 24815229,
+        "ppu_cycle_end": 24835107,
+        "cpu_frame_start": 834,
+        "cpu_frame_end": 835,
+        "ppu_frame_start": 834,
+        "ppu_frame_end": 835,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-017",
+      "sequence_number": 17,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(3)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 40151,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        40151,
+        40272
+      ],
+      "source_cpu_range_hex": "$9CD7-$9D50",
+      "source_prg_offset": 122071,
+      "source_prg_end_offset": 122192,
+      "source_file_offset": 122087,
+      "source_file_end_offset": 122208,
+      "destination_start": 3312,
+      "destination_end": 3439,
+      "destination_range": "$0CF0-$0D6F",
+      "decoded_size": 128,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "a384769e733c60a073a1dab9e5d5172b45e97bcffbbc424e4395aa8c9e71b7a9",
+      "runtime_frame_start": 835,
+      "runtime_frame_end": 835,
+      "runtime_call_frame": 835,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 3",
+      "table_index": 3,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; range later overwritten in two halves by room inline list entries 2 and 3 at frame 855; identical first pass frames 831-835 not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D41; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 3",
+      "units_count": null,
+      "source_bytes_consumed": 122,
+      "runtime_corroboration": {
+        "sequence_number": 17,
+        "operation_id": "OP-017",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(3)",
+        "destination_start": 3312,
+        "destination_end": 3439,
+        "destination_range": "$0CF0-$0D6F",
+        "decoded_size": 128,
+        "observed_write_count": 128,
+        "decoded_sha256": "a384769e733c60a073a1dab9e5d5172b45e97bcffbbc424e4395aa8c9e71b7a9",
+        "chr_stream_index_start": 23776,
+        "chr_stream_index_end": 23903,
+        "address_matches": 128,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 128,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 114,
+          "$DF0C": 14
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 24835364,
+        "cpu_cycle_end": 24839410,
+        "ppu_cycle_start": 24835365,
+        "ppu_cycle_end": 24839411,
+        "cpu_frame_start": 835,
+        "cpu_frame_end": 835,
+        "ppu_frame_start": 835,
+        "ppu_frame_end": 835,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-018",
+      "sequence_number": 18,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(0)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 35931,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        35931,
+        36565
+      ],
+      "source_cpu_range_hex": "$8C5B-$8ED5",
+      "source_prg_offset": 117851,
+      "source_prg_end_offset": 118485,
+      "source_file_offset": 117867,
+      "source_file_end_offset": 118501,
+      "destination_start": 7456,
+      "destination_end": 8191,
+      "destination_range": "$1D20-$1FFF",
+      "decoded_size": 736,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "6d555de6897046f70371dbe6777a35f56108420e090a6c1baa97914273eac03c",
+      "runtime_frame_start": 848,
+      "runtime_frame_end": 849,
+      "runtime_call_frame": 848,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 0",
+      "table_index": 0,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; identical first pass frames 831-835 and frame 304 are not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 0",
+      "units_count": null,
+      "source_bytes_consumed": 635,
+      "runtime_corroboration": {
+        "sequence_number": 18,
+        "operation_id": "OP-018",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(0)",
+        "destination_start": 7456,
+        "destination_end": 8191,
+        "destination_range": "$1D20-$1FFF",
+        "decoded_size": 736,
+        "observed_write_count": 736,
+        "decoded_sha256": "6d555de6897046f70371dbe6777a35f56108420e090a6c1baa97914273eac03c",
+        "chr_stream_index_start": 23904,
+        "chr_stream_index_end": 24639,
+        "address_matches": 736,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 736,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 589,
+          "$DF0C": 147
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25235017,
+        "cpu_cycle_end": 25258526,
+        "ppu_cycle_start": 25235018,
+        "ppu_cycle_end": 25258527,
+        "cpu_frame_start": 848,
+        "cpu_frame_end": 849,
+        "ppu_frame_start": 848,
+        "ppu_frame_end": 849,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-019",
+      "sequence_number": 19,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(1)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 36566,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        36566,
+        38356
+      ],
+      "source_cpu_range_hex": "$8ED6-$95D4",
+      "source_prg_offset": 118486,
+      "source_prg_end_offset": 120276,
+      "source_file_offset": 118502,
+      "source_file_end_offset": 120292,
+      "destination_start": 0,
+      "destination_end": 2031,
+      "destination_range": "$0000-$07EF",
+      "decoded_size": 2032,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "48aaa2e989fef9d08012ebd832f6042394f791e9ed138c82a1921b5311ffbc6e",
+      "runtime_frame_start": 849,
+      "runtime_frame_end": 851,
+      "runtime_call_frame": 849,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 1",
+      "table_index": 1,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; identical first pass frames 831-835 and frame 304 are not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 1",
+      "units_count": null,
+      "source_bytes_consumed": 1791,
+      "runtime_corroboration": {
+        "sequence_number": 19,
+        "operation_id": "OP-019",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(1)",
+        "destination_start": 0,
+        "destination_end": 2031,
+        "destination_range": "$0000-$07EF",
+        "decoded_size": 2032,
+        "observed_write_count": 2032,
+        "decoded_sha256": "48aaa2e989fef9d08012ebd832f6042394f791e9ed138c82a1921b5311ffbc6e",
+        "chr_stream_index_start": 24640,
+        "chr_stream_index_end": 26671,
+        "address_matches": 2032,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 2032,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 1664,
+          "$DF0C": 368
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25258787,
+        "cpu_cycle_end": 25323668,
+        "ppu_cycle_start": 25258788,
+        "ppu_cycle_end": 25323669,
+        "cpu_frame_start": 849,
+        "cpu_frame_end": 851,
+        "ppu_frame_start": 849,
+        "ppu_frame_end": 851,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-020",
+      "sequence_number": 20,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(2)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 38268,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        38268,
+        38838
+      ],
+      "source_cpu_range_hex": "$957C-$97B6",
+      "source_prg_offset": 120188,
+      "source_prg_end_offset": 120758,
+      "source_file_offset": 120204,
+      "source_file_end_offset": 120774,
+      "destination_start": 2080,
+      "destination_end": 2703,
+      "destination_range": "$0820-$0A8F",
+      "decoded_size": 624,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "227203c7620bb570b8227ee8e6c2820c7f40d8cf70a22adc8e626057f54429d7",
+      "runtime_frame_start": 851,
+      "runtime_frame_end": 852,
+      "runtime_call_frame": 851,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 2",
+      "table_index": 2,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; identical first pass frames 831-835 are not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 2",
+      "units_count": null,
+      "source_bytes_consumed": 571,
+      "runtime_corroboration": {
+        "sequence_number": 20,
+        "operation_id": "OP-020",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(2)",
+        "destination_start": 2080,
+        "destination_end": 2703,
+        "destination_range": "$0820-$0A8F",
+        "decoded_size": 624,
+        "observed_write_count": 624,
+        "decoded_sha256": "227203c7620bb570b8227ee8e6c2820c7f40d8cf70a22adc8e626057f54429d7",
+        "chr_stream_index_start": 26672,
+        "chr_stream_index_end": 27295,
+        "address_matches": 624,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 624,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 532,
+          "$DF0C": 92
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25323929,
+        "cpu_cycle_end": 25344418,
+        "ppu_cycle_start": 25323930,
+        "ppu_cycle_end": 25344419,
+        "cpu_frame_start": 851,
+        "cpu_frame_end": 852,
+        "ppu_frame_start": 851,
+        "ppu_frame_end": 852,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-021",
+      "sequence_number": 21,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(3)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 40151,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        40151,
+        40272
+      ],
+      "source_cpu_range_hex": "$9CD7-$9D50",
+      "source_prg_offset": 122071,
+      "source_prg_end_offset": 122192,
+      "source_file_offset": 122087,
+      "source_file_end_offset": 122208,
+      "destination_start": 3312,
+      "destination_end": 3439,
+      "destination_range": "$0CF0-$0D6F",
+      "decoded_size": 128,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "a384769e733c60a073a1dab9e5d5172b45e97bcffbbc424e4395aa8c9e71b7a9",
+      "runtime_frame_start": 852,
+      "runtime_frame_end": 852,
+      "runtime_call_frame": 852,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 3",
+      "table_index": 3,
+      "call_context": "$C1E3 initial gameplay CHR loader (0..3) called from $EF43/$C6B7",
+      "runtime_note": "Second reload frames 848-852; range later overwritten in two halves by room inline list entries 2 and 3 at frame 855; identical first pass frames 831-835 not separately simulated.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D41; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 3",
+      "units_count": null,
+      "source_bytes_consumed": 122,
+      "runtime_corroboration": {
+        "sequence_number": 21,
+        "operation_id": "OP-021",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(3)",
+        "destination_start": 3312,
+        "destination_end": 3439,
+        "destination_range": "$0CF0-$0D6F",
+        "decoded_size": 128,
+        "observed_write_count": 128,
+        "decoded_sha256": "a384769e733c60a073a1dab9e5d5172b45e97bcffbbc424e4395aa8c9e71b7a9",
+        "chr_stream_index_start": 27296,
+        "chr_stream_index_end": 27423,
+        "address_matches": 128,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 128,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 114,
+          "$DF0C": 14
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25344676,
+        "cpu_cycle_end": 25348722,
+        "ppu_cycle_start": 25344677,
+        "ppu_cycle_end": 25348723,
+        "cpu_frame_start": 852,
+        "cpu_frame_end": 852,
+        "ppu_frame_start": 852,
+        "ppu_frame_end": 852,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-022",
+      "sequence_number": 22,
+      "operation_type": "room_inline_tile_rle_decode",
+      "operation_label": "Room inline entry 1",
+      "loader": "$C6C2 inline CHR list -> $DEBF",
+      "source_kind": "room_inline_chr_list",
+      "source_function": "$C6C2 inline CHR list -> $DEBF",
+      "source_cpu_address": 32769,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        32769,
+        35645
+      ],
+      "source_cpu_range_hex": "$8001-$8B3D",
+      "source_prg_offset": 114689,
+      "source_prg_end_offset": 117565,
+      "source_file_offset": 114705,
+      "source_file_end_offset": 117581,
+      "destination_start": 4096,
+      "destination_end": 7423,
+      "destination_range": "$1000-$1CFF",
+      "decoded_size": 3328,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "656897ef022e74ea804fb8fb8894fc15bbc03bc84ffea563089f7fa1e2e579b2",
+      "runtime_frame_start": 852,
+      "runtime_frame_end": 855,
+      "runtime_call_frame": 852,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "room 0 header inline CHR list entry 1",
+      "table_index": 1,
+      "call_context": "$C500/$C6BA-$C6FF room inline CHR list entry 1 (bank 7, tiles 208, addr unit $00)",
+      "runtime_note": "Frames 852-855; observed runtime session room inline entry 1.",
+      "provenance": "Room 0 T05 header inline CHR list entry 1 at $9FEE (raw 07d0000180); $C6C2 -> $DEBF; observed MesenCE Companion Capture 01; PHASE_6_INSPECTION_REPORT.md section 5.",
+      "units_count": null,
+      "source_bytes_consumed": 2877,
+      "runtime_corroboration": {
+        "sequence_number": 22,
+        "operation_id": "OP-022",
+        "operation_type": "room_inline_tile_rle_decode",
+        "label": "Room inline entry 1",
+        "destination_start": 4096,
+        "destination_end": 7423,
+        "destination_range": "$1000-$1CFF",
+        "decoded_size": 3328,
+        "observed_write_count": 3328,
+        "decoded_sha256": "656897ef022e74ea804fb8fb8894fc15bbc03bc84ffea563089f7fa1e2e579b2",
+        "chr_stream_index_start": 27424,
+        "chr_stream_index_end": 30751,
+        "address_matches": 3328,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 3328,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 2669,
+          "$DF0C": 659
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25349015,
+        "cpu_cycle_end": 25454615,
+        "ppu_cycle_start": 25349016,
+        "ppu_cycle_end": 25454616,
+        "cpu_frame_start": 852,
+        "cpu_frame_end": 855,
+        "ppu_frame_start": 852,
+        "ppu_frame_end": 855,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-023",
+      "sequence_number": 23,
+      "operation_type": "room_inline_tile_rle_decode",
+      "operation_label": "Room inline entry 2",
+      "loader": "$C6C2 inline CHR list -> $DEBF",
+      "source_kind": "room_inline_chr_list",
+      "source_function": "$C6C2 inline CHR list -> $DEBF",
+      "source_cpu_address": 40151,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        40151,
+        40212
+      ],
+      "source_cpu_range_hex": "$9CD7-$9D14",
+      "source_prg_offset": 122071,
+      "source_prg_end_offset": 122132,
+      "source_file_offset": 122087,
+      "source_file_end_offset": 122148,
+      "destination_start": 3312,
+      "destination_end": 3375,
+      "destination_range": "$0CF0-$0D2F",
+      "decoded_size": 64,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "6edf42b3fc9e6057a18931e3403996ab9f9019f70448a9275ea22a4531f067e6",
+      "runtime_frame_start": 855,
+      "runtime_frame_end": 855,
+      "runtime_call_frame": 855,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "room 0 header inline CHR list entry 2",
+      "table_index": 2,
+      "call_context": "$C500/$C6BA-$C6FF room inline CHR list entry 2 (bank 7, tiles 4, addr unit $CF)",
+      "runtime_note": "Frames 855-855; observed runtime session room inline entry 2.",
+      "provenance": "Room 0 T05 header inline CHR list entry 2 at $9FF4 (raw 0704cfd79c); $C6C2 -> $DEBF; observed MesenCE Companion Capture 01; PHASE_6_INSPECTION_REPORT.md section 5.",
+      "units_count": null,
+      "source_bytes_consumed": 62,
+      "runtime_corroboration": {
+        "sequence_number": 23,
+        "operation_id": "OP-023",
+        "operation_type": "room_inline_tile_rle_decode",
+        "label": "Room inline entry 2",
+        "destination_start": 3312,
+        "destination_end": 3375,
+        "destination_range": "$0CF0-$0D2F",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "6edf42b3fc9e6057a18931e3403996ab9f9019f70448a9275ea22a4531f067e6",
+        "chr_stream_index_start": 30752,
+        "chr_stream_index_end": 30815,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 58,
+          "$DF0C": 6
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25454892,
+        "cpu_cycle_end": 25456894,
+        "ppu_cycle_start": 25454893,
+        "ppu_cycle_end": 25456895,
+        "cpu_frame_start": 855,
+        "cpu_frame_end": 855,
+        "ppu_frame_start": 855,
+        "ppu_frame_end": 855,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-024",
+      "sequence_number": 24,
+      "operation_type": "room_inline_tile_rle_decode",
+      "operation_label": "Room inline entry 3",
+      "loader": "$C6C2 inline CHR list -> $DEBF",
+      "source_kind": "room_inline_chr_list",
+      "source_function": "$C6C2 inline CHR list -> $DEBF",
+      "source_cpu_address": 40213,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        40213,
+        40272
+      ],
+      "source_cpu_range_hex": "$9D15-$9D50",
+      "source_prg_offset": 122133,
+      "source_prg_end_offset": 122192,
+      "source_file_offset": 122149,
+      "source_file_end_offset": 122208,
+      "destination_start": 3376,
+      "destination_end": 3439,
+      "destination_range": "$0D30-$0D6F",
+      "decoded_size": 64,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "98a6ae0897e26a29a4b8449077f5e40a2633692285f5726bfd099e8055110df4",
+      "runtime_frame_start": 855,
+      "runtime_frame_end": 855,
+      "runtime_call_frame": 855,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "room 0 header inline CHR list entry 3",
+      "table_index": 3,
+      "call_context": "$C500/$C6BA-$C6FF room inline CHR list entry 3 (bank 7, tiles 4, addr unit $D3)",
+      "runtime_note": "Frames 855-855; observed runtime session room inline entry 3.",
+      "provenance": "Room 0 T05 header inline CHR list entry 3 at $9FF9 (raw 0704d3159d); $C6C2 -> $DEBF; observed MesenCE Companion Capture 01; PHASE_6_INSPECTION_REPORT.md section 5.",
+      "units_count": null,
+      "source_bytes_consumed": 60,
+      "runtime_corroboration": {
+        "sequence_number": 24,
+        "operation_id": "OP-024",
+        "operation_type": "room_inline_tile_rle_decode",
+        "label": "Room inline entry 3",
+        "destination_start": 3376,
+        "destination_end": 3439,
+        "destination_range": "$0D30-$0D6F",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "98a6ae0897e26a29a4b8449077f5e40a2633692285f5726bfd099e8055110df4",
+        "chr_stream_index_start": 30816,
+        "chr_stream_index_end": 30879,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 56,
+          "$DF0C": 8
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25457160,
+        "cpu_cycle_end": 25459126,
+        "ppu_cycle_start": 25457161,
+        "ppu_cycle_end": 25459127,
+        "cpu_frame_start": 855,
+        "cpu_frame_end": 855,
+        "ppu_frame_start": 855,
+        "ppu_frame_end": 855,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-025",
+      "sequence_number": 25,
+      "operation_type": "room_inline_tile_rle_decode",
+      "operation_label": "Room inline entry 4",
+      "loader": "$C6C2 inline CHR list -> $DEBF",
+      "source_kind": "room_inline_chr_list",
+      "source_function": "$C6C2 inline CHR list -> $DEBF",
+      "source_cpu_address": 46435,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        46435,
+        46814
+      ],
+      "source_cpu_range_hex": "$B563-$B6DE",
+      "source_prg_offset": 128355,
+      "source_prg_end_offset": 128734,
+      "source_file_offset": 128371,
+      "source_file_end_offset": 128750,
+      "destination_start": 2800,
+      "destination_end": 3215,
+      "destination_range": "$0AF0-$0C8F",
+      "decoded_size": 416,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "c959f36df1501b7c3a01b0a3c8aae0860b3fad69bdd23c82861edb5b7b74e930",
+      "runtime_frame_start": 855,
+      "runtime_frame_end": 856,
+      "runtime_call_frame": 855,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "room 0 header inline CHR list entry 4",
+      "table_index": 4,
+      "call_context": "$C500/$C6BA-$C6FF room inline CHR list entry 4 (bank 7, tiles 26, addr unit $AF)",
+      "runtime_note": "Frames 855-856; observed runtime session room inline entry 4.",
+      "provenance": "Room 0 T05 header inline CHR list entry 4 at $9FFE (raw 071aaf63b5); $C6C2 -> $DEBF; observed MesenCE Companion Capture 01; PHASE_6_INSPECTION_REPORT.md section 5.",
+      "units_count": null,
+      "source_bytes_consumed": 380,
+      "runtime_corroboration": {
+        "sequence_number": 25,
+        "operation_id": "OP-025",
+        "operation_type": "room_inline_tile_rle_decode",
+        "label": "Room inline entry 4",
+        "destination_start": 2800,
+        "destination_end": 3215,
+        "destination_range": "$0AF0-$0C8F",
+        "decoded_size": 416,
+        "observed_write_count": 416,
+        "decoded_sha256": "c959f36df1501b7c3a01b0a3c8aae0860b3fad69bdd23c82861edb5b7b74e930",
+        "chr_stream_index_start": 30880,
+        "chr_stream_index_end": 31295,
+        "address_matches": 416,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 416,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 354,
+          "$DF0C": 62
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25459395,
+        "cpu_cycle_end": 25473262,
+        "ppu_cycle_start": 25459396,
+        "ppu_cycle_end": 25473263,
+        "cpu_frame_start": 855,
+        "cpu_frame_end": 856,
+        "ppu_frame_start": 855,
+        "ppu_frame_end": 856,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-026",
+      "sequence_number": 26,
+      "operation_type": "dea2_tile_rle_decode",
+      "operation_label": "Object slot 0",
+      "loader": "$DEA2 -> $DEBF",
+      "source_kind": "room_object_table_entry0",
+      "source_function": "$DEA2 -> $DEBF",
+      "source_cpu_address": 32772,
+      "physical_prg_bank": 3,
+      "source_cpu_range": [
+        32772,
+        32779
+      ],
+      "source_cpu_range_hex": "$8004-$800B",
+      "source_prg_offset": 49156,
+      "source_prg_end_offset": 49163,
+      "source_file_offset": 49172,
+      "source_file_end_offset": 49179,
+      "destination_start": 3440,
+      "destination_end": 3503,
+      "destination_range": "$0D70-$0DAF",
+      "decoded_size": 64,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+      "runtime_frame_start": 857,
+      "runtime_frame_end": 857,
+      "runtime_call_frame": 857,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T13 $F599 entry 0 / DEA2 addr unit $D7",
+      "table_index": 0,
+      "call_context": "$888D/$8920 HUD slot 0: entry 0 source pointer, bank $19=3, tile address unit $D7",
+      "runtime_note": "Frames 857-857; Frame 857; four HUD slots copy the same 4-tile bank-3 block to distinct destinations.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D46; T13 entry 0 at $F599; $888D/$8920; GF02/GF06",
+      "units_count": null,
+      "source_bytes_consumed": 8,
+      "runtime_corroboration": {
+        "sequence_number": 26,
+        "operation_id": "OP-026",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Object slot 0",
+        "destination_start": 3440,
+        "destination_end": 3503,
+        "destination_range": "$0D70-$0DAF",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "chr_stream_index_start": 31296,
+        "chr_stream_index_end": 31359,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 4,
+          "$DF0C": 60
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25491968,
+        "cpu_cycle_end": 25493155,
+        "ppu_cycle_start": 25491969,
+        "ppu_cycle_end": 25493156,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-027",
+      "sequence_number": 27,
+      "operation_type": "dea2_tile_rle_decode",
+      "operation_label": "Object slot 1",
+      "loader": "$DEA2 -> $DEBF",
+      "source_kind": "room_object_table_entry0",
+      "source_function": "$DEA2 -> $DEBF",
+      "source_cpu_address": 32772,
+      "physical_prg_bank": 3,
+      "source_cpu_range": [
+        32772,
+        32779
+      ],
+      "source_cpu_range_hex": "$8004-$800B",
+      "source_prg_offset": 49156,
+      "source_prg_end_offset": 49163,
+      "source_file_offset": 49172,
+      "source_file_end_offset": 49179,
+      "destination_start": 3504,
+      "destination_end": 3567,
+      "destination_range": "$0DB0-$0DEF",
+      "decoded_size": 64,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+      "runtime_frame_start": 857,
+      "runtime_frame_end": 857,
+      "runtime_call_frame": 857,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T13 $F599 entry 0 / DEA2 addr unit $DB",
+      "table_index": 0,
+      "call_context": "$888D/$8920 HUD slot 1: entry 0 source pointer, bank $19=3, tile address unit $DB",
+      "runtime_note": "Frames 857-857; Frame 857; four HUD slots copy the same 4-tile bank-3 block to distinct destinations.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D46; T13 entry 0 at $F599; $888D/$8920; GF02/GF06",
+      "units_count": null,
+      "source_bytes_consumed": 8,
+      "runtime_corroboration": {
+        "sequence_number": 27,
+        "operation_id": "OP-027",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Object slot 1",
+        "destination_start": 3504,
+        "destination_end": 3567,
+        "destination_range": "$0DB0-$0DEF",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "chr_stream_index_start": 31360,
+        "chr_stream_index_end": 31423,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 4,
+          "$DF0C": 60
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25493582,
+        "cpu_cycle_end": 25494769,
+        "ppu_cycle_start": 25493583,
+        "ppu_cycle_end": 25494770,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-028",
+      "sequence_number": 28,
+      "operation_type": "dea2_tile_rle_decode",
+      "operation_label": "Object slot 2",
+      "loader": "$DEA2 -> $DEBF",
+      "source_kind": "room_object_table_entry0",
+      "source_function": "$DEA2 -> $DEBF",
+      "source_cpu_address": 32772,
+      "physical_prg_bank": 3,
+      "source_cpu_range": [
+        32772,
+        32779
+      ],
+      "source_cpu_range_hex": "$8004-$800B",
+      "source_prg_offset": 49156,
+      "source_prg_end_offset": 49163,
+      "source_file_offset": 49172,
+      "source_file_end_offset": 49179,
+      "destination_start": 3568,
+      "destination_end": 3631,
+      "destination_range": "$0DF0-$0E2F",
+      "decoded_size": 64,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+      "runtime_frame_start": 857,
+      "runtime_frame_end": 857,
+      "runtime_call_frame": 857,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T13 $F599 entry 0 / DEA2 addr unit $DF",
+      "table_index": 0,
+      "call_context": "$888D/$8920 HUD slot 2: entry 0 source pointer, bank $19=3, tile address unit $DF",
+      "runtime_note": "Frames 857-857; Frame 857; four HUD slots copy the same 4-tile bank-3 block to distinct destinations.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D46; T13 entry 0 at $F599; $888D/$8920; GF02/GF06",
+      "units_count": null,
+      "source_bytes_consumed": 8,
+      "runtime_corroboration": {
+        "sequence_number": 28,
+        "operation_id": "OP-028",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Object slot 2",
+        "destination_start": 3568,
+        "destination_end": 3631,
+        "destination_range": "$0DF0-$0E2F",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "chr_stream_index_start": 31424,
+        "chr_stream_index_end": 31487,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 4,
+          "$DF0C": 60
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25495199,
+        "cpu_cycle_end": 25496386,
+        "ppu_cycle_start": 25495200,
+        "ppu_cycle_end": 25496387,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-029",
+      "sequence_number": 29,
+      "operation_type": "dea2_tile_rle_decode",
+      "operation_label": "Object slot 3",
+      "loader": "$DEA2 -> $DEBF",
+      "source_kind": "room_object_table_entry0",
+      "source_function": "$DEA2 -> $DEBF",
+      "source_cpu_address": 32772,
+      "physical_prg_bank": 3,
+      "source_cpu_range": [
+        32772,
+        32779
+      ],
+      "source_cpu_range_hex": "$8004-$800B",
+      "source_prg_offset": 49156,
+      "source_prg_end_offset": 49163,
+      "source_file_offset": 49172,
+      "source_file_end_offset": 49179,
+      "destination_start": 3632,
+      "destination_end": 3695,
+      "destination_range": "$0E30-$0E6F",
+      "decoded_size": 64,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+      "runtime_frame_start": 857,
+      "runtime_frame_end": 857,
+      "runtime_call_frame": 857,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T13 $F599 entry 0 / DEA2 addr unit $E3",
+      "table_index": 0,
+      "call_context": "$888D/$8920 HUD slot 3: entry 0 source pointer, bank $19=3, tile address unit $E3",
+      "runtime_note": "Frames 857-857; Frame 857; four HUD slots copy the same 4-tile bank-3 block to distinct destinations.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D46; T13 entry 0 at $F599; $888D/$8920; GF02/GF06",
+      "units_count": null,
+      "source_bytes_consumed": 8,
+      "runtime_corroboration": {
+        "sequence_number": 29,
+        "operation_id": "OP-029",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Object slot 3",
+        "destination_start": 3632,
+        "destination_end": 3695,
+        "destination_range": "$0E30-$0E6F",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "chr_stream_index_start": 31488,
+        "chr_stream_index_end": 31551,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 4,
+          "$DF0C": 60
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25496816,
+        "cpu_cycle_end": 25498003,
+        "ppu_cycle_start": 25496817,
+        "ppu_cycle_end": 25498004,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-030",
+      "sequence_number": 30,
+      "operation_type": "dea2_tile_rle_decode",
+      "operation_label": "Room entry 9",
+      "loader": "$DEA2 -> $DEBF",
+      "source_kind": "room_object_table_room_scan",
+      "source_function": "$DEA2 -> $DEBF",
+      "source_cpu_address": 34323,
+      "physical_prg_bank": 3,
+      "source_cpu_range": [
+        34323,
+        34376
+      ],
+      "source_cpu_range_hex": "$8613-$8648",
+      "source_prg_offset": 50707,
+      "source_prg_end_offset": 50760,
+      "source_file_offset": 50723,
+      "source_file_end_offset": 50776,
+      "destination_start": 3696,
+      "destination_end": 3759,
+      "destination_range": "$0E70-$0EAF",
+      "decoded_size": 64,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "6a2ade3014fe2e3abed423144e8a076af0adbee0c468791e9196d1b473865d00",
+      "runtime_frame_start": 857,
+      "runtime_frame_end": 857,
+      "runtime_call_frame": 857,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T13 $F599 entry 9 / DEA2 addr unit $E7",
+      "table_index": 9,
+      "call_context": "$888D/$8920 room scan match T13 entry 9: room id 0, field3=$28, source pointer $8613, tile address unit $E7",
+      "runtime_note": "Frames 857-857; Frame 857; room-object CHR block from bank 3.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D47; $888D scan of 64 T13 entries; $8920; GF02/GF06",
+      "units_count": null,
+      "source_bytes_consumed": 54,
+      "runtime_corroboration": {
+        "sequence_number": 30,
+        "operation_id": "OP-030",
+        "operation_type": "dea2_tile_rle_decode",
+        "label": "Room entry 9",
+        "destination_start": 3696,
+        "destination_end": 3759,
+        "destination_range": "$0E70-$0EAF",
+        "decoded_size": 64,
+        "observed_write_count": 64,
+        "decoded_sha256": "6a2ade3014fe2e3abed423144e8a076af0adbee0c468791e9196d1b473865d00",
+        "chr_stream_index_start": 31552,
+        "chr_stream_index_end": 31615,
+        "address_matches": 64,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 64,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 50,
+          "$DF0C": 14
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25498843,
+        "cpu_cycle_end": 25500720,
+        "ppu_cycle_start": 25498844,
+        "ppu_cycle_end": 25500721,
+        "cpu_frame_start": 857,
+        "cpu_frame_end": 857,
+        "ppu_frame_start": 857,
+        "ppu_frame_end": 857,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    },
+    {
+      "operation_id": "OP-031",
+      "sequence_number": 31,
+      "operation_type": "de1c_tile_rle_decode",
+      "operation_label": "DE1C(4)",
+      "loader": "$DE1C -> $DEBF",
+      "source_kind": "t12_de1c_table",
+      "source_function": "$DE1C -> $DEBF",
+      "source_cpu_address": 38264,
+      "physical_prg_bank": 7,
+      "source_cpu_range": [
+        38264,
+        38267
+      ],
+      "source_cpu_range_hex": "$9578-$957B",
+      "source_prg_offset": 120184,
+      "source_prg_end_offset": 120187,
+      "source_file_offset": 120200,
+      "source_file_end_offset": 120203,
+      "destination_start": 2048,
+      "destination_end": 2079,
+      "destination_range": "$0800-$081F",
+      "decoded_size": 32,
+      "decoder": "DEBF byte-oriented 16-byte tile-row RLE decoder (fixed bank $DEBF-$DF1D; reused from chr_ram_verifier)",
+      "decoded_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "runtime_frame_start": 858,
+      "runtime_frame_end": 858,
+      "runtime_call_frame": 858,
+      "observed_writer_pc": [
+        57090,
+        57100
+      ],
+      "observed_writer_pc_hex": [
+        "$DF02",
+        "$DF0C"
+      ],
+      "observed_static_store_pcs": [
+        57087,
+        57097
+      ],
+      "observed_static_store_pcs_hex": [
+        "$DEFF",
+        "$DF09"
+      ],
+      "evidence_refs": [
+        "EVD-0024",
+        "EVD-0025"
+      ],
+      "derivation_class": "statically_reconstructed",
+      "runtime_observation": "directly_observed",
+      "confidence": "STRONGLY INFERRED",
+      "limitations": [
+        "Static reconstruction covers the observed room-0 frame-960 execution path and input script only.",
+        "Operation ordering follows the observed MesenCE Companion Capture 01 session order; frame labels alone are not used to establish ordering.",
+        "Runtime trace bytes are used only for corroboration and are never inputs to static decoding.",
+        "Emulator capture and cross-emulator agreement are not hardware proof."
+      ],
+      "table_reference": "T12 $DD59-$DE1B entry 4",
+      "table_index": 4,
+      "call_context": "$EF5A final CHR patch (A=4); $8001 earlier call at frame 821 uses same table entry and identical content",
+      "runtime_note": "Final patch frame 858; overwrites DE1C(6) and the earlier frame-821 DE1C(4) range $0800-$081F.",
+      "provenance": "docs/phase-5/EVIDENCE_INDEX.md section 3.2 / D44; docs/phase-5/SEMANTIC_RECONSTRUCTION_REPORT.md section 8.1; T12 entry 4",
+      "units_count": null,
+      "source_bytes_consumed": 4,
+      "runtime_corroboration": {
+        "sequence_number": 31,
+        "operation_id": "OP-031",
+        "operation_type": "de1c_tile_rle_decode",
+        "label": "DE1C(4)",
+        "destination_start": 2048,
+        "destination_end": 2079,
+        "destination_range": "$0800-$081F",
+        "decoded_size": 32,
+        "observed_write_count": 32,
+        "decoded_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+        "chr_stream_index_start": 31616,
+        "chr_stream_index_end": 31647,
+        "address_matches": 32,
+        "address_mismatches": 0,
+        "address_mismatch_samples": [],
+        "value_matches": 32,
+        "value_mismatches": 0,
+        "value_mismatch_samples": [],
+        "writer_pc_mismatches": 0,
+        "writer_pc_mismatch_samples": [],
+        "writer_pc_counts": {
+          "$DF02": 2,
+          "$DF0C": 30
+        },
+        "allowed_writer_pc": [
+          57090,
+          57100
+        ],
+        "allowed_writer_pc_hex": [
+          "$DF02",
+          "$DF0C"
+        ],
+        "allowed_static_store_pc_hex": [
+          "$DEFF",
+          "$DF09"
+        ],
+        "cpu_cycle_start": 25520645,
+        "cpu_cycle_end": 25521200,
+        "ppu_cycle_start": 25520646,
+        "ppu_cycle_end": 25521201,
+        "cpu_frame_start": 858,
+        "cpu_frame_end": 858,
+        "ppu_frame_start": 858,
+        "ppu_frame_end": 858,
+        "runtime_observation": "directly_observed",
+        "status": "matched"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "all_assets_identical": true,
+  "asset_files_differing": [],
+  "capture_bytes_used_as_reconstruction_input": false,
+  "commands": [
+    "python tools/game_ir/extract_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract",
+    "python tools/game_ir/extract_phase9_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract",
+    "python tools/game_ir/extract_phase10_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract",
+    "python tools/game_ir/extract_phase11_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract",
+    "python tools/game_ir/extract_phase12_assets.py --out-root output/semantic-model-v2/phase-12/verification/reextract"
+  ],
+  "files_count": 113,
+  "manifest_identical": true,
+  "manifest_sha256_reextract": "35be445ffe6059d5c8b3bcb291d3df0d53c72a628056d95515d09344753f7957",
+  "manifest_sha256_shipped": "35be445ffe6059d5c8b3bcb291d3df0d53c72a628056d95515d09344753f7957",
+  "resource_count": 112,
+  "result": "PASS",
+  "schema": "rom-inspector-phase12-reextraction-check/1"
+}

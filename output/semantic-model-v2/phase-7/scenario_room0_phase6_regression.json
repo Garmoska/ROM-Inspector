@@ -1,0 +1,646 @@
+{
+  "schema": "rom-inspector-phase7-scenario/1",
+  "scenario_id": "scenario_room0_phase6_regression",
+  "description": "Room-0 Phase 6 regression through the generic scenario layer: intro prelude (V01) followed by the new-game/transition path and room-0 enter (V02), with observed Companion Capture 01 execution intervals. 31 operations, 31,648 writes.",
+  "initial_state": {
+    "kind": "power_on_unknown",
+    "description": "All 8,192 CHR-RAM bytes start unknown; no capture bytes are inputs."
+  },
+  "initial_room": 0,
+  "input_script": {
+    "windows": [
+      {
+        "start": 620,
+        "end": 623,
+        "buttons": [
+          "start"
+        ]
+      },
+      {
+        "start": 820,
+        "end": 823,
+        "buttons": [
+          "start"
+        ]
+      },
+      {
+        "start": 920,
+        "end": 923,
+        "buttons": [
+          "start"
+        ]
+      },
+      {
+        "start": 1000,
+        "end": 1003,
+        "buttons": [
+          "start"
+        ]
+      },
+      {
+        "start": 1060,
+        "end": 1140,
+        "buttons": [
+          "right"
+        ]
+      }
+    ]
+  },
+  "frame_policy": {
+    "multi_frame_operation_policy": "report_in_progress",
+    "frame_targets_require_complete_schedule": true
+  },
+  "steps": [
+    {
+      "step_id": "V01",
+      "visit_index": null,
+      "room_id": 0,
+      "path": "intro_prelude",
+      "transition_reason": "power_on_intro_title_logo_sequence",
+      "include_intro_prelude": false,
+      "operation_frames": [
+        {
+          "frame_start": 20,
+          "frame_end": 34,
+          "call_frame": 20,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 304,
+          "frame_end": 304,
+          "call_frame": 304,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 304,
+          "frame_end": 306,
+          "call_frame": 304,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 306,
+          "frame_end": 307,
+          "call_frame": 306,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 307,
+          "frame_end": 307,
+          "call_frame": 307,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 308,
+          "frame_end": 328,
+          "call_frame": 308,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 328,
+          "frame_end": 330,
+          "call_frame": 328,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        }
+      ],
+      "notes": "Observed room-0 title/logo/intro graphics sequence (frames 20-330). Static callers outside the normal room path are not fully mapped; this sequence is named as the observed room-0 prelude only."
+    },
+    {
+      "step_id": "V02",
+      "visit_index": 1,
+      "room_id": 0,
+      "path": "new_game_transition",
+      "transition_reason": "new_game_transition_path_EF14_EF5C",
+      "include_intro_prelude": false,
+      "operation_frames": [
+        {
+          "frame_start": 621,
+          "frame_end": 639,
+          "call_frame": 621,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 639,
+          "frame_end": 639,
+          "call_frame": 639,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 639,
+          "frame_end": 641,
+          "call_frame": 639,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 641,
+          "frame_end": 641,
+          "call_frame": 641,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 821,
+          "frame_end": 821,
+          "call_frame": 821,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 831,
+          "frame_end": 831,
+          "call_frame": 831,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 831,
+          "frame_end": 832,
+          "call_frame": 831,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 832,
+          "frame_end": 834,
+          "call_frame": 832,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 834,
+          "frame_end": 835,
+          "call_frame": 834,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 835,
+          "frame_end": 835,
+          "call_frame": 835,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 848,
+          "frame_end": 849,
+          "call_frame": 848,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 849,
+          "frame_end": 851,
+          "call_frame": 849,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 851,
+          "frame_end": 852,
+          "call_frame": 851,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 852,
+          "frame_end": 852,
+          "call_frame": 852,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 852,
+          "frame_end": 855,
+          "call_frame": 852,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 855,
+          "frame_end": 855,
+          "call_frame": 855,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 855,
+          "frame_end": 855,
+          "call_frame": 855,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 855,
+          "frame_end": 856,
+          "call_frame": 855,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 857,
+          "frame_end": 857,
+          "call_frame": 857,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 857,
+          "frame_end": 857,
+          "call_frame": 857,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 857,
+          "frame_end": 857,
+          "call_frame": 857,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 857,
+          "frame_end": 857,
+          "call_frame": 857,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 857,
+          "frame_end": 857,
+          "call_frame": 857,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        },
+        {
+          "frame_start": 858,
+          "frame_end": 858,
+          "call_frame": 858,
+          "runtime_observation": "directly_observed",
+          "evidence_refs": [
+            "EVD-0024",
+            "EVD-0025"
+          ]
+        }
+      ],
+      "notes": "New-game/transition path $EF2B/$EF3D/$EF40/$EF43/$EF4B/$EF5A including room-0 enter loader sequence. Observed frames 620-858."
+    }
+  ],
+  "snapshot_targets": [
+    {
+      "frame": 20,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0020.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 20"
+    },
+    {
+      "frame": 240,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0240.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 240"
+    },
+    {
+      "frame": 308,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0308.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 308"
+    },
+    {
+      "frame": 600,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0600.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 600"
+    },
+    {
+      "frame": 621,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0621.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 621"
+    },
+    {
+      "frame": 639,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0639.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 639"
+    },
+    {
+      "frame": 640,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0640.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 640"
+    },
+    {
+      "frame": 641,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0641.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 641"
+    },
+    {
+      "frame": 821,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0821.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 821"
+    },
+    {
+      "frame": 831,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0831.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 831"
+    },
+    {
+      "frame": 845,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0845.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 845"
+    },
+    {
+      "frame": 852,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0852.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 852"
+    },
+    {
+      "frame": 857,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0857.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 857"
+    },
+    {
+      "frame": 858,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0858.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 858"
+    },
+    {
+      "frame": 960,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0960.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 960"
+    },
+    {
+      "frame": 1200,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_1200.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 1200"
+    },
+    {
+      "frame": 1205,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_1205.bin",
+      "expected_status": "unknown",
+      "description": "Experiment A CHR-RAM snapshot at frame 1205"
+    }
+  ],
+  "reconstruction_targets": [
+    {
+      "target_id": "frame_0020",
+      "description": "Reconstruct state at frame 20",
+      "frame": 20,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0020.bin"
+    },
+    {
+      "target_id": "frame_0240",
+      "description": "Reconstruct state at frame 240",
+      "frame": 240,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0240.bin"
+    },
+    {
+      "target_id": "frame_0308",
+      "description": "Reconstruct state at frame 308",
+      "frame": 308,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0308.bin"
+    },
+    {
+      "target_id": "frame_0600",
+      "description": "Reconstruct state at frame 600",
+      "frame": 600,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0600.bin"
+    },
+    {
+      "target_id": "frame_0621",
+      "description": "Reconstruct state at frame 621",
+      "frame": 621,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0621.bin"
+    },
+    {
+      "target_id": "frame_0639",
+      "description": "Reconstruct state at frame 639",
+      "frame": 639,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0639.bin"
+    },
+    {
+      "target_id": "frame_0640",
+      "description": "Reconstruct state at frame 640",
+      "frame": 640,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0640.bin"
+    },
+    {
+      "target_id": "frame_0641",
+      "description": "Reconstruct state at frame 641",
+      "frame": 641,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0641.bin"
+    },
+    {
+      "target_id": "frame_0821",
+      "description": "Reconstruct state at frame 821",
+      "frame": 821,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0821.bin"
+    },
+    {
+      "target_id": "frame_0831",
+      "description": "Reconstruct state at frame 831",
+      "frame": 831,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0831.bin"
+    },
+    {
+      "target_id": "frame_0845",
+      "description": "Reconstruct state at frame 845",
+      "frame": 845,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0845.bin"
+    },
+    {
+      "target_id": "frame_0852",
+      "description": "Reconstruct state at frame 852",
+      "frame": 852,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0852.bin"
+    },
+    {
+      "target_id": "frame_0857",
+      "description": "Reconstruct state at frame 857",
+      "frame": 857,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0857.bin"
+    },
+    {
+      "target_id": "frame_0858",
+      "description": "Reconstruct state at frame 858",
+      "frame": 858,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0858.bin"
+    },
+    {
+      "target_id": "frame_0960",
+      "description": "Reconstruct state at frame 960",
+      "frame": 960,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_0960.bin"
+    },
+    {
+      "target_id": "frame_1200",
+      "description": "Reconstruct state at frame 1200",
+      "frame": 1200,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_1200.bin"
+    },
+    {
+      "target_id": "frame_1205",
+      "description": "Reconstruct state at frame 1205",
+      "frame": 1205,
+      "capture_ref_id": "EXP_A",
+      "snapshot_file": "snapshots/chr_1205.bin"
+    },
+    {
+      "target_id": "after_all_operations",
+      "description": "State after all 31 scenario operations (frame 960 equivalent)",
+      "operation_index": 31
+    }
+  ],
+  "capture_refs": [
+    {
+      "capture_ref_id": "EXP_A",
+      "kind": "mesence_capture",
+      "experiment_id": "phase7-intermediate-snapshots-01",
+      "experiment_relpath": "experiments/phase7-intermediate-snapshots-01",
+      "run_id": "run-a",
+      "description": "Experiment A intermediate-snapshot capture: identical input schedule, frame count and emulator build as Companion Capture 01 with additional CHR-RAM snapshots.",
+      "reachability_class": "natural_scripted_input_schedule",
+      "evidence_id": "EVD-0027"
+    }
+  ]
+}

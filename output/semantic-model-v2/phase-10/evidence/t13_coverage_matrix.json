@@ -1,0 +1,101 @@
+{
+  "records": [
+    {
+      "notes": "Picked at tick 332 (state $11 index 0), SFX 12, queue (4,9); stays inactive after return to Room 0 (compact $05FD=0, no respawn) - verified 2002 ticks.",
+      "object_index": 4,
+      "record_index": 9,
+      "room_id": 0,
+      "screen_y": 40,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "EFFECT_OBSERVED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED"
+      ],
+      "tile_base": 231,
+      "world_x": 100
+    },
+    {
+      "notes": "Off-screen in scenario; semantic active flag verified 1 throughout and matches compact byte $05F3.",
+      "object_index": 4,
+      "record_index": 7,
+      "room_id": 14,
+      "screen_y": 104,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "tile_base": 231,
+      "world_x": 1320
+    },
+    {
+      "notes": "Rendered from wrap entry (ticks ~1042-1061) through pickup at tick 1322 (state $11 index 0), SFX 12, queue (5,11); OAM blocks matched; active flag cleared and compact byte $0607=0.",
+      "object_index": 5,
+      "record_index": 11,
+      "room_id": 14,
+      "screen_y": 136,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "EFFECT_OBSERVED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED"
+      ],
+      "tile_base": 235,
+      "world_x": 300
+    },
+    {
+      "notes": "Off-screen; active flag verified 1 and matches compact byte $0652.",
+      "object_index": 6,
+      "record_index": 26,
+      "room_id": 14,
+      "screen_y": 104,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "tile_base": 239,
+      "world_x": 2372
+    },
+    {
+      "notes": "Off-screen and screen Y=240 (below the 192px playfield); active flag verified 1 and matches compact byte $06D4.",
+      "object_index": 7,
+      "record_index": 52,
+      "room_id": 14,
+      "screen_y": 240,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED",
+        "NOT_REACHABLE_IN_SELECTED_SCENARIO"
+      ],
+      "tile_base": 243,
+      "world_x": 2380
+    },
+    {
+      "notes": "Rendered while approaching from spawn; picked at tick 1094 (state $11 index 0), SFX 12, queue (8,60); OAM blocks matched incl. wrap draw; active flag cleared and compact byte $06FC=0.",
+      "object_index": 8,
+      "record_index": 60,
+      "room_id": 14,
+      "screen_y": 168,
+      "status": [
+        "STATICALLY_IDENTIFIED",
+        "DYNAMICALLY_REACHED",
+        "EFFECT_OBSERVED",
+        "RECONSTRUCTED",
+        "DIFFERENTIALLY_VERIFIED"
+      ],
+      "tile_base": 247,
+      "world_x": 500
+    }
+  ],
+  "schema": "rom-inspector-phase10-t13-coverage/1"
+}

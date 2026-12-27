@@ -1,0 +1,1973 @@
+{
+  "all_mandatory_checks_match": true,
+  "event_comparison": {
+    "all_events_match": true,
+    "flag_toggle_events": {
+      "match": true,
+      "reference": [
+        {
+          "frame": 952,
+          "tick": 53
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 952,
+          "tick": 53,
+          "values": {
+            "entry": 0,
+            "flag_word": 254,
+            "world_x": 84
+          }
+        }
+      ]
+    },
+    "runtime_unresolved_events": [],
+    "score_events": {
+      "reference": [
+        {
+          "a": 2,
+          "frame": 991,
+          "tick": 92,
+          "y": 3
+        },
+        {
+          "a": 2,
+          "frame": 992,
+          "tick": 93,
+          "y": 3
+        },
+        {
+          "a": 2,
+          "frame": 993,
+          "tick": 94,
+          "y": 3
+        },
+        {
+          "a": 2,
+          "frame": 994,
+          "tick": 95,
+          "y": 3
+        }
+      ],
+      "runtime": [
+        {
+          "amount": 2,
+          "frame": 991,
+          "score": 2,
+          "tick": 92
+        },
+        {
+          "amount": 2,
+          "frame": 992,
+          "score": 4,
+          "tick": 93
+        },
+        {
+          "amount": 2,
+          "frame": 993,
+          "score": 6,
+          "tick": 94
+        },
+        {
+          "amount": 2,
+          "frame": 994,
+          "score": 8,
+          "tick": 95
+        }
+      ],
+      "ticks_match": true,
+      "values_match": true
+    },
+    "sound_events": {
+      "match": true,
+      "reference": [
+        {
+          "frame": 994,
+          "sfx_id": 9,
+          "tick": 95
+        },
+        {
+          "frame": 1002,
+          "sfx_id": 9,
+          "tick": 103
+        },
+        {
+          "frame": 1010,
+          "sfx_id": 9,
+          "tick": 111
+        },
+        {
+          "frame": 1018,
+          "sfx_id": 9,
+          "tick": 119
+        },
+        {
+          "frame": 1026,
+          "sfx_id": 9,
+          "tick": 127
+        },
+        {
+          "frame": 1034,
+          "sfx_id": 9,
+          "tick": 135
+        },
+        {
+          "frame": 1042,
+          "sfx_id": 9,
+          "tick": 143
+        },
+        {
+          "frame": 1050,
+          "sfx_id": 9,
+          "tick": 151
+        }
+      ],
+      "runtime": [
+        {
+          "frame": 994,
+          "resource": "audio.sfx_9",
+          "sfx_id": 9,
+          "tick": 95
+        },
+        {
+          "frame": 1002,
+          "resource": "audio.sfx_9",
+          "sfx_id": 9,
+          "tick": 103
+        },
+        {
+          "frame": 1010,
+          "resource": "audio.sfx_9",
+          "sfx_id": 9,
+          "tick": 111
+        },
+        {
+          "frame": 1018,
+          "resource": "audio.sfx_9",
+          "sfx_id": 9,
+          "tick": 119
+        },
+        {
+          "frame": 1026,
+          "resource": "audio.sfx_9",
+          "sfx_id": 9,
+          "tick": 127
+        },
+        {
+          "frame": 1034,
+          "resource": "audio.sfx_9",
+          "sfx_id": 9,
+          "tick": 135
+        },
+        {
+          "frame": 1042,
+          "resource": "audio.sfx_9",
+          "sfx_id": 9,
+          "tick": 143
+        },
+        {
+          "frame": 1050,
+          "resource": "audio.sfx_9",
+          "sfx_id": 9,
+          "tick": 151
+        }
+      ]
+    }
+  },
+  "graphics_comparison": {
+    "background": {
+      "attribute_mismatches": 0,
+      "attributes_compared": 48,
+      "match": true,
+      "tile_mismatches": 0,
+      "tiles_compared": 768
+    },
+    "chr_ram": {
+      "asset_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "match_0899": true,
+      "match_1149": true,
+      "reference_0899_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "reference_1149_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+    },
+    "hud": {
+      "attribute_mismatches": 0,
+      "attributes_compared": 8,
+      "match": true,
+      "tile_mismatches": 0,
+      "tiles_compared": 128
+    },
+    "palette": {
+      "asset_sprite_palettes_2_3_hex": "0d0616260d103c20",
+      "background_match": true,
+      "difference_classification": "PRESENTATION_DIFFERENCE: original per-frame/HUD palette effects change unused sprite palette indices 24..31 during room activity; player/object/key rendering uses sprite palettes 0..1 and background palette, which match exactly.",
+      "reference_sprite_palettes_2_3_hex": "0d0d10150d0d2636",
+      "sprite_palettes_0_1_match": true,
+      "used_palette_entries_match": true
+    },
+    "rendered_png_frames": {
+      "note": "Runtime PNGs rendered with FCEUX presentation RGB palette; original FCEUX screenshots use a different RGB mapper, so pixel RGB equality is not required. Semantic tile/OAM/colour-index comparisons above are authoritative."
+    }
+  },
+  "mismatch_classification": [
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "description": "Sprite palette entries $3F1A-$3F1F / unused palettes 2..3 differ at runtime checkpoints due to original per-frame/HUD palette effects; used palettes match exactly.",
+      "id": "DIFF-01"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "description": "Original OAM contains hidden HUD sprite groups, F2CD-generated overlay sprites, and an unidentified animated decorative sprite; not reconstructed and excluded from semantic OAM matching.",
+      "id": "DIFF-02"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "description": "Original emulator screenshots use a different RGB presentation palette than the FCEUX RGB palette used by the runtime renderer; NES colour indices, tile identities, attributes, and OAM match.",
+      "id": "DIFF-03"
+    },
+    {
+      "classification": "ACCEPTED_LIMITATION",
+      "description": "APU waveform synthesis is not reconstructed; exact SFX/music event IDs and frame timing match, and the presentation layer may play a labelled approximate cue.",
+      "id": "DIFF-04"
+    },
+    {
+      "classification": "PRESENTATION_DIFFERENCE",
+      "description": "F2CD HUD nametable/sprite mutations triggered by $F328 are not reproduced; semantic HUD score digits update correctly from score.",
+      "id": "DIFF-05"
+    }
+  ],
+  "oam_comparison": {
+    "all_sources_match": true,
+    "checkpoints": [
+      {
+        "frame": 899,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x84",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                68
+              ],
+              [
+                48,
+                233,
+                0,
+                68
+              ],
+              [
+                40,
+                232,
+                0,
+                76
+              ],
+              [
+                48,
+                234,
+                0,
+                76
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                157,
+                5,
+                129,
+                112
+              ],
+              [
+                157,
+                5,
+                193,
+                135
+              ],
+              [
+                168,
+                9,
+                1,
+                120
+              ],
+              [
+                168,
+                9,
+                65,
+                127
+              ],
+              [
+                150,
+                30,
+                0,
+                120
+              ],
+              [
+                158,
+                61,
+                0,
+                120
+              ],
+              [
+                166,
+                73,
+                0,
+                120
+              ],
+              [
+                150,
+                30,
+                64,
+                127
+              ],
+              [
+                158,
+                61,
+                64,
+                127
+              ],
+              [
+                166,
+                73,
+                64,
+                127
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                48
+              ],
+              [
+                134,
+                209,
+                1,
+                48
+              ],
+              [
+                126,
+                208,
+                1,
+                56
+              ],
+              [
+                134,
+                210,
+                1,
+                56
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 0
+      },
+      {
+        "frame": 900,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x80",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                68
+              ],
+              [
+                48,
+                233,
+                0,
+                68
+              ],
+              [
+                40,
+                232,
+                0,
+                76
+              ],
+              [
+                48,
+                234,
+                0,
+                76
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                21,
+                65,
+                128
+              ],
+              [
+                168,
+                22,
+                65,
+                120
+              ],
+              [
+                161,
+                23,
+                65,
+                121
+              ],
+              [
+                150,
+                40,
+                64,
+                128
+              ],
+              [
+                150,
+                41,
+                64,
+                120
+              ],
+              [
+                158,
+                75,
+                64,
+                128
+              ],
+              [
+                158,
+                76,
+                64,
+                120
+              ],
+              [
+                166,
+                73,
+                64,
+                128
+              ],
+              [
+                166,
+                73,
+                0,
+                120
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                48
+              ],
+              [
+                134,
+                209,
+                1,
+                48
+              ],
+              [
+                126,
+                208,
+                1,
+                56
+              ],
+              [
+                134,
+                210,
+                1,
+                56
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 1
+      },
+      {
+        "frame": 901,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x80",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                68
+              ],
+              [
+                48,
+                233,
+                0,
+                68
+              ],
+              [
+                40,
+                232,
+                0,
+                76
+              ],
+              [
+                48,
+                234,
+                0,
+                76
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                21,
+                65,
+                128
+              ],
+              [
+                168,
+                22,
+                65,
+                120
+              ],
+              [
+                161,
+                23,
+                65,
+                121
+              ],
+              [
+                150,
+                40,
+                64,
+                128
+              ],
+              [
+                150,
+                41,
+                64,
+                120
+              ],
+              [
+                158,
+                75,
+                64,
+                128
+              ],
+              [
+                158,
+                76,
+                64,
+                120
+              ],
+              [
+                166,
+                73,
+                64,
+                128
+              ],
+              [
+                166,
+                73,
+                0,
+                120
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                48
+              ],
+              [
+                134,
+                209,
+                1,
+                48
+              ],
+              [
+                126,
+                208,
+                1,
+                56
+              ],
+              [
+                134,
+                210,
+                1,
+                56
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 2
+      },
+      {
+        "frame": 948,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x78",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 7,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                151,
+                1,
+                65,
+                92
+              ],
+              [
+                147,
+                42,
+                64,
+                93
+              ],
+              [
+                147,
+                43,
+                64,
+                85
+              ],
+              [
+                155,
+                51,
+                128,
+                85
+              ],
+              [
+                155,
+                52,
+                128,
+                93
+              ],
+              [
+                161,
+                10,
+                65,
+                97
+              ],
+              [
+                161,
+                11,
+                65,
+                89
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x68",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                80
+              ],
+              [
+                134,
+                209,
+                1,
+                80
+              ],
+              [
+                126,
+                208,
+                1,
+                88
+              ],
+              [
+                134,
+                210,
+                1,
+                88
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 49
+      },
+      {
+        "frame": 952,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x78",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 7,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                137,
+                1,
+                65,
+                86
+              ],
+              [
+                133,
+                42,
+                64,
+                87
+              ],
+              [
+                133,
+                43,
+                64,
+                79
+              ],
+              [
+                141,
+                51,
+                128,
+                79
+              ],
+              [
+                141,
+                52,
+                128,
+                87
+              ],
+              [
+                147,
+                10,
+                65,
+                91
+              ],
+              [
+                147,
+                11,
+                65,
+                83
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x68",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                80
+              ],
+              [
+                134,
+                209,
+                1,
+                80
+              ],
+              [
+                126,
+                208,
+                1,
+                88
+              ],
+              [
+                134,
+                210,
+                1,
+                88
+              ]
+            ]
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 53
+      },
+      {
+        "frame": 971,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                127,
+                2,
+                65,
+                46
+              ],
+              [
+                128,
+                12,
+                193,
+                36
+              ],
+              [
+                120,
+                15,
+                65,
+                36
+              ],
+              [
+                121,
+                54,
+                64,
+                46
+              ],
+              [
+                121,
+                55,
+                64,
+                38
+              ],
+              [
+                129,
+                45,
+                128,
+                48
+              ],
+              [
+                129,
+                46,
+                128,
+                56
+              ],
+              [
+                121,
+                53,
+                64,
+                51
+              ],
+              [
+                129,
+                44,
+                128,
+                44
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 72
+      },
+      {
+        "frame": 987,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                128,
+                4,
+                129,
+                26
+              ],
+              [
+                129,
+                4,
+                193,
+                33
+              ],
+              [
+                136,
+                9,
+                1,
+                26
+              ],
+              [
+                136,
+                9,
+                65,
+                33
+              ],
+              [
+                119,
+                30,
+                0,
+                26
+              ],
+              [
+                127,
+                61,
+                0,
+                26
+              ],
+              [
+                135,
+                73,
+                0,
+                26
+              ],
+              [
+                119,
+                30,
+                64,
+                33
+              ],
+              [
+                127,
+                61,
+                64,
+                33
+              ],
+              [
+                135,
+                73,
+                64,
+                33
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 88
+      },
+      {
+        "frame": 991,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                128,
+                4,
+                129,
+                26
+              ],
+              [
+                129,
+                4,
+                193,
+                33
+              ],
+              [
+                136,
+                9,
+                1,
+                26
+              ],
+              [
+                136,
+                9,
+                65,
+                33
+              ],
+              [
+                119,
+                30,
+                0,
+                26
+              ],
+              [
+                127,
+                61,
+                0,
+                26
+              ],
+              [
+                135,
+                73,
+                0,
+                26
+              ],
+              [
+                119,
+                30,
+                64,
+                33
+              ],
+              [
+                127,
+                61,
+                64,
+                33
+              ],
+              [
+                135,
+                73,
+                64,
+                33
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 92
+      },
+      {
+        "frame": 994,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                128,
+                4,
+                129,
+                26
+              ],
+              [
+                129,
+                4,
+                193,
+                33
+              ],
+              [
+                136,
+                9,
+                1,
+                26
+              ],
+              [
+                136,
+                9,
+                65,
+                33
+              ],
+              [
+                119,
+                30,
+                0,
+                26
+              ],
+              [
+                127,
+                61,
+                0,
+                26
+              ],
+              [
+                135,
+                73,
+                0,
+                26
+              ],
+              [
+                119,
+                30,
+                64,
+                33
+              ],
+              [
+                127,
+                61,
+                64,
+                33
+              ],
+              [
+                135,
+                73,
+                64,
+                33
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 95
+      },
+      {
+        "frame": 1019,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                128,
+                4,
+                129,
+                26
+              ],
+              [
+                129,
+                4,
+                193,
+                33
+              ],
+              [
+                136,
+                9,
+                1,
+                26
+              ],
+              [
+                136,
+                9,
+                65,
+                33
+              ],
+              [
+                119,
+                30,
+                0,
+                26
+              ],
+              [
+                127,
+                61,
+                0,
+                26
+              ],
+              [
+                135,
+                73,
+                0,
+                26
+              ],
+              [
+                119,
+                30,
+                64,
+                33
+              ],
+              [
+                127,
+                61,
+                64,
+                33
+              ],
+              [
+                135,
+                73,
+                64,
+                33
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 120
+      },
+      {
+        "frame": 1059,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                125,
+                5,
+                129,
+                18
+              ],
+              [
+                125,
+                5,
+                193,
+                41
+              ],
+              [
+                136,
+                9,
+                1,
+                26
+              ],
+              [
+                136,
+                9,
+                65,
+                33
+              ],
+              [
+                118,
+                30,
+                0,
+                26
+              ],
+              [
+                126,
+                61,
+                0,
+                26
+              ],
+              [
+                134,
+                73,
+                0,
+                26
+              ],
+              [
+                118,
+                30,
+                64,
+                33
+              ],
+              [
+                126,
+                61,
+                64,
+                33
+              ],
+              [
+                134,
+                73,
+                64,
+                33
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 160
+      },
+      {
+        "frame": 1101,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                125,
+                4,
+                129,
+                20
+              ],
+              [
+                125,
+                4,
+                193,
+                39
+              ],
+              [
+                136,
+                9,
+                1,
+                26
+              ],
+              [
+                136,
+                9,
+                65,
+                33
+              ],
+              [
+                119,
+                30,
+                0,
+                26
+              ],
+              [
+                127,
+                61,
+                0,
+                26
+              ],
+              [
+                135,
+                73,
+                0,
+                26
+              ],
+              [
+                119,
+                30,
+                64,
+                33
+              ],
+              [
+                127,
+                61,
+                64,
+                33
+              ],
+              [
+                135,
+                73,
+                64,
+                33
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 202
+      },
+      {
+        "frame": 1149,
+        "sources": {
+          "sprite.decor_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          },
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                125,
+                4,
+                129,
+                20
+              ],
+              [
+                125,
+                4,
+                193,
+                39
+              ],
+              [
+                136,
+                9,
+                1,
+                26
+              ],
+              [
+                136,
+                9,
+                65,
+                33
+              ],
+              [
+                119,
+                30,
+                0,
+                26
+              ],
+              [
+                127,
+                61,
+                0,
+                26
+              ],
+              [
+                135,
+                73,
+                0,
+                26
+              ],
+              [
+                119,
+                30,
+                64,
+                33
+              ],
+              [
+                127,
+                61,
+                64,
+                33
+              ],
+              [
+                135,
+                73,
+                64,
+                33
+              ]
+            ]
+          },
+          "sprite.script_object_0": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.script_object_1": {
+            "count": 0,
+            "expected": "absent",
+            "matched": true,
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 250
+      }
+    ],
+    "note": "OAM blocks for player, active/inactive scripted objects, and key decoration are matched exactly (record order Y,tile,attr,X) at every checkpoint. Unreconstructed original OAM entries (hidden HUD groups, F2CD overlay, unidentified decor sprite) are outside this semantic comparison."
+  },
+  "reference_capture": {
+    "classification": "natural_input_no_state_injection",
+    "dir": "verification/reference",
+    "frame0": 899,
+    "frames": [
+      899,
+      1149
+    ]
+  },
+  "scenario_id": "room0_walk_jump_pickup",
+  "schema": "rom-inspector-phase8-comparison-results/1",
+  "state_comparison": {
+    "excluded_variables": [
+      "player.anim_flip",
+      "tmp.a",
+      "tmp.b",
+      "tmp.c",
+      "tmp.byte",
+      "tmp.arg_state",
+      "tmp.solid",
+      "tmp.solid2",
+      "tmp.dir",
+      "tmp.step",
+      "tmp.speed",
+      "tmp.cond",
+      "tmp.w",
+      "tmp.d"
+    ],
+    "fields_per_tick": 45,
+    "first_mismatches": [],
+    "mapped_variables": [
+      "accel",
+      "dir.active",
+      "dir.request",
+      "fall.counter",
+      "frame",
+      "input.a",
+      "input.a_press",
+      "input.a_prev",
+      "input.left",
+      "input.right",
+      "input_raw",
+      "last_sfx_id",
+      "lives",
+      "meter.display",
+      "meter.timer",
+      "meter.value",
+      "pickup.pending",
+      "player.air_frames",
+      "player.anim_desired",
+      "player.anim_index",
+      "player.anim_state",
+      "player.anim_tile",
+      "player.b5",
+      "player.frac_x",
+      "player.grounded",
+      "player.lock",
+      "player.mode",
+      "player.screen_x",
+      "player.screen_x_prev",
+      "player.screen_y",
+      "player.screen_y_prev",
+      "player.submode",
+      "player.vel_y",
+      "player.world_x",
+      "player.world_x_prev",
+      "room.width_blocks",
+      "score",
+      "script.flag_word",
+      "scroll.boundary",
+      "scroll.fine",
+      "scroll.left_x",
+      "scroll.left_x_hi",
+      "scroll.map_col",
+      "scroll.pending",
+      "scroll.ring_col"
+    ],
+    "match": true,
+    "mismatch_count": 0,
+    "mismatch_fields": {},
+    "ticks_compared": 251,
+    "total_checks": 11295
+  },
+  "summary": {
+    "events_match": true,
+    "final_flag_word": 254,
+    "final_player_screen_x": 34,
+    "final_player_screen_y": 144,
+    "final_player_world_x": 32,
+    "final_score": 8,
+    "graphics_semantic_match": true,
+    "oam_match": true,
+    "runtime_final_state_sha256": "33d749584493d026e099d5e0f7d84c43d93f9268283b4d2fe45402c51e838140",
+    "state_match": true,
+    "state_mismatches": 0,
+    "state_total_checks": 11295
+  }
+}

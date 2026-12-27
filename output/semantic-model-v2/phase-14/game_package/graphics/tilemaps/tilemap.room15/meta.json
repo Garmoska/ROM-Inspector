@@ -1,0 +1,23 @@
+{
+ "attributes_format": "u8_attribute_bytes",
+ "attributes_package_path": "graphics/tilemaps/tilemap.room15/room15_attributes.bin",
+ "attributes_path": "assets/tilemaps/room15_attributes.bin",
+ "collision_format": "u8_solid_flags_row_major",
+ "collision_package_path": "graphics/tilemaps/tilemap.room15/room15_collision.bin",
+ "collision_path": "assets/tilemaps/room15_collision.bin",
+ "evidence": [
+  "phase7:room_descriptor_inventory.json#room_maps[room_id=15]",
+  "phase12:Room 0x0F collision"
+ ],
+ "height_tiles": 24,
+ "id": "tilemap.room15",
+ "kind": "background",
+ "notes": "Room 0x0F 340x24 background/attributes/collision decoded generically from map $8B95 bank 2 + descriptors bank 5 $86A5 + aux $BA18.",
+ "palette_ref": "palette.room15_bg",
+ "pattern_table": 1,
+ "tiles_format": "u8_tile_ids_row_major",
+ "tiles_package_path": "graphics/tilemaps/tilemap.room15/room15_tiles.bin",
+ "tiles_path": "assets/tilemaps/room15_tiles.bin",
+ "tileset_ref": "chr.room15",
+ "width_tiles": 340
+}

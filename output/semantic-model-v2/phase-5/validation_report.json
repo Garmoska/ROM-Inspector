@@ -1,0 +1,142 @@
+{
+  "schema": "rom-inspector-semantic-model-v2-validation-report/1",
+  "model_schema": "rom-inspector-semantic-model/2",
+  "model_schema_version": "2.0.0",
+  "validator": {
+    "schema_engine": "jsonschema",
+    "dialect": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "schema_validation": {
+    "valid": true,
+    "error_count": 0,
+    "errors": []
+  },
+  "semantic_validation": {
+    "valid": true,
+    "check_count": 14,
+    "error_count": 0,
+    "checks": [
+      {
+        "id": "duplicate_ids",
+        "description": "No duplicate IDs within any collection and no duplicate legacy IDs.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "evidence_reference_resolution",
+        "description": "All evidence_refs/legacy_evidence_refs and typed evidence references resolve and correspond 1:1.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "evidence_relationships_justification",
+        "description": "Typed evidence relationships resolve, are directed, justified and non-ambiguous.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "runtime_and_call_resolution",
+        "description": "Runtime observation references, call-edge endpoints and function.calls links resolve consistently.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "claim_unknown_obligation_resolution",
+        "description": "Claim links, Unknown links, obligation claim/inputs/produced evidence and unknown citations resolve.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "claim_relationships_justification",
+        "description": "Typed claim relationships resolve, are directed, justified and non-ambiguous (empty for migration).",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "unknown_revision_consistency",
+        "description": "Unknown revisions, revision history, preserved hypothesis/confidence and default origins are consistent.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "address_arithmetic_and_five_field_integrity",
+        "description": "Canonical five-field address arithmetic matches functions, tables, ROM data locations and call sites.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "artifact_hash_format",
+        "description": "Target ROM hashes, evidence hash declarations and obligation required hashes are well-formed and consistent.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "missing_metadata_consistency",
+        "description": "Missing-metadata lists and origin markers match null/empty fields exactly.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "evidence_mapping_completeness",
+        "description": "Evidence IDs are sequential and, when supplied, evidence_mapping.json maps v1 to v2 1:1 and recovers every legacy citation.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "obligation_status_result_consistency",
+        "description": "Obligation verification status, actual result, verifier identity and expected-result accounting are consistent.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "migration_defaults_declared",
+        "description": "Every migration default / missing-metadata marker used in the document is declared in document_metadata.migration_defaults.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      },
+      {
+        "id": "legacy_record_preservation_and_ordering",
+        "description": "Legacy v1 evidence/hypothesis fields are preserved, source_class follows policy, authority stays separated and arrays are ordered.",
+        "status": "passed",
+        "error_count": 0,
+        "errors": []
+      }
+    ]
+  },
+  "evidence_mapping_checked": true,
+  "summary": {
+    "status": "passed",
+    "schema_valid": true,
+    "semantic_valid": true,
+    "total_errors": 0
+  },
+  "counts": {
+    "functions": 50,
+    "call_edges": 78,
+    "data_locations": 49,
+    "tables": 14,
+    "graphics_formats": 8,
+    "claims": 33,
+    "runtime_observations": 14,
+    "artifact_inconsistencies": 8,
+    "evidence_records": 22,
+    "evidence_relationships": 2,
+    "unknowns": 12,
+    "proposed_probes": 12,
+    "reconstruction_obligations": 1,
+    "claim_relationships": 0
+  }
+}

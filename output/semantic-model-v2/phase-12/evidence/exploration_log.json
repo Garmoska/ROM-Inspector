@@ -1,0 +1,161 @@
+{
+  "failed_or_revised_experiments": [
+    "Early hand-simulation assumed Room 0x0F right-basin auto-slide on animation states 21/22; natural reference capture proved state 21 is a stationary long-fall stun from fixed $D02C and walking resumes at state 2. IR was corrected and verified.",
+    "Initial IR modeled lift coupling after vertical movement and had wrong apply_vertical long-fall counter semantics; corrected from disassembly $8312-$8335/$82C1-$82E4 and reference frames 3720-3776.",
+    "Initial room15 sprite palette extraction used sp[29:32] on a 16-colour list creating 19 colours; corrected to sprite positions 13..15 matching reference palette exactly.",
+    "Room0E bottom->Room0F load duration 13 vs 14 ticks and NMI/audio pause at load step 13 were discovered from reference; save-reset moved to step14 for full exit loads.",
+    "A probe run without boot Start windows remained on the title screen (garbage states); fixed window list and reran exit probes."
+  ],
+  "method": "All dynamic evidence uses natural controller input windows only (MesenCE --testRunner headless, repeat captures byte-identical). No state/RAM injection was used. Static analysis used bank-qualified linear disassembly and ROM tables; probes add bank-qualified exec hooks / OAM write callbacks for RUNTIME_DIAGNOSTIC observation.",
+  "schema": "rom-inspector-phase12-exploration-log/1",
+  "stage0_baseline": {
+    "commands": [
+      "python tools/game_ir/run_phase11_quality_gates.py (historical, reference only)",
+      "python tools/game_ir/verify_phase11.py --out-dir output/semantic-model-v2/phase-12/verification/baseline_phase11 --skip-determinism",
+      "python runtime/run_vertical_slice.py --headless / run_phase9.py / run_phase10.py / run_phase11.py --headless",
+      "python -m pytest -p no:cacheprovider --override-ini addopts= -q"
+    ],
+    "result": "ROM SHA match; IR v0.11.0 SHA match; 392 tests pass; Phase8/9/10/11 hashes reproduced; Phase11 APU 24,924 writes, 59 SFX calls, 0 mismatches; 440,426 driver state checks; QG-01 PASS."
+  },
+  "stage1_room0f_discovery": {
+    "first_natural_entry": "Scenario B / probe_lift: Room 0x0E bottom exit $C766 commit frame 1843 (world_x 1107), 14-tick load, 888D frame 1857, resume 1858, first movement 1859; entry world_x 1235 screen_y 30.",
+    "probes": [
+      {
+        "frames": "899-~1900",
+        "id": "room15_entry",
+        "kind": "natural_input_probe",
+        "note": "initial Room 0x0F entry and load capture",
+        "path": "output/semantic-model-v2/phase-12/work/room15_entry"
+      },
+      {
+        "id": "room15_quick",
+        "kind": "natural_input_probe",
+        "note": "short natural exploration",
+        "path": "output/semantic-model-v2/phase-12/work/room15_quick"
+      },
+      {
+        "frames": "1-2635",
+        "id": "probe_lift",
+        "kind": "RUNTIME_DIAGNOSTIC",
+        "note": "full left-basin route with bank-qualified hooks; used to derive lift/item-use/handler8 semantics; final comparison 111 fields, only classified cursor/map_col diffs",
+        "path": "output/semantic-model-v2/phase-12/work/probe_lift"
+      },
+      {
+        "frames": "1-2698",
+        "id": "probe_oamwrite",
+        "kind": "RUNTIME_DIAGNOSTIC",
+        "note": "OAM write callbacks frames 2688-2697 identified $D772-$D784 secondary draw sprites ($D75D-$D7BE routine)",
+        "path": "output/semantic-model-v2/phase-12/work/probe_oamwrite"
+      },
+      {
+        "frames": "1-2157",
+        "id": "probe_popup",
+        "kind": "RUNTIME_DIAGNOSTIC",
+        "note": "popup font OAM writes frames 2108-2155: 27 sprites/frame, bank-3 $B9FC-$BA17, cursor saturation at $FC",
+        "path": "output/semantic-model-v2/phase-12/work/probe_popup"
+      },
+      {
+        "frames": "1-2452",
+        "id": "probe_room15_left_exit",
+        "kind": "RUNTIME_DIAGNOSTIC",
+        "note": "natural hold-left route from frame 1859 reaches Room 0x13 at commit frame 2421 (wx121)",
+        "path": "output/semantic-model-v2/phase-12/work/probe_room15_left_exit"
+      },
+      {
+        "frames": "1-4170",
+        "id": "probe_room15_right_exit",
+        "kind": "RUNTIME_DIAGNOSTIC",
+        "note": "Scenario A extension hold-right reaches Room 0x11 at commit frame 4126 (wx2591)",
+        "path": "output/semantic-model-v2/phase-12/work/probe_room15_right_exit"
+      }
+    ],
+    "static_decode": [
+      "room header $A821 bank1",
+      "map $8B95 bank2 + descriptors $86A5 bank5",
+      "aux collision $BA18 bank1",
+      "palette block $B9EE bank1",
+      "CHR inline list $A837 bank1",
+      "script stream $A8A4 bank1",
+      "T02 entries 63-70 ($8AB3 bank1 / $8D4B bank1 / $9AB4 bank1)",
+      "T13 compact table $05CD",
+      "hidden secrets tables $B3CC etc bank13",
+      "item-use dispatch $8BC0/$8C3D/$9FF0 bank0"
+    ]
+  },
+  "stage2_gameplay_reconstruction": {
+    "model": "Declarative v0.12 IR (no host callbacks); generic handlers for lift/ambient/secret/hazard/item-use room table/handler8.",
+    "scenario_a": "3,146 ticks: Phase 11 prefix + Room 0x0F right-basin entry/slope/top-exit/re-entry/right traverse to frame 4045 (tick3146).",
+    "scenario_b": "1,895 ticks: Room 0x0F left-basin descent, hidden secret 48 pickup (tick1210), T13 record 59 pickup (tick1277), item use tick1597, lift ride 1598-1717, top exit tick1857 return to Room 0x0E."
+  },
+  "stage3_world_graph_expansion": {
+    "added_edges": [
+      "room0f_bottom_to_room13",
+      "room0f_bottom_to_room11",
+      "room13_a5e1_record6_to_room2",
+      "room13_a5e1_record14_to_room3"
+    ],
+    "branch_investigations": [
+      "Room 0x0D A5E1 records 6/14 static only (not reached)",
+      "Room 0x0D top exit $C75D -> room 12 static only",
+      "Room 0x0E T02 entries 55/56/57 dispatched naturally with state verified; meter overlap not triggered",
+      "Room 0x0E T13 26/52 and Room 0x0D T13 18/51 not picked; persistent bytes match all ticks",
+      "item-use jump table $8C3D other entries static only; record 59 $9FF0 verified"
+    ],
+    "updated_edges": [
+      "room0e_bottom_to_room0f",
+      "room0f_to_room0e_probe_back15"
+    ]
+  },
+  "stage4_room0d_visual_reconstruction": {
+    "background": "tilemap.room13+attrs+HUD+palette exact except classified door overlay frame1570 / HUD row0 / room0 palettes / meter bar",
+    "chr": "chr.room13 ROM-only ChrRamTimeline; exact at Phase 11/Scenario A Room 0x0D checkpoints",
+    "oam": "handler-6 moving meter platform, meter bonus, ambient, hidden secret star, toggles, oscillating, world objects; 50 Scenario A blocks matched"
+  },
+  "stage5_nmi_timing": {
+    "report": "output/semantic-model-v2/phase-12/evidence/nmi_timing_report.json",
+    "result": "State-dependent presence/absence confirmed per exit record; thresholds inferred bounds; Room 0x0F top exit 2048 added; audio pause step 13 modeled on Room 0x0F->0x0E load; bottom exit probes NMI present."
+  },
+  "stage6_game_ir_v012": {
+    "files": 113,
+    "ir": "output/semantic-model-v2/phase-12/vertical_slice/game_ir.json",
+    "re_extraction": "PASS byte-identical",
+    "resources": 112,
+    "scenes": [
+      "room_0",
+      "room_0e",
+      "room_13",
+      "room_15"
+    ],
+    "sha256": "2739015244b3c0df6a62e03babb9e5ae0afb49390a9ca8e3a62a43cc5d42f7f7",
+    "vars": 347
+  },
+  "stage7_differential_verification": {
+    "scenario_a": {
+      "audio_apu_writes": 28764,
+      "audio_driver_checks": 512961,
+      "classified": 1089,
+      "determinism": "3 isolated runs identical",
+      "mandatory": 0,
+      "mismatch_total": 1089,
+      "state_checks": 462609
+    },
+    "scenario_b": {
+      "audio_apu_writes": 16245,
+      "audio_driver_checks": 309048,
+      "classified": 198,
+      "determinism": "3 isolated runs identical",
+      "mandatory": 0,
+      "mismatch_total": 198,
+      "state_checks": 278712
+    }
+  },
+  "tools": [
+    "tools/game_ir/run_phase12_reference_capture.py",
+    "tools/game_ir/verify_phase12.py",
+    "tools/game_ir/run_phase12_runtime.py",
+    "tools/game_ir/build_phase12.py",
+    "tools/game_ir/build_phase12_scenario.py",
+    "tools/game_ir/extract_phase12_assets.py",
+    "tools/game_ir/run_phase12_quality_gates.py"
+  ]
+}

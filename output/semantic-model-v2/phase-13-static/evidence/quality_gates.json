@@ -1,0 +1,132 @@
+{
+  "gates": {
+    "QG-01": {
+      "evidence": "Repository has no .git (no branch/history); user instructed continuation without Git. Previous Phase 13 state preserved non-destructively in place; baseline manifest hashes recorded.",
+      "explanation": "Preservation branch/commit impossible; all pre-existing files untouched (baseline_changed list unchanged from checkpoint).",
+      "status": "FAIL"
+    },
+    "QG-02": {
+      "evidence": "baseline_changed = 4 shared files (pre-existing draft modifications); baseline missing = 0.",
+      "explanation": "Original pre-Phase-13 bytes of the four shared files are unrecoverable without Git; user waived baseline restoration.",
+      "status": "FAIL"
+    },
+    "QG-03": {
+      "evidence": "pytest: 433 passed, 6 failed (exactly the pre-existing historical failures from the checkpoint draft shared-file edits).",
+      "explanation": "439-passing baseline requires reverting the four shared files, which is impossible without original bytes.",
+      "status": "FAIL"
+    },
+    "QG-04": {
+      "evidence": "ROM SHA-256 6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05 == 6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "explanation": "ROM unmodified; verified on every extraction/render/test.",
+      "status": "PASS"
+    },
+    "QG-05": {
+      "evidence": "src/rom_inspector/room_extraction.py; 4 target rooms + room 0x0F extracted; dossiers in rooms/.",
+      "explanation": "Universal API and CLI over T01 rooms; all required sections present with provenance.",
+      "status": "PASS"
+    },
+    "QG-06": {
+      "evidence": "extraction two runs identical = True; room_sha256 recorded.",
+      "explanation": "Deterministic across independent runs.",
+      "status": "PASS"
+    },
+    "QG-07": {
+      "evidence": "evidence/collision_evidence.json checks all ok; collision tilemaps match runtime-derived/draft hashes.",
+      "explanation": "Formula verified from fixed $DFE0-$E03A machine code.",
+      "status": "PASS"
+    },
+    "QG-08": {
+      "evidence": "$9754/$96E5/$F3BD disassembly; collision reads bank2/descriptor/aux ROM only.",
+      "explanation": "Dynamic $9754 updates target PPU nametable via $0100 queue and cannot change collision; exact absolute PPU address is runtime-scroll dependent (documented).",
+      "status": "PASS"
+    },
+    "QG-09": {
+      "evidence": "evidence/oam_rng_budget.json handlers; all target room script + T02 handlers covered; $B43F detailed per-branch count remains partial and is marked.",
+      "explanation": "Required handlers decoded with address-level evidence.",
+      "status": "PASS"
+    },
+    "QG-10": {
+      "evidence": "OAM cursor formulas/guards for $D7BF/$D7DD/$D85A/$D8D8/$D931/$D63F/$DD49/$FC11 and per-handler deltas; D1 reconciliation.",
+      "explanation": "Cursor accounting quantitatively explains observed cursor values.",
+      "status": "PASS"
+    },
+    "QG-11": {
+      "evidence": "All $FC9E call sites listed by bank/handler; cursor law (256-$15)/4; D1 RNG transition counts 36 at frame 4148, 9 at 4363.",
+      "explanation": "RNG call paths and conditional consumption documented.",
+      "status": "PASS"
+    },
+    "QG-12": {
+      "evidence": "runtime_reconciliation divergence_explanations for tick 3100/frame 3999, tick 3464/frame 4363, tick 3499/frame 4398.",
+      "explanation": "Explained via OAM-cursor-dependent ambient RNG, $B252 overlap +5, and $F328 saturation -> $AA=1.",
+      "status": "PASS"
+    },
+    "QG-13": {
+      "evidence": "render two runs byte-identical = True; render_manifest hashes.",
+      "explanation": "Deterministic ROM-only rendering; background pattern table base $1000 verified visually/runtime palette.",
+      "status": "PASS"
+    },
+    "QG-14": {
+      "evidence": "objects/room_*_objects.json, renders manifests t02_objects/t13_objects lists.",
+      "explanation": "Overlays derive directly from extracted T02/T13 placements.",
+      "status": "PASS"
+    },
+    "QG-15": {
+      "evidence": "elevator/elevator_state_model.json/md; all flag refs scanned; lift table; transitions; SFX; persistence; record12 anomaly.",
+      "explanation": "Death/reset persistence remains UNKNOWN and is explicitly recorded.",
+      "status": "PASS"
+    },
+    "QG-16": {
+      "evidence": "handlers/item_use_handlers.json + reports/ITEM_USE_HANDLERS.md; handlers 31,3,6,25,2,5,8,13,18,23,24; records cross-ref; cymbals conflict unresolved.",
+      "explanation": "Every required handler documented; conflicts preserved.",
+      "status": "PASS"
+    },
+    "QG-17": {
+      "evidence": "runtime/verification_summary.json d1; d1_run1/d1_run2 states byte-identical; matches old full_ref; key model values match.",
+      "explanation": "Frames 1-4400 captured; targeted window 4126-4400 agrees with model.",
+      "status": "PASS"
+    },
+    "QG-18": {
+      "evidence": "d2_run1/d2_run2 identical; pickup event 8B22 at frame 4844, record 2 compact y cleared, queue $0596=2, SFX12.",
+      "explanation": "Natural wrench pickup observed and repeatable.",
+      "status": "PASS"
+    },
+    "QG-19": {
+      "evidence": "d3_run1..3 identical; flags 0->1 at tick 5264; score digit change; SFX12; control-machine OAM tiles at 6185; lift auto/board/descend/couple/arrive; SFX14/18; room 0x2D->0x2E persistence.",
+      "explanation": "Primary controller/lift/persistence validated naturally in 3 isolated repetitions. Repeat use not applicable (single wrench, consumed); invalid use outside 0x2D did not reach $8BC0 dispatch in room 0x11 (documented); failed room/hitbox use in room 0x2D outside hitbox consumed item with flags 0.",
+      "status": "PASS"
+    },
+    "QG-20": {
+      "evidence": "D1 x2, D2 x2, D3 x3 byte-identical states/events/APU/audio hashes.",
+      "explanation": "Runtime determinism verified.",
+      "status": "PASS"
+    },
+    "QG-21": {
+      "evidence": "baseline_missing=0; baseline_changed count=4 (exactly the 4 pre-existing checkpoint shared files); all Phase 13A deliverables and Phase 12 IR hashes match baseline.",
+      "explanation": "No protected artifact changed by this work.",
+      "status": "PASS"
+    },
+    "QG-22": {
+      "evidence": "No edits to src/game_ir/**, docs/game-ir/**, schema or engine by this work; four pre-existing draft modifications untouched (same hashes as preflight).",
+      "explanation": "No Game IR v0.12.0 change or v0.13.0 integration introduced.",
+      "status": "PASS"
+    },
+    "QG-23": {
+      "evidence": "New tests: 10/10 pass. Full suite: 433 pass, 6 fail (pre-existing from preserved draft shared files).",
+      "explanation": "All new tests pass; 6 historical failures are pre-existing and documented, not caused by this work.",
+      "status": "PARTIAL"
+    }
+  },
+  "git_preservation_gates": {
+    "QG-GIT-01": "FAIL (no Git repository; preserved via manifests)",
+    "QG-GIT-02": "FAIL (baseline not restored; 4 pre-existing modified shared files)",
+    "QG-GIT-03": "FAIL (433 pass / 6 pre-existing failures)",
+    "QG-GIT-04": "PASS (ROM SHA-256 verified)",
+    "QG-GIT-05": "WAIVED (user instructed continuation without repository; all work is additive under new files)"
+  },
+  "schema": "rom-inspector-phase13-static-quality-gates/1",
+  "summary": {
+    "FAIL": 3,
+    "PARTIAL": 1,
+    "PASS": 19
+  }
+}

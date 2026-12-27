@@ -1,0 +1,50 @@
+{
+  "schema": "rom-inspector-phase10-t13-correctness/1",
+  "records_total": 6,
+  "counts": {
+    "STATICALLY_IDENTIFIED": 6,
+    "DYNAMICALLY_REACHED": 6,
+    "EFFECT_OBSERVED": 3,
+    "RECONSTRUCTED": 6,
+    "DIFFERENTIALLY_VERIFIED": 6,
+    "UNRESOLVED": 0,
+    "NOT_REACHABLE_IN_SELECTED_SCENARIO": 3
+  },
+  "picked_up_records": [
+    9,
+    11,
+    60
+  ],
+  "not_reachable_records": [
+    7,
+    26,
+    52
+  ],
+  "differential_evidence": {
+    "pickups_match": true,
+    "pickups": [
+      {
+        "object_index": 4,
+        "record_index": 9,
+        "tick": 332
+      },
+      {
+        "object_index": 8,
+        "record_index": 60,
+        "tick": 1094
+      },
+      {
+        "object_index": 5,
+        "record_index": 11,
+        "tick": 1322
+      }
+    ],
+    "persistent_active_flag_checks": 12012,
+    "persistent_active_flag_mismatches": 0,
+    "oam_absence_checks": 276,
+    "final_active": {}
+  },
+  "tests": [
+    "tests/game_ir/test_phase10_runtime.py::test_t13_world_objects_room0e_and_room0"
+  ]
+}

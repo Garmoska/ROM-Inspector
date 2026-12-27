@@ -1,0 +1,6 @@
+{
+  "evidence": "D3 differential; physics/movement.json; U44",
+  "explanation": "Mine elevator state machine (vertical_lift_object $9DDC-$9FED, lift table $9DA6 entries 5-8) reproduced; rooms 0x2D/0x2E lifts are runtime-verified in D3 (ride coverage 6720-7030), room 0x2F lift is statically modelled only (no 0x2F capture, U44); item handler 3/31 etc.; D3 mandatory state matches.",
+  "gate": "QG-16",
+  "status": "PASS"
+}

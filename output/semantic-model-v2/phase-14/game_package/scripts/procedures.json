@@ -1,0 +1,6913 @@
+{
+ "procedure_count": 23,
+ "procedures": {
+  "ambient_b8c5_tick": {
+   "description": "Original bank-0 $B88B-$BA4B B8C5 ambient decorative script entry: $0585 lock check, $0589 star-timer countdown, $B898 RNG call gate (frame&15==0, $0589==0, RNG>=250 and effect<8 sets $0589=(rng.a&0x3F)+$32), effect sequence advance ($B7EA), effect-specific movement state machine ($0581-$0588), and $058A cooldown decrement. Drawing at $BA4B-$BAC9 is presentation-only. (v0.11 executes this logic through room_scripts_tick at the $A790 stream position.)",
+   "evidence": [
+    "bank0:$B88B-$BA50",
+    "bank0:$B7EA-$B84F effect table",
+    "bank0:$B84F-$B86E move table",
+    "validation:captured 373 RNG calls and $0581-$058A states frames 899-2900"
+   ],
+   "steps": [
+    {
+     "cooldown_var": "ambient.cooldown",
+     "effect1_y_min": 8,
+     "effect1_y_wrap": 169,
+     "effect_table": "table.b8c5_effects",
+     "effect_var": "ambient.effect",
+     "frame_var": "frame",
+     "lock_var": "ambient.lock",
+     "move_table": "table.b8c5_moves",
+     "op": "b8c5_ambient_tick",
+     "pos_x_hi_var": "ambient.x_hi",
+     "pos_x_lo_var": "ambient.x_lo",
+     "pos_y_var": "ambient.y",
+     "reset_x": 756,
+     "reset_y": 71,
+     "rng_result_mask": 63,
+     "rng_result_threshold": 250,
+     "rng_result_var": "tmp.rng",
+     "rng_vars": [
+      "rng.a",
+      "rng.b",
+      "rng.c"
+     ],
+     "room_var": "ambient.room",
+     "seq_var": "ambient.seq",
+     "star_effect_limit": 8,
+     "star_timer_base": 50,
+     "star_timer_var": "ambient.star_timer",
+     "timer_var": "ambient.timer",
+     "y_wrap_max": 170,
+     "y_wrap_min": 9
+    }
+   ]
+  },
+  "ambient_decor_tick": {
+   "description": "Original $874F decorative animation/RNG tick: every 64 frames when $B5 is in 0..5 it draws a new $B5 value (2/1/0) from $FC9E; when $B5==8 (set by meter display increments) it resets $B5 to 0 if meter timer $F5 is nonzero, otherwise leaves it. v0.12: corrected byte $03C9 reference from misidentified loader.column_block to script.lift.overlap ($9DDC F81A overlap).",
+   "evidence": [
+    "bank0:$874F-$877B",
+    "bank0:$F3A0-$F3A3",
+    "validation:captured RNG call schedule frames 899-2900"
+   ],
+   "steps": [
+    {
+     "op": "set",
+     "target": "tmp.a",
+     "value": {
+      "var": "frame"
+     }
+    },
+    {
+     "op": "and",
+     "target": "tmp.a",
+     "value": {
+      "lit": 63
+     },
+     "width": 8
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.a"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.b5"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 8
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "player.b5"
+          },
+          "op": "lt",
+          "right": {
+           "lit": 6
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "cond": {
+            "kind": "compare",
+            "left": {
+             "var": "script.lift.overlap"
+            },
+            "op": "eq",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           },
+           "op": "if",
+           "then": [
+            {
+             "op": "rng_step",
+             "result_var": "tmp.rng",
+             "state_vars": [
+              "rng.a",
+              "rng.b",
+              "rng.c"
+             ]
+            },
+            {
+             "cond": {
+              "kind": "compare",
+              "left": {
+               "var": "tmp.rng"
+              },
+              "op": "lt",
+              "right": {
+               "lit": 3
+              },
+              "signed": false,
+              "width": 8
+             },
+             "else": [
+              {
+               "cond": {
+                "kind": "compare",
+                "left": {
+                 "var": "tmp.rng"
+                },
+                "op": "lt",
+                "right": {
+                 "lit": 6
+                },
+                "signed": false,
+                "width": 8
+               },
+               "else": [
+                {
+                 "op": "set",
+                 "target": "player.b5",
+                 "value": {
+                  "lit": 0
+                 }
+                }
+               ],
+               "op": "if",
+               "then": [
+                {
+                 "op": "set",
+                 "target": "player.b5",
+                 "value": {
+                  "lit": 1
+                 }
+                }
+               ]
+              }
+             ],
+             "op": "if",
+             "then": [
+              {
+               "op": "set",
+               "target": "player.b5",
+               "value": {
+                "lit": 2
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "meter.timer"
+          },
+          "op": "ne",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "player.b5",
+           "value": {
+            "lit": 0
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "animation_step": {
+   "description": "D12E animation byte reader/stepper with D12E/D0DA recursive transition semantics.",
+   "evidence": [
+    "disasm:fixed:$D12E-$D150",
+    "disasm:fixed:$D0DA-$D12E"
+   ],
+   "steps": [
+    {
+     "body": [
+      {
+       "animation": "animations.player",
+       "index": "player.anim_index",
+       "op": "anim_script_byte",
+       "result": "tmp.byte",
+       "state": "player.anim_state"
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "tmp.byte"
+        },
+        "op": "ge",
+        "right": {
+         "lit": 128
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "tmp.byte"
+         }
+        },
+        {
+         "op": "and",
+         "target": "tmp.a",
+         "value": {
+          "lit": 64
+         },
+         "width": 8
+        },
+        {
+         "op": "shl",
+         "target": "tmp.a",
+         "value": {
+          "lit": 1
+         },
+         "width": 8
+        },
+        {
+         "op": "set",
+         "target": "player.anim_flip",
+         "value": {
+          "var": "tmp.a"
+         }
+        },
+        {
+         "op": "set",
+         "target": "player.anim_tile",
+         "value": {
+          "var": "tmp.byte"
+         }
+        },
+        {
+         "op": "and",
+         "target": "player.anim_tile",
+         "value": {
+          "lit": 63
+         },
+         "width": 8
+        },
+        {
+         "op": "set",
+         "target": "tmp.b",
+         "value": {
+          "var": "frame"
+         }
+        },
+        {
+         "op": "and",
+         "target": "tmp.b",
+         "value": {
+          "lit": 3
+         },
+         "width": 8
+        },
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.b"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "add",
+           "target": "player.anim_index",
+           "value": {
+            "lit": 1
+           },
+           "width": 8
+          }
+         ]
+        },
+        {
+         "op": "break"
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "tmp.arg_state",
+         "value": {
+          "var": "tmp.byte"
+         }
+        },
+        {
+         "op": "sub",
+         "target": "tmp.arg_state",
+         "value": {
+          "lit": 128
+         },
+         "width": 8
+        },
+        {
+         "op": "call",
+         "process": "set_animation_state"
+        }
+       ]
+      }
+     ],
+     "cond": {
+      "kind": "truthy",
+      "value": {
+       "lit": 1
+      },
+      "width": 8
+     },
+     "op": "while"
+    }
+   ]
+  },
+  "apply_vertical": {
+   "description": "82F3/$8335 vertical displacement (vel_y signed >> 2, halved while state<3 and air_frames<8) and air-time counter update. v0.12 correction: air_frames saturates at 63 while fall.counter increments ($8312-$8335); clamp sets $03CC=$46 only.",
+   "evidence": [
+    "disasm:bank0:$82F3-$8335"
+   ],
+   "steps": [
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "player.vel_y"
+      },
+      "op": "lt",
+      "right": {
+       "lit": 128
+      },
+      "signed": false,
+      "width": 8
+     },
+     "else": [
+      {
+       "op": "set",
+       "target": "tmp.a",
+       "value": {
+        "var": "player.vel_y"
+       }
+      },
+      {
+       "op": "asr",
+       "target": "tmp.a",
+       "value": {
+        "lit": 2
+       },
+       "width": 8
+      }
+     ],
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "tmp.a",
+       "value": {
+        "var": "player.vel_y"
+       }
+      },
+      {
+       "op": "shr",
+       "target": "tmp.a",
+       "value": {
+        "lit": 2
+       },
+       "width": 8
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.anim_state"
+        },
+        "op": "lt",
+        "right": {
+         "lit": 3
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "player.air_frames"
+          },
+          "op": "lt",
+          "right": {
+           "lit": 8
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "shr",
+           "target": "tmp.a",
+           "value": {
+            "lit": 1
+           },
+           "width": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "add",
+     "target": "player.screen_y",
+     "value": {
+      "var": "tmp.a"
+     },
+     "width": 8
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "player.submode"
+      },
+      "op": "ne",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "else": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.air_frames"
+        },
+        "op": "lt",
+        "right": {
+         "lit": 63
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "op": "add",
+         "target": "fall.counter",
+         "value": {
+          "lit": 1
+         },
+         "width": 8
+        },
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "fall.counter"
+          },
+          "op": "ge",
+          "right": {
+           "lit": 72
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "fall.counter",
+           "value": {
+            "lit": 70
+           }
+          }
+         ]
+        },
+        {
+         "op": "set",
+         "target": "player.air_frames",
+         "value": {
+          "lit": 63
+         }
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "op": "add",
+         "target": "player.air_frames",
+         "value": {
+          "lit": 1
+         },
+         "width": 8
+        }
+       ]
+      }
+     ],
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "player.air_frames",
+       "value": {
+        "lit": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fine_scroll_correction": {
+   "description": "8726: convert screen X error from centre (0x80) into signed pending scroll delta and fold it into screen X. Called at 837F.",
+   "evidence": [
+    "disasm:bank0:$8726-$874E"
+   ],
+   "steps": [
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "player.screen_x"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 128
+      },
+      "signed": false,
+      "width": 8
+     },
+     "else": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.screen_x"
+        },
+        "op": "lt",
+        "right": {
+         "lit": 128
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "player.screen_x"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 129
+          },
+          "signed": false,
+          "width": 8
+         },
+         "else": [
+          {
+           "op": "set",
+           "target": "scroll.pending",
+           "value": {
+            "lit": 2
+           }
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "scroll.pending",
+           "value": {
+            "lit": 1
+           }
+          }
+         ]
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "player.screen_x"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 127
+          },
+          "signed": false,
+          "width": 8
+         },
+         "else": [
+          {
+           "op": "set",
+           "target": "scroll.pending",
+           "value": {
+            "lit": 254
+           }
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "scroll.pending",
+           "value": {
+            "lit": 255
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "scroll.pending",
+       "value": {
+        "lit": 0
+       }
+      }
+     ]
+    },
+    {
+     "op": "sub",
+     "target": "player.screen_x",
+     "value": {
+      "var": "scroll.pending"
+     },
+     "width": 8
+    }
+   ]
+  },
+  "hidden_secrets": {
+   "description": "Bank-13 $B31F hidden-secret scan/draw (gameplay side): $0773 anim tick, per-room table scan, $FC53 availability check, $D7BF cursor +4 per visible secret, overlap + flag toggle, +10 score, SFX 20, popup start via $FBEE (tile $4F, x/y/step, popup=1, clear scratch when $0770==1, song request 16). Popup increment/wrap and celebration draw are now performed by fc11_tick ($FC11).",
+   "evidence": [
+    "fixed:$EF88-$EF9C",
+    "bank13:$B31F-$B3CC",
+    "fixed:$FC53-$FC8C",
+    "fixed:$D3F4",
+    "fixed:$F98D",
+    "validation:SFX20/score+10 frame 1812"
+   ],
+   "steps": [
+    {
+     "anim_tick_var": "secret.anim_tick",
+     "group_table": "table.room_visit_group",
+     "increment_popup": false,
+     "left_x_hi_var": "scroll.left_x_hi",
+     "left_x_var": "scroll.left_x",
+     "mask_table": "table.room_visit_bit_masks",
+     "oam_cursor_var": "oam.cursor",
+     "op": "hidden_secrets_tick",
+     "player_screen_x_var": "player.screen_x",
+     "player_screen_y_var": "player.screen_y",
+     "popup_clear_scratch_value": 1,
+     "popup_step_var": "secret.popup_step",
+     "popup_tile_value": 79,
+     "popup_tile_var": "secret.popup_tile",
+     "popup_value_var": "secret.popup_value",
+     "popup_var": "secret.popup",
+     "popup_x_offset": 248,
+     "popup_x_var": "secret.popup_x",
+     "popup_y_offset": 238,
+     "popup_y_var": "secret.popup_y",
+     "room_id_var": "scene.room_id",
+     "room_table": "table.secret_rooms",
+     "score_add": 10,
+     "score_digits": 4,
+     "score_var": "score",
+     "scratch_vars": [
+      "scratch.0517",
+      "scratch.0518",
+      "scratch.0519",
+      "scratch.051A",
+      "scratch.051B",
+      "scratch.051C",
+      "scratch.051D",
+      "scratch.051E",
+      "scratch.051F",
+      "scratch.0520",
+      "scratch.0521",
+      "scratch.0522",
+      "scratch.0523",
+      "scratch.0524",
+      "scratch.0525",
+      "scratch.0526",
+      "scratch.0527",
+      "scratch.0528",
+      "scratch.0529",
+      "scratch.052A",
+      "scratch.052B",
+      "scratch.052C",
+      "scratch.052D",
+      "scratch.052E"
+     ],
+     "secret_flags": [
+      "secret.flag_byte0",
+      "secret.flag_byte1",
+      "secret.flag_byte2",
+      "secret.flag_byte3",
+      "secret.flag_byte4",
+      "secret.flag_byte5",
+      "secret.flag_byte6",
+      "secret.flag_byte7",
+      "secret.flag_byte8",
+      "secret.flag_byte9",
+      "secret.flag_byte10",
+      "secret.flag_byte11",
+      "secret.flag_byte12",
+      "secret.flag_byte13",
+      "secret.flag_byte14",
+      "secret.flag_byte15",
+      "secret.flag_byte16",
+      "secret.flag_byte17",
+      "secret.flag_byte18",
+      "secret.flag_byte19",
+      "secret.flag_byte20",
+      "secret.flag_byte21",
+      "secret.flag_byte22",
+      "secret.flag_byte23",
+      "secret.flag_byte24",
+      "secret.flag_byte25",
+      "secret.flag_byte26",
+      "secret.flag_byte27",
+      "secret.flag_byte28",
+      "secret.flag_byte29",
+      "secret.flag_byte30",
+      "secret.flag_byte31"
+     ],
+     "sfx_id": 20,
+     "sfx_resource": null,
+     "song_request": 16,
+     "x_hi_table": "table.secret_x_hi",
+     "x_lo_table": "table.secret_x_lo",
+     "y_table": "table.secret_y"
+    }
+   ]
+  },
+  "horizontal_move": {
+   "description": "8695 horizontal acceleration, fractional speed table integration, and 16-bit world X update from direction/accel state. v0.13: player.control_invert ($03CB) swaps the acceleration/deceleration branch ($86BF-$86C8): when nonzero, left (dir.active high bit) accelerates and right decelerates.",
+   "evidence": [
+    "disasm:bank0:$8695-$8725",
+    "bank0:$86F5 speed table",
+    "bank0:$86BF-$86C8",
+    "bank1:$9C10-$9C1C"
+   ],
+   "steps": [
+    {
+     "op": "set",
+     "target": "player.world_x_prev",
+     "value": {
+      "var": "player.world_x"
+     }
+    },
+    {
+     "cond": {
+      "conditions": [
+       {
+        "kind": "compare",
+        "left": {
+         "var": "dir.request"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "dir.request"
+        },
+        "op": "ne",
+        "right": {
+         "var": "dir.active"
+        },
+        "signed": false,
+        "width": 8
+       }
+      ],
+      "kind": "any"
+     },
+     "else": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "accel"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 48
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "op": "add",
+         "target": "accel",
+         "value": {
+          "lit": 1
+         },
+         "width": 8
+        }
+       ]
+      }
+     ],
+     "op": "if",
+     "then": [
+      {
+       "op": "shr",
+       "target": "accel",
+       "value": {
+        "lit": 1
+       },
+       "width": 8
+      }
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "accel"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "else": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "accel"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 48
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "op": "set",
+         "target": "tmp.step",
+         "value": {
+          "lit": 1
+         }
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "tmp.step",
+         "value": {
+          "lit": 2
+         }
+        }
+       ]
+      }
+     ],
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "tmp.step",
+       "value": {
+        "lit": 0
+       }
+      }
+     ]
+    },
+    {
+     "index": {
+      "var": "accel"
+     },
+     "op": "table_lookup",
+     "result": "tmp.speed",
+     "table": "table.move_speed",
+     "width": 8
+    },
+    {
+     "op": "set",
+     "target": "tmp.a",
+     "value": {
+      "var": "dir.active"
+     }
+    },
+    {
+     "op": "and",
+     "target": "tmp.a",
+     "value": {
+      "lit": 128
+     },
+     "width": 8
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "player.control_invert"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "else": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "tmp.a"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "op": "set",
+         "target": "tmp.w",
+         "value": {
+          "var": "player.frac_x"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.w",
+         "value": {
+          "var": "tmp.speed"
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "player.frac_x",
+         "value": {
+          "var": "tmp.w"
+         }
+        },
+        {
+         "op": "shr",
+         "target": "tmp.w",
+         "value": {
+          "lit": 8
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "tmp.w"
+         }
+        },
+        {
+         "op": "set",
+         "target": "tmp.b",
+         "value": {
+          "var": "tmp.step"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.b",
+         "value": {
+          "var": "tmp.a"
+         },
+         "width": 8
+        },
+        {
+         "op": "set",
+         "target": "tmp.w",
+         "value": {
+          "var": "player.world_x"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.w",
+         "value": {
+          "var": "tmp.b"
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "player.world_x",
+         "value": {
+          "var": "tmp.w"
+         }
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "tmp.w",
+         "value": {
+          "var": "player.frac_x"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.w",
+         "value": {
+          "lit": 256
+         },
+         "width": 16
+        },
+        {
+         "op": "sub",
+         "target": "tmp.w",
+         "value": {
+          "var": "tmp.speed"
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "player.frac_x",
+         "value": {
+          "var": "tmp.w"
+         }
+        },
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.w"
+          },
+          "op": "lt",
+          "right": {
+           "lit": 256
+          },
+          "signed": false,
+          "width": 16
+         },
+         "else": [
+          {
+           "op": "set",
+           "target": "tmp.a",
+           "value": {
+            "lit": 0
+           }
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "tmp.a",
+           "value": {
+            "lit": 1
+           }
+          }
+         ]
+        },
+        {
+         "op": "set",
+         "target": "tmp.b",
+         "value": {
+          "var": "tmp.step"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.b",
+         "value": {
+          "var": "tmp.a"
+         },
+         "width": 8
+        },
+        {
+         "op": "set",
+         "target": "tmp.w",
+         "value": {
+          "var": "player.world_x"
+         }
+        },
+        {
+         "op": "sub",
+         "target": "tmp.w",
+         "value": {
+          "var": "tmp.b"
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "player.world_x",
+         "value": {
+          "var": "tmp.w"
+         }
+        }
+       ]
+      }
+     ],
+     "op": "if",
+     "then": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "tmp.a"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "op": "set",
+         "target": "tmp.w",
+         "value": {
+          "var": "player.frac_x"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.w",
+         "value": {
+          "lit": 256
+         },
+         "width": 16
+        },
+        {
+         "op": "sub",
+         "target": "tmp.w",
+         "value": {
+          "var": "tmp.speed"
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "player.frac_x",
+         "value": {
+          "var": "tmp.w"
+         }
+        },
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.w"
+          },
+          "op": "lt",
+          "right": {
+           "lit": 256
+          },
+          "signed": false,
+          "width": 16
+         },
+         "else": [
+          {
+           "op": "set",
+           "target": "tmp.a",
+           "value": {
+            "lit": 0
+           }
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "tmp.a",
+           "value": {
+            "lit": 1
+           }
+          }
+         ]
+        },
+        {
+         "op": "set",
+         "target": "tmp.b",
+         "value": {
+          "var": "tmp.step"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.b",
+         "value": {
+          "var": "tmp.a"
+         },
+         "width": 8
+        },
+        {
+         "op": "set",
+         "target": "tmp.w",
+         "value": {
+          "var": "player.world_x"
+         }
+        },
+        {
+         "op": "sub",
+         "target": "tmp.w",
+         "value": {
+          "var": "tmp.b"
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "player.world_x",
+         "value": {
+          "var": "tmp.w"
+         }
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "tmp.w",
+         "value": {
+          "var": "player.frac_x"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.w",
+         "value": {
+          "var": "tmp.speed"
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "player.frac_x",
+         "value": {
+          "var": "tmp.w"
+         }
+        },
+        {
+         "op": "shr",
+         "target": "tmp.w",
+         "value": {
+          "lit": 8
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "tmp.w"
+         }
+        },
+        {
+         "op": "set",
+         "target": "tmp.b",
+         "value": {
+          "var": "tmp.step"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.b",
+         "value": {
+          "var": "tmp.a"
+         },
+         "width": 8
+        },
+        {
+         "op": "set",
+         "target": "tmp.w",
+         "value": {
+          "var": "player.world_x"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.w",
+         "value": {
+          "var": "tmp.b"
+         },
+         "width": 16
+        },
+        {
+         "op": "set",
+         "target": "player.world_x",
+         "value": {
+          "var": "tmp.w"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "inventory_and_use": {
+   "description": "Post-script step $8AA4/$8BC0: inventory queue timers/shift ($8AA4) then, when player state $11/$A9==0/$F2==0, scripted door transition check ($A54D/$944A/$A199) or the generic record->handler dispatch ($8BC0: SFX 12, timers=1, F2=1, display slot 5*$0595, compact record copy, ROM record byte6 -> 32-entry jump table $8C3D -> handler descriptors).",
+   "evidence": [
+    "disasm:bank0:$8AA4-$8B1F",
+    "disasm:bank0:$8C80-$8CF1",
+    "validation:natural capture frames 1207-1571"
+   ],
+   "steps": [
+    {
+     "f2_var": "queue.f2",
+     "guard_var": "queue.guard",
+     "op": "inventory_queue_tick",
+     "slots_a": [
+      "queue.a0",
+      "queue.a1",
+      "queue.a2",
+      "queue.a3"
+     ],
+     "slots_b": [
+      "queue.b0",
+      "queue.b1",
+      "queue.b2",
+      "queue.b3"
+     ],
+     "timers": [
+      "queue.timer0",
+      "queue.timer1",
+      "queue.timer2",
+      "queue.timer3"
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "player.anim_state"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 17
+      },
+      "signed": false,
+      "width": 8
+     },
+     "else": [
+      {
+       "cond": {
+        "conditions": [
+         {
+          "kind": "compare",
+          "left": {
+           "var": "dialog.active"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         {
+          "kind": "compare",
+          "left": {
+           "var": "player.anim_state"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         {
+          "kind": "compare",
+          "left": {
+           "var": "queue.f2"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         }
+        ],
+        "kind": "all"
+       },
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "input_raw"
+         }
+        },
+        {
+         "op": "and",
+         "target": "tmp.a",
+         "value": {
+          "lit": 64
+         },
+         "width": 8
+        },
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.a"
+          },
+          "op": "ne",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "tmp.arg_state",
+           "value": {
+            "lit": 16
+           }
+          },
+          {
+           "op": "call",
+           "process": "request_animation_state"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "op": "if",
+     "then": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.anim_index"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "queue.f2"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "scene_transition_check",
+           "out_spawn_x_var": "tmp.spawn_x",
+           "out_spawn_y_var": "tmp.spawn_y",
+           "out_target_room_var": "tmp.target_room",
+           "out_transition_index_var": "tmp.transition_index",
+           "player_screen_y_var": "player.screen_y",
+           "player_world_x_var": "player.world_x",
+           "result_var": "tmp.result",
+           "room_id_var": "scene.room_id"
+          },
+          {
+           "cond": {
+            "kind": "compare",
+            "left": {
+             "var": "tmp.result"
+            },
+            "op": "ne",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           },
+           "else": [
+            {
+             "compact_vars": [
+              "t13.compact_00_b0",
+              "t13.compact_00_b1",
+              "t13.compact_00_b2",
+              "t13.record_00_active",
+              "t13.compact_00_b4",
+              "t13.compact_01_b0",
+              "t13.compact_01_b1",
+              "t13.compact_01_b2",
+              "t13.record_01_active",
+              "t13.compact_01_b4",
+              "t13.compact_02_b0",
+              "t13.compact_02_b1",
+              "t13.compact_02_b2",
+              "t13.record_02_active",
+              "t13.compact_02_b4",
+              "t13.compact_03_b0",
+              "t13.compact_03_b1",
+              "t13.compact_03_b2",
+              "t13.record_03_active",
+              "t13.compact_03_b4",
+              "t13.compact_04_b0",
+              "t13.compact_04_b1",
+              "t13.compact_04_b2",
+              "t13.record_04_active",
+              "t13.compact_04_b4",
+              "t13.compact_05_b0",
+              "t13.compact_05_b1",
+              "t13.compact_05_b2",
+              "t13.record_05_active",
+              "t13.compact_05_b4",
+              "t13.compact_06_b0",
+              "t13.compact_06_b1",
+              "t13.compact_06_b2",
+              "t13.record_06_active",
+              "t13.compact_06_b4",
+              "t13.compact_07_b0",
+              "t13.compact_07_b1",
+              "t13.compact_07_b2",
+              "t13.record_07_active",
+              "t13.compact_07_b4",
+              "t13.compact_08_b0",
+              "t13.compact_08_b1",
+              "t13.compact_08_b2",
+              "t13.record_08_active",
+              "t13.compact_08_b4",
+              "t13.compact_09_b0",
+              "t13.compact_09_b1",
+              "t13.compact_09_b2",
+              "t13.record_09_active",
+              "t13.compact_09_b4",
+              "t13.compact_10_b0",
+              "t13.compact_10_b1",
+              "t13.compact_10_b2",
+              "t13.record_10_active",
+              "t13.compact_10_b4",
+              "t13.compact_11_b0",
+              "t13.compact_11_b1",
+              "t13.compact_11_b2",
+              "t13.record_11_active",
+              "t13.compact_11_b4",
+              "t13.compact_12_b0",
+              "t13.compact_12_b1",
+              "t13.compact_12_b2",
+              "t13.record_12_active",
+              "t13.compact_12_b4",
+              "t13.compact_13_b0",
+              "t13.compact_13_b1",
+              "t13.compact_13_b2",
+              "t13.record_13_active",
+              "t13.compact_13_b4",
+              "t13.compact_14_b0",
+              "t13.compact_14_b1",
+              "t13.compact_14_b2",
+              "t13.record_14_active",
+              "t13.compact_14_b4",
+              "t13.compact_15_b0",
+              "t13.compact_15_b1",
+              "t13.compact_15_b2",
+              "t13.record_15_active",
+              "t13.compact_15_b4",
+              "t13.compact_16_b0",
+              "t13.compact_16_b1",
+              "t13.compact_16_b2",
+              "t13.record_16_active",
+              "t13.compact_16_b4",
+              "t13.compact_17_b0",
+              "t13.compact_17_b1",
+              "t13.compact_17_b2",
+              "t13.record_17_active",
+              "t13.compact_17_b4",
+              "t13.compact_18_b0",
+              "t13.compact_18_b1",
+              "t13.compact_18_b2",
+              "t13.record_18_active",
+              "t13.compact_18_b4",
+              "t13.compact_19_b0",
+              "t13.compact_19_b1",
+              "t13.compact_19_b2",
+              "t13.record_19_active",
+              "t13.compact_19_b4",
+              "t13.compact_20_b0",
+              "t13.compact_20_b1",
+              "t13.compact_20_b2",
+              "t13.record_20_active",
+              "t13.compact_20_b4",
+              "t13.compact_21_b0",
+              "t13.compact_21_b1",
+              "t13.compact_21_b2",
+              "t13.record_21_active",
+              "t13.compact_21_b4",
+              "t13.compact_22_b0",
+              "t13.compact_22_b1",
+              "t13.compact_22_b2",
+              "t13.record_22_active",
+              "t13.compact_22_b4",
+              "t13.compact_23_b0",
+              "t13.compact_23_b1",
+              "t13.compact_23_b2",
+              "t13.record_23_active",
+              "t13.compact_23_b4",
+              "t13.compact_24_b0",
+              "t13.compact_24_b1",
+              "t13.compact_24_b2",
+              "t13.record_24_active",
+              "t13.compact_24_b4",
+              "t13.compact_25_b0",
+              "t13.compact_25_b1",
+              "t13.compact_25_b2",
+              "t13.record_25_active",
+              "t13.compact_25_b4",
+              "t13.compact_26_b0",
+              "t13.compact_26_b1",
+              "t13.compact_26_b2",
+              "t13.record_26_active",
+              "t13.compact_26_b4",
+              "t13.compact_27_b0",
+              "t13.compact_27_b1",
+              "t13.compact_27_b2",
+              "t13.record_27_active",
+              "t13.compact_27_b4",
+              "t13.compact_28_b0",
+              "t13.compact_28_b1",
+              "t13.compact_28_b2",
+              "t13.record_28_active",
+              "t13.compact_28_b4",
+              "t13.compact_29_b0",
+              "t13.compact_29_b1",
+              "t13.compact_29_b2",
+              "t13.record_29_active",
+              "t13.compact_29_b4",
+              "t13.compact_30_b0",
+              "t13.compact_30_b1",
+              "t13.compact_30_b2",
+              "t13.record_30_active",
+              "t13.compact_30_b4",
+              "t13.compact_31_b0",
+              "t13.compact_31_b1",
+              "t13.compact_31_b2",
+              "t13.record_31_active",
+              "t13.compact_31_b4",
+              "t13.compact_32_b0",
+              "t13.compact_32_b1",
+              "t13.compact_32_b2",
+              "t13.record_32_active",
+              "t13.compact_32_b4",
+              "t13.compact_33_b0",
+              "t13.compact_33_b1",
+              "t13.compact_33_b2",
+              "t13.record_33_active",
+              "t13.compact_33_b4",
+              "t13.compact_34_b0",
+              "t13.compact_34_b1",
+              "t13.compact_34_b2",
+              "t13.record_34_active",
+              "t13.compact_34_b4",
+              "t13.compact_35_b0",
+              "t13.compact_35_b1",
+              "t13.compact_35_b2",
+              "t13.record_35_active",
+              "t13.compact_35_b4",
+              "t13.compact_36_b0",
+              "t13.compact_36_b1",
+              "t13.compact_36_b2",
+              "t13.record_36_active",
+              "t13.compact_36_b4",
+              "t13.compact_37_b0",
+              "t13.compact_37_b1",
+              "t13.compact_37_b2",
+              "t13.record_37_active",
+              "t13.compact_37_b4",
+              "t13.compact_38_b0",
+              "t13.compact_38_b1",
+              "t13.compact_38_b2",
+              "t13.record_38_active",
+              "t13.compact_38_b4",
+              "t13.compact_39_b0",
+              "t13.compact_39_b1",
+              "t13.compact_39_b2",
+              "t13.record_39_active",
+              "t13.compact_39_b4",
+              "t13.compact_40_b0",
+              "t13.compact_40_b1",
+              "t13.compact_40_b2",
+              "t13.record_40_active",
+              "t13.compact_40_b4",
+              "t13.compact_41_b0",
+              "t13.compact_41_b1",
+              "t13.compact_41_b2",
+              "t13.record_41_active",
+              "t13.compact_41_b4",
+              "t13.compact_42_b0",
+              "t13.compact_42_b1",
+              "t13.compact_42_b2",
+              "t13.record_42_active",
+              "t13.compact_42_b4",
+              "t13.compact_43_b0",
+              "t13.compact_43_b1",
+              "t13.compact_43_b2",
+              "t13.record_43_active",
+              "t13.compact_43_b4",
+              "t13.compact_44_b0",
+              "t13.compact_44_b1",
+              "t13.compact_44_b2",
+              "t13.record_44_active",
+              "t13.compact_44_b4",
+              "t13.compact_45_b0",
+              "t13.compact_45_b1",
+              "t13.compact_45_b2",
+              "t13.record_45_active",
+              "t13.compact_45_b4",
+              "t13.compact_46_b0",
+              "t13.compact_46_b1",
+              "t13.compact_46_b2",
+              "t13.record_46_active",
+              "t13.compact_46_b4",
+              "t13.compact_47_b0",
+              "t13.compact_47_b1",
+              "t13.compact_47_b2",
+              "t13.record_47_active",
+              "t13.compact_47_b4",
+              "t13.compact_48_b0",
+              "t13.compact_48_b1",
+              "t13.compact_48_b2",
+              "t13.record_48_active",
+              "t13.compact_48_b4",
+              "t13.compact_49_b0",
+              "t13.compact_49_b1",
+              "t13.compact_49_b2",
+              "t13.record_49_active",
+              "t13.compact_49_b4",
+              "t13.compact_50_b0",
+              "t13.compact_50_b1",
+              "t13.compact_50_b2",
+              "t13.record_50_active",
+              "t13.compact_50_b4",
+              "t13.compact_51_b0",
+              "t13.compact_51_b1",
+              "t13.compact_51_b2",
+              "t13.record_51_active",
+              "t13.compact_51_b4",
+              "t13.compact_52_b0",
+              "t13.compact_52_b1",
+              "t13.compact_52_b2",
+              "t13.record_52_active",
+              "t13.compact_52_b4",
+              "t13.compact_53_b0",
+              "t13.compact_53_b1",
+              "t13.compact_53_b2",
+              "t13.record_53_active",
+              "t13.compact_53_b4",
+              "t13.compact_54_b0",
+              "t13.compact_54_b1",
+              "t13.compact_54_b2",
+              "t13.record_54_active",
+              "t13.compact_54_b4",
+              "t13.compact_55_b0",
+              "t13.compact_55_b1",
+              "t13.compact_55_b2",
+              "t13.record_55_active",
+              "t13.compact_55_b4",
+              "t13.compact_56_b0",
+              "t13.compact_56_b1",
+              "t13.compact_56_b2",
+              "t13.record_56_active",
+              "t13.compact_56_b4",
+              "t13.compact_57_b0",
+              "t13.compact_57_b1",
+              "t13.compact_57_b2",
+              "t13.record_57_active",
+              "t13.compact_57_b4",
+              "t13.compact_58_b0",
+              "t13.compact_58_b1",
+              "t13.compact_58_b2",
+              "t13.record_58_active",
+              "t13.compact_58_b4",
+              "t13.compact_59_b0",
+              "t13.compact_59_b1",
+              "t13.compact_59_b2",
+              "t13.record_59_active",
+              "t13.compact_59_b4",
+              "t13.compact_60_b0",
+              "t13.compact_60_b1",
+              "t13.compact_60_b2",
+              "t13.record_60_active",
+              "t13.compact_60_b4",
+              "t13.compact_61_b0",
+              "t13.compact_61_b1",
+              "t13.compact_61_b2",
+              "t13.record_61_active",
+              "t13.compact_61_b4",
+              "t13.compact_62_b0",
+              "t13.compact_62_b1",
+              "t13.compact_62_b2",
+              "t13.record_62_active",
+              "t13.compact_62_b4",
+              "t13.compact_63_b0",
+              "t13.compact_63_b1",
+              "t13.compact_63_b2",
+              "t13.record_63_active",
+              "t13.compact_63_b4"
+             ],
+             "dispatch_f2_var": "queue.f2",
+             "dispatch_sfx_id": 12,
+             "dispatch_sfx_resource": "audio.sfx_12",
+             "dispatch_timers_vars": [
+              "queue.timer0",
+              "queue.timer1",
+              "queue.timer2",
+              "queue.timer3"
+             ],
+             "dispatch_unmatched": true,
+             "display_slot_offset_var": "queue.display_slot_offset",
+             "display_slot_vars": [
+              "item_display.slot0.x_lo",
+              "item_display.slot0.x_hi",
+              "item_display.slot0.y",
+              "item_display.slot0.aux",
+              "item_display.slot0.record",
+              "item_display.slot1.x_lo",
+              "item_display.slot1.x_hi",
+              "item_display.slot1.y",
+              "item_display.slot1.aux",
+              "item_display.slot1.record",
+              "item_display.slot2.x_lo",
+              "item_display.slot2.x_hi",
+              "item_display.slot2.y",
+              "item_display.slot2.aux",
+              "item_display.slot2.record",
+              "item_display.slot3.x_lo",
+              "item_display.slot3.x_hi",
+              "item_display.slot3.y",
+              "item_display.slot3.aux",
+              "item_display.slot3.record",
+              "item_display.slot4.x_lo",
+              "item_display.slot4.x_hi",
+              "item_display.slot4.y",
+              "item_display.slot4.aux",
+              "item_display.slot4.record",
+              "item_display.slot5.x_lo",
+              "item_display.slot5.x_hi",
+              "item_display.slot5.y",
+              "item_display.slot5.aux",
+              "item_display.slot5.record",
+              "item_display.slot6.x_lo",
+              "item_display.slot6.x_hi",
+              "item_display.slot6.y",
+              "item_display.slot6.aux",
+              "item_display.slot6.record",
+              "item_display.slot7.x_lo",
+              "item_display.slot7.x_hi",
+              "item_display.slot7.y",
+              "item_display.slot7.aux",
+              "item_display.slot7.record",
+              "item_display.slot8.x_lo",
+              "item_display.slot8.x_hi",
+              "item_display.slot8.y",
+              "item_display.slot8.aux",
+              "item_display.slot8.record",
+              "item_display.slot9.x_lo",
+              "item_display.slot9.x_hi",
+              "item_display.slot9.y",
+              "item_display.slot9.aux",
+              "item_display.slot9.record"
+             ],
+             "door_table": "table.t13_door_transitions",
+             "handler_table": "item_use_handler_table.t13",
+             "inventory_record_var": "queue.b3",
+             "last_sfx_var": "last_sfx_id",
+             "lift_flag_vars": [
+              "script.special_flag_00",
+              "script.special_flag_01",
+              "script.special_flag_02",
+              "script.special_flag_03",
+              "script.special_flag_04",
+              "elevator.room2d_lift_enabled",
+              "elevator.room2e_lift_enabled",
+              "elevator.room2f_lift_enabled",
+              "elevator.room2f_far_lift_enabled"
+             ],
+             "lift_table": "table.script_lift_rooms",
+             "op": "item_use_attempt",
+             "player_screen_y_var": "player.screen_y",
+             "player_world_x_var": "player.world_x",
+             "ppu_queue_count_var": "ppu.tile_queue_count",
+             "queue_a3_var": "queue.a3",
+             "queue_b_vars": [
+              "queue.b0",
+              "queue.b1",
+              "queue.b2",
+              "queue.b3"
+             ],
+             "queue_timer_vars": [
+              "queue.timer0",
+              "queue.timer1",
+              "queue.timer2",
+              "queue.timer3"
+             ],
+             "record_table": "table.t13_records",
+             "result_var": "tmp.result",
+             "room_id_var": "scene.room_id",
+             "rope_record_index": 7,
+             "score_var": "score",
+             "trigger_y_var": "script.lift.pos_y",
+             "use_handler_descriptors": true,
+             "visited_flag_vars": [
+              "progress.visited_flag0",
+              "progress.visited_flag1",
+              "progress.visited_flag2",
+              "progress.visited_flag3",
+              "progress.visited_flag4",
+              "progress.visited_flag5",
+              "progress.visited_flag6",
+              "progress.visited_flag7"
+             ]
+            }
+           ],
+           "op": "if",
+           "then": [
+            {
+             "op": "call",
+             "process": "start_scene_transition"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "land": {
+   "description": "8338 landing: snap up 1px if solid just below feet, set grounded/air_frames, and fire the long-fall landing state D0C8(0x15) when applicable.",
+   "evidence": [
+    "disasm:bank0:$8338-$835C"
+   ],
+   "steps": [
+    {
+     "op": "set",
+     "target": "tmp.a",
+     "value": {
+      "var": "player.screen_x"
+     }
+    },
+    {
+     "op": "sub",
+     "target": "tmp.a",
+     "value": {
+      "lit": 4
+     },
+     "width": 8
+    },
+    {
+     "op": "set",
+     "target": "tmp.b",
+     "value": {
+      "var": "player.screen_y"
+     }
+    },
+    {
+     "op": "sub",
+     "target": "tmp.b",
+     "value": {
+      "lit": 1
+     },
+     "width": 8
+    },
+    {
+     "collision_map": "$scene.collision",
+     "op": "collision_pixel",
+     "result": "tmp.solid",
+     "scroll_left": "scroll.left_x",
+     "scroll_left_hi": "scroll.left_x_hi",
+     "x": {
+      "var": "tmp.a"
+     },
+     "y": {
+      "var": "tmp.b"
+     }
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.solid"
+      },
+      "op": "ne",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "else": [
+      {
+       "op": "set",
+       "target": "tmp.a",
+       "value": {
+        "var": "player.screen_x"
+       }
+      },
+      {
+       "op": "add",
+       "target": "tmp.a",
+       "value": {
+        "lit": 4
+       },
+       "width": 8
+      },
+      {
+       "op": "set",
+       "target": "tmp.b",
+       "value": {
+        "var": "player.screen_y"
+       }
+      },
+      {
+       "op": "sub",
+       "target": "tmp.b",
+       "value": {
+        "lit": 1
+       },
+       "width": 8
+      },
+      {
+       "collision_map": "$scene.collision",
+       "op": "collision_pixel",
+       "result": "tmp.solid2",
+       "scroll_left": "scroll.left_x",
+       "scroll_left_hi": "scroll.left_x_hi",
+       "x": {
+        "var": "tmp.a"
+       },
+       "y": {
+        "var": "tmp.b"
+       }
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "tmp.solid2"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "op": "set",
+         "target": "tmp.cond",
+         "value": {
+          "lit": 0
+         }
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "tmp.cond",
+         "value": {
+          "lit": 1
+         }
+        }
+       ]
+      }
+     ],
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "tmp.cond",
+       "value": {
+        "lit": 1
+       }
+      }
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.cond"
+      },
+      "op": "ne",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "sub",
+       "target": "player.screen_y",
+       "value": {
+        "lit": 1
+       },
+       "width": 8
+      }
+     ]
+    },
+    {
+     "op": "set",
+     "target": "player.grounded",
+     "value": {
+      "lit": 1
+     }
+    },
+    {
+     "op": "set",
+     "target": "player.air_frames",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "cond": {
+      "conditions": [
+       {
+        "kind": "compare",
+        "left": {
+         "var": "fall.counter"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "player.anim_state"
+        },
+        "op": "lt",
+        "right": {
+         "lit": 21
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "player.mode"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       }
+      ],
+      "kind": "all"
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "tmp.arg_state",
+       "value": {
+        "lit": 21
+       }
+      },
+      {
+       "op": "call",
+       "process": "request_animation_state"
+      },
+      {
+       "op": "set",
+       "target": "input.left",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "input.right",
+       "value": {
+        "lit": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "landing_stun_tick": {
+   "description": "fixed $D02C long-fall landing stun: while fall.counter($03CC)!=0 and anim_state>=21, every 8th frame clears dir.request/accel and decrements the counter; at 0 requests state 0 and clears b5; otherwise b5=8. The player D521 draw at $D05A-$D0C5 is presentation (classified in verification).",
+   "evidence": [
+    "disasm:fixed:$D02C-$D0C8",
+    "validation:Scenario A reference frames 3725-3776"
+   ],
+   "steps": [
+    {
+     "cond": {
+      "conditions": [
+       {
+        "kind": "compare",
+        "left": {
+         "var": "player.screen_y"
+        },
+        "op": "ge",
+        "right": {
+         "lit": 4
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "fall.counter"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "player.anim_state"
+        },
+        "op": "ge",
+        "right": {
+         "lit": 21
+        },
+        "signed": false,
+        "width": 8
+       }
+      ],
+      "kind": "all"
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "tmp.b",
+       "value": {
+        "lit": 8
+       }
+      },
+      {
+       "op": "set",
+       "target": "tmp.c",
+       "value": {
+        "var": "frame"
+       }
+      },
+      {
+       "op": "and",
+       "target": "tmp.c",
+       "value": {
+        "lit": 7
+       },
+       "width": 8
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "tmp.c"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "dir.request",
+         "value": {
+          "lit": 0
+         }
+        },
+        {
+         "op": "set",
+         "target": "accel",
+         "value": {
+          "lit": 0
+         }
+        },
+        {
+         "op": "sub",
+         "target": "fall.counter",
+         "value": {
+          "lit": 1
+         },
+         "width": 8
+        },
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "fall.counter"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "tmp.arg_state",
+           "value": {
+            "lit": 0
+           }
+          },
+          {
+           "op": "call",
+           "process": "request_animation_state"
+          },
+          {
+           "op": "set",
+           "target": "tmp.b",
+           "value": {
+            "lit": 0
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "set",
+       "target": "player.b5",
+       "value": {
+        "var": "tmp.b"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "meter_tick": {
+   "description": "Original $F374 meter tick (NMI, every frame including loading ticks): display steps toward value emitting sound 19 and setting $B5=8 on increments; timer holds. No decor_state in v0.9; v0.10 adds the $B5 side effect.",
+   "evidence": [
+    "fixed:$F374-$F3AB",
+    "fixed:$D4CD"
+   ],
+   "steps": [
+    {
+     "decor_state_on_increment": 8,
+     "decor_state_var": "player.b5",
+     "dialog_mode_var": "system.dialog_mode_9a",
+     "display": "meter.display",
+     "hud_refresh_event": "hud.refresh",
+     "mode": "player.mode",
+     "op": "meter_tick",
+     "sound_id": 19,
+     "sound_target_var": "last_sfx_id",
+     "timer": "meter.timer",
+     "value": "meter.value"
+    }
+   ]
+  },
+  "nmi_tick": {
+   "description": "NMI tick (fixed $D427-$D4E9): sole owner of the gameplay frame counter 'frame' ($0048), incremented once when system.script_mode_8e==0 and scene.loading==0 and loader.exit_resume==0; when $8E==0 resets oam.cursor to literal 72 ($DD49), clears player.sprite_count, runs meter_tick gated by system.dialog_mode_9a==0 ($F374), audio deferred song tick and audio driver tick.",
+   "evidence": [
+    "fixed:$D427-$D4E9",
+    "fixed:$DD49-$DD5B",
+    "fixed:$F374-$F378",
+    "design:GAME_IR_V0_13_DESIGN.md#3.1.1"
+   ],
+   "steps": [
+    {
+     "cond": {
+      "conditions": [
+       {
+        "kind": "compare",
+        "left": {
+         "var": "system.script_mode_8e"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "scene.loading"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "loader.exit_resume"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       }
+      ],
+      "kind": "all"
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "add",
+       "target": "frame",
+       "value": {
+        "lit": 1
+       },
+       "width": 8
+      }
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "system.script_mode_8e"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "oam.cursor",
+       "value": {
+        "lit": 72
+       }
+      },
+      {
+       "op": "set",
+       "target": "player.sprite_count",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "system.dialog_mode_9a"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "op": "call",
+         "process": "meter_tick"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "countdown_var": "audio.song_countdown",
+     "current_var": "audio.current_song",
+     "desired_var": "audio.desired_song",
+     "op": "audio_deferred_song_tick",
+     "song_request_var": "audio.driver.song_request",
+     "song_resources": {
+      "11": "audio.music_song_11",
+      "2": null,
+      "8": null
+     }
+    },
+    {
+     "op": "audio_driver_tick"
+    }
+   ]
+  },
+  "player_update": {
+   "description": "Player update ($8130/$81F5-$8624): death_respawn_tick first ($8130 mode axis, $8162 respawn), then animation_step, control conditions, input/movement/collision/lift, sync, stun, player OAM, exit check. v0.13: mode != 0 is modelled (no unresolved early return); input reading gated by player.mode==0 as in $85D2.",
+   "evidence": [
+    "disasm:bank0:$8130-$8725",
+    "disasm:bank0:$81F5-$837F",
+    "disasm:bank0:$8598-$85D2"
+   ],
+   "steps": [
+    {
+     "accel_var": "accel",
+     "anim_desired_var": "player.anim_desired",
+     "anim_index_var": "player.anim_index",
+     "anim_request_proc": "request_animation_state",
+     "anim_state_var": "player.anim_state",
+     "checkpoint_screen_y_var": "saved.player_screen_y",
+     "checkpoint_world_x_hi_var": "saved.player_world_x_hi",
+     "checkpoint_world_x_lo_var": "saved.player_world_x_lo",
+     "countdown_var": "audio.song_countdown",
+     "desired_song_var": "audio.desired_song",
+     "dir_request_var": "dir.request",
+     "emit_game_over_event": "game.over",
+     "emit_mode_event": "player.mode_changed",
+     "emit_respawn_event": "player.respawn",
+     "fall_counter_var": "fall.counter",
+     "grounded_var": "player.grounded",
+     "life_count_var": "player.life_count",
+     "loading_var": "scene.loading",
+     "meter_display_var": "meter.display",
+     "meter_timer_var": "meter.timer",
+     "meter_value_var": "meter.value",
+     "mode_var": "player.mode",
+     "op": "death_respawn_tick",
+     "pickup_pending_var": "pickup.pending",
+     "preserve_vars": [
+      "elevator.room2d_lift_enabled",
+      "elevator.room2e_lift_enabled",
+      "elevator.room2f_lift_enabled",
+      "elevator.room2f_far_lift_enabled",
+      "script.lift.pos_y",
+      "script.lift.mode",
+      "script.lift.overlap"
+     ],
+     "reset_vars": [
+      "player.control_invert",
+      "script.flag_03c5",
+      "player.mode",
+      "meter.value",
+      "meter.display",
+      "meter.timer",
+      "player.lock",
+      "player.b5",
+      "player.submode",
+      "player.grounded",
+      "player.anim_index",
+      "player.anim_state",
+      "player.air_frames",
+      "fall.counter"
+     ],
+     "room_entry_init": {
+      "decor_state_value": 250,
+      "decor_state_var": "script.decor_state_b1",
+      "popup_var": "secret.popup",
+      "scratch_vars": [
+       "scratch.0517",
+       "scratch.0518",
+       "scratch.0519",
+       "scratch.051A",
+       "scratch.051B",
+       "scratch.051C",
+       "scratch.051D",
+       "scratch.051E",
+       "scratch.051F",
+       "scratch.0520",
+       "scratch.0521",
+       "scratch.0522",
+       "scratch.0523",
+       "scratch.0524",
+       "scratch.0525",
+       "scratch.0526",
+       "scratch.0527",
+       "scratch.0528",
+       "scratch.0529",
+       "scratch.052A",
+       "scratch.052B",
+       "scratch.052C",
+       "scratch.052D",
+       "scratch.052E"
+      ],
+      "submode_var": "player.submode"
+     },
+     "room_id_var": "scene.room_id",
+     "screen_y_var": "player.screen_y",
+     "song_request_var": "audio.driver.song_request",
+     "song_table": "table.song_request_by_room",
+     "submode_var": "player.submode",
+     "ticks_left_var": "scene.load_ticks_left",
+     "world_x_var": "player.world_x"
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "player.anim_state"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 28
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "tmp.a",
+       "value": {
+        "var": "frame"
+       }
+      },
+      {
+       "op": "and",
+       "target": "tmp.a",
+       "value": {
+        "lit": 7
+       },
+       "width": 8
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "tmp.a"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "id": {
+          "lit": 9
+         },
+         "op": "play_sfx",
+         "resource": "audio.sfx_9",
+         "target": "last_sfx_id"
+        }
+       ]
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.anim_index"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 1
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "amount": {
+          "lit": 2
+         },
+         "digits": 4,
+         "op": "score_add",
+         "target": "score"
+        },
+        {
+         "amount": {
+          "lit": 241
+         },
+         "clear_vars": [
+          "dir.request",
+          "accel",
+          "input.left",
+          "input.right"
+         ],
+         "dialog_mode_var": "system.dialog_mode_9a",
+         "display": "meter.display",
+         "hud_refresh_event": "hud.refresh",
+         "mode": "player.mode",
+         "op": "meter_add",
+         "signed": true,
+         "sound_id": 19,
+         "timer": "meter.timer",
+         "value": "meter.value",
+         "width": 8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "call",
+     "process": "animation_step"
+    },
+    {
+     "op": "set",
+     "target": "tmp.cond",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "player.anim_state"
+      },
+      "op": "lt",
+      "right": {
+       "lit": 16
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.anim_state"
+        },
+        "op": "lt",
+        "right": {
+         "lit": 3
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "player.anim_index"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "cond": {
+            "conditions": [
+             {
+              "kind": "compare",
+              "left": {
+               "var": "player.submode"
+              },
+              "op": "eq",
+              "right": {
+               "lit": 2
+              },
+              "signed": false,
+              "width": 8
+             },
+             {
+              "kind": "compare",
+              "left": {
+               "var": "player.grounded"
+              },
+              "op": "ne",
+              "right": {
+               "lit": 0
+              },
+              "signed": false,
+              "width": 8
+             }
+            ],
+            "kind": "any"
+           },
+           "op": "if",
+           "then": [
+            {
+             "op": "set",
+             "target": "tmp.cond",
+             "value": {
+              "lit": 1
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "cond": {
+          "conditions": [
+           {
+            "kind": "compare",
+            "left": {
+             "var": "player.submode"
+            },
+            "op": "eq",
+            "right": {
+             "lit": 2
+            },
+            "signed": false,
+            "width": 8
+           },
+           {
+            "kind": "compare",
+            "left": {
+             "var": "player.grounded"
+            },
+            "op": "ne",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           }
+          ],
+          "kind": "any"
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "tmp.cond",
+           "value": {
+            "lit": 1
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.cond"
+      },
+      "op": "ne",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "input.a_prev",
+       "value": {
+        "var": "input.a"
+       }
+      },
+      {
+       "op": "set",
+       "target": "input.left",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "input.right",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "input.a",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "input.a_press",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.mode"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "player.anim_state"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "tmp.a",
+           "value": {
+            "var": "input_raw"
+           }
+          },
+          {
+           "op": "and",
+           "target": "tmp.a",
+           "value": {
+            "lit": 128
+           },
+           "width": 8
+          },
+          {
+           "cond": {
+            "kind": "compare",
+            "left": {
+             "var": "tmp.a"
+            },
+            "op": "ne",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           },
+           "op": "if",
+           "then": [
+            {
+             "op": "set",
+             "target": "input.a_press",
+             "value": {
+              "lit": 1
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "set",
+         "target": "dir.request",
+         "value": {
+          "lit": 0
+         }
+        },
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "input_raw"
+         }
+        },
+        {
+         "op": "and",
+         "target": "tmp.a",
+         "value": {
+          "lit": 2
+         },
+         "width": 8
+        },
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.a"
+          },
+          "op": "ne",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "else": [
+          {
+           "op": "set",
+           "target": "tmp.a",
+           "value": {
+            "var": "input_raw"
+           }
+          },
+          {
+           "op": "and",
+           "target": "tmp.a",
+           "value": {
+            "lit": 1
+           },
+           "width": 8
+          },
+          {
+           "cond": {
+            "kind": "compare",
+            "left": {
+             "var": "tmp.a"
+            },
+            "op": "ne",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           },
+           "op": "if",
+           "then": [
+            {
+             "op": "set",
+             "target": "input.right",
+             "value": {
+              "lit": 1
+             }
+            },
+            {
+             "op": "set",
+             "target": "dir.request",
+             "value": {
+              "lit": 1
+             }
+            },
+            {
+             "cond": {
+              "kind": "compare",
+              "left": {
+               "var": "dir.request"
+              },
+              "op": "ne",
+              "right": {
+               "var": "dir.active"
+              },
+              "signed": false,
+              "width": 8
+             },
+             "op": "if",
+             "then": [
+              {
+               "op": "set",
+               "target": "dir.active",
+               "value": {
+                "lit": 1
+               }
+              },
+              {
+               "op": "set",
+               "target": "accel",
+               "value": {
+                "lit": 255
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "input.left",
+           "value": {
+            "lit": 1
+           }
+          },
+          {
+           "op": "set",
+           "target": "dir.request",
+           "value": {
+            "lit": 255
+           }
+          },
+          {
+           "cond": {
+            "kind": "compare",
+            "left": {
+             "var": "dir.request"
+            },
+            "op": "ne",
+            "right": {
+             "var": "dir.active"
+            },
+            "signed": false,
+            "width": 8
+           },
+           "op": "if",
+           "then": [
+            {
+             "op": "set",
+             "target": "dir.active",
+             "value": {
+              "lit": 255
+             }
+            },
+            {
+             "op": "set",
+             "target": "accel",
+             "value": {
+              "lit": 255
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "input_raw"
+         }
+        },
+        {
+         "op": "and",
+         "target": "tmp.a",
+         "value": {
+          "lit": 128
+         },
+         "width": 8
+        },
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.a"
+          },
+          "op": "ne",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "input.a",
+           "value": {
+            "lit": 1
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "input.left"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "input.right"
+          },
+          "op": "ne",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "else": [
+          {
+           "op": "set",
+           "target": "tmp.dir",
+           "value": {
+            "lit": 0
+           }
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "tmp.dir",
+           "value": {
+            "lit": 2
+           }
+          }
+         ]
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "tmp.dir",
+         "value": {
+          "lit": 1
+         }
+        }
+       ]
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.submode"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "input.a"
+          },
+          "op": "ne",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "else": [
+          {
+           "op": "set",
+           "target": "tmp.a",
+           "value": {
+            "lit": 0
+           }
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "player.vel_y",
+           "value": {
+            "lit": 240
+           }
+          },
+          {
+           "op": "set",
+           "target": "tmp.a",
+           "value": {
+            "lit": 3
+           }
+          }
+         ]
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "event": "unresolved_behavior",
+         "op": "emit",
+         "values": {
+          "code": {
+           "lit": 4
+          }
+         }
+        },
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "lit": 0
+         }
+        }
+       ]
+      },
+      {
+       "op": "add",
+       "target": "tmp.a",
+       "value": {
+        "var": "tmp.dir"
+       },
+       "width": 8
+      },
+      {
+       "op": "set",
+       "target": "tmp.arg_state",
+       "value": {
+        "var": "tmp.a"
+       }
+      },
+      {
+       "op": "call",
+       "process": "request_animation_state"
+      }
+     ]
+    },
+    {
+     "op": "call",
+     "process": "horizontal_move"
+    },
+    {
+     "op": "call",
+     "process": "sync_screen"
+    },
+    {
+     "op": "set",
+     "target": "tmp.c",
+     "value": {
+      "var": "player.world_x_prev"
+     }
+    },
+    {
+     "op": "set",
+     "target": "tmp.byte",
+     "value": {
+      "var": "player.world_x"
+     }
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.c"
+      },
+      "op": "ne",
+      "right": {
+       "var": "tmp.byte"
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "tmp.c"
+        },
+        "op": "gt",
+        "right": {
+         "var": "tmp.byte"
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "player.screen_x"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.a",
+         "value": {
+          "lit": 8
+         },
+         "width": 8
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "player.screen_x"
+         }
+        },
+        {
+         "op": "sub",
+         "target": "tmp.a",
+         "value": {
+          "lit": 8
+         },
+         "width": 8
+        }
+       ]
+      },
+      {
+       "op": "set",
+       "target": "tmp.b",
+       "value": {
+        "var": "player.screen_y"
+       }
+      },
+      {
+       "op": "sub",
+       "target": "tmp.b",
+       "value": {
+        "lit": 12
+       },
+       "width": 8
+      },
+      {
+       "collision_map": "$scene.collision",
+       "op": "collision_pixel",
+       "result": "tmp.solid",
+       "scroll_left": "scroll.left_x",
+       "scroll_left_hi": "scroll.left_x_hi",
+       "x": {
+        "var": "tmp.a"
+       },
+       "y": {
+        "var": "tmp.b"
+       }
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "tmp.solid"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "player.world_x",
+         "value": {
+          "var": "player.world_x_prev"
+         }
+        },
+        {
+         "op": "set",
+         "target": "player.screen_x_prev",
+         "value": {
+          "var": "player.screen_x"
+         }
+        },
+        {
+         "op": "set",
+         "target": "player.screen_y_prev",
+         "value": {
+          "var": "player.screen_y"
+         }
+        },
+        {
+         "op": "call",
+         "process": "sync_screen"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "set",
+     "target": "player.screen_y_prev",
+     "value": {
+      "var": "player.screen_y"
+     }
+    },
+    {
+     "op": "set",
+     "target": "tmp.lift_coupled",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "script.lift.overlap"
+      },
+      "op": "ne",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "script.lift.mode"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "id": {
+          "lit": 3
+         },
+         "op": "play_sfx",
+         "resource": "audio.sfx_3",
+         "target": "last_sfx_id"
+        }
+       ]
+      },
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "script.lift.pos_y"
+        },
+        "op": "lt",
+        "right": {
+         "var": "player.screen_y"
+        },
+        "signed": false,
+        "width": 8
+       },
+       "op": "if",
+       "then": [
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "script.lift.pos_y"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.a",
+         "value": {
+          "lit": 1
+         },
+         "width": 8
+        },
+        {
+         "op": "set",
+         "target": "player.screen_y",
+         "value": {
+          "var": "tmp.a"
+         }
+        },
+        {
+         "op": "set",
+         "target": "player.grounded",
+         "value": {
+          "lit": 1
+         }
+        },
+        {
+         "op": "set",
+         "target": "player.vel_y",
+         "value": {
+          "lit": 0
+         }
+        },
+        {
+         "op": "set",
+         "target": "tmp.lift_coupled",
+         "value": {
+          "lit": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.lift_coupled"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "add",
+       "target": "player.vel_y",
+       "value": {
+        "lit": 1
+       },
+       "width": 8
+      }
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.lift_coupled"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "cond": {
+        "kind": "compare",
+        "left": {
+         "var": "player.vel_y"
+        },
+        "op": "lt",
+        "right": {
+         "lit": 128
+        },
+        "signed": false,
+        "width": 8
+       },
+       "else": [
+        {
+         "op": "set",
+         "target": "player.grounded",
+         "value": {
+          "lit": 0
+         }
+        },
+        {
+         "op": "set",
+         "target": "tmp.cond",
+         "value": {
+          "lit": 0
+         }
+        },
+        {
+         "cond": {
+          "conditions": [
+           {
+            "kind": "compare",
+            "left": {
+             "var": "player.screen_y"
+            },
+            "op": "lt",
+            "right": {
+             "lit": 56
+            },
+            "signed": false,
+            "width": 8
+           },
+           {
+            "conditions": [
+             {
+              "kind": "compare",
+              "left": {
+               "var": "scene.room_id"
+              },
+              "op": "ge",
+              "right": {
+               "lit": 8
+              },
+              "signed": false,
+              "width": 8
+             },
+             {
+              "condition": {
+               "conditions": [
+                {
+                 "kind": "compare",
+                 "left": {
+                  "var": "scene.room_id"
+                 },
+                 "op": "eq",
+                 "right": {
+                  "lit": 19
+                 },
+                 "signed": false,
+                 "width": 8
+                },
+                {
+                 "kind": "compare",
+                 "left": {
+                  "var": "scene.room_id"
+                 },
+                 "op": "eq",
+                 "right": {
+                  "lit": 23
+                 },
+                 "signed": false,
+                 "width": 8
+                },
+                {
+                 "kind": "compare",
+                 "left": {
+                  "var": "scene.room_id"
+                 },
+                 "op": "eq",
+                 "right": {
+                  "lit": 32
+                 },
+                 "signed": false,
+                 "width": 8
+                },
+                {
+                 "kind": "compare",
+                 "left": {
+                  "var": "scene.room_id"
+                 },
+                 "op": "eq",
+                 "right": {
+                  "lit": 33
+                 },
+                 "signed": false,
+                 "width": 8
+                }
+               ],
+               "kind": "any"
+              },
+              "kind": "not"
+             }
+            ],
+            "kind": "all"
+           }
+          ],
+          "kind": "any"
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "tmp.a",
+           "value": {
+            "var": "player.screen_x"
+           }
+          },
+          {
+           "op": "sub",
+           "target": "tmp.a",
+           "value": {
+            "lit": 4
+           },
+           "width": 8
+          },
+          {
+           "op": "set",
+           "target": "tmp.b",
+           "value": {
+            "var": "player.screen_y"
+           }
+          },
+          {
+           "op": "sub",
+           "target": "tmp.b",
+           "value": {
+            "lit": 26
+           },
+           "width": 8
+          },
+          {
+           "collision_map": "$scene.collision",
+           "op": "collision_pixel",
+           "result": "tmp.solid",
+           "scroll_left": "scroll.left_x",
+           "scroll_left_hi": "scroll.left_x_hi",
+           "x": {
+            "var": "tmp.a"
+           },
+           "y": {
+            "var": "tmp.b"
+           }
+          },
+          {
+           "cond": {
+            "kind": "compare",
+            "left": {
+             "var": "tmp.solid"
+            },
+            "op": "ne",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           },
+           "else": [
+            {
+             "op": "set",
+             "target": "tmp.a",
+             "value": {
+              "var": "player.screen_x"
+             }
+            },
+            {
+             "op": "add",
+             "target": "tmp.a",
+             "value": {
+              "lit": 4
+             },
+             "width": 8
+            },
+            {
+             "collision_map": "$scene.collision",
+             "op": "collision_pixel",
+             "result": "tmp.solid2",
+             "scroll_left": "scroll.left_x",
+             "scroll_left_hi": "scroll.left_x_hi",
+             "x": {
+              "var": "tmp.a"
+             },
+             "y": {
+              "var": "tmp.b"
+             }
+            },
+            {
+             "cond": {
+              "kind": "compare",
+              "left": {
+               "var": "tmp.solid2"
+              },
+              "op": "ne",
+              "right": {
+               "lit": 0
+              },
+              "signed": false,
+              "width": 8
+             },
+             "op": "if",
+             "then": [
+              {
+               "op": "set",
+               "target": "player.screen_y",
+               "value": {
+                "var": "player.screen_y_prev"
+               }
+              },
+              {
+               "op": "set",
+               "target": "tmp.cond",
+               "value": {
+                "lit": 1
+               }
+              }
+             ]
+            }
+           ],
+           "op": "if",
+           "then": [
+            {
+             "op": "set",
+             "target": "player.screen_y",
+             "value": {
+              "var": "player.screen_y_prev"
+             }
+            },
+            {
+             "op": "set",
+             "target": "tmp.cond",
+             "value": {
+              "lit": 1
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.cond"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "op": "if",
+         "then": [
+          {
+           "op": "call",
+           "process": "apply_vertical"
+          }
+         ]
+        }
+       ],
+       "op": "if",
+       "then": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "player.submode"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 2
+          },
+          "signed": false,
+          "width": 8
+         },
+         "else": [
+          {
+           "cond": {
+            "kind": "compare",
+            "left": {
+             "var": "player.vel_y"
+            },
+            "op": "ge",
+            "right": {
+             "lit": 16
+            },
+            "signed": false,
+            "width": 8
+           },
+           "op": "if",
+           "then": [
+            {
+             "op": "set",
+             "target": "player.vel_y",
+             "value": {
+              "lit": 15
+             }
+            }
+           ]
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "cond": {
+            "kind": "compare",
+            "left": {
+             "var": "player.vel_y"
+            },
+            "op": "ge",
+            "right": {
+             "lit": 5
+            },
+            "signed": false,
+            "width": 8
+           },
+           "op": "if",
+           "then": [
+            {
+             "op": "set",
+             "target": "player.vel_y",
+             "value": {
+              "lit": 4
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "player.screen_x"
+         }
+        },
+        {
+         "op": "sub",
+         "target": "tmp.a",
+         "value": {
+          "lit": 4
+         },
+         "width": 8
+        },
+        {
+         "op": "set",
+         "target": "tmp.b",
+         "value": {
+          "var": "player.screen_y"
+         }
+        },
+        {
+         "collision_map": "$scene.collision",
+         "op": "collision_pixel",
+         "result": "tmp.solid",
+         "scroll_left": "scroll.left_x",
+         "scroll_left_hi": "scroll.left_x_hi",
+         "x": {
+          "var": "tmp.a"
+         },
+         "y": {
+          "var": "tmp.b"
+         }
+        },
+        {
+         "op": "set",
+         "target": "tmp.a",
+         "value": {
+          "var": "player.screen_x"
+         }
+        },
+        {
+         "op": "add",
+         "target": "tmp.a",
+         "value": {
+          "lit": 4
+         },
+         "width": 8
+        },
+        {
+         "collision_map": "$scene.collision",
+         "op": "collision_pixel",
+         "result": "tmp.solid2",
+         "scroll_left": "scroll.left_x",
+         "scroll_left_hi": "scroll.left_x_hi",
+         "x": {
+          "var": "tmp.a"
+         },
+         "y": {
+          "var": "tmp.b"
+         }
+        },
+        {
+         "cond": {
+          "conditions": [
+           {
+            "kind": "compare",
+            "left": {
+             "var": "tmp.solid"
+            },
+            "op": "ne",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           },
+           {
+            "kind": "compare",
+            "left": {
+             "var": "tmp.solid2"
+            },
+            "op": "ne",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           }
+          ],
+          "kind": "any"
+         },
+         "else": [
+          {
+           "op": "set",
+           "target": "player.grounded",
+           "value": {
+            "lit": 0
+           }
+          },
+          {
+           "op": "call",
+           "process": "apply_vertical"
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "op": "call",
+           "process": "land"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "call",
+     "process": "fine_scroll_correction"
+    },
+    {
+     "op": "call",
+     "process": "landing_stun_tick"
+    },
+    {
+     "op": "set",
+     "target": "player.draw_b5",
+     "value": {
+      "var": "player.b5"
+     }
+    },
+    {
+     "op": "set",
+     "target": "player.draw_anim_state",
+     "value": {
+      "var": "player.anim_state"
+     }
+    },
+    {
+     "op": "set",
+     "target": "player.draw_anim_tile",
+     "value": {
+      "var": "player.anim_tile"
+     }
+    },
+    {
+     "op": "set",
+     "target": "player.draw_anim_flip",
+     "value": {
+      "var": "player.anim_flip"
+     }
+    },
+    {
+     "b5_var": "player.draw_b5",
+     "count_var": "player.sprite_count",
+     "cursor_var": "oam.cursor",
+     "flip_var": "player.draw_anim_flip",
+     "frame_var": "frame",
+     "idle_composite": {
+      "frame_a": {
+       "mask": 1,
+       "shift": 3,
+       "var": "frame"
+      },
+      "frame_b_add_var": "player.draw_b5",
+      "frame_b_base": 2,
+      "threshold": 2,
+      "y_b_bump": {
+       "mask": 1,
+       "shift": 3,
+       "var": "frame"
+      }
+     },
+     "metasprite_table_ref": "sprites.player_metasprites",
+     "op": "oam_player_sprites",
+     "pattern_table": 0,
+     "stun_draw": {
+      "anim_state_var": "player.anim_state",
+      "fall_counter_var": "fall.counter",
+      "frame_base": 46,
+      "frame_mask": 3,
+      "frame_shift": 3,
+      "min_anim_state": 21,
+      "screen_y_min": 4,
+      "screen_y_var": "player.screen_y"
+     },
+     "tile_var": "player.draw_anim_tile",
+     "variant_rule": {
+      "add": 5,
+      "min": 4,
+      "tile_range": [
+       19,
+       23
+      ],
+      "var": "player.draw_b5"
+     }
+    },
+    {
+     "anim_state_var": "player.anim_state",
+     "audio_pause_var": "loader.audio_pause_left",
+     "countdown_var": "audio.song_countdown",
+     "desired_song_var": "audio.desired_song",
+     "exit_load_var": "loader.exit_load",
+     "group_table": "table.room_visit_group",
+     "loading_var": "scene.loading",
+     "lock_var": "player.lock",
+     "mask_table": "table.room_visit_bit_masks",
+     "nmi_skip_var": "loader.nmi_skip",
+     "op": "exit_transition_check",
+     "out_exit_kind_var": "tmp.exit_kind",
+     "player_screen_y_var": "player.screen_y",
+     "player_world_x_var": "player.world_x",
+     "result_var": "tmp.result",
+     "room_change_reset": [
+      {
+       "value": 0,
+       "var": "script.lift.pos_y"
+      },
+      {
+       "value": 128,
+       "var": "script.lift.mode"
+      },
+      {
+       "value": 0,
+       "var": "script.lift.overlap"
+      },
+      {
+       "value": 0,
+       "var": "secret.popup"
+      }
+     ],
+     "room_entry_init": {
+      "decor_state_value": 250,
+      "decor_state_var": "script.decor_state_b1",
+      "popup_var": "secret.popup",
+      "scratch_vars": [
+       "scratch.0517",
+       "scratch.0518",
+       "scratch.0519",
+       "scratch.051A",
+       "scratch.051B",
+       "scratch.051C",
+       "scratch.051D",
+       "scratch.051E",
+       "scratch.051F",
+       "scratch.0520",
+       "scratch.0521",
+       "scratch.0522",
+       "scratch.0523",
+       "scratch.0524",
+       "scratch.0525",
+       "scratch.0526",
+       "scratch.0527",
+       "scratch.0528",
+       "scratch.0529",
+       "scratch.052A",
+       "scratch.052B",
+       "scratch.052C",
+       "scratch.052D",
+       "scratch.052E"
+      ],
+      "submode_var": "player.submode"
+     },
+     "room_id_var": "scene.room_id",
+     "score_add": 10,
+     "score_digits": 4,
+     "score_var": "score",
+     "scroll_fine_var": "scroll.fine",
+     "short_load_var": "loader.short_load",
+     "song_table": "table.song_request_by_room",
+     "submode_var": "player.submode",
+     "ticks_left_var": "scene.load_ticks_left",
+     "vel_y_var": "player.vel_y",
+     "visited_vars": [
+      "progress.visit_byte0",
+      "progress.visit_byte1",
+      "progress.visit_byte2",
+      "progress.visit_byte3",
+      "progress.visit_byte4",
+      "progress.visit_byte5",
+      "progress.visit_byte6",
+      "progress.visit_byte7"
+     ]
+    }
+   ]
+  },
+  "request_animation_state": {
+   "description": "$D0C8 animation state request: early return when A == $A6; when $AA != 0 blocks 0/$0A, maps non-7/9 requests to 8 (submode) or 6 (grounded, $B5=6) or keeps the request when airborne; pickup-pending override ($AC!=0 && $03D3!=0 && $03CC==0 -> $D0=$CF=$03D3=$B6=$B7=0, A=$1C); stores $A5=$A6=A, $A9=0 and steps the animation ($D12E).",
+   "evidence": [
+    "fixed:$D0C8-$D14E",
+    "fixed:$D151-$D200 animation script pointer table",
+    "design:GAME_IR_V0_13_DESIGN.md#6.5"
+   ],
+   "steps": [
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.arg_state"
+      },
+      "op": "eq",
+      "right": {
+       "var": "player.anim_desired"
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "return"
+      }
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "player.mode"
+      },
+      "op": "ne",
+      "right": {
+       "lit": 0
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "cond": {
+        "conditions": [
+         {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.arg_state"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.arg_state"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 10
+          },
+          "signed": false,
+          "width": 8
+         }
+        ],
+        "kind": "any"
+       },
+       "op": "if",
+       "then": [
+        {
+         "op": "return"
+        }
+       ]
+      },
+      {
+       "cond": {
+        "condition": {
+         "conditions": [
+          {
+           "kind": "compare",
+           "left": {
+            "var": "tmp.arg_state"
+           },
+           "op": "eq",
+           "right": {
+            "lit": 7
+           },
+           "signed": false,
+           "width": 8
+          },
+          {
+           "kind": "compare",
+           "left": {
+            "var": "tmp.arg_state"
+           },
+           "op": "eq",
+           "right": {
+            "lit": 9
+           },
+           "signed": false,
+           "width": 8
+          }
+         ],
+         "kind": "any"
+        },
+        "kind": "not"
+       },
+       "op": "if",
+       "then": [
+        {
+         "cond": {
+          "kind": "compare",
+          "left": {
+           "var": "player.submode"
+          },
+          "op": "ne",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         "else": [
+          {
+           "cond": {
+            "kind": "compare",
+            "left": {
+             "var": "player.grounded"
+            },
+            "op": "ne",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           },
+           "op": "if",
+           "then": [
+            {
+             "op": "set",
+             "target": "player.b5",
+             "value": {
+              "lit": 6
+             }
+            },
+            {
+             "op": "set",
+             "target": "tmp.arg_state",
+             "value": {
+              "lit": 6
+             }
+            }
+           ]
+          }
+         ],
+         "op": "if",
+         "then": [
+          {
+           "op": "set",
+           "target": "tmp.arg_state",
+           "value": {
+            "lit": 8
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "call",
+     "process": "set_animation_state"
+    }
+   ]
+  },
+  "rng_step": {
+   "description": "Original $FC9E 3-byte LFSR step; returns the A register result and updates rng.a/rng.b/rng.c.",
+   "evidence": [
+    "fixed:$FC9E-$FCB5",
+    "validation:373 captured calls frames 899-2900 reproduced bit-exactly"
+   ],
+   "steps": [
+    {
+     "op": "rng_step",
+     "result_var": "tmp.rng",
+     "state_vars": [
+      "rng.a",
+      "rng.b",
+      "rng.c"
+     ]
+    }
+   ]
+  },
+  "room_scripts": {
+   "description": "Generic $F482/$F48A auxiliary room-script stream dispatch over scene.room_script_stream entries (F4E1/$87E4 meter objects, $B88B B8C5 ambient, $9390 ambient overlap cooldown + SFX 6, $AE0B region meter effect, $8966 T13 slot scan, $F4B8 OAM priority pass and $BDE3 room-ready banner as presentation-only). v0.12: vertical_lift_object ($9DDC), ambient_bank14_effect ($F9DE->$BEE1), secret_trigger_99fd ($99FD), region_damage_effect ($B036) and sprite-cursor accounting for drawn meter/lift/ambient/hidden-secret sprites. v0.13: region_decor_b1 ($87A5/$87C7), bridge_animation ($95DA), mine_cart_trigger ($99A2), dynamite_blast_sequence ($9D1B), ambient_bank14_effect_befc ($F9D6->$BEFC) and explicit presentation_only/unmodeled_script_handler entries; vertical lift flag_vars renamed to semantic elevator state. v0.13 Phase 14: exact bridge_animation/cart/dynamite draws, control_machine_draw, bank8_scratch_particles ($B9FA), bonus_entity_group_room11 ($B252), bonus_entity_group_room2f ($B129), dragon_egg_lair_effect ($B43F), shared scratch.",
+   "evidence": [
+    "fixed:$F482-$F4B7",
+    "fixed:$F4E1-$F507",
+    "bank0:$87E4-$882C",
+    "bank0:$B88B-$BA4B",
+    "bank0:$9390-$93DC",
+    "bank0:$AE0B-$AEA0",
+    "bank0:$8966-$89CC",
+    "fixed:$F4B8-$F4DA",
+    "bank8:$B8A3-$B8D0",
+    "bank0:$BDE3-$BE04",
+    "bank0:$87A5/$87C7/$95DA/$99A2/$9D1B",
+    "bank14:$BEFC",
+    "bank1:$9C51/$9F13/$95D5/$9ADA"
+   ],
+   "steps": [
+    {
+     "ambient": {
+      "cooldown_var": "ambient.cooldown",
+      "effect1_y_min": 8,
+      "effect1_y_wrap": 169,
+      "effect_table": "table.b8c5_effects",
+      "effect_var": "ambient.effect",
+      "frame_var": "frame",
+      "lock_var": "ambient.lock",
+      "move_table": "table.b8c5_moves",
+      "pos_x_hi_var": "ambient.x_hi",
+      "pos_x_lo_var": "ambient.x_lo",
+      "pos_y_var": "ambient.y",
+      "reset_x": 756,
+      "reset_y": 71,
+      "rng_result_mask": 63,
+      "rng_result_threshold": 250,
+      "rng_result_var": "tmp.rng",
+      "rng_vars": [
+       "rng.a",
+       "rng.b",
+       "rng.c"
+      ],
+      "room_var": "ambient.room",
+      "seq_var": "ambient.seq",
+      "star_effect_limit": 8,
+      "star_timer_base": 50,
+      "star_timer_var": "ambient.star_timer",
+      "timer_var": "ambient.timer",
+      "y_wrap_max": 170,
+      "y_wrap_min": 9
+     },
+     "ambient_bee1": {
+      "b4_var": "script.ambient_b4",
+      "b5_var": "player.b5",
+      "gate_room_id": 15,
+      "gate_world_x_hi_lt": 8,
+      "rng_b_var": "rng.b",
+      "rng_result_var": "tmp.rng",
+      "rng_vars": [
+       "rng.a",
+       "rng.b",
+       "rng.c"
+      ]
+     },
+     "b129_bonus_group": {
+      "cursor_var": "oam.cursor",
+      "fall_counter_var": "fall.counter",
+      "frame_var": "frame",
+      "left_x_hi_var": "scroll.left_x_hi",
+      "left_x_var": "scroll.left_x",
+      "meter": {
+       "clear_vars": [
+        "accel",
+        "dir.request",
+        "input.left",
+        "input.right"
+       ],
+       "decor_state_on_increment": 8,
+       "decor_state_var": "player.b5",
+       "dialog_mode_var": "system.dialog_mode_9a",
+       "display_var": "meter.display",
+       "hud_refresh_event": "hud.refresh",
+       "mode_var": "player.mode",
+       "retry_counter_var": "progress.retry_counter_03d9",
+       "retry_gate_value": 128,
+       "retry_gate_var": "script.flag_03c5",
+       "sound_id": 19,
+       "sound_target_var": "last_sfx_id",
+       "timer_var": "meter.timer",
+       "value_var": "meter.value"
+      },
+      "meter_timer_var": "meter.timer",
+      "player_screen_y_var": "player.screen_y",
+      "player_world_x_var": "player.world_x",
+      "rng_result_var": "tmp.rng",
+      "rng_vars": [
+       "rng.a",
+       "rng.b",
+       "rng.c"
+      ],
+      "scratch_vars": [
+       "scratch.0517",
+       "scratch.0518",
+       "scratch.0519",
+       "scratch.051A",
+       "scratch.051B",
+       "scratch.051C",
+       "scratch.051D",
+       "scratch.051E",
+       "scratch.051F",
+       "scratch.0520",
+       "scratch.0521",
+       "scratch.0522",
+       "scratch.0523",
+       "scratch.0524",
+       "scratch.0525",
+       "scratch.0526",
+       "scratch.0527",
+       "scratch.0528",
+       "scratch.0529",
+       "scratch.052A",
+       "scratch.052B",
+       "scratch.052C",
+       "scratch.052D",
+       "scratch.052E"
+      ]
+     },
+     "b252_bonus_group": {
+      "cursor_var": "oam.cursor",
+      "fall_counter_var": "fall.counter",
+      "frame_var": "frame",
+      "left_x_hi_var": "scroll.left_x_hi",
+      "left_x_var": "scroll.left_x",
+      "meter": {
+       "clear_vars": [
+        "accel",
+        "dir.request",
+        "input.left",
+        "input.right"
+       ],
+       "decor_state_on_increment": 8,
+       "decor_state_var": "player.b5",
+       "dialog_mode_var": "system.dialog_mode_9a",
+       "display_var": "meter.display",
+       "hud_refresh_event": "hud.refresh",
+       "mode_var": "player.mode",
+       "retry_counter_var": "progress.retry_counter_03d9",
+       "retry_gate_value": 128,
+       "retry_gate_var": "script.flag_03c5",
+       "sound_id": 19,
+       "sound_target_var": "last_sfx_id",
+       "timer_var": "meter.timer",
+       "value_var": "meter.value"
+      },
+      "player_screen_y_var": "player.screen_y",
+      "player_world_x_var": "player.world_x",
+      "rng_result_var": "tmp.rng",
+      "rng_vars": [
+       "rng.a",
+       "rng.b",
+       "rng.c"
+      ],
+      "scratch_vars": [
+       "scratch.0517",
+       "scratch.0518",
+       "scratch.0519",
+       "scratch.051A",
+       "scratch.051B",
+       "scratch.051C",
+       "scratch.051D",
+       "scratch.051E",
+       "scratch.051F",
+       "scratch.0520",
+       "scratch.0521",
+       "scratch.0522",
+       "scratch.0523",
+       "scratch.0524",
+       "scratch.0525",
+       "scratch.0526",
+       "scratch.0527",
+       "scratch.0528",
+       "scratch.0529",
+       "scratch.052A",
+       "scratch.052B",
+       "scratch.052C",
+       "scratch.052D",
+       "scratch.052E"
+      ]
+     },
+     "b9fa_scratch_particles": {
+      "b5_var": "player.b5",
+      "cursor_var": "oam.cursor",
+      "decor_state_var": "script.decor_state_b1",
+      "flag_03c5_var": "script.flag_03c5",
+      "frame_var": "frame",
+      "left_x_hi_var": "scroll.left_x_hi",
+      "left_x_var": "scroll.left_x",
+      "meter": {
+       "clear_vars": [
+        "accel",
+        "dir.request",
+        "input.left",
+        "input.right"
+       ],
+       "decor_state_on_increment": 8,
+       "decor_state_var": "player.b5",
+       "dialog_mode_var": "system.dialog_mode_9a",
+       "display_var": "meter.display",
+       "hud_refresh_event": "hud.refresh",
+       "mode_var": "player.mode",
+       "retry_counter_var": "progress.retry_counter_03d9",
+       "retry_gate_value": 128,
+       "retry_gate_var": "script.flag_03c5",
+       "sound_id": 19,
+       "sound_target_var": "last_sfx_id",
+       "timer_var": "meter.timer",
+       "value_var": "meter.value"
+      },
+      "player_mode_var": "player.mode",
+      "player_screen_x_var": "player.screen_x",
+      "player_screen_y_var": "player.screen_y",
+      "player_world_x_var": "player.world_x",
+      "queue_b_vars": [
+       "queue.b0",
+       "queue.b1",
+       "queue.b2",
+       "queue.b3"
+      ],
+      "retry_counter_var": "progress.retry_counter_03d9",
+      "rng_result_var": "tmp.rng",
+      "rng_vars": [
+       "rng.a",
+       "rng.b",
+       "rng.c"
+      ],
+      "scratch_vars": [
+       "scratch.0517",
+       "scratch.0518",
+       "scratch.0519",
+       "scratch.051A",
+       "scratch.051B",
+       "scratch.051C",
+       "scratch.051D",
+       "scratch.051E",
+       "scratch.051F",
+       "scratch.0520",
+       "scratch.0521",
+       "scratch.0522",
+       "scratch.0523",
+       "scratch.0524",
+       "scratch.0525",
+       "scratch.0526",
+       "scratch.0527",
+       "scratch.0528",
+       "scratch.0529",
+       "scratch.052A",
+       "scratch.052B",
+       "scratch.052C",
+       "scratch.052D",
+       "scratch.052E"
+      ],
+      "submode_var": "player.submode"
+     },
+     "bridge_animation": {
+      "attr": 2,
+      "cursor_var": "oam.cursor",
+      "draw_enabled": true,
+      "left_x_hi_var": "scroll.left_x_hi",
+      "left_x_var": "scroll.left_x",
+      "state_var": "mine.bridge_state",
+      "tile": 141,
+      "world_x_base": 848
+     },
+     "compact_vars": [
+      "t13.compact_00_b0",
+      "t13.compact_00_b1",
+      "t13.compact_00_b2",
+      "t13.record_00_active",
+      "t13.compact_00_b4",
+      "t13.compact_01_b0",
+      "t13.compact_01_b1",
+      "t13.compact_01_b2",
+      "t13.record_01_active",
+      "t13.compact_01_b4",
+      "t13.compact_02_b0",
+      "t13.compact_02_b1",
+      "t13.compact_02_b2",
+      "t13.record_02_active",
+      "t13.compact_02_b4",
+      "t13.compact_03_b0",
+      "t13.compact_03_b1",
+      "t13.compact_03_b2",
+      "t13.record_03_active",
+      "t13.compact_03_b4",
+      "t13.compact_04_b0",
+      "t13.compact_04_b1",
+      "t13.compact_04_b2",
+      "t13.record_04_active",
+      "t13.compact_04_b4",
+      "t13.compact_05_b0",
+      "t13.compact_05_b1",
+      "t13.compact_05_b2",
+      "t13.record_05_active",
+      "t13.compact_05_b4",
+      "t13.compact_06_b0",
+      "t13.compact_06_b1",
+      "t13.compact_06_b2",
+      "t13.record_06_active",
+      "t13.compact_06_b4",
+      "t13.compact_07_b0",
+      "t13.compact_07_b1",
+      "t13.compact_07_b2",
+      "t13.record_07_active",
+      "t13.compact_07_b4",
+      "t13.compact_08_b0",
+      "t13.compact_08_b1",
+      "t13.compact_08_b2",
+      "t13.record_08_active",
+      "t13.compact_08_b4",
+      "t13.compact_09_b0",
+      "t13.compact_09_b1",
+      "t13.compact_09_b2",
+      "t13.record_09_active",
+      "t13.compact_09_b4",
+      "t13.compact_10_b0",
+      "t13.compact_10_b1",
+      "t13.compact_10_b2",
+      "t13.record_10_active",
+      "t13.compact_10_b4",
+      "t13.compact_11_b0",
+      "t13.compact_11_b1",
+      "t13.compact_11_b2",
+      "t13.record_11_active",
+      "t13.compact_11_b4",
+      "t13.compact_12_b0",
+      "t13.compact_12_b1",
+      "t13.compact_12_b2",
+      "t13.record_12_active",
+      "t13.compact_12_b4",
+      "t13.compact_13_b0",
+      "t13.compact_13_b1",
+      "t13.compact_13_b2",
+      "t13.record_13_active",
+      "t13.compact_13_b4",
+      "t13.compact_14_b0",
+      "t13.compact_14_b1",
+      "t13.compact_14_b2",
+      "t13.record_14_active",
+      "t13.compact_14_b4",
+      "t13.compact_15_b0",
+      "t13.compact_15_b1",
+      "t13.compact_15_b2",
+      "t13.record_15_active",
+      "t13.compact_15_b4",
+      "t13.compact_16_b0",
+      "t13.compact_16_b1",
+      "t13.compact_16_b2",
+      "t13.record_16_active",
+      "t13.compact_16_b4",
+      "t13.compact_17_b0",
+      "t13.compact_17_b1",
+      "t13.compact_17_b2",
+      "t13.record_17_active",
+      "t13.compact_17_b4",
+      "t13.compact_18_b0",
+      "t13.compact_18_b1",
+      "t13.compact_18_b2",
+      "t13.record_18_active",
+      "t13.compact_18_b4",
+      "t13.compact_19_b0",
+      "t13.compact_19_b1",
+      "t13.compact_19_b2",
+      "t13.record_19_active",
+      "t13.compact_19_b4",
+      "t13.compact_20_b0",
+      "t13.compact_20_b1",
+      "t13.compact_20_b2",
+      "t13.record_20_active",
+      "t13.compact_20_b4",
+      "t13.compact_21_b0",
+      "t13.compact_21_b1",
+      "t13.compact_21_b2",
+      "t13.record_21_active",
+      "t13.compact_21_b4",
+      "t13.compact_22_b0",
+      "t13.compact_22_b1",
+      "t13.compact_22_b2",
+      "t13.record_22_active",
+      "t13.compact_22_b4",
+      "t13.compact_23_b0",
+      "t13.compact_23_b1",
+      "t13.compact_23_b2",
+      "t13.record_23_active",
+      "t13.compact_23_b4",
+      "t13.compact_24_b0",
+      "t13.compact_24_b1",
+      "t13.compact_24_b2",
+      "t13.record_24_active",
+      "t13.compact_24_b4",
+      "t13.compact_25_b0",
+      "t13.compact_25_b1",
+      "t13.compact_25_b2",
+      "t13.record_25_active",
+      "t13.compact_25_b4",
+      "t13.compact_26_b0",
+      "t13.compact_26_b1",
+      "t13.compact_26_b2",
+      "t13.record_26_active",
+      "t13.compact_26_b4",
+      "t13.compact_27_b0",
+      "t13.compact_27_b1",
+      "t13.compact_27_b2",
+      "t13.record_27_active",
+      "t13.compact_27_b4",
+      "t13.compact_28_b0",
+      "t13.compact_28_b1",
+      "t13.compact_28_b2",
+      "t13.record_28_active",
+      "t13.compact_28_b4",
+      "t13.compact_29_b0",
+      "t13.compact_29_b1",
+      "t13.compact_29_b2",
+      "t13.record_29_active",
+      "t13.compact_29_b4",
+      "t13.compact_30_b0",
+      "t13.compact_30_b1",
+      "t13.compact_30_b2",
+      "t13.record_30_active",
+      "t13.compact_30_b4",
+      "t13.compact_31_b0",
+      "t13.compact_31_b1",
+      "t13.compact_31_b2",
+      "t13.record_31_active",
+      "t13.compact_31_b4",
+      "t13.compact_32_b0",
+      "t13.compact_32_b1",
+      "t13.compact_32_b2",
+      "t13.record_32_active",
+      "t13.compact_32_b4",
+      "t13.compact_33_b0",
+      "t13.compact_33_b1",
+      "t13.compact_33_b2",
+      "t13.record_33_active",
+      "t13.compact_33_b4",
+      "t13.compact_34_b0",
+      "t13.compact_34_b1",
+      "t13.compact_34_b2",
+      "t13.record_34_active",
+      "t13.compact_34_b4",
+      "t13.compact_35_b0",
+      "t13.compact_35_b1",
+      "t13.compact_35_b2",
+      "t13.record_35_active",
+      "t13.compact_35_b4",
+      "t13.compact_36_b0",
+      "t13.compact_36_b1",
+      "t13.compact_36_b2",
+      "t13.record_36_active",
+      "t13.compact_36_b4",
+      "t13.compact_37_b0",
+      "t13.compact_37_b1",
+      "t13.compact_37_b2",
+      "t13.record_37_active",
+      "t13.compact_37_b4",
+      "t13.compact_38_b0",
+      "t13.compact_38_b1",
+      "t13.compact_38_b2",
+      "t13.record_38_active",
+      "t13.compact_38_b4",
+      "t13.compact_39_b0",
+      "t13.compact_39_b1",
+      "t13.compact_39_b2",
+      "t13.record_39_active",
+      "t13.compact_39_b4",
+      "t13.compact_40_b0",
+      "t13.compact_40_b1",
+      "t13.compact_40_b2",
+      "t13.record_40_active",
+      "t13.compact_40_b4",
+      "t13.compact_41_b0",
+      "t13.compact_41_b1",
+      "t13.compact_41_b2",
+      "t13.record_41_active",
+      "t13.compact_41_b4",
+      "t13.compact_42_b0",
+      "t13.compact_42_b1",
+      "t13.compact_42_b2",
+      "t13.record_42_active",
+      "t13.compact_42_b4",
+      "t13.compact_43_b0",
+      "t13.compact_43_b1",
+      "t13.compact_43_b2",
+      "t13.record_43_active",
+      "t13.compact_43_b4",
+      "t13.compact_44_b0",
+      "t13.compact_44_b1",
+      "t13.compact_44_b2",
+      "t13.record_44_active",
+      "t13.compact_44_b4",
+      "t13.compact_45_b0",
+      "t13.compact_45_b1",
+      "t13.compact_45_b2",
+      "t13.record_45_active",
+      "t13.compact_45_b4",
+      "t13.compact_46_b0",
+      "t13.compact_46_b1",
+      "t13.compact_46_b2",
+      "t13.record_46_active",
+      "t13.compact_46_b4",
+      "t13.compact_47_b0",
+      "t13.compact_47_b1",
+      "t13.compact_47_b2",
+      "t13.record_47_active",
+      "t13.compact_47_b4",
+      "t13.compact_48_b0",
+      "t13.compact_48_b1",
+      "t13.compact_48_b2",
+      "t13.record_48_active",
+      "t13.compact_48_b4",
+      "t13.compact_49_b0",
+      "t13.compact_49_b1",
+      "t13.compact_49_b2",
+      "t13.record_49_active",
+      "t13.compact_49_b4",
+      "t13.compact_50_b0",
+      "t13.compact_50_b1",
+      "t13.compact_50_b2",
+      "t13.record_50_active",
+      "t13.compact_50_b4",
+      "t13.compact_51_b0",
+      "t13.compact_51_b1",
+      "t13.compact_51_b2",
+      "t13.record_51_active",
+      "t13.compact_51_b4",
+      "t13.compact_52_b0",
+      "t13.compact_52_b1",
+      "t13.compact_52_b2",
+      "t13.record_52_active",
+      "t13.compact_52_b4",
+      "t13.compact_53_b0",
+      "t13.compact_53_b1",
+      "t13.compact_53_b2",
+      "t13.record_53_active",
+      "t13.compact_53_b4",
+      "t13.compact_54_b0",
+      "t13.compact_54_b1",
+      "t13.compact_54_b2",
+      "t13.record_54_active",
+      "t13.compact_54_b4",
+      "t13.compact_55_b0",
+      "t13.compact_55_b1",
+      "t13.compact_55_b2",
+      "t13.record_55_active",
+      "t13.compact_55_b4",
+      "t13.compact_56_b0",
+      "t13.compact_56_b1",
+      "t13.compact_56_b2",
+      "t13.record_56_active",
+      "t13.compact_56_b4",
+      "t13.compact_57_b0",
+      "t13.compact_57_b1",
+      "t13.compact_57_b2",
+      "t13.record_57_active",
+      "t13.compact_57_b4",
+      "t13.compact_58_b0",
+      "t13.compact_58_b1",
+      "t13.compact_58_b2",
+      "t13.record_58_active",
+      "t13.compact_58_b4",
+      "t13.compact_59_b0",
+      "t13.compact_59_b1",
+      "t13.compact_59_b2",
+      "t13.record_59_active",
+      "t13.compact_59_b4",
+      "t13.compact_60_b0",
+      "t13.compact_60_b1",
+      "t13.compact_60_b2",
+      "t13.record_60_active",
+      "t13.compact_60_b4",
+      "t13.compact_61_b0",
+      "t13.compact_61_b1",
+      "t13.compact_61_b2",
+      "t13.record_61_active",
+      "t13.compact_61_b4",
+      "t13.compact_62_b0",
+      "t13.compact_62_b1",
+      "t13.compact_62_b2",
+      "t13.record_62_active",
+      "t13.compact_62_b4",
+      "t13.compact_63_b0",
+      "t13.compact_63_b1",
+      "t13.compact_63_b2",
+      "t13.record_63_active",
+      "t13.compact_63_b4"
+     ],
+     "control_machine_draw": {
+      "attr_table": "table.control_machine_attrs",
+      "columns": 4,
+      "cursor_var": "oam.cursor",
+      "flag_var": "elevator.room2d_lift_enabled",
+      "tile_main": 146,
+      "tile_overlay": 145,
+      "world_x": 1000,
+      "y": 136,
+      "y_overlay": 123
+     },
+     "display_slot_offset_var": "queue.display_slot_offset",
+     "display_slot_vars": [
+      "item_display.slot0.x_lo",
+      "item_display.slot0.x_hi",
+      "item_display.slot0.y",
+      "item_display.slot0.aux",
+      "item_display.slot0.record",
+      "item_display.slot1.x_lo",
+      "item_display.slot1.x_hi",
+      "item_display.slot1.y",
+      "item_display.slot1.aux",
+      "item_display.slot1.record",
+      "item_display.slot2.x_lo",
+      "item_display.slot2.x_hi",
+      "item_display.slot2.y",
+      "item_display.slot2.aux",
+      "item_display.slot2.record",
+      "item_display.slot3.x_lo",
+      "item_display.slot3.x_hi",
+      "item_display.slot3.y",
+      "item_display.slot3.aux",
+      "item_display.slot3.record",
+      "item_display.slot4.x_lo",
+      "item_display.slot4.x_hi",
+      "item_display.slot4.y",
+      "item_display.slot4.aux",
+      "item_display.slot4.record",
+      "item_display.slot5.x_lo",
+      "item_display.slot5.x_hi",
+      "item_display.slot5.y",
+      "item_display.slot5.aux",
+      "item_display.slot5.record",
+      "item_display.slot6.x_lo",
+      "item_display.slot6.x_hi",
+      "item_display.slot6.y",
+      "item_display.slot6.aux",
+      "item_display.slot6.record",
+      "item_display.slot7.x_lo",
+      "item_display.slot7.x_hi",
+      "item_display.slot7.y",
+      "item_display.slot7.aux",
+      "item_display.slot7.record",
+      "item_display.slot8.x_lo",
+      "item_display.slot8.x_hi",
+      "item_display.slot8.y",
+      "item_display.slot8.aux",
+      "item_display.slot8.record",
+      "item_display.slot9.x_lo",
+      "item_display.slot9.x_hi",
+      "item_display.slot9.y",
+      "item_display.slot9.aux",
+      "item_display.slot9.record"
+     ],
+     "dragon_egg_lair": {
+      "accel_var": "accel",
+      "anim_request_proc": "request_animation_state",
+      "cave_latch_y_threshold": 112,
+      "cave_mask_y_threshold": 32,
+      "cave_world_x_hi": 6,
+      "cave_y_mask_threshold": 64,
+      "cave_y_threshold": 16,
+      "completion_draws": [
+       {
+        "attr": 3,
+        "helper": "D7DD",
+        "tile": 96,
+        "world_x": 1650,
+        "y": 66
+       },
+       {
+        "attr": 67,
+        "helper": "D85A",
+        "tile": 124,
+        "world_x": 1652,
+        "y": 80
+       },
+       {
+        "attr": 67,
+        "helper": "D85A",
+        "tile": 207,
+        "world_x": 1656,
+        "y": 96
+       }
+      ],
+      "completion_effective": "scratch.0527",
+      "completion_latch": "scratch.0526",
+      "completion_world_x": 1648,
+      "cursor_var": "oam.cursor",
+      "dir_active_var": "dir.active",
+      "dir_request_var": "dir.request",
+      "egg_motion_table": "table.b43f_egg_motion",
+      "egg_records": [
+       48,
+       49
+      ],
+      "egg_screen_world_base": 1372,
+      "egg_state": "scratch.0523",
+      "egg_trigger_x_02": 248,
+      "egg_trigger_x_13": 240,
+      "egg_trigger_y_02": 60,
+      "egg_trigger_y_13": 100,
+      "egg_x": "scratch.0521",
+      "egg_y": "scratch.0522",
+      "entry_world_x_hi_min": 5,
+      "fall_counter_var": "fall.counter",
+      "falling_egg_tile": 147,
+      "flash_timer": "scratch.0524",
+      "frame_var": "frame",
+      "left_x_hi_var": "scroll.left_x_hi",
+      "left_x_var": "scroll.left_x",
+      "mask_var": "scratch.0520",
+      "meter": {
+       "clear_vars": [
+        "accel",
+        "dir.request",
+        "input.left",
+        "input.right"
+       ],
+       "decor_state_on_increment": 8,
+       "decor_state_var": "player.b5",
+       "dialog_mode_var": "system.dialog_mode_9a",
+       "display_var": "meter.display",
+       "hud_refresh_event": "hud.refresh",
+       "mode_var": "player.mode",
+       "retry_counter_var": "progress.retry_counter_03d9",
+       "retry_gate_value": 128,
+       "retry_gate_var": "script.flag_03c5",
+       "sound_id": 19,
+       "sound_target_var": "last_sfx_id",
+       "timer_var": "meter.timer",
+       "value_var": "meter.value"
+      },
+      "nest_descriptors_table": "table.b43f_nest_descriptors",
+      "nest_screen_y": "scratch.0528",
+      "nest_world_x_base": 1628,
+      "pickup_pending_var": "pickup.pending",
+      "player_air_frames_var": "player.air_frames",
+      "player_anim_desired_var": "player.anim_desired",
+      "player_anim_state_var": "player.anim_state",
+      "player_grounded_var": "player.grounded",
+      "player_mode_var": "player.mode",
+      "player_screen_x_var": "player.screen_x",
+      "player_screen_y_var": "player.screen_y",
+      "player_vel_y_var": "player.vel_y",
+      "player_world_x_var": "player.world_x",
+      "queue_b_vars": [
+       "queue.b0",
+       "queue.b1",
+       "queue.b2",
+       "queue.b3"
+      ],
+      "rng_result_var": "tmp.rng",
+      "rng_vars": [
+       "rng.a",
+       "rng.b",
+       "rng.c"
+      ],
+      "scratch_vars": [
+       "scratch.0517",
+       "scratch.0518",
+       "scratch.0519",
+       "scratch.051A",
+       "scratch.051B",
+       "scratch.051C",
+       "scratch.051D",
+       "scratch.051E",
+       "scratch.051F",
+       "scratch.0520",
+       "scratch.0521",
+       "scratch.0522",
+       "scratch.0523",
+       "scratch.0524",
+       "scratch.0525",
+       "scratch.0526",
+       "scratch.0527",
+       "scratch.0528"
+      ],
+      "sfx_id": 4,
+      "stage_draw_bytes": 25,
+      "stage_draws_table": "table.b43f_stage_draws",
+      "stage_masks_table": "table.b43f_stage_masks",
+      "stage_var": "scratch.051F",
+      "stun_var": "scratch.0525"
+     },
+     "dynamite_blast_sequence": {
+      "blast_counter": 22,
+      "cursor_var": "oam.cursor",
+      "deferred_emit_event": "ppu.tile_update_enqueued",
+      "deferred_tile_updates": [
+       {
+        "tile": 72,
+        "x": 45,
+        "y": 1
+       },
+       {
+        "tile": 83,
+        "x": 46,
+        "y": 1
+       }
+      ],
+      "frame_var": "frame",
+      "held_attr": 1,
+      "held_tile": 141,
+      "held_world_x": 1500,
+      "held_y": 47,
+      "metasprite_descriptor_index": 106,
+      "metasprite_descriptor_table": "metasprite.descriptors_E383",
+      "metasprite_world_x": 1514,
+      "metasprite_y": 48,
+      "overlap_half_x": 20,
+      "overlap_half_y": 32,
+      "overlap_x": 1595,
+      "overlap_y": 72,
+      "player_anim_state_var": "player.anim_state",
+      "ppu_queue_count_var": "ppu.tile_queue_count",
+      "room_world_x_hi": 6,
+      "state_var": "mine.dynamite_state",
+      "trigger_sfx_id": 8,
+      "trigger_sfx_resource": "audio.sfx_8"
+     },
+     "frame_var": "frame",
+     "input_raw_var": "input_raw",
+     "last_sfx_var": "last_sfx_id",
+     "left_x_hi_var": "scroll.left_x_hi",
+     "left_x_var": "scroll.left_x",
+     "lift": {
+      "anim_arg_var": "tmp.arg_state",
+      "anim_proc": "request_animation_state",
+      "flag_vars": [
+       "script.special_flag_00",
+       "script.special_flag_01",
+       "script.special_flag_02",
+       "script.special_flag_03",
+       "script.special_flag_04",
+       "elevator.room2d_lift_enabled",
+       "elevator.room2e_lift_enabled",
+       "elevator.room2f_lift_enabled",
+       "elevator.room2f_far_lift_enabled"
+      ],
+      "last_sfx_var": "last_sfx_id",
+      "player_anim_state_var": "player.anim_state",
+      "player_b5_var": "player.b5",
+      "player_screen_y_var": "player.screen_y",
+      "player_world_x_var": "player.world_x",
+      "sfx_arrive_id": 18,
+      "sfx_arrive_resource": "audio.sfx_18",
+      "sfx_start_id": 14,
+      "sfx_start_resource": "audio.sfx_14",
+      "state_mode_var": "script.lift.mode",
+      "state_overlap_var": "script.lift.overlap",
+      "state_y_var": "script.lift.pos_y",
+      "table_resource": "table.script_lift_rooms",
+      "table_stride": 6
+     },
+     "meter": {
+      "clear_vars": [
+       "accel",
+       "dir.request",
+       "input.left",
+       "input.right"
+      ],
+      "decor_state_on_increment": 8,
+      "decor_state_var": "player.b5",
+      "dialog_mode_var": "system.dialog_mode_9a",
+      "display_var": "meter.display",
+      "hud_refresh_event": "hud.refresh",
+      "mode_var": "player.mode",
+      "retry_counter_var": "progress.retry_counter_03d9",
+      "retry_gate_value": 128,
+      "retry_gate_var": "script.flag_03c5",
+      "sound_id": 19,
+      "sound_target_var": "last_sfx_id",
+      "timer_var": "meter.timer",
+      "value_var": "meter.value"
+     },
+     "mine_cart_trigger": {
+      "air_frames_var": "player.air_frames",
+      "anim_arg_var": "tmp.arg_state",
+      "anim_proc": "request_animation_state",
+      "cart_y_var": "mine.cart_screen_y",
+      "counter_var": "mine.cart_counter",
+      "cursor_var": "oam.cursor",
+      "grounded_var": "player.grounded",
+      "metasprite_descriptor_index": 54,
+      "metasprite_descriptor_table": "metasprite.descriptors_E383",
+      "metasprite_world_x": 104,
+      "metasprite_y": 50,
+      "player_anim_state_var": "player.anim_state",
+      "release_counter": 4,
+      "start_counter": 104,
+      "start_screen_y": 49,
+      "trigger_world_x_lt": 135
+     },
+     "oam_cursor_var": "oam.cursor",
+     "op": "room_scripts_tick",
+     "player_anim_index_var": "player.anim_index",
+     "player_anim_state_var": "player.anim_state",
+     "player_screen_y_var": "player.screen_y",
+     "player_world_x_var": "player.world_x",
+     "queue_b3_var": "queue.b3",
+     "region_b036": {
+      "anim_arg_var": "tmp.arg_state",
+      "anim_forbidden": [
+       6,
+       7
+      ],
+      "anim_proc": "request_animation_state",
+      "anim_request": 6,
+      "center_x": 1440,
+      "center_y": 192,
+      "half_height": 8,
+      "half_width": 127,
+      "meter_add": 96,
+      "player_anim_desired_var": "player.anim_desired",
+      "player_screen_y_var": "player.screen_y",
+      "screen_y_set": 186
+     },
+     "region_decor_b1": {
+      "profiles": {
+       "$87A5": {
+        "default": 200,
+        "rules": [
+         {
+          "max_x": 942,
+          "min_x": 782,
+          "value": 152
+         }
+        ]
+       },
+       "$87C7": {
+        "default": 200,
+        "rules": [
+         {
+          "max_x": null,
+          "min_x": 1168,
+          "value": 4
+         },
+         {
+          "max_x": null,
+          "min_x": 1072,
+          "value": 78
+         }
+        ]
+       }
+      },
+      "target_var": "script.decor_state_b1"
+     },
+     "result_var": "tmp.result",
+     "room_id_var": "scene.room_id",
+     "secret_99fd": {
+      "anim_arg_var": "tmp.arg_state",
+      "anim_proc": "request_animation_state",
+      "gate_world_x_hi_lt": 3,
+      "overlap_half_x": 20,
+      "overlap_half_y": 10,
+      "overlap_x": 464,
+      "player_anim_index_var": "player.anim_index",
+      "player_anim_state_var": "player.anim_state",
+      "queue_b3_var": "queue.b3",
+      "secret_flag_var": "script.room15_secret_flag"
+     },
+     "sfx_ambient_resource": "audio.sfx_6",
+     "t13": {
+      "anim_index_var": "player.anim_index",
+      "anim_state_var": "player.anim_state",
+      "f2_var": "queue.f2",
+      "input_raw_var": "input_raw",
+      "last_sfx_var": "last_sfx_id",
+      "player_screen_y_var": "player.screen_y",
+      "player_world_x_var": "player.world_x",
+      "queue_a0_var": "queue.a0",
+      "queue_b0_var": "queue.b0",
+      "result_var": "tmp.result",
+      "room_id_var": "scene.room_id",
+      "timer0_var": "queue.timer0"
+     },
+     "t13_dialog_guard_var": "dialog.active",
+     "vars": {
+      "ae0b_timer_var": "script.ae0b_timer",
+      "ambient_cooldown_var": "ambient.cooldown",
+      "ambient_effect_var": "ambient.effect",
+      "ambient_lock_var": "ambient.lock",
+      "ambient_room_var": "ambient.room",
+      "ambient_x_hi_var": "ambient.x_hi",
+      "ambient_x_lo_var": "ambient.x_lo",
+      "ambient_y_var": "ambient.y"
+     }
+    }
+   ]
+  },
+  "scene_load_step": {
+   "description": "Blocking ordinary room-change load milestones over 14 ticks: +1 header fields, +4 scroll stream/finalize, +13 save position/reset queue, +14 ready. Step 1 also runs the $868F T02 init-handler scan ($9FA9; handler-6 $969A writes its max-x/dir bytes into the shared $D5 state area when present). Exit-list loads (loader.short_load=1) complete after 13 blocking ticks (ready at step 13). v0.12: save_reset occurs at step 14 (888D frame) for full 14-tick exit loads and step 13 for 13-tick short/scripted loads; audio_pause_left cleared on ready. v0.13: canonical 18-cell T02 state list; load_complete_slot_init ($888D display slot rebuild, queue a=[0,1,2,3], compact active clear); queue b preserved (reset_queue_b=false).",
+   "evidence": [
+    "fixed:$C500-$C712",
+    "bank0:$84EC-$852C",
+    "bank0:$8444-$84EA",
+    "validation:natural capture frames 1572-1585"
+   ],
+   "steps": [
+    {
+     "op": "scene_load_tick",
+     "result_var": "tmp.load_step",
+     "short_load_var": "loader.short_load",
+     "ticks_left_var": "scene.load_ticks_left"
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.load_step"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 1
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "adjust_world_x": true,
+       "fine_var": "scroll.fine",
+       "op": "scene_load_apply_header",
+       "ring_col_var": "scroll.ring_col",
+       "room_id_var": "scene.room_id",
+       "script_end_var": "room.script_end_index",
+       "script_start_var": "room.script_start_index",
+       "spawn_adjust_flag_var": "loader.spawn_adjust_flag",
+       "start_hi_var": "room.start_coord_hi",
+       "start_lo_var": "room.start_coord_lo",
+       "width_var": "room.width_blocks",
+       "world_x_var": "player.world_x"
+      },
+      {
+       "op": "t02_init_handlers",
+       "state_byte_vars": [
+        "t02.state_04E5",
+        "t02.state_04E6",
+        "t02.state_04E7",
+        "t02.state_04E8",
+        "t02.state_04E9",
+        "t02.state_04EA",
+        "t02.state_04EB",
+        "t02.state_04EC",
+        "t02.state_04ED",
+        "t02.state_04EE",
+        "t02.state_04EF",
+        "t02.state_04F0",
+        "t02.state_04F1",
+        "t02.state_04F2",
+        "t02.state_04F3",
+        "t02.state_04F4",
+        "t02.state_04F5",
+        "t02.state_04F6"
+       ]
+      }
+     ]
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.load_step"
+      },
+      "op": "eq",
+      "right": {
+       "lit": 4
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "boundary_var": "scroll.boundary",
+       "fine_var": "scroll.fine",
+       "left_x_hi_var": "scroll.left_x_hi",
+       "left_x_var": "scroll.left_x",
+       "map_col_var": "scroll.map_col",
+       "op": "scene_load_finalize_scroll",
+       "pending_var": "scroll.pending",
+       "ring_col_var": "scroll.ring_col",
+       "room_id_var": "scene.room_id",
+       "screen_x_prev_var": "player.screen_x_prev",
+       "screen_x_var": "player.screen_x",
+       "width_blocks_var": "room.width_blocks",
+       "world_x_var": "player.world_x"
+      }
+     ]
+    },
+    {
+     "cond": {
+      "conditions": [
+       {
+        "conditions": [
+         {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.load_step"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 13
+          },
+          "signed": false,
+          "width": 8
+         },
+         {
+          "conditions": [
+           {
+            "kind": "compare",
+            "left": {
+             "var": "loader.short_load"
+            },
+            "op": "ne",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           },
+           {
+            "kind": "compare",
+            "left": {
+             "var": "loader.exit_load"
+            },
+            "op": "eq",
+            "right": {
+             "lit": 0
+            },
+            "signed": false,
+            "width": 8
+           }
+          ],
+          "kind": "any"
+         }
+        ],
+        "kind": "all"
+       },
+       {
+        "conditions": [
+         {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.load_step"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 14
+          },
+          "signed": false,
+          "width": 8
+         },
+         {
+          "kind": "compare",
+          "left": {
+           "var": "loader.exit_load"
+          },
+          "op": "ne",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         {
+          "kind": "compare",
+          "left": {
+           "var": "loader.short_load"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         }
+        ],
+        "kind": "all"
+       }
+      ],
+      "kind": "any"
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "scene_load_save_reset",
+       "queue_a_vars": [
+        "queue.a0",
+        "queue.a1",
+        "queue.a2",
+        "queue.a3"
+       ],
+       "queue_b_vars": [
+        "queue.b0",
+        "queue.b1",
+        "queue.b2",
+        "queue.b3"
+       ],
+       "reset_queue_b": false,
+       "room_id_var": "scene.room_id",
+       "saved_screen_y_var": "saved.player_screen_y",
+       "saved_world_x_hi_var": "saved.player_world_x_hi",
+       "saved_world_x_lo_var": "saved.player_world_x_lo",
+       "screen_y_var": "player.screen_y",
+       "world_x_var": "player.world_x"
+      },
+      {
+       "compact_vars": [
+        "t13.compact_00_b0",
+        "t13.compact_00_b1",
+        "t13.compact_00_b2",
+        "t13.record_00_active",
+        "t13.compact_00_b4",
+        "t13.compact_01_b0",
+        "t13.compact_01_b1",
+        "t13.compact_01_b2",
+        "t13.record_01_active",
+        "t13.compact_01_b4",
+        "t13.compact_02_b0",
+        "t13.compact_02_b1",
+        "t13.compact_02_b2",
+        "t13.record_02_active",
+        "t13.compact_02_b4",
+        "t13.compact_03_b0",
+        "t13.compact_03_b1",
+        "t13.compact_03_b2",
+        "t13.record_03_active",
+        "t13.compact_03_b4",
+        "t13.compact_04_b0",
+        "t13.compact_04_b1",
+        "t13.compact_04_b2",
+        "t13.record_04_active",
+        "t13.compact_04_b4",
+        "t13.compact_05_b0",
+        "t13.compact_05_b1",
+        "t13.compact_05_b2",
+        "t13.record_05_active",
+        "t13.compact_05_b4",
+        "t13.compact_06_b0",
+        "t13.compact_06_b1",
+        "t13.compact_06_b2",
+        "t13.record_06_active",
+        "t13.compact_06_b4",
+        "t13.compact_07_b0",
+        "t13.compact_07_b1",
+        "t13.compact_07_b2",
+        "t13.record_07_active",
+        "t13.compact_07_b4",
+        "t13.compact_08_b0",
+        "t13.compact_08_b1",
+        "t13.compact_08_b2",
+        "t13.record_08_active",
+        "t13.compact_08_b4",
+        "t13.compact_09_b0",
+        "t13.compact_09_b1",
+        "t13.compact_09_b2",
+        "t13.record_09_active",
+        "t13.compact_09_b4",
+        "t13.compact_10_b0",
+        "t13.compact_10_b1",
+        "t13.compact_10_b2",
+        "t13.record_10_active",
+        "t13.compact_10_b4",
+        "t13.compact_11_b0",
+        "t13.compact_11_b1",
+        "t13.compact_11_b2",
+        "t13.record_11_active",
+        "t13.compact_11_b4",
+        "t13.compact_12_b0",
+        "t13.compact_12_b1",
+        "t13.compact_12_b2",
+        "t13.record_12_active",
+        "t13.compact_12_b4",
+        "t13.compact_13_b0",
+        "t13.compact_13_b1",
+        "t13.compact_13_b2",
+        "t13.record_13_active",
+        "t13.compact_13_b4",
+        "t13.compact_14_b0",
+        "t13.compact_14_b1",
+        "t13.compact_14_b2",
+        "t13.record_14_active",
+        "t13.compact_14_b4",
+        "t13.compact_15_b0",
+        "t13.compact_15_b1",
+        "t13.compact_15_b2",
+        "t13.record_15_active",
+        "t13.compact_15_b4",
+        "t13.compact_16_b0",
+        "t13.compact_16_b1",
+        "t13.compact_16_b2",
+        "t13.record_16_active",
+        "t13.compact_16_b4",
+        "t13.compact_17_b0",
+        "t13.compact_17_b1",
+        "t13.compact_17_b2",
+        "t13.record_17_active",
+        "t13.compact_17_b4",
+        "t13.compact_18_b0",
+        "t13.compact_18_b1",
+        "t13.compact_18_b2",
+        "t13.record_18_active",
+        "t13.compact_18_b4",
+        "t13.compact_19_b0",
+        "t13.compact_19_b1",
+        "t13.compact_19_b2",
+        "t13.record_19_active",
+        "t13.compact_19_b4",
+        "t13.compact_20_b0",
+        "t13.compact_20_b1",
+        "t13.compact_20_b2",
+        "t13.record_20_active",
+        "t13.compact_20_b4",
+        "t13.compact_21_b0",
+        "t13.compact_21_b1",
+        "t13.compact_21_b2",
+        "t13.record_21_active",
+        "t13.compact_21_b4",
+        "t13.compact_22_b0",
+        "t13.compact_22_b1",
+        "t13.compact_22_b2",
+        "t13.record_22_active",
+        "t13.compact_22_b4",
+        "t13.compact_23_b0",
+        "t13.compact_23_b1",
+        "t13.compact_23_b2",
+        "t13.record_23_active",
+        "t13.compact_23_b4",
+        "t13.compact_24_b0",
+        "t13.compact_24_b1",
+        "t13.compact_24_b2",
+        "t13.record_24_active",
+        "t13.compact_24_b4",
+        "t13.compact_25_b0",
+        "t13.compact_25_b1",
+        "t13.compact_25_b2",
+        "t13.record_25_active",
+        "t13.compact_25_b4",
+        "t13.compact_26_b0",
+        "t13.compact_26_b1",
+        "t13.compact_26_b2",
+        "t13.record_26_active",
+        "t13.compact_26_b4",
+        "t13.compact_27_b0",
+        "t13.compact_27_b1",
+        "t13.compact_27_b2",
+        "t13.record_27_active",
+        "t13.compact_27_b4",
+        "t13.compact_28_b0",
+        "t13.compact_28_b1",
+        "t13.compact_28_b2",
+        "t13.record_28_active",
+        "t13.compact_28_b4",
+        "t13.compact_29_b0",
+        "t13.compact_29_b1",
+        "t13.compact_29_b2",
+        "t13.record_29_active",
+        "t13.compact_29_b4",
+        "t13.compact_30_b0",
+        "t13.compact_30_b1",
+        "t13.compact_30_b2",
+        "t13.record_30_active",
+        "t13.compact_30_b4",
+        "t13.compact_31_b0",
+        "t13.compact_31_b1",
+        "t13.compact_31_b2",
+        "t13.record_31_active",
+        "t13.compact_31_b4",
+        "t13.compact_32_b0",
+        "t13.compact_32_b1",
+        "t13.compact_32_b2",
+        "t13.record_32_active",
+        "t13.compact_32_b4",
+        "t13.compact_33_b0",
+        "t13.compact_33_b1",
+        "t13.compact_33_b2",
+        "t13.record_33_active",
+        "t13.compact_33_b4",
+        "t13.compact_34_b0",
+        "t13.compact_34_b1",
+        "t13.compact_34_b2",
+        "t13.record_34_active",
+        "t13.compact_34_b4",
+        "t13.compact_35_b0",
+        "t13.compact_35_b1",
+        "t13.compact_35_b2",
+        "t13.record_35_active",
+        "t13.compact_35_b4",
+        "t13.compact_36_b0",
+        "t13.compact_36_b1",
+        "t13.compact_36_b2",
+        "t13.record_36_active",
+        "t13.compact_36_b4",
+        "t13.compact_37_b0",
+        "t13.compact_37_b1",
+        "t13.compact_37_b2",
+        "t13.record_37_active",
+        "t13.compact_37_b4",
+        "t13.compact_38_b0",
+        "t13.compact_38_b1",
+        "t13.compact_38_b2",
+        "t13.record_38_active",
+        "t13.compact_38_b4",
+        "t13.compact_39_b0",
+        "t13.compact_39_b1",
+        "t13.compact_39_b2",
+        "t13.record_39_active",
+        "t13.compact_39_b4",
+        "t13.compact_40_b0",
+        "t13.compact_40_b1",
+        "t13.compact_40_b2",
+        "t13.record_40_active",
+        "t13.compact_40_b4",
+        "t13.compact_41_b0",
+        "t13.compact_41_b1",
+        "t13.compact_41_b2",
+        "t13.record_41_active",
+        "t13.compact_41_b4",
+        "t13.compact_42_b0",
+        "t13.compact_42_b1",
+        "t13.compact_42_b2",
+        "t13.record_42_active",
+        "t13.compact_42_b4",
+        "t13.compact_43_b0",
+        "t13.compact_43_b1",
+        "t13.compact_43_b2",
+        "t13.record_43_active",
+        "t13.compact_43_b4",
+        "t13.compact_44_b0",
+        "t13.compact_44_b1",
+        "t13.compact_44_b2",
+        "t13.record_44_active",
+        "t13.compact_44_b4",
+        "t13.compact_45_b0",
+        "t13.compact_45_b1",
+        "t13.compact_45_b2",
+        "t13.record_45_active",
+        "t13.compact_45_b4",
+        "t13.compact_46_b0",
+        "t13.compact_46_b1",
+        "t13.compact_46_b2",
+        "t13.record_46_active",
+        "t13.compact_46_b4",
+        "t13.compact_47_b0",
+        "t13.compact_47_b1",
+        "t13.compact_47_b2",
+        "t13.record_47_active",
+        "t13.compact_47_b4",
+        "t13.compact_48_b0",
+        "t13.compact_48_b1",
+        "t13.compact_48_b2",
+        "t13.record_48_active",
+        "t13.compact_48_b4",
+        "t13.compact_49_b0",
+        "t13.compact_49_b1",
+        "t13.compact_49_b2",
+        "t13.record_49_active",
+        "t13.compact_49_b4",
+        "t13.compact_50_b0",
+        "t13.compact_50_b1",
+        "t13.compact_50_b2",
+        "t13.record_50_active",
+        "t13.compact_50_b4",
+        "t13.compact_51_b0",
+        "t13.compact_51_b1",
+        "t13.compact_51_b2",
+        "t13.record_51_active",
+        "t13.compact_51_b4",
+        "t13.compact_52_b0",
+        "t13.compact_52_b1",
+        "t13.compact_52_b2",
+        "t13.record_52_active",
+        "t13.compact_52_b4",
+        "t13.compact_53_b0",
+        "t13.compact_53_b1",
+        "t13.compact_53_b2",
+        "t13.record_53_active",
+        "t13.compact_53_b4",
+        "t13.compact_54_b0",
+        "t13.compact_54_b1",
+        "t13.compact_54_b2",
+        "t13.record_54_active",
+        "t13.compact_54_b4",
+        "t13.compact_55_b0",
+        "t13.compact_55_b1",
+        "t13.compact_55_b2",
+        "t13.record_55_active",
+        "t13.compact_55_b4",
+        "t13.compact_56_b0",
+        "t13.compact_56_b1",
+        "t13.compact_56_b2",
+        "t13.record_56_active",
+        "t13.compact_56_b4",
+        "t13.compact_57_b0",
+        "t13.compact_57_b1",
+        "t13.compact_57_b2",
+        "t13.record_57_active",
+        "t13.compact_57_b4",
+        "t13.compact_58_b0",
+        "t13.compact_58_b1",
+        "t13.compact_58_b2",
+        "t13.record_58_active",
+        "t13.compact_58_b4",
+        "t13.compact_59_b0",
+        "t13.compact_59_b1",
+        "t13.compact_59_b2",
+        "t13.record_59_active",
+        "t13.compact_59_b4",
+        "t13.compact_60_b0",
+        "t13.compact_60_b1",
+        "t13.compact_60_b2",
+        "t13.record_60_active",
+        "t13.compact_60_b4",
+        "t13.compact_61_b0",
+        "t13.compact_61_b1",
+        "t13.compact_61_b2",
+        "t13.record_61_active",
+        "t13.compact_61_b4",
+        "t13.compact_62_b0",
+        "t13.compact_62_b1",
+        "t13.compact_62_b2",
+        "t13.record_62_active",
+        "t13.compact_62_b4",
+        "t13.compact_63_b0",
+        "t13.compact_63_b1",
+        "t13.compact_63_b2",
+        "t13.record_63_active",
+        "t13.compact_63_b4"
+       ],
+       "display_slot_vars": [
+        "item_display.slot0.x_lo",
+        "item_display.slot0.x_hi",
+        "item_display.slot0.y",
+        "item_display.slot0.aux",
+        "item_display.slot0.record",
+        "item_display.slot1.x_lo",
+        "item_display.slot1.x_hi",
+        "item_display.slot1.y",
+        "item_display.slot1.aux",
+        "item_display.slot1.record",
+        "item_display.slot2.x_lo",
+        "item_display.slot2.x_hi",
+        "item_display.slot2.y",
+        "item_display.slot2.aux",
+        "item_display.slot2.record",
+        "item_display.slot3.x_lo",
+        "item_display.slot3.x_hi",
+        "item_display.slot3.y",
+        "item_display.slot3.aux",
+        "item_display.slot3.record",
+        "item_display.slot4.x_lo",
+        "item_display.slot4.x_hi",
+        "item_display.slot4.y",
+        "item_display.slot4.aux",
+        "item_display.slot4.record",
+        "item_display.slot5.x_lo",
+        "item_display.slot5.x_hi",
+        "item_display.slot5.y",
+        "item_display.slot5.aux",
+        "item_display.slot5.record",
+        "item_display.slot6.x_lo",
+        "item_display.slot6.x_hi",
+        "item_display.slot6.y",
+        "item_display.slot6.aux",
+        "item_display.slot6.record",
+        "item_display.slot7.x_lo",
+        "item_display.slot7.x_hi",
+        "item_display.slot7.y",
+        "item_display.slot7.aux",
+        "item_display.slot7.record",
+        "item_display.slot8.x_lo",
+        "item_display.slot8.x_hi",
+        "item_display.slot8.y",
+        "item_display.slot8.aux",
+        "item_display.slot8.record",
+        "item_display.slot9.x_lo",
+        "item_display.slot9.x_hi",
+        "item_display.slot9.y",
+        "item_display.slot9.aux",
+        "item_display.slot9.record"
+       ],
+       "emit_event": "scene.slot_init",
+       "max_objects": 10,
+       "op": "load_complete_slot_init",
+       "queue_a_vars": [
+        "queue.a0",
+        "queue.a1",
+        "queue.a2",
+        "queue.a3"
+       ],
+       "queue_b_vars": [
+        "queue.b0",
+        "queue.b1",
+        "queue.b2",
+        "queue.b3"
+       ],
+       "room_id_var": "scene.room_id"
+      }
+     ]
+    },
+    {
+     "cond": {
+      "conditions": [
+       {
+        "kind": "compare",
+        "left": {
+         "var": "tmp.load_step"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 14
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "conditions": [
+         {
+          "kind": "compare",
+          "left": {
+           "var": "loader.short_load"
+          },
+          "op": "ne",
+          "right": {
+           "lit": 0
+          },
+          "signed": false,
+          "width": 8
+         },
+         {
+          "kind": "compare",
+          "left": {
+           "var": "tmp.load_step"
+          },
+          "op": "eq",
+          "right": {
+           "lit": 13
+          },
+          "signed": false,
+          "width": 8
+         }
+        ],
+        "kind": "all"
+       }
+      ],
+      "kind": "any"
+     },
+     "op": "if",
+     "then": [
+      {
+       "audio_pause_var": "loader.audio_pause_left",
+       "exit_load_var": "loader.exit_load",
+       "exit_resume_var": "loader.exit_resume",
+       "loading_var": "scene.loading",
+       "op": "scene_load_ready",
+       "ready_var": "scene.room_ready",
+       "short_load_var": "loader.short_load"
+      }
+     ]
+    }
+   ]
+  },
+  "scroll_follow": {
+   "description": "C9C4 scroll streamer: apply pending fine scroll delta to the ring/map/fine scroll state with left/right clamps. Nametable column rendering side effects and map-cursor $52 bookkeeping are handled by the renderer, not gameplay state.",
+   "evidence": [
+    "disasm:fixed:$C9C4-$CB59"
+   ],
+   "steps": [
+    {
+     "boundary": "scroll.boundary",
+     "column_fine_mask": 7,
+     "fine": "scroll.fine",
+     "left_boundary_fine_mask": 31,
+     "left_limit_map_col": 8,
+     "map_col": "scroll.map_col",
+     "notes": "Render-column side effects (C88D/$54-$59/$52) omitted; they do not affect player state.",
+     "op": "scroll_stream",
+     "pending": "scroll.pending",
+     "ring_col": "scroll.ring_col",
+     "width_blocks": "room.width_blocks"
+    }
+   ]
+  },
+  "set_animation_state": {
+   "description": "Shared $D0DA tail: pickup-pending override ($AC!=0 && $03D3!=0 && $03CC==0 -> $D0=$CF=$03D3=$B6=$B7=0, A=$1C), stores $A5=$A6=A, $A9=0 and executes $D12E animation_step. Called by $D0C8 and by animation scripts ($D12E).",
+   "evidence": [
+    "fixed:$D0FA-$D117",
+    "fixed:$D12E-$D14E"
+   ],
+   "steps": [
+    {
+     "cond": {
+      "conditions": [
+       {
+        "kind": "compare",
+        "left": {
+         "var": "player.grounded"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "pickup.pending"
+        },
+        "op": "ne",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "fall.counter"
+        },
+        "op": "eq",
+        "right": {
+         "lit": 0
+        },
+        "signed": false,
+        "width": 8
+       }
+      ],
+      "kind": "all"
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "dir.request",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "accel",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "pickup.pending",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "input.left",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "input.right",
+       "value": {
+        "lit": 0
+       }
+      },
+      {
+       "op": "set",
+       "target": "tmp.arg_state",
+       "value": {
+        "lit": 28
+       }
+      }
+     ]
+    },
+    {
+     "op": "set",
+     "target": "player.anim_state",
+     "value": {
+      "var": "tmp.arg_state"
+     }
+    },
+    {
+     "op": "set",
+     "target": "player.anim_desired",
+     "value": {
+      "var": "tmp.arg_state"
+     }
+    },
+    {
+     "op": "set",
+     "target": "player.anim_index",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "op": "call",
+     "process": "animation_step"
+    }
+   ]
+  },
+  "start_scene_transition": {
+   "description": "A54D/A59B transition commit plus $845E room-enter work: room/spawn, animation reset, fine=0, spawn-adjust, SFX 15, $F8E6 generic room-visit bitmap reward (room_visit_reward), $899A song table deferred-request setup, event emit and $C500 load begin. Does not clear room_ready (original $074B is only set, never cleared, by later transitions). v0.12: resets lift state bytes $03C7/$03C8/$03C9 ($84C2-$84CC) on every room change. v0.13: room_entry_init ($8782 scratch clear, $B1=$FA, $AE=0, $076F=0) at room change commit.",
+   "evidence": [
+    "bank0:$A59B-$A5C5",
+    "bank0:$845E-$84E9",
+    "fixed:$F8E6-$F908",
+    "bank0:$899A",
+    "fixed:$C500-$C712"
+   ],
+   "steps": [
+    {
+     "op": "set",
+     "target": "loader.audio_pause_left",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "op": "set",
+     "target": "script.lift.pos_y",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "op": "set",
+     "target": "script.lift.mode",
+     "value": {
+      "lit": 128
+     }
+    },
+    {
+     "op": "set",
+     "target": "script.lift.overlap",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "op": "set",
+     "target": "secret.popup",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "decor_state_value": 250,
+     "decor_state_var": "script.decor_state_b1",
+     "op": "room_entry_init",
+     "popup_var": "secret.popup",
+     "scratch_vars": [
+      "scratch.0517",
+      "scratch.0518",
+      "scratch.0519",
+      "scratch.051A",
+      "scratch.051B",
+      "scratch.051C",
+      "scratch.051D",
+      "scratch.051E",
+      "scratch.051F",
+      "scratch.0520",
+      "scratch.0521",
+      "scratch.0522",
+      "scratch.0523",
+      "scratch.0524",
+      "scratch.0525",
+      "scratch.0526",
+      "scratch.0527",
+      "scratch.0528",
+      "scratch.0529",
+      "scratch.052A",
+      "scratch.052B",
+      "scratch.052C",
+      "scratch.052D",
+      "scratch.052E"
+     ],
+     "submode_var": "player.submode"
+    },
+    {
+     "op": "set",
+     "target": "scene.room_id",
+     "value": {
+      "var": "tmp.target_room"
+     }
+    },
+    {
+     "op": "set",
+     "target": "player.world_x",
+     "value": {
+      "var": "tmp.spawn_x"
+     }
+    },
+    {
+     "op": "set",
+     "target": "player.screen_y",
+     "value": {
+      "var": "tmp.spawn_y"
+     }
+    },
+    {
+     "op": "set",
+     "target": "room.start_coord_lo",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "op": "set",
+     "target": "room.start_coord_hi",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "op": "set",
+     "target": "tmp.arg_state",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "op": "call",
+     "process": "set_animation_state"
+    },
+    {
+     "op": "set",
+     "target": "scroll.fine",
+     "value": {
+      "lit": 0
+     }
+    },
+    {
+     "op": "set",
+     "target": "loader.spawn_adjust_flag",
+     "value": {
+      "lit": 1
+     }
+    },
+    {
+     "id": {
+      "lit": 15
+     },
+     "op": "play_sfx",
+     "resource": "audio.sfx_15",
+     "target": "last_sfx_id"
+    },
+    {
+     "group_table": "table.room_visit_group",
+     "mask_table": "table.room_visit_bit_masks",
+     "op": "room_visit_reward",
+     "room_id_var": "scene.room_id",
+     "score_add": 10,
+     "score_digits": 4,
+     "score_var": "score",
+     "visited_vars": [
+      "progress.visit_byte0",
+      "progress.visit_byte1",
+      "progress.visit_byte2",
+      "progress.visit_byte3",
+      "progress.visit_byte4",
+      "progress.visit_byte5",
+      "progress.visit_byte6",
+      "progress.visit_byte7"
+     ]
+    },
+    {
+     "index": {
+      "var": "scene.room_id"
+     },
+     "op": "table_lookup",
+     "result": "tmp.song",
+     "table": "table.song_request_by_room",
+     "width": 8
+    },
+    {
+     "cond": {
+      "kind": "compare",
+      "left": {
+       "var": "tmp.song"
+      },
+      "op": "ne",
+      "right": {
+       "var": "audio.desired_song"
+      },
+      "signed": false,
+      "width": 8
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "audio.desired_song",
+       "value": {
+        "var": "tmp.song"
+       }
+      },
+      {
+       "op": "set",
+       "target": "audio.song_countdown",
+       "value": {
+        "lit": 120
+       }
+      }
+     ]
+    },
+    {
+     "event": "scene.transition",
+     "op": "emit",
+     "values": {
+      "room": {
+       "var": "tmp.target_room"
+      },
+      "spawn_x": {
+       "var": "tmp.spawn_x"
+      },
+      "transition_index": {
+       "var": "tmp.transition_index"
+      }
+     }
+    },
+    {
+     "loading_var": "scene.loading",
+     "op": "scene_load_begin",
+     "room_id_var": "scene.room_id",
+     "ticks_left_var": "scene.load_ticks_left"
+    }
+   ]
+  },
+  "sync_screen": {
+   "description": "8624/$865F 16-bit variant: compute scroll offset ($03BB/$03BC) from $4E/$4F/$11 as a 16-bit value, derive screen X = low8(world_x - left_edge), and apply the $864E out-of-bounds revert.",
+   "evidence": [
+    "disasm:bank0:$8624-$8694",
+    "disasm:bank0:$864E-$865E",
+    "validation:Room 0 and Room 0x0E captures"
+   ],
+   "steps": [
+    {
+     "op": "set",
+     "target": "player.screen_x_prev",
+     "value": {
+      "var": "player.screen_x"
+     }
+    },
+    {
+     "op": "set",
+     "target": "tmp.d",
+     "value": {
+      "var": "scroll.map_col"
+     }
+    },
+    {
+     "op": "sub",
+     "target": "tmp.d",
+     "value": {
+      "lit": 8
+     },
+     "width": 16
+    },
+    {
+     "op": "shl",
+     "target": "tmp.d",
+     "value": {
+      "lit": 2
+     },
+     "width": 16
+    },
+    {
+     "op": "set",
+     "target": "tmp.b",
+     "value": {
+      "var": "scroll.ring_col"
+     }
+    },
+    {
+     "op": "and",
+     "target": "tmp.b",
+     "value": {
+      "lit": 3
+     },
+     "width": 8
+    },
+    {
+     "op": "add",
+     "target": "tmp.d",
+     "value": {
+      "var": "tmp.b"
+     },
+     "width": 16
+    },
+    {
+     "op": "shl",
+     "target": "tmp.d",
+     "value": {
+      "lit": 3
+     },
+     "width": 16
+    },
+    {
+     "op": "set",
+     "target": "tmp.b",
+     "value": {
+      "var": "scroll.fine"
+     }
+    },
+    {
+     "op": "and",
+     "target": "tmp.b",
+     "value": {
+      "lit": 7
+     },
+     "width": 8
+    },
+    {
+     "op": "add",
+     "target": "tmp.d",
+     "value": {
+      "var": "tmp.b"
+     },
+     "width": 16
+    },
+    {
+     "op": "set",
+     "target": "scroll.left_x",
+     "value": {
+      "var": "tmp.d"
+     }
+    },
+    {
+     "op": "set",
+     "target": "tmp.w",
+     "value": {
+      "var": "tmp.d"
+     }
+    },
+    {
+     "op": "shr",
+     "target": "tmp.w",
+     "value": {
+      "lit": 8
+     },
+     "width": 16
+    },
+    {
+     "op": "set",
+     "target": "scroll.left_x_hi",
+     "value": {
+      "var": "tmp.w"
+     }
+    },
+    {
+     "op": "set",
+     "target": "tmp.w",
+     "value": {
+      "var": "player.world_x"
+     }
+    },
+    {
+     "op": "sub",
+     "target": "tmp.w",
+     "value": {
+      "var": "tmp.d"
+     },
+     "width": 16
+    },
+    {
+     "op": "set",
+     "target": "player.screen_x",
+     "value": {
+      "var": "tmp.w"
+     }
+    },
+    {
+     "cond": {
+      "conditions": [
+       {
+        "kind": "compare",
+        "left": {
+         "var": "player.screen_x"
+        },
+        "op": "lt",
+        "right": {
+         "lit": 16
+        },
+        "signed": false,
+        "width": 8
+       },
+       {
+        "kind": "compare",
+        "left": {
+         "var": "player.screen_x"
+        },
+        "op": "ge",
+        "right": {
+         "lit": 245
+        },
+        "signed": false,
+        "width": 8
+       }
+      ],
+      "kind": "any"
+     },
+     "op": "if",
+     "then": [
+      {
+       "op": "set",
+       "target": "player.world_x",
+       "value": {
+        "var": "player.world_x_prev"
+       }
+      },
+      {
+       "op": "set",
+       "target": "player.screen_x_prev",
+       "value": {
+        "var": "player.screen_x"
+       }
+      },
+      {
+       "op": "set",
+       "target": "player.screen_y_prev",
+       "value": {
+        "var": "player.screen_y"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "t02_dispatch": {
+   "description": "Generic $8650 T02 room-script dispatch over the active scene's declarative script_handlers in T02 table order (overlap-toggle objects $9365/$93CA and oscillating meter objects $919E). v0.12: adds bouncing_meter_object (handler 8 $9991) and OAM cursor accounting for drawn handler sprites. v0.13: oscillating_bonus_object (handler 5), wandering_hazard_object (handler 9), horizontal_moving_platform (handler 10) and visited_bonus_pickup (handler 12).",
+   "evidence": [
+    "bank1:$8650-$86CD",
+    "bank1:$9167-$918F",
+    "bank1:$919E-$9220",
+    "bank1:$9365-$942E",
+    "fixed:$F84C-$F882",
+    "fixed:$FC9E-$FCB5"
+   ],
+   "steps": [
+    {
+     "decor_state_on_increment": 8,
+     "decor_state_var": "player.b5",
+     "dialog_mode_var": "system.dialog_mode_9a",
+     "frame_var": "frame",
+     "last_sfx_var": "last_sfx_id",
+     "left_x_hi_var": "scroll.left_x_hi",
+     "left_x_var": "scroll.left_x",
+     "meter_clear_vars": [
+      "accel",
+      "dir.request",
+      "input.left",
+      "input.right"
+     ],
+     "meter_display_var": "meter.display",
+     "meter_hud_refresh_event": "hud.refresh",
+     "meter_mode_var": "player.mode",
+     "meter_sound_id": 19,
+     "meter_timer_var": "meter.timer",
+     "meter_value_var": "meter.value",
+     "oam_cursor_var": "oam.cursor",
+     "op": "t02_handlers_tick",
+     "player_screen_y_var": "player.screen_y",
+     "player_world_x_var": "player.world_x",
+     "result_var": "tmp.result",
+     "retry_counter_var": "progress.retry_counter_03d9",
+     "retry_gate_value": 128,
+     "retry_gate_var": "script.flag_03c5",
+     "rng_result_var": "tmp.rng",
+     "rng_vars": [
+      "rng.a",
+      "rng.b",
+      "rng.c"
+     ],
+     "room_id_var": "scene.room_id",
+     "score_digits": 4,
+     "score_var": "score",
+     "sound_target_var": "last_sfx_id"
+    }
+   ]
+  },
+  "world_objects": {
+   "description": "T13 world-object update ($89CC/$8A5A -> $8B22/$F2B0 for collectibles): overlap-gated pickup for the Room-0 key when state $11 index 0 or jump states 3..5 + B, timer0 clear. (v0.11 executes this scan through room_scripts_tick at the $8966 stream position.)",
+   "evidence": [
+    "disasm:bank0:$8966-$8A62",
+    "disasm:bank0:$8B22-$8BA8",
+    "fixed:$F2B0-$F2CC"
+   ],
+   "steps": [
+    {
+     "anim_index_var": "player.anim_index",
+     "anim_state_var": "player.anim_state",
+     "f2_var": "queue.f2",
+     "input_raw_var": "input_raw",
+     "last_sfx_var": "last_sfx_id",
+     "op": "world_objects_tick",
+     "player_screen_y_var": "player.screen_y",
+     "player_world_x_var": "player.world_x",
+     "queue_a0_var": "queue.a0",
+     "queue_b0_var": "queue.b0",
+     "result_var": "tmp.result",
+     "room_id_var": "scene.room_id",
+     "timer0_var": "queue.timer0"
+    }
+   ]
+  }
+ },
+ "schema": "phase14-package-procedures/1"
+}

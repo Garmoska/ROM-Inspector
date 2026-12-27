@@ -1,0 +1,559 @@
+{
+ "driver": {
+  "apu_write_event": "apu.register_write",
+  "arp_pointers_base_cpu": "$997A",
+  "arp_sequences_base_cpu": "$9990",
+  "channels": [
+   {
+    "fields": {
+     "arp_active": "audio.ch0.arp_active",
+     "arp_index": "audio.ch0.arp_index",
+     "arp_length": "audio.ch0.arp_length",
+     "arp_step": "audio.ch0.arp_step",
+     "bend_mode": "audio.ch0.bend_mode",
+     "bend_rate": "audio.ch0.bend_rate",
+     "cmd_offset": "audio.ch0.cmd_offset",
+     "duration_counter": "audio.ch0.duration_counter",
+     "duration_reload": "audio.ch0.duration_reload",
+     "envelope_current": "audio.ch0.envelope_current",
+     "envelope_target": "audio.ch0.envelope_target",
+     "fade_in_counter": "audio.ch0.fade_in_counter",
+     "fade_in_interval": "audio.ch0.fade_in_interval",
+     "fade_out_counter": "audio.ch0.fade_out_counter",
+     "fade_out_interval": "audio.ch0.fade_out_interval",
+     "instrument": "audio.ch0.instrument",
+     "last_note": "audio.ch0.last_note",
+     "note": "audio.ch0.note",
+     "note_high_base": "audio.ch0.note_high_base",
+     "note_high_cur": "audio.ch0.note_high_cur",
+     "note_low_base": "audio.ch0.note_low_base",
+     "note_low_cur": "audio.ch0.note_low_cur",
+     "pattern_pos": "audio.ch0.pattern_pos",
+     "release_rate": "audio.ch0.release_rate",
+     "saved_arp_active": "audio.ch0.saved_arp_active",
+     "saved_instrument": "audio.ch0.saved_instrument",
+     "saved_slide_delay": "audio.ch0.saved_slide_delay",
+     "sfx_active": "audio.ch0.sfx_active",
+     "sfx_duration": "audio.ch0.sfx_duration",
+     "sfx_id": "audio.ch0.sfx_id",
+     "slide_delay": "audio.ch0.slide_delay",
+     "slide_delay_counter": "audio.ch0.slide_delay_counter",
+     "track_hi": "audio.ch0.track_hi",
+     "track_lo": "audio.ch0.track_lo",
+     "vib_phase": "audio.ch0.vib_phase",
+     "vib_phase_counter": "audio.ch0.vib_phase_counter",
+     "vib_phase_len": "audio.ch0.vib_phase_len",
+     "vib_step": "audio.ch0.vib_step",
+     "vibrato_active": "audio.ch0.vibrato_active"
+    },
+    "index": 0,
+    "offset": 0
+   },
+   {
+    "fields": {
+     "arp_active": "audio.ch1.arp_active",
+     "arp_index": "audio.ch1.arp_index",
+     "arp_length": "audio.ch1.arp_length",
+     "arp_step": "audio.ch1.arp_step",
+     "bend_mode": "audio.ch1.bend_mode",
+     "bend_rate": "audio.ch1.bend_rate",
+     "cmd_offset": "audio.ch1.cmd_offset",
+     "duration_counter": "audio.ch1.duration_counter",
+     "duration_reload": "audio.ch1.duration_reload",
+     "envelope_current": "audio.ch1.envelope_current",
+     "envelope_target": "audio.ch1.envelope_target",
+     "fade_in_counter": "audio.ch1.fade_in_counter",
+     "fade_in_interval": "audio.ch1.fade_in_interval",
+     "fade_out_counter": "audio.ch1.fade_out_counter",
+     "fade_out_interval": "audio.ch1.fade_out_interval",
+     "instrument": "audio.ch1.instrument",
+     "last_note": "audio.ch1.last_note",
+     "note": "audio.ch1.note",
+     "note_high_base": "audio.ch1.note_high_base",
+     "note_high_cur": "audio.ch1.note_high_cur",
+     "note_low_base": "audio.ch1.note_low_base",
+     "note_low_cur": "audio.ch1.note_low_cur",
+     "pattern_pos": "audio.ch1.pattern_pos",
+     "release_rate": "audio.ch1.release_rate",
+     "saved_arp_active": "audio.ch1.saved_arp_active",
+     "saved_instrument": "audio.ch1.saved_instrument",
+     "saved_slide_delay": "audio.ch1.saved_slide_delay",
+     "sfx_active": "audio.ch1.sfx_active",
+     "sfx_duration": "audio.ch1.sfx_duration",
+     "sfx_id": "audio.ch1.sfx_id",
+     "slide_delay": "audio.ch1.slide_delay",
+     "slide_delay_counter": "audio.ch1.slide_delay_counter",
+     "track_hi": "audio.ch1.track_hi",
+     "track_lo": "audio.ch1.track_lo",
+     "vib_phase": "audio.ch1.vib_phase",
+     "vib_phase_counter": "audio.ch1.vib_phase_counter",
+     "vib_phase_len": "audio.ch1.vib_phase_len",
+     "vib_step": "audio.ch1.vib_step",
+     "vibrato_active": "audio.ch1.vibrato_active"
+    },
+    "index": 1,
+    "offset": 4
+   },
+   {
+    "fields": {
+     "arp_active": "audio.ch2.arp_active",
+     "arp_index": "audio.ch2.arp_index",
+     "arp_length": "audio.ch2.arp_length",
+     "arp_step": "audio.ch2.arp_step",
+     "bend_mode": "audio.ch2.bend_mode",
+     "bend_rate": "audio.ch2.bend_rate",
+     "cmd_offset": "audio.ch2.cmd_offset",
+     "duration_counter": "audio.ch2.duration_counter",
+     "duration_reload": "audio.ch2.duration_reload",
+     "envelope_current": "audio.ch2.envelope_current",
+     "envelope_target": "audio.ch2.envelope_target",
+     "fade_in_counter": "audio.ch2.fade_in_counter",
+     "fade_in_interval": "audio.ch2.fade_in_interval",
+     "fade_out_counter": "audio.ch2.fade_out_counter",
+     "fade_out_interval": "audio.ch2.fade_out_interval",
+     "instrument": "audio.ch2.instrument",
+     "last_note": "audio.ch2.last_note",
+     "note": "audio.ch2.note",
+     "note_high_base": "audio.ch2.note_high_base",
+     "note_high_cur": "audio.ch2.note_high_cur",
+     "note_low_base": "audio.ch2.note_low_base",
+     "note_low_cur": "audio.ch2.note_low_cur",
+     "pattern_pos": "audio.ch2.pattern_pos",
+     "release_rate": "audio.ch2.release_rate",
+     "saved_arp_active": "audio.ch2.saved_arp_active",
+     "saved_instrument": "audio.ch2.saved_instrument",
+     "saved_slide_delay": "audio.ch2.saved_slide_delay",
+     "sfx_active": "audio.ch2.sfx_active",
+     "sfx_duration": "audio.ch2.sfx_duration",
+     "sfx_id": "audio.ch2.sfx_id",
+     "slide_delay": "audio.ch2.slide_delay",
+     "slide_delay_counter": "audio.ch2.slide_delay_counter",
+     "track_hi": "audio.ch2.track_hi",
+     "track_lo": "audio.ch2.track_lo",
+     "vib_phase": "audio.ch2.vib_phase",
+     "vib_phase_counter": "audio.ch2.vib_phase_counter",
+     "vib_phase_len": "audio.ch2.vib_phase_len",
+     "vib_step": "audio.ch2.vib_step",
+     "vibrato_active": "audio.ch2.vibrato_active"
+    },
+    "index": 2,
+    "offset": 8
+   },
+   {
+    "fields": {
+     "arp_active": "audio.ch3.arp_active",
+     "arp_index": "audio.ch3.arp_index",
+     "arp_length": "audio.ch3.arp_length",
+     "arp_step": "audio.ch3.arp_step",
+     "bend_mode": "audio.ch3.bend_mode",
+     "bend_rate": "audio.ch3.bend_rate",
+     "cmd_offset": "audio.ch3.cmd_offset",
+     "duration_counter": "audio.ch3.duration_counter",
+     "duration_reload": "audio.ch3.duration_reload",
+     "envelope_current": "audio.ch3.envelope_current",
+     "envelope_target": "audio.ch3.envelope_target",
+     "fade_in_counter": "audio.ch3.fade_in_counter",
+     "fade_in_interval": "audio.ch3.fade_in_interval",
+     "fade_out_counter": "audio.ch3.fade_out_counter",
+     "fade_out_interval": "audio.ch3.fade_out_interval",
+     "instrument": "audio.ch3.instrument",
+     "last_note": "audio.ch3.last_note",
+     "note": "audio.ch3.note",
+     "note_high_base": "audio.ch3.note_high_base",
+     "note_high_cur": "audio.ch3.note_high_cur",
+     "note_low_base": "audio.ch3.note_low_base",
+     "note_low_cur": "audio.ch3.note_low_cur",
+     "pattern_pos": "audio.ch3.pattern_pos",
+     "release_rate": "audio.ch3.release_rate",
+     "saved_arp_active": "audio.ch3.saved_arp_active",
+     "saved_instrument": "audio.ch3.saved_instrument",
+     "saved_slide_delay": "audio.ch3.saved_slide_delay",
+     "sfx_active": "audio.ch3.sfx_active",
+     "sfx_duration": "audio.ch3.sfx_duration",
+     "sfx_id": "audio.ch3.sfx_id",
+     "slide_delay": "audio.ch3.slide_delay",
+     "slide_delay_counter": "audio.ch3.slide_delay_counter",
+     "track_hi": "audio.ch3.track_hi",
+     "track_lo": "audio.ch3.track_lo",
+     "vib_phase": "audio.ch3.vib_phase",
+     "vib_phase_counter": "audio.ch3.vib_phase_counter",
+     "vib_phase_len": "audio.ch3.vib_phase_len",
+     "vib_step": "audio.ch3.vib_step",
+     "vibrato_active": "audio.ch3.vibrato_active"
+    },
+    "index": 3,
+    "offset": 12
+   }
+  ],
+  "entry_cpu": "$93A2",
+  "evidence": [
+   "bank8:$93A2-$9961",
+   "bank8:$9849-$988E",
+   "fixed:$EFF0-$F003",
+   "fixed:$F98D-$F9AD",
+   "fixed:$D4E9-$D518",
+   "phase4:SEMANTIC_RECONSTRUCTION_REPORT.md",
+   "phase11:audio capture frames 900-2900"
+  ],
+  "globals": {
+   "last_sfx_id": "last_sfx_id",
+   "song_countdown": "audio.song_countdown",
+   "song_current": "audio.current_song",
+   "song_pending": "audio.desired_song",
+   "song_request": "audio.driver.song_request",
+   "tempo_counter": "audio.driver.tempo_counter",
+   "tempo_reload": "audio.driver.tempo_reload"
+  },
+  "model": "bank8_apu_driver_register_model",
+  "music_instruments_base_cpu": "$ADB1",
+  "notes": "Deterministic register-level semantic model of bank-8 $93A2-$9961 plus fixed $EFF0/$F98D state effects. Exact against natural-input MesenCE APU register writes for frames 900-2900 of the Phase 10 scenario (2,002 frames). Waveform synthesis is NOT implemented.",
+  "pattern_region_base_cpu": "$9CF8",
+  "sfx_fixed_table_base_cpu": "$FF00",
+  "sfx_instruments_base_cpu": "$9C32",
+  "state_base_cpu": "$0300",
+  "tables": {
+   "arp_pointers": "table.audio_arp_pointers",
+   "arp_sequences": "table.audio_arp_sequences",
+   "music_instruments": "table.audio_music_instruments",
+   "pattern_ptr_hi": "table.audio_pattern_ptr_hi",
+   "pattern_ptr_lo": "table.audio_pattern_ptr_lo",
+   "pattern_region": "table.audio_pattern_region",
+   "period_high": "table.audio_period_high",
+   "period_low": "table.audio_period_low",
+   "sfx_channel_by_song": "table.audio_sfx_channel_by_song",
+   "sfx_channel_fixed": "table.audio_sfx_channel_fixed",
+   "sfx_fixed_table": "table.audio_sfx_fixed_table",
+   "sfx_instruments": "table.audio_sfx_instruments",
+   "song_ch0_hi": "table.audio_song_ch0_hi",
+   "song_ch0_lo": "table.audio_song_ch0_lo",
+   "song_ch1_hi": "table.audio_song_ch1_hi",
+   "song_ch1_lo": "table.audio_song_ch1_lo",
+   "song_ch2_hi": "table.audio_song_ch2_hi",
+   "song_ch2_lo": "table.audio_song_ch2_lo",
+   "song_ch3_hi": "table.audio_song_ch3_hi",
+   "song_ch3_lo": "table.audio_song_ch3_lo",
+   "tempo": "table.audio_tempo"
+  }
+ },
+ "initial_music_event": {
+  "event": "music.start",
+  "music_id": 11,
+  "resource": "audio.music_song_11",
+  "tick": 0
+ },
+ "schema": "phase14-package-audio-index/1",
+ "sfx_events": [
+  {
+   "resource": "audio.sfx_9",
+   "sfx_id": 9
+  },
+  {
+   "resource": "audio.sfx_12",
+   "sfx_id": 12
+  },
+  {
+   "resource": "audio.sfx_15",
+   "sfx_id": 15
+  },
+  {
+   "resource": "audio.sfx_6",
+   "sfx_id": 6
+  },
+  {
+   "resource": "audio.sfx_19",
+   "sfx_id": 19
+  },
+  {
+   "resource": "audio.sfx_14",
+   "sfx_id": 14
+  },
+  {
+   "resource": "audio.sfx_18",
+   "sfx_id": 18
+  },
+  {
+   "resource": "audio.sfx_3",
+   "sfx_id": 3
+  }
+ ],
+ "sound_resources": [
+  {
+   "byte_length": 1048,
+   "descriptor_keys": [
+    "channel_slot_cpu",
+    "channel_slot_offset",
+    "confidence",
+    "evidence_refs",
+    "format",
+    "instrument_row_hex",
+    "instrument_row_index",
+    "note_duration_pair_hex",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "fixed:$F98D/$F9AE",
+    "bank8:$9C32",
+    "fixed:$FF12"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_9",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_9.json",
+   "sha256": "9d07983a53bf9d0462b2af4b13ec0a13110c6b0be24aec1608ee00041704e2d8"
+  },
+  {
+   "byte_length": 494,
+   "descriptor_keys": [
+    "confidence",
+    "evidence_refs",
+    "music_id",
+    "original_song_id",
+    "reproduction",
+    "source"
+   ],
+   "evidence": [
+    "bank0:$899A[0]=$0B",
+    "fixed:$EFF0"
+   ],
+   "format": "json_music_descriptor",
+   "id": "audio.music_song_11",
+   "kind": "music",
+   "path": "audio/assets/music_song_11.json",
+   "sha256": "1c8cc06dfe028b3a3232a09e515d50988c7b42bf0c4919219c2a04c660171e49"
+  },
+  {
+   "byte_length": 905,
+   "descriptor_keys": [
+    "channel_slot_nibble_from_f9ae",
+    "confidence",
+    "evidence_refs",
+    "fallback_channel_table_cpu",
+    "fallback_table_hex",
+    "format",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "fixed:$F98D-$F9AD",
+    "fixed:$F9AE[12]",
+    "bank0:$8A5D",
+    "bank0:$8BC6"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_12",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_12.json",
+   "sha256": "1fd13e0e6aa87ade8a4738404db446af872cc9dd4f3c6e25e44ef953950472d8"
+  },
+  {
+   "byte_length": 894,
+   "descriptor_keys": [
+    "channel_slot_nibble_from_f9ae",
+    "confidence",
+    "evidence_refs",
+    "fallback_channel_table_cpu",
+    "fallback_table_hex",
+    "format",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "fixed:$F98D-$F9AD",
+    "fixed:$F9AE[15]",
+    "bank0:$A5B1"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_15",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_15.json",
+   "sha256": "68d889d38b0992b9d560e24549b87ec16b5c9f75f6858be4d12e6760b9bfd0d8"
+  },
+  {
+   "byte_length": 931,
+   "descriptor_keys": [
+    "channel_slot_nibble_from_f9ae",
+    "confidence",
+    "evidence_refs",
+    "fallback_channel_table_cpu",
+    "fallback_table_hex",
+    "format",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_6",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_6.json",
+   "sha256": "b248c232428732be0b06811e9e1bc0775dae5c9d2c3bd6aa6ec47aaf5f81e7e4"
+  },
+  {
+   "byte_length": 907,
+   "descriptor_keys": [
+    "channel_slot_nibble_from_f9ae",
+    "confidence",
+    "evidence_refs",
+    "fallback_channel_table_cpu",
+    "fallback_table_hex",
+    "format",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_19",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_19.json",
+   "sha256": "c7dbed22bf4f9156e17f1aecd88c7989e7148de4d9a6482b6002a8a9850d49e8"
+  },
+  {
+   "byte_length": 928,
+   "descriptor_keys": [
+    "channel_slot_nibble_from_f9ae",
+    "confidence",
+    "evidence_refs",
+    "fallback_channel_table_cpu",
+    "fallback_table_hex",
+    "format",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD",
+    "bank0:$9DDC"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_14",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_14.json",
+   "sha256": "77e1d4cf0650296a74e720d483bea9c332b202e85c68fafb9a87e4e8fb7652d9"
+  },
+  {
+   "byte_length": 934,
+   "descriptor_keys": [
+    "channel_slot_nibble_from_f9ae",
+    "confidence",
+    "evidence_refs",
+    "fallback_channel_table_cpu",
+    "fallback_table_hex",
+    "format",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD",
+    "bank0:$9DDC"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_18",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_18.json",
+   "sha256": "38297a19c848a49085aa43454ddae7d8ce72a97dbefcd2fac3d4861391c00026"
+  },
+  {
+   "byte_length": 972,
+   "descriptor_keys": [
+    "channel_slot_nibble_from_f9ae",
+    "confidence",
+    "evidence_refs",
+    "fallback_channel_table_cpu",
+    "fallback_table_hex",
+    "format",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD",
+    "bank0:$9DDC"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_3",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_3.json",
+   "sha256": "4dc7e5741632e52f7e9e98e2c2b103e65ddb218e0349d54c4d3bd7a85a995ecf"
+  },
+  {
+   "byte_length": 938,
+   "descriptor_keys": [
+    "channel_slot_nibble_from_f9ae",
+    "confidence",
+    "evidence_refs",
+    "fallback_channel_table_cpu",
+    "fallback_table_hex",
+    "format",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "fixed:$F98D/$F9AE[16]"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_16",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_16.json",
+   "sha256": "1008b77cc9763fdc67ded7fcc6a57b3536ae668dade65f157ed759c40cdfefd5"
+  },
+  {
+   "byte_length": 946,
+   "descriptor_keys": [
+    "channel_slot_nibble_from_f9ae",
+    "confidence",
+    "evidence_refs",
+    "fallback_channel_table_cpu",
+    "fallback_table_hex",
+    "format",
+    "original_sfx_id",
+    "reproduction",
+    "request_api_cpu",
+    "sound_id",
+    "source"
+   ],
+   "evidence": [
+    "fixed:$F98D/$F9AE[8]"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_8",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_8.json",
+   "sha256": "25781eb40c5fc5428fcc06aec967b5911aa4acefe989bdda2572f966c9362902"
+  }
+ ],
+ "waveform_status": "Two layers verified: (1) exact sound/music request event contract (ids, ordering, tick timing; deferred song requests); (2) deterministic bank-8 APU driver/channel state and APU register-write sequence model ($4000-$4015), matching 2,002 captured frames of the Phase 10 natural scenario exactly (including Song 8, Song 11, SFX 9, 12, 15, 19, SFX override/restore, arpeggio and vibrato). APU waveform/sample synthesis is NOT implemented and no waveform-level accuracy is claimed."
+}

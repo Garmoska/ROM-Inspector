@@ -1,0 +1,3676 @@
+{
+  "audio": {
+    "apu_register_writes": {
+      "compared_frame_range": [
+        900,
+        3600
+      ],
+      "compared_frames": 2701,
+      "excluded_registers": [
+        "$4014 OAM DMA",
+        "$4016/$4017 controller ports"
+      ],
+      "first_mismatches": [],
+      "frame899_note": "Reference frame 899 has 7 driver writes already reflected in the v0.11 IR audio driver initial state (audio_init_match=true); register-stream comparison starts at frame 900 (runtime tick 1).",
+      "match": true,
+      "mismatch_frames": 0,
+      "reference_register_counts": {
+        "$4000": 2700,
+        "$4001": 116,
+        "$4002": 1093,
+        "$4003": 116,
+        "$4004": 2716,
+        "$4005": 199,
+        "$4006": 2706,
+        "$4007": 1940,
+        "$4008": 2701,
+        "$4009": 326,
+        "$400A": 2701,
+        "$400B": 326,
+        "$400C": 2760,
+        "$400D": 254,
+        "$400E": 1309,
+        "$400F": 258,
+        "$4011": 1,
+        "$4015": 2702
+      },
+      "runtime_register_counts": {
+        "$4000": 2700,
+        "$4001": 116,
+        "$4002": 1093,
+        "$4003": 116,
+        "$4004": 2716,
+        "$4005": 199,
+        "$4006": 2706,
+        "$4007": 1940,
+        "$4008": 2701,
+        "$4009": 326,
+        "$400A": 2701,
+        "$400B": 326,
+        "$400C": 2760,
+        "$400D": 254,
+        "$400E": 1309,
+        "$400F": 258,
+        "$4011": 1,
+        "$4015": 2702
+      },
+      "runtime_write_count": 24924,
+      "writes_compared": 24924
+    },
+    "deferred_song": {
+      "countdown_after_request": 0,
+      "desired_song_at_1691_after_tick": 8,
+      "match": true,
+      "reference_EFF0": [
+        {
+          "song": 8,
+          "tick": 792
+        }
+      ],
+      "runtime_requests": [
+        {
+          "resource": null,
+          "song": 8,
+          "tick": 792
+        }
+      ]
+    },
+    "driver_state": {
+      "checks": 440426,
+      "first_mismatches": [],
+      "mapped_driver_variables": 163,
+      "match": true,
+      "mismatch_frames": 0,
+      "mismatch_vars": {}
+    },
+    "event_contract": {
+      "exact_match": true,
+      "reference": [
+        {
+          "sfx_id": 12,
+          "tick": 332
+        },
+        {
+          "sfx_id": 12,
+          "tick": 576
+        },
+        {
+          "sfx_id": 15,
+          "tick": 672
+        },
+        {
+          "sfx_id": 20,
+          "tick": 913
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1457
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1458
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1459
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1460
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1461
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1462
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1462
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1463
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1464
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1465
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1466
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1467
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1467
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1468
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1469
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1470
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1471
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1472
+        },
+        {
+          "sfx_id": 12,
+          "tick": 1958
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2029
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2037
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2045
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2053
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2061
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2069
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2077
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2085
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2341
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2349
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2357
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2365
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2373
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2381
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2389
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2397
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2612
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2613
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2614
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2615
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2616
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2617
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2618
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2619
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2620
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2621
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2622
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2623
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2624
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2625
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2626
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2627
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2628
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2629
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2630
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2631
+        }
+      ],
+      "reference_by_id": {
+        "9": 16,
+        "12": 3,
+        "15": 1,
+        "19": 38,
+        "20": 1
+      },
+      "reference_total": 59,
+      "runtime": [
+        {
+          "sfx_id": 12,
+          "tick": 332
+        },
+        {
+          "sfx_id": 12,
+          "tick": 576
+        },
+        {
+          "sfx_id": 15,
+          "tick": 672
+        },
+        {
+          "sfx_id": 20,
+          "tick": 913
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1457
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1458
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1459
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1460
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1461
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1462
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1462
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1463
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1464
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1465
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1466
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1467
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1467
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1468
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1469
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1470
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1471
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1472
+        },
+        {
+          "sfx_id": 12,
+          "tick": 1958
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2029
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2037
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2045
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2053
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2061
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2069
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2077
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2085
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2341
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2349
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2357
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2365
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2373
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2381
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2389
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2397
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2612
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2613
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2614
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2615
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2616
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2617
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2618
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2619
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2620
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2621
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2622
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2623
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2624
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2625
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2626
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2627
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2628
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2629
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2630
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2631
+        }
+      ],
+      "runtime_by_id": {
+        "9": 16,
+        "12": 3,
+        "15": 1,
+        "19": 38,
+        "20": 1
+      },
+      "runtime_total": 59
+    },
+    "initial_state_frame899_match": true,
+    "target_sfx_counts": {
+      "12": {
+        "reference": 3,
+        "runtime": 3
+      },
+      "15": {
+        "reference": 1,
+        "runtime": 1
+      },
+      "19": {
+        "reference": 38,
+        "runtime": 38
+      },
+      "20": {
+        "reference": 1,
+        "runtime": 1
+      },
+      "6": {
+        "reference": 0,
+        "runtime": 0
+      },
+      "9": {
+        "reference": 16,
+        "runtime": 16
+      }
+    },
+    "target_songs": {
+      "1": {
+        "boot_reference_frames": [
+          307
+        ],
+        "note": "boot song 1 ended by reference frame 899"
+      },
+      "11": {
+        "boot_reference_frames": [
+          845
+        ],
+        "reference_request_frames": [
+          845
+        ],
+        "runtime_initial_tick0": [
+          {
+            "event": "music.start",
+            "music_id": 11,
+            "resource": "audio.music_song_11",
+            "tick": 0,
+            "type": "music"
+          }
+        ]
+      },
+      "8": {
+        "reference_request_frames": [
+          1691
+        ],
+        "runtime_request_ticks": [
+          792
+        ]
+      }
+    },
+    "waveform_synthesis": {
+      "evidence": [
+        "APU register-write stream exact for 2,701 frames / 24,924 writes",
+        "no oscillator/LFSR/envelope-clock audio-rate synthesis implemented or claimed"
+      ],
+      "status": "DEFERRED_NOT_IMPLEMENTED"
+    }
+  },
+  "determinism": {
+    "compared_fields": [
+      "final_state_sha256",
+      "per_tick_state_hashes_sha256",
+      "events_sha256",
+      "apu_writes_sha256",
+      "audio_state_sha256",
+      "summary_sha256"
+    ],
+    "environment": "Three separate Python processes, each with PYTHONPATH removed, PYTHONHASHSEED=1001/1002/1003, cwd set to a copied IR directory containing only game_ir.json, scenario.json and assets/** (no ROM, emulator, Ghidra or ROM Inspector files present in cwd).",
+    "identical_across_isolated_processes": true,
+    "isolated_runs": [
+      {
+        "apu_writes_sha256": "8f5ea3b95f4347f27e4e2759f73e589c0a9618e6ea33160217a4dea40fccdd1d",
+        "audio_state_sha256": "9f547722121f8a32e68d163ee7990e3a9e2e423ac1cc8c45922bd83b7232d188",
+        "cwd": "output/semantic-model-v2/phase-11/verification/determinism/isolated_input",
+        "events_sha256": "29c2b23e8d7f6edf2b49b19c77c1fcfc8c2f66a0efd491d5c0ca5a920a44fc57",
+        "final_state_sha256": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+        "output": "output/semantic-model-v2/phase-11/verification/determinism/run1.json",
+        "per_tick_state_hashes_sha256": "0f12d4ea8faefe7a125842b3d046dd07c7ae6baa451a019c164789c8d96517e0",
+        "pythonhashseed": "1001",
+        "returncode": 0,
+        "run": 1,
+        "stderr": "",
+        "stdout": "ran ticks=2701 final=8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8 events=25010 apu=24924",
+        "summary_sha256": "8ef2d581b794486d08d2b5867cbb1c62551a63ace7c095506e6402ac5667cc7c"
+      },
+      {
+        "apu_writes_sha256": "8f5ea3b95f4347f27e4e2759f73e589c0a9618e6ea33160217a4dea40fccdd1d",
+        "audio_state_sha256": "9f547722121f8a32e68d163ee7990e3a9e2e423ac1cc8c45922bd83b7232d188",
+        "cwd": "output/semantic-model-v2/phase-11/verification/determinism/isolated_input",
+        "events_sha256": "29c2b23e8d7f6edf2b49b19c77c1fcfc8c2f66a0efd491d5c0ca5a920a44fc57",
+        "final_state_sha256": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+        "output": "output/semantic-model-v2/phase-11/verification/determinism/run2.json",
+        "per_tick_state_hashes_sha256": "0f12d4ea8faefe7a125842b3d046dd07c7ae6baa451a019c164789c8d96517e0",
+        "pythonhashseed": "1002",
+        "returncode": 0,
+        "run": 2,
+        "stderr": "",
+        "stdout": "ran ticks=2701 final=8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8 events=25010 apu=24924",
+        "summary_sha256": "8ef2d581b794486d08d2b5867cbb1c62551a63ace7c095506e6402ac5667cc7c"
+      },
+      {
+        "apu_writes_sha256": "8f5ea3b95f4347f27e4e2759f73e589c0a9618e6ea33160217a4dea40fccdd1d",
+        "audio_state_sha256": "9f547722121f8a32e68d163ee7990e3a9e2e423ac1cc8c45922bd83b7232d188",
+        "cwd": "output/semantic-model-v2/phase-11/verification/determinism/isolated_input",
+        "events_sha256": "29c2b23e8d7f6edf2b49b19c77c1fcfc8c2f66a0efd491d5c0ca5a920a44fc57",
+        "final_state_sha256": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+        "output": "output/semantic-model-v2/phase-11/verification/determinism/run3.json",
+        "per_tick_state_hashes_sha256": "0f12d4ea8faefe7a125842b3d046dd07c7ae6baa451a019c164789c8d96517e0",
+        "pythonhashseed": "1003",
+        "returncode": 0,
+        "run": 3,
+        "stderr": "",
+        "stdout": "ran ticks=2701 final=8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8 events=25010 apu=24924",
+        "summary_sha256": "8ef2d581b794486d08d2b5867cbb1c62551a63ace7c095506e6402ac5667cc7c"
+      }
+    ],
+    "runs": 3,
+    "schema": "rom-inspector-phase11-determinism/1"
+  },
+  "events": {
+    "all_event_contracts_match": true,
+    "exit_list_transitions": {
+      "load_timing_match": true,
+      "match": true,
+      "reference_888D_completion_frames": [
+        1584,
+        1992,
+        2107,
+        2292,
+        2535
+      ],
+      "reference_C500_frames": [
+        1572,
+        1980,
+        2095,
+        2280,
+        2523
+      ],
+      "reference_F883_commit_frames": [
+        1979,
+        2094,
+        2279,
+        2522
+      ],
+      "reference_load_ranges_ticks": [
+        [
+          673,
+          686
+        ],
+        [
+          1081,
+          1093
+        ],
+        [
+          1196,
+          1208
+        ],
+        [
+          1381,
+          1393
+        ],
+        [
+          1624,
+          1636
+        ]
+      ],
+      "runtime_loading_ranges_ticks": [
+        [
+          673,
+          686
+        ],
+        [
+          1081,
+          1093
+        ],
+        [
+          1196,
+          1208
+        ],
+        [
+          1381,
+          1393
+        ],
+        [
+          1624,
+          1636
+        ]
+      ],
+      "transitions": [
+        {
+          "frame": 1979,
+          "match": true,
+          "reference_F883_room": 13,
+          "reference_target_room": 13,
+          "runtime": {
+            "exit_kind": 1,
+            "from_room": 14,
+            "room": 13,
+            "screen_y": 187,
+            "tick": 1080,
+            "world_x": 452
+          },
+          "tick": 1080
+        },
+        {
+          "frame": 2094,
+          "match": true,
+          "reference_F883_room": 14,
+          "reference_target_room": 14,
+          "runtime": {
+            "exit_kind": 2,
+            "from_room": 13,
+            "room": 14,
+            "screen_y": 30,
+            "tick": 1195,
+            "world_x": 526
+          },
+          "tick": 1195
+        },
+        {
+          "frame": 2279,
+          "match": true,
+          "reference_F883_room": 13,
+          "reference_target_room": 13,
+          "runtime": {
+            "exit_kind": 1,
+            "from_room": 14,
+            "room": 13,
+            "screen_y": 187,
+            "tick": 1380,
+            "world_x": 996
+          },
+          "tick": 1380
+        },
+        {
+          "frame": 2522,
+          "match": true,
+          "reference_F883_room": 14,
+          "reference_target_room": 14,
+          "runtime": {
+            "exit_kind": 2,
+            "from_room": 13,
+            "room": 14,
+            "screen_y": 30,
+            "tick": 1623,
+            "world_x": 1326
+          },
+          "tick": 1623
+        }
+      ]
+    },
+    "item_use": {
+      "match": true,
+      "reference_ticks": [
+        576
+      ],
+      "runtime": [
+        {
+          "flag_index": 0,
+          "record_index": 9,
+          "rule_room": 0,
+          "tick": 576
+        }
+      ]
+    },
+    "music_requests": {
+      "match": true,
+      "reference_EFF0_frames_ge899": [
+        {
+          "song": 8,
+          "tick": 792
+        }
+      ],
+      "reference_boot_EFF0": [
+        [
+          307,
+          1
+        ],
+        [
+          620,
+          0
+        ],
+        [
+          845,
+          11
+        ]
+      ],
+      "runtime_initial_tick0": [
+        {
+          "music_id": 11,
+          "tick": 0
+        }
+      ],
+      "runtime_requests": [
+        {
+          "resource": null,
+          "song": 8,
+          "tick": 792
+        }
+      ]
+    },
+    "score_transitions": {
+      "match": true,
+      "reference": [
+        {
+          "amount": 2,
+          "score": 2,
+          "tick": 576
+        },
+        {
+          "amount": 10,
+          "score": 12,
+          "tick": 672
+        },
+        {
+          "amount": 10,
+          "score": 22,
+          "tick": 913
+        },
+        {
+          "amount": 10,
+          "score": 32,
+          "tick": 1080
+        },
+        {
+          "amount": 2,
+          "score": 34,
+          "tick": 2030
+        },
+        {
+          "amount": 2,
+          "score": 36,
+          "tick": 2031
+        },
+        {
+          "amount": 2,
+          "score": 38,
+          "tick": 2032
+        },
+        {
+          "amount": 2,
+          "score": 40,
+          "tick": 2033
+        },
+        {
+          "amount": 2,
+          "score": 42,
+          "tick": 2342
+        },
+        {
+          "amount": 2,
+          "score": 44,
+          "tick": 2343
+        },
+        {
+          "amount": 2,
+          "score": 46,
+          "tick": 2344
+        },
+        {
+          "amount": 2,
+          "score": 48,
+          "tick": 2345
+        }
+      ],
+      "runtime": [
+        {
+          "amount": 2,
+          "score": 2,
+          "tick": 576
+        },
+        {
+          "amount": 10,
+          "score": 12,
+          "tick": 672
+        },
+        {
+          "amount": 10,
+          "score": 22,
+          "tick": 913
+        },
+        {
+          "amount": 10,
+          "score": 32,
+          "tick": 1080
+        },
+        {
+          "amount": 2,
+          "score": 34,
+          "tick": 2030
+        },
+        {
+          "amount": 2,
+          "score": 36,
+          "tick": 2031
+        },
+        {
+          "amount": 2,
+          "score": 38,
+          "tick": 2032
+        },
+        {
+          "amount": 2,
+          "score": 40,
+          "tick": 2033
+        },
+        {
+          "amount": 2,
+          "score": 42,
+          "tick": 2342
+        },
+        {
+          "amount": 2,
+          "score": 44,
+          "tick": 2343
+        },
+        {
+          "amount": 2,
+          "score": 46,
+          "tick": 2344
+        },
+        {
+          "amount": 2,
+          "score": 48,
+          "tick": 2345
+        }
+      ]
+    },
+    "scripted_transitions": {
+      "match": true,
+      "reference_A59B": [
+        {
+          "room": 14,
+          "tick": 672
+        }
+      ],
+      "runtime": [
+        {
+          "room": 14,
+          "spawn_x": 720,
+          "tick": 672
+        }
+      ]
+    },
+    "sound_events": {
+      "match": true,
+      "reference": [
+        {
+          "sfx_id": 12,
+          "tick": 332
+        },
+        {
+          "sfx_id": 12,
+          "tick": 576
+        },
+        {
+          "sfx_id": 15,
+          "tick": 672
+        },
+        {
+          "sfx_id": 20,
+          "tick": 913
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1457
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1458
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1459
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1460
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1461
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1462
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1462
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1463
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1464
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1465
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1466
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1467
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1467
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1468
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1469
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1470
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1471
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1472
+        },
+        {
+          "sfx_id": 12,
+          "tick": 1958
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2029
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2037
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2045
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2053
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2061
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2069
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2077
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2085
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2341
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2349
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2357
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2365
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2373
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2381
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2389
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2397
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2612
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2613
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2614
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2615
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2616
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2617
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2618
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2619
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2620
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2621
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2622
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2623
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2624
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2625
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2626
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2627
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2628
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2629
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2630
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2631
+        }
+      ],
+      "reference_by_id": {
+        "9": 16,
+        "12": 3,
+        "15": 1,
+        "19": 38,
+        "20": 1
+      },
+      "runtime": [
+        {
+          "sfx_id": 12,
+          "tick": 332
+        },
+        {
+          "sfx_id": 12,
+          "tick": 576
+        },
+        {
+          "sfx_id": 15,
+          "tick": 672
+        },
+        {
+          "sfx_id": 20,
+          "tick": 913
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1457
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1458
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1459
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1460
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1461
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1462
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1462
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1463
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1464
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1465
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1466
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1467
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1467
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1468
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1469
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1470
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1471
+        },
+        {
+          "sfx_id": 19,
+          "tick": 1472
+        },
+        {
+          "sfx_id": 12,
+          "tick": 1958
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2029
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2037
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2045
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2053
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2061
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2069
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2077
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2085
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2341
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2349
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2357
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2365
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2373
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2381
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2389
+        },
+        {
+          "sfx_id": 9,
+          "tick": 2397
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2612
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2613
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2614
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2615
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2616
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2617
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2618
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2619
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2620
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2621
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2622
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2623
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2624
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2625
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2626
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2627
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2628
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2629
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2630
+        },
+        {
+          "sfx_id": 19,
+          "tick": 2631
+        }
+      ],
+      "runtime_by_id": {
+        "9": 16,
+        "12": 3,
+        "15": 1,
+        "19": 38,
+        "20": 1
+      }
+    },
+    "t02_overlaps": {
+      "match": true,
+      "reference_917A": [
+        {
+          "a": 5,
+          "return_address": 37825,
+          "tick": 1989,
+          "x": 70,
+          "y": 10
+        },
+        {
+          "a": 5,
+          "return_address": 37926,
+          "tick": 2275,
+          "x": 196,
+          "y": 10
+        }
+      ],
+      "runtime": [
+        {
+          "entry_index": 61,
+          "flag_word": 223,
+          "handler_index": 2,
+          "parameter": 9,
+          "tick": 1989
+        },
+        {
+          "entry_index": 62,
+          "flag_word": 159,
+          "handler_index": 3,
+          "parameter": 9,
+          "tick": 2275
+        }
+      ]
+    },
+    "t13_pickups": {
+      "match": true,
+      "record_cross_check": [
+        {
+          "match": true,
+          "queue_b0": 9,
+          "runtime_record": 9,
+          "tick": 332
+        },
+        {
+          "match": true,
+          "queue_b0": 7,
+          "runtime_record": 7,
+          "tick": 1958
+        }
+      ],
+      "records_match": true,
+      "reference_8B22": [
+        {
+          "tick": 332,
+          "x": 20,
+          "y": 40
+        },
+        {
+          "tick": 1958,
+          "x": 20,
+          "y": 104
+        }
+      ],
+      "reference_F2B0": [
+        {
+          "object_index": 4,
+          "record_y": 40,
+          "tick": 332
+        },
+        {
+          "object_index": 4,
+          "record_y": 104,
+          "tick": 1958
+        }
+      ],
+      "runtime": [
+        {
+          "object_index": 4,
+          "record_index": 9,
+          "tick": 332
+        },
+        {
+          "object_index": 4,
+          "record_index": 7,
+          "tick": 1958
+        }
+      ]
+    }
+  },
+  "final_state": {
+    "frame": 3600,
+    "reference_final": {
+      "flag_word7": 159,
+      "flag_word_room0": 255,
+      "room_id": 14,
+      "score_decoded": 48,
+      "screen_y": 56,
+      "t13_record_07_byte": 0,
+      "t13_record_09_byte": 0,
+      "t13_record_11_byte": 136,
+      "t13_record_18_byte": 30,
+      "t13_record_26_byte": 104,
+      "t13_record_51_byte": 240,
+      "t13_record_52_byte": 240,
+      "t13_record_60_byte": 168,
+      "world_x": 1685
+    },
+    "runtime": {
+      "ambient.cooldown": 0,
+      "ambient.effect": 5,
+      "ambient.seq": 8,
+      "ambient.timer": 43,
+      "ambient.x_hi": 5,
+      "ambient.x_lo": 235,
+      "ambient.y": 81,
+      "audio.current_song": 8,
+      "audio.desired_song": 8,
+      "audio.song_countdown": 0,
+      "last_sfx_id": 19,
+      "meter.display": 20,
+      "meter.timer": 30,
+      "meter.value": 20,
+      "player.anim_state": 0,
+      "player.mode": 0,
+      "player.screen_x": 128,
+      "player.screen_y": 56,
+      "player.world_x": 1685,
+      "scene.room_id": 14,
+      "scene.room_ready": 1,
+      "score": 48,
+      "script.ae0b_timer": 0,
+      "script.flag_word": 255,
+      "script.flag_word6": 255,
+      "script.flag_word7": 159,
+      "t13.record_07_active": 0,
+      "t13.record_09_active": 0,
+      "t13.record_11_active": 136,
+      "t13.record_18_active": 30,
+      "t13.record_26_active": 104,
+      "t13.record_51_active": 240,
+      "t13.record_52_active": 240,
+      "t13.record_60_active": 168
+    },
+    "state_sha256": "8ba9ef525aa9ef6b2ebb7dc10cb8bd9f49ee8f5d13fd1aa1c154cda9b33dcfe8",
+    "tick": 2701
+  },
+  "frame_range": [
+    899,
+    3600
+  ],
+  "graphics": {
+    "background_exact_checkpoints": 9,
+    "background_total_checkpoints": 10,
+    "chr_exact_checkpoints": 10,
+    "hud_rows1_3_exact_checkpoints": 8,
+    "mandatory_match": true,
+    "palette_exact_checkpoints": 5,
+    "render_checkpoints": [
+      899,
+      948,
+      1100,
+      1475,
+      1570,
+      1586,
+      1700,
+      1800,
+      2560,
+      3600
+    ],
+    "results": [
+      {
+        "background": {
+          "classification": null,
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [],
+          "palette_mismatches": 0,
+          "ring_offset": 0,
+          "tile_mismatch_cells": [],
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+        },
+        "frame": 899,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": null,
+          "row0_mismatches": 0,
+          "rows1_3_mismatches": [],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": "PRESENTATION_DIFFERENCE: unused Room-0 sprite palettes 2-3 (Phase 9 P9-DIFF-05).",
+          "sprite_all_16_match": false,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0",
+        "tick": 0
+      },
+      {
+        "background": {
+          "classification": null,
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [],
+          "palette_mismatches": 0,
+          "ring_offset": 8,
+          "tile_mismatch_cells": [],
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+        },
+        "frame": 948,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": "TIMING_DIFFERENCE: HUD row 0 (score digits) refresh timing; row0 mismatch count recorded, rows 1-3 and attributes exact.",
+          "row0_mismatches": 9,
+          "rows1_3_mismatches": [],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": "PRESENTATION_DIFFERENCE: unused Room-0 sprite palettes 2-3 (Phase 9 P9-DIFF-05).",
+          "sprite_all_16_match": false,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0",
+        "tick": 49
+      },
+      {
+        "background": {
+          "classification": null,
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [],
+          "palette_mismatches": 0,
+          "ring_offset": 10,
+          "tile_mismatch_cells": [],
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+        },
+        "frame": 1100,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": "TIMING_DIFFERENCE: HUD row 0 (score digits) refresh timing; row0 mismatch count recorded, rows 1-3 and attributes exact.",
+          "row0_mismatches": 19,
+          "rows1_3_mismatches": [],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": "PRESENTATION_DIFFERENCE: unused Room-0 sprite palettes 2-3 (Phase 9 P9-DIFF-05).",
+          "sprite_all_16_match": false,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0",
+        "tick": 201
+      },
+      {
+        "background": {
+          "classification": null,
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [],
+          "palette_mismatches": 0,
+          "ring_offset": 24,
+          "tile_mismatch_cells": [],
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+        },
+        "frame": 1475,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": "TIMING_DIFFERENCE: HUD score display-refresh lag (Phase 9 P9-DIFF-03); HUD rows match at later checkpoints.",
+          "row0_mismatches": 24,
+          "rows1_3_mismatches": [
+            [
+              3,
+              8
+            ]
+          ],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": "PRESENTATION_DIFFERENCE: unused Room-0 sprite palettes 2-3 (Phase 9 P9-DIFF-05).",
+          "sprite_all_16_match": false,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0",
+        "tick": 576
+      },
+      {
+        "background": {
+          "classification": "PRESENTATION_DIFFERENCE: $9754 deferred key-door opening nametable overlay (3x6 tiles + 12 attribute palette entries) not rendered (Phase 9/10 classification).",
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [
+            [
+              16,
+              24
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              17,
+              24
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              18,
+              24
+            ],
+            [
+              18,
+              25
+            ],
+            [
+              19,
+              24
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              20,
+              25
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              21,
+              25
+            ]
+          ],
+          "palette_mismatches": 12,
+          "ring_offset": 24,
+          "tile_mismatch_cells": [
+            [
+              16,
+              24
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              17,
+              24
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              17,
+              26
+            ],
+            [
+              18,
+              24
+            ],
+            [
+              18,
+              25
+            ],
+            [
+              18,
+              26
+            ],
+            [
+              19,
+              24
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              19,
+              26
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              20,
+              25
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              21,
+              25
+            ],
+            [
+              21,
+              26
+            ]
+          ],
+          "tile_mismatches": 18,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+        },
+        "frame": 1570,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": "TIMING_DIFFERENCE: HUD row 0 (score digits) refresh timing; row0 mismatch count recorded, rows 1-3 and attributes exact.",
+          "row0_mismatches": 24,
+          "rows1_3_mismatches": [],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": "PRESENTATION_DIFFERENCE: unused Room-0 sprite palettes 2-3 (Phase 9 P9-DIFF-05).",
+          "sprite_all_16_match": false,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0",
+        "tick": 671
+      },
+      {
+        "background": {
+          "classification": null,
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [],
+          "palette_mismatches": 0,
+          "ring_offset": 2,
+          "tile_mismatch_cells": [],
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+        },
+        "frame": 1586,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": "TIMING_DIFFERENCE: HUD row 0 (score digits) refresh timing; row0 mismatch count recorded, rows 1-3 and attributes exact.",
+          "row0_mismatches": 24,
+          "rows1_3_mismatches": [],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": null,
+          "sprite_all_16_match": true,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0e",
+        "tick": 687
+      },
+      {
+        "background": {
+          "classification": null,
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [],
+          "palette_mismatches": 0,
+          "ring_offset": 41,
+          "tile_mismatch_cells": [],
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+        },
+        "frame": 1700,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": "TIMING_DIFFERENCE: HUD row 0 (score digits) refresh timing; row0 mismatch count recorded, rows 1-3 and attributes exact.",
+          "row0_mismatches": 31,
+          "rows1_3_mismatches": [],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": null,
+          "sprite_all_16_match": true,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0e",
+        "tick": 801
+      },
+      {
+        "background": {
+          "classification": null,
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [],
+          "palette_mismatches": 0,
+          "ring_offset": 16,
+          "tile_mismatch_cells": [],
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+        },
+        "frame": 1800,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": "TIMING_DIFFERENCE: HUD row 0 (score digits) refresh timing; row0 mismatch count recorded, rows 1-3 and attributes exact.",
+          "row0_mismatches": 32,
+          "rows1_3_mismatches": [],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": null,
+          "sprite_all_16_match": true,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0e",
+        "tick": 901
+      },
+      {
+        "background": {
+          "classification": null,
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [],
+          "palette_mismatches": 0,
+          "ring_offset": 4,
+          "tile_mismatch_cells": [],
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+        },
+        "frame": 2560,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": "TIMING_DIFFERENCE: HUD row 0 (score digits) refresh timing; row0 mismatch count recorded, rows 1-3 and attributes exact.",
+          "row0_mismatches": 11,
+          "rows1_3_mismatches": [],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": null,
+          "sprite_all_16_match": true,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0e",
+        "tick": 1661
+      },
+      {
+        "background": {
+          "classification": null,
+          "palette_entries_compared": 768,
+          "palette_mismatch_cells": [],
+          "palette_mismatches": 0,
+          "ring_offset": 30,
+          "tile_mismatch_cells": [],
+          "tile_mismatches": 0,
+          "tiles_compared": 768
+        },
+        "chr_ram": {
+          "asset_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+          "classification": null,
+          "differing_bytes": 0,
+          "differing_tiles": [],
+          "match": true,
+          "reference_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+        },
+        "frame": 3600,
+        "hud": {
+          "attributes_compared": 8,
+          "attributes_match": true,
+          "classification": "PRESENTATION_DIFFERENCE: dynamic HUD energy-meter bar tiles (rows 1-3, cols 14/17) updated by original $F2CD/$F328 VRAM side effects are not rendered (Phase 8/9 U06 extended); static full-bar HUD retained.",
+          "row0_mismatches": 31,
+          "rows1_3_mismatches": [
+            [
+              1,
+              14
+            ],
+            [
+              1,
+              17
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              2,
+              17
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              3,
+              17
+            ]
+          ],
+          "tiles_compared": 128
+        },
+        "palette": {
+          "background_match": true,
+          "classification": null,
+          "sprite_all_16_match": true,
+          "sprite_used_0_1_match": true
+        },
+        "scene": "room_0e",
+        "tick": 2701
+      }
+    ],
+    "room_0x0d_rendering_excluded": true
+  },
+  "ir_version": "0.11.0",
+  "oam": {
+    "absent_checks": 31,
+    "checkpoints": [
+      948,
+      1231,
+      1475,
+      1570,
+      1586,
+      1700,
+      1800
+    ],
+    "match": true,
+    "present_blocks_checked": 18,
+    "present_blocks_matched": 18,
+    "results": [
+      {
+        "frame": 948,
+        "scene": "room_0",
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                21,
+                1,
+                120
+              ],
+              [
+                168,
+                22,
+                1,
+                128
+              ],
+              [
+                159,
+                27,
+                1,
+                121
+              ],
+              [
+                150,
+                40,
+                0,
+                120
+              ],
+              [
+                150,
+                41,
+                0,
+                128
+              ],
+              [
+                158,
+                75,
+                0,
+                120
+              ],
+              [
+                158,
+                76,
+                0,
+                128
+              ],
+              [
+                166,
+                73,
+                0,
+                120
+              ],
+              [
+                166,
+                73,
+                64,
+                128
+              ]
+            ]
+          },
+          "sprite.t02.room0.h2p11": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [207, 208, 209, 210] absent at expected Y [126, 134]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0.h3p11": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [211, 212, 213, 214] absent at expected Y [38, 46]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                1
+              ],
+              [
+                48,
+                233,
+                0,
+                1
+              ],
+              [
+                40,
+                232,
+                0,
+                9
+              ],
+              [
+                48,
+                234,
+                0,
+                9
+              ]
+            ]
+          }
+        },
+        "tick": 49
+      },
+      {
+        "frame": 1231,
+        "scene": "room_0",
+        "sources": {
+          "sprite.player": {
+            "count": 8,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                48,
+                9,
+                1,
+                100
+              ],
+              [
+                48,
+                9,
+                65,
+                107
+              ],
+              [
+                32,
+                40,
+                0,
+                100
+              ],
+              [
+                40,
+                59,
+                0,
+                100
+              ],
+              [
+                48,
+                73,
+                0,
+                100
+              ],
+              [
+                32,
+                40,
+                64,
+                107
+              ],
+              [
+                40,
+                59,
+                64,
+                107
+              ],
+              [
+                48,
+                73,
+                64,
+                107
+              ]
+            ]
+          },
+          "sprite.t02.room0.h2p11": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x6C",
+            "records": [
+              [
+                126,
+                207,
+                1,
+                80
+              ],
+              [
+                134,
+                209,
+                1,
+                80
+              ],
+              [
+                126,
+                208,
+                1,
+                88
+              ],
+              [
+                134,
+                210,
+                1,
+                88
+              ]
+            ]
+          },
+          "sprite.t02.room0.h3p11": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [211, 212, 213, 214] absent at expected Y [38, 46]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_key": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x7C",
+            "records": [
+              [
+                40,
+                231,
+                0,
+                100
+              ],
+              [
+                48,
+                233,
+                0,
+                100
+              ],
+              [
+                40,
+                232,
+                0,
+                108
+              ],
+              [
+                48,
+                234,
+                0,
+                108
+              ]
+            ]
+          }
+        },
+        "tick": 332
+      },
+      {
+        "frame": 1475,
+        "scene": "room_0",
+        "sources": {
+          "sprite.player": {
+            "count": 8,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                9,
+                1,
+                197
+              ],
+              [
+                168,
+                9,
+                65,
+                204
+              ],
+              [
+                152,
+                40,
+                0,
+                197
+              ],
+              [
+                160,
+                59,
+                0,
+                197
+              ],
+              [
+                168,
+                73,
+                0,
+                197
+              ],
+              [
+                152,
+                40,
+                64,
+                204
+              ],
+              [
+                160,
+                59,
+                64,
+                204
+              ],
+              [
+                168,
+                73,
+                64,
+                204
+              ]
+            ]
+          },
+          "sprite.t02.room0.h2p11": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [207, 208, 209, 210] absent at expected Y [126, 134]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0.h3p11": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x6C",
+            "records": [
+              [
+                38,
+                211,
+                1,
+                132
+              ],
+              [
+                46,
+                213,
+                1,
+                132
+              ],
+              [
+                38,
+                212,
+                1,
+                140
+              ],
+              [
+                46,
+                214,
+                1,
+                140
+              ]
+            ]
+          },
+          "sprite.world_object_key": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [231, 232, 233, 234] absent at expected Y [40, 48]",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 576
+      },
+      {
+        "frame": 1570,
+        "scene": "room_0",
+        "sources": {
+          "sprite.player": {
+            "count": 8,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                168,
+                9,
+                1,
+                197
+              ],
+              [
+                168,
+                9,
+                65,
+                204
+              ],
+              [
+                152,
+                40,
+                0,
+                197
+              ],
+              [
+                160,
+                59,
+                0,
+                197
+              ],
+              [
+                168,
+                73,
+                0,
+                197
+              ],
+              [
+                152,
+                40,
+                64,
+                204
+              ],
+              [
+                160,
+                59,
+                64,
+                204
+              ],
+              [
+                168,
+                73,
+                64,
+                204
+              ]
+            ]
+          },
+          "sprite.t02.room0.h2p11": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [207, 208, 209, 210] absent at expected Y [126, 134]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0.h3p11": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x6C",
+            "records": [
+              [
+                38,
+                211,
+                1,
+                132
+              ],
+              [
+                46,
+                213,
+                1,
+                132
+              ],
+              [
+                38,
+                212,
+                1,
+                140
+              ],
+              [
+                46,
+                214,
+                1,
+                140
+              ]
+            ]
+          },
+          "sprite.world_object_key": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [231, 232, 233, 234] absent at expected Y [40, 48]",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 671
+      },
+      {
+        "frame": 1586,
+        "scene": "room_0e",
+        "sources": {
+          "sprite.player": {
+            "count": 10,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                165,
+                5,
+                129,
+                112
+              ],
+              [
+                165,
+                5,
+                193,
+                135
+              ],
+              [
+                176,
+                9,
+                1,
+                120
+              ],
+              [
+                176,
+                9,
+                65,
+                127
+              ],
+              [
+                158,
+                30,
+                0,
+                120
+              ],
+              [
+                166,
+                61,
+                0,
+                120
+              ],
+              [
+                174,
+                73,
+                0,
+                120
+              ],
+              [
+                158,
+                30,
+                64,
+                127
+              ],
+              [
+                166,
+                61,
+                64,
+                127
+              ],
+              [
+                174,
+                73,
+                64,
+                127
+              ]
+            ]
+          },
+          "sprite.t02.room0e.h2p8": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [207, 208, 209, 210] absent at expected Y [108, 116]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.h2p9": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [207, 208, 209, 210] absent at expected Y [72, 80]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.h3p8": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x74",
+            "records": [
+              [
+                142,
+                211,
+                1,
+                243
+              ],
+              [
+                150,
+                213,
+                1,
+                243
+              ],
+              [
+                142,
+                212,
+                1,
+                251
+              ],
+              [
+                150,
+                214,
+                1,
+                251
+              ]
+            ]
+          },
+          "sprite.t02.room0e.h3p9": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [211, 212, 213, 214] absent at expected Y [47, 55]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.oscillating": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [147, 148, 149, 150, 151, 152, 153, 154, 155] absent at expected Y any",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r07": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [231, 232, 233, 234] absent at expected Y [104, 112]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r11": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [235, 236, 237, 238] absent at expected Y [136, 144]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r26": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [239, 240, 241, 242] absent at expected Y [104, 112]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r52": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [243, 244, 245, 246] absent at expected Y [240, 248]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r60": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [247, 248, 249, 250] absent at expected Y [168, 176]",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 687
+      },
+      {
+        "frame": 1700,
+        "scene": "room_0e",
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                176,
+                24,
+                65,
+                128
+              ],
+              [
+                176,
+                25,
+                65,
+                120
+              ],
+              [
+                167,
+                26,
+                65,
+                124
+              ],
+              [
+                157,
+                40,
+                64,
+                128
+              ],
+              [
+                157,
+                41,
+                64,
+                120
+              ],
+              [
+                165,
+                75,
+                64,
+                128
+              ],
+              [
+                165,
+                76,
+                64,
+                120
+              ],
+              [
+                173,
+                73,
+                64,
+                128
+              ],
+              [
+                173,
+                73,
+                0,
+                120
+              ]
+            ]
+          },
+          "sprite.t02.room0e.h2p8": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [207, 208, 209, 210] absent at expected Y [108, 116]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.h2p9": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [207, 208, 209, 210] absent at expected Y [72, 80]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.h3p8": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [211, 212, 213, 214] absent at expected Y [142, 150]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.h3p9": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [211, 212, 213, 214] absent at expected Y [47, 55]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.oscillating": {
+            "count": 5,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                52,
+                151,
+                2,
+                5
+              ],
+              [
+                60,
+                153,
+                2,
+                5
+              ],
+              [
+                52,
+                152,
+                2,
+                13
+              ],
+              [
+                60,
+                154,
+                2,
+                13
+              ],
+              [
+                52,
+                155,
+                2,
+                9
+              ]
+            ]
+          },
+          "sprite.world_object_r07": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [231, 232, 233, 234] absent at expected Y [104, 112]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r11": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [235, 236, 237, 238] absent at expected Y [136, 144]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r26": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [239, 240, 241, 242] absent at expected Y [104, 112]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r52": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [243, 244, 245, 246] absent at expected Y [240, 248]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r60": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x8C",
+            "records": [
+              [
+                168,
+                247,
+                0,
+                105
+              ],
+              [
+                176,
+                249,
+                0,
+                105
+              ],
+              [
+                168,
+                248,
+                0,
+                113
+              ],
+              [
+                176,
+                250,
+                0,
+                113
+              ]
+            ]
+          }
+        },
+        "tick": 801
+      },
+      {
+        "frame": 1800,
+        "scene": "room_0e",
+        "sources": {
+          "sprite.player": {
+            "count": 9,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x48",
+            "records": [
+              [
+                144,
+                21,
+                65,
+                128
+              ],
+              [
+                144,
+                22,
+                65,
+                120
+              ],
+              [
+                135,
+                27,
+                65,
+                127
+              ],
+              [
+                126,
+                40,
+                64,
+                128
+              ],
+              [
+                126,
+                41,
+                64,
+                120
+              ],
+              [
+                134,
+                75,
+                64,
+                128
+              ],
+              [
+                134,
+                76,
+                64,
+                120
+              ],
+              [
+                142,
+                73,
+                64,
+                128
+              ],
+              [
+                142,
+                73,
+                0,
+                120
+              ]
+            ]
+          },
+          "sprite.t02.room0e.h2p8": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x84",
+            "records": [
+              [
+                108,
+                207,
+                1,
+                182
+              ],
+              [
+                116,
+                209,
+                1,
+                182
+              ],
+              [
+                108,
+                208,
+                1,
+                190
+              ],
+              [
+                116,
+                210,
+                1,
+                190
+              ]
+            ]
+          },
+          "sprite.t02.room0e.h2p9": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [207, 208, 209, 210] absent at expected Y [72, 80]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.h3p8": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [211, 212, 213, 214] absent at expected Y [142, 150]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.h3p9": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [211, 212, 213, 214] absent at expected Y [47, 55]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.t02.room0e.oscillating": {
+            "count": 5,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x70",
+            "records": [
+              [
+                52,
+                151,
+                2,
+                205
+              ],
+              [
+                60,
+                153,
+                2,
+                205
+              ],
+              [
+                52,
+                152,
+                2,
+                213
+              ],
+              [
+                60,
+                154,
+                2,
+                213
+              ],
+              [
+                52,
+                155,
+                2,
+                209
+              ]
+            ]
+          },
+          "sprite.world_object_r07": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [231, 232, 233, 234] absent at expected Y [104, 112]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r11": {
+            "count": 4,
+            "expected": "present",
+            "matched": true,
+            "oam_offset": "0x94",
+            "records": [
+              [
+                136,
+                235,
+                0,
+                105
+              ],
+              [
+                144,
+                237,
+                0,
+                105
+              ],
+              [
+                136,
+                236,
+                0,
+                113
+              ],
+              [
+                144,
+                238,
+                0,
+                113
+              ]
+            ]
+          },
+          "sprite.world_object_r26": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [239, 240, 241, 242] absent at expected Y [104, 112]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r52": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [243, 244, 245, 246] absent at expected Y [240, 248]",
+            "oam_offset": null,
+            "records": []
+          },
+          "sprite.world_object_r60": {
+            "count": 0,
+            "expected": "absent_or_offscreen",
+            "matched": true,
+            "note": "tiles [247, 248, 249, 250] absent at expected Y [168, 176]",
+            "oam_offset": null,
+            "records": []
+          }
+        },
+        "tick": 901
+      }
+    ],
+    "scope_note": "Room 0x0D (room_13) OAM/render checkpoints are excluded because Room 0x0D CHR-RAM/background rendering is not reconstructed (U27)."
+  },
+  "reference_repeatability": {
+    "all_identical": true,
+    "apu_writes.ndjson_identical": true,
+    "apu_writes.ndjson_repeat_sha256": "6ee30ce121475923c8fe147430ea43eb7b12f897c77635ee763ee5cdd510b0d1",
+    "apu_writes.ndjson_sha256": "6ee30ce121475923c8fe147430ea43eb7b12f897c77635ee763ee5cdd510b0d1",
+    "audio_state.ndjson_identical": true,
+    "audio_state.ndjson_repeat_sha256": "f0642305cca242487315a8cedd392a1fb1b80e70ddb4bcd78088c85fb2ff3e7b",
+    "audio_state.ndjson_sha256": "f0642305cca242487315a8cedd392a1fb1b80e70ddb4bcd78088c85fb2ff3e7b",
+    "events.ndjson_identical": true,
+    "events.ndjson_repeat_sha256": "a5b70204bb7f07b0c34c92f57fb3bbf835a6747630c9ffa89643d9184d88229d",
+    "events.ndjson_sha256": "a5b70204bb7f07b0c34c92f57fb3bbf835a6747630c9ffa89643d9184d88229d",
+    "reference_dir": "output/semantic-model-v2/phase-11/verification/reference",
+    "states.ndjson_identical": true,
+    "states.ndjson_repeat_sha256": "fc58310a7f7ef8f81ed889f86a6814145be50c69304caf53d33e6313dbd06113",
+    "states.ndjson_sha256": "fc58310a7f7ef8f81ed889f86a6814145be50c69304caf53d33e6313dbd06113"
+  },
+  "room_scripts": {
+    "all_observed_script_hooks_match_runtime_execution_window": true,
+    "hook_observation": {
+      "87E4": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": true,
+        "reference_call_count": 9182,
+        "reference_frame_count": 2632
+      },
+      "8966": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": true,
+        "reference_call_count": 2632,
+        "reference_frame_count": 2632
+      },
+      "919E": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": null,
+        "reference_call_count": 9795,
+        "reference_frame_count": 1959
+      },
+      "9365": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": null,
+        "reference_call_count": 4591,
+        "reference_frame_count": 2632
+      },
+      "9390": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": null,
+        "reference_call_count": 2799,
+        "reference_frame_count": 2417
+      },
+      "93A2": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": null,
+        "reference_call_count": 2701,
+        "reference_frame_count": 2701
+      },
+      "93CA": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": null,
+        "reference_call_count": 4591,
+        "reference_frame_count": 2632
+      },
+      "969A": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": null,
+        "reference_call_count": 9969,
+        "reference_frame_count": 2633
+      },
+      "9734": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": null,
+        "reference_call_count": 2851,
+        "reference_frame_count": 1789
+      },
+      "AE0B": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": null,
+        "reference_call_count": 1629,
+        "reference_frame_count": 1629
+      },
+      "B88B": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": true,
+        "reference_call_count": 2632,
+        "reference_frame_count": 2632
+      },
+      "F4B8": {
+        "expected_script_frames": 2632,
+        "frames_equal_expected_script_frames": null,
+        "reference_call_count": 1959,
+        "reference_frame_count": 1959
+      }
+    },
+    "reference_hook_counts": {
+      "87E4": 9182,
+      "8966": 2632,
+      "919E": 9795,
+      "9365": 4591,
+      "9390": 2799,
+      "93A2": 2701,
+      "93CA": 4591,
+      "969A": 9969,
+      "9734": 2851,
+      "AE0B": 1629,
+      "B88B": 2632,
+      "F4B8": 1959
+    },
+    "unobserved_9390_trigger": {
+      "ambient_cooldown_max": 0,
+      "classification": "UNOBSERVED_DYNAMIC_TRIGGER; conditions evaluated each Room 0x0E frame, cooldown/SFX 6 path not triggered",
+      "reference_sfx6_calls": 0,
+      "runtime_sfx6_events": 0
+    },
+    "unobserved_ae0b_prize_branch": {
+      "classification": "hazard branch avoided by natural input; prize branch not reached",
+      "reference_ae0b_ticks": 1629,
+      "runtime_ae0b_timer_max": 0,
+      "runtime_player_mode1_ticks": 0
+    }
+  },
+  "scenario_id": "room0e_room0d_right_side_scripts_audio",
+  "schema": "rom-inspector-phase11-comparison/1",
+  "state_comparison": {
+    "captured_fields_not_mapped_to_runtime_variable": [
+      "0099",
+      "00B1",
+      "00BA",
+      "03E2",
+      "03E3",
+      "03E4",
+      "03E5",
+      "0590",
+      "05AF",
+      "05B0",
+      "05B1",
+      "05B2",
+      "05B3",
+      "073E",
+      "076F",
+      "0770",
+      "0771",
+      "0772",
+      "0773",
+      "0775",
+      "0776",
+      "0777"
+    ],
+    "captured_reference_fields": 152,
+    "checks": 348558,
+    "classified_count": 16,
+    "classified_timing_differences": [
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 1572,
+        "ram": "004E",
+        "reference": 20,
+        "runtime": 15,
+        "tick": 673
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 1573,
+        "ram": "004E",
+        "reference": 22,
+        "runtime": 15,
+        "tick": 674
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 1574,
+        "ram": "004E",
+        "reference": 25,
+        "runtime": 15,
+        "tick": 675
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 1980,
+        "ram": "004E",
+        "reference": 8,
+        "runtime": 18,
+        "tick": 1081
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 1981,
+        "ram": "004E",
+        "reference": 10,
+        "runtime": 18,
+        "tick": 1082
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 1982,
+        "ram": "004E",
+        "reference": 13,
+        "runtime": 18,
+        "tick": 1083
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "At exit-list commit the original $F883 room-table scan ($86CE) runs across the frame boundary, so endFrame samples catch $03D1 mid-increment (6 at commit frames 2094/2279/2522; frame 1979 sampled before the first increment); at the next load frame $03D1 reaches the exact target script start index (44/54) and matches. IR commits the final start index at load step 1.",
+        "field": "room.script_start_index",
+        "frame": 2094,
+        "ram": "03D1",
+        "reference": 6,
+        "runtime": 44,
+        "tick": 1195
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 2095,
+        "ram": "004E",
+        "reference": 18,
+        "runtime": 20,
+        "tick": 1196
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 2097,
+        "ram": "004E",
+        "reference": 23,
+        "runtime": 20,
+        "tick": 1198
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "At exit-list commit the original $F883 room-table scan ($86CE) runs across the frame boundary, so endFrame samples catch $03D1 mid-increment (6 at commit frames 2094/2279/2522; frame 1979 sampled before the first increment); at the next load frame $03D1 reaches the exact target script start index (44/54) and matches. IR commits the final start index at load step 1.",
+        "field": "room.script_start_index",
+        "frame": 2279,
+        "ram": "03D1",
+        "reference": 6,
+        "runtime": 54,
+        "tick": 1380
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 2280,
+        "ram": "004E",
+        "reference": 25,
+        "runtime": 35,
+        "tick": 1381
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 2281,
+        "ram": "004E",
+        "reference": 28,
+        "runtime": 35,
+        "tick": 1382
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 2282,
+        "ram": "004E",
+        "reference": 30,
+        "runtime": 35,
+        "tick": 1383
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "At exit-list commit the original $F883 room-table scan ($86CE) runs across the frame boundary, so endFrame samples catch $03D1 mid-increment (6 at commit frames 2094/2279/2522; frame 1979 sampled before the first increment); at the next load frame $03D1 reaches the exact target script start index (44/54) and matches. IR commits the final start index at load step 1.",
+        "field": "room.script_start_index",
+        "frame": 2522,
+        "ram": "03D1",
+        "reference": 6,
+        "runtime": 44,
+        "tick": 1623
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 2523,
+        "ram": "004E",
+        "reference": 43,
+        "runtime": 45,
+        "tick": 1624
+      },
+      {
+        "classification": "TIMING_DIFFERENCE",
+        "explanation": "Original $C500 streams map columns across blocking load frames (map_col 20/22/25, 8/10/13, 18/23, 25/28/30, 43/48); IR holds the pre-stream column and matches the finalized column after load. Observed only during scene.loading=1 ticks.",
+        "field": "scroll.map_col",
+        "frame": 2525,
+        "ram": "004E",
+        "reference": 48,
+        "runtime": 45,
+        "tick": 1626
+      }
+    ],
+    "mandatory_mismatch_count": 0,
+    "mandatory_unclassified_mismatches": [],
+    "mapped_direct_variables": 126,
+    "mapped_u16_variables": 2,
+    "match_excluding_classified_timing": true,
+    "mismatch_counts_by_field": {
+      "room.script_start_index": 3,
+      "scroll.map_col": 13
+    },
+    "mismatch_events_total": 16,
+    "score_match": true,
+    "t13_persistent_bytes": {
+      "checks": 21616,
+      "match": true,
+      "mismatches": [],
+      "records": [
+        7,
+        9,
+        11,
+        26,
+        52,
+        60,
+        18,
+        51
+      ]
+    }
+  },
+  "ticks": 2701,
+  "verdict": {
+    "all_mandatory_checks_pass": true,
+    "audio_match": true,
+    "determinism_match": true,
+    "event_contract_match": true,
+    "graphics_mandatory_match": true,
+    "mandatory_state_match": true,
+    "oam_match": true,
+    "reference_repeat_identical": true,
+    "room_script_checks_match": true
+  }
+}

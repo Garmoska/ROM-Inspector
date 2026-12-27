@@ -1,0 +1,17 @@
+{
+  "confidence": "STATIC request; driver runtime-observed in Phase 4, waveform not part of slice",
+  "evidence_refs": [
+    "phase7:room0 song request=0x0B",
+    "phase4:music driver"
+  ],
+  "music_id": "music.song_11",
+  "original_song_id": 11,
+  "reproduction": {
+    "event": "music.start id=11 at scene initialization",
+    "kind": "event_only_not_reconstructed"
+  },
+  "source": {
+    "request_api_cpu": "$EFF0",
+    "room0_song_table_cpu": "$899A[0]=$0B (bank 0)"
+  }
+}

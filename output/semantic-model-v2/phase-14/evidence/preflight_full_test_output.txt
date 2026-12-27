@@ -1,0 +1,587 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\borim\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+rootdir: c:\Leonov\rom-inspector
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.14.2, mock-3.15.1
+collecting ... collected 449 items
+
+tests/game_ir/test_differential.py::test_reference_manifest_and_artifacts PASSED [  0%]
+tests/game_ir/test_differential.py::test_existing_differential_results_pass PASSED [  0%]
+tests/game_ir/test_differential.py::test_verifier_reproduces_comparison_in_isolated_dir PASSED [  0%]
+tests/game_ir/test_differential.py::test_verifier_detects_tampered_runtime_behavior PASSED [  0%]
+tests/game_ir/test_extraction.py::test_shipped_assets_match_manifest_hashes PASSED [  1%]
+tests/game_ir/test_extraction.py::test_extracted_rom_constants_and_provenance PASSED [  1%]
+tests/game_ir/test_extraction.py::test_extraction_reproducible_in_isolated_dir PASSED [  1%]
+tests/game_ir/test_game_ir_schema.py::test_schema_and_references_validate_shipped_ir PASSED [  1%]
+tests/game_ir/test_game_ir_schema.py::test_schema_rejects_malformed_documents PASSED [  2%]
+tests/game_ir/test_game_ir_schema.py::test_loader_rejects_unsupported_version PASSED [  2%]
+tests/game_ir/test_game_ir_schema.py::test_semantic_reference_rejection PASSED [  2%]
+tests/game_ir/test_game_ir_schema.py::test_missing_asset_and_corrupt_hash_rejected PASSED [  2%]
+tests/game_ir/test_game_ir_schema.py::test_build_is_deterministic_and_matches_shipped PASSED [  2%]
+tests/game_ir/test_phase10_differential.py::test_reference_capture_repeatable PASSED [  3%]
+tests/game_ir/test_phase10_differential.py::test_comparison_results_pass PASSED [  3%]
+tests/game_ir/test_phase10_differential.py::test_replay_matches_recorded_comparison_final_hash PASSED [  3%]
+tests/game_ir/test_phase10_differential.py::test_semantic_oam_blocks_match_reference_at_checkpoints PASSED [  3%]
+tests/game_ir/test_phase10_differential.py::test_wrap_d7dd_and_variant_rules_present_in_results PASSED [  4%]
+tests/game_ir/test_phase10_extraction.py::test_manifest_complete_and_files_match PASSED [  4%]
+tests/game_ir/test_phase10_extraction.py::test_new_phase10_resources_present_and_decoded PASSED [  4%]
+tests/game_ir/test_phase10_extraction.py::test_reextraction_into_clean_directory_is_byte_identical PASSED [  4%]
+tests/game_ir/test_phase10_preservation.py::test_rom_unchanged PASSED    [  4%]
+tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline PASSED [  5%]
+tests/game_ir/test_phase10_preservation.py::test_phase8_and_phase9_artifacts_unchanged PASSED [  5%]
+tests/game_ir/test_phase10_preservation.py::test_runtime_has_no_rom_or_emulator_dependency PASSED [  5%]
+tests/game_ir/test_phase10_preservation.py::test_phase10_outputs_exist_and_isolated_additively PASSED [  5%]
+tests/game_ir/test_phase10_runtime.py::test_rng_step_matches_original_vectors PASSED [  6%]
+tests/game_ir/test_phase10_runtime.py::test_t02_overlap_toggle_handlers PASSED [  6%]
+tests/game_ir/test_phase10_runtime.py::test_t02_oscillating_meter_object_semantics PASSED [  6%]
+tests/game_ir/test_phase10_runtime.py::test_t13_world_objects_room0e_and_room0 PASSED [  6%]
+tests/game_ir/test_phase10_runtime.py::test_room_visit_reward PASSED     [  6%]
+tests/game_ir/test_phase10_runtime.py::test_deferred_song_request_and_loading_ticks PASSED [  7%]
+tests/game_ir/test_phase10_runtime.py::test_b8c5_ambient_state_machine PASSED [  7%]
+tests/game_ir/test_phase10_runtime.py::test_scene_transition_flag_255 PASSED [  7%]
+tests/game_ir/test_phase10_runtime.py::test_scene_load_save_reset_queue_b_persistence PASSED [  7%]
+tests/game_ir/test_phase10_runtime.py::test_draw_time_player_capture_and_override PASSED [  8%]
+tests/game_ir/test_phase10_runtime.py::test_all_three_scenarios_execute_with_updated_runtime PASSED [  8%]
+tests/game_ir/test_phase10_runtime.py::test_runtime_is_deterministic PASSED [  8%]
+tests/game_ir/test_phase10_schema.py::test_v10_ir_and_schema_valid PASSED [  8%]
+tests/game_ir/test_phase10_schema.py::test_schema_copies_identical PASSED [  8%]
+tests/game_ir/test_phase10_schema.py::test_historical_documents_still_valid PASSED [  9%]
+tests/game_ir/test_phase10_schema.py::test_version_gate_accepts_08_09_10_rejects_others PASSED [  9%]
+tests/game_ir/test_phase10_schema.py::test_schema_rejects_unknown_ops_and_malformed_handlers PASSED [  9%]
+tests/game_ir/test_phase10_schema.py::test_schema_and_semantics_reject_invalid_references PASSED [  9%]
+tests/game_ir/test_phase10_schema.py::test_loader_accepts_phase10_scenario_schema PASSED [ 10%]
+tests/game_ir/test_phase11_audio.py::test_audio_event_contract_and_targets PASSED [ 10%]
+tests/game_ir/test_phase11_audio.py::test_apu_register_write_stream_matches_reference_exactly PASSED [ 10%]
+tests/game_ir/test_phase11_audio.py::test_audio_driver_state_matches_reference_all_frames PASSED [ 10%]
+tests/game_ir/test_phase11_audio.py::test_audio_driver_core_is_independent_declarative_model PASSED [ 10%]
+tests/game_ir/test_phase11_audio.py::test_deferred_song_request_and_sfx_override_restore PASSED [ 11%]
+tests/game_ir/test_phase11_differential.py::test_comparison_results_verdict_and_no_unclassified_state_diffs PASSED [ 11%]
+tests/game_ir/test_phase11_differential.py::test_event_contracts_and_exit_timing_match PASSED [ 11%]
+tests/game_ir/test_phase11_differential.py::test_room_script_oam_graphics_and_determinism PASSED [ 11%]
+tests/game_ir/test_phase11_differential.py::test_world_graph_and_evidence_register_integrity PASSED [ 12%]
+tests/game_ir/test_phase11_extraction.py::test_manifest_counts_provenance_and_hashes PASSED [ 12%]
+tests/game_ir/test_phase11_extraction.py::test_clean_reextraction_identical PASSED [ 12%]
+tests/game_ir/test_phase11_extraction.py::test_phase11_extractor_is_rom_only_and_manifest_declares_it PASSED [ 12%]
+tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged PASSED [ 12%]
+tests/game_ir/test_phase11_preservation.py::test_protected_phase5_10_artifacts_unchanged PASSED [ 13%]
+tests/game_ir/test_phase11_preservation.py::test_historical_ir_hashes_unchanged PASSED [ 13%]
+tests/game_ir/test_phase11_preservation.py::test_preservation_report_matches_baseline PASSED [ 13%]
+tests/game_ir/test_phase11_runtime.py::test_integrated_scenario_final_state PASSED [ 13%]
+tests/game_ir/test_phase11_runtime.py::test_exit_list_transitions_and_load_timing PASSED [ 14%]
+tests/game_ir/test_phase11_runtime.py::test_resume_input_hold_and_nmi_skip_rule PASSED [ 14%]
+tests/game_ir/test_phase11_runtime.py::test_t13_t02_hidden_secret_and_score_events PASSED [ 14%]
+tests/game_ir/test_phase11_runtime.py::test_handler6_meter_and_sfx19_chains PASSED [ 14%]
+tests/game_ir/test_phase11_runtime.py::test_room_script_stream_state_effects PASSED [ 14%]
+tests/game_ir/test_phase11_schema.py::test_v11_ir_strict_schema_and_semantics_valid PASSED [ 15%]
+tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present FAILED [ 15%]
+tests/game_ir/test_phase11_schema.py::test_v11_document_has_no_host_language_callbacks PASSED [ 15%]
+tests/game_ir/test_phase11_schema.py::test_v11_version_gate_requires_v11_constructs PASSED [ 15%]
+tests/game_ir/test_phase11_schema.py::test_v11_schema_rejects_unknown_new_fields_and_bad_handlers PASSED [ 16%]
+tests/game_ir/test_phase11_schema.py::test_v08_v09_v10_historical_documents_remain_valid PASSED [ 16%]
+tests/game_ir/test_phase12_differential.py::test_comparison_results_verdict_and_classified_differences PASSED [ 16%]
+tests/game_ir/test_phase12_differential.py::test_event_audio_oam_graphics_contracts PASSED [ 16%]
+tests/game_ir/test_phase12_differential.py::test_world_graph_and_evidence_register_integrity PASSED [ 16%]
+tests/game_ir/test_phase12_extraction.py::test_manifest_counts_provenance_and_hashes PASSED [ 17%]
+tests/game_ir/test_phase12_extraction.py::test_clean_reextraction_identical PASSED [ 17%]
+tests/game_ir/test_phase12_extraction.py::test_phase12_extractor_is_rom_only_and_no_capture_inputs PASSED [ 17%]
+tests/game_ir/test_phase12_extraction.py::test_ir_assets_present_and_validated_by_loader PASSED [ 17%]
+tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged PASSED [ 18%]
+tests/game_ir/test_phase12_preservation.py::test_protected_phase5_11_artifacts_unchanged PASSED [ 18%]
+tests/game_ir/test_phase12_preservation.py::test_historical_ir_and_reports_hashes_unchanged PASSED [ 18%]
+tests/game_ir/test_phase12_preservation.py::test_preservation_report_and_shared_modifications_recorded PASSED [ 18%]
+tests/game_ir/test_phase12_runtime.py::test_scenario_b_room15_left_route_events_and_state PASSED [ 18%]
+tests/game_ir/test_phase12_runtime.py::test_scenario_b_popup_and_secret_state PASSED [ 19%]
+tests/game_ir/test_phase12_runtime.py::test_scenario_a_room15_entries_exits_and_landing_stun PASSED [ 19%]
+tests/game_ir/test_phase12_runtime.py::test_scenario_audio_state_contracts PASSED [ 19%]
+tests/game_ir/test_phase12_runtime.py::test_final_state_and_determinism_hashes_match_verification PASSED [ 19%]
+tests/game_ir/test_phase12_schema.py::test_v12_ir_strict_schema_and_semantics_valid PASSED [ 20%]
+tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present FAILED [ 20%]
+tests/game_ir/test_phase12_schema.py::test_v12_document_has_no_host_language_callbacks PASSED [ 20%]
+tests/game_ir/test_phase12_schema.py::test_v12_backward_compatibility_and_version_gate PASSED [ 20%]
+tests/game_ir/test_phase12_schema.py::test_v12_schema_rejects_unknown_fields_and_bad_constructs PASSED [ 20%]
+tests/game_ir/test_phase12_schema.py::test_v12_required_provenance_for_manifest_resources PASSED [ 21%]
+tests/game_ir/test_phase13a_knowledge.py::test_datasets_validate_against_strict_schemas[source_registry.schema.json-GAMEPLAY_KNOWLEDGE_SOURCE_REGISTRY.json] PASSED [ 21%]
+tests/game_ir/test_phase13a_knowledge.py::test_datasets_validate_against_strict_schemas[knowledge_catalog.schema.json-GAMEPLAY_KNOWLEDGE_CATALOG.json] PASSED [ 21%]
+tests/game_ir/test_phase13a_knowledge.py::test_datasets_validate_against_strict_schemas[region_room_crosswalk.schema.json-GAMEPLAY_REGION_ROOM_CROSSWALK.json] PASSED [ 21%]
+tests/game_ir/test_phase13a_knowledge.py::test_datasets_validate_against_strict_schemas[quest_dependency_graph.schema.json-GAMEPLAY_QUEST_DEPENDENCY_GRAPH.json] PASSED [ 22%]
+tests/game_ir/test_phase13a_knowledge.py::test_schemas_are_strict_recursively PASSED [ 22%]
+tests/game_ir/test_phase13a_knowledge.py::test_validator_tool_passes PASSED [ 22%]
+tests/game_ir/test_phase13a_knowledge.py::test_source_registry_has_primary_sources_and_retrieval_status PASSED [ 22%]
+tests/game_ir/test_phase13a_knowledge.py::test_yolkfolk_map_retrieval_evidence_records_placeholders PASSED [ 22%]
+tests/game_ir/test_phase13a_knowledge.py::test_catalog_item_catalogue_complete_and_preserves_unknowns PASSED [ 23%]
+tests/game_ir/test_phase13a_knowledge.py::test_catalog_rom_item_identity_breakthrough PASSED [ 23%]
+tests/game_ir/test_phase13a_knowledge.py::test_no_guide_claim_promoted_without_independent_evidence PASSED [ 23%]
+tests/game_ir/test_phase13a_knowledge.py::test_catalog_characters_regions_minigames PASSED [ 23%]
+tests/game_ir/test_phase13a_knowledge.py::test_keldor_topology_graph_present_and_reconciled PASSED [ 24%]
+tests/game_ir/test_phase13a_knowledge.py::test_edition_verification_evidence_is_static_and_aladdin PASSED [ 24%]
+tests/game_ir/test_phase13a_knowledge.py::test_rom_extraction_evidence_matches_target_rom PASSED [ 24%]
+tests/game_ir/test_phase13a_knowledge.py::test_crosswalk_covers_all_50_rooms_and_14_regions PASSED [ 24%]
+tests/game_ir/test_phase13a_knowledge.py::test_world_graph_reconciliation PASSED [ 24%]
+tests/game_ir/test_phase13a_knowledge.py::test_quest_graph_12_chains_and_fields PASSED [ 25%]
+tests/game_ir/test_phase13a_knowledge.py::test_deterministic_rebuild PASSED [ 25%]
+tests/game_ir/test_phase13a_preservation.py::test_rom_hash_unchanged PASSED [ 25%]
+tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present FAILED [ 25%]
+tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged FAILED [ 26%]
+tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified FAILED [ 26%]
+tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only FAILED [ 26%]
+tests/game_ir/test_phase13a_preservation.py::test_required_deliverables_exist PASSED [ 26%]
+tests/game_ir/test_phase9_differential.py::test_reference_manifest_and_artifacts PASSED [ 26%]
+tests/game_ir/test_phase9_differential.py::test_reference_capture_repeatability PASSED [ 27%]
+tests/game_ir/test_phase9_differential.py::test_existing_differential_results_pass PASSED [ 27%]
+tests/game_ir/test_phase9_differential.py::test_verifier_reproduces_comparison_in_isolated_dir PASSED [ 27%]
+tests/game_ir/test_phase9_differential.py::test_verifier_detects_tampered_runtime_behavior PASSED [ 27%]
+tests/game_ir/test_phase9_extraction.py::test_phase9_manifest_hashes_and_provenance PASSED [ 28%]
+tests/game_ir/test_phase9_extraction.py::test_phase9_room0e_assets_match_verified_sources PASSED [ 28%]
+tests/game_ir/test_phase9_extraction.py::test_phase9_extraction_is_deterministic_in_isolated_dir PASSED [ 28%]
+tests/game_ir/test_phase9_extraction.py::test_resources_loaded_by_runtime_match_manifest PASSED [ 28%]
+tests/game_ir/test_phase9_preservation.py::test_rom_unchanged PASSED     [ 28%]
+tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline PASSED [ 29%]
+tests/game_ir/test_phase9_preservation.py::test_phase8_ir_and_report_unchanged PASSED [ 29%]
+tests/game_ir/test_phase9_preservation.py::test_schema_copies_identical_and_phase8_schema_evolution PASSED [ 29%]
+tests/game_ir/test_phase9_preservation.py::test_runtime_has_no_rom_or_emulator_dependency PASSED [ 29%]
+tests/game_ir/test_phase9_preservation.py::test_phase9_outputs_isolated_additively PASSED [ 30%]
+tests/game_ir/test_phase9_runtime.py::test_initial_state_matches_phase8_baseline_plus_new_fields PASSED [ 30%]
+tests/game_ir/test_phase9_runtime.py::test_key_acquisition_timeline PASSED [ 30%]
+tests/game_ir/test_phase9_runtime.py::test_key_use_arms_door_and_scores PASSED [ 30%]
+tests/game_ir/test_phase9_runtime.py::test_scene_transition_and_multi_tick_load PASSED [ 30%]
+tests/game_ir/test_phase9_runtime.py::test_renderer_scenes_oam_and_hud PASSED [ 31%]
+tests/game_ir/test_phase9_runtime.py::test_runtime_determinism_and_headless_cli PASSED [ 31%]
+tests/game_ir/test_phase9_runtime.py::test_phase8_regression_through_updated_runtime PASSED [ 31%]
+tests/game_ir/test_phase9_runtime.py::test_transition_check_condition_edges PASSED [ 31%]
+tests/game_ir/test_phase9_runtime.py::test_inventory_queue_guard_synthetic PASSED [ 32%]
+tests/game_ir/test_phase9_runtime.py::test_wrong_transition_position_prevents_transition PASSED [ 32%]
+tests/game_ir/test_phase9_runtime.py::test_item_use_rule_requires_matching_inventory_record PASSED [ 32%]
+tests/game_ir/test_phase9_runtime.py::test_no_key_pickup_means_no_door_use_or_transition PASSED [ 32%]
+tests/game_ir/test_phase9_schema.py::test_v09_ir_and_schema_copies_valid PASSED [ 32%]
+tests/game_ir/test_phase9_schema.py::test_v08_ir_still_valid_and_executable PASSED [ 33%]
+tests/game_ir/test_phase9_schema.py::test_version_gate_accepts_08_09_rejects_others PASSED [ 33%]
+tests/game_ir/test_phase9_schema.py::test_invalid_constructs_rejected PASSED [ 33%]
+tests/game_ir/test_phase9_schema.py::test_normative_ir_language_independent PASSED [ 33%]
+tests/game_ir/test_preservation.py::test_rom_unchanged PASSED            [ 34%]
+tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged PASSED [ 34%]
+tests/game_ir/test_preservation.py::test_runtime_has_no_rom_or_emulator_dependency PASSED [ 34%]
+tests/game_ir/test_runtime.py::test_initial_state_and_entity_setup PASSED [ 34%]
+tests/game_ir/test_runtime.py::test_input_sampling_and_decoding PASSED   [ 34%]
+tests/game_ir/test_runtime.py::test_movement_jump_collision_interaction_timeline PASSED [ 35%]
+tests/game_ir/test_runtime.py::test_collision_wall_and_table_constraints PASSED [ 35%]
+tests/game_ir/test_runtime.py::test_animation_stepping_and_semantic_oam PASSED [ 35%]
+tests/game_ir/test_runtime.py::test_renderer_hud_score_and_pixels PASSED [ 35%]
+tests/game_ir/test_runtime.py::test_deterministic_execution_and_headless_cli PASSED [ 36%]
+tests/game_ir/test_runtime.py::test_runtime_errors_on_invalid_variable PASSED [ 36%]
+tests/test_address_model.py::test_mapper71_translation_examples PASSED   [ 36%]
+tests/test_address_model.py::test_vector_slots_and_targets PASSED        [ 36%]
+tests/test_address_model.py::test_round_trips_all_banks PASSED           [ 36%]
+tests/test_address_model.py::test_invalid_inputs_raise PASSED            [ 37%]
+tests/test_address_model.py::test_ghidra_address_conversion PASSED       [ 37%]
+tests/test_address_model.py::test_build_bank_map_document PASSED         [ 37%]
+tests/test_bank_aware_cli.py::test_cli_bank_aware_static_outputs_and_report PASSED [ 37%]
+tests/test_bank_aware_cli.py::test_cli_bank_aware_unsupported_mapper_skips_gracefully PASSED [ 38%]
+tests/test_bank_aware_cli.py::test_cli_bank_aware_report_no_side_artifacts PASSED [ 38%]
+tests/test_bank_resolver.py::test_direct_bank_switching_indexed_and_cic_regions PASSED [ 38%]
+tests/test_bank_resolver.py::test_ambiguous_branch_merge_preserved PASSED [ 38%]
+tests/test_bank_resolver.py::test_unresolved_indirect_jump_and_unknown_bank_write PASSED [ 38%]
+tests/test_bank_resolver.py::test_reset_state_assumption_is_inferred PASSED [ 39%]
+tests/test_bank_resolver.py::test_table_loaded_bank_value_is_inferred PASSED [ 39%]
+tests/test_bank_resolver.py::test_outer_window_write_does_not_change_bank PASSED [ 39%]
+tests/test_bank_resolver.py::test_resolution_json_schema_fields PASSED   [ 39%]
+tests/test_bank_trace.py::test_process_bank_trace_cases_and_opcodes PASSED [ 40%]
+tests/test_bank_trace.py::test_static_dynamic_join_and_mismatch PASSED   [ 40%]
+tests/test_bank_trace.py::test_malformed_trace_line_is_reported PASSED   [ 40%]
+tests/test_bank_trace.py::test_timeline_and_bank_aware_lua_rendering PASSED [ 40%]
+tests/test_binary_analyzer.py::test_entropy_bounds PASSED                [ 40%]
+tests/test_binary_analyzer.py::test_extract_vectors PASSED               [ 41%]
+tests/test_binary_analyzer.py::test_extract_vectors_too_small PASSED     [ 41%]
+tests/test_binary_analyzer.py::test_binary_sections_and_checksums PASSED [ 41%]
+tests/test_binary_analyzer.py::test_mapper71_bank_plan PASSED            [ 41%]
+tests/test_binary_analyzer.py::test_vectors_and_peek_in_synthetic_rom PASSED [ 42%]
+tests/test_binary_analyzer.py::test_flat_image_layout PASSED             [ 42%]
+tests/test_binary_analyzer.py::test_flat_image_invalid_bank PASSED       [ 42%]
+tests/test_binary_analyzer.py::test_trailing_data_anomaly PASSED         [ 42%]
+tests/test_binary_analyzer.py::test_vector_outside_range_flagged PASSED  [ 42%]
+tests/test_binary_analyzer.py::test_nrom_flat_banks PASSED               [ 43%]
+tests/test_binary_analyzer.py::test_nes2_dizzy_like_header_analysis PASSED [ 43%]
+tests/test_cdl.py::test_parse_cdl_validates_size_and_splits_prg_chr PASSED [ 43%]
+tests/test_cdl.py::test_parse_cdl_rejects_wrong_lengths_and_bad_arguments PASSED [ 43%]
+tests/test_cdl.py::test_load_cdl_missing_file PASSED                     [ 44%]
+tests/test_cdl.py::test_flag_helpers_classification_and_counts PASSED    [ 44%]
+tests/test_cdl.py::test_chr_flag_counts PASSED                           [ 44%]
+tests/test_cdl.py::test_merge_is_bitwise_or_and_keeps_sources PASSED     [ 44%]
+tests/test_cdl.py::test_mapper71_physical_bank_mapping_and_per_bank_summary PASSED [ 44%]
+tests/test_cdl.py::test_summarize_rejects_prg_size_mismatch PASSED       [ 45%]
+tests/test_cdl.py::test_join_with_trace_detects_mismatch_and_maps_canonical_record PASSED [ 45%]
+tests/test_cdl.py::test_join_with_empty_trace_and_analyze_cdl PASSED     [ 45%]
+tests/test_cdl.py::test_iter_trace_events_reads_ndjson_and_rejects_bad_json PASSED [ 45%]
+tests/test_cdl.py::test_cli_cdl_optional_and_requires_bank_aware PASSED  [ 46%]
+tests/test_cdl.py::test_cli_cdl_without_bank_aware_skips PASSED          [ 46%]
+tests/test_chr_operation_discovery.py::test_room0_generic_all_ops PASSED [ 46%]
+tests/test_chr_operation_discovery.py::test_room0_regression_equivalence_with_phase6 PASSED [ 46%]
+tests/test_chr_operation_discovery.py::test_all_normal_rooms_discover PASSED [ 46%]
+tests/test_chr_operation_discovery.py::test_room_0x0E_operations_and_overlap PASSED [ 47%]
+tests/test_chr_operation_discovery.py::test_room_0x10_empty_inline_and_no_objects PASSED [ 47%]
+tests/test_chr_operation_discovery.py::test_room_specific_0x0F_and_shared_blocks PASSED [ 47%]
+tests/test_chr_operation_discovery.py::test_relocated_header_pointer_proves_rom_driven_discovery PASSED [ 47%]
+tests/test_chr_operation_discovery.py::test_relocated_t01_header_pointer PASSED [ 48%]
+tests/test_chr_operation_discovery.py::test_path_differences_new_game_vs_room_change_room0 PASSED [ 48%]
+tests/test_chr_operation_discovery.py::test_intro_prelude_only_room0 PASSED [ 48%]
+tests/test_chr_operation_discovery.py::test_special_and_out_of_range_rooms_rejected PASSED [ 48%]
+tests/test_chr_operation_discovery.py::test_discovery_determinism_and_unique_ids PASSED [ 48%]
+tests/test_chr_operation_discovery.py::test_clear_operation_and_registry PASSED [ 49%]
+tests/test_chr_operation_discovery.py::test_nametable_stream_decode PASSED [ 49%]
+tests/test_chr_operation_discovery.py::test_source_offsets_match_prg PASSED [ 49%]
+tests/test_chr_ram_scenarios.py::test_scenario_round_trip_and_validation PASSED [ 49%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>0] PASSED [ 50%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>1] PASSED [ 50%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>2] PASSED [ 50%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>3] PASSED [ 50%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>4] PASSED [ 51%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>5] PASSED [ 51%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>6] PASSED [ 51%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>7] PASSED [ 51%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>8] PASSED [ 51%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>9] PASSED [ 52%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>10] PASSED [ 52%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>11] PASSED [ 52%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>12] PASSED [ 52%]
+tests/test_chr_ram_scenarios.py::test_scenario_mutations_rejected[<lambda>13] PASSED [ 53%]
+tests/test_chr_ram_scenarios.py::test_invalid_room_and_operation_index_against_prg PASSED [ 53%]
+tests/test_chr_ram_scenarios.py::test_operation_frames_length_validation PASSED [ 53%]
+tests/test_chr_ram_scenarios.py::test_multi_visit_reentry_unique_ids_and_overlap PASSED [ 53%]
+tests/test_chr_ram_scenarios.py::test_carryover_equals_full_chain PASSED [ 53%]
+tests/test_chr_ram_scenarios.py::test_external_anchor_and_initial_state_policy PASSED [ 54%]
+tests/test_chr_ram_scenarios.py::test_fresh_unknown_room0e_and_mask PASSED [ 54%]
+tests/test_chr_ram_scenarios.py::test_frame_targets_in_progress_and_complete_boundaries PASSED [ 54%]
+tests/test_chr_ram_scenarios.py::test_operation_boundary_only_policy_raises_on_in_progress PASSED [ 54%]
+tests/test_chr_ram_scenarios.py::test_frame_target_requires_complete_schedule PASSED [ 55%]
+tests/test_chr_ram_scenarios.py::test_trace_prefix_partial_validation PASSED [ 55%]
+tests/test_chr_ram_scenarios.py::test_runtime_correlation_passes_and_filters_addresses PASSED [ 55%]
+tests/test_chr_ram_scenarios.py::test_runtime_correlation_value_mismatch PASSED [ 55%]
+tests/test_chr_ram_scenarios.py::test_runtime_correlation_writer_pc_and_address_errors PASSED [ 55%]
+tests/test_chr_ram_scenarios.py::test_runtime_correlation_unattributed_handling PASSED [ 56%]
+tests/test_chr_ram_scenarios.py::test_runtime_correlation_trace_completeness_and_pairing_failures PASSED [ 56%]
+tests/test_chr_ram_scenarios.py::test_all_t11_streams_structural_invariants PASSED [ 56%]
+tests/test_chr_ram_scenarios.py::test_nametable_stream_82dc PASSED       [ 56%]
+tests/test_chr_ram_scenarios.py::test_independent_6502_reference_matches_all_streams PASSED [ 57%]
+tests/test_chr_ram_scenarios.py::test_synthetic_retained_lane_state_and_zero_page_wrap PASSED [ 57%]
+tests/test_chr_ram_scenarios.py::test_persisted_36_37_header_bit_1_limitation PASSED [ 57%]
+tests/test_chr_ram_timeline.py::test_parse_fa94_tables_reads_fixed_bank_bytes PASSED [ 57%]
+tests/test_chr_ram_timeline.py::test_fa94_bit_buffer_reads_msb_first PASSED [ 57%]
+tests/test_chr_ram_timeline.py::test_fa94_two_bit_helper_matches_bitstream PASSED [ 58%]
+tests/test_chr_ram_timeline.py::test_fa94_zero_count_means_256_units_and_repeat_tokens PASSED [ 58%]
+tests/test_chr_ram_timeline.py::test_fa94_declared_stream_lengths_derived_from_decoder PASSED [ 58%]
+tests/test_chr_ram_timeline.py::test_transition_font_bytes_derived_by_decoder PASSED [ 58%]
+tests/test_chr_ram_timeline.py::test_debf_decoder_integration_with_existing_verifier PASSED [ 59%]
+tests/test_chr_ram_timeline.py::test_de1c_7_and_8_decoding PASSED        [ 59%]
+tests/test_chr_ram_timeline.py::test_de1c_generic_entry_23_supported PASSED [ 59%]
+tests/test_chr_ram_timeline.py::test_clear_operation_metadata_and_destination PASSED [ 59%]
+tests/test_chr_ram_timeline.py::test_catalog_has_31_sessions_and_expected_sequence PASSED [ 59%]
+tests/test_chr_ram_timeline.py::test_initial_memory_is_unknown_not_zero PASSED [ 60%]
+tests/test_chr_ram_timeline.py::test_explicit_fill_and_clear_operation_synthetic PASSED [ 60%]
+tests/test_chr_ram_timeline.py::test_write_ordering_overlapping_writes_and_final_writer PASSED [ 60%]
+tests/test_chr_ram_timeline.py::test_engine_rejects_invalid_operations PASSED [ 60%]
+tests/test_chr_ram_timeline.py::test_intermediate_reconstruction_frame_and_operation_index PASSED [ 61%]
+tests/test_chr_ram_timeline.py::test_unknown_bytes_are_preserved_during_comparison PASSED [ 61%]
+tests/test_chr_ram_timeline.py::test_synthetic_mismatch_detection PASSED [ 61%]
+tests/test_chr_ram_timeline.py::test_reconstruction_api_does_not_accept_capture_arguments PASSED [ 61%]
+tests/test_chr_ram_timeline.py::test_real_initial_state_and_frame_960_coverage PASSED [ 61%]
+tests/test_chr_ram_timeline.py::test_real_final_writer_statistics PASSED [ 62%]
+tests/test_chr_ram_timeline.py::test_real_transition_font_and_de1c_special_provenance PASSED [ 62%]
+tests/test_chr_ram_timeline.py::test_real_frame_960_reconstruction_matches_captures PASSED [ 62%]
+tests/test_chr_ram_timeline.py::test_real_intermediate_frame_and_operation_states PASSED [ 62%]
+tests/test_chr_ram_timeline.py::test_address_filter_is_explicit PASSED   [ 63%]
+tests/test_chr_ram_timeline.py::test_writer_pc_classification_and_d98b_da92_exclusion PASSED [ 63%]
+tests/test_chr_ram_timeline.py::test_runtime_trace_correlation_real PASSED [ 63%]
+tests/test_chr_ram_timeline.py::test_cross_emulator_comparison_real PASSED [ 63%]
+tests/test_chr_ram_timeline.py::test_cross_emulator_comparison_detects_synthetic_difference PASSED [ 63%]
+tests/test_chr_ram_timeline.py::test_artifact_set_complete_and_comparison_artifact PASSED [ 64%]
+tests/test_chr_ram_timeline.py::test_evidence_records_generated PASSED   [ 64%]
+tests/test_chr_ram_timeline.py::test_obligation_0002_update_and_i09 PASSED [ 64%]
+tests/test_chr_ram_timeline.py::test_obligation_0001_and_cl10_preserved PASSED [ 64%]
+tests/test_chr_ram_timeline.py::test_phase6_schema_validation_and_backward_compatibility PASSED [ 65%]
+tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic PASSED [ 65%]
+tests/test_chr_ram_timeline.py::test_outputs_are_deterministic PASSED    [ 65%]
+tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts PASSED [ 65%]
+tests/test_chr_ram_timeline.py::test_cli_run_subcommand PASSED           [ 65%]
+tests/test_chr_ram_timeline.py::test_delivered_phase6_artifacts_exist_and_match_generated PASSED [ 66%]
+tests/test_chr_ram_verifier.py::test_parse_nes2_rom_valid_and_extracts_prg PASSED [ 66%]
+tests/test_chr_ram_verifier.py::test_parse_nes2_rom_invalid_headers PASSED [ 66%]
+tests/test_chr_ram_verifier.py::test_valid_and_invalid_hash_validation PASSED [ 66%]
+tests/test_chr_ram_verifier.py::test_invalid_rom_hash_full_execution_blocked PASSED [ 67%]
+tests/test_chr_ram_verifier.py::test_valid_capture_hash_and_size PASSED  [ 67%]
+tests/test_chr_ram_verifier.py::test_invalid_capture_hash PASSED         [ 67%]
+tests/test_chr_ram_verifier.py::test_invalid_capture_size PASSED         [ 67%]
+tests/test_chr_ram_verifier.py::test_debf_valid_block_decoding_synthetic PASSED [ 67%]
+tests/test_chr_ram_verifier.py::test_debf_multi_literal_and_early_repeat_completion_synthetic PASSED [ 68%]
+tests/test_chr_ram_verifier.py::test_valid_block_decoding_with_address_formula_synthetic PASSED [ 68%]
+tests/test_chr_ram_verifier.py::test_invalid_source_range_rejected PASSED [ 68%]
+tests/test_chr_ram_verifier.py::test_invalid_destination_range_rejected PASSED [ 68%]
+tests/test_chr_ram_verifier.py::test_destination_overflow_rejected PASSED [ 69%]
+tests/test_chr_ram_verifier.py::test_overlapping_blocks_and_overwrite_ordering_synthetic PASSED [ 69%]
+tests/test_chr_ram_verifier.py::test_exact_coverage_and_uncovered_ranges_calculated_synthetic PASSED [ 69%]
+tests/test_chr_ram_verifier.py::test_injected_mismatch_detected_synthetic PASSED [ 69%]
+tests/test_chr_ram_verifier.py::test_real_chr_ram_verification_passes PASSED [ 69%]
+tests/test_chr_ram_verifier.py::test_real_block_results_and_discrepancies PASSED [ 70%]
+tests/test_chr_ram_verifier.py::test_injected_mismatch_full_pipeline_fails_without_changing_cl10 PASSED [ 70%]
+tests/test_chr_ram_verifier.py::test_evidence_creation_and_obligation_update PASSED [ 70%]
+tests/test_chr_ram_verifier.py::test_cl10_confidence_and_unrelated_model_content_preserved PASSED [ 70%]
+tests/test_chr_ram_verifier.py::test_updated_model_schema_validation PASSED [ 71%]
+tests/test_chr_ram_verifier.py::test_original_v2_model_and_outputs_unchanged PASSED [ 71%]
+tests/test_chr_ram_verifier.py::test_deterministic_cli_outputs PASSED    [ 71%]
+tests/test_chr_ram_verifier.py::test_cli_verify_command_subprocess PASSED [ 71%]
+tests/test_chr_ram_verifier.py::test_delivered_verification_artifacts_exist_and_match PASSED [ 71%]
+tests/test_cli.py::test_cli_base_run PASSED                              [ 72%]
+tests/test_cli.py::test_cli_graphics_flag PASSED                         [ 72%]
+tests/test_cli.py::test_cli_invalid_rom PASSED                           [ 72%]
+tests/test_cli.py::test_cli_truncated_rom PASSED                         [ 72%]
+tests/test_cli.py::test_cli_missing_file PASSED                          [ 73%]
+tests/test_cli.py::test_cli_static_skipped_when_ghidra_missing PASSED    [ 73%]
+tests/test_cli.py::test_cli_emulator_skipped_when_missing PASSED         [ 73%]
+tests/test_code_analyzer.py::test_hardware_register_lookup PASSED        [ 73%]
+tests/test_code_analyzer.py::test_recursive_descent_simple_program PASSED [ 73%]
+tests/test_code_analyzer.py::test_recursive_descent_switchable_targets PASSED [ 74%]
+tests/test_code_analyzer.py::test_recursive_descent_illegal_stop PASSED  [ 74%]
+tests/test_code_analyzer.py::test_analyze_code_on_synthetic_rom PASSED   [ 74%]
+tests/test_code_analyzer.py::test_printable_strings_scan PASSED          [ 74%]
+tests/test_code_analyzer.py::test_bank_switch_candidate_scan PASSED      [ 75%]
+tests/test_cpu6502.py::test_opcode_table_complete_and_legal_count PASSED [ 75%]
+tests/test_cpu6502.py::test_known_encodings PASSED                       [ 75%]
+tests/test_cpu6502.py::test_branch_resolution PASSED                     [ 75%]
+tests/test_cpu6502.py::test_illegal_opcodes_flagged PASSED               [ 75%]
+tests/test_cpu6502.py::test_jmp_indirect_and_acc_mode PASSED             [ 76%]
+tests/test_cpu6502.py::test_control_flow_flags PASSED                    [ 76%]
+tests/test_cpu6502.py::test_truncated_instruction_returns_unknown PASSED [ 76%]
+tests/test_emulator_analyzer.py::test_detect_emulator_missing PASSED     [ 76%]
+tests/test_emulator_analyzer.py::test_detect_emulator_project_local PASSED [ 77%]
+tests/test_emulator_analyzer.py::test_detect_emulator_explicit_missing PASSED [ 77%]
+tests/test_emulator_analyzer.py::test_render_lua_contains_capture_logic PASSED [ 77%]
+tests/test_emulator_analyzer.py::test_parse_runtime_state_sample PASSED  [ 77%]
+tests/test_emulator_analyzer.py::test_run_emulator_analysis_skips_when_unavailable PASSED [ 77%]
+tests/test_emulator_analyzer.py::test_run_emulator_analysis_reports_failed_launch PASSED [ 78%]
+tests/test_ghidra_adapter.py::test_detect_ghidra_missing PASSED          [ 78%]
+tests/test_ghidra_adapter.py::test_detect_ghidra_fake_install PASSED     [ 78%]
+tests/test_ghidra_adapter.py::test_detect_ghidra_real_location_if_present PASSED [ 78%]
+tests/test_ghidra_adapter.py::test_prepare_extracted_binaries PASSED     [ 79%]
+tests/test_ghidra_adapter.py::test_run_headless_import_export_skips_without_ghidra PASSED [ 79%]
+tests/test_graphics_analyzer.py::test_decode_tile_bitplanes PASSED       [ 79%]
+tests/test_graphics_analyzer.py::test_decode_tile_rejects_short_data PASSED [ 79%]
+tests/test_graphics_analyzer.py::test_render_tile_and_contact_sheet_dimensions PASSED [ 79%]
+tests/test_graphics_analyzer.py::test_tile_inventory_counts PASSED       [ 80%]
+tests/test_graphics_analyzer.py::test_analyze_graphics_chr_rom PASSED    [ 80%]
+tests/test_graphics_analyzer.py::test_analyze_graphics_chr_ram_without_runtime PASSED [ 80%]
+tests/test_graphics_analyzer.py::test_runtime_capture_rendering PASSED   [ 80%]
+tests/test_graphics_analyzer.py::test_render_nametable_validation PASSED [ 81%]
+tests/test_mapper_profile.py::test_mapper71_submapper0_profile PASSED    [ 81%]
+tests/test_mapper_profile.py::test_ines_mapper71_without_submapper_accepted_as_zero PASSED [ 81%]
+tests/test_mapper_profile.py::test_unsupported_mapper_and_submapper_raise PASSED [ 81%]
+tests/test_mapper_profile.py::test_prg_size_validation PASSED            [ 81%]
+tests/test_phase13_static.py::test_rom_identity PASSED                   [ 82%]
+tests/test_phase13_static.py::test_extraction_dimensions_hashes_and_chr PASSED [ 82%]
+tests/test_phase13_static.py::test_extraction_determinism PASSED         [ 82%]
+tests/test_phase13_static.py::test_palette_matches_runtime_static_room11 PASSED [ 82%]
+tests/test_phase13_static.py::test_collision_evidence_and_dynamic_9754 PASSED [ 83%]
+tests/test_phase13_static.py::test_oam_rng_ledger_and_reconciliation PASSED [ 83%]
+tests/test_phase13_static.py::test_elevator_model PASSED                 [ 83%]
+tests/test_phase13_static.py::test_item_use_model PASSED                 [ 83%]
+tests/test_phase13_static.py::test_analysis_determinism PASSED           [ 83%]
+tests/test_phase13_static.py::test_renderer_determinism_and_dimensions PASSED [ 84%]
+tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria PASSED [ 84%]
+tests/test_phase7_evidence.py::test_all_required_artifacts_written PASSED [ 84%]
+tests/test_phase7_evidence.py::test_no_machine_specific_absolute_paths_in_portable_artifacts PASSED [ 84%]
+tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records PASSED [ 85%]
+tests/test_phase7_evidence.py::test_room0_regression_artifact PASSED     [ 85%]
+tests/test_phase7_evidence.py::test_room0e_artifacts_and_comparison PASSED [ 85%]
+tests/test_phase7_evidence.py::test_carryover_and_fresh_unknown_artifacts PASSED [ 85%]
+tests/test_phase7_evidence.py::test_fa94_artifact_epistemic_separation PASSED [ 85%]
+tests/test_phase7_evidence.py::test_capture_manifest_and_provenance PASSED [ 86%]
+tests/test_phase7_evidence.py::test_reports_and_scenario_index PASSED    [ 86%]
+tests/test_phase7_evidence.py::test_deterministic_regeneration PASSED    [ 86%]
+tests/test_report_generator.py::test_report_contains_all_sections PASSED [ 86%]
+tests/test_report_generator.py::test_report_mentions_header_and_checksum PASSED [ 87%]
+tests/test_report_generator.py::test_write_report_creates_files PASSED   [ 87%]
+tests/test_report_generator.py::test_side_artifacts_are_loaded_and_rendered PASSED [ 87%]
+tests/test_rom_parser.py::test_valid_ines_header_fields PASSED           [ 87%]
+tests/test_rom_parser.py::test_ines_mapper_extraction_high_nibble PASSED [ 87%]
+tests/test_rom_parser.py::test_ines_horizontal_mirroring_and_four_screen PASSED [ 88%]
+tests/test_rom_parser.py::test_ines_console_type_bits PASSED             [ 88%]
+tests/test_rom_parser.py::test_nes2_header_identification_and_fields PASSED [ 88%]
+tests/test_rom_parser.py::test_nes2_mapper_above_255_and_msb_sizes PASSED [ 88%]
+tests/test_rom_parser.py::test_invalid_magic_raises PASSED               [ 89%]
+tests/test_rom_parser.py::test_too_small_file_raises PASSED              [ 89%]
+tests/test_rom_parser.py::test_truncated_prg_rom_raises PASSED           [ 89%]
+tests/test_rom_parser.py::test_truncated_chr_rom_raises PASSED           [ 89%]
+tests/test_rom_parser.py::test_truncated_trainer_raises PASSED           [ 89%]
+tests/test_rom_parser.py::test_rom_extraction_offsets_and_checksums PASSED [ 90%]
+tests/test_rom_parser.py::test_trainer_extraction PASSED                 [ 90%]
+tests/test_rom_parser.py::test_trailing_data_is_reported_not_fatal PASSED [ 90%]
+tests/test_rom_parser.py::test_dirty_ines_header_warning PASSED          [ 90%]
+tests/test_rom_parser.py::test_nes2_timing_warning PASSED                [ 91%]
+tests/test_rom_parser.py::test_chr_ram_inferred_size_for_ines PASSED     [ 91%]
+tests/test_rom_parser.py::test_mapper_spec_inferred_for_71 PASSED        [ 91%]
+tests/test_rom_parser.py::test_unknown_mapper_is_reported PASSED         [ 91%]
+tests/test_rom_parser.py::test_parse_rom_reads_file PASSED               [ 91%]
+tests/test_rom_parser.py::test_parse_rom_missing_file PASSED             [ 92%]
+tests/test_rom_parser.py::test_header_roundtrip_to_dict_is_serialisable PASSED [ 92%]
+tests/test_room_architecture.py::test_inspection_invariants PASSED       [ 92%]
+tests/test_room_architecture.py::test_t01_headers_and_special_room_0x32 PASSED [ 92%]
+tests/test_room_architecture.py::test_descriptor_tables_extents_and_reference_classification PASSED [ 93%]
+tests/test_room_architecture.py::test_room_maps_all_50_and_offsets PASSED [ 93%]
+tests/test_room_architecture.py::test_inline_chr_lists_counts_sharing_and_overlaps PASSED [ 93%]
+tests/test_room_architecture.py::test_t02_script_table PASSED            [ 93%]
+tests/test_room_architecture.py::test_t13_object_records_and_matches PASSED [ 93%]
+tests/test_room_architecture.py::test_exit_lists_and_parsing PASSED      [ 94%]
+tests/test_room_architecture.py::test_scripted_transitions_record0_record8_and_tails PASSED [ 94%]
+tests/test_room_architecture.py::test_special_stubs_and_static_reachability PASSED [ 94%]
+tests/test_room_architecture.py::test_special_room_handling_and_anomalies PASSED [ 94%]
+tests/test_room_architecture.py::test_inventory_is_deterministic PASSED  [ 95%]
+tests/test_semantic_model_v2.py::test_valid_v2_document PASSED           [ 95%]
+tests/test_semantic_model_v2.py::test_invalid_schema_version PASSED      [ 95%]
+tests/test_semantic_model_v2.py::test_duplicate_ids_rejected PASSED      [ 95%]
+tests/test_semantic_model_v2.py::test_unresolved_evidence_references_rejected PASSED [ 95%]
+tests/test_semantic_model_v2.py::test_invalid_claim_relationships_rejected PASSED [ 96%]
+tests/test_semantic_model_v2.py::test_invalid_unknown_revision_history_rejected PASSED [ 96%]
+tests/test_semantic_model_v2.py::test_invalid_address_records_rejected PASSED [ 96%]
+tests/test_semantic_model_v2.py::test_deterministic_migration_two_independent_runs PASSED [ 96%]
+tests/test_semantic_model_v2.py::test_cli_validate_exit_codes PASSED     [ 97%]
+tests/test_semantic_model_v2.py::test_preservation_of_v1_claims_and_confidence PASSED [ 97%]
+tests/test_semantic_model_v2.py::test_preservation_of_all_domain_counts PASSED [ 97%]
+tests/test_semantic_model_v2.py::test_preservation_of_original_evidence_references PASSED [ 97%]
+tests/test_semantic_model_v2.py::test_missing_metadata_not_invented PASSED [ 97%]
+tests/test_semantic_model_v2.py::test_confidence_and_obligation_status_are_separate PASSED [ 98%]
+tests/test_semantic_model_v2.py::test_migration_defaults_explicitly_marked PASSED [ 98%]
+tests/test_semantic_model_v2.py::test_evidence_relationships_explicitly_justified_only PASSED [ 98%]
+tests/test_semantic_model_v2.py::test_legacy_refs_are_not_promoted_to_typed_relationships PASSED [ 98%]
+tests/test_semantic_model_v2.py::test_unknown_explicit_claim_links_only PASSED [ 99%]
+tests/test_semantic_model_v2.py::test_schema_is_strict_and_rejects_unknown_fields PASSED [ 99%]
+tests/test_semantic_model_v2.py::test_migration_refuses_unexpected_source_schema PASSED [ 99%]
+tests/test_semantic_model_v2.py::test_v1_source_unchanged_and_deliverables_valid PASSED [ 99%]
+tests/test_semantic_model_v2.py::test_chr_accounting_and_capture_artifact PASSED [100%]
+
+================================== FAILURES ===================================
+____________ test_v11_schema_copies_identical_and_new_defs_present ____________
+
+    def test_v11_schema_copies_identical_and_new_defs_present():
+        docs = (REPO_ROOT / "docs/game-ir/game-ir.schema.json").read_bytes()
+        src = (REPO_ROOT / "src/game_ir/schema/game-ir.schema.json").read_bytes()
+        assert docs == src
+        sch = json.loads(docs.decode())
+        # Phase 12 shared-schema evolution: the current schema $id tracks the latest IR version (0.12.0);
+        # the Phase 11 v0.11.0 document remains accepted via the version-feature gate.
+>       assert sch["$id"] == "https://rom-inspector.local/schemas/game-ir/0.12.0/game-ir.schema.json"
+E       AssertionError: assert 'https://rom-...r.schema.json' == 'https://rom-...r.schema.json'
+E         
+E         - https://rom-inspector.local/schemas/game-ir/0.12.0/game-ir.schema.json
+E         ?                                                ^
+E         + https://rom-inspector.local/schemas/game-ir/0.13.0/game-ir.schema.json
+E         ?                                                ^
+
+tests\game_ir\test_phase11_schema.py:31: AssertionError
+____________ test_v12_schema_copies_identical_and_new_defs_present ____________
+
+    def test_v12_schema_copies_identical_and_new_defs_present():
+        docs = (REPO_ROOT / "docs/game-ir/game-ir.schema.json").read_bytes()
+        src = (REPO_ROOT / "src/game_ir/schema/game-ir.schema.json").read_bytes()
+        assert docs == src
+        sch = json.loads(docs.decode())
+>       assert sch["$id"] == "https://rom-inspector.local/schemas/game-ir/0.12.0/game-ir.schema.json"
+E       AssertionError: assert 'https://rom-...r.schema.json' == 'https://rom-...r.schema.json'
+E         
+E         - https://rom-inspector.local/schemas/game-ir/0.12.0/game-ir.schema.json
+E         ?                                                ^
+E         + https://rom-inspector.local/schemas/game-ir/0.13.0/game-ir.schema.json
+E         ?                                                ^
+
+tests\game_ir\test_phase12_schema.py:31: AssertionError
+__________________ test_baseline_files_unchanged_and_present __________________
+
+    def test_baseline_files_unchanged_and_present():
+        manifest = _baseline()
+        assert manifest["schema"] == "rom-inspector-phase13a-preservation-baseline/1"
+        assert manifest["file_count"] == len(manifest["files"])
+        changed, missing = [], []
+        for rel, info in manifest["files"].items():
+            p = REPO_ROOT / rel
+            if not p.is_file():
+                missing.append(rel)
+            elif sha(p) != info["sha256"]:
+                changed.append(rel)
+>       assert changed == [], changed[:10]
+E       AssertionError: ['docs/game-ir/game-ir.schema.json', 'src/game_ir/loader/__init__.py', 'src/game_ir/runtime/engine.py', 'src/game_ir/schema/game-ir.schema.json']
+E       assert ['docs/game-i....schema.json'] == []
+E         
+E         Left contains 4 more items, first extra item: 'docs/game-ir/game-ir.schema.json'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     'docs/game-ir/game-ir.schema.json',...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\game_ir\test_phase13a_preservation.py:60: AssertionError
+_____________________ test_protected_artifacts_unchanged ______________________
+
+    def test_protected_artifacts_unchanged():
+        manifest = _baseline()
+        prefixes = tuple(manifest["protected_prefixes"])
+        protected = {k: v for k, v in manifest["files"].items() if k.startswith(prefixes)}
+        assert len(protected) == manifest["protected_artifact_count"]
+        assert manifest["protected_artifact_count"] > 6000
+        for rel, info in protected.items():
+>           assert sha(REPO_ROOT / rel) == info["sha256"], rel
+E           AssertionError: docs/game-ir/game-ir.schema.json
+E           assert 'c371d8ee7a28...269b4e179f11e' == 'e666b9128c75...3ed7da93f6993'
+E             
+E             - e666b9128c75bc3a2b51fb712e8ed387e6bc5b84f4c3b7be0423ed7da93f6993
+E             + c371d8ee7a28ccd36d78b817ead5b39f3732988acbcd1dc9a39269b4e179f11e
+
+tests\game_ir\test_phase13a_preservation.py:71: AssertionError
+_____________________ test_game_ir_and_schema_unmodified ______________________
+
+    def test_game_ir_and_schema_unmodified():
+        # Phase 13A must not modify Game IR semantics or schema.
+        assert sha(REPO_ROOT / "output/semantic-model-v2/phase-12/vertical_slice/game_ir.json") == PHASE12_IR_SHA
+>       assert sha(REPO_ROOT / "src/game_ir/schema/game-ir.schema.json") == SCHEMA_SHA
+E       AssertionError: assert 'c371d8ee7a28...269b4e179f11e' == 'e666b9128c75...3ed7da93f6993'
+E         
+E         - e666b9128c75bc3a2b51fb712e8ed387e6bc5b84f4c3b7be0423ed7da93f6993
+E         + c371d8ee7a28ccd36d78b817ead5b39f3732988acbcd1dc9a39269b4e179f11e
+
+tests\game_ir\test_phase13a_preservation.py:77: AssertionError
+______________________ test_new_files_are_additive_only _______________________
+
+    def test_new_files_are_additive_only():
+        manifest = _baseline()
+        known = set(manifest["files"])
+        disallowed = []
+        for dp, dns, fns in os.walk(REPO_ROOT):
+            dns[:] = [d for d in dns if d not in EXCLUDE_DIRS]
+            for fn in fns:
+                p = Path(dp) / fn
+                rel = p.relative_to(REPO_ROOT).as_posix()
+                if rel in known:
+                    continue
+                if rel.startswith(ALLOWED_NEW_PREFIXES) or rel in ALLOWED_NEW_FILES or rel.startswith(ALLOWED_NEW_PREFIX_FILES):
+                    continue
+                disallowed.append(rel)
+>       assert disallowed == [], disallowed[:20]
+E       AssertionError: ['PHASE13_STATIC_FIRST_HOLISTIC_REPORT.md', 'docs/phase-13/PHASE13_INTERIM_INVESTIGATION_REPORT.md', 'output/semantic-model-v2/phase-13/evidence/elevator_state_provenance.json', 'output/semantic-model-v2/phase-13/evidence/item_use_handlers.json', 'output/semantic-model-v2/phase-13/evidence/rom_evidence_manifest.json', 'output/semantic-model-v2/phase-13/evidence/rom_identity.json', ...]
+E       assert ['PHASE13_STA...ty.json', ...] == []
+E         
+E         Left contains 1173 more items, first extra item: 'PHASE13_STATIC_FIRST_HOLISTIC_REPORT.md'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     'PHASE13_STATIC_FIRST_HOLISTIC_REPORT.md',...
+E         
+E         ...Full output truncated (1173 lines hidden), use '-vv' to show
+
+tests\game_ir\test_phase13a_preservation.py:103: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present
+FAILED tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present
+FAILED tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present
+FAILED tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged
+FAILED tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified
+FAILED tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only
+================== 6 failed, 443 passed in 78.75s (0:01:18) ===================

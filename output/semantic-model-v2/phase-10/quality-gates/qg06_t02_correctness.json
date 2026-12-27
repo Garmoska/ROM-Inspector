@@ -1,0 +1,76 @@
+{
+  "schema": "rom-inspector-phase10-t02-correctness/1",
+  "entries_total": 11,
+  "room_0e_entries": 9,
+  "room_0_entries": 2,
+  "counts": {
+    "STATICALLY_IDENTIFIED": 11,
+    "DYNAMICALLY_REACHED": 11,
+    "EFFECT_OBSERVED": 4,
+    "RECONSTRUCTED": 11,
+    "DIFFERENTIALLY_VERIFIED": 11,
+    "UNRESOLVED": 0,
+    "NOT_REACHABLE_IN_SELECTED_SCENARIO": 7
+  },
+  "effect_observed_entries": [
+    54,
+    59,
+    60,
+    0
+  ],
+  "not_reachable_entries": [
+    55,
+    56,
+    57,
+    58,
+    61,
+    62,
+    1
+  ],
+  "differential_evidence": {
+    "state_fields_checked": 106,
+    "state_checks": 224224,
+    "handler0_state_fields": [
+      "t02.room0e.param25.y",
+      "t02.room0e.param25.dir",
+      "t02.room0e.param26.y",
+      "t02.room0e.param26.dir",
+      "t02.room0e.param27.y",
+      "t02.room0e.param27.dir",
+      "t02.room0e.param28.y",
+      "t02.room0e.param28.dir",
+      "t02.room0e.param29.y",
+      "t02.room0e.param29.dir"
+    ],
+    "overlap_events_match": true,
+    "overlap_ticks": [
+      [
+        774,
+        60,
+        3,
+        8
+      ],
+      [
+        1465,
+        59,
+        2,
+        8
+      ]
+    ],
+    "reference_dispatch_hook_counts": {
+      "8966": 1974,
+      "919E": 5580,
+      "9365": 3090,
+      "93CA": 3090,
+      "B88B": 1974,
+      "FC9E": 369
+    },
+    "oam_present_blocks": 86,
+    "meter_add_tick": 1237,
+    "sfx19_events": 20
+  },
+  "tests": [
+    "tests/game_ir/test_phase10_runtime.py::test_t02_overlap_toggle_handlers",
+    "tests/game_ir/test_phase10_runtime.py::test_t02_oscillating_meter_object_semantics"
+  ]
+}

@@ -1,0 +1,519 @@
+{
+ "p1-sweep": {
+  "meta": {
+   "run_id": "p1-sweep",
+   "plan_description": "prefix 1-1200 identical to main capture; 1201-6000 60/120-frame sweep of single buttons and direction+A/B/up/down/select combos (no start).",
+   "frames_captured": 6000,
+   "counts": {
+    "f98d_hits": 72,
+    "sfx_988f_hits": 49,
+    "sfx_993e_hits": 15,
+    "sfx_9962_hits": 0,
+    "sfx_97fd_hits": 10,
+    "sfx_975b_hits": 7263,
+    "other_bank_975b_ignored": 0,
+    "apu_writes": 65886,
+    "ram_watch_writes": 132068,
+    "snapshots": 629
+   },
+   "hooks": {
+    "975B": {
+     "count": 7263,
+     "first_frame": 341
+    },
+    "97FD": {
+     "count": 10,
+     "first_frame": 3621
+    },
+    "988F": {
+     "count": 49,
+     "first_frame": 1247
+    },
+    "993E": {
+     "count": 15,
+     "first_frame": 1263
+    },
+    "9962": {
+     "count": 0,
+     "first_frame": -1
+    },
+    "F98D": {
+     "count": 72,
+     "first_frame": 1246
+    }
+   }
+  },
+  "f98d_groups": [
+   {
+    "call_site": "0x8203",
+    "caller_bank": 0,
+    "sfx_id": 9,
+    "count": 16,
+    "first_frame": 2159,
+    "last_frame": 2583,
+    "frames_sample": [
+     2159,
+     2167,
+     2175,
+     2183,
+     2191,
+     2199,
+     2207,
+     2215,
+     2527,
+     2535,
+     2543,
+     2551
+    ]
+   },
+   {
+    "call_site": "0xB3B8",
+    "caller_bank": 13,
+    "sfx_id": 20,
+    "count": 2,
+    "first_frame": 1246,
+    "last_frame": 1928,
+    "frames_sample": [
+     1246,
+     1928
+    ]
+   },
+   {
+    "call_site": "0xEFE4",
+    "caller_bank": 15,
+    "sfx_id": 20,
+    "count": 4,
+    "first_frame": 1981,
+    "last_frame": 5701,
+    "frames_sample": [
+     1981,
+     3421,
+     4321,
+     5701
+    ]
+   },
+   {
+    "call_site": "0xF1EC",
+    "caller_bank": 15,
+    "sfx_id": 20,
+    "count": 4,
+    "first_frame": 2036,
+    "last_frame": 5754,
+    "frames_sample": [
+     2036,
+     3475,
+     4376,
+     5754
+    ]
+   },
+   {
+    "call_site": "0xF3A6",
+    "caller_bank": 15,
+    "sfx_id": 19,
+    "count": 46,
+    "first_frame": 1270,
+    "last_frame": 5645,
+    "frames_sample": [
+     1270,
+     1271,
+     1271,
+     1272,
+     1272,
+     1273,
+     5203,
+     5204,
+     5204,
+     5205,
+     5205,
+     5206
+    ]
+   }
+  ],
+  "other_hit_frames": {
+   "988F": {
+    "count": 49,
+    "first_frame": 1247,
+    "last_frame": 5755,
+    "sample_frames": [
+     1247,
+     1271,
+     1272,
+     1273,
+     1929,
+     1982,
+     2037,
+     2160,
+     2168,
+     2176,
+     2184,
+     2192
+    ],
+    "banks": [
+     8
+    ]
+   },
+   "993E": {
+    "count": 15,
+    "first_frame": 1263,
+    "last_frame": 5768,
+    "sample_frames": [
+     1263,
+     1333,
+     1935,
+     1991,
+     2049,
+     2274,
+     2638,
+     3437,
+     3494,
+     4336,
+     4394,
+     5276
+    ],
+    "banks": [
+     8
+    ]
+   },
+   "97FD": {
+    "count": 10,
+    "first_frame": 3621,
+    "last_frame": 4408,
+    "sample_frames": [
+     3621,
+     3733,
+     3782,
+     3845,
+     3957,
+     4069,
+     4181,
+     4230,
+     4293,
+     4408
+    ],
+    "banks": [
+     8
+    ]
+   },
+   "975B": {
+    "count": 7263,
+    "first_frame": 341,
+    "last_frame": 6000,
+    "sample_frames": [
+     341,
+     341,
+     341,
+     343,
+     344,
+     344,
+     344,
+     344,
+     345,
+     345,
+     345,
+     345
+    ],
+    "banks": [
+     8
+    ]
+   }
+  },
+  "hit_banks_975b": {
+   "8": 7263
+  },
+  "ram_0301_writes": {
+   "count": 25,
+   "max_frame": 292
+  },
+  "ram_0304_nonzero": {
+   "count": 22,
+   "frames": [
+    34,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58
+   ]
+  },
+  "bend_body_apu_writes": 0
+ },
+ "p2-sweep-interact": {
+  "meta": {
+   "run_id": "p2-sweep-interact",
+   "plan_description": "prefix 1-1200 identical to main capture; 1201-11000 systematic right/left step sweep with A/B/up/down/select probes, then long right holds with periodic A/B/up/down/select.",
+   "frames_captured": 11000,
+   "counts": {
+    "f98d_hits": 51,
+    "sfx_988f_hits": 49,
+    "sfx_993e_hits": 35,
+    "sfx_9962_hits": 0,
+    "sfx_97fd_hits": 23,
+    "sfx_975b_hits": 13515,
+    "other_bank_975b_ignored": 0,
+    "apu_writes": 122330,
+    "ram_watch_writes": 222807,
+    "snapshots": 1098
+   },
+   "hooks": {
+    "975B": {
+     "count": 13515,
+     "first_frame": 341
+    },
+    "97FD": {
+     "count": 23,
+     "first_frame": 3625
+    },
+    "988F": {
+     "count": 49,
+     "first_frame": 1247
+    },
+    "993E": {
+     "count": 35,
+     "first_frame": 1263
+    },
+    "9962": {
+     "count": 0,
+     "first_frame": -1
+    },
+    "F98D": {
+     "count": 51,
+     "first_frame": 1246
+    }
+   }
+  },
+  "f98d_groups": [
+   {
+    "call_site": "0x8203",
+    "caller_bank": 0,
+    "sfx_id": 9,
+    "count": 16,
+    "first_frame": 2097,
+    "last_frame": 3058,
+    "frames_sample": [
+     2097,
+     2105,
+     2113,
+     2121,
+     2129,
+     2137,
+     2145,
+     2358,
+     3002,
+     3010,
+     3018,
+     3026
+    ]
+   },
+   {
+    "call_site": "0xB3B8",
+    "caller_bank": 13,
+    "sfx_id": 20,
+    "count": 1,
+    "first_frame": 1246,
+    "last_frame": 1246,
+    "frames_sample": [
+     1246
+    ]
+   },
+   {
+    "call_site": "0xEFE4",
+    "caller_bank": 15,
+    "sfx_id": 20,
+    "count": 15,
+    "first_frame": 1375,
+    "last_frame": 10421,
+    "frames_sample": [
+     1375,
+     1719,
+     2149,
+     2501,
+     3221,
+     3941,
+     4661,
+     5381,
+     6101,
+     6821,
+     7541,
+     8261
+    ]
+   },
+   {
+    "call_site": "0xF1EC",
+    "caller_bank": 15,
+    "sfx_id": 20,
+    "count": 15,
+    "first_frame": 1543,
+    "last_frame": 10781,
+    "frames_sample": [
+     1543,
+     1973,
+     2325,
+     2861,
+     3581,
+     4301,
+     5021,
+     5741,
+     6461,
+     7181,
+     7901,
+     8621
+    ]
+   },
+   {
+    "call_site": "0xF3A6",
+    "caller_bank": 15,
+    "sfx_id": 19,
+    "count": 4,
+    "first_frame": 3723,
+    "last_frame": 3725,
+    "frames_sample": [
+     3723,
+     3724,
+     3724,
+     3725
+    ]
+   }
+  ],
+  "other_hit_frames": {
+   "988F": {
+    "count": 49,
+    "first_frame": 1247,
+    "last_frame": 10782,
+    "sample_frames": [
+     1247,
+     1376,
+     1544,
+     1720,
+     1974,
+     2098,
+     2106,
+     2114,
+     2122,
+     2130,
+     2138,
+     2146
+    ],
+    "banks": [
+     8
+    ]
+   },
+   "993E": {
+    "count": 35,
+    "first_frame": 1263,
+    "last_frame": 10788,
+    "sample_frames": [
+     1263,
+     1390,
+     1560,
+     1728,
+     1981,
+     2165,
+     2207,
+     2334,
+     2418,
+     2517,
+     2867,
+     3106
+    ],
+    "banks": [
+     8
+    ]
+   },
+   "97FD": {
+    "count": 23,
+    "first_frame": 3625,
+    "last_frame": 10978,
+    "sample_frames": [
+     3625,
+     3737,
+     3786,
+     3849,
+     3962,
+     4076,
+     4188,
+     4237,
+     4300,
+     4412,
+     7221,
+     7333
+    ],
+    "banks": [
+     8
+    ]
+   },
+   "975B": {
+    "count": 13515,
+    "first_frame": 341,
+    "last_frame": 11000,
+    "sample_frames": [
+     341,
+     341,
+     341,
+     343,
+     344,
+     344,
+     344,
+     344,
+     345,
+     345,
+     345,
+     345
+    ],
+    "banks": [
+     8
+    ]
+   }
+  },
+  "hit_banks_975b": {
+   "8": 13515
+  },
+  "ram_0301_writes": {
+   "count": 25,
+   "max_frame": 292
+  },
+  "ram_0304_nonzero": {
+   "count": 22,
+   "frames": [
+    34,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58
+   ]
+  },
+  "bend_body_apu_writes": 0
+ }
+}

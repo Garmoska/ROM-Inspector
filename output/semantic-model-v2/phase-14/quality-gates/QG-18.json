@@ -1,0 +1,6 @@
+{
+  "evidence": "reset_profiles; metadata/completeness.json; U31/U42/U48",
+  "explanation": "Five reset profiles (cold, soft, death_respawn, game_over_new_game, room_change) are encoded and schema-validated; room_change is runtime-verified in D3. death_respawn_tick and $8162 respawn are implemented from static decode and game over emits game.over only (game-over -> title/new-game reset not wired), but no capture exercises death, game over or reset; death/game-over/soft/cold profiles remain runtime_verified=false (U31, U42, U48).",
+  "gate": "QG-18",
+  "status": "PARTIAL"
+}

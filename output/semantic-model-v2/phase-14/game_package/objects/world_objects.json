@@ -1,0 +1,732 @@
+{
+ "object_count": 20,
+ "objects": [
+  {
+   "evidence": [
+    "phase7:room_descriptor_inventory.json#t13_object_graphics.records[9]",
+    "bank0:$888D-$8965 T13 object slot setup",
+    "bank0:$89CC-$8A62 object overlap interaction",
+    "bank0:$8B22/$F2B0 key pickup path",
+    "validation:frame 1231 OAM shows key on pickup tick, absent next tick",
+    "validation:return to Room 0 key stays collected (compact record byte3 $05FD cleared, no respawn)"
+   ],
+   "id": "room0.t13_record_09",
+   "interaction": {
+    "active_var": "t13.record_09_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 4,
+   "record_index": 9,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room0_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 233,
+     "bottom_right": 234,
+     "top_left": 231,
+     "top_right": 232
+    }
+   },
+   "room_id": 0,
+   "scene_id": "room_0",
+   "screen_y": 40,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8613",
+   "world_x": 100
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[7]",
+    "bank0:$882D-$8965 T13 copy + slot setup",
+    "bank0:$89CC-$8A62 T13 per-frame routine",
+    "fixed:$F2B0-$F2CC pickup/deactivate",
+    "bank0:$888D-$8965 T13 slot/tile setup",
+    "bank0:$89CC-$8A62 T13 interaction -> $F2B0 pickup/SFX 12"
+   ],
+   "id": "room0e.t13_record_07",
+   "interaction": {
+    "active_var": "t13.record_07_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 4,
+   "record_index": 7,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room0e_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 233,
+     "bottom_right": 234,
+     "top_left": 231,
+     "top_right": 232
+    }
+   },
+   "room_id": 14,
+   "scene_id": "room_0e",
+   "screen_y": 104,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8EA7",
+   "world_x": 1320
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[11]",
+    "bank0:$882D-$8965 T13 copy + slot setup",
+    "bank0:$89CC-$8A62 T13 per-frame routine",
+    "fixed:$F2B0-$F2CC pickup/deactivate",
+    "bank0:$888D-$8965 T13 slot/tile setup",
+    "bank0:$89CC-$8A62 T13 interaction -> $F2B0 pickup/SFX 12"
+   ],
+   "id": "room0e.t13_record_11",
+   "interaction": {
+    "active_var": "t13.record_11_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 5,
+   "record_index": 11,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room0e_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 237,
+     "bottom_right": 238,
+     "top_left": 235,
+     "top_right": 236
+    }
+   },
+   "room_id": 14,
+   "scene_id": "room_0e",
+   "screen_y": 136,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8542",
+   "world_x": 300
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[26]",
+    "bank0:$882D-$8965 T13 copy + slot setup",
+    "bank0:$89CC-$8A62 T13 per-frame routine",
+    "fixed:$F2B0-$F2CC pickup/deactivate",
+    "bank0:$888D-$8965 T13 slot/tile setup",
+    "bank0:$89CC-$8A62 T13 interaction -> $F2B0 pickup/SFX 12"
+   ],
+   "id": "room0e.t13_record_26",
+   "interaction": {
+    "active_var": "t13.record_26_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 6,
+   "record_index": 26,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room0e_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 241,
+     "bottom_right": 242,
+     "top_left": 239,
+     "top_right": 240
+    }
+   },
+   "room_id": 14,
+   "scene_id": "room_0e",
+   "screen_y": 104,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$9083",
+   "world_x": 2372
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[52]",
+    "bank0:$882D-$8965 T13 copy + slot setup",
+    "bank0:$89CC-$8A62 T13 per-frame routine",
+    "fixed:$F2B0-$F2CC pickup/deactivate",
+    "bank0:$888D-$8965 T13 slot/tile setup",
+    "bank0:$89CC-$8A62 T13 interaction -> $F2B0 pickup/SFX 12"
+   ],
+   "id": "room0e.t13_record_52",
+   "interaction": {
+    "active_var": "t13.record_52_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 7,
+   "record_index": 52,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room0e_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 245,
+     "bottom_right": 246,
+     "top_left": 243,
+     "top_right": 244
+    }
+   },
+   "room_id": 14,
+   "scene_id": "room_0e",
+   "screen_y": 240,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$985E",
+   "world_x": 2380
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[60]",
+    "bank0:$882D-$8965 T13 copy + slot setup",
+    "bank0:$89CC-$8A62 T13 per-frame routine",
+    "fixed:$F2B0-$F2CC pickup/deactivate",
+    "bank0:$888D-$8965 T13 slot/tile setup",
+    "bank0:$89CC-$8A62 T13 interaction -> $F2B0 pickup/SFX 12"
+   ],
+   "id": "room0e.t13_record_60",
+   "interaction": {
+    "active_var": "t13.record_60_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 8,
+   "record_index": 60,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room0e_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 249,
+     "bottom_right": 250,
+     "top_left": 247,
+     "top_right": 248
+    }
+   },
+   "room_id": 14,
+   "scene_id": "room_0e",
+   "screen_y": 168,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$A73A",
+   "world_x": 500
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[18]",
+    "bank0:$888D-$8965",
+    "bank0:$89CC-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase11:Room 13 metadata"
+   ],
+   "id": "room13.t13_record_18",
+   "interaction": {
+    "active_var": "t13.record_18_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 4,
+   "record_index": 18,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room13_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 233,
+     "bottom_right": 234,
+     "top_left": 231,
+     "top_right": 232
+    }
+   },
+   "room_id": 13,
+   "scene_id": "room_13",
+   "screen_y": 30,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8613",
+   "world_x": 1610
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[51]",
+    "bank0:$888D-$8965",
+    "bank0:$89CC-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase11:Room 13 metadata"
+   ],
+   "id": "room13.t13_record_51",
+   "interaction": {
+    "active_var": "t13.record_51_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 5,
+   "record_index": 51,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room13_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 237,
+     "bottom_right": 238,
+     "top_left": 235,
+     "top_right": 236
+    }
+   },
+   "room_id": 13,
+   "scene_id": "room_13",
+   "screen_y": 240,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$985E",
+   "world_x": 2380
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[17]",
+    "bank0:$888D-$8965",
+    "bank0:$89CC-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase12:Room 0x0F metadata"
+   ],
+   "id": "room15.t13_record_17",
+   "interaction": {
+    "active_var": "t13.record_17_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 4,
+   "record_index": 17,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room15_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 233,
+     "bottom_right": 234,
+     "top_left": 231,
+     "top_right": 232
+    }
+   },
+   "room_id": 15,
+   "scene_id": "room_15",
+   "screen_y": 72,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8613",
+   "world_x": 1956
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[33]",
+    "bank0:$888D-$8965",
+    "bank0:$89CC-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase12:Room 0x0F metadata"
+   ],
+   "id": "room15.t13_record_33",
+   "interaction": {
+    "active_var": "t13.record_33_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 5,
+   "record_index": 33,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room15_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 237,
+     "bottom_right": 238,
+     "top_left": 235,
+     "top_right": 236
+    }
+   },
+   "room_id": 15,
+   "scene_id": "room_15",
+   "screen_y": 160,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8F99",
+   "world_x": 260
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[37]",
+    "bank0:$888D-$8965",
+    "bank0:$89CC-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase12:Room 0x0F metadata"
+   ],
+   "id": "room15.t13_record_37",
+   "interaction": {
+    "active_var": "t13.record_37_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 6,
+   "record_index": 37,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room15_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 241,
+     "bottom_right": 242,
+     "top_left": 239,
+     "top_right": 240
+    }
+   },
+   "room_id": 15,
+   "scene_id": "room_15",
+   "screen_y": 240,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8457",
+   "world_x": 467
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[56]",
+    "bank0:$888D-$8965",
+    "bank0:$89CC-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase12:Room 0x0F metadata"
+   ],
+   "id": "room15.t13_record_56",
+   "interaction": {
+    "active_var": "t13.record_56_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 7,
+   "record_index": 56,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room15_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 245,
+     "bottom_right": 246,
+     "top_left": 243,
+     "top_right": 244
+    }
+   },
+   "room_id": 15,
+   "scene_id": "room_15",
+   "screen_y": 158,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$A668",
+   "world_x": 1730
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[59]",
+    "bank0:$888D-$8965",
+    "bank0:$89CC-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase12:Room 0x0F metadata"
+   ],
+   "id": "room15.t13_record_59",
+   "interaction": {
+    "active_var": "t13.record_59_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 8,
+   "record_index": 59,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room15_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 249,
+     "bottom_right": 250,
+     "top_left": 247,
+     "top_right": 248
+    }
+   },
+   "room_id": 15,
+   "scene_id": "room_15",
+   "screen_y": 140,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8542",
+   "world_x": 651
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[2]",
+    "bank0:$888D-$8965",
+    "bank0:$8966-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase13:0x11 T13 record"
+   ],
+   "id": "room11.t13_record_02",
+   "interaction": {
+    "active_var": "t13.record_02_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 4,
+   "record_index": 2,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room11_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 233,
+     "bottom_right": 234,
+     "top_left": 231,
+     "top_right": 232
+    }
+   },
+   "room_id": 17,
+   "scene_id": "room_11",
+   "screen_y": 120,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$AA05",
+   "world_x": 1382
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[5]",
+    "bank0:$888D-$8965",
+    "bank0:$8966-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase13:0x11 T13 record"
+   ],
+   "id": "room11.t13_record_05",
+   "interaction": {
+    "active_var": "t13.record_05_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 5,
+   "record_index": 5,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room11_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 237,
+     "bottom_right": 238,
+     "top_left": 235,
+     "top_right": 236
+    }
+   },
+   "room_id": 17,
+   "scene_id": "room_11",
+   "screen_y": 126,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8A7D",
+   "world_x": 620
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[12]",
+    "bank0:$888D-$8965",
+    "bank0:$8966-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase13:0x2D T13 record"
+   ],
+   "id": "room2d.t13_record_12",
+   "interaction": {
+    "active_var": "t13.record_12_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 4,
+   "record_index": 12,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room2d_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 233,
+     "bottom_right": 234,
+     "top_left": 231,
+     "top_right": 232
+    }
+   },
+   "room_id": 45,
+   "scene_id": "room_2d",
+   "screen_y": 120,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8542",
+   "world_x": 726
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[58]",
+    "bank0:$888D-$8965",
+    "bank0:$8966-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase13:0x2D T13 record"
+   ],
+   "id": "room2d.t13_record_58",
+   "interaction": {
+    "active_var": "t13.record_58_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 5,
+   "record_index": 58,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room2d_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 237,
+     "bottom_right": 238,
+     "top_left": 235,
+     "top_right": 236
+    }
+   },
+   "room_id": 45,
+   "scene_id": "room_2d",
+   "screen_y": 90,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$A8ED",
+   "world_x": 1800
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[19]",
+    "bank0:$888D-$8965",
+    "bank0:$8966-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase13:0x2E T13 record"
+   ],
+   "id": "room2e.t13_record_19",
+   "interaction": {
+    "active_var": "t13.record_19_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 4,
+   "record_index": 19,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room2e_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 233,
+     "bottom_right": 234,
+     "top_left": 231,
+     "top_right": 232
+    }
+   },
+   "room_id": 46,
+   "scene_id": "room_2e",
+   "screen_y": 144,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$8024",
+   "world_x": 264
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[49]",
+    "bank0:$888D-$8965",
+    "bank0:$8966-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase13:0x2E T13 record"
+   ],
+   "id": "room2e.t13_record_49",
+   "interaction": {
+    "active_var": "t13.record_49_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 5,
+   "record_index": 49,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room2e_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 237,
+     "bottom_right": 238,
+     "top_left": 235,
+     "top_right": 236
+    }
+   },
+   "room_id": 46,
+   "scene_id": "room_2e",
+   "screen_y": 160,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$965C",
+   "world_x": 1680
+  },
+  {
+   "evidence": [
+    "phase7:t13_object_graphics.records[57]",
+    "bank0:$888D-$8965",
+    "bank0:$8966-$8A62",
+    "fixed:$F2B0-$F2CC",
+    "phase13:0x2E T13 record"
+   ],
+   "id": "room2e.t13_record_57",
+   "interaction": {
+    "active_var": "t13.record_57_active",
+    "kind": "collectible",
+    "pickup_sfx_id": 12,
+    "pickup_sfx_resource": "audio.sfx_12"
+   },
+   "kind": "t13_object",
+   "object_index": 6,
+   "record_index": 57,
+   "rendering": {
+    "attr": 0,
+    "palette_ref": "palette.room2e_sprites",
+    "pattern_table": 0,
+    "tiles": {
+     "bottom_left": 241,
+     "bottom_right": 242,
+     "top_left": 239,
+     "top_right": 240
+    }
+   },
+   "room_id": 46,
+   "scene_id": "room_2e",
+   "screen_y": 120,
+   "source_tiles_bank": 3,
+   "source_tiles_cpu": "$A1BD",
+   "world_x": 1850
+  }
+ ],
+ "schema": "phase14-package-world-objects/1"
+}

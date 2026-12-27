@@ -1,0 +1,1709 @@
+{
+ "resource_count": 152,
+ "resources": [
+  {
+   "byte_length": 8192,
+   "category": "graphics.chr",
+   "evidence": [
+    "phase7:chr_ram_reconstruction.room0_regression.bin",
+    "tools/game_ir/extract_assets.py"
+   ],
+   "format": "nes_2bpp_chr_2_pattern_tables",
+   "id": "chr.room0",
+   "path": "graphics/chr/chr_room0.bin",
+   "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226"
+  },
+  {
+   "byte_length": 8192,
+   "category": "graphics.chr",
+   "evidence": [
+    "phase7:chr_ram_reconstruction.room_0E.bin",
+    "tools/game_ir/extract_phase9_assets.py"
+   ],
+   "format": "nes_2bpp_chr_2_pattern_tables",
+   "id": "chr.room0e",
+   "path": "graphics/chr/chr_room0e.bin",
+   "sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+  },
+  {
+   "byte_length": 8192,
+   "category": "graphics.chr",
+   "evidence": [
+    "phase12:metadata/chr_timeline_phase12.json",
+    "phase7:room_chr_catalog_static.json",
+    "phase12:state room_0d_visit1 operations=66"
+   ],
+   "format": "nes_2bpp_chr_2_pattern_tables",
+   "id": "chr.room13",
+   "path": "graphics/chr/chr_room13.bin",
+   "sha256": "90de1cd4d14c843d0beddda2fd180d06e8ec2963d25b23e646b338cd3b0b9c79"
+  },
+  {
+   "byte_length": 8192,
+   "category": "graphics.chr",
+   "evidence": [
+    "phase12:metadata/chr_timeline_phase12.json",
+    "phase7:room_chr_catalog_static.json",
+    "phase12:state room_0f_visit1 operations=141"
+   ],
+   "format": "nes_2bpp_chr_2_pattern_tables",
+   "id": "chr.room15",
+   "path": "graphics/chr/chr_room15.bin",
+   "sha256": "72c1ac4a8b37efb413401e897d947680f976d9c5d3d01e962681bd626ef8617e"
+  },
+  {
+   "byte_length": 8192,
+   "category": "graphics.chr",
+   "evidence": [
+    "phase13:metadata/chr_timeline_phase13.json",
+    "phase7:room_chr_catalog_static.json"
+   ],
+   "format": "nes_2bpp_chr_2_pattern_tables",
+   "id": "chr.room11",
+   "path": "graphics/chr/chr_room11.bin",
+   "sha256": "01671cd1012675e77cec6e163b9c884c7d3a44e26ac01169c651213a5fd53d71"
+  },
+  {
+   "byte_length": 8192,
+   "category": "graphics.chr",
+   "evidence": [
+    "phase13:metadata/chr_timeline_phase13.json",
+    "phase7:room_chr_catalog_static.json"
+   ],
+   "format": "nes_2bpp_chr_2_pattern_tables",
+   "id": "chr.room2d",
+   "path": "graphics/chr/chr_room2d.bin",
+   "sha256": "53e3516dcb5c4a38cdadb9742897685bf14a03e105b22926b16f1603e1f578fe"
+  },
+  {
+   "byte_length": 8192,
+   "category": "graphics.chr",
+   "evidence": [
+    "phase13:metadata/chr_timeline_phase13.json",
+    "phase7:room_chr_catalog_static.json"
+   ],
+   "format": "nes_2bpp_chr_2_pattern_tables",
+   "id": "chr.room2e",
+   "path": "graphics/chr/chr_room2e.bin",
+   "sha256": "2d57700daa7dff7038592dcbcaa81cc909b46fd2de144a5227fe220a7be1a79e"
+  },
+  {
+   "byte_length": 8192,
+   "category": "graphics.chr",
+   "evidence": [
+    "phase13:metadata/chr_timeline_phase13.json",
+    "phase7:room_chr_catalog_static.json"
+   ],
+   "format": "nes_2bpp_chr_2_pattern_tables",
+   "id": "chr.room2f",
+   "path": "graphics/chr/chr_room2f.bin",
+   "sha256": "00f1f56562071baa225a7a8ceafd29a12c0fc98b275f9bd76840647c24779502"
+  },
+  {
+   "category": "graphics.tilemaps",
+   "height_tiles": 24,
+   "id": "tilemap.room0",
+   "kind": "background",
+   "width_tiles": 60
+  },
+  {
+   "category": "graphics.tilemaps",
+   "height_tiles": 4,
+   "id": "tilemap.hud",
+   "kind": "hud",
+   "width_tiles": 32
+  },
+  {
+   "category": "graphics.tilemaps",
+   "height_tiles": 24,
+   "id": "tilemap.room0e",
+   "kind": "background",
+   "width_tiles": 312
+  },
+  {
+   "category": "graphics.tilemaps",
+   "height_tiles": 24,
+   "id": "tilemap.room13",
+   "kind": "background",
+   "width_tiles": 276
+  },
+  {
+   "category": "graphics.tilemaps",
+   "height_tiles": 24,
+   "id": "tilemap.room15",
+   "kind": "background",
+   "width_tiles": 340
+  },
+  {
+   "category": "graphics.tilemaps",
+   "height_tiles": 24,
+   "id": "tilemap.room11",
+   "kind": "background",
+   "width_tiles": 224
+  },
+  {
+   "category": "graphics.tilemaps",
+   "height_tiles": 24,
+   "id": "tilemap.room2d",
+   "kind": "background",
+   "width_tiles": 240
+  },
+  {
+   "category": "graphics.tilemaps",
+   "height_tiles": 24,
+   "id": "tilemap.room2e",
+   "kind": "background",
+   "width_tiles": 240
+  },
+  {
+   "category": "graphics.tilemaps",
+   "height_tiles": 24,
+   "id": "tilemap.room2f",
+   "kind": "background",
+   "width_tiles": 240
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "bank1:$B983-$B9A9",
+    "fixed:$BDD6-$BE6D"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room0_bg",
+   "role": "background"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "bank1:$B980-$B982",
+    "fixed:$C19F/$C1D0"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room0_sprites",
+   "role": "sprites"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "tools/fceux/palettes/FCEUX.pal"
+   ],
+   "format": "json_64x3_rgb",
+   "id": "presentation.nes_rgb_fceux",
+   "role": "presentation_rgb"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "bank1:$B9C4-$B9FA",
+    "bank1:$BDD6-$BE6D"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room0e_bg",
+   "role": "background"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "fixed:$C1D2-$C1E1",
+    "fixed:$C19F-$C1D0"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room0e_sprites",
+   "role": "sprites"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "bank1:$B9C4-$B9ED",
+    "bank1:$BDD6-$BE6D"
+   ],
+   "format": "nes_2c02_color_indices",
+   "id": "palette.room13_bg"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "fixed:$C19F-$C1D0",
+    "fixed:$C1D2-$C1E1"
+   ],
+   "format": "nes_2c02_color_indices",
+   "id": "palette.room13_sprites"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "bank1:$B9EE-$BA17",
+    "bank1:$BDD6-$BE6D"
+   ],
+   "format": "nes_2c02_color_indices",
+   "id": "palette.room15_bg"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "fixed:$C19F-$C1D0",
+    "fixed:$C1D2-$C1E1",
+    "bank1:$BDD6-$BE6D",
+    "bank1:$B9EE-$B9F0"
+   ],
+   "format": "nes_2c02_color_indices",
+   "id": "palette.room15_sprites"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "phase13:palette.room11_bg",
+    "bank1:$BA32"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room11_bg",
+   "role": "background"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "phase13:palette.room11_sprites",
+    "bank1:$C1D2+room override"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room11_sprites",
+   "role": "sprites"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "phase13:palette.room2d_bg",
+    "bank1:$BD3E"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2d_bg",
+   "role": "background"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "phase13:palette.room2d_sprites",
+    "bank1:$C1D2+room override"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2d_sprites",
+   "role": "sprites"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "phase13:palette.room2e_bg",
+    "bank1:$BD3E"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2e_bg",
+   "role": "background"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "phase13:palette.room2e_sprites",
+    "bank1:$C1D2+room override"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2e_sprites",
+   "role": "sprites"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "phase13:palette.room2f_bg",
+    "bank1:$BD68"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2f_bg",
+   "role": "background"
+  },
+  {
+   "category": "graphics.palettes",
+   "evidence": [
+    "phase13:palette.room2f_sprites",
+    "bank1:$C1D2+room override"
+   ],
+   "format": "json_nes_color_indices",
+   "id": "palette.room2f_sprites",
+   "role": "sprites"
+  },
+  {
+   "category": "graphics.sprite_tables",
+   "evidence": [
+    "fixed:$E383 table",
+    "fixed:$D522-$D63A engine"
+   ],
+   "format": "expanded_metasprite_parts",
+   "id": "sprites.player_metasprites",
+   "path": "graphics/sprites/player_metasprites.json",
+   "sha256": "7976620b2e49ee2aedf0b1d9e145066a8ac1eb3023ef182a16f60561d70c4bd9"
+  },
+  {
+   "category": "graphics.animations",
+   "evidence": [
+    "fixed:$D151-$D18F",
+    "fixed:$D191-$D24x",
+    "fixed:$D12E-$D150"
+   ],
+   "format": "animation_state_scripts",
+   "id": "animations.player",
+   "path": "graphics/sprites/animations.json",
+   "sha256": "7def2fbbd2036c03b5108c8b322b3d56ac2aaf1a43452495ae5d726b205ea933"
+  },
+  {
+   "category": "graphics.decor",
+   "evidence": [
+    "phase7:t13_object_graphics.records[9]",
+    "bank3:$8613",
+    "validation:OAM $84-$90"
+   ],
+   "id": "decor.room0",
+   "path": "graphics/decor/room0_decor.json",
+   "sha256": "877ce33233a773ad8f690bd4216617c3670790ddaee2fd624a20fb2dc5688c9b"
+  },
+  {
+   "byte_length": 209966,
+   "category": "graphics.metasprites",
+   "descriptor_count": 121,
+   "evidence": [
+    "fixed:$E383-$E474 pointer table",
+    "fixed:$D63F-$D7BE draw routine",
+    "evidence:phase14/evidence/metasprite_descriptor_inventory.json",
+    "evidence:phase14/reports/METASPRITE_ANALYSIS.md"
+   ],
+   "format": "game_ir_metasprite_descriptors_v1",
+   "id": "metasprite.descriptors_E383",
+   "path": "graphics/metasprites/metasprite_descriptors.json",
+   "sha256": "4271b34e5a115d248a1209fe22672500f652853caef135aa71830be074305516"
+  },
+  {
+   "byte_length": 1048,
+   "category": "audio",
+   "evidence": [
+    "fixed:$F98D/$F9AE",
+    "bank8:$9C32",
+    "fixed:$FF12"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_9",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_9.json",
+   "sha256": "9d07983a53bf9d0462b2af4b13ec0a13110c6b0be24aec1608ee00041704e2d8"
+  },
+  {
+   "byte_length": 494,
+   "category": "audio",
+   "evidence": [
+    "bank0:$899A[0]=$0B",
+    "fixed:$EFF0"
+   ],
+   "format": "json_music_descriptor",
+   "id": "audio.music_song_11",
+   "kind": "music",
+   "path": "audio/assets/music_song_11.json",
+   "sha256": "1c8cc06dfe028b3a3232a09e515d50988c7b42bf0c4919219c2a04c660171e49"
+  },
+  {
+   "byte_length": 905,
+   "category": "audio",
+   "evidence": [
+    "fixed:$F98D-$F9AD",
+    "fixed:$F9AE[12]",
+    "bank0:$8A5D",
+    "bank0:$8BC6"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_12",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_12.json",
+   "sha256": "1fd13e0e6aa87ade8a4738404db446af872cc9dd4f3c6e25e44ef953950472d8"
+  },
+  {
+   "byte_length": 894,
+   "category": "audio",
+   "evidence": [
+    "fixed:$F98D-$F9AD",
+    "fixed:$F9AE[15]",
+    "bank0:$A5B1"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_15",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_15.json",
+   "sha256": "68d889d38b0992b9d560e24549b87ec16b5c9f75f6858be4d12e6760b9bfd0d8"
+  },
+  {
+   "byte_length": 931,
+   "category": "audio",
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_6",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_6.json",
+   "sha256": "b248c232428732be0b06811e9e1bc0775dae5c9d2c3bd6aa6ec47aaf5f81e7e4"
+  },
+  {
+   "byte_length": 907,
+   "category": "audio",
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_19",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_19.json",
+   "sha256": "c7dbed22bf4f9156e17f1aecd88c7989e7148de4d9a6482b6002a8a9850d49e8"
+  },
+  {
+   "byte_length": 928,
+   "category": "audio",
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD",
+    "bank0:$9DDC"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_14",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_14.json",
+   "sha256": "77e1d4cf0650296a74e720d483bea9c332b202e85c68fafb9a87e4e8fb7652d9"
+  },
+  {
+   "byte_length": 934,
+   "category": "audio",
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD",
+    "bank0:$9DDC"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_18",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_18.json",
+   "sha256": "38297a19c848a49085aa43454ddae7d8ce72a97dbefcd2fac3d4861391c00026"
+  },
+  {
+   "byte_length": 972,
+   "category": "audio",
+   "evidence": [
+    "phase4:SFX trigger API",
+    "fixed:$F98D-$F9AD",
+    "bank0:$9DDC"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_3",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_3.json",
+   "sha256": "4dc7e5741632e52f7e9e98e2c2b103e65ddb218e0349d54c4d3bd7a85a995ecf"
+  },
+  {
+   "byte_length": 938,
+   "category": "audio",
+   "evidence": [
+    "fixed:$F98D/$F9AE[16]"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_16",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_16.json",
+   "sha256": "1008b77cc9763fdc67ded7fcc6a57b3536ae668dade65f157ed759c40cdfefd5"
+  },
+  {
+   "byte_length": 946,
+   "category": "audio",
+   "evidence": [
+    "fixed:$F98D/$F9AE[8]"
+   ],
+   "format": "json_sfx_descriptor",
+   "id": "audio.sfx_8",
+   "kind": "sfx",
+   "path": "audio/assets/sfx_8.json",
+   "sha256": "25781eb40c5fc5428fcc06aec967b5911aa4acefe989bdda2572f966c9362902"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$86F5-$8725"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.move_speed",
+   "length": 49,
+   "path": "scripts/tables/table_move_speed.json",
+   "sha256": "b8025cec50fc37440e65da83525b1289b26d3dbfdb49937a23deb3bdaa713322"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$919E-$9220",
+    "bank1:$8AB3-$8B96",
+    "phase7:t02_script_table"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler0_oscillating",
+   "length": 228,
+   "path": "scripts/tables/table_t02_handler0_oscillating.json",
+   "sha256": "0fda0d2afd8a31e1df1a7a3abf1e2923570ca710c32184637b47ec9254433bca"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9365-$93C9",
+    "bank1:$8BA0-$8C17",
+    "phase7:t02_script_table"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler2_toggle",
+   "length": 120,
+   "path": "scripts/tables/table_t02_handler2_toggle.json",
+   "sha256": "40139c72bfe4980dc8ff96d849979025b9bc37696a022e42094672d9e3251502"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$93CA-$942E",
+    "bank1:$8C18-$8C3B",
+    "phase7:t02_script_table"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler3_toggle",
+   "length": 36,
+   "path": "scripts/tables/table_t02_handler3_toggle.json",
+   "sha256": "f3c7495e7309d12df7cdb35c8e2403c60f5a0d95f4256214f06c74321ec8510e"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$8456-$845C",
+    "bank0:$84D7-$84E6",
+    "fixed:$D4F6-$D508"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.song_request_by_room",
+   "length": 50,
+   "path": "scripts/tables/table_song_request_by_room.json",
+   "sha256": "8c72e6aa2cc85b3cce33c06beb56e604e57f6980564f7aea67fd6eb840a0f0e0"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "fixed:$F8E6-$F908",
+    "bank1:$9167-$918F"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room_visit_group",
+   "length": 256,
+   "path": "scripts/tables/table_room_visit_group.json",
+   "sha256": "bea5aebe2536064e80929aa95d572b49ee1b555610d76f7c80646020db95bee0"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "fixed:$F918-$F91F",
+    "fixed:$F8E6-$F908"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room_visit_bit_masks",
+   "length": 8,
+   "path": "scripts/tables/table_room_visit_bit_masks.json",
+   "sha256": "774f7849fb4cff62f4ca16a3df93d024d0c7b8446ae494525fe65e30f8aa4f27"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$B8C5-$B8F9",
+    "bank0:$B7EA-$B84F"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b8c5_effects",
+   "length": 102,
+   "path": "scripts/tables/table_b8c5_effects.json",
+   "sha256": "c2030351d2f1937e697f5c1daa070f7bdc930229abbc4e938a7079e48eed3fc2"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$B948-$B975",
+    "bank0:$B84F-$B86E"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b8c5_moves",
+   "length": 32,
+   "path": "scripts/tables/table_b8c5_moves.json",
+   "sha256": "4ad3f8a2f63a0a19e9980c452b77e42f27c7254e9ee3a20109ad2261492a2c10"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$997A-$998F",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_arp_pointers",
+   "length": 22,
+   "path": "scripts/tables/table_audio_arp_pointers.json",
+   "sha256": "f9234573a1392c1f9ba5d6d85b7a781e36b74ca8adc01ffc63312ce6181219d6"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9990-$9C31",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_arp_sequences",
+   "length": 674,
+   "path": "scripts/tables/table_audio_arp_sequences.json",
+   "sha256": "e4228dd8ea3bb509daec0e4fcea21439afd890e7ecf5723a747120b57ed9ef2d"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$ADB1-$AE60",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_music_instruments",
+   "length": 176,
+   "path": "scripts/tables/table_audio_music_instruments.json",
+   "sha256": "b1b7f9402a0a93567809f31a74b50adfb7cdbd17645a506f19ee778aca702db3"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9A48-$9AD1",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_pattern_ptr_hi",
+   "length": 138,
+   "path": "scripts/tables/table_audio_pattern_ptr_hi.json",
+   "sha256": "666eb2dbec3f4890a23d7f6dbf934304d519a1d913c36aba87df6321d99529d6"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$99BE-$9A47",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_pattern_ptr_lo",
+   "length": 138,
+   "path": "scripts/tables/table_audio_pattern_ptr_lo.json",
+   "sha256": "338880220d649d50cc31865ce78b505d399d1e6cf458db0fcebd07c8d9d37c0e"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:pattern grammar exact tiling $9CF8-$ADB0",
+    "bank8:$9CF8-$ADB0",
+    "phase11:audio capture differential"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_pattern_region",
+   "length": 4281,
+   "path": "scripts/tables/table_audio_pattern_region.json",
+   "sha256": "cd4a4f74f3a006524c4232711ce7e35c46b2307b8d4b563ebd2cdd2190293905"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9BC6-$9C25",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_period_high",
+   "length": 96,
+   "path": "scripts/tables/table_audio_period_high.json",
+   "sha256": "f7aa10ce030d9a912fd61d9806064845e3f5d2e32895d986d9787a255cab4d02"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B66-$9BC5",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_period_low",
+   "length": 96,
+   "path": "scripts/tables/table_audio_period_low.json",
+   "sha256": "b7a43add6b780a1db89d43ff8046fda0b4953d2d7bc3a437eac04e9493fdc72e"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:SFX trigger API / fixed tables",
+    "fixed:$F9C3-$F9D5",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_channel_by_song",
+   "length": 19,
+   "path": "scripts/tables/table_audio_sfx_channel_by_song.json",
+   "sha256": "f9c46462c9de915e9170cf3b5c36bfc6b071688785e76485d72f220982091e64"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:SFX trigger API / fixed tables",
+    "fixed:$F9AE-$F9C2",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_channel_fixed",
+   "length": 21,
+   "path": "scripts/tables/table_audio_sfx_channel_fixed.json",
+   "sha256": "b33b307e357cf93e0e5f9f8778582dba5c6a9afd9de3d9be00891f67acb757e9"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:SFX trigger API / fixed tables",
+    "fixed:$FF00-$FF29",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_fixed_table",
+   "length": 42,
+   "path": "scripts/tables/table_audio_sfx_fixed_table.json",
+   "sha256": "beb8010dbf598ee33268f946ab5ecc1146efae16474433b46544c1920df7f91d"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9C32-$9CD9",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_instruments",
+   "length": 168,
+   "path": "scripts/tables/table_audio_sfx_instruments.json",
+   "sha256": "c038ff2be39f417d71f4332c6c5f2cbdb42499e5ea9368e9e3549d9896b91adb"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank8:$9962-$9979",
+    "phase4:SFX request reader (no caller found)"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_sfx_request_map",
+   "length": 10,
+   "path": "scripts/tables/table_audio_sfx_request_map.json",
+   "sha256": "233c399089d6dfaa9259355bbf36e28cead922200c4fa7a4818ce7e77f5ad70f"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9AE6-$9AF9",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch0_hi",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch0_hi.json",
+   "sha256": "b6fa2d772242ca2a1cd192e1fc840330dc80799afec735162c20d48052330a96"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9AD2-$9AE5",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch0_lo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch0_lo.json",
+   "sha256": "d5de22a5b201676dd65dca4e13776fbb94f1ef9c60259acf447a62eb283f9835"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B0E-$9B21",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch1_hi",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch1_hi.json",
+   "sha256": "1750f63dd4b1dc2d23a3bc89598725632ca8caa92edaa9b5778347411de23a98"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9AFA-$9B0D",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch1_lo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch1_lo.json",
+   "sha256": "f9615fa2dc02f69980f59992e779b4740e63a0fb1708734f924fd69d3a1b94a5"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B36-$9B49",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch2_hi",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch2_hi.json",
+   "sha256": "13857598d2c77ea1244af99c7e1ae9ad39afc3088d2b0bfdfeed905becabfb4c"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B22-$9B35",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch2_lo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch2_lo.json",
+   "sha256": "a1f0c40164b49647219adb7c1987dba72e78eff240b0d4af1363e5611cbebdf6"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B5E-$9B71",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch3_hi",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch3_hi.json",
+   "sha256": "4f95e8384e4a0b59ea6e4afd3790b423a29c7373ae27fba3e6384fb8f4b88824"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9B4A-$9B5D",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_song_ch3_lo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_song_ch3_lo.json",
+   "sha256": "9fbc8eb765d50ef9417bade63b63593facad1570e0524dada2c1fc973978706d"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase4:APU driver tables",
+    "bank8:$9CE4-$9CF7",
+    "revalidated Phase 11"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.audio_tempo",
+   "length": 20,
+   "path": "scripts/tables/table_audio_tempo.json",
+   "sha256": "db8699c7c4345db1d91159f42d79ce1bc575b0deca37cd9668e228a113b4554b"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9FDC-$9FED",
+    "fixed:$F482-$F4B7 dispatcher",
+    "phase11:entry dispatch",
+    "bank1:$BDE3"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room0",
+   "length": 18,
+   "path": "scripts/tables/table_aux_script_stream_room0.json",
+   "sha256": "eee2c6fe469ef1fd7c4a6a8e68d6f02dea4c254f482b4c027ff603bb34255c5f"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$A790-$A7B0",
+    "fixed:$F482-$F4B7 dispatcher",
+    "phase11:entry dispatch",
+    "bank1:$F4E1"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room0e",
+   "length": 33,
+   "path": "scripts/tables/table_aux_script_stream_room0e.json",
+   "sha256": "42b32a463f0858cf9501c4297c2bc9c769a18ee848a31703bf6c1c09837fcbc0"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$A75B-$A779",
+    "fixed:$F482-$F4B7 dispatcher",
+    "phase11:entry dispatch",
+    "bank1:$F4E1"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room13",
+   "length": 31,
+   "path": "scripts/tables/table_aux_script_stream_room13.json",
+   "sha256": "936029d05d91ba55ef6dd2a01f0c00b322c21758802d4e9e2d89720d0ebac599"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank13:$B31F-$B3CC",
+    "fixed:$EF88-$EF9C main-loop call via bank select $C017=13",
+    "fixed:$C200/$F918 group/mask tables",
+    "bank13:$B3CC-$B49E  211-byte room-id list scanned by bank13 $B31F; 210 secret entries indexed by table position, $FF terminator"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_rooms",
+   "length": 211,
+   "path": "scripts/tables/table_secret_rooms.json",
+   "sha256": "7f8381983e7531046ae9c3cec9adad13b01934914c6c3fc89e0d5e80ef750a5e"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank13:$B31F-$B3CC",
+    "fixed:$EF88-$EF9C main-loop call via bank select $C017=13",
+    "fixed:$C200/$F918 group/mask tables",
+    "bank13:$B572-$B644  211-byte world X high-byte table for hidden secrets (bank13 $B31F)"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_x_hi",
+   "length": 211,
+   "path": "scripts/tables/table_secret_x_hi.json",
+   "sha256": "218c7349b9716f81319cb17bcea08d1227e103f9ef3de652278ebbc88daec9ea"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank13:$B31F-$B3CC",
+    "fixed:$EF88-$EF9C main-loop call via bank select $C017=13",
+    "fixed:$C200/$F918 group/mask tables",
+    "bank13:$B49F-$B571  211-byte world X low-byte table for hidden secrets (bank13 $B31F)"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_x_lo",
+   "length": 211,
+   "path": "scripts/tables/table_secret_x_lo.json",
+   "sha256": "3ea5ed8ef06d298b9f298003cfea6cf84a552a277f68cb72968be6136ed0877e"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank13:$B31F-$B3CC",
+    "fixed:$EF88-$EF9C main-loop call via bank select $C017=13",
+    "fixed:$C200/$F918 group/mask tables",
+    "bank13:$B645-$B717  211-byte screen Y table for hidden secrets (bank13 $B31F)"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_y",
+   "length": 211,
+   "path": "scripts/tables/table_secret_y.json",
+   "sha256": "af62b92e43ea4d84f7ea340f1ecfb5b475d429be63ce286ac0e090c9a4c22ad4"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$969A-$9734 init",
+    "bank1:$9734-$985F per-frame",
+    "bank1:$8E94-$8F13"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler6_meters",
+   "length": 128,
+   "path": "scripts/tables/table_t02_handler6_meters.json",
+   "sha256": "444c350860419837ca92c3535679d25a77758c790494fb9e4b0a504ebd8fc50f"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9924-$9AAB",
+    "bank1:$8D4B-$8DBB",
+    "fixed:$C200[70]=8",
+    "phase12:Room 0x0F T02 entry 70"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler8_bouncing",
+   "length": 112,
+   "path": "scripts/tables/table_t02_handler8_bouncing.json",
+   "sha256": "7749d1172b4445ecc2028592e6039b874ae64acd7bae83c2c9ee8ee74953b152"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9AB4-$9ACB",
+    "bank1:$9991-$9AAB"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler8_vectors",
+   "length": 24,
+   "path": "scripts/tables/table_t02_handler8_vectors.json",
+   "sha256": "18e65c98bc15d1378d9c1540a91545a02005431778a1b0b7edcf778c940e9c57"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$9DA6-$9DDB",
+    "bank0:$9DDC-$9FED"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.script_lift_rooms",
+   "length": 54,
+   "path": "scripts/tables/table_script_lift_rooms.json",
+   "sha256": "ee4b10fb08d9c495a721ee0eadee15024f23083a6a8f7ff018a30b1d2c16b9f5"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$A8A4-$A8C1",
+    "fixed:$F482-$F4B7",
+    "bank0:$8966",
+    "bank0:$87E4"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room15",
+   "length": 30,
+   "path": "scripts/tables/table_aux_script_stream_room15.json",
+   "sha256": "8b57df3a8c1dd0e4c2ebc46fb970d2ef91bc9be4dc59134a5ea72925e6b9b348"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$BA4B-$BAC9",
+    "bank0:$B86E-$B87D"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b8c5_cooldown_y_offsets",
+   "length": 16,
+   "path": "scripts/tables/table_b8c5_cooldown_y_offsets.json",
+   "sha256": "3715132dd640150807c83fb8a9765d193efce1494810dfeaefdd7c318f5325d6"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank13:$B360-$B36B",
+    "bank13:$B31F-$B32E",
+    "fixed:$FCB6-$FCBC"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.secret_tile_sequence",
+   "length": 7,
+   "path": "scripts/tables/table_secret_tile_sequence.json",
+   "sha256": "2747b11e9a16066ae39d4797e71517ffe27c3875af06f05bb1378825cf9541ce"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$A949-$A958",
+    "fixed:$F482-$F4B7",
+    "handler:$95DA",
+    "handler:$87A5",
+    "handler:$B9FA",
+    "handler:$A30D"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room11",
+   "length": 16,
+   "path": "scripts/tables/table_aux_script_stream_room11.json",
+   "sha256": "522c4bb3dc81becce46079f455d05e9b7b1b9466b005014c11aa4eeac7444618"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$B62D-$B663",
+    "fixed:$F482-$F4B7",
+    "handler:$BAFC",
+    "handler:$8966",
+    "handler:$B8D3",
+    "handler:$87E4"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room2d",
+   "length": 55,
+   "path": "scripts/tables/table_aux_script_stream_room2d.json",
+   "sha256": "81fef40efdd9f58fb21037145b11a5799391d7155fea09798520f6c92f1a103e"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$B6C1-$B704",
+    "fixed:$F482-$F4B7",
+    "handler:$99A2",
+    "handler:$8966",
+    "handler:$B8D3",
+    "handler:$87E4"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room2e",
+   "length": 68,
+   "path": "scripts/tables/table_aux_script_stream_room2e.json",
+   "sha256": "46c13190b2bfdc4cdfe7869a442655e2494e121d463ca0ae3d7a00b7bbe804de"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$B793-$B7B5",
+    "fixed:$F482-$F4B7",
+    "handler:$B129",
+    "handler:$8966",
+    "handler:$B8D3",
+    "handler:$87E4"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.aux_script_stream_room2f",
+   "length": 35,
+   "path": "scripts/tables/table_aux_script_stream_room2f.json",
+   "sha256": "358a88b2b5e3eeeb208c355ac89056316949e6cfaef16c2d349b66b91f848979"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9C51-$9D59",
+    "bank1:$8F94-$9073",
+    "phase13:T02 handler 10"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler10_moving",
+   "length": 224,
+   "path": "scripts/tables/table_t02_handler10_moving.json",
+   "sha256": "635428c7ffcb994f946f0ca857712950353c88743f838a63c33fa16925520bf0"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9F13-$9F89",
+    "bank1:$9074-$908E",
+    "phase13:T02 handler 12"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler12_visited_bonus",
+   "length": 27,
+   "path": "scripts/tables/table_t02_handler12_visited_bonus.json",
+   "sha256": "1c527e4fffdb8eab87110d917c069d951f4e5deeda65574c1555cd610e409f05"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$95D5-$9697",
+    "bank1:$8C8D-$8D22",
+    "phase13:T02 handler 5"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler5_oscillating",
+   "length": 150,
+   "path": "scripts/tables/table_t02_handler5_oscillating.json",
+   "sha256": "b01dc16f961511f37534cf87a6826b8c81f37a23c3346c184549ce7c3da6ff71"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9924-$9AAB",
+    "bank1:$8D4B-$8E00",
+    "phase13:Room 0x2E T02 entry 314 param 25"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler8_bouncing_26",
+   "length": 182,
+   "path": "scripts/tables/table_t02_handler8_bouncing_26.json",
+   "sha256": "a9231634455b93348531186a93035542ca5bc9756516d6acb95c82049fd1f553"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9C2B-$9C42",
+    "bank1:$9ADA-$9C22"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler9_vectors",
+   "length": 24,
+   "path": "scripts/tables/table_t02_handler9_vectors.json",
+   "sha256": "682a95f9dd128eb3c2e928b34ffea9ab7184c7f5acf38610a861e032dd363ac7"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9ADA-$9C22",
+    "bank1:$8E01-$8E93",
+    "phase13:T02 handler 9"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_handler9_wander",
+   "length": 147,
+   "path": "scripts/tables/table_t02_handler9_wander.json",
+   "sha256": "9cefb2841146fd5774506abd171a7105c7f8b53bfd6e34e06db44278b3c9e565"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9167-$918F",
+    "fixed:$C200-$C2FF",
+    "phase13:T02 visited-bit wrap analysis"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_visited_flag_groups",
+   "length": 256,
+   "path": "scripts/tables/table_t02_visited_flag_groups.json",
+   "sha256": "c1ca9ee53a8d6b6018ee677f9e182093adde753ec40ef98a84a3e5ffd9f04490"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank1:$9167-$918F",
+    "fixed:$F918-$F91F",
+    "phase13:T02 visited-bit analysis"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t02_visited_flag_masks",
+   "length": 8,
+   "path": "scripts/tables/table_t02_visited_flag_masks.json",
+   "sha256": "2426f74fca6c52218d5a0e8b82c03278c1453cf0025f8c88a4984d312660f1b3"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "fixed:$F599-$F81E",
+    "bank0:$8BC0-$8C2C byte6 handler index",
+    "bank0:$882D-$888A new-game compact copy"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t13_records",
+   "length": 640,
+   "path": "scripts/tables/table_t13_records.json",
+   "sha256": "ad4f7a421431810360b292b7cca04155d3f3842a3ecd1d2d28a7c29d166092cd"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$8C80-$8CF1 item handler 1",
+    "bank0:$A54D-$A5D3 scripted transition scan"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.t13_door_transitions",
+   "length": 403,
+   "path": "scripts/tables/table_t13_door_transitions.json",
+   "sha256": "744fc91fb24ff927b86b5f7baaf5c85536acce08574118f91d74eda827483792"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$B344-$B39D",
+    "bank0:$B39E-$B3D9 pointer table (palindromic 1..15/16..30)",
+    "evidence:phase14/evidence/b43f_branch_ledger.json#tables"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b43f_nest_descriptors",
+   "length": 90,
+   "path": "scripts/tables/table_b43f_nest_descriptors.json",
+   "sha256": "df6180144afa1619fee8527913c9ccf28ce9ba1aa16049f31f1e670b9901179e"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$B3DA-$B3E1",
+    "evidence:phase14/evidence/b43f_branch_ledger.json#tables"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b43f_stage_masks",
+   "length": 8,
+   "path": "scripts/tables/table_b43f_stage_masks.json",
+   "sha256": "45bb1940751707ebb9bf81300c1688a33a81c094666932b72d8b39d346f8c57d"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$B7E2-$B7E9",
+    "evidence:phase14/evidence/b43f_branch_ledger.json#tables"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b43f_egg_motion",
+   "length": 8,
+   "path": "scripts/tables/table_b43f_egg_motion.json",
+   "sha256": "918040fb244acbc274bdd8dbd1ec648be8eaecb7326b941172745b945a159dac"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank3:$BA32-$BA4F",
+    "bank3:$B9D8-$BA31 digit draw routine"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.fc11_digit_masks",
+   "length": 30,
+   "path": "scripts/tables/table_fc11_digit_masks.json",
+   "sha256": "2a2e2d8cf68f3b5f10c956f4aa383a877fd69cd169258c03c77c56781cb9124a"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$BAFC-$BB79",
+    "bank0:$BB7A-$BB7D"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.control_machine_attrs",
+   "length": 4,
+   "path": "scripts/tables/table_control_machine_attrs.json",
+   "sha256": "61a9de0e11071b0f191f73bd7d5d4a335f2e2fcb5be24e60affe50e6442dee05"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "fixed:$E03B-$E042",
+    "evidence:phase13-static/evidence/collision_evidence.json"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.collision_mask_e03b",
+   "length": 8,
+   "path": "scripts/tables/table_collision_mask_e03b.json",
+   "sha256": "3163f7da3dbce162fa37d2f65cf2fbbfb452dfccf87107c5b44d2f684865ba28"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "fixed:$C200-$C2FF",
+    "evidence:phase13-static/evidence/collision_evidence.json"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.collision_group_c200",
+   "length": 256,
+   "path": "scripts/tables/table_collision_group_c200.json",
+   "sha256": "6acd9be76038072e6eefcb8122e166ae257391a47ae5f8b9e97d599218d193e1"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase13:room11 collision",
+    "fixed:$DFE0-$E03A"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room11_aux",
+   "length": 32,
+   "path": "scripts/tables/table_room11_aux.json",
+   "sha256": "a9e061015658c194d55d5ddbbcf7ba277306616bedc4c9b826375fc63c5dcfec"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase13:room2d collision",
+    "fixed:$DFE0-$E03A"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room2d_aux",
+   "length": 32,
+   "path": "scripts/tables/table_room2d_aux.json",
+   "sha256": "6086c07fc653e97d421975ab92a0ebfd56df1a508c64197884a12ca7d363e6f1"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase13:room2e collision",
+    "fixed:$DFE0-$E03A"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room2e_aux",
+   "length": 32,
+   "path": "scripts/tables/table_room2e_aux.json",
+   "sha256": "180c9df84dd9e8c312d259be9c3751cd921b2f378b9a90940c88d97d66f9638d"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "phase13:room2f collision",
+    "fixed:$DFE0-$E03A"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.room2f_aux",
+   "length": 32,
+   "path": "scripts/tables/table_room2f_aux.json",
+   "sha256": "03aab8fe57713c22ef546e1346de64de4963926f8b9070b0a9aba57d0d73a1b5"
+  },
+  {
+   "category": "table",
+   "evidence": [
+    "bank0:$B3E2-$B417",
+    "bank0:$B5D8-$B721",
+    "evidence:phase14/evidence/b43f_branch_ledger.json#stage_table"
+   ],
+   "format": "json_object_with_values_array",
+   "id": "table.b43f_stage_draws",
+   "length": 750,
+   "path": "scripts/tables/table_b43f_stage_draws.json",
+   "sha256": "9af9ae60f199e4a48b65dd00bfc0f104bed093ca4fb67853f68b7e0fc49889ef"
+  },
+  {
+   "category": "item_handler",
+   "classification": "stub",
+   "handler_cpu": "$8C2F",
+   "id": "itemhandler.00",
+   "kind": "noop",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$8C80",
+   "id": "itemhandler.01",
+   "kind": "door_transition_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$8CF2",
+   "id": "itemhandler.02",
+   "kind": "room_animation_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$9FF0",
+   "id": "itemhandler.03",
+   "kind": "lift_table_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "stub",
+   "handler_cpu": "$A1FC",
+   "id": "itemhandler.04",
+   "kind": "dispatch_guard_stub",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$8DD2",
+   "id": "itemhandler.05",
+   "kind": "scripted_room_gate",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$96AA",
+   "id": "itemhandler.06",
+   "kind": "hitbox_room_action",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$9080",
+   "id": "itemhandler.07",
+   "kind": "sliding_tile_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$9B31",
+   "id": "itemhandler.08",
+   "kind": "room_animation_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$A774",
+   "id": "itemhandler.09",
+   "kind": "world_x_flag_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$90BF",
+   "id": "itemhandler.10",
+   "kind": "hitbox_room_action",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$90F0",
+   "id": "itemhandler.11",
+   "kind": "slot_scan_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$94BE",
+   "id": "itemhandler.12",
+   "kind": "sliding_tile_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$95B1",
+   "id": "itemhandler.13",
+   "kind": "flag_room_action",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$913F",
+   "id": "itemhandler.14",
+   "kind": "slot_scan_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$8E44",
+   "id": "itemhandler.15",
+   "kind": "flag_room_action",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$9011",
+   "id": "itemhandler.16",
+   "kind": "sliding_tile_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$904D",
+   "id": "itemhandler.17",
+   "kind": "sliding_tile_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$94FD",
+   "id": "itemhandler.18",
+   "kind": "flag_room_action",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$918F",
+   "id": "itemhandler.19",
+   "kind": "slot_scan_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$93DD",
+   "id": "itemhandler.20",
+   "kind": "slot_scan_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$921E",
+   "id": "itemhandler.21",
+   "kind": "slot_scan_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$AAA3",
+   "id": "itemhandler.22",
+   "kind": "slot_scan_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$ABC6",
+   "id": "itemhandler.23",
+   "kind": "room_animation_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$9C49",
+   "id": "itemhandler.24",
+   "kind": "cymbals_handler",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$9CF2",
+   "id": "itemhandler.25",
+   "kind": "hitbox_room_action",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$AC8F",
+   "id": "itemhandler.26",
+   "kind": "room_animation_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$AF64",
+   "id": "itemhandler.27",
+   "kind": "room_animation_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$AD4F",
+   "id": "itemhandler.28",
+   "kind": "room_animation_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$AFF2",
+   "id": "itemhandler.29",
+   "kind": "sliding_tile_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$B064",
+   "id": "itemhandler.30",
+   "kind": "room_animation_effect",
+   "path": "items/item_handlers.json"
+  },
+  {
+   "category": "item_handler",
+   "classification": "decoded",
+   "handler_cpu": "$BACC",
+   "id": "itemhandler.31",
+   "kind": "hitbox_room_action",
+   "path": "items/item_handlers.json"
+  }
+ ],
+ "schema": "phase14-package-resource-index/1"
+}

@@ -1,0 +1,910 @@
+{
+  "schema": "rom-inspector-phase7-fa94-validation/1",
+  "module": "rom_inspector.phase7_verify",
+  "module_version": "1.0.0",
+  "inputs": {
+    "prg_path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+    "prg_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+    "decoder": "rom_inspector.chr_ram_timeline.FA94Decoder (frozen Phase 6)",
+    "independent_reference": "rom_inspector.fa94_reference.execute_fa94_reference (instruction-level 6502 execution of $FA94-$FBDB)"
+  },
+  "summary": {
+    "t11_stream_count": 18,
+    "total_streams_validated": 19,
+    "structurally_decoded": 19,
+    "independently_cross_checked": 19,
+    "runtime_corroborated": 4,
+    "runtime_corroborated_chr_t11_indices": [
+      0,
+      1,
+      14
+    ],
+    "runtime_corroborated_nametable": "nametable_82DC",
+    "runtime_unobserved_t11_indices": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17
+    ],
+    "synthetic_retained_lane_streams_tested": 160,
+    "synthetic_retained_lane_mismatches": 0,
+    "synthetic_zero_page_wrap_cases": 61,
+    "synthetic_max_zero_page_wrap_events": 26
+  },
+  "epistemic_separation": {
+    "structurally_decoded": "All 18 T11 streams and $82DC decode with fresh zero-page state: length is a positive multiple of 16, destination fits inside CHR-RAM (or nametable range), source stays inside its bank window, and the stream is consumed exactly.",
+    "runtime_corroborated": "Only T11 indices 0, 1, 14 (CHR) and $82DC (nametable, non-CHR via address filter) are corroborated 1:1 against runtime writes in Companion Capture 01 / Experiment A. The other 15 T11 streams are NOT runtime-validated.",
+    "independently_cross_checked": "All 19 streams are cross-checked against an independent instruction-level 6502 execution of the actual ROM routine $FA94-$FBDB (decoded bytes, consumed byte count and lane state $20-$2F/$33). This validates decoder semantics, not runtime reachability of the unobserved streams.",
+    "rule": "Structural decode plus reference execution is not a claim of universal runtime correctness."
+  },
+  "t11_streams": [
+    {
+      "stream_id": "T11[0]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 0,
+      "source_bank": 12,
+      "source_cpu_start": "$B96B",
+      "source_cpu_end": "$BEEE",
+      "raw_table_entry_hex": "6bb9000c",
+      "first_byte": "0x9D",
+      "units_count": 157,
+      "stream_header_bytes_hex": "9d09",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 2512,
+      "consumed_bytes": 1412,
+      "destination_start": "$0000",
+      "destination_end": "$09CF",
+      "destination_table_region": "pattern_table_0",
+      "decoded_sha256": "3ce42778542dbe982dafb87546525edd791eaeeb9cf386118fe3508f69412cca",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 127962,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "3ce42778542dbe982dafb87546525edd791eaeeb9cf386118fe3508f69412cca"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "runtime_corroborated",
+        "evidence": "EVD-0024/0027",
+        "scenario_operation_id": "OP-V01-FA45-001",
+        "label": "FA45(0)",
+        "runtime_frames": [
+          20,
+          34
+        ],
+        "observed_write_count": 2512,
+        "address_matches": 2512,
+        "value_matches": 2512,
+        "writer_pc_counts": {
+          "$FB43": 1256,
+          "$FB55": 1256
+        },
+        "dry_stream_indices": [
+          0,
+          2511
+        ]
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_corroborated"
+      ]
+    },
+    {
+      "stream_id": "T11[1]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 1,
+      "source_bank": 8,
+      "source_cpu_start": "$892F",
+      "source_cpu_end": "$904C",
+      "raw_table_entry_hex": "2f890088",
+      "first_byte": "0xFA",
+      "units_count": 250,
+      "stream_header_bytes_hex": "fa00",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 4000,
+      "consumed_bytes": 1822,
+      "destination_start": "$1000",
+      "destination_end": "$1F9F",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "e2c98b8dfad6fc51bcf4ba960b55bf760a68bf56a013c6a3cc5526d7219a3baf",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 167643,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "e2c98b8dfad6fc51bcf4ba960b55bf760a68bf56a013c6a3cc5526d7219a3baf"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "runtime_corroborated",
+        "evidence": "EVD-0024/0027",
+        "scenario_operation_id": "OP-V02-FA45-001",
+        "label": "FA45(1)",
+        "runtime_frames": [
+          621,
+          639
+        ],
+        "observed_write_count": 4000,
+        "address_matches": 4000,
+        "value_matches": 4000,
+        "writer_pc_counts": {
+          "$FB43": 2000,
+          "$FB55": 2000
+        },
+        "dry_stream_indices": [
+          12176,
+          16175
+        ]
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_corroborated"
+      ]
+    },
+    {
+      "stream_id": "T11[2]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 2,
+      "source_bank": 14,
+      "source_cpu_start": "$BB3F",
+      "source_cpu_end": "$BD8D",
+      "raw_table_entry_hex": "3fbb008e",
+      "first_byte": "0x50",
+      "units_count": 80,
+      "stream_header_bytes_hex": "5058",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 1280,
+      "consumed_bytes": 591,
+      "destination_start": "$1000",
+      "destination_end": "$14FF",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "50b840e93d62e48fa78e3b7741518b93acb7b73173059c52a6cbef0bb074421a",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 56646,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "50b840e93d62e48fa78e3b7741518b93acb7b73173059c52a6cbef0bb074421a"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[3]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 3,
+      "source_bank": 7,
+      "source_cpu_start": "$9939",
+      "source_cpu_end": "$9CD6",
+      "raw_table_entry_hex": "39999187",
+      "first_byte": "0x6E",
+      "units_count": 110,
+      "stream_header_bytes_hex": "6e46",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 1760,
+      "consumed_bytes": 926,
+      "destination_start": "$1910",
+      "destination_end": "$1FEF",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "ae030cafae63ba0afbba2a4a3cb088ebbe036a68da2bd5eaf38fa42a21ee7de7",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 83937,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "ae030cafae63ba0afbba2a4a3cb088ebbe036a68da2bd5eaf38fa42a21ee7de7"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[4]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 4,
+      "source_bank": 7,
+      "source_cpu_start": "$9939",
+      "source_cpu_end": "$9CD6",
+      "raw_table_entry_hex": "39990087",
+      "first_byte": "0x6E",
+      "units_count": 110,
+      "stream_header_bytes_hex": "6e46",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 1760,
+      "consumed_bytes": 926,
+      "destination_start": "$1000",
+      "destination_end": "$16DF",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "ae030cafae63ba0afbba2a4a3cb088ebbe036a68da2bd5eaf38fa42a21ee7de7",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 83937,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "ae030cafae63ba0afbba2a4a3cb088ebbe036a68da2bd5eaf38fa42a21ee7de7"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[5]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 5,
+      "source_bank": 10,
+      "source_cpu_start": "$B15C",
+      "source_cpu_end": "$B62D",
+      "raw_table_entry_hex": "5cb1008a",
+      "first_byte": "0x84",
+      "units_count": 132,
+      "stream_header_bytes_hex": "8403",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 2112,
+      "consumed_bytes": 1234,
+      "destination_start": "$1000",
+      "destination_end": "$183F",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "d44f4387b978f1e73e4c0f26d8f00c3475f205acdae3f4a5a7b1b3ae571ba9dc",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 113331,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "d44f4387b978f1e73e4c0f26d8f00c3475f205acdae3f4a5a7b1b3ae571ba9dc"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[6]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 6,
+      "source_bank": 7,
+      "source_cpu_start": "$B767",
+      "source_cpu_end": "$BCEA",
+      "raw_table_entry_hex": "67b70087",
+      "first_byte": "0x84",
+      "units_count": 132,
+      "stream_header_bytes_hex": "8451",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 2112,
+      "consumed_bytes": 1412,
+      "destination_start": "$1000",
+      "destination_end": "$183F",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "4ae225f457176994bf7cd709cab457adadd4e2e8b250b4a380e50590f7dd6f4b",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 127054,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "4ae225f457176994bf7cd709cab457adadd4e2e8b250b4a380e50590f7dd6f4b"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[7]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 7,
+      "source_bank": 8,
+      "source_cpu_start": "$B613",
+      "source_cpu_end": "$B8A2",
+      "raw_table_entry_hex": "13b60088",
+      "first_byte": "0x50",
+      "units_count": 80,
+      "stream_header_bytes_hex": "5003",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 1280,
+      "consumed_bytes": 656,
+      "destination_start": "$1000",
+      "destination_end": "$14FF",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "a09b6965b51c1f52eaaa53a61eca7ed0269453bf1c1c52df48979fd919a912ac",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 61611,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "a09b6965b51c1f52eaaa53a61eca7ed0269453bf1c1c52df48979fd919a912ac"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[8]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 8,
+      "source_bank": 10,
+      "source_cpu_start": "$B62E",
+      "source_cpu_end": "$BAD3",
+      "raw_table_entry_hex": "2eb6008a",
+      "first_byte": "0x84",
+      "units_count": 132,
+      "stream_header_bytes_hex": "8415",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 2112,
+      "consumed_bytes": 1190,
+      "destination_start": "$1000",
+      "destination_end": "$183F",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "6932b97decf2867f35837eeb3c2f8ada49a0d8324427f7800e9ddde5b74ad112",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 110623,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "6932b97decf2867f35837eeb3c2f8ada49a0d8324427f7800e9ddde5b74ad112"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[9]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 9,
+      "source_bank": 13,
+      "source_cpu_start": "$B1B7",
+      "source_cpu_end": "$B31D",
+      "raw_table_entry_hex": "b7b1508d",
+      "first_byte": "0x2B",
+      "units_count": 43,
+      "stream_header_bytes_hex": "2b05",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 688,
+      "consumed_bytes": 359,
+      "destination_start": "$1500",
+      "destination_end": "$17AF",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "8db250c10fdabb7d72d637acea549c36aa214d098c86e56cc070d8c779c5202c",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 33123,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "8db250c10fdabb7d72d637acea549c36aa214d098c86e56cc070d8c779c5202c"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[10]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 10,
+      "source_bank": 4,
+      "source_cpu_start": "$BF98",
+      "source_cpu_end": "$BFEF",
+      "raw_table_entry_hex": "98bf7b84",
+      "first_byte": "0x09",
+      "units_count": 9,
+      "stream_header_bytes_hex": "0915",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 144,
+      "consumed_bytes": 88,
+      "destination_start": "$17B0",
+      "destination_end": "$183F",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "ef9121eac2531cc74eaad711e84260925b26f5caf1b8916ea83acfe948189402",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 8058,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "ef9121eac2531cc74eaad711e84260925b26f5caf1b8916ea83acfe948189402"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[11]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 11,
+      "source_bank": 2,
+      "source_cpu_start": "$B9E5",
+      "source_cpu_end": "$BE97",
+      "raw_table_entry_hex": "e5b90082",
+      "first_byte": "0x84",
+      "units_count": 132,
+      "stream_header_bytes_hex": "8403",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 2112,
+      "consumed_bytes": 1203,
+      "destination_start": "$1000",
+      "destination_end": "$183F",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "23ab83e0baa516e48f9b13b4e3d83b323439a3f0133726681c2d227a222435aa",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 109714,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "23ab83e0baa516e48f9b13b4e3d83b323439a3f0133726681c2d227a222435aa"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[12]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 12,
+      "source_bank": 13,
+      "source_cpu_start": "$A451",
+      "source_cpu_end": "$A8AD",
+      "raw_table_entry_hex": "51a4000d",
+      "first_byte": "0x88",
+      "units_count": 136,
+      "stream_header_bytes_hex": "8808",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 2176,
+      "consumed_bytes": 1117,
+      "destination_start": "$0000",
+      "destination_end": "$087F",
+      "destination_table_region": "pattern_table_0",
+      "decoded_sha256": "68a28630ae887cd7a11a0ce1373d02841794e8275c11b5d7a4f7889e51bef605",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 107829,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "68a28630ae887cd7a11a0ce1373d02841794e8275c11b5d7a4f7889e51bef605"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[13]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 13,
+      "source_bank": 13,
+      "source_cpu_start": "$8D8C",
+      "source_cpu_end": "$96C7",
+      "raw_table_entry_hex": "8c8d008d",
+      "first_byte": "0xD2",
+      "units_count": 210,
+      "stream_header_bytes_hex": "d234",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 3360,
+      "consumed_bytes": 2364,
+      "destination_start": "$1000",
+      "destination_end": "$1D1F",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "cc810e3d3c4e9541391ac616606de19ad798e7a68e2595361731fb0e44e86b96",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 210846,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "cc810e3d3c4e9541391ac616606de19ad798e7a68e2595361731fb0e44e86b96"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[14]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 14,
+      "source_bank": 13,
+      "source_cpu_start": "$AA38",
+      "source_cpu_end": "$B1B6",
+      "raw_table_entry_hex": "38aa008d",
+      "first_byte": "0x00",
+      "units_count": 256,
+      "stream_header_bytes_hex": "0008",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 4096,
+      "consumed_bytes": 1919,
+      "destination_start": "$1000",
+      "destination_end": "$1FFF",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "853f75da248cfa09b932077ac5be5a5c04ea3a0a0fe2910a9a9fce5057ac59c6",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 183133,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "853f75da248cfa09b932077ac5be5a5c04ea3a0a0fe2910a9a9fce5057ac59c6"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "runtime_corroborated",
+        "evidence": "EVD-0024/0027",
+        "scenario_operation_id": "OP-V01-FA45-002",
+        "label": "FA45(14)",
+        "runtime_frames": [
+          308,
+          328
+        ],
+        "observed_write_count": 4096,
+        "address_matches": 4096,
+        "value_matches": 4096,
+        "writer_pc_counts": {
+          "$FB43": 2048,
+          "$FB55": 2048
+        },
+        "dry_stream_indices": [
+          6032,
+          10127
+        ]
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_corroborated"
+      ]
+    },
+    {
+      "stream_id": "T11[15]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 15,
+      "source_bank": 10,
+      "source_cpu_start": "$8F6B",
+      "source_cpu_end": "$9736",
+      "raw_table_entry_hex": "6b8f008a",
+      "first_byte": "0xD2",
+      "units_count": 210,
+      "stream_header_bytes_hex": "d22c",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 3360,
+      "consumed_bytes": 1996,
+      "destination_start": "$1000",
+      "destination_end": "$1D1F",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "3da8de93f736c609f9b11d7b2a04ffd21f372337622ead93434d59fe41d21e02",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 183221,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "3da8de93f736c609f9b11d7b2a04ffd21f372337622ead93434d59fe41d21e02"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[16]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 16,
+      "source_bank": 14,
+      "source_cpu_start": "$B16C",
+      "source_cpu_end": "$B8C2",
+      "raw_table_entry_hex": "6cb15a0e",
+      "first_byte": "0xA5",
+      "units_count": 165,
+      "stream_header_bytes_hex": "a500",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 2640,
+      "consumed_bytes": 1879,
+      "destination_start": "$05A0",
+      "destination_end": "$0FEF",
+      "destination_table_region": "pattern_table_0",
+      "decoded_sha256": "f2699e254e656899eabaeb8a9ceeb90bf7ef606656821ae42d9a61dc8903e523",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 165919,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "f2699e254e656899eabaeb8a9ceeb90bf7ef606656821ae42d9a61dc8903e523"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    },
+    {
+      "stream_id": "T11[17]",
+      "kind": "t11_fa45_chr",
+      "t11_index": 17,
+      "source_bank": 11,
+      "source_cpu_start": "$93F8",
+      "source_cpu_end": "$9AB5",
+      "raw_table_entry_hex": "f893008b",
+      "first_byte": "0xD0",
+      "units_count": 208,
+      "stream_header_bytes_hex": "d000",
+      "header_bit_1_retained_lane_state": false,
+      "decoded_bytes": 3328,
+      "consumed_bytes": 1726,
+      "destination_start": "$1000",
+      "destination_end": "$1CFF",
+      "destination_table_region": "pattern_table_1",
+      "decoded_sha256": "7ae1faa67bdd43a09b88d2100ab60a8eb0fd79878721e9e547e064be9c434998",
+      "bank_bounds_ok": true,
+      "structural_decode": "ok",
+      "independent_6502_reference": {
+        "executed": true,
+        "decoded_match": true,
+        "consumed_match": true,
+        "lane_state_match": true,
+        "instruction_count": 163587,
+        "zero_page_wrap_events": 0,
+        "decoded_sha256": "7ae1faa67bdd43a09b88d2100ab60a8eb0fd79878721e9e547e064be9c434998"
+      },
+      "independent_cross_check_status": "matched",
+      "runtime_corroboration": {
+        "status": "not_runtime_observed",
+        "note": "Structural decode and independent 6502 reference only; this stream was not exercised by any captured scenario."
+      },
+      "epistemic_categories": [
+        "structurally_decoded",
+        "independently_cross_checked",
+        "runtime_unobserved"
+      ]
+    }
+  ],
+  "nametable_stream": {
+    "stream_id": "nametable_82DC",
+    "kind": "nametable_82dc_via_F9EE_FA86",
+    "source_bank": 8,
+    "source_cpu_start": "$82DC",
+    "source_cpu_end": "$892A",
+    "first_byte": "0x80",
+    "units_count": 128,
+    "stream_header_bytes_hex": "8000",
+    "header_bit_1_retained_lane_state": false,
+    "decoded_bytes": 2048,
+    "consumed_bytes": 1615,
+    "destination_start": "$2000",
+    "destination_end": "$27FF",
+    "decoded_sha256": "10d290cb10cdc836749dcb2351324561b7d2320f1535fdacf9c83fe83764d62b",
+    "excluded_from_chr_timeline": true,
+    "structural_decode": "ok",
+    "independent_6502_reference": {
+      "executed": true,
+      "decoded_match": true,
+      "consumed_match": true,
+      "lane_state_match": true,
+      "instruction_count": 128671,
+      "zero_page_wrap_events": 0
+    },
+    "independent_cross_check_status": "matched",
+    "runtime_corroboration": {
+      "status": "runtime_corroborated",
+      "evidence": "EVD-0024/0027 (Experiment A non-CHR PPU-bus stream, address filter $2000-$27FF)",
+      "observed_write_count": 2048,
+      "values_match": true,
+      "frames": [
+        652,
+        666
+      ],
+      "writer_pc_counts": {
+        "$FB43": 1024,
+        "$FB55": 1024
+      }
+    },
+    "epistemic_categories": [
+      "structurally_decoded",
+      "independently_cross_checked",
+      "runtime_corroborated"
+    ]
+  },
+  "synthetic_validation": {
+    "retained_lane_state": {
+      "description": "Synthetic streams with header bit 1 (retain lane state) and first control bit 0 (so a fresh symbol is decoded before any repeat), over reachable lane-domain initial bytes ($20-$23 in 0..3; $24 in table a/b/c values; $28/$2C including $FF table values). Decoder output compared 1:1 to the independent 6502 reference.",
+      "streams_tested": 160,
+      "mismatches": 0,
+      "status": "matched"
+    },
+    "zero_page_wrap": {
+      "description": "Reachable lane bytes including $FF cause 6502 indexed zero-page wrap (e.g. LDA $20,X with X=$FF reads $1F). Cases with wrap events are counted; decoder and reference outputs must match exactly.",
+      "cases_with_wrap_events": 61,
+      "max_wrap_events_in_one_stream": 26,
+      "mismatches": 0,
+      "example": {
+        "trial": 1,
+        "unit_count": 1,
+        "stream_prefix_hex": "01b219de16b2956bc87d735408665769",
+        "initial_lane_bytes_hex": "020102000102030102ffff0001ff00ff",
+        "decoded_bytes": 16,
+        "decoded_sha256": "a4d10fbe7e025bc5181d3a88e664551f4da382ca9cdf7c88aae03eaccd0c02f9",
+        "reference_matched": true,
+        "zero_page_wrap_events": 5
+      },
+      "status": "matched"
+    },
+    "header_bit_1_persisted_36_37_limitation": {
+      "description": "Header-bit-1 retained-state call starting with a repeat control bit before any fresh symbol: the 6502 code emits the persisted $36/$37 pair from the prior call, while the frozen Phase 6 FA94Decoder resets last_immediate/last_buffered to 0 at call entry and does not restore persisted $36/$37 from zero_page input.",
+      "synthetic_stream_hex": "01c0ffffffffffff",
+      "persisted_zero_page_36_37_hex": "abcd",
+      "decoder_first_bytes_hex": "00000000",
+      "reference_first_bytes_hex": "ab000000",
+      "divergence_demonstrated": true,
+      "impact_on_rom_streams": "None of the 18 T11 streams or $82DC have header bit 1 (all first bytes < $80), so this cross-call persistence path is not exercised by any ROM stream. Recorded as a known limitation of the frozen Phase 6 decoder; Phase 6 was not modified."
+    },
+    "out_of_domain_initial_lane_modes": "The frozen decoder's mode dispatch treats any lane mode not in {1,2} as mode 3, whereas the 6502 code dispatches mode 1, even-nonzero (mode 2), odd>1 (mode 3). This differs only for initial $20-$23 lane mode bytes outside 0..3, which cannot be produced by the ROM routine (lane modes are always 2-bit values). Reachable-domain synthetic tests above show zero mismatches."
+  },
+  "outstanding_validation_obligations": [
+    "Runtime capture exercising each of the 15 unobserved T11 indices (in their actual screen callers) remains outstanding.",
+    "Hardware/PAL behavior is not established.",
+    "Cross-call persisted $36/$37 behavior under header-bit-1 calls is not supported by the frozen Phase 6 decoder and would require a separate additive decode path if a future stream uses it."
+  ]
+}

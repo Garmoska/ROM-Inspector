@@ -1,0 +1,312 @@
+{
+  "performed_at": "2026-12-21T19:41:48+00:00",
+  "bridge": {
+    "process": "ghidra-mcp.exe --ghidra-server http://127.0.0.1:8080/ (pre-existing, not modified)",
+    "transport": "MCP stdio bridge exposing mcp__ghidra__* tools to Claude; HTTP client to 127.0.0.1:8080",
+    "extension": "GhidraMCP v12.1.4 installed in %APPDATA%\\ghidra\\ghidra_12.1.4_PUBLIC\\Extensions\\GhidraMCP (backend 2.0.0)"
+  },
+  "backend": {
+    "mode": "headless",
+    "url": "http://127.0.0.1:8080/",
+    "program": "fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin",
+    "language_id": "6502:LE:16:default",
+    "how_hosted": "Installed GhidraMCP extension class HeadlessBackend.start(currentProgram, 8080) invoked by StartGhidraMcpBackend.java from analyzeHeadless -process -noanalysis -readOnly; project locked read-only; stopped via stop file after the experiment.",
+    "capabilities": [],
+    "initial_state": "Before hosting: mcp__ghidra__get_program_info -> [BACKEND_UNAVAILABLE] Cannot reach the GhidraMCP backend at http://127.0.0.1:8080/. Is Ghidra running with the GhidraMCP plugin enabled and a program open? (ConnectionError)"
+  },
+  "tools_exposed": [
+    "get_program_info",
+    "list_functions",
+    "list_methods",
+    "search_functions_by_name",
+    "list_classes",
+    "list_namespaces",
+    "list_segments",
+    "list_imports",
+    "list_exports",
+    "list_data_items",
+    "list_strings",
+    "get_function_by_address",
+    "get_current_address",
+    "get_current_function",
+    "decompile_function",
+    "decompile_function_by_address",
+    "disassemble_function",
+    "get_xrefs_to",
+    "get_xrefs_from",
+    "get_function_xrefs",
+    "get_function_calls",
+    "read_memory",
+    "rename_function_by_address",
+    "rename_function",
+    "rename_data",
+    "rename_variable",
+    "set_function_prototype",
+    "set_local_variable_type",
+    "set_decompiler_comment",
+    "set_disassembly_comment"
+  ],
+  "tools_gui_only": [
+    "get_current_address",
+    "get_current_function"
+  ],
+  "capability_matrix": [
+    {
+      "capability": "How Claude accesses the connected Ghidra instance",
+      "mcp_tool": "mcp__ghidra__* via ghidra-mcp.exe bridge -> http://127.0.0.1:8080/",
+      "result": "success (after hosting backend)",
+      "evidence": "Bridge process was already running. With no Ghidra GUI open the backend port was closed; after the installed extension's HeadlessBackend was served on 127.0.0.1:8080, get_program_info and all read tools responded. No MCP configuration was modified."
+    },
+    {
+      "capability": "How to open or import a program",
+      "mcp_tool": "(none exposed)",
+      "result": "unavailable via MCP",
+      "evidence": "The bridge exposes no open/import tool. Import was done with analyzeHeadless.bat (-import flat32k.bin, BinaryLoader, 6502:LE:16:default); the program was then served to MCP by StartGhidraMcpBackend.java."
+    },
+    {
+      "capability": "Whether program information can be queried",
+      "mcp_tool": "get_program_info",
+      "result": "success",
+      "evidence": "Returned name, Raw Binary format, language 6502:LE:16:default, memory_size 33280, 156 functions, entry_points fffa/fffc/fffe, md5/sha256."
+    },
+    {
+      "capability": "Whether memory regions can be inspected",
+      "mcp_tool": "list_segments, read_memory",
+      "result": "success",
+      "evidence": "3 blocks: ZERO_PAGE 0000-00ff rw-, STACK 0100-01ff rw-, PRG_32K 8000-ffff rwx (32768 B initialized). read_memory(fffa,6) = '07 c0 20 ee f9 ff'; read_memory(c000,32) shows the 00..0f bank table at c00a."
+    },
+    {
+      "capability": "Whether disassembly can be requested",
+      "mcp_tool": "disassemble_function",
+      "result": "success",
+      "evidence": "FUN_ee20: 28 instructions (ee20-ee59) returned as address/bytes/instruction objects; FUN_c042: 51 instructions (first 30 captured)."
+    },
+    {
+      "capability": "Whether functions can be enumerated",
+      "mcp_tool": "list_functions, search_functions_by_name, get_function_by_address",
+      "result": "success",
+      "evidence": "156 functions, paginated (offset/limit, has_more). FUN_ee20, FUN_d427, FUN_c042, FUN_8001 resolved. FUN_c007 and FUN_fff9 returned FUNCTION_NOT_FOUND (no function created at the NMI thunk or the RTI interrupt stub)."
+    },
+    {
+      "capability": "Whether decompiler output can be retrieved",
+      "mcp_tool": "decompile_function_by_address (also decompile_function by name)",
+      "result": "success with caveats",
+      "evidence": "C pseudocode returned for FUN_ee20, FUN_ee69, FUN_c042 and FUN_8001. Output contains register/stack artifacts (uStack0000, DAT_fff1 = FUN_ee5c()) and 'Removing unreachable block' warnings for FUN_ee69."
+    },
+    {
+      "capability": "Whether cross-references can be inspected",
+      "mcp_tool": "get_xrefs_to, get_xrefs_from, get_function_xrefs, get_function_calls",
+      "result": "success",
+      "evidence": "get_xrefs_to(2002): 9 READ refs; get_xrefs_to(4014): 2 WRITE refs; get_xrefs_to(4016): 3 refs; get_xrefs_from(ee73): CALL to FUN_bbb6; get_function_xrefs(ee5c): calls from ee39, ee3f; get_function_calls(FUN_ee69): 1 caller, 31 callees."
+    },
+    {
+      "capability": "Whether scripts can be executed",
+      "mcp_tool": "(none exposed)",
+      "result": "unavailable via MCP",
+      "evidence": "No script-execution tool exists in the bridge. Ghidra scripts (NesRomExport.java, StartGhidraMcpBackend.java) were run through analyzeHeadless postScript outside MCP."
+    },
+    {
+      "capability": "Whether analysis results can be exported",
+      "mcp_tool": "(no export/save tool; read tools only)",
+      "result": "limited",
+      "evidence": "No export operation is exposed. Individual tool responses were captured by Claude into ghidra/mcp/*.json. Bulk deterministic export (functions, segments, symbols, xrefs, callgraph, listing) was produced by NesRomExport.java via analyzeHeadless."
+    }
+  ],
+  "experiment_steps": [
+    {
+      "step": "Probe connected MCP bridge before any Ghidra backend was served",
+      "tool": "mcp__ghidra__get_program_info",
+      "result": "failed",
+      "excerpt": "[BACKEND_UNAVAILABLE] Cannot reach the GhidraMCP backend at http://127.0.0.1:8080/ (ConnectionError)"
+    },
+    {
+      "step": "Import flat 32 KiB PRG image, analyze with 6502:LE:16:default, export results (outside MCP)",
+      "tool": "analyzeHeadless.bat + NesRomExport.java",
+      "result": "success",
+      "excerpt": "156 functions, 7213 instructions, 3 memory blocks; PRG_32K dump byte-identical to imported image",
+      "artifact": "ghidra/export/ghidra_program_info.json"
+    },
+    {
+      "step": "Serve analyzed program through installed GhidraMCP HeadlessBackend on 127.0.0.1:8080 (outside MCP)",
+      "tool": "analyzeHeadless.bat -process -noanalysis -readOnly + StartGhidraMcpBackend.java",
+      "result": "success",
+      "excerpt": "GHIDRA_MCP_BACKEND_READY port=8080 program=fantastic_adventures_of_dizzy_the_usa_al_prg_flat32k.bin language=6502:LE:16:default",
+      "artifact": "logs/ghidra_mcp_backend_stdout.log"
+    },
+    {
+      "step": "Query program metadata",
+      "tool": "mcp__ghidra__get_program_info",
+      "result": "success",
+      "excerpt": "language_id 6502:LE:16:default, processor 6502, memory_size 33280, function_count 156, entry_points [fffa, fffc, fffe]",
+      "artifact": "ghidra/mcp/get_program_info.json"
+    },
+    {
+      "step": "Inspect memory regions",
+      "tool": "mcp__ghidra__list_segments",
+      "result": "success",
+      "excerpt": "ZERO_PAGE 0000-00ff rw- (uninitialized); STACK 0100-01ff rw- (uninitialized); PRG_32K 8000-ffff rwx (32768 bytes)",
+      "artifact": "ghidra/mcp/list_segments.json"
+    },
+    {
+      "step": "List exports / entry points",
+      "tool": "mcp__ghidra__list_exports",
+      "result": "success",
+      "excerpt": "NMI@fffa, RES@fffc, IRQ@fffe (processor-spec default symbols at the vector table addresses)",
+      "artifact": "ghidra/mcp/list_exports.json"
+    },
+    {
+      "step": "Enumerate functions (first page)",
+      "tool": "mcp__ghidra__list_functions(offset=0, limit=25)",
+      "result": "success",
+      "excerpt": "25 of 156 returned (has_more=true); includes switchD_8c2c::caseD_82@01a9, FUN_8001@8001, FUN_8013@8013 ...",
+      "artifact": "ghidra/mcp/list_functions_page0.json"
+    },
+    {
+      "step": "Search functions by name",
+      "tool": "mcp__ghidra__search_functions_by_name('FUN_e')",
+      "result": "success",
+      "excerpt": "15 matches incl. FUN_e11f, FUN_ee20, FUN_ee5c, FUN_ee69, FUN_efb8, FUN_eff0",
+      "artifact": "ghidra/mcp/search_functions_FUN_e.json"
+    },
+    {
+      "step": "Resolve candidate functions at reset, NMI, IRQ and fixed-bank addresses",
+      "tool": "mcp__ghidra__get_function_by_address",
+      "result": "partial",
+      "excerpt": "FUN_ee20@ee20 (60 bytes), FUN_d427@d427 (242 bytes), FUN_c042@c042 (109 bytes), FUN_8001@8001 (18 bytes) found; c007 and fff9 -> FUNCTION_NOT_FOUND",
+      "artifact": "ghidra/mcp/function_FUN_ee20.json"
+    },
+    {
+      "step": "Disassemble reset routine",
+      "tool": "mcp__ghidra__disassemble_function(0xee20)",
+      "result": "success",
+      "excerpt": "28 instructions: SEI, CLD, LDX #0xff, TXS ... STA 0xfff0, JSR 0xee5c, STA 0xfff1, JSR 0xee5c ... JMP 0xee69",
+      "artifact": "ghidra/mcp/disassemble_FUN_ee20.json"
+    },
+    {
+      "step": "Disassemble fixed-bank candidate routine",
+      "tool": "mcp__ghidra__disassemble_function(0xc042, limit=30)",
+      "result": "success",
+      "excerpt": "51 instructions total; first 30 show writes to 0x200,X .. 0x20f,X (shadow OAM $0200-$020F sprite records)",
+      "artifact": "ghidra/mcp/disassemble_FUN_c042.json"
+    },
+    {
+      "step": "Retrieve decompiler output for four functions",
+      "tool": "mcp__ghidra__decompile_function_by_address",
+      "result": "success",
+      "excerpt": "FUN_ee20 (boot delay loop + FUN_ee69 call), FUN_ee69 (bank writes c00a/c015/c016 + 31 calls), FUN_c042 (OAM record building), FUN_8001 (zero-page init)",
+      "artifact": "ghidra/mcp/decompile_FUN_ee69.json"
+    },
+    {
+      "step": "Inspect hardware-register cross-references",
+      "tool": "mcp__ghidra__get_xrefs_to(0x2002, 0x4014, 0x4016)",
+      "result": "success",
+      "excerpt": "PPUSTATUS 9 READ xrefs; OAMDMA 2 WRITE xrefs (FUN_d427@d497, FUN_dd3e@dd45); JOY1 3 xrefs (2 WRITE strobe in FUN_ff97, 1 DATA in FUN_ffae)",
+      "artifact": "ghidra/mcp/xrefs_to_0x2002.json"
+    },
+    {
+      "step": "Inspect call graph and instruction-level xrefs",
+      "tool": "mcp__ghidra__get_function_calls(0xee69), get_xrefs_from(0xee73), get_function_xrefs(0xee5c)",
+      "result": "success",
+      "excerpt": "FUN_ee69: 1 caller (FUN_ee20@ee59), 31 callees; xref from ee73 -> FUN_bbb6; FUN_ee5c called from ee39 and ee3f",
+      "artifact": "ghidra/mcp/function_calls_FUN_ee69.json"
+    },
+    {
+      "step": "Read program memory through MCP",
+      "tool": "mcp__ghidra__read_memory(0xfffa,6; 0xc000,32)",
+      "result": "success",
+      "excerpt": "fffa: 07 c0 20 ee f9 ff (NMI=$C007, RESET=$EE20, IRQ=$FFF9); c000: ... 4c 27 d4 00 01 02 ... 0f ...",
+      "artifact": "ghidra/mcp/read_memory_0xfffa.json"
+    },
+    {
+      "step": "List defined data, strings, imports, namespaces",
+      "tool": "mcp__ghidra__list_data_items, list_strings, list_imports, list_namespaces",
+      "result": "success",
+      "excerpt": "477 data items (mostly undefined1 zero-page DAT_ labels); 0 strings; 0 imports; 1 namespace (switchD_8c2c)",
+      "artifact": "ghidra/mcp/list_data_items_page0.json"
+    },
+    {
+      "step": "Query GUI-context tools",
+      "tool": "mcp__ghidra__get_current_address, get_current_function",
+      "result": "failed",
+      "excerpt": "[UNSUPPORTED] The current GUI location is not available in headless mode",
+      "artifact": "ghidra/mcp/failed_gui_only.json"
+    }
+  ],
+  "observations": [
+    "All read-only MCP tools worked against the headless-hosted backend: program info, segments, exports, functions, disassembly, decompilation, xrefs, call graph, memory reads, data items, strings, imports and namespaces.",
+    "get_program_info / list_exports report entry points at the vector-table addresses fffa/fffc/fffe (the processor spec's default NMI/RES/IRQ symbols), not at the jump targets. The NMI target $C007 is a JMP $D427 thunk and has no function; Ghidra created FUN_d427 at the jump target instead. The IRQ target $FFF9 is a single RTI and has no function.",
+    "Flat-image bank limitation demonstrated live: FUN_ee69 decompilation shows writes DAT_c00a=0, DAT_c015=0xb, DAT_c016=0xc before calls, and get_xrefs_from(0xee73) resolves JSR $BBB6 to FUN_bbb6 inside the bank-0 copy of $8000-$BFFF. The FCEUX runtime log shows the same write values ($C015=$0B then $C016=$0C) and confirms that at runtime bank 11 / bank 12 are mapped there, so the static target is NOT the executed code for those calls.",
+    "read_memory confirmed the ROM-derived image content exactly: vectors 07 c0 20 ee f9 ff at $FFFA and the 00 01 02 ... 0f bank-value table at $C00A.",
+    "Ghidra's decompiler supports the 6502 language and returned C pseudocode for every sampled function, including useful structural facts: FUN_c042 writes four 4-byte sprite records into $0200-$020F (classic NES shadow OAM), FUN_ee69 writes mapper registers then calls 31 functions, FUN_ee20 is a nested delay loop using FF/FFF0/FFF1 writes.",
+    "Decompiler output carries register/stack artifacts: uStack0000 assignments, implicit A-register values expressed as function return values (DAT_fff1 = FUN_ee5c() although FUN_ee5c is a delay routine returning via RTS with A unchanged), no typed zero-page variables, and 'Removing unreachable block' warnings in FUN_ee69 (0xef65, 0xef70, 0xef76, 0xef85, ...).",
+    "Spurious switch-analysis artifact: list_namespaces returns switchD_8c2c and list_functions includes switchD_8c2c::caseD_82 at address 01a9, which lies inside uninitialized ZERO_PAGE (0000-00ff). Treat this function as an analysis artifact.",
+    "list_strings returns 0 items: Ghidra's automatic analysis does not define the plaintext ASCII item/location text in PRG bank 1 as string data (the Python raw scan found it). list_data_items' 477 items are mostly zero-page undefined1 labels referenced by decompiled code.",
+    "The MCP bridge registered all 30 tools at startup (the backend was not reachable when the bridge started, so capabilities were unknown); the two GUI-context tools fail at call time in headless mode with [UNSUPPORTED]. No write/modification tools were exercised to keep the program and project unmodified (the project was also processed with -readOnly).",
+    "Pagination works as documented: list_functions(offset=0, limit=25) returned total=156 and has_more=true; list_data_items returned total=477."
+  ],
+  "decompiler_assessment": "Ghidra 12.1.4's decompiler does support the 6502 processor module and returned C-like pseudocode through MCP for all four sampled functions. The output is useful for structure and data-flow hints (shadow-OAM record construction in FUN_c042, mapper-register writes before calls in FUN_ee69, delay loop in FUN_ee20) but is not directly recompilable: stack/register artifacts (uStack0000), implicit 6502 registers rendered as function return values, untyped zero-page globals, and unreachable-block warnings. Decompiled call targets inside $8000-$BFFF refer to the bank-0 snapshot only.",
+  "limitations": [
+    "No MCP tools exist for opening/importing a program, executing Ghidra scripts, or exporting/saving analysis results; these operations must be done with analyzeHeadless, the Ghidra GUI or a custom extension.",
+    "No mapper/bank awareness: MCP sees the 32 KiB flat image (bank 0 at $8000-$BFFF, fixed bank 15 at $C000-$FFFF). Call targets, xrefs and decompiled calls inside $8000-$BFFF are resolved against bank 0 only.",
+    "The MCP bridge talks to a GUI plugin backend at 127.0.0.1:8080 by default; when no Ghidra GUI is open the backend is unreachable ([BACKEND_UNAVAILABLE]). In this session the installed extension's HeadlessBackend was hosted on that port by a script; this is not a built-in, documented workflow of the MCP bridge.",
+    "GUI-context tools (get_current_address, get_current_function) return [UNSUPPORTED] in headless mode.",
+    "Write/modification tools (rename_*, set_*_comment, set_function_prototype, set_local_variable_type) were not exercised; the headless backend runs writes directly rather than on the Swing thread and the project was opened read-only.",
+    "Ghidra's 6502 analysis produced a spurious switch case label at address 01a9 in uninitialized zero-page memory and reports entry points as vector-slot addresses.",
+    "Decompilation artifacts: unknown calling convention, register/stack noise, unreachable-block removal warnings."
+  ],
+  "failed_operations": [
+    {
+      "operation": "mcp__ghidra__get_program_info (initial probe)",
+      "error": "[BACKEND_UNAVAILABLE] Cannot reach the GhidraMCP backend at http://127.0.0.1:8080/. Is Ghidra running with the GhidraMCP plugin enabled and a program open? (ConnectionError)",
+      "resolution": "Resolved without configuration changes by serving the analyzed project through the installed GhidraMCP extension HeadlessBackend on 127.0.0.1:8080 (StartGhidraMcpBackend.java)."
+    },
+    {
+      "operation": "mcp__ghidra__get_current_address / get_current_function",
+      "error": "[UNSUPPORTED] The current GUI location is not available in headless mode",
+      "resolution": "Expected capability difference: these tools require the Ghidra GUI (gui_context capability)."
+    },
+    {
+      "operation": "open/import program through MCP",
+      "error": "No such tool exposed",
+      "resolution": "Performed with analyzeHeadless before starting the MCP backend."
+    },
+    {
+      "operation": "execute Ghidra script / export via MCP",
+      "error": "No such tool exposed",
+      "resolution": "Performed with analyzeHeadless postScript (NesRomExport.java) and results captured from MCP read tools by Claude."
+    }
+  ],
+  "verdict": "Ghidra MCP is a workable foundation for AI-assisted interactive inspection of a loaded NES program: metadata, memory, segments, function enumeration, disassembly, cross-references, call graph and decompiler output all worked through the existing bridge with zero configuration changes once a backend was served. It is not sufficient by itself: program loading, scripting and bulk export stay with the Headless Analyzer, there is no bank/mapper awareness, and decompiler output needs interpretation. A mapper-aware loader plus a documented start/stop helper for the backend would make it substantially stronger.",
+  "feasibility": "MCP read/query operations work reliably once a backend serves the program (here provided headlessly through the installed extension). Missing open/import/script/export tools, no bank awareness and decompiler artifacts limit it to Medium for now; a mapper-aware loader and a documented launch helper would raise it.",
+  "artifacts": [
+    "ghidra/mcp/decompile_FUN_8001.json",
+    "ghidra/mcp/decompile_FUN_c042.json",
+    "ghidra/mcp/decompile_FUN_ee20.json",
+    "ghidra/mcp/decompile_FUN_ee69.json",
+    "ghidra/mcp/disassemble_FUN_c042.json",
+    "ghidra/mcp/disassemble_FUN_ee20.json",
+    "ghidra/mcp/failed_gui_only.json",
+    "ghidra/mcp/function_FUN_8001.json",
+    "ghidra/mcp/function_FUN_c042.json",
+    "ghidra/mcp/function_FUN_d427.json",
+    "ghidra/mcp/function_FUN_ee20.json",
+    "ghidra/mcp/function_calls_FUN_ee69.json",
+    "ghidra/mcp/function_lookup_failures.json",
+    "ghidra/mcp/get_program_info.json",
+    "ghidra/mcp/list_data_items_page0.json",
+    "ghidra/mcp/list_exports.json",
+    "ghidra/mcp/list_functions_page0.json",
+    "ghidra/mcp/list_imports.json",
+    "ghidra/mcp/list_namespaces.json",
+    "ghidra/mcp/list_segments.json",
+    "ghidra/mcp/list_strings.json",
+    "ghidra/mcp/read_memory_0xc000.json",
+    "ghidra/mcp/read_memory_0xfffa.json",
+    "ghidra/mcp/search_functions_FUN_c0.json",
+    "ghidra/mcp/search_functions_FUN_e.json",
+    "ghidra/mcp/xrefs_from_0xee73.json",
+    "ghidra/mcp/xrefs_to_0x2002.json",
+    "ghidra/mcp/xrefs_to_0x4014.json",
+    "ghidra/mcp/xrefs_to_0x4016.json"
+  ]
+}

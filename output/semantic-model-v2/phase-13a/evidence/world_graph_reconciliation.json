@@ -1,0 +1,1082 @@
+{
+  "conflicts": [],
+  "data_hygiene_observations": [
+    "rooms key 'room_13_' has no room_id value (NoneType); ignored when compiling room status.",
+    "edge_id 'room0f_bottom_to_room13' targets target_room 19 (0x13 = The Rapids / Crystal Falls room); the scene id 'room_13' is room_id 13 (0x0D). Edge id and scene id use different numbering conventions - naming hazard only; data target_room 19 matches the static record $C76C correctly.",
+    "edge_id 'room0f_bottom_to_room11' targets target_room 17 (0x11 = countryside room); consistent with static record $C76F."
+  ],
+  "duplicates": {
+    "('scripted', 13, 2, 6)": [
+      "room13_scripted_6_to_room2",
+      "room13_a5e1_record6_to_room2"
+    ],
+    "('scripted', 13, 3, 14)": [
+      "room13_scripted_14_to_room3",
+      "room13_a5e1_record14_to_room3"
+    ]
+  },
+  "existing_edge_checks": [
+    {
+      "edge_id": "room0_to_room0e_scripted",
+      "kind": "scripted_transition",
+      "modeled": true,
+      "source_room": 0,
+      "static_counterpart": {
+        "cpu": "$A5E1",
+        "record_index": 0,
+        "type": "scripted_transition"
+      },
+      "static_counterpart_found": true,
+      "target_room": 14,
+      "world_graph_reachability": "dynamically_observed_natural"
+    },
+    {
+      "edge_id": "room0e_to_room0_scripted",
+      "kind": "scripted_transition",
+      "modeled": true,
+      "source_room": 14,
+      "static_counterpart": {
+        "cpu": "$A649",
+        "record_index": 8,
+        "type": "scripted_transition"
+      },
+      "static_counterpart_found": true,
+      "target_room": 0,
+      "world_graph_reachability": "dynamically_observed_natural_phase10"
+    },
+    {
+      "edge_id": "room0e_top_to_room13",
+      "kind": "exit_list_top",
+      "modeled": true,
+      "source_room": 14,
+      "static_counterpart": {
+        "list_index": 1,
+        "record_cpu": "$C763",
+        "threshold": 65535,
+        "type": "exit_list"
+      },
+      "static_counterpart_found": true,
+      "target_room": 13,
+      "world_graph_reachability": "dynamically_observed_natural"
+    },
+    {
+      "edge_id": "room13_bottom_to_room0e",
+      "kind": "exit_list_bottom",
+      "modeled": true,
+      "source_room": 13,
+      "static_counterpart": {
+        "list_index": 2,
+        "record_cpu": "$C760",
+        "threshold": 65535,
+        "type": "exit_list"
+      },
+      "static_counterpart_found": true,
+      "target_room": 14,
+      "world_graph_reachability": "dynamically_observed_natural"
+    },
+    {
+      "edge_id": "room0e_bottom_to_room0f",
+      "kind": "exit_list_bottom",
+      "modeled": true,
+      "source_room": 14,
+      "static_counterpart": {
+        "list_index": 2,
+        "record_cpu": "$C766",
+        "threshold": 65535,
+        "type": "exit_list"
+      },
+      "static_counterpart_found": true,
+      "target_room": 15,
+      "world_graph_reachability": "dynamically_observed_natural"
+    },
+    {
+      "edge_id": "room0f_to_room0e_probe_back15",
+      "kind": "exit_list_top",
+      "modeled": true,
+      "source_room": 15,
+      "static_counterpart": {
+        "list_index": 1,
+        "record_cpu": "$C769",
+        "threshold": 65535,
+        "type": "exit_list"
+      },
+      "static_counterpart_found": true,
+      "target_room": 14,
+      "world_graph_reachability": "dynamically_observed_natural"
+    },
+    {
+      "edge_id": "room13_top_to_room12",
+      "kind": "exit_list_top",
+      "modeled": false,
+      "source_room": 13,
+      "static_counterpart": {
+        "list_index": 1,
+        "record_cpu": "$C75D",
+        "threshold": 65535,
+        "type": "exit_list"
+      },
+      "static_counterpart_found": true,
+      "target_room": 12,
+      "world_graph_reachability": "statically_defined_unobserved"
+    },
+    {
+      "edge_id": "room13_scripted_6_to_room2",
+      "kind": "scripted_transition_static",
+      "modeled": false,
+      "source_room": 13,
+      "static_counterpart": {
+        "cpu": "$A62F",
+        "record_index": 6,
+        "type": "scripted_transition"
+      },
+      "static_counterpart_found": true,
+      "target_room": 2,
+      "world_graph_reachability": "statically_defined_unobserved"
+    },
+    {
+      "edge_id": "room13_scripted_14_to_room3",
+      "kind": "scripted_transition_static",
+      "modeled": false,
+      "source_room": 13,
+      "static_counterpart": {
+        "cpu": "$A697",
+        "record_index": 14,
+        "type": "scripted_transition"
+      },
+      "static_counterpart_found": true,
+      "target_room": 3,
+      "world_graph_reachability": "statically_defined_unobserved"
+    },
+    {
+      "edge_id": "room0_top_special_255",
+      "kind": "exit_list_top_stub",
+      "modeled": false,
+      "source_room": 0,
+      "static_counterpart": {
+        "list_index": 1,
+        "record_cpu": "$C73C",
+        "threshold": 65535,
+        "type": "exit_list"
+      },
+      "static_counterpart_found": true,
+      "target_room": 255,
+      "world_graph_reachability": "unresolved_static_stub_unobserved"
+    },
+    {
+      "edge_id": "room0_bottom_special_122",
+      "kind": "exit_list_bottom_stub",
+      "modeled": false,
+      "source_room": 0,
+      "static_counterpart": {
+        "list_index": 2,
+        "record_cpu": "$C73F",
+        "threshold": 65535,
+        "type": "exit_list"
+      },
+      "static_counterpart_found": true,
+      "target_room": 122,
+      "world_graph_reachability": "unresolved_static_stub_unobserved"
+    },
+    {
+      "edge_id": "room0f_bottom_to_room13",
+      "kind": "exit_list_bottom",
+      "modeled": false,
+      "source_room": 15,
+      "static_counterpart": {
+        "list_index": 2,
+        "record_cpu": "$C76C",
+        "threshold": 500,
+        "type": "exit_list"
+      },
+      "static_counterpart_found": true,
+      "target_room": 19,
+      "world_graph_reachability": "dynamically_observed_natural_target_unmodeled"
+    },
+    {
+      "edge_id": "room0f_bottom_to_room11",
+      "kind": "exit_list_bottom",
+      "modeled": false,
+      "source_room": 15,
+      "static_counterpart": {
+        "list_index": 2,
+        "record_cpu": "$C76F",
+        "threshold": 65535,
+        "type": "exit_list"
+      },
+      "static_counterpart_found": true,
+      "target_room": 17,
+      "world_graph_reachability": "dynamically_observed_natural_target_unmodeled"
+    },
+    {
+      "edge_id": "room13_a5e1_record6_to_room2",
+      "kind": "scripted_transition_static",
+      "modeled": false,
+      "source_room": 13,
+      "static_counterpart": {
+        "cpu": "$A62F",
+        "record_index": 6,
+        "type": "scripted_transition"
+      },
+      "static_counterpart_found": true,
+      "target_room": 2,
+      "world_graph_reachability": "STATICALLY_DEFINED"
+    },
+    {
+      "edge_id": "room13_a5e1_record14_to_room3",
+      "kind": "scripted_transition_static",
+      "modeled": false,
+      "source_room": 13,
+      "static_counterpart": {
+        "cpu": "$A697",
+        "record_index": 14,
+        "type": "scripted_transition"
+      },
+      "static_counterpart_found": true,
+      "target_room": 3,
+      "world_graph_reachability": "STATICALLY_DEFINED"
+    }
+  ],
+  "externally_informed_connections_not_in_world_graph": [
+    {
+      "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+      "connection": "Village rooms 0x08-0x0E <-> hut interiors 0x06/0x04/0x01/0x05/0x07/0x02/0x00/0x03 (scripted $A5E1 records 1-16)",
+      "guide_basis": "KGifford item locations (Dizzy's house/Dylan's hut/Daisy's house/Meeting hall/Dora's house/Grand Dizzy's house/Dozy's hut/Denzil's house)",
+      "promoted": false
+    },
+    {
+      "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+      "connection": "Keldor streets 0x1D/0x1E/0x1F <-> tunnels 0x25-0x2B (scripted records 17-30)",
+      "guide_basis": "KGifford Keldor ASCII map summary",
+      "promoted": false
+    },
+    {
+      "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+      "connection": "Village base 0x0F -> Rapids 0x13 (left, threshold 500) / countryside 0x11 (right)",
+      "guide_basis": "Yolkfolk region index (The Rapids, The Road/countryside)",
+      "promoted": false
+    },
+    {
+      "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+      "connection": "0x12 Carber Bay -> 0x15 -> 0x16 -> 0x31 ocean chain; 0x18 -> 0x17 graveyard; 0x17 -> 0x1E Bridge St",
+      "guide_basis": "Yolkfolk region index (Beach Area, Graveyard Area, Keldor Town)",
+      "promoted": false
+    },
+    {
+      "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+      "connection": "0x1F Dock St <-> 0x1A pirate ship upper decks -> 0x19/0x1B -> 0x1C hull -> 0x1D Castle St",
+      "guide_basis": "Yolkfolk region index (Blackheart's Pirate Ship)",
+      "promoted": false
+    },
+    {
+      "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+      "connection": "0x11/0x12/0x18/0x2D mine chain: 0x11 -> 0x2D -> 0x2E -> 0x2F",
+      "guide_basis": "Yolkfolk region index (Mine Area); KGifford item locations (in mine)",
+      "promoted": false
+    },
+    {
+      "classification": "STATICALLY_DEFINED_NOT_IN_WORLD_GRAPH",
+      "connection": "0x18 top -> 0x21 Zaks' cloud castle (threshold 1500); 0x21 <-> 0x20/0x32; 0x20 -> 0x24; 0x22 <-> 0x23 <-> 0x24",
+      "guide_basis": "Yolkfolk region index (Zaks' Castle)",
+      "promoted": false
+    },
+    {
+      "classification": "STATIC_STUB_DYNAMIC_CONDITIONS_UNRESOLVED",
+      "connection": "Special stubs 0x7A-0x7F dynamic room selection (0x7B from 0x22, 0x7C from 0x1D, 0x7D from 0x2E, 0x7E from 0x13/0x1E, 0x7F from 0x1A, 0x7A from 0x00)",
+      "guide_basis": "KGifford item gates (portcullis, trolls' castle, closed mine, Zaks' castle access)",
+      "promoted": false
+    }
+  ],
+  "generated": "2026-12-26",
+  "inputs": {
+    "static_inventory": "output/semantic-model-v2/phase-7/room_descriptor_inventory.json",
+    "world_graph": "output/semantic-model-v2/phase-12/evidence/world_graph.json"
+  },
+  "method": "Every Phase 12 world-graph edge is matched to a static exit-list record or $A5E1 scripted-transition record by (source room, target room, record CPU / record index). Every static transition not represented in the world graph is listed as missing. No world-graph edge is added, removed or promoted; no runtime-observation status is assigned to static edges.",
+  "phase": "13A",
+  "promotion_rule": "No edge was added to the world graph and no external/static connection was promoted to runtime-observed in Phase 13A.",
+  "schema": "rom-inspector-phase13a-world-graph-reconciliation/1",
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "static_edges_missing_from_world_graph": {
+    "exit_list": [
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C742",
+        "source_room_hex": "0x08",
+        "target_room_hex": "0x09",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C745",
+        "source_room_hex": "0x09",
+        "target_room_hex": "0x08",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C748",
+        "source_room_hex": "0x09",
+        "target_room_hex": "0x0A",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C74B",
+        "source_room_hex": "0x0A",
+        "target_room_hex": "0x09",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C74E",
+        "source_room_hex": "0x0A",
+        "target_room_hex": "0x0B",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C751",
+        "source_room_hex": "0x0B",
+        "target_room_hex": "0x0A",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C754",
+        "source_room_hex": "0x0B",
+        "target_room_hex": "0x0C",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C757",
+        "source_room_hex": "0x0C",
+        "target_room_hex": "0x0B",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C75A",
+        "source_room_hex": "0x0C",
+        "target_room_hex": "0x0D",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C853",
+        "source_room_hex": "0x10",
+        "target_room_hex": "0x11",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C856",
+        "source_room_hex": "0x10",
+        "target_room_hex": "0x2E",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C778",
+        "source_room_hex": "0x11",
+        "target_room_hex": "0x0F",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C77B",
+        "source_room_hex": "0x11",
+        "target_room_hex": "0x2D",
+        "threshold": 1000
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C77E",
+        "source_room_hex": "0x11",
+        "target_room_hex": "0x12",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C781",
+        "source_room_hex": "0x12",
+        "target_room_hex": "0x11",
+        "threshold": 300
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C784",
+        "source_room_hex": "0x12",
+        "target_room_hex": "0x18",
+        "threshold": 4900
+      },
+      {
+        "is_special_stub_target": true,
+        "list_index": 1,
+        "record_cpu": "$C787",
+        "source_room_hex": "0x12",
+        "target_room_hex": "0x33",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C78A",
+        "source_room_hex": "0x12",
+        "target_room_hex": "0x15",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C78D",
+        "source_room_hex": "0x13",
+        "target_room_hex": "0x1D",
+        "threshold": 500
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C790",
+        "source_room_hex": "0x13",
+        "target_room_hex": "0x0F",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": true,
+        "list_index": 2,
+        "record_cpu": "$C793",
+        "source_room_hex": "0x13",
+        "target_room_hex": "0x7e",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C796",
+        "source_room_hex": "0x14",
+        "target_room_hex": "0x17",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C79C",
+        "source_room_hex": "0x15",
+        "target_room_hex": "0x12",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C79F",
+        "source_room_hex": "0x15",
+        "target_room_hex": "0x16",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C7A2",
+        "source_room_hex": "0x16",
+        "target_room_hex": "0x15",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7A5",
+        "source_room_hex": "0x16",
+        "target_room_hex": "0x31",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C7A8",
+        "source_room_hex": "0x17",
+        "target_room_hex": "0x15",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7AB",
+        "source_room_hex": "0x17",
+        "target_room_hex": "0x18",
+        "threshold": 500
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7AE",
+        "source_room_hex": "0x17",
+        "target_room_hex": "0x14",
+        "threshold": 1300
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7B1",
+        "source_room_hex": "0x17",
+        "target_room_hex": "0x1E",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C7B7",
+        "source_room_hex": "0x18",
+        "target_room_hex": "0x21",
+        "threshold": 1500
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C7BA",
+        "source_room_hex": "0x18",
+        "target_room_hex": "0x17",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7BD",
+        "source_room_hex": "0x18",
+        "target_room_hex": "0x12",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7C3",
+        "source_room_hex": "0x19",
+        "target_room_hex": "0x1A",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C7C6",
+        "source_room_hex": "0x1A",
+        "target_room_hex": "0x19",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7C9",
+        "source_room_hex": "0x1A",
+        "target_room_hex": "0x1F",
+        "threshold": 100
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7CC",
+        "source_room_hex": "0x1A",
+        "target_room_hex": "0x1B",
+        "threshold": 1160
+      },
+      {
+        "is_special_stub_target": true,
+        "list_index": 2,
+        "record_cpu": "$C7CF",
+        "source_room_hex": "0x1A",
+        "target_room_hex": "0x7f",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C7D2",
+        "source_room_hex": "0x1B",
+        "target_room_hex": "0x1A",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7D5",
+        "source_room_hex": "0x1B",
+        "target_room_hex": "0x1C",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C7D8",
+        "source_room_hex": "0x1C",
+        "target_room_hex": "0x1B",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7DB",
+        "source_room_hex": "0x1C",
+        "target_room_hex": "0x1D",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": true,
+        "list_index": 1,
+        "record_cpu": "$C7E1",
+        "source_room_hex": "0x1D",
+        "target_room_hex": "0x7c",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7E7",
+        "source_room_hex": "0x1D",
+        "target_room_hex": "0x13",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C7EA",
+        "source_room_hex": "0x1E",
+        "target_room_hex": "0x17",
+        "threshold": 190
+      },
+      {
+        "is_special_stub_target": true,
+        "list_index": 1,
+        "record_cpu": "$C7F0",
+        "source_room_hex": "0x1E",
+        "target_room_hex": "0x7e",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7F3",
+        "source_room_hex": "0x1E",
+        "target_room_hex": "0x1F",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C7F9",
+        "source_room_hex": "0x1F",
+        "target_room_hex": "0x1A",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C7FF",
+        "source_room_hex": "0x1F",
+        "target_room_hex": "0x1E",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C805",
+        "source_room_hex": "0x20",
+        "target_room_hex": "0x21",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C808",
+        "source_room_hex": "0x21",
+        "target_room_hex": "0x20",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": true,
+        "list_index": 2,
+        "record_cpu": "$C80B",
+        "source_room_hex": "0x21",
+        "target_room_hex": "0x32",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": true,
+        "list_index": 1,
+        "record_cpu": "$C811",
+        "source_room_hex": "0x22",
+        "target_room_hex": "0x7b",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C814",
+        "source_room_hex": "0x22",
+        "target_room_hex": "0x23",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C817",
+        "source_room_hex": "0x23",
+        "target_room_hex": "0x22",
+        "threshold": 330
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C81D",
+        "source_room_hex": "0x23",
+        "target_room_hex": "0x22",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C820",
+        "source_room_hex": "0x23",
+        "target_room_hex": "0x24",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C823",
+        "source_room_hex": "0x24",
+        "target_room_hex": "0x23",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C86E",
+        "source_room_hex": "0x2C",
+        "target_room_hex": "0x30",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C853",
+        "source_room_hex": "0x2D",
+        "target_room_hex": "0x11",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C856",
+        "source_room_hex": "0x2D",
+        "target_room_hex": "0x2E",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": true,
+        "list_index": 1,
+        "record_cpu": "$C859",
+        "source_room_hex": "0x2E",
+        "target_room_hex": "0x7d",
+        "threshold": 200
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C85C",
+        "source_room_hex": "0x2E",
+        "target_room_hex": "0x2D",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C85F",
+        "source_room_hex": "0x2E",
+        "target_room_hex": "0x2F",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C862",
+        "source_room_hex": "0x2F",
+        "target_room_hex": "0x2E",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C865",
+        "source_room_hex": "0x2F",
+        "target_room_hex": "0x2F",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 2,
+        "record_cpu": "$C86B",
+        "source_room_hex": "0x30",
+        "target_room_hex": "0x2C",
+        "threshold": 65535
+      },
+      {
+        "is_special_stub_target": false,
+        "list_index": 1,
+        "record_cpu": "$C874",
+        "source_room_hex": "0x31",
+        "target_room_hex": "0x16",
+        "threshold": 65535
+      }
+    ],
+    "scripted_transitions": [
+      {
+        "cpu_address": "$A5EE",
+        "dest_room_hex": "0x06",
+        "record_index": 1,
+        "source_room_hex": "0x08",
+        "trigger_x": 592,
+        "trigger_y": 136
+      },
+      {
+        "cpu_address": "$A5FB",
+        "dest_room_hex": "0x04",
+        "record_index": 2,
+        "source_room_hex": "0x09",
+        "trigger_x": 368,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A608",
+        "dest_room_hex": "0x01",
+        "record_index": 3,
+        "source_room_hex": "0x0A",
+        "trigger_x": 912,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A615",
+        "dest_room_hex": "0x05",
+        "record_index": 4,
+        "source_room_hex": "0x0B",
+        "trigger_x": 464,
+        "trigger_y": 136
+      },
+      {
+        "cpu_address": "$A622",
+        "dest_room_hex": "0x07",
+        "record_index": 5,
+        "source_room_hex": "0x0C",
+        "trigger_x": 1264,
+        "trigger_y": 112
+      },
+      {
+        "cpu_address": "$A63C",
+        "dest_room_hex": "0x24",
+        "record_index": 7,
+        "source_room_hex": "0x20",
+        "trigger_x": 239,
+        "trigger_y": 160
+      },
+      {
+        "cpu_address": "$A656",
+        "dest_room_hex": "0x08",
+        "record_index": 9,
+        "source_room_hex": "0x06",
+        "trigger_x": 74,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A663",
+        "dest_room_hex": "0x09",
+        "record_index": 10,
+        "source_room_hex": "0x04",
+        "trigger_x": 236,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A670",
+        "dest_room_hex": "0x0A",
+        "record_index": 11,
+        "source_room_hex": "0x01",
+        "trigger_x": 334,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A67D",
+        "dest_room_hex": "0x0B",
+        "record_index": 12,
+        "source_room_hex": "0x05",
+        "trigger_x": 236,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A68A",
+        "dest_room_hex": "0x0C",
+        "record_index": 13,
+        "source_room_hex": "0x07",
+        "trigger_x": 74,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A6A4",
+        "dest_room_hex": "0x0D",
+        "record_index": 15,
+        "source_room_hex": "0x03",
+        "trigger_x": 462,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A6B1",
+        "dest_room_hex": "0x0D",
+        "record_index": 16,
+        "source_room_hex": "0x02",
+        "trigger_x": 238,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A6BE",
+        "dest_room_hex": "0x2A",
+        "record_index": 17,
+        "source_room_hex": "0x1F",
+        "trigger_x": 2480,
+        "trigger_y": 128
+      },
+      {
+        "cpu_address": "$A6CB",
+        "dest_room_hex": "0x2A",
+        "record_index": 18,
+        "source_room_hex": "0x1D",
+        "trigger_x": 1968,
+        "trigger_y": 144
+      },
+      {
+        "cpu_address": "$A6D8",
+        "dest_room_hex": "0x2B",
+        "record_index": 19,
+        "source_room_hex": "0x1D",
+        "trigger_x": 2256,
+        "trigger_y": 144
+      },
+      {
+        "cpu_address": "$A6E5",
+        "dest_room_hex": "0x2B",
+        "record_index": 20,
+        "source_room_hex": "0x1E",
+        "trigger_x": 2256,
+        "trigger_y": 128
+      },
+      {
+        "cpu_address": "$A6F2",
+        "dest_room_hex": "0x29",
+        "record_index": 21,
+        "source_room_hex": "0x1E",
+        "trigger_x": 1520,
+        "trigger_y": 144
+      },
+      {
+        "cpu_address": "$A6FF",
+        "dest_room_hex": "0x29",
+        "record_index": 22,
+        "source_room_hex": "0x1F",
+        "trigger_x": 2030,
+        "trigger_y": 144
+      },
+      {
+        "cpu_address": "$A70C",
+        "dest_room_hex": "0x28",
+        "record_index": 23,
+        "source_room_hex": "0x1F",
+        "trigger_x": 1648,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A719",
+        "dest_room_hex": "0x28",
+        "record_index": 24,
+        "source_room_hex": "0x1D",
+        "trigger_x": 1136,
+        "trigger_y": 144
+      },
+      {
+        "cpu_address": "$A726",
+        "dest_room_hex": "0x27",
+        "record_index": 25,
+        "source_room_hex": "0x1D",
+        "trigger_x": 1072,
+        "trigger_y": 144
+      },
+      {
+        "cpu_address": "$A733",
+        "dest_room_hex": "0x27",
+        "record_index": 26,
+        "source_room_hex": "0x1E",
+        "trigger_x": 1072,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A740",
+        "dest_room_hex": "0x26",
+        "record_index": 27,
+        "source_room_hex": "0x1D",
+        "trigger_x": 816,
+        "trigger_y": 144
+      },
+      {
+        "cpu_address": "$A74D",
+        "dest_room_hex": "0x26",
+        "record_index": 28,
+        "source_room_hex": "0x1E",
+        "trigger_x": 816,
+        "trigger_y": 176
+      },
+      {
+        "cpu_address": "$A75A",
+        "dest_room_hex": "0x25",
+        "record_index": 29,
+        "source_room_hex": "0x1D",
+        "trigger_x": 176,
+        "trigger_y": 112
+      },
+      {
+        "cpu_address": "$A767",
+        "dest_room_hex": "0x25",
+        "record_index": 30,
+        "source_room_hex": "0x1F",
+        "trigger_x": 624,
+        "trigger_y": 176
+      }
+    ]
+  },
+  "summary": {
+    "conflicts_between_world_graph_and_static": 0,
+    "distinct_static_transitions_represented": 13,
+    "duplicate_world_graph_edges_for_same_static_record": 2,
+    "missing_exit_list_edges_pointing_to_special_stubs_or_specials": 8,
+    "static_exit_list_ff_target_records_in_world_graph": 1,
+    "static_exit_list_transitions_in_world_graph": 8,
+    "static_exit_list_transitions_missing_from_world_graph": 68,
+    "static_exit_list_transitions_total": 76,
+    "static_scripted_transitions_in_world_graph": 4,
+    "static_scripted_transitions_missing_from_world_graph": 27,
+    "static_scripted_transitions_total": 31,
+    "world_graph_edges_matching_static": 15,
+    "world_graph_edges_total": 15,
+    "world_graph_edges_without_static_counterpart": 0
+  },
+  "unmatched_world_graph_edges": []
+}

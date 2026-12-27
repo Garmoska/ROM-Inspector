@@ -1,0 +1,450 @@
+{
+  "description": "Code and resource dependency map for the selected Room 0 vertical slice; bank-qualified addresses and evidence labels.",
+  "edges": [
+    {
+      "from": "MAIN_LOOP",
+      "kind": "CALL",
+      "site": "$EF76",
+      "to": "SCROLL_STREAM"
+    },
+    {
+      "from": "MAIN_LOOP",
+      "kind": "CALL",
+      "site": "$EF7C",
+      "to": "PLAYER_UPDATE"
+    },
+    {
+      "from": "MAIN_LOOP",
+      "kind": "CALL (bank1 $8650)",
+      "site": "$EFA7",
+      "to": "ROOM_SCRIPTS"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL",
+      "site": "$823C",
+      "to": "INPUT_DECODE"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL",
+      "site": "$828F",
+      "to": "HORIZONTAL_MOVE"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL",
+      "site": "$8292",
+      "to": "SCREEN_SYNC"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "inline/branch",
+      "site": "$82F3/$8598",
+      "to": "VERTICAL_MOVE"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "branch",
+      "site": "$8338",
+      "to": "LANDING"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL $DF48 via helpers",
+      "site": "$852D/$8544/$85AE/$85BB/$8338/$837F",
+      "to": "COLLISION"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL $D12E",
+      "site": "$8218",
+      "to": "ANIM_STATE"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL $D3F4",
+      "site": "$820C-$8210",
+      "to": "SCORE"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL $F328",
+      "site": "$8213",
+      "to": "METERS"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL $F98D",
+      "site": "$8201",
+      "to": "SFX_REQUEST"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL $D02C",
+      "site": "$8382",
+      "to": "SPRITE_BUILD"
+    },
+    {
+      "from": "PLAYER_UPDATE",
+      "kind": "CALL $8726",
+      "site": "$837F",
+      "to": "SCREEN_SYNC"
+    },
+    {
+      "from": "ROOM_SCRIPTS",
+      "kind": "CALL $F84C",
+      "site": "$93BA/$941F",
+      "to": "OVERLAP"
+    },
+    {
+      "from": "ROOM_SCRIPTS",
+      "kind": "CALL $D7DD",
+      "site": "$93A3/$9408",
+      "to": "OBJECT_DRAW"
+    },
+    {
+      "from": "ANIM_STATE",
+      "kind": "table lookup",
+      "site": "$D130/$D151",
+      "to": "ANIM_STATES"
+    },
+    {
+      "from": "ANIM_STATES",
+      "kind": "data dependency",
+      "site": "$A1/$BA -> $D02C",
+      "to": "SPRITE_BUILD"
+    },
+    {
+      "from": "SPRITE_BUILD",
+      "kind": "resource dependency",
+      "site": "pattern table 0; tables $E383",
+      "to": "CHR_LOAD"
+    },
+    {
+      "from": "COLLISION",
+      "kind": "resource dependency",
+      "site": "bank5 descriptors + bank2 map; bank1 aux",
+      "to": "MAP_DECODE"
+    },
+    {
+      "from": "HORIZONTAL_MOVE",
+      "kind": "state coupling",
+      "site": "pending delta state $5B -> $C9C4 next tick",
+      "to": "SCROLL_STREAM"
+    },
+    {
+      "from": "SCORE",
+      "kind": "presentation dependency",
+      "site": "HUD score digit overlay",
+      "to": "MAP_DECODE"
+    },
+    {
+      "from": "INIT_ROOM0",
+      "kind": "initial state",
+      "site": "initial state variables",
+      "to": "PLAYER_UPDATE"
+    }
+  ],
+  "excluded_out_of_scope": [
+    {
+      "area": "Player mode $AA!=0 state machine",
+      "reason": "never entered in slice; documented U01"
+    },
+    {
+      "area": "Submode $AE==2 jump path",
+      "reason": "never entered in slice; documented U02"
+    },
+    {
+      "area": "Room exits $C713 / $839C-$83E9 and special rooms",
+      "reason": "outside slice; documented U04"
+    },
+    {
+      "area": "APU waveform driver",
+      "reason": "sound events exact; waveform synthesis out of scope U05"
+    },
+    {
+      "area": "F2CD HUD sprite/nametable side effects",
+      "reason": "presentation difference U06"
+    }
+  ],
+  "nodes": [
+    {
+      "bank": "15,0,1,2,5,7",
+      "confidence": "OBSERVED (natural capture) / STATIC (init code)",
+      "cpu": "$EF37-$EF5C; $8001; $882D; $8444; $C500",
+      "evidence": [
+        "phase5:SEMANTIC_RECONSTRUCTION_REPORT.md",
+        "reference:states.ndjson frame 899"
+      ],
+      "id": "INIT_ROOM0",
+      "name": "Room 0 initial state (natural boot -> room enter)",
+      "role": "Reaches canonical room-0 state at scenario tick 0 (original endFrame 899); reconstructed as initial state variables rather than replayed intro."
+    },
+    {
+      "bank": 15,
+      "confidence": "OBSERVED",
+      "cpu": "$EF5D-$EFED",
+      "evidence": [
+        "phase7:phase7_research_report.md",
+        "disasm:fixed:$EF5D-$EFED"
+      ],
+      "id": "MAIN_LOOP",
+      "name": "Fixed-bank main loop",
+      "role": "NMI sync -> $C9C4 scroll -> $8130 gameplay -> $8650 room scripts -> $CFC6 render."
+    },
+    {
+      "bank": 15,
+      "children": [
+        "SCROLL_STATE"
+      ],
+      "confidence": "OBSERVED (frame-by-frame match)",
+      "cpu": "$C9C4-$CB59; $865F-$8694",
+      "evidence": [
+        "disasm:fixed:$C9C4-$CB59",
+        "runtime:scroll_follow"
+      ],
+      "id": "SCROLL_STREAM",
+      "name": "Room scroll streamer (state semantics)",
+      "role": "Consumes pending fine scroll delta; updates ring/map/fine scroll state and left/right clamps; derives $03BB/$03BC left edge."
+    },
+    {
+      "bank": 0,
+      "children": [
+        "ANIM_STATE",
+        "INPUT_DECODE",
+        "HORIZONTAL_MOVE",
+        "SCREEN_SYNC",
+        "VERTICAL_MOVE",
+        "LANDING",
+        "COLLISION",
+        "ANIM_STATES",
+        "METERS",
+        "SCORE",
+        "SFX_REQUEST"
+      ],
+      "confidence": "OBSERVED (frame-by-frame 0 mismatch)",
+      "cpu": "$8130-$837F",
+      "evidence": [
+        "disasm:bank0:$8130-$837F",
+        "runtime:player_update"
+      ],
+      "id": "PLAYER_UPDATE",
+      "name": "Player gameplay update ($AA==0 path)",
+      "role": "Animation step, pickup hooks, input decode, jump/state request, horizontal movement, collision, vertical integration, landing, fine scroll correction."
+    },
+    {
+      "bank": 0,
+      "confidence": "OBSERVED",
+      "cpu": "$85D2-$8623",
+      "evidence": [
+        "disasm:bank0:$85D2-$8623"
+      ],
+      "id": "INPUT_DECODE",
+      "name": "Controller decode $85D2",
+      "role": "Latches Left/Right/A into direction request, active direction, acceleration restart sentinel and held flags."
+    },
+    {
+      "bank": 0,
+      "confidence": "OBSERVED",
+      "cpu": "$8695-$8725; table $86F5-$8725",
+      "evidence": [
+        "disasm:bank0:$8695-$8725",
+        "bank0:$86F5 speed table"
+      ],
+      "id": "HORIZONTAL_MOVE",
+      "name": "Horizontal acceleration/integration $8695",
+      "role": "Acceleration index, speed table lookup, 1/256 fractional accumulator, 16-bit world X add/subtract."
+    },
+    {
+      "bank": 0,
+      "confidence": "OBSERVED",
+      "cpu": "$8624-$865E; $865F-$8694; $8726-$874E",
+      "evidence": [
+        "disasm:bank0:$8624-$874E"
+      ],
+      "id": "SCREEN_SYNC",
+      "name": "Camera/screen sync $8624/$865F/$8726",
+      "role": "Computes left edge from scroll state, screen X = world X - left edge, out-of-bounds revert, fine scroll error to pending delta."
+    },
+    {
+      "bank": 0,
+      "confidence": "OBSERVED",
+      "cpu": "$82E7-$8335; $854D-$85B1",
+      "evidence": [
+        "disasm:bank0:$82E7-$85B1"
+      ],
+      "id": "VERTICAL_MOVE",
+      "name": "Vertical velocity integration $82F3/$8335",
+      "role": "Increments velocity accumulator, caps, applies signed >>2 displacement, updates air/fall counters; ceiling checks above y<0x38."
+    },
+    {
+      "bank": 0,
+      "confidence": "OBSERVED",
+      "cpu": "$8338-$835C",
+      "evidence": [
+        "disasm:bank0:$8338-$835C"
+      ],
+      "id": "LANDING",
+      "name": "Landing $8338",
+      "role": "Grounded detection, 1px snap, air_frames reset, optional long-fall state change."
+    },
+    {
+      "bank": 15,
+      "confidence": "OBSERVED via derived solid grid and player collisions",
+      "cpu": "$DF48-$E03A; bank5 descriptors; bank1 aux $B9AA",
+      "evidence": [
+        "disasm:fixed:$DF48-$E03A",
+        "bank1:$B9AA aux table",
+        "phase7:room_descriptor_inventory.json"
+      ],
+      "id": "COLLISION",
+      "name": "Tile collision $DF48",
+      "role": "Pixel -> tile solidity via room map/descriptor tile collision class + aux mask table."
+    },
+    {
+      "bank": 15,
+      "confidence": "OBSERVED",
+      "cpu": "$D0C8-$D150; table $D151; scripts $D191+",
+      "evidence": [
+        "disasm:fixed:$D0C8-$D150",
+        "fixed:$D151 scripts"
+      ],
+      "id": "ANIM_STATE",
+      "name": "Animation state machine $D0C8/$D0DA/$D12E",
+      "role": "Animation state selection, grounded pickup interception, script stepping every 4 frames, flip/tile selection, transition handling."
+    },
+    {
+      "bank": 15,
+      "confidence": "STATIC",
+      "cpu": "$D151-$D18F pointers; $D191-$D24x scripts",
+      "evidence": [
+        "fixed:$D151-$D24x"
+      ],
+      "id": "ANIM_STATES",
+      "name": "Animation scripts",
+      "role": "Idle states 0/1, walk states 1/2, jump state 4, pickup state 0x1C; shared/mirrored frames and transitions."
+    },
+    {
+      "bank": 1,
+      "confidence": "OBSERVED",
+      "cpu": "$8650-$86CD; $8BA0/$8C18 tables; $9365-$942E",
+      "evidence": [
+        "disasm:bank1:$8650-$942E",
+        "fixed:$F84C-$F882",
+        "bank1:$9167-$919B"
+      ],
+      "id": "ROOM_SCRIPTS",
+      "name": "Room script loop and handlers",
+      "role": "Per-frame T02 room-0 entry dispatch, object visibility and overlap test, flag toggle, pending pickup set."
+    },
+    {
+      "bank": 15,
+      "confidence": "STATIC / OBSERVED via trigger frame",
+      "cpu": "$F84C-$F882",
+      "evidence": [
+        "disasm:fixed:$F84C-$F882"
+      ],
+      "id": "OVERLAP",
+      "name": "Overlap helper $F84C",
+      "role": "Axis-aligned overlap test used by scripted objects (y extent 10, x extent 12 around object center)."
+    },
+    {
+      "bank": 15,
+      "confidence": "STATIC + OBSERVED via OAM checkpoints",
+      "cpu": "$D02C-$D0C7; $D522-$D63A; table $E383",
+      "evidence": [
+        "disasm:fixed:$D02C-$D63A",
+        "fixed:$E383 table",
+        "validation:OAM blocks"
+      ],
+      "id": "SPRITE_BUILD",
+      "name": "Player sprite build $D02C/$D522",
+      "role": "Direct metasprite frames for anim_tile>=2; idle composite from frames (frame>>3)&1 and 2+b5 for anim_tile<2; OAM parts."
+    },
+    {
+      "bank": 15,
+      "confidence": "STATIC + OBSERVED via OAM",
+      "cpu": "$D7DD-$D859",
+      "evidence": [
+        "disasm:fixed:$D7DD-$D859"
+      ],
+      "id": "OBJECT_DRAW",
+      "name": "Scripted object sprite $D7DD",
+      "role": "2x2 tile quad draw for scripted objects; drawn before overlap toggle."
+    },
+    {
+      "bank": 15,
+      "confidence": "OBSERVED (F3/F4/F5 frames match)",
+      "cpu": "$F328-$F3AB",
+      "evidence": [
+        "disasm:fixed:$F328-$F3AB"
+      ],
+      "id": "METERS",
+      "name": "Meter update $F328/$F374",
+      "role": "Pickup calls meter_add(-15); timer set/decrement, display step, HUD refresh event."
+    },
+    {
+      "bank": 15,
+      "confidence": "OBSERVED",
+      "cpu": "$D3F4-$D412",
+      "evidence": [
+        "disasm:fixed:$D3F4-$D412",
+        "reference:events D3F4"
+      ],
+      "id": "SCORE",
+      "name": "Score add $D3F4",
+      "role": "Adds 2 to least significant of 4 decimal tile-encoded digits; updates VRAM queue/score tile bytes."
+    },
+    {
+      "bank": 15,
+      "confidence": "OBSERVED request / STATIC mapping",
+      "cpu": "$F98D-$F9AD; tables $F9AE/$F9C3",
+      "evidence": [
+        "disasm:fixed:$F98D-$F9AD",
+        "phase4:SFX API"
+      ],
+      "id": "SFX_REQUEST",
+      "name": "SFX request $F98D",
+      "role": "Records SFX id 9 into $03D5 and slot $03A3; bank-8 SFX driver not reconstructed (event exact, waveform out of scope)."
+    },
+    {
+      "bank": "7,15,0",
+      "confidence": "OBSERVED (byte-identical to emulator CHR snapshots)",
+      "cpu": "$F9FD/$FA45/$FA94/$DE1C/$DEBF/C1E3/inline list",
+      "evidence": [
+        "phase7:scenario_room0_phase6_regression.json",
+        "reference:chr_0899.bin"
+      ],
+      "id": "CHR_LOAD",
+      "name": "Room-0 CHR reconstruction (Phase 7 static)",
+      "role": "Produces 8192-byte CHR-RAM image from ROM tables/streams."
+    },
+    {
+      "bank": "1,15",
+      "confidence": "OBSERVED",
+      "cpu": "$B980-$B9A9; $BDD6-$BE6D; $C19F/$C1D0",
+      "evidence": [
+        "bank1:$B983-$B992",
+        "reference:pal_0899.hex"
+      ],
+      "id": "PALETTE_LOAD",
+      "name": "Room/sprite palette load",
+      "role": "BG 16 colours from palette variant 0; sprite palettes (used entries 0-1 match; unused entries affected by runtime effects)."
+    },
+    {
+      "bank": "2,5,1",
+      "confidence": "STATIC + OBSERVED tile/attribute equality",
+      "cpu": "bank2 $8001 map; bank5 $8001 descriptors; bank1 $9FC6 header",
+      "evidence": [
+        "phase7:room_descriptor_inventory.json",
+        "reference:ntphys_0899.hex"
+      ],
+      "id": "MAP_DECODE",
+      "name": "Room map/descriptor decode",
+      "role": "60x24 background tilemap, 15x6 attributes, 60x24 collision grid."
+    }
+  ],
+  "schema": "rom-inspector-phase8-vertical-slice-dependency-graph/1",
+  "slice_id": "room0_walk_jump_pickup"
+}

@@ -1,0 +1,520 @@
+{
+  "schema": "rom-inspector-phase7-verification-evidence/1",
+  "module": "rom_inspector.phase7_verify",
+  "module_version": "1.0.0",
+  "operation": "phase7_scenario_reconstruction_verify",
+  "obligation_id": "OBL-0003",
+  "claim_id": "CL34",
+  "evidence_record_ids": [
+    "EVD-0027",
+    "EVD-0028",
+    "EVD-0029"
+  ],
+  "parameters": "scenarios=4; room0_operations=31; room0e_operations=63; room0e_capture_classification=state_injected_harness; trace_inputs_for_reconstruction=false; read_only_inputs=true",
+  "input_hashes": [
+    {
+      "role": "rom",
+      "evidence_id": "EVD-0001",
+      "legacy_evidence_id": "EV01",
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "size_bytes": 262160,
+      "valid": true
+    },
+    {
+      "role": "prg",
+      "evidence_id": "EVD-0007",
+      "legacy_evidence_id": "EV07",
+      "path": "output/analysis-run-v2/ghidra/extracted/fantastic_adventures_of_dizzy_the_usa_al.prg",
+      "expected_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "actual_sha256": "63db32ac17243a4248064e045aeef1d79a0cc124fc1d8dd56b33342893c23d0f",
+      "size_bytes": 262144,
+      "valid": true
+    },
+    {
+      "role": "phase5_verified_model",
+      "evidence_id": null,
+      "legacy_evidence_id": null,
+      "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.json",
+      "expected_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+      "actual_sha256": "8d492142e92c0272341bbf31b62b63f771691feb53cb398ff12dc9151ac94a94",
+      "size_bytes": 448236,
+      "valid": true
+    },
+    {
+      "role": "phase5_verified_schema",
+      "evidence_id": null,
+      "legacy_evidence_id": null,
+      "path": "output/semantic-model-v2/phase-5/verification/semantic_model.v2.verified.schema.json",
+      "expected_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+      "actual_sha256": "a88aa461817acedf51ab3e52d91e8caa29d8299867cd702cb7d6bbd41618e47e",
+      "size_bytes": 80706,
+      "valid": true
+    },
+    {
+      "role": "phase6_model",
+      "evidence_id": null,
+      "legacy_evidence_id": null,
+      "path": "output/semantic-model-v2/phase-6/semantic_model.v2.phase6.json",
+      "expected_sha256": "8f21fd6a072652bb921f8e4d2b9178a4e2229f7acccf52af5c38edf3ce04a300",
+      "actual_sha256": "8f21fd6a072652bb921f8e4d2b9178a4e2229f7acccf52af5c38edf3ce04a300",
+      "size_bytes": 488832,
+      "valid": true
+    },
+    {
+      "role": "phase6_schema",
+      "evidence_id": null,
+      "legacy_evidence_id": null,
+      "path": "output/semantic-model-v2/phase-6/semantic_model.v2.phase6.schema.json",
+      "expected_sha256": "3a4053cef78e29ac80550bed3b1f33e6393daefaa6a558ccc521d14bf348a81b",
+      "actual_sha256": "3a4053cef78e29ac80550bed3b1f33e6393daefaa6a558ccc521d14bf348a81b",
+      "size_bytes": 84076,
+      "valid": true
+    },
+    {
+      "role": "phase6_verification_evidence",
+      "evidence_id": "EVD-0026",
+      "legacy_evidence_id": null,
+      "path": "output/semantic-model-v2/phase-6/verification_evidence.json",
+      "expected_sha256": "63703510fe451424c85a61295ec81ee426fe22a94d69171317eb42f0e3b538f5",
+      "actual_sha256": "63703510fe451424c85a61295ec81ee426fe22a94d69171317eb42f0e3b538f5",
+      "size_bytes": 134632,
+      "valid": true
+    },
+    {
+      "role": "companion_ppu_bus_writes",
+      "evidence_id": "EVD-0024",
+      "legacy_evidence_id": null,
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/ppu_bus_writes.ndjson",
+      "expected_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+      "actual_sha256": "8339660517588a7bc48809407b49d6b362e173618657e86fb4f8ba968c058457",
+      "size_bytes": 3436962,
+      "valid": true
+    },
+    {
+      "role": "companion_cpu_ppu_reg_writes",
+      "evidence_id": "EVD-0024",
+      "legacy_evidence_id": null,
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/cpu_ppu_reg_writes.ndjson",
+      "expected_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+      "actual_sha256": "dedf504abe34cea7c0f9ac222035dcc3733091bc47e6fc77a7dc3334911e0f4a",
+      "size_bytes": 5641617,
+      "valid": true
+    },
+    {
+      "role": "fceux_frame_960",
+      "evidence_id": "EVD-0013",
+      "legacy_evidence_id": "EV13",
+      "path": "output/analysis-run-v2/traces/chr_pattern_frame_0960.bin",
+      "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192,
+      "valid": true
+    },
+    {
+      "role": "mesence_frame_960",
+      "evidence_id": "EVD-0024",
+      "legacy_evidence_id": null,
+      "path": "docs/mesence-reconnaissance/companion-capture-01/data/main/snapshots/chr_0960.bin",
+      "expected_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "actual_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192,
+      "valid": true
+    },
+    {
+      "role": "phase7_inspection_report",
+      "evidence_id": null,
+      "legacy_evidence_id": null,
+      "path": "output/semantic-model-v2/phase-7/PHASE_7_INSPECTION_REPORT.md",
+      "expected_sha256": "96b4ce74554e9f7912b04d57dbe3bf88ebfff9c106841f8712299cac47d4f5a3",
+      "actual_sha256": "96b4ce74554e9f7912b04d57dbe3bf88ebfff9c106841f8712299cac47d4f5a3",
+      "size_bytes": 81009,
+      "valid": true
+    }
+  ],
+  "output_hashes": [
+    {
+      "role": "room_descriptor_inventory",
+      "path": "room_descriptor_inventory.json",
+      "sha256": "b4daa801296edb050678a157d25a1ed41614e6b7cb52d87eedc5ea9deb8d3c4d",
+      "size_bytes": 529905
+    },
+    {
+      "role": "room_chr_catalog_static",
+      "path": "room_chr_catalog_static.json",
+      "sha256": "5309dfb9d21622185f966f10e68b0361daaa96076d34c2d83dcd670f1e46efa3",
+      "size_bytes": 572723
+    },
+    {
+      "role": "room0_regression",
+      "path": "room0_regression.json",
+      "sha256": "7672414c7c22e024c072af2f3c9f5334f4e53f26b4a016527ff79eb6253bf3a8",
+      "size_bytes": 97715
+    },
+    {
+      "role": "room0e_write_catalog",
+      "path": "chr_ram_write_catalog.room_0E.json",
+      "sha256": "ce8ada963277487e4e19964b10ea0ef21745df5d8d4ebe98585487aa678982b9",
+      "size_bytes": 235104
+    },
+    {
+      "role": "room0e_timeline",
+      "path": "chr_ram_timeline.scenario.json",
+      "sha256": "cc30891a4c319cc90e8a528e1076a26c308bba582908df79948f33b8f5ba5db9",
+      "size_bytes": 123692
+    },
+    {
+      "role": "room0e_provenance",
+      "path": "chr_ram_provenance.room_0E.json",
+      "sha256": "03437fa60b0f21a1cce65f4792e3610dfb7b1cd09034ef63a3ae174f7410787b",
+      "size_bytes": 16164980
+    },
+    {
+      "role": "room0e_reconstruction",
+      "path": "chr_ram_reconstruction.room_0E.bin",
+      "sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa",
+      "size_bytes": 8192
+    },
+    {
+      "role": "room0e_known_mask",
+      "path": "chr_ram_known_mask.room_0E.bin",
+      "sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+      "size_bytes": 8192
+    },
+    {
+      "role": "room0e_fresh_known_mask",
+      "path": "chr_ram_known_mask.room_0E_fresh_unknown.bin",
+      "sha256": "cff25549f02d863a8ee42fc6815089d82fd9a8d68b76733b2472107b999bb04a",
+      "size_bytes": 8192
+    },
+    {
+      "role": "room0e_comparison",
+      "path": "chr_ram_comparison.room_0E.json",
+      "sha256": "e5cef15d06c3c6341a910eb48b2155940c4d363a53b510a2c001c3a3849a6e0f",
+      "size_bytes": 121272
+    },
+    {
+      "role": "room0e_carryover",
+      "path": "room0e_carryover.json",
+      "sha256": "03c9bdd64ed913c3d8ff155e97f153212fecba4b2549c5509df426237f4dcf5f",
+      "size_bytes": 2330
+    },
+    {
+      "role": "fa94_stream_validation",
+      "path": "fa94_stream_validation.json",
+      "sha256": "c763e66cc15080baa016e41c1e9f006ecb666a615374316fb0e8f0ba1cdaf057",
+      "size_bytes": 33649
+    },
+    {
+      "role": "runtime_capture_manifest",
+      "path": "runtime_capture_manifest.phase7.json",
+      "sha256": "8532947e64780bf5146559a883080b5455fd8ab7a0f640c98815e0be103273c3",
+      "size_bytes": 77603
+    },
+    {
+      "role": "scenario_room0_phase6_regression.json",
+      "path": "scenario_room0_phase6_regression.json",
+      "sha256": "2caf899195c7ab1fef3eb185847f5250169227513150d5d755c30a8198554dfa",
+      "size_bytes": 17780
+    },
+    {
+      "role": "chr_ram_reconstruction.room0_regression.bin",
+      "path": "chr_ram_reconstruction.room0_regression.bin",
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192
+    },
+    {
+      "role": "chr_ram_known_mask.room0_regression.bin",
+      "path": "chr_ram_known_mask.room0_regression.bin",
+      "sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+      "size_bytes": 8192
+    },
+    {
+      "role": "scenario_room0e_fresh_unknown.json",
+      "path": "scenario_room0e_fresh_unknown.json",
+      "sha256": "95dc78b50591d6e0b9d347de3a2e8cae77dbfc3d62770f6d84dda30b1276dbdd",
+      "size_bytes": 1346
+    },
+    {
+      "role": "scenario_room0e_state_injected.json",
+      "path": "scenario_room0e_state_injected.json",
+      "sha256": "90840d47cbf2696aabfaf27a1f76195cb8da39c0895d98641468378913dfe516",
+      "size_bytes": 34301
+    },
+    {
+      "role": "chr_ram_reconstruction.room0_return.bin",
+      "path": "chr_ram_reconstruction.room0_return.bin",
+      "sha256": "6058c0c952ce040e867f9ecfae5614a9670ff77e209d8134bd8792a5e12710bc",
+      "size_bytes": 8192
+    },
+    {
+      "role": "chr_ram_known_mask.room0_return.bin",
+      "path": "chr_ram_known_mask.room0_return.bin",
+      "sha256": "6ba042a6672c64272ce75901468fd210026cd674fe9f1e11b46c9302e47e2136",
+      "size_bytes": 8192
+    },
+    {
+      "role": "scenario_room0e_carryover.json",
+      "path": "scenario_room0e_carryover.json",
+      "sha256": "9f3350e6dde1d04799d49acc967374a31d6dcfd9c5022dc258b751c8ec6e6552",
+      "size_bytes": 13060
+    },
+    {
+      "role": "scenarios.json",
+      "path": "scenarios.json",
+      "sha256": "2cbce149dbf8e3d7a7b11d668cbfe4916cf893f5b3df2f54ad8abe53dcb4b657",
+      "size_bytes": 2898
+    }
+  ],
+  "result_summary": {
+    "status": "passed",
+    "room0_regression_status": "passed",
+    "room0e_static_status": "passed",
+    "room0e_capture_verification_status": "passed",
+    "room0e_reachability_class": "state_injected_harness_not_natural_reachability",
+    "room_inventory_normal_rooms": 50,
+    "room_inventory_descriptor_tables": 13,
+    "room_inventory_inline_entries": 297,
+    "room_inventory_static_reachable_normal_rooms": 49,
+    "room0_operations": 31,
+    "room0_writes": 31648,
+    "room0_frame960_known_bytes": 8192,
+    "room0_frame960_unknown_bytes": 0,
+    "room0_frame960_mismatches": 0,
+    "room0e_fresh_operations": 19,
+    "room0e_fresh_known_bytes": 7840,
+    "room0e_fresh_unknown_bytes": 352,
+    "room0e_carried_operations": 32,
+    "room0e_carried_known_bytes": 8192,
+    "room0e_carried_unknown_bytes": 0,
+    "room0e_carryover_prior_writer_bytes": 352,
+    "intermediate_snapshots_compared": 17,
+    "intermediate_snapshot_mismatches": 0,
+    "room0e_snapshots_compared": 32,
+    "room0e_snapshot_mismatches": 0,
+    "room0e_snapshot_unknown_skipped_bytes": 18174,
+    "fa94_streams_structural": 19,
+    "fa94_streams_independently_cross_checked": 19,
+    "fa94_streams_runtime_corroborated": 4,
+    "synthetic_retained_lane_streams_tested": 160,
+    "synthetic_retained_lane_mismatches": 0,
+    "synthetic_zero_page_wrap_cases": 61,
+    "preservation_status": "passed",
+    "preservation_files_checked": 992,
+    "existing_test_baseline_status": "passed",
+    "existing_test_baseline_count": 203,
+    "phase7_test_status": "passed",
+    "phase7_test_count": 73,
+    "room0_reconstructed_sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+    "room0e_reconstructed_sha256": "71cb66cb82cfd212b0dffbf828190abc3aab80dc78a4f24bf5ac2bb4b9cb45aa"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "criterion": "All room structures inventoried with explicit epistemic classifications",
+      "status": "PASS",
+      "evidence": "room_descriptor_inventory.json"
+    },
+    {
+      "id": "AC-02",
+      "criterion": "Generic discovery uses ROM-derived data, not room-0 hardcoded addresses",
+      "status": "PASS",
+      "evidence": "chr_operation_discovery.py; tests/test_chr_operation_discovery.py"
+    },
+    {
+      "id": "AC-03",
+      "criterion": "Generic discovery succeeds for all 50 normal rooms",
+      "status": "PASS",
+      "evidence": "room_chr_catalog_static.json"
+    },
+    {
+      "id": "AC-04",
+      "criterion": "Room-0 regression reproduces Phase 6 results",
+      "status": "PASS",
+      "evidence": "room0_regression.json"
+    },
+    {
+      "id": "AC-05",
+      "criterion": "Phase 6 engine and protected artifacts remain unchanged",
+      "status": "PASS",
+      "evidence": "preservation_verification.json"
+    },
+    {
+      "id": "AC-06",
+      "criterion": "Room 0x0E static operations discovered and validated",
+      "status": "PASS",
+      "evidence": "chr_ram_write_catalog.room_0E.json; room_chr_catalog_static.json"
+    },
+    {
+      "id": "AC-07",
+      "criterion": "Scenario history and carryover provenance work correctly",
+      "status": "PASS",
+      "evidence": "room0e_carryover.json; chr_ram_provenance.room_0E.json"
+    },
+    {
+      "id": "AC-08",
+      "criterion": "Runtime capture is independent from reconstruction",
+      "status": "PASS",
+      "evidence": "runtime_capture_manifest.phase7.json; chr_ram_comparison.room_0E.json"
+    },
+    {
+      "id": "AC-09",
+      "criterion": "All known reconstructed bytes match the independent capture at validated targets",
+      "status": "PASS",
+      "evidence": "chr_ram_comparison.room_0E.json; room0_regression.json"
+    },
+    {
+      "id": "AC-10",
+      "criterion": "Unknown bytes remain explicit",
+      "status": "PASS",
+      "evidence": "chr_ram_known_mask.room_0E_fresh_unknown.bin; room0e_carryover.json"
+    },
+    {
+      "id": "AC-11",
+      "criterion": "Intermediate states validated only where independent evidence exists",
+      "status": "PASS",
+      "evidence": "room0_regression.json; chr_ram_timeline.scenario.json"
+    },
+    {
+      "id": "AC-12",
+      "criterion": "FA94 validation distinguishes structural and runtime evidence",
+      "status": "PASS",
+      "evidence": "fa94_stream_validation.json"
+    },
+    {
+      "id": "AC-13",
+      "criterion": "OBL-0001, OBL-0002 and CL10 preserved",
+      "status": "PASS",
+      "evidence": "semantic_model.v2.phase7.json; preservation_verification.json"
+    },
+    {
+      "id": "AC-14",
+      "criterion": "Phase 7 Evidence records valid and grounded",
+      "status": "PASS",
+      "evidence": "semantic_model.v2.phase7.json; phase7_model_validation.json"
+    },
+    {
+      "id": "AC-15",
+      "criterion": "Full test suite passes",
+      "status": "PASS",
+      "evidence": "test summary attached via --test-results; see ACCEPTANCE_REPORT.md §12"
+    },
+    {
+      "id": "AC-16",
+      "criterion": "Deterministic output checks pass",
+      "status": "PASS",
+      "evidence": "deterministic regeneration comparison (see implementation summary)"
+    },
+    {
+      "id": "AC-17",
+      "criterion": "Full preservation verification passes",
+      "status": "PASS",
+      "evidence": "preservation_verification.json"
+    }
+  ],
+  "coverage": {
+    "room_inventory": "50 normal rooms + special entries + 13 descriptor tables",
+    "scenarios": [
+      "room0_phase6_regression",
+      "room0e_fresh_unknown",
+      "room0e_carryover",
+      "room0e_state_injected"
+    ],
+    "runtime_validation": "Experiment A 17 snapshots; Experiment B 32 snapshots; 63/63 correlated sessions; natural attempt log",
+    "fa94": {
+      "t11_stream_count": 18,
+      "total_streams_validated": 19,
+      "structurally_decoded": 19,
+      "independently_cross_checked": 19,
+      "runtime_corroborated": 4,
+      "runtime_corroborated_chr_t11_indices": [
+        0,
+        1,
+        14
+      ],
+      "runtime_corroborated_nametable": "nametable_82DC",
+      "runtime_unobserved_t11_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17
+      ],
+      "synthetic_retained_lane_streams_tested": 160,
+      "synthetic_retained_lane_mismatches": 0,
+      "synthetic_zero_page_wrap_cases": 61,
+      "synthetic_max_zero_page_wrap_events": 26
+    },
+    "semantic_model": {
+      "model_sha256": "5112c9eb5458096e88f9eb3da2936119ed2b80f49e4bd162e875f8315c106dc1",
+      "schema_sha256": "66cc04a44de60e2a9bdbe639ceb4e4d1b31a6dc6b15a5d0e8b27ee8bd4c50386",
+      "validation_valid": true
+    }
+  },
+  "limitations": [
+    "Room 0x0E capture is a state-injected harness; natural gameplay reachability is NOT established.",
+    "Bounded natural-input attempt did not reach room 0x0E.",
+    "15 of 18 T11 FA94 streams are not runtime-observed (structural + 6502 reference only).",
+    "Special rooms 0x32/0x33/0x7A-0x7F and other screen-specific CHR writers are outside scope.",
+    "Emulator agreement is not hardware proof; Evidence authority remains unclassified."
+  ],
+  "artifacts": [
+    "room_descriptor_inventory.json",
+    "room_chr_catalog_static.json",
+    "scenario_room0_phase6_regression.json",
+    "scenario_room0e_state_injected.json",
+    "scenario_room0e_carryover.json",
+    "scenario_room0e_fresh_unknown.json",
+    "scenarios.json",
+    "runtime_capture_manifest.phase7.json",
+    "room0_regression.json",
+    "chr_ram_write_catalog.room_0E.json",
+    "chr_ram_timeline.scenario.json",
+    "chr_ram_provenance.room_0E.json",
+    "chr_ram_reconstruction.room_0E.bin",
+    "chr_ram_known_mask.room_0E.bin",
+    "chr_ram_known_mask.room_0E_fresh_unknown.bin",
+    "chr_ram_reconstruction.room0_regression.bin",
+    "chr_ram_known_mask.room0_regression.bin",
+    "chr_ram_reconstruction.room0_return.bin",
+    "chr_ram_known_mask.room0_return.bin",
+    "room0e_carryover.json",
+    "chr_ram_comparison.room_0E.json",
+    "fa94_stream_validation.json",
+    "verification_evidence.json",
+    "semantic_model.v2.phase7.json",
+    "semantic_model.v2.phase7.schema.json",
+    "phase7_model_validation.json",
+    "preservation_verification.json",
+    "phase7_research_report.md",
+    "ACCEPTANCE_REPORT.md",
+    "IMPLEMENTATION_SUMMARY.md"
+  ],
+  "deterministic": true,
+  "tests": {
+    "recorded": true,
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider --override-ini addopts= -q",
+    "existing_status": "passed",
+    "existing_passed": 203,
+    "phase7_status": "passed",
+    "phase7_passed": 73,
+    "phase7_failed": 0,
+    "total_passed": 276,
+    "total_failed": 0,
+    "determinism_status": "passed",
+    "determinism_artifacts_compared": 141,
+    "determinism_identical": true,
+    "preservation_status": "passed"
+  }
+}

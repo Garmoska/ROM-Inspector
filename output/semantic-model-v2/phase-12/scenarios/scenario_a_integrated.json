@@ -1,0 +1,658 @@
+{
+  "schema": "rom-inspector-phase12-scenario/1",
+  "scenario_id": "phase12_integrated_room0f_visual",
+  "description": "Phase 11 integrated natural scenario (Room 0 prefix, key/door, Room 0x0E, Room 0x0D excursions, right-side T13/T02 objects, scripts, audio) extended by holding right from frame 3601: Room 0x0E bottom exit -> Room 0x0F (14-tick load, entry world_x 1837), right-basin slide, Room 0x0F top exit -> Room 0x0E at world_x 2149, second Room 0x0E bottom exit -> Room 0x0F at world_x 2149, right-basin traverse toward the Room 0x11 bottom exit; ends at frame 4045 before the unmodeled Room 0x11 commit.",
+  "initial_state": {
+    "kind": "documented_original_room0_interactive_state",
+    "tick_0_equivalence": "Original emulator endFrame 899 after natural boot input (Start 620-623, Start 820-823); identical to Phase 8/9/10 tick 0.",
+    "runtime_source": "game_ir.json state.variables init values (audio driver state derived from static boot warmup; no capture bytes copied).",
+    "evidence": [
+      "IR state.variables",
+      "reference capture states.ndjson frame 899",
+      "phase10:scenario.json"
+    ]
+  },
+  "ticks": 3146,
+  "input_script": {
+    "timing": "tick indices 1..3146; input listed for a tick is sampled before that tick's normal behavior execution. Loading ticks suspend input sampling as in the original blocking room load.",
+    "windows": [
+      {
+        "start_tick": 1,
+        "end_tick": 57,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          900,
+          956
+        ]
+      },
+      {
+        "start_tick": 58,
+        "end_tick": 82,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          957,
+          981
+        ]
+      },
+      {
+        "start_tick": 83,
+        "end_tick": 111,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          982,
+          1010
+        ]
+      },
+      {
+        "start_tick": 112,
+        "end_tick": 143,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1011,
+          1042
+        ]
+      },
+      {
+        "start_tick": 144,
+        "end_tick": 201,
+        "actions": [
+          "a"
+        ],
+        "source_frames": [
+          1043,
+          1100
+        ]
+      },
+      {
+        "start_tick": 209,
+        "end_tick": 251,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1108,
+          1150
+        ]
+      },
+      {
+        "start_tick": 253,
+        "end_tick": 275,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          1152,
+          1174
+        ]
+      },
+      {
+        "start_tick": 276,
+        "end_tick": 306,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1175,
+          1205
+        ]
+      },
+      {
+        "start_tick": 308,
+        "end_tick": 309,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1207,
+          1208
+        ]
+      },
+      {
+        "start_tick": 338,
+        "end_tick": 532,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1237,
+          1431
+        ]
+      },
+      {
+        "start_tick": 554,
+        "end_tick": 555,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1453,
+          1454
+        ]
+      },
+      {
+        "start_tick": 650,
+        "end_tick": 651,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1549,
+          1550
+        ]
+      },
+      {
+        "start_tick": 688,
+        "end_tick": 690,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1587,
+          1589
+        ]
+      },
+      {
+        "start_tick": 691,
+        "end_tick": 691,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          1590,
+          1590
+        ]
+      },
+      {
+        "start_tick": 730,
+        "end_tick": 911,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1629,
+          1810
+        ]
+      },
+      {
+        "start_tick": 912,
+        "end_tick": 912,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          1811,
+          1811
+        ]
+      },
+      {
+        "start_tick": 950,
+        "end_tick": 951,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1849,
+          1850
+        ]
+      },
+      {
+        "start_tick": 952,
+        "end_tick": 952,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          1851,
+          1851
+        ]
+      },
+      {
+        "start_tick": 990,
+        "end_tick": 996,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1889,
+          1895
+        ]
+      },
+      {
+        "start_tick": 997,
+        "end_tick": 997,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          1896,
+          1896
+        ]
+      },
+      {
+        "start_tick": 1034,
+        "end_tick": 1043,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1933,
+          1942
+        ]
+      },
+      {
+        "start_tick": 1044,
+        "end_tick": 1625,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1943,
+          2524
+        ]
+      },
+      {
+        "start_tick": 1656,
+        "end_tick": 1709,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          2555,
+          2608
+        ]
+      },
+      {
+        "start_tick": 1710,
+        "end_tick": 1796,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          2609,
+          2695
+        ]
+      },
+      {
+        "start_tick": 1797,
+        "end_tick": 1838,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          2696,
+          2737
+        ]
+      },
+      {
+        "start_tick": 1839,
+        "end_tick": 1881,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          2738,
+          2780
+        ]
+      },
+      {
+        "start_tick": 1882,
+        "end_tick": 1882,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          2781,
+          2781
+        ]
+      },
+      {
+        "start_tick": 1883,
+        "end_tick": 1921,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          2782,
+          2820
+        ]
+      },
+      {
+        "start_tick": 1923,
+        "end_tick": 1927,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          2822,
+          2826
+        ]
+      },
+      {
+        "start_tick": 1936,
+        "end_tick": 1937,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          2835,
+          2836
+        ]
+      },
+      {
+        "start_tick": 1981,
+        "end_tick": 1988,
+        "actions": [
+          "a"
+        ],
+        "source_frames": [
+          2880,
+          2887
+        ]
+      },
+      {
+        "start_tick": 2102,
+        "end_tick": 2178,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3001,
+          3077
+        ]
+      },
+      {
+        "start_tick": 2179,
+        "end_tick": 2182,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          3078,
+          3081
+        ]
+      },
+      {
+        "start_tick": 2183,
+        "end_tick": 2194,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3082,
+          3093
+        ]
+      },
+      {
+        "start_tick": 2227,
+        "end_tick": 2260,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          3126,
+          3159
+        ]
+      },
+      {
+        "start_tick": 2261,
+        "end_tick": 2261,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          3160,
+          3160
+        ]
+      },
+      {
+        "start_tick": 2262,
+        "end_tick": 2280,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          3161,
+          3179
+        ]
+      },
+      {
+        "start_tick": 2404,
+        "end_tick": 2475,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3303,
+          3374
+        ]
+      },
+      {
+        "start_tick": 2476,
+        "end_tick": 2479,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          3375,
+          3378
+        ]
+      },
+      {
+        "start_tick": 2480,
+        "end_tick": 2573,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3379,
+          3472
+        ]
+      },
+      {
+        "start_tick": 2619,
+        "end_tick": 2636,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3518,
+          3535
+        ]
+      },
+      {
+        "start_tick": 2702,
+        "end_tick": 3146,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          3601,
+          4045
+        ]
+      }
+    ],
+    "boot_frames_outside_runtime": [
+      {
+        "source_frames": [
+          620,
+          623
+        ],
+        "actions": [
+          "start"
+        ],
+        "role": "natural boot"
+      },
+      {
+        "source_frames": [
+          820,
+          823
+        ],
+        "actions": [
+          "start"
+        ],
+        "role": "natural boot"
+      }
+    ]
+  },
+  "comparison": {
+    "reference_frame_0": 899,
+    "checkpoints": [
+      899,
+      900,
+      948,
+      1000,
+      1100,
+      1200,
+      1231,
+      1400,
+      1475,
+      1570,
+      1571,
+      1575,
+      1586,
+      1600,
+      1700,
+      1800,
+      1860,
+      1900,
+      1935,
+      1958,
+      1978,
+      1979,
+      1980,
+      2000,
+      2094,
+      2100,
+      2278,
+      2279,
+      2280,
+      2300,
+      2356,
+      2400,
+      2470,
+      2500,
+      2522,
+      2523,
+      2535,
+      2560,
+      2600,
+      2650,
+      2695,
+      2737,
+      2780,
+      2821,
+      2857,
+      2888,
+      2989,
+      3050,
+      3078,
+      3120,
+      3160,
+      3174,
+      3250,
+      3302,
+      3374,
+      3420,
+      3450,
+      3500,
+      3517,
+      3536,
+      3560,
+      3600,
+      3601,
+      3620,
+      3640,
+      3688,
+      3689,
+      3690,
+      3703,
+      3704,
+      3705,
+      3710,
+      3740,
+      3795,
+      3796,
+      3797,
+      3809,
+      3810,
+      3811,
+      3833,
+      3850,
+      3873,
+      3874,
+      3875,
+      3887,
+      3888,
+      3889,
+      3900,
+      3920,
+      3950,
+      3961,
+      3975,
+      3990,
+      4000,
+      4020,
+      4040,
+      4045
+    ],
+    "render_checkpoints": [
+      899,
+      948,
+      1100,
+      1475,
+      1570,
+      1586,
+      1700,
+      1800,
+      2560,
+      3600,
+      3689,
+      3705,
+      3740,
+      3796,
+      3833,
+      3874,
+      3900,
+      3961,
+      4045
+    ],
+    "room_0x0d_rendering_included": true,
+    "notes": "Room 0x0D rendering (CHR/background/OAM) is included in Phase 12 verification; Room 0x0E render checkpoints after the Room 0x0F visit are classified for CHR carryover; Room 0x0F render checkpoints at 3705/3740/3796/3900/3961/4045 use chr.room15."
+  },
+  "test_targets": {
+    "exit_transitions": [
+      "room0e_top->room13",
+      "room13_bottom->room0e",
+      "room0e_top->room13 (2)",
+      "room13_bottom->room0e (2)",
+      "room0e_bottom->room0f (frame 3689, world_x 1837, 14-tick load)",
+      "room0f_top->room0e (frame 3796, world_x 2149, 13-tick load)",
+      "room0e_bottom->room0f (frame 3874, world_x 2149, 14-tick load)"
+    ],
+    "room0f": "scene load, right-basin slide states, script stream/lift/ambient gates, hidden secret display, OAM cursor",
+    "room0d_visual": "CHR-RAM, nametable, attribute, palette, semantic OAM including handler-6 meter platform, meter bonus, ambient, hidden secret sprite"
+  },
+  "evidence": [
+    "phase12:reference capture scenario A",
+    "phase11:natural scenario prefix"
+  ]
+}

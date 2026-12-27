@@ -1,0 +1,44 @@
+{
+  "classified_failures": [
+    {
+      "explanation": "historical schema-$id test hardcodes 0.12.0; Phase 14 advances the canonical schema to 0.13.0 (approved shared-file evolution)",
+      "test": "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present"
+    },
+    {
+      "explanation": "historical schema-$id test hardcodes 0.12.0; Phase 14 advances the canonical schema to 0.13.0",
+      "test": "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present"
+    },
+    {
+      "explanation": "Phase 13A baseline hardcodes pre-Phase-14 hashes of the approved shared files (schema copies/loader/engine)",
+      "test": "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present"
+    },
+    {
+      "explanation": "Phase 13A protected-artifact hash check on the approved shared files",
+      "test": "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged"
+    },
+    {
+      "explanation": "Phase 13A checksum check on the schema copy (approved shared-file evolution to v0.13.0)",
+      "test": "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified"
+    },
+    {
+      "explanation": "Phase 13A additive-file whitelist predates Phase 13/14 artifacts (obsolete whitelist)",
+      "test": "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only"
+    }
+  ],
+  "error_ids": [],
+  "failed": 6,
+  "failed_ids": [
+    "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+    "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+    "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+    "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+    "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+    "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only"
+  ],
+  "ok": true,
+  "passed": 469,
+  "returncode": 1,
+  "schema": "rom-inspector-phase14-pytest/1",
+  "tail": "FAILED tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present\nFAILED tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged\nFAILED tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified\nFAILED tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only\n6 failed, 469 passed in 107.17s (0:01:47)",
+  "unexpected_failures": []
+}

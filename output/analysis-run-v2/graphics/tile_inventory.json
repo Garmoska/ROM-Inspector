@@ -1,0 +1,112 @@
+{
+  "source": "runtime PPU memory capture (traces/chr_pattern_frame_0600.bin), CHR-RAM",
+  "tile_format": "NES 2bpp planar, 16 bytes per 8x8 tile (8 bytes low plane, 8 bytes high plane)",
+  "preview_palette": "grayscale indices 0-3 (black, mid gray, light gray, white)",
+  "pattern_tables": [
+    {
+      "index": 0,
+      "name": "PT0 ($0000-$0FFF, background)",
+      "tile_count": 256,
+      "unique_tiles": 225,
+      "blank_tiles": 29,
+      "top_repeated": [
+        {
+          "tile_hash": "e129f27c5103",
+          "count": 29,
+          "tile_indices": [
+            87,
+            119,
+            120,
+            128,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246
+          ],
+          "tile_indices_truncated": true,
+          "blank": true
+        },
+        {
+          "tile_hash": "8513b67efcf4",
+          "count": 4,
+          "tile_indices": [
+            94,
+            97,
+            103,
+            108
+          ],
+          "tile_indices_truncated": false,
+          "blank": false
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "PT1 ($1000-$1FFF, sprites)",
+      "tile_count": 256,
+      "unique_tiles": 245,
+      "blank_tiles": 9,
+      "top_repeated": [
+        {
+          "tile_hash": "e129f27c5103",
+          "count": 9,
+          "tile_indices": [
+            0,
+            46,
+            148,
+            154,
+            155,
+            156,
+            157,
+            158,
+            196
+          ],
+          "tile_indices_truncated": false,
+          "blank": true
+        },
+        {
+          "tile_hash": "936b823a5a10",
+          "count": 2,
+          "tile_indices": [
+            56,
+            61
+          ],
+          "tile_indices_truncated": false,
+          "blank": false
+        },
+        {
+          "tile_hash": "9c538376019f",
+          "count": 2,
+          "tile_indices": [
+            136,
+            166
+          ],
+          "tile_indices_truncated": false,
+          "blank": false
+        },
+        {
+          "tile_hash": "fddae6451c42",
+          "count": 2,
+          "tile_indices": [
+            140,
+            168
+          ],
+          "tile_indices_truncated": false,
+          "blank": false
+        }
+      ]
+    }
+  ]
+}

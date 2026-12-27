@@ -1,0 +1,177 @@
+{
+  "audit_date": "2026-12-27",
+  "changed_file_count": 9,
+  "changed_files": [
+    {
+      "final_bytes": 66553,
+      "final_sha256": "49b5349ebb4441f8837f312421c6ea785c2f9cb12ab7cb750f2ae3914f0f326f",
+      "path": "output/semantic-model-v2/phase-14/PHASE14_FINAL_HOLISTIC_REPORT.md",
+      "reason": "Phase 14.1 audit corrections (\u00a74.1, \u00a76 QG-16/17/18/22, \u00a78.1-8.3) + \u00a714 audit note",
+      "starting_bytes": 47780,
+      "starting_sha256": "6eeef8aff114a48ab87fff93e840dc2646c26ee52e90105c2f326edf134a977e"
+    },
+    {
+      "final_bytes": 96612,
+      "final_sha256": "b947db8b18775e29e66036d29e9db312192e6cb8f3d5c2e51da20b104b907c85",
+      "path": "output/semantic-model-v2/phase-14/artifact_manifest.json",
+      "reason": "Derived Phase 14 artifact manifest refreshed for the edited deliverables",
+      "starting_bytes": 96612,
+      "starting_sha256": "b79158feffdab31ea1f273ae1b13991ec7c73be6841e883ee7279ee9c2f2a040"
+    },
+    {
+      "final_bytes": 27973,
+      "final_sha256": "c20dc7d82be5860d5b73805c8e8f546ae684c524e06e2c1aed2ddd79c895aa0d",
+      "path": "output/semantic-model-v2/phase-14/game_package/metadata/package_manifest.json",
+      "reason": "Derived package manifest refreshed for changed metadata/unresolved_registry.json hash/size",
+      "starting_bytes": 27973,
+      "starting_sha256": "ecb4367b6d8f429336fe1bcf0b8f51e5161f1199c17d0b115b35c8d1c4e3206c"
+    },
+    {
+      "final_bytes": 29260,
+      "final_sha256": "1767b1dc6ad30d727dec1a63a319f958cbbe89dc0daff3fccb351868d6ecb033",
+      "path": "output/semantic-model-v2/phase-14/game_package/metadata/unresolved_registry.json",
+      "reason": "Corrected stale/contradictory unresolved registry entries + recomputed by_classification",
+      "starting_bytes": 20450,
+      "starting_sha256": "5f39dcbefa48ddada8fdd5eb56cb1fb717d2211826361794bdafb3dfa4a88162"
+    },
+    {
+      "final_bytes": 429,
+      "final_sha256": "6990dd14e5a2b102caabf1cd80958350697bd253d77d027914534f55da058fdd",
+      "path": "output/semantic-model-v2/phase-14/quality-gates/QG-16.json",
+      "reason": "QG-16 wording corrected to scope room 0x2F lift as static-only (status unchanged)",
+      "starting_bytes": 245,
+      "starting_sha256": "96394e1a4ebb01553d154d6fbfb9b0ae436a8ebbf4b28a4a8bb5e7b50bf67b20"
+    },
+    {
+      "final_bytes": 431,
+      "final_sha256": "7faed198bb19493dd9f6aa092ca0fde4281a5b0ad4e18ecbe8b1cccc01a353d0",
+      "path": "output/semantic-model-v2/phase-14/quality-gates/QG-17.json",
+      "reason": "QG-17 wording corrected (8 out-of-table indices 32-39, not 8 descriptors; U21/U51)",
+      "starting_bytes": 298,
+      "starting_sha256": "4d248be5eebc7253037a99acecb80c27ed0aa92393408771014bade536a9c27e"
+    },
+    {
+      "final_bytes": 586,
+      "final_sha256": "a48c1a4ed8785ea50d6c88cd31053cc2b79b04edea6231e4adf9bc36d7c2cdea",
+      "path": "output/semantic-model-v2/phase-14/quality-gates/QG-18.json",
+      "reason": "QG-18 wording refined: static-only death_respawn_tick/game-over; U31/U42/U48",
+      "starting_bytes": 395,
+      "starting_sha256": "7baa218158d05214935fe58c5b183bc3d3cb7e6443278b86a599b2447e0cb7ab"
+    },
+    {
+      "final_bytes": 429,
+      "final_sha256": "f4f76fb54b363672cc4eabd41e970f516a3a96d0d0db4dc8794c536d49a51c36",
+      "path": "output/semantic-model-v2/phase-14/quality-gates/QG-22.json",
+      "reason": "QG-22 evidence corrected from stale design-U IDs to registry U45/U46/U47/U49/U62",
+      "starting_bytes": 374,
+      "starting_sha256": "b405119e504161385ef8fcbf9716b9e9ab4d1e83995374d4e5f357f570ce6dc9"
+    },
+    {
+      "final_bytes": 8613,
+      "final_sha256": "11bae1c47f9df89da2da27609fd85a3cb7f401abf73f571cfefadce57a7d9acb",
+      "path": "output/semantic-model-v2/phase-14/quality-gates/quality_gates.json",
+      "reason": "Master QG register synchronized with QG-16/17/18/22 individual corrections",
+      "starting_bytes": 8050,
+      "starting_sha256": "9d8aaee42aa5078ad890e0fc52c6c7cc4a54f1f86403ca045dc3e5f25227e421"
+    }
+  ],
+  "expected_changes_missing": [],
+  "final_manifest": {
+    "file_count": 9010,
+    "path": "output/semantic-model-v2/phase-14-1/evidence/phase14_1_final_state.sha256.json",
+    "sha256": "7f5ba747d408981d7618d0c34df28074bb7ec9e2f303b9567d770d8c6447c5ca"
+  },
+  "missing_files": [],
+  "new_files_outside_phase14_1": [],
+  "new_phase14_1_files": [
+    "output/semantic-model-v2/phase-14-1/PHASE14_1_AUDIT_REPORT.md",
+    "output/semantic-model-v2/phase-14-1/evidence/apply_phase14_1_corrections.py",
+    "output/semantic-model-v2/phase-14-1/evidence/build_phase14_1_evidence.py",
+    "output/semantic-model-v2/phase-14-1/evidence/build_phase14_1_manifest.py",
+    "output/semantic-model-v2/phase-14-1/evidence/build_phase14_1_report.py",
+    "output/semantic-model-v2/phase-14-1/evidence/build_starting_state_14_1.py",
+    "output/semantic-model-v2/phase-14-1/evidence/consistency_matrix.json",
+    "output/semantic-model-v2/phase-14-1/evidence/phase14_1_final_state.sha256.json",
+    "output/semantic-model-v2/phase-14-1/evidence/phase14_1_quality_gates.json",
+    "output/semantic-model-v2/phase-14-1/evidence/phase14_1_starting_state.sha256.json",
+    "output/semantic-model-v2/phase-14-1/evidence/phase14_1_validation_results.json",
+    "output/semantic-model-v2/phase-14-1/evidence/preservation_report.json",
+    "output/semantic-model-v2/phase-14-1/evidence/quality_gate_audit.json",
+    "output/semantic-model-v2/phase-14-1/evidence/unresolved_registry_audit.json"
+  ],
+  "protected": {
+    "accepted_v0_12_ir": {
+      "path": "output/semantic-model-v2/phase-12/vertical_slice/game_ir.json",
+      "sha256": "2739015244b3c0df6a62e03babb9e5ae0afb49390a9ca8e3a62a43cc5d42f7f7",
+      "unchanged": true
+    },
+    "docs_files_changed": 0,
+    "game_ir_v0_13_0": {
+      "path": "output/semantic-model-v2/phase-14/vertical_slice/game_ir.json",
+      "sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+      "unchanged": true
+    },
+    "git_operations_performed": false,
+    "git_repository_present": false,
+    "historical_tests_changed": 0,
+    "loader": {
+      "path": "src/game_ir/loader/__init__.py",
+      "sha256": "68865d11440e087dbf8364af1bb780eef00ab5f4ddb2e06bae7b2963bd795a18",
+      "unchanged": true
+    },
+    "phase12_files_changed": 0,
+    "phase13_draft_files_changed": 0,
+    "phase13_static_files_changed": 0,
+    "phase13a_accepted_files_changed": 0,
+    "phase13a_baseline_manifest": {
+      "path": "output/semantic-model-v2/phase-13a/preservation_baseline.sha256.json",
+      "sha256": "08a95266c7106dabccbe2fbb983bc9e3402f630c279fe89b33ff48495128a1a5",
+      "unchanged": true
+    },
+    "phase14_extracted_assets_changed": 0,
+    "phase14_game_package_non_metadata_changed": 0,
+    "phase14_stage0_A_evidence_changed": 0,
+    "phase14_stage0_A_reports_changed": 0,
+    "phase14_starting_state_manifest": {
+      "path": "output/semantic-model-v2/phase-14/evidence/phase14_starting_state.sha256.json",
+      "sha256": "04ddd9aba3920f13173ea995d99c4029620a4e0fe886084caad4e42b2f5e4cbd",
+      "unchanged": true
+    },
+    "resources_py": {
+      "path": "src/game_ir/systems/resources.py",
+      "sha256": "b0cb721952b466a6cbe24fff5bc6a2310b0528421a1586fdffe1c65e3ab411ed",
+      "unchanged": true
+    },
+    "rom": {
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "unchanged": true
+    },
+    "runtime_engine": {
+      "path": "src/game_ir/runtime/engine.py",
+      "sha256": "edc1c699759a3c566a83f56a1f63400d282e2b27162798bfbea3ae4d65673a4b",
+      "unchanged": true
+    },
+    "schema_docs": {
+      "path": "docs/game-ir/game-ir.schema.json",
+      "sha256": "59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf",
+      "unchanged": true
+    },
+    "schema_src": {
+      "path": "src/game_ir/schema/game-ir.schema.json",
+      "sha256": "59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf",
+      "unchanged": true
+    },
+    "src_files_changed": 0,
+    "stage_b_design_and_correction_changed": 0,
+    "tools_files_changed": 0
+  },
+  "protected_all_unchanged": true,
+  "schema": "rom-inspector-phase14-1-preservation/1",
+  "starting_manifest": {
+    "file_count": 9010,
+    "path": "output/semantic-model-v2/phase-14-1/evidence/phase14_1_starting_state.sha256.json",
+    "sha256": "323c4ac38aaf0ea13767bdf1970bcf519d56dca71c9cf69fab70ad509c2199f6"
+  },
+  "unexpected_changed_files": []
+}

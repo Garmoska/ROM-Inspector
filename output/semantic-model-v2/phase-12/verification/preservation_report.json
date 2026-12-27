@@ -1,0 +1,163 @@
+{
+  "baseline": {
+    "file_count": 4712,
+    "path": "output/semantic-model-v2/phase-12/preservation_baseline.sha256.json",
+    "protected_phase5_11_artifact_count": 3686,
+    "sha256": "22629a6c7ca210f3b811c17b65fdeef989dee355a9d0b61cec23ea7ca9cfa6a6"
+  },
+  "final": {
+    "baseline_files_changed": 10,
+    "baseline_files_missing": 0,
+    "baseline_files_present_unchanged": 4702,
+    "deleted_protected_files": [],
+    "new_files_count": 2654,
+    "new_files_scope": [
+      "output/semantic-model-v2/phase-12",
+      "docs/phase-12",
+      "tools/game_ir",
+      "tests/game_ir"
+    ],
+    "new_phase12_tests": [
+      "tests/game_ir/__pycache__/game_ir_fixtures.cpython-313.pyc",
+      "tests/game_ir/__pycache__/phase10_fixtures.cpython-313.pyc",
+      "tests/game_ir/__pycache__/phase11_fixtures.cpython-313.pyc",
+      "tests/game_ir/__pycache__/phase12_fixtures.cpython-313.pyc",
+      "tests/game_ir/__pycache__/phase9_fixtures.cpython-313.pyc",
+      "tests/game_ir/__pycache__/test_differential.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_extraction.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_game_ir_schema.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase10_differential.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase10_extraction.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase10_preservation.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase10_runtime.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase10_schema.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase11_audio.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase11_differential.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase11_extraction.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase11_preservation.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase11_runtime.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase11_schema.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase12_differential.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase12_extraction.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase12_preservation.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase12_runtime.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase12_schema.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase9_differential.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase9_extraction.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase9_preservation.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase9_runtime.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_phase9_schema.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_preservation.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/__pycache__/test_runtime.cpython-313-pytest-9.1.1.pyc",
+      "tests/game_ir/phase12_fixtures.py",
+      "tests/game_ir/test_phase12_differential.py",
+      "tests/game_ir/test_phase12_extraction.py",
+      "tests/game_ir/test_phase12_preservation.py",
+      "tests/game_ir/test_phase12_runtime.py",
+      "tests/game_ir/test_phase12_schema.py"
+    ],
+    "new_phase12_tools": [
+      "tools/game_ir/__pycache__/build_phase11_scenario.cpython-313.pyc",
+      "tools/game_ir/__pycache__/run_phase10_reference_capture.cpython-313.pyc",
+      "tools/game_ir/__pycache__/verify_phase10.cpython-313.pyc",
+      "tools/game_ir/__pycache__/verify_phase11.cpython-313.pyc",
+      "tools/game_ir/build_phase12.py",
+      "tools/game_ir/build_phase12_scenario.py",
+      "tools/game_ir/capture_phase12.lua.tmpl",
+      "tools/game_ir/extract_phase12_assets.py",
+      "tools/game_ir/run_phase12_quality_gates.py",
+      "tools/game_ir/run_phase12_reference_capture.py",
+      "tools/game_ir/run_phase12_runtime.py",
+      "tools/game_ir/verify_phase12.py"
+    ],
+    "protected_artifacts_total": 3686,
+    "protected_changed": [],
+    "protected_missing": [],
+    "protected_unchanged": true
+  },
+  "historical_outputs_rewritten": false,
+  "result": "PASS",
+  "schema": "rom-inspector-phase12-preservation-report/1",
+  "shared_modifications": [
+    {
+      "impact": "Documentation only; historical Phase 5-11 content retained.",
+      "new_sha256": "b09eb855513d9b28c3389e7909d417395c56b464fc6b105249ca17b9fe170273",
+      "path": "docs/game-ir/GAME_IR_DESIGN.md",
+      "previous_sha256": "7dbe183f881530d58c24ae460535c169a99e161770ec2bdfabeb4fea6868f466",
+      "reason": "Document Game IR v0.12.0 additive extension (Room 0x0F scene, handler 8, lift/ambient/secret/hazard scripts, OAM cursor, rendering sources, schema evolution).",
+      "regression_evidence": "Full test suite + Phase 8-11 regression scenarios unchanged; Phase 12 schema/runtime tests pass."
+    },
+    {
+      "impact": "Documentation only.",
+      "new_sha256": "bfe215b94f696e3b38f905c0666ea73efc6c37ef11f976662903e6ebe1ae4805",
+      "path": "docs/game-ir/RESOURCE_FORMATS.md",
+      "previous_sha256": "f8a3f28001ba92f1884c81669e1ea3e6b718bc980109ad1483d674973dfa0d07",
+      "reason": "Document Phase 12 resource manifest (112 resources/113 files), CHR temporal resources, Room 0x0F assets and provenance.",
+      "regression_evidence": "Clean re-extraction check PASS; manifest identical."
+    },
+    {
+      "impact": "Documentation only.",
+      "new_sha256": "bbf24b03003e30d50fde7002f87b90a8d935d2ea8894f0c7996dd100dd1fe74c",
+      "path": "docs/game-ir/SEMANTICS.md",
+      "previous_sha256": "d35726608b1e7577ba13ba25e8c938d3eb52e3e4d2cf454696bb3ec7ad872400",
+      "reason": "Document v0.12 execution semantics (tick gating/audio pause, lift coupling, long-fall stun, OAM cursor, Room 0x0F handlers, item-use room table handler, popup state, NMI rules).",
+      "regression_evidence": "Full test suite; Phase 12 differential verification."
+    },
+    {
+      "impact": "Shared schema copy; kept byte-identical to src/game_ir/schema/game-ir.schema.json.",
+      "new_sha256": "e666b9128c75bc3a2b51fb712e8ed387e6bc5b84f4c3b7be0423ed7da93f6993",
+      "path": "docs/game-ir/game-ir.schema.json",
+      "previous_sha256": "b0a11823b97567288d2c2968275d6dd7806a48cf057d526bad245b99f6903bfe",
+      "reason": "Schema evolution to 0.12.0 (additive properties/defs, strict additionalProperties false, $id 0.12.0).",
+      "regression_evidence": "Schema copies identical test; v0.8-0.11 docs load; strictness tests."
+    },
+    {
+      "impact": "Shared loader; historical documents unchanged and still accepted.",
+      "new_sha256": "6bd89372d05e55bae8171170b2a498b58f9cba667dc3eb4b2b0a34692fe37fb8",
+      "path": "src/game_ir/loader/__init__.py",
+      "previous_sha256": "f5042d9bf4b6730fd034cb5dc5f16fb27747cb5dbd82cd1ba7a8170b43e3812a",
+      "reason": "Add v0.12 version gate, scenario schema acceptance, semantic reference validation for new instructions/configs/sprite kinds, optional refs for exit_load_var/audio_pause_var, reject phase12 extensions under older version labels.",
+      "regression_evidence": "All schema/loader tests; historical Phase 8-11 IRs load; Phase 12 tests."
+    },
+    {
+      "impact": "Shared engine; existing ops unchanged in behaviour for historical scenarios (verified Phase 8-11 hashes).",
+      "new_sha256": "8d173047dc41022b019e8bb0d5d62f39c806cb35fab9aef75892bf4cf4f7b90d",
+      "path": "src/game_ir/runtime/engine.py",
+      "previous_sha256": "cf495c41278a80ba7b4120294d7107bdfbe01d8d7fdbfb79ecb2c29b6d3d3e6f",
+      "reason": "Add generic runtime support for v0.12 ops/fields: oam_player_sprites, bouncing handler 8 + OAM cursor accounting, room-script lift/ambient_bee1/secret_99fd/region_b036 handlers, item-use room_table_item_handler, exit-load save-reset/audio pause, room_change_reset, handler8 init, hidden secret popup/anim tick, render count/active_count.",
+      "regression_evidence": "Phase 8-11 scenario reproductions unchanged; Phase 11 regression verifier; Phase 12 differential verification; determinism 3 isolated runs."
+    },
+    {
+      "impact": "Shared canonical schema; backward-compatible with 0.8.x-0.11.x documents via feature gates.",
+      "new_sha256": "e666b9128c75bc3a2b51fb712e8ed387e6bc5b84f4c3b7be0423ed7da93f6993",
+      "path": "src/game_ir/schema/game-ir.schema.json",
+      "previous_sha256": "b0a11823b97567288d2c2968275d6dd7806a48cf057d526bad245b99f6903bfe",
+      "reason": "Schema evolution to 0.12.0 (additive definitions for new instructions, handlers, sprite sources, oneOf item_use_rule, exit_record audio_pause_step).",
+      "regression_evidence": "Phase 5-11 schema tests + Phase 12 schema tests; loader validates all historical IRs."
+    },
+    {
+      "impact": "Shared renderer; existing sources unchanged.",
+      "new_sha256": "e2f2b2b2e9423bfc7f7b379b7a2cf8b63305b7c63038d6fa6c3a437cc24c3e82",
+      "path": "src/game_ir/systems/render.py",
+      "previous_sha256": "5f09954a8468a3fd5913dad55f588d1c42bd6446cff7114abbe94f21725b6700",
+      "reason": "Add generic rendering branches for new sprite source kinds (handler-8 bouncing/moving platform groups, meter bonus, ambient b8c5, hidden secret star sequence, vertical lift tiles) and silent metasprite active_count_var.",
+      "regression_evidence": "Graphics/OAM differential checks Phase 11 (through comparison prefix) and Phase 12 scenarios; 50+54 OAM blocks matched."
+    },
+    {
+      "impact": "Historical preservation test updated only to acknowledge the documented Phase 12 shared modification; protected-artifact checks unchanged.",
+      "new_sha256": "c2a31535068af1f4b2e513c7afa534fe6bee910b9c61ffbe2c19c0f18c262d6f",
+      "path": "tests/game_ir/test_phase11_preservation.py",
+      "previous_sha256": "d6abe65792c755222d6d70d394b27500c795cd97e8c8996d75fd7c1c6319b410",
+      "reason": "Minimal shared-test update: baseline diff check allows PHASE12_SHARED_ADDITIONS={src/game_ir/systems/render.py} (intentional Phase 12 generic renderer extension); phase 11 historical report comparison unchanged.",
+      "regression_evidence": "test_phase11_preservation.py passes; Phase 12 preservation report lists render.py with hashes/reasons."
+    },
+    {
+      "impact": "Historical test file updated only for the schema version-string check.",
+      "new_sha256": "84d36828bf7ea4ac4b17170b3870fb03bc405383552e865486b84c43a64217ce",
+      "path": "tests/game_ir/test_phase11_schema.py",
+      "previous_sha256": "d675bcec3e6e5603448b4df2e573d4addeeac0080ceb7a5bc732242464587894",
+      "reason": "Minimal shared-test update: schema $id assertion now expects current 0.12.0 $id instead of 0.11.0 (schema copy identity and v0.11 document compatibility assertions retained; no assertion removed or weakened).",
+      "regression_evidence": "test_phase11_schema.py passes unchanged otherwise; full suite."
+    }
+  ]
+}

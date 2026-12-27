@@ -1,0 +1,65 @@
+{
+  "input_events_ndjson": "verification/reference/states.ndjson field 000D gives sampled controller byte at each emulator frame.",
+  "reference_frames": {
+    "boot_inputs": [
+      {
+        "buttons": [
+          "start"
+        ],
+        "end_frame": 623,
+        "purpose": "natural boot into game/room-0 sequence",
+        "start_frame": 620
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "end_frame": 823,
+        "purpose": "natural boot narration advance",
+        "start_frame": 820
+      }
+    ],
+    "end_frame": 1149,
+    "scenario_frame_0": 899,
+    "slice_inputs_emulator_frames": [
+      {
+        "buttons": [
+          "left"
+        ],
+        "end_frame": 952,
+        "start_frame": 900
+      },
+      {
+        "buttons": [
+          "a"
+        ],
+        "end_frame": 952,
+        "start_frame": 948
+      }
+    ]
+  },
+  "runtime_ticks": {
+    "mapping": "runtime tick k <-> emulator endFrame 899 + k",
+    "slice_inputs_relative_ticks": [
+      {
+        "actions": [
+          "left"
+        ],
+        "end_tick": 53,
+        "start_tick": 1
+      },
+      {
+        "actions": [
+          "a"
+        ],
+        "end_tick": 53,
+        "start_tick": 49
+      }
+    ],
+    "tick_0_state": "initial Game IR state",
+    "ticks": 250
+  },
+  "scenario_id": "room0_walk_jump_pickup",
+  "schema": "rom-inspector-phase8-input-sequence/1",
+  "source": "scenario.json input_script (identical button schedule on both sides)."
+}

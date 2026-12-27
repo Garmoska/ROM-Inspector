@@ -1,0 +1,231 @@
+{
+ "rules": [
+  {
+   "clear_queue_vars": [
+    "queue.a0",
+    "queue.b0"
+   ],
+   "evidence": [
+    "bank0:$8B0E-$8B1F item-use dispatch",
+    "bank0:$8BC0-$8C2C key-use object handler entry",
+    "bank0:$8C80-$8CF1 flag set + two $9754 spawns + score +2",
+    "fixed:$9754-$976B deferred event record",
+    "validation:natural key/door capture frames 1475-1571"
+   ],
+   "f2_var": "queue.f2",
+   "id": "room0.key_opens_door",
+   "inventory_record_var": "queue.b3",
+   "last_sfx_var": "last_sfx_id",
+   "required_record_index": 9,
+   "room_id": 0,
+   "scene_id": "room_0",
+   "score_add": 2,
+   "score_digits": 4,
+   "score_var": "score",
+   "sfx_id": 12,
+   "sfx_resource": "audio.sfx_12",
+   "source_room": 0,
+   "tail_spawns": [
+    13,
+    4,
+    44,
+    13,
+    5,
+    52
+   ],
+   "timers_vars": [
+    "queue.timer0",
+    "queue.timer1",
+    "queue.timer2",
+    "queue.timer3"
+   ],
+   "transition_id": "room0_to_room0e",
+   "visited_flag_value": 1,
+   "visited_flag_var": "progress.visited_flag0"
+  },
+  {
+   "clear_queue_vars": [],
+   "evidence": [
+    "bank0:$8BC0-$8C2C item-use dispatch (SFX 12, timers=1, F2=1, jump table $8C3D[record.byte6])",
+    "bank0:$9FF0-$A03A record-59 handler: room table $9DA6, F81A(x=1044, y=$03C7, half 9, extent 26), $8C30, $0733[record.byte9]=1, $D3F4(A=1,Y=2) => +10 score",
+    "bank0:$8C30-$8C3C queue/slot clear tail",
+    "validation:natural probe_lift item use frame 2496 (tick 1597), score 32->42, $0733 0->1, SFX 12, lift activation frame 2497"
+   ],
+   "f2_var": "queue.f2",
+   "half_x": 9,
+   "handler_kind": "room_table_item_handler",
+   "id": "room15.record59_lift_activate",
+   "inventory_record_var": "queue.b3",
+   "last_sfx_var": "last_sfx_id",
+   "required_record_index": 59,
+   "room_id": 15,
+   "scene_id": "room_15",
+   "score_add": 10,
+   "score_digits": 4,
+   "score_var": "score",
+   "set_flag_value": 1,
+   "set_flag_var": "script.special_flag_00",
+   "sfx_id": 12,
+   "sfx_resource": "audio.sfx_12",
+   "source_room": 15,
+   "timers_vars": [
+    "queue.timer0",
+    "queue.timer1",
+    "queue.timer2",
+    "queue.timer3"
+   ],
+   "trigger_x": 1044,
+   "trigger_y_var": "script.lift.pos_y",
+   "y_extent": 26
+  },
+  {
+   "center_y": 100,
+   "clear_display_slot": true,
+   "deferred_tile_updates": [
+    {
+     "tile": 137,
+     "x": 26,
+     "y": 3
+    },
+    {
+     "tile": 136,
+     "x": 27,
+     "y": 3
+    }
+   ],
+   "evidence": [
+    "bank0:$96AA-$96E4 item-use handler 6 (axe) room 0x11 F84C(center 870,100 half 16x30): $8C30, $9754 tile updates, $0728=1, score +10",
+    "bank0:$8BC0-$8C2C dispatch SFX 12/timers",
+    "roundtrip: record 19 is picked in room 0x2E"
+   ],
+   "f2_var": "queue.f2",
+   "half_x": 16,
+   "half_y": 30,
+   "handler_cpu": "$96AA",
+   "handler_index": 6,
+   "handler_kind": "hitbox_room_action",
+   "id": "room11.record19_axe_bridge",
+   "inventory_record_var": "queue.b3",
+   "last_sfx_var": "last_sfx_id",
+   "required_record_index": 19,
+   "room_guard": 17,
+   "room_id": 17,
+   "scene_id": "room_11",
+   "score_add": 10,
+   "score_digits": 4,
+   "score_var": "score",
+   "set_vars": [
+    {
+     "value": 1,
+     "var": "mine.bridge_state"
+    }
+   ],
+   "sfx_id": 12,
+   "sfx_resource": "audio.sfx_12",
+   "source_room": 17,
+   "timers_vars": [
+    "queue.timer0",
+    "queue.timer1",
+    "queue.timer2",
+    "queue.timer3"
+   ],
+   "trigger_x": 870
+  },
+  {
+   "center_y": 160,
+   "clear_display_slot": true,
+   "deferred_tile_updates": [],
+   "evidence": [
+    "bank0:$BACC-$BAFB item-use handler 31 (wrench): room==$2D, $20/$21=$03F9, A=$A0, X=$18, Y=$0A, $F84C overlap, $8C30, $0738-$073B=1, score +10",
+    "bank0:$8BC0-$8C2C dispatch SFX 12/timers",
+    "fixed:$F84C-$F882 overlap"
+   ],
+   "f2_var": "queue.f2",
+   "half_x": 24,
+   "half_y": 10,
+   "handler_cpu": "$BACC",
+   "handler_index": 31,
+   "handler_kind": "hitbox_room_action",
+   "id": "room2d.record02_wrench_control_machine",
+   "inventory_record_var": "queue.b3",
+   "last_sfx_var": "last_sfx_id",
+   "required_record_index": 2,
+   "room_guard": 45,
+   "room_id": 45,
+   "scene_id": "room_2d",
+   "score_add": 10,
+   "score_digits": 4,
+   "score_var": "score",
+   "set_vars": [
+    {
+     "value": 1,
+     "var": "elevator.room2d_lift_enabled"
+    },
+    {
+     "value": 1,
+     "var": "elevator.room2e_lift_enabled"
+    },
+    {
+     "value": 1,
+     "var": "elevator.room2f_lift_enabled"
+    },
+    {
+     "value": 1,
+     "var": "elevator.room2f_far_lift_enabled"
+    }
+   ],
+   "sfx_id": 12,
+   "sfx_resource": "audio.sfx_12",
+   "source_room": 45,
+   "timers_vars": [
+    "queue.timer0",
+    "queue.timer1",
+    "queue.timer2",
+    "queue.timer3"
+   ],
+   "trigger_x": 1017
+  },
+  {
+   "center_y": 72,
+   "clear_display_slot": true,
+   "deferred_tile_updates": [],
+   "evidence": [
+    "bank0:$9CF2-$9D1A item-use handler 25 (dynamite) room 0x2F F84C(center 1500,72 half 20x32): $8C30, $0732=1, score +10",
+    "bank0:$8BC0-$8C2C dispatch SFX 12/timers"
+   ],
+   "f2_var": "queue.f2",
+   "half_x": 20,
+   "half_y": 32,
+   "handler_cpu": "$9CF2",
+   "handler_index": 25,
+   "handler_kind": "hitbox_room_action",
+   "id": "room2f.record61_dynamite",
+   "inventory_record_var": "queue.b3",
+   "last_sfx_var": "last_sfx_id",
+   "required_record_index": 61,
+   "room_guard": 47,
+   "room_id": 47,
+   "scene_id": "room_2f",
+   "score_add": 10,
+   "score_digits": 4,
+   "score_var": "score",
+   "set_vars": [
+    {
+     "value": 1,
+     "var": "mine.dynamite_state"
+    }
+   ],
+   "sfx_id": 12,
+   "sfx_resource": "audio.sfx_12",
+   "source_room": 47,
+   "timers_vars": [
+    "queue.timer0",
+    "queue.timer1",
+    "queue.timer2",
+    "queue.timer3"
+   ],
+   "trigger_x": 1500
+  }
+ ],
+ "schema": "phase14-package-item-use-rules/1"
+}

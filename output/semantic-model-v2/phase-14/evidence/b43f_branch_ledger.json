@@ -1,0 +1,3544 @@
+{
+  "branch_nodes": [
+    {
+      "condition": "$9D >= 5 (world_x_hi >= 5)",
+      "draw_calls": [],
+      "effects": [],
+      "id": "B43F-N01",
+      "not_taken": "JMP $F4AF (handler returns immediately; no OAM/RNG/state/scratch effect)",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B43F",
+          "cpu_address_int": 46143,
+          "length": 7,
+          "prg_offset": 13375,
+          "prg_offset_hex": "0x0343F",
+          "rom_file_offset": 13391,
+          "rom_file_offset_hex": "0x0344F",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B43F-$B445",
+      "rng_calls": [],
+      "taken": "$B448"
+    },
+    {
+      "condition": "inventory scan Y=3..1 over $0596,Y = $0599,$0598,$0597 for value 0x30 or 0x31 (dragon egg records 48/49); X=1 if found else 0; $0527 = X EOR $0526",
+      "draw_calls": [],
+      "effects": [
+        "$0527 = (egg present ? 1 : 0) XOR $0526"
+      ],
+      "id": "B43F-N02",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B448",
+          "cpu_address_int": 46152,
+          "length": 24,
+          "prg_offset": 13384,
+          "prg_offset_hex": "0x03448",
+          "rom_file_offset": 13400,
+          "rom_file_offset_hex": "0x03458",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B448-$B45F",
+      "rng_calls": []
+    },
+    {
+      "condition": "gate: ($9D > 6) OR ($9D == 6 AND $9C >= 0x70)  [world_x >= 0x0670]",
+      "draw_calls": [],
+      "effects": [
+        "$0526 = 1",
+        "$0527 = 1"
+      ],
+      "id": "B43F-N03",
+      "not_taken": "keep $0527 computed in N02",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B462",
+          "cpu_address_int": 46178,
+          "length": 18,
+          "prg_offset": 13410,
+          "prg_offset_hex": "0x03462",
+          "rom_file_offset": 13426,
+          "rom_file_offset_hex": "0x03472",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B462-$B473",
+      "rng_calls": [],
+      "taken": "$0526 = 1; $0527 = 1 (latch: nest permanently complete)"
+    },
+    {
+      "condition": "$0517 == 0 (descriptor not yet copied / first active frame)",
+      "draw_calls": [],
+      "effects": [
+        "$051F = 1",
+        "$0520 = 1"
+      ],
+      "id": "B43F-N04",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B476",
+          "cpu_address_int": 46198,
+          "length": 11,
+          "prg_offset": 13430,
+          "prg_offset_hex": "0x03476",
+          "rom_file_offset": 13446,
+          "rom_file_offset_hex": "0x03486",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B476-$B480",
+      "rng_calls": []
+    },
+    {
+      "condition": "$0527 != 0 (static / completed branch)",
+      "draw_calls": [
+        {
+          "attr": "0x03",
+          "helper": "D7DD",
+          "tile": "0x60",
+          "world_x": 1650,
+          "y": 66
+        },
+        {
+          "attr": "0x43",
+          "helper": "D85A",
+          "tile": "0x7C",
+          "world_x": 1652,
+          "y": 80
+        },
+        {
+          "attr": "0x43",
+          "helper": "D85A",
+          "tile": "0xCF",
+          "world_x": 1656,
+          "y": 96
+        }
+      ],
+      "effects": [
+        "draws static 3-call display at world x $0672, $0674, $0678; no stage/trigger/RNG/state updates; returns via $B7DF -> $F4AF"
+      ],
+      "id": "B43F-N05",
+      "nominal_cursor_bytes": 48,
+      "nominal_sprites": 12,
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B483",
+          "cpu_address_int": 46211,
+          "length": 80,
+          "prg_offset": 13443,
+          "prg_offset_hex": "0x03483",
+          "rom_file_offset": 13459,
+          "rom_file_offset_hex": "0x03493",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B483-$B4D2",
+      "rng_calls": []
+    },
+    {
+      "condition": "$0527 == 0 AND $9D == 6 AND $9C >= 0x10 (cave region)",
+      "draw_calls": [],
+      "effects": [
+        "$051F increment (no frame-mask gating, no clamp)"
+      ],
+      "id": "B43F-N06",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B4D5",
+          "cpu_address_int": 46293,
+          "length": 23,
+          "prg_offset": 13525,
+          "prg_offset_hex": "0x034D5",
+          "rom_file_offset": 13541,
+          "rom_file_offset_hex": "0x034E5",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B4D5-$B4EB",
+      "rng_calls": [],
+      "taken": "if $051F == 2 -> $B4FB (stage held at 2); else INC $051F -> $B4FB"
+    },
+    {
+      "condition": "$0527 == 0 AND NOT cave: ($48 AND $0520) == 0 ?",
+      "draw_calls": [],
+      "effects": [
+        "$051F increment when ($48 & $0520)==0"
+      ],
+      "id": "B43F-N07",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B4EE",
+          "cpu_address_int": 46318,
+          "length": 14,
+          "prg_offset": 13550,
+          "prg_offset_hex": "0x034EE",
+          "rom_file_offset": 13566,
+          "rom_file_offset_hex": "0x034FE",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B4EE-$B4F8",
+      "rng_calls": [],
+      "taken_false": "JMP $B585 directly (render only; skips trigger block incl. RNG)",
+      "taken_true": "INC $051F -> $B4FB (trigger block runs)"
+    },
+    {
+      "condition": "$0523 != 0 -> JMP $B56D (skips stage 0x0D and 0x02 triggers; still checks stage 0x1F at $B56D)",
+      "draw_calls": [],
+      "effects": [],
+      "id": "B43F-N08",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B4FB",
+          "cpu_address_int": 46331,
+          "length": 4,
+          "prg_offset": 13563,
+          "prg_offset_hex": "0x034FB",
+          "rom_file_offset": 13579,
+          "rom_file_offset_hex": "0x0350B",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B4FB-$B4FE",
+      "rng_calls": []
+    },
+    {
+      "condition": "$0523 == 0 AND $051F == 0x0D AND NOT ($9D == 6 AND $9C >= 0x40)",
+      "draw_calls": [],
+      "effects": [
+        "1 RNG call JSR $FC9E; $0523 = 1 + (A & 1) (1 or 2); $0524 = 4; $0521 = $F0; $0522 = $64; JSR $F98D(4) (SFX 4)"
+      ],
+      "id": "B43F-N09",
+      "note": "if $051F == 0x0D and ($9D == 6 AND $9C >= 0x40): jumps to $B52A (stage != 2 -> $B56D -> render); no RNG/SFX/state",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B500",
+          "cpu_address_int": 46336,
+          "length": 40,
+          "prg_offset": 13568,
+          "prg_offset_hex": "0x03500",
+          "rom_file_offset": 13584,
+          "rom_file_offset_hex": "0x03510",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B500-$B527",
+      "rng_calls": [
+        {
+          "calls": 1,
+          "consumed_result": "bit0 selects $0523 = 1 or 2",
+          "site": "$B513"
+        }
+      ]
+    },
+    {
+      "cave_gate": "($9D == 6 AND $9C >= 0x40): NO RNG; $0523 = 4; $051F = 0x1E; $0524 = 4; $0521 = $F8; $0522 = $3C; JSR $F98D(4)",
+      "condition": "$0523 == 0 AND $051F == 0x02",
+      "draw_calls": [],
+      "effects": [
+        "$0523",
+        "$051F",
+        "$0524",
+        "$0521",
+        "$0522",
+        "SFX 4"
+      ],
+      "id": "B43F-N10",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B52A",
+          "cpu_address_int": 46378,
+          "length": 65,
+          "prg_offset": 13610,
+          "prg_offset_hex": "0x0352A",
+          "rom_file_offset": 13626,
+          "rom_file_offset_hex": "0x0353A",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B52A-$B56A",
+      "rng_calls": [
+        {
+          "calls": "1..2 (first always; second only if first low bit == 0)",
+          "second_site": "$B549",
+          "site": "$B542"
+        }
+      ],
+      "rng_retry": "otherwise: RNG#1 ($B542); if (A & 1) == 1 -> $B56D (stage stays 2; $0523 unchanged; no second call); if (A & 1) == 0 -> RNG#2 ($B549); $0523 = 3 + (A & 1) (3 or 4); $051F = 0x1E; $0524 = 4; $0521 = $F8; $0522 = $3C; JSR $F98D(4)"
+    },
+    {
+      "condition": "$051F == 0x1F",
+      "draw_calls": [],
+      "effects": [
+        "1 RNG call JSR $FC9E; Y = A & 7; $0520 = $B3DA[Y]; $051F = 1"
+      ],
+      "id": "B43F-N11",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B56D",
+          "cpu_address_int": 46445,
+          "length": 23,
+          "prg_offset": 13677,
+          "prg_offset_hex": "0x0356D",
+          "rom_file_offset": 13693,
+          "rom_file_offset_hex": "0x0357D",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B56D-$B583",
+      "rng_calls": [
+        {
+          "calls": 1,
+          "consumed_result": "A & 7 indexes $B3DA (masks 1,3,7)",
+          "site": "$B574"
+        }
+      ]
+    },
+    {
+      "condition": "render prefix (reached from normal flow; skipped when $0527 != 0)",
+      "draw_calls": [],
+      "effects": [
+        "descriptor = $B39E[$051F-1] -> copy 6 bytes to $0517-$051C (Y=5..0 loop)",
+        "if $9D == 6: $0520 = ($9C >= 0x20) ? 1 : $B3DA[$0A & 1] (reads RNG state byte $0A without consuming)",
+        "if $0524 != 0 AND ($48 & 3) == 0: DEC $0524"
+      ],
+      "id": "B43F-N12",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B585",
+          "cpu_address_int": 46469,
+          "length": 83,
+          "prg_offset": 13701,
+          "prg_offset_hex": "0x03585",
+          "rom_file_offset": 13717,
+          "rom_file_offset_hex": "0x03595",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B585-$B5D7",
+      "rng_calls": []
+    },
+    {
+      "condition": "render egg cluster for stage $051F (mode from $B3E2[$051F*3]); depends on $0524 != 0",
+      "draw_calls": "2 calls per frame (tiles depend on mode and $0524); each $D7DD nominal 4 sprites / 16 bytes (2/+8 right-edge partial, 0/+0 suppressed)",
+      "effects": [
+        "screen x base = $064C + table_byte1 - camera($03BC:$03BB); $0528 = table_byte2; 2 x JSR $D7DD with tile/y pairs from stage table"
+      ],
+      "id": "B43F-N13",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B5D8",
+          "cpu_address_int": 46552,
+          "length": 237,
+          "prg_offset": 13784,
+          "prg_offset_hex": "0x035D8",
+          "rom_file_offset": 13800,
+          "rom_file_offset_hex": "0x035E8",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B5D8-$B6C4",
+      "rng_calls": []
+    },
+    {
+      "condition": "always in render path",
+      "draw_calls": "3 calls per frame; each nominal 4 sprites / 16 bytes",
+      "effects": [
+        "$60/$61 = $065C - camera; $051D/$051E = $60/$61 + $0517; 3 x JSR $D7DD tile $60 at world x $065C+desc[0], +desc[2], +desc[2]+desc[4] and y desc[1], desc[3], desc[5]"
+      ],
+      "id": "B43F-N14",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B6C7",
+          "cpu_address_int": 46791,
+          "length": 91,
+          "prg_offset": 14023,
+          "prg_offset_hex": "0x036C7",
+          "rom_file_offset": 14039,
+          "rom_file_offset_hex": "0x036D7",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B6C7-$B721",
+      "rng_calls": []
+    },
+    {
+      "condition": "$0523 == 0 -> JMP $B7DF -> $F4AF (return)",
+      "draw_calls": [],
+      "effects": [],
+      "id": "B43F-N15",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B724",
+          "cpu_address_int": 46884,
+          "length": 6,
+          "prg_offset": 14116,
+          "prg_offset_hex": "0x03724",
+          "rom_file_offset": 14132,
+          "rom_file_offset_hex": "0x03734",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B724-$B729",
+      "rng_calls": []
+    },
+    {
+      "condition": "$0523 != 0 (falling egg active)",
+      "draw_calls": "1 call per frame; nominal 4 sprites / 16 bytes (2/+8 partial, 0/+0 suppressed)",
+      "effects": [
+        "attr $32 = 1 or $41 when ($48 & 2) != 0",
+        "screen x = ($065C - camera - 0x100) + $0521 (16-bit); world x = $055C + $0521",
+        "Y = $0522",
+        "($48 & 2) != 0 ? JSR $D85A : JSR $D7DD with A=$93"
+      ],
+      "id": "B43F-N16",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B72C",
+          "cpu_address_int": 46892,
+          "length": 59,
+          "prg_offset": 14124,
+          "prg_offset_hex": "0x0372C",
+          "rom_file_offset": 14140,
+          "rom_file_offset_hex": "0x0373C",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B72C-$B766",
+      "rng_calls": []
+    },
+    {
+      "condition": "$0525 != 0 (hit-stun active; skips overlap test)",
+      "draw_calls": [],
+      "effects": [
+        "JSR $D0C8(5); DEC $0525; $D0=$FF; $D1=$FF; $CF=$1E"
+      ],
+      "id": "B43F-N17",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B766",
+          "cpu_address_int": 46950,
+          "length": 5,
+          "prg_offset": 14182,
+          "prg_offset_hex": "0x03766",
+          "rom_file_offset": 14198,
+          "rom_file_offset_hex": "0x03776",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        },
+        {
+          "bank": 0,
+          "cpu_address": "$B7A6",
+          "cpu_address_int": 47014,
+          "length": 17,
+          "prg_offset": 14246,
+          "prg_offset_hex": "0x037A6",
+          "rom_file_offset": 14262,
+          "rom_file_offset_hex": "0x037B6",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B766, $B7A6-$B7B6",
+      "rng_calls": []
+    },
+    {
+      "condition": "$0525 == 0 AND $1F == 0 AND dx in [-20..11] AND dy in [-44..-1] AND $AA == 0",
+      "draw_calls": [],
+      "dx": "dx = $1E - $A2 (egg screen x low - player screen x low); pass iff (dx < 0x0C) or (dx >= 0xEC)",
+      "dy": "dy = $0522 - $A3; pass iff (dy >= 0xD4) and (dy < 0xF8)",
+      "effects": [
+        "overlap test only"
+      ],
+      "id": "B43F-N18",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B76B",
+          "cpu_address_int": 46955,
+          "length": 34,
+          "prg_offset": 14187,
+          "prg_offset_hex": "0x0376B",
+          "rom_file_offset": 14203,
+          "rom_file_offset_hex": "0x0377B",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B76B-$B78C",
+      "rng_calls": []
+    },
+    {
+      "condition": "overlap hit (N18 passed)",
+      "draw_calls": [],
+      "effects": [
+        "$A6 = $FF",
+        "JSR $D0C8(5) (may set $A5/$A6 = $1C when $AC!=0 and $03D3!=0 and $03CC==0; else 5)",
+        "$AB = $F0",
+        "$0525 = $0F",
+        "$03CC = $0F",
+        "JSR $F328(0x0F) -> meter $F3 += 15 (saturates at >=0x60 -> $AA=1, $F3=0x5F, $F5=0x64)"
+      ],
+      "id": "B43F-N19",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B78E",
+          "cpu_address_int": 46990,
+          "length": 22,
+          "prg_offset": 14222,
+          "prg_offset_hex": "0x0378E",
+          "rom_file_offset": 14238,
+          "rom_file_offset_hex": "0x0379E",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B78E-$B7A3",
+      "rng_calls": [],
+      "then": "falls through to $B7A6 (N17): JSR $D0C8(5), DEC $0525 (0x0F -> 0x0E), $D0=$D1=$FF, $CF=$1E"
+    },
+    {
+      "condition": "$0523 != 0 (after optional hit handling)",
+      "draw_calls": [],
+      "effects": [
+        "Y = ($0523-1)*2; $0521 += 2*$B7E2[Y]; $0522 += 2*$B7E2[Y+1]; if $0522 >= 0xC0 -> $0523 = 0"
+      ],
+      "id": "B43F-N20",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B7B8",
+          "cpu_address_int": 47032,
+          "length": 37,
+          "prg_offset": 14264,
+          "prg_offset_hex": "0x037B8",
+          "rom_file_offset": 14280,
+          "rom_file_offset_hex": "0x037C8",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B7B8-$B7DC",
+      "rng_calls": []
+    },
+    {
+      "condition": "end of handler",
+      "draw_calls": [],
+      "effects": [
+        "JMP $F4AF (return to script dispatcher $F48A)"
+      ],
+      "id": "B43F-N21",
+      "provenance": [
+        {
+          "bank": 0,
+          "cpu_address": "$B7DF",
+          "cpu_address_int": 47071,
+          "length": 3,
+          "prg_offset": 14303,
+          "prg_offset_hex": "0x037DF",
+          "rom_file_offset": 14319,
+          "rom_file_offset_hex": "0x037EF",
+          "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+        }
+      ],
+      "range": "$B7DF",
+      "rng_calls": []
+    }
+  ],
+  "cursor_accounting": {
+    "D7DD_D85A": {
+      "nominal_cursor_bytes_per_call": 16,
+      "nominal_sprites_per_call": 4,
+      "partial_cursor_bytes": 8,
+      "partial_right_edge_sprites": 2,
+      "suppressed_cursor_bytes": 0,
+      "suppression_preconditions": "$15 == 0 or $15 >= 0xEF; or screen x high not in {0, 0xFF} ; or high==0xFF and low < 0xF8"
+    },
+    "completion_path": {
+      "draw_calls": 3,
+      "nominal_cursor_bytes": 48,
+      "nominal_sprites": 12
+    },
+    "formula": "cursor_delta = sum over calls of f(helper, screen_x_16, cursor_before_call), where f returns 16/8/0 bytes as above",
+    "normal_path_calls": "5 (2 egg cluster + 3 nest) + optional 1 falling egg when $0523 != 0",
+    "normal_path_nominal": {
+      "cursor_bytes": 80,
+      "draw_calls": 5,
+      "sprites": 20,
+      "with_falling_egg": {
+        "cursor_bytes": 96,
+        "draw_calls": 6,
+        "sprites": 24
+      }
+    }
+  },
+  "draw_helpers": {
+    "D7DD": {
+      "cursor_bytes": "16 normal; 8 partial; 0 suppressed",
+      "emitted_sprites": "4 normal; 2 partial (high==0 & low>=0xF8, or high==0xFF & low>=0xF8)",
+      "entry_guard": "$15 == 0 or $15 >= 0xEF -> return (0 sprites, 0 cursor change)",
+      "screen_clip": "$1E/$1F = 16-bit screen x; high==0 normal; high==0xFF and low>=0xF8 right-edge partial; otherwise return",
+      "tiles": "column 0: A (top), A+2 (bottom); column 1: A+1 (top), A+3 (bottom); attr=$32 on all 4"
+    },
+    "D85A": {
+      "cursor_bytes": "16 normal; 8 partial; 0 suppressed",
+      "emitted_sprites": "4 normal; 2 partial",
+      "entry_guard": "$15 == 0 or $15 >= 0xEF -> return (0 sprites, 0 cursor change)",
+      "screen_clip": "identical to $D7DD",
+      "tiles": "column 0: A+1 (top), A+3 (bottom); column 1: A (top), A+2 (bottom); attr=$32 on all 4"
+    }
+  },
+  "effects": {
+    "audio_effects": [
+      "SFX 4 via JSR $F98D(A=4) at $B56A on stage 0x0D/0x02 triggers (outside cave-gated cases)"
+    ],
+    "next_frame_effects": "RNG calls advance $0A-$0C; next frame's T02 handlers in room 0x2E that call $FC9E (h5 $9625, h8 helper $9AAE) and any other RNG consumers observe the advanced state",
+    "player_effects": [
+      "on hit only: $A6=$FF; JSR D0C8(5) possibly sets $A5/$A6=$1C or 5; $AB=$F0; $0525=$0F; $03CC=$0F; JSR F328(+15) -> $F3 increment/saturation ($AA=1, $F3=$5F, $F5=$64 when reaching 0x60); second D0C8(5); $D0=$D1=$FF; $CF=$1E"
+    ],
+    "room_script_position": "room 0x2E stream order 15 (last handler); no later script handler in the same frame",
+    "same_frame_post_script": "cursor $15 after B43F affects subsequent same-frame draws: odd-frame $FC11->bank3 $B8ED (when $076F!=0 and $8E==0); item-use/queue processing $8AA4 may draw/consume RNG via item-use handlers; next frame NMI resets $15=$48",
+    "scratch_writes": [
+      "$0517-$051C (descriptor copy)",
+      "$051D-$051E",
+      "$051F",
+      "$0520",
+      "$0521",
+      "$0522",
+      "$0523",
+      "$0524",
+      "$0525",
+      "$0526",
+      "$0527",
+      "$0528"
+    ],
+    "shared_scratch_overlap": "B43F uses $0517-$0528; $0529-$052E untouched; room 0x2E stream has no other $0517-$052E writer; room entry clears $0517-$052E ($8782)",
+    "zero_page_scratch": [
+      "$0A (read only)",
+      "$1C/$1D (table pointer)",
+      "$1E/$1F (screen x)",
+      "$32 (attr)",
+      "$48 (frame counter read)",
+      "$60/$61 (camera-relative base)",
+      "$A2/$A3 (player screen x/y read)",
+      "$AA (player mode read)"
+    ]
+  },
+  "field_definitions": {
+    "$0517_$051C": "6-byte nest descriptor copied each render frame from $B39E[$051F-1]; $0517 also gates first-frame init (zero -> stage 1, mask 1)",
+    "$0518_$051C_layout": "byte0 x offset, byte1 y1, byte2 dx1, byte3 y2, byte4 dx2, byte5 y3 ($0517=$0517+0 ...)",
+    "$051D_$051E": "16-bit screen x = ($065C - camera) + $0517 (world x base of nest)",
+    "$051F": "animation stage 1..0x1E (30 values); transient 0x1F resets to 1 same frame",
+    "$0520": "frame mask for stage increment ($48 & $0520 == 0 advances stage); values 1,3,7",
+    "$0521": "falling egg x offset (from $064C-equivalent base; screen x = $065C - camera - 0x100 + $0521)",
+    "$0522": "falling egg screen y; >= 0xC0 deactivates ($0523=0)",
+    "$0523": "falling egg state: 0 inactive; 1..4 active (RNG-selected, selects $B7E2 pair index 0..3)",
+    "$0524": "flash/alternate timer: counts down every 4th frame ($48 & 3 == 0); selects alternate tile set when nonzero",
+    "$0525": "hit-stun counter: 0 = overlap enabled; loaded 0x0F on hit; decremented each frame with D0C8(5) and velocity force",
+    "$0526": "nest completion latch: set to 1 by gate (world_x >= 0x0670); never cleared by $B43F",
+    "$0527": "effective completion flag = (egg in inventory ? 1 : 0) XOR $0526; nonzero -> static completion branch",
+    "$0528": "egg-cluster screen y from $B3E2 table byte2"
+  },
+  "module": {
+    "identity": "tools/game_ir/build_phase14_static_completion.py",
+    "version": "1.0.0"
+  },
+  "rng_law": {
+    "cases": [
+      {
+        "calls": 1,
+        "gated_by": "not ($9D==6 and $9C>=0x40)",
+        "site": "$B513",
+        "stage": "0x0D entered"
+      },
+      {
+        "calls": "1 (first result odd) or 2 (first result even)",
+        "gated_by": "not ($9D==6 and $9C>=0x40); cave case 0 calls",
+        "sites": [
+          "$B542",
+          "$B549"
+        ],
+        "stage": "0x02 held/entered"
+      },
+      {
+        "calls": 1,
+        "site": "$B574",
+        "stage": "0x1F"
+      }
+    ],
+    "max_calls_per_frame_from_B43F": 2,
+    "non_consuming_rng_state_reads": [
+      "$0A at $B5BF (cave $9C<0x20: $0520 = $B3DA[$0A & 1])"
+    ],
+    "non_rng_frame_parity": [
+      "($48 & $0520) gate at $B4EE controls stage advance in non-cave region",
+      "($48 & 2) selects D85A vs D7DD and attr for falling egg",
+      "($48 & 3)==0 decrements $0524"
+    ],
+    "ordering": "trigger RNG calls run inside the handler BEFORE that frame's rendering; changed $0523/$051F/$0520/$0524 affect the same frame's draw sequence",
+    "routine": "$FC9E (fixed bank 15): 24-bit LFSR over $0A/$0B/$0C, returns A = new $0B EOR $0C"
+  },
+  "routine": {
+    "bank": 0,
+    "dispatcher": "fixed $F482/$F48A room-script stream; room 0x2E header stream $B6C1 (bank 1)",
+    "entry_cpu": "$B43F",
+    "entry_skip": "$9D < 5 -> JMP $F4AF",
+    "range": "$B43F-$B7E1",
+    "role": "room-script handler dragon_egg_lair_effect (room 0x2E stream order 15, last)"
+  },
+  "runtime_evidence": {
+    "active_branch_runtime_status": "NOT_EXERCISED in existing captures; static-only. Dedicated natural-input D4 capture (walk right in room 0x2E to $9D >= 5) planned for Stage D.",
+    "available_captures": [
+      "output/semantic-model-v2/phase-13-static/runtime/d3_run1..3 (room 0x2E frames 7015-7299)"
+    ],
+    "d3_room_2e_9D_values": {
+      "1": 30,
+      "2": 255
+    },
+    "d3_room_2e_frames": 285,
+    "observation": "In all captured room 0x2E frames $9D < 5, so $B43F takes the entry skip ($B445 JMP $F4AF). Captured $0517-$052E stayed 0 for all 285 frames, consistent with the room-entry clear ($8782) and zero handler writes."
+  },
+  "schema": "rom-inspector-phase14-b43f-branch-ledger/1",
+  "source_rom": {
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "size": 262160
+  },
+  "stage_table": [
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1625,
+          "y": 52
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1622,
+          "y": 68
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1625,
+          "y": 52
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1622,
+          "y": 68
+        }
+      ],
+      "egg_cluster_x_world_base": 1625,
+      "egg_cluster_y": 52,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B344",
+      "nest_descriptor_index": 0,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1637,
+          "y": 49
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1645,
+          "y": 54
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 62
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 1,
+      "stage_hex": "0x01",
+      "table_entry_bytes": [
+        2,
+        13,
+        52
+      ],
+      "table_entry_cpu": "$B3E5"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1624,
+          "y": 54
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1621,
+          "y": 70
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1624,
+          "y": 54
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1621,
+          "y": 70
+        }
+      ],
+      "egg_cluster_x_world_base": 1624,
+      "egg_cluster_y": 54,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B34A",
+      "nest_descriptor_index": 1,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1635,
+          "y": 50
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1644,
+          "y": 55
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 62
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 2,
+      "stage_hex": "0x02",
+      "table_entry_bytes": [
+        2,
+        12,
+        54
+      ],
+      "table_entry_cpu": "$B3E8"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1622,
+          "y": 56
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1619,
+          "y": 72
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1622,
+          "y": 56
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1619,
+          "y": 72
+        }
+      ],
+      "egg_cluster_x_world_base": 1622,
+      "egg_cluster_y": 56,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B350",
+      "nest_descriptor_index": 2,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1633,
+          "y": 52
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1643,
+          "y": 56
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 63
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 3,
+      "stage_hex": "0x03",
+      "table_entry_bytes": [
+        2,
+        10,
+        56
+      ],
+      "table_entry_cpu": "$B3EB"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1620,
+          "y": 59
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1617,
+          "y": 75
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1620,
+          "y": 59
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1617,
+          "y": 75
+        }
+      ],
+      "egg_cluster_x_world_base": 1620,
+      "egg_cluster_y": 59,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B356",
+      "nest_descriptor_index": 3,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1631,
+          "y": 56
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1642,
+          "y": 58
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 63
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 4,
+      "stage_hex": "0x04",
+      "table_entry_bytes": [
+        2,
+        8,
+        59
+      ],
+      "table_entry_cpu": "$B3EE"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1618,
+          "y": 67
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1615,
+          "y": 83
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1618,
+          "y": 67
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1615,
+          "y": 83
+        }
+      ],
+      "egg_cluster_x_world_base": 1618,
+      "egg_cluster_y": 67,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B35C",
+      "nest_descriptor_index": 4,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1629,
+          "y": 65
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1641,
+          "y": 64
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 63
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 5,
+      "stage_hex": "0x05",
+      "table_entry_bytes": [
+        2,
+        6,
+        67
+      ],
+      "table_entry_cpu": "$B3F1"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1618,
+          "y": 74
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1603,
+          "y": 80
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1618,
+          "y": 74
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1603,
+          "y": 80
+        }
+      ],
+      "egg_cluster_x_world_base": 1618,
+      "egg_cluster_y": 74,
+      "mode": 1,
+      "nest_descriptor_cpu": "$B362",
+      "nest_descriptor_index": 5,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1629,
+          "y": 69
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1641,
+          "y": 65
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 64
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 6,
+      "stage_hex": "0x06",
+      "table_entry_bytes": [
+        1,
+        6,
+        74
+      ],
+      "table_entry_cpu": "$B3F4"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1620,
+          "y": 76
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1605,
+          "y": 82
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1620,
+          "y": 76
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1605,
+          "y": 82
+        }
+      ],
+      "egg_cluster_x_world_base": 1620,
+      "egg_cluster_y": 76,
+      "mode": 1,
+      "nest_descriptor_cpu": "$B368",
+      "nest_descriptor_index": 6,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1631,
+          "y": 72
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1642,
+          "y": 67
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 64
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 7,
+      "stage_hex": "0x07",
+      "table_entry_bytes": [
+        1,
+        8,
+        76
+      ],
+      "table_entry_cpu": "$B3F7"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1621,
+          "y": 78
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1606,
+          "y": 84
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1621,
+          "y": 78
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1606,
+          "y": 84
+        }
+      ],
+      "egg_cluster_x_world_base": 1621,
+      "egg_cluster_y": 78,
+      "mode": 1,
+      "nest_descriptor_cpu": "$B36E",
+      "nest_descriptor_index": 7,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1633,
+          "y": 75
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1643,
+          "y": 69
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 64
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 8,
+      "stage_hex": "0x08",
+      "table_entry_bytes": [
+        1,
+        9,
+        78
+      ],
+      "table_entry_cpu": "$B3FA"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1623,
+          "y": 82
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1608,
+          "y": 88
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1623,
+          "y": 82
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1608,
+          "y": 88
+        }
+      ],
+      "egg_cluster_x_world_base": 1623,
+      "egg_cluster_y": 82,
+      "mode": 1,
+      "nest_descriptor_cpu": "$B374",
+      "nest_descriptor_index": 8,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1635,
+          "y": 77
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1644,
+          "y": 70
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 65
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 9,
+      "stage_hex": "0x09",
+      "table_entry_bytes": [
+        1,
+        11,
+        82
+      ],
+      "table_entry_cpu": "$B3FD"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1624,
+          "y": 86
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1608,
+          "y": 90
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1624,
+          "y": 86
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1608,
+          "y": 86
+        }
+      ],
+      "egg_cluster_x_world_base": 1624,
+      "egg_cluster_y": 86,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B37A",
+      "nest_descriptor_index": 9,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1636,
+          "y": 79
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1644,
+          "y": 72
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 65
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 10,
+      "stage_hex": "0x0A",
+      "table_entry_bytes": [
+        0,
+        12,
+        86
+      ],
+      "table_entry_cpu": "$B400"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1627,
+          "y": 89
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1611,
+          "y": 93
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1627,
+          "y": 89
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1611,
+          "y": 89
+        }
+      ],
+      "egg_cluster_x_world_base": 1627,
+      "egg_cluster_y": 89,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B380",
+      "nest_descriptor_index": 10,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1637,
+          "y": 81
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1645,
+          "y": 73
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 66
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 11,
+      "stage_hex": "0x0B",
+      "table_entry_bytes": [
+        0,
+        15,
+        89
+      ],
+      "table_entry_cpu": "$B403"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1629,
+          "y": 91
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1613,
+          "y": 95
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1629,
+          "y": 91
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1613,
+          "y": 91
+        }
+      ],
+      "egg_cluster_x_world_base": 1629,
+      "egg_cluster_y": 91,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B386",
+      "nest_descriptor_index": 11,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1638,
+          "y": 83
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1645,
+          "y": 75
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 67
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 12,
+      "stage_hex": "0x0C",
+      "table_entry_bytes": [
+        0,
+        17,
+        91
+      ],
+      "table_entry_cpu": "$B406"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1630,
+          "y": 93
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1614,
+          "y": 97
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1630,
+          "y": 93
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1614,
+          "y": 93
+        }
+      ],
+      "egg_cluster_x_world_base": 1630,
+      "egg_cluster_y": 93,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B38C",
+      "nest_descriptor_index": 12,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1639,
+          "y": 85
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1646,
+          "y": 76
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 68
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 13,
+      "stage_hex": "0x0D",
+      "table_entry_bytes": [
+        0,
+        18,
+        93
+      ],
+      "table_entry_cpu": "$B409"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1632,
+          "y": 95
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1616,
+          "y": 99
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1632,
+          "y": 95
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1616,
+          "y": 95
+        }
+      ],
+      "egg_cluster_x_world_base": 1632,
+      "egg_cluster_y": 95,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B392",
+      "nest_descriptor_index": 13,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1640,
+          "y": 86
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1646,
+          "y": 77
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 69
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 14,
+      "stage_hex": "0x0E",
+      "table_entry_bytes": [
+        0,
+        20,
+        95
+      ],
+      "table_entry_cpu": "$B40C"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1633,
+          "y": 96
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1617,
+          "y": 100
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1633,
+          "y": 96
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1617,
+          "y": 96
+        }
+      ],
+      "egg_cluster_x_world_base": 1633,
+      "egg_cluster_y": 96,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B398",
+      "nest_descriptor_index": 14,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1641,
+          "y": 87
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1647,
+          "y": 78
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 70
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 15,
+      "stage_hex": "0x0F",
+      "table_entry_bytes": [
+        0,
+        21,
+        96
+      ],
+      "table_entry_cpu": "$B40F"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1633,
+          "y": 96
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1617,
+          "y": 100
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1633,
+          "y": 96
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1617,
+          "y": 96
+        }
+      ],
+      "egg_cluster_x_world_base": 1633,
+      "egg_cluster_y": 96,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B398",
+      "nest_descriptor_index": 14,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1641,
+          "y": 87
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1647,
+          "y": 78
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 70
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 16,
+      "stage_hex": "0x10",
+      "table_entry_bytes": [
+        0,
+        21,
+        96
+      ],
+      "table_entry_cpu": "$B412"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1632,
+          "y": 95
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1616,
+          "y": 99
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1632,
+          "y": 95
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1616,
+          "y": 95
+        }
+      ],
+      "egg_cluster_x_world_base": 1632,
+      "egg_cluster_y": 95,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B392",
+      "nest_descriptor_index": 13,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1640,
+          "y": 86
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1646,
+          "y": 77
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 69
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 17,
+      "stage_hex": "0x11",
+      "table_entry_bytes": [
+        0,
+        20,
+        95
+      ],
+      "table_entry_cpu": "$B415"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1630,
+          "y": 93
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1614,
+          "y": 97
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1630,
+          "y": 93
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1614,
+          "y": 93
+        }
+      ],
+      "egg_cluster_x_world_base": 1630,
+      "egg_cluster_y": 93,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B38C",
+      "nest_descriptor_index": 12,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1639,
+          "y": 85
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1646,
+          "y": 76
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 68
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 18,
+      "stage_hex": "0x12",
+      "table_entry_bytes": [
+        0,
+        18,
+        93
+      ],
+      "table_entry_cpu": "$B418"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1629,
+          "y": 91
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1613,
+          "y": 95
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1629,
+          "y": 91
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1613,
+          "y": 91
+        }
+      ],
+      "egg_cluster_x_world_base": 1629,
+      "egg_cluster_y": 91,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B386",
+      "nest_descriptor_index": 11,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1638,
+          "y": 83
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1645,
+          "y": 75
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 67
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 19,
+      "stage_hex": "0x13",
+      "table_entry_bytes": [
+        0,
+        17,
+        91
+      ],
+      "table_entry_cpu": "$B41B"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1627,
+          "y": 89
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1611,
+          "y": 93
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1627,
+          "y": 89
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1611,
+          "y": 89
+        }
+      ],
+      "egg_cluster_x_world_base": 1627,
+      "egg_cluster_y": 89,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B380",
+      "nest_descriptor_index": 10,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1637,
+          "y": 81
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1645,
+          "y": 73
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 66
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 20,
+      "stage_hex": "0x14",
+      "table_entry_bytes": [
+        0,
+        15,
+        89
+      ],
+      "table_entry_cpu": "$B41E"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x70",
+          "world_x": 1624,
+          "y": 86
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x6C",
+          "world_x": 1608,
+          "y": 90
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x68",
+          "world_x": 1624,
+          "y": 86
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x64",
+          "world_x": 1608,
+          "y": 86
+        }
+      ],
+      "egg_cluster_x_world_base": 1624,
+      "egg_cluster_y": 86,
+      "mode": 0,
+      "nest_descriptor_cpu": "$B37A",
+      "nest_descriptor_index": 9,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1636,
+          "y": 79
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1644,
+          "y": 72
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 65
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 21,
+      "stage_hex": "0x15",
+      "table_entry_bytes": [
+        0,
+        12,
+        86
+      ],
+      "table_entry_cpu": "$B421"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1623,
+          "y": 82
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1608,
+          "y": 88
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1623,
+          "y": 82
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1608,
+          "y": 88
+        }
+      ],
+      "egg_cluster_x_world_base": 1623,
+      "egg_cluster_y": 82,
+      "mode": 1,
+      "nest_descriptor_cpu": "$B374",
+      "nest_descriptor_index": 8,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1635,
+          "y": 77
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1644,
+          "y": 70
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 65
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 22,
+      "stage_hex": "0x16",
+      "table_entry_bytes": [
+        1,
+        11,
+        82
+      ],
+      "table_entry_cpu": "$B424"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1621,
+          "y": 78
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1606,
+          "y": 84
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1621,
+          "y": 78
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1606,
+          "y": 84
+        }
+      ],
+      "egg_cluster_x_world_base": 1621,
+      "egg_cluster_y": 78,
+      "mode": 1,
+      "nest_descriptor_cpu": "$B36E",
+      "nest_descriptor_index": 7,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1633,
+          "y": 75
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1643,
+          "y": 69
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 64
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 23,
+      "stage_hex": "0x17",
+      "table_entry_bytes": [
+        1,
+        9,
+        78
+      ],
+      "table_entry_cpu": "$B427"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1620,
+          "y": 76
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1605,
+          "y": 82
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1620,
+          "y": 76
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1605,
+          "y": 82
+        }
+      ],
+      "egg_cluster_x_world_base": 1620,
+      "egg_cluster_y": 76,
+      "mode": 1,
+      "nest_descriptor_cpu": "$B368",
+      "nest_descriptor_index": 6,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1631,
+          "y": 72
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1642,
+          "y": 67
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 64
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 24,
+      "stage_hex": "0x18",
+      "table_entry_bytes": [
+        1,
+        8,
+        76
+      ],
+      "table_entry_cpu": "$B42A"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1618,
+          "y": 74
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1603,
+          "y": 80
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x78",
+          "world_x": 1618,
+          "y": 74
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0x74",
+          "world_x": 1603,
+          "y": 80
+        }
+      ],
+      "egg_cluster_x_world_base": 1618,
+      "egg_cluster_y": 74,
+      "mode": 1,
+      "nest_descriptor_cpu": "$B362",
+      "nest_descriptor_index": 5,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1629,
+          "y": 69
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1641,
+          "y": 65
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 64
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 25,
+      "stage_hex": "0x19",
+      "table_entry_bytes": [
+        1,
+        6,
+        74
+      ],
+      "table_entry_cpu": "$B42D"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1618,
+          "y": 67
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1615,
+          "y": 83
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1618,
+          "y": 67
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1615,
+          "y": 83
+        }
+      ],
+      "egg_cluster_x_world_base": 1618,
+      "egg_cluster_y": 67,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B35C",
+      "nest_descriptor_index": 4,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1629,
+          "y": 65
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1641,
+          "y": 64
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 63
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 26,
+      "stage_hex": "0x1A",
+      "table_entry_bytes": [
+        2,
+        6,
+        67
+      ],
+      "table_entry_cpu": "$B430"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1620,
+          "y": 59
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1617,
+          "y": 75
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1620,
+          "y": 59
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1617,
+          "y": 75
+        }
+      ],
+      "egg_cluster_x_world_base": 1620,
+      "egg_cluster_y": 59,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B356",
+      "nest_descriptor_index": 3,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1631,
+          "y": 56
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1642,
+          "y": 58
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 63
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 27,
+      "stage_hex": "0x1B",
+      "table_entry_bytes": [
+        2,
+        8,
+        59
+      ],
+      "table_entry_cpu": "$B433"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1622,
+          "y": 56
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1619,
+          "y": 72
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1622,
+          "y": 56
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1619,
+          "y": 72
+        }
+      ],
+      "egg_cluster_x_world_base": 1622,
+      "egg_cluster_y": 56,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B350",
+      "nest_descriptor_index": 2,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1633,
+          "y": 52
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1643,
+          "y": 56
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 63
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 28,
+      "stage_hex": "0x1C",
+      "table_entry_bytes": [
+        2,
+        10,
+        56
+      ],
+      "table_entry_cpu": "$B436"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1624,
+          "y": 54
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1621,
+          "y": 70
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1624,
+          "y": 54
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1621,
+          "y": 70
+        }
+      ],
+      "egg_cluster_x_world_base": 1624,
+      "egg_cluster_y": 54,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B34A",
+      "nest_descriptor_index": 1,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1635,
+          "y": 50
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1644,
+          "y": 55
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 62
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 29,
+      "stage_hex": "0x1D",
+      "table_entry_bytes": [
+        2,
+        12,
+        54
+      ],
+      "table_entry_cpu": "$B439"
+    },
+    {
+      "egg_cluster_draws_timer_nonzero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x8E",
+          "world_x": 1625,
+          "y": 52
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xD3",
+          "world_x": 1622,
+          "y": 68
+        }
+      ],
+      "egg_cluster_draws_timer_zero": [
+        {
+          "helper": "D7DD",
+          "tile": "0x7C",
+          "world_x": 1625,
+          "y": 52
+        },
+        {
+          "helper": "D7DD",
+          "tile": "0xCF",
+          "world_x": 1622,
+          "y": 68
+        }
+      ],
+      "egg_cluster_x_world_base": 1625,
+      "egg_cluster_y": 52,
+      "mode": 2,
+      "nest_descriptor_cpu": "$B344",
+      "nest_descriptor_index": 0,
+      "nest_draws": [
+        {
+          "tile": "0x60",
+          "world_x": 1637,
+          "y": 49
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1645,
+          "y": 54
+        },
+        {
+          "tile": "0x60",
+          "world_x": 1653,
+          "y": 62
+        }
+      ],
+      "nominal_cursor_bytes": 80,
+      "nominal_draw_calls": 5,
+      "nominal_sprites": 20,
+      "stage": 30,
+      "stage_hex": "0x1E",
+      "table_entry_bytes": [
+        2,
+        13,
+        52
+      ],
+      "table_entry_cpu": "$B43C"
+    }
+  ],
+  "state_machine": {
+    "reachable_stage_values": "1..0x1F (0x1F exists only transiently within a frame and is reset to 1 by $B56D before rendering)",
+    "stage_transitions": [
+      "non-cave: on frames with ($48 & $0520)==0 -> INC $051F, then trigger block; on other frames stage unchanged and trigger block skipped",
+      "cave ($9D==6 and $9C>=0x10): every frame -> if $051F != 2 INC $051F; then trigger block (no $48 mask)",
+      "stage 0x0D trigger -> stage unchanged; sets $0523=1..2, $0524=4, $0521=$F0, $0522=$64, SFX4 (unless cave x>=0x40)",
+      "stage 0x02 trigger -> RNG retry loop while odd; on even -> stage=0x1E, $0523=3..4, $0524=4, $0521=$F8, $0522=$3C, SFX4 (or deterministic $0523=4/stage=0x1E in cave x>=0x40)",
+      "stage 0x1F -> 1 RNG, $0520=$B3DA[r&7], stage=1",
+      "$0523 moves: starts at 0; set by stage 0x0D/0x02/cave triggers; cleared to 0 when $0522 >= 0xC0",
+      "$0525: 0 -> 0x0F on hit, decremented each frame while nonzero; decrements occur in the same frame after the hit test"
+    ]
+  },
+  "tables": {
+    "$B344_descriptors": {
+      "entries": [
+        {
+          "bytes": [
+            9,
+            49,
+            8,
+            54,
+            8,
+            62
+          ],
+          "cpu": "$B344",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1637,
+              "y": 49
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1645,
+              "y": 54
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 62
+            }
+          ],
+          "index": 0,
+          "x_offset": 9
+        },
+        {
+          "bytes": [
+            7,
+            50,
+            9,
+            55,
+            9,
+            62
+          ],
+          "cpu": "$B34A",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1635,
+              "y": 50
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1644,
+              "y": 55
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 62
+            }
+          ],
+          "index": 1,
+          "x_offset": 7
+        },
+        {
+          "bytes": [
+            5,
+            52,
+            10,
+            56,
+            10,
+            63
+          ],
+          "cpu": "$B350",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1633,
+              "y": 52
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1643,
+              "y": 56
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 63
+            }
+          ],
+          "index": 2,
+          "x_offset": 5
+        },
+        {
+          "bytes": [
+            3,
+            56,
+            11,
+            58,
+            11,
+            63
+          ],
+          "cpu": "$B356",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1631,
+              "y": 56
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1642,
+              "y": 58
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 63
+            }
+          ],
+          "index": 3,
+          "x_offset": 3
+        },
+        {
+          "bytes": [
+            1,
+            65,
+            12,
+            64,
+            12,
+            63
+          ],
+          "cpu": "$B35C",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1629,
+              "y": 65
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1641,
+              "y": 64
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 63
+            }
+          ],
+          "index": 4,
+          "x_offset": 1
+        },
+        {
+          "bytes": [
+            1,
+            69,
+            12,
+            65,
+            12,
+            64
+          ],
+          "cpu": "$B362",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1629,
+              "y": 69
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1641,
+              "y": 65
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 64
+            }
+          ],
+          "index": 5,
+          "x_offset": 1
+        },
+        {
+          "bytes": [
+            3,
+            72,
+            11,
+            67,
+            11,
+            64
+          ],
+          "cpu": "$B368",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1631,
+              "y": 72
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1642,
+              "y": 67
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 64
+            }
+          ],
+          "index": 6,
+          "x_offset": 3
+        },
+        {
+          "bytes": [
+            5,
+            75,
+            10,
+            69,
+            10,
+            64
+          ],
+          "cpu": "$B36E",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1633,
+              "y": 75
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1643,
+              "y": 69
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 64
+            }
+          ],
+          "index": 7,
+          "x_offset": 5
+        },
+        {
+          "bytes": [
+            7,
+            77,
+            9,
+            70,
+            9,
+            65
+          ],
+          "cpu": "$B374",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1635,
+              "y": 77
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1644,
+              "y": 70
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 65
+            }
+          ],
+          "index": 8,
+          "x_offset": 7
+        },
+        {
+          "bytes": [
+            8,
+            79,
+            8,
+            72,
+            9,
+            65
+          ],
+          "cpu": "$B37A",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1636,
+              "y": 79
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1644,
+              "y": 72
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 65
+            }
+          ],
+          "index": 9,
+          "x_offset": 8
+        },
+        {
+          "bytes": [
+            9,
+            81,
+            8,
+            73,
+            8,
+            66
+          ],
+          "cpu": "$B380",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1637,
+              "y": 81
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1645,
+              "y": 73
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 66
+            }
+          ],
+          "index": 10,
+          "x_offset": 9
+        },
+        {
+          "bytes": [
+            10,
+            83,
+            7,
+            75,
+            8,
+            67
+          ],
+          "cpu": "$B386",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1638,
+              "y": 83
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1645,
+              "y": 75
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 67
+            }
+          ],
+          "index": 11,
+          "x_offset": 10
+        },
+        {
+          "bytes": [
+            11,
+            85,
+            7,
+            76,
+            7,
+            68
+          ],
+          "cpu": "$B38C",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1639,
+              "y": 85
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1646,
+              "y": 76
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 68
+            }
+          ],
+          "index": 12,
+          "x_offset": 11
+        },
+        {
+          "bytes": [
+            12,
+            86,
+            6,
+            77,
+            7,
+            69
+          ],
+          "cpu": "$B392",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1640,
+              "y": 86
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1646,
+              "y": 77
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 69
+            }
+          ],
+          "index": 13,
+          "x_offset": 12
+        },
+        {
+          "bytes": [
+            13,
+            87,
+            6,
+            78,
+            6,
+            70
+          ],
+          "cpu": "$B398",
+          "draws": [
+            {
+              "tile": "0x60",
+              "world_x": 1641,
+              "y": 87
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1647,
+              "y": 78
+            },
+            {
+              "tile": "0x60",
+              "world_x": 1653,
+              "y": 70
+            }
+          ],
+          "index": 14,
+          "x_offset": 13
+        }
+      ],
+      "fields": [
+        "x_offset",
+        "y1",
+        "dx1",
+        "y2",
+        "dx2",
+        "y3"
+      ],
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$B344",
+        "cpu_address_int": 45892,
+        "length": 90,
+        "prg_offset": 13124,
+        "prg_offset_hex": "0x03344",
+        "rom_file_offset": 13140,
+        "rom_file_offset_hex": "0x03354",
+        "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+      },
+      "stride": 6
+    },
+    "$B39E": {
+      "count": 30,
+      "format": "16-bit LE pointers to $B344+6*d (palindromic: stages 1..15 -> d=0..14; stages 16..30 -> d=14..0)",
+      "pointers": [
+        "$B344",
+        "$B34A",
+        "$B350",
+        "$B356",
+        "$B35C",
+        "$B362",
+        "$B368",
+        "$B36E",
+        "$B374",
+        "$B37A",
+        "$B380",
+        "$B386",
+        "$B38C",
+        "$B392",
+        "$B398",
+        "$B398",
+        "$B392",
+        "$B38C",
+        "$B386",
+        "$B380",
+        "$B37A",
+        "$B374",
+        "$B36E",
+        "$B368",
+        "$B362",
+        "$B35C",
+        "$B356",
+        "$B350",
+        "$B34A",
+        "$B344"
+      ],
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$B39E",
+        "cpu_address_int": 45982,
+        "length": 60,
+        "prg_offset": 13214,
+        "prg_offset_hex": "0x0339E",
+        "rom_file_offset": 13230,
+        "rom_file_offset_hex": "0x033AE",
+        "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+      },
+      "unique_descriptors": 15
+    },
+    "$B3DA": {
+      "bytes": [
+        1,
+        3,
+        1,
+        3,
+        7,
+        1,
+        7,
+        3
+      ],
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$B3DA",
+        "cpu_address_int": 46042,
+        "length": 8,
+        "prg_offset": 13274,
+        "prg_offset_hex": "0x033DA",
+        "rom_file_offset": 13290,
+        "rom_file_offset_hex": "0x033EA",
+        "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+      },
+      "semantics": "stage-increment mask selected by RNG result & 7 at stage 0x1F; also selected by RNG-state byte $0A & 1 in cave region x<0x20"
+    },
+    "$B3E2": {
+      "entries": [
+        {
+          "bytes": "02 0d 34",
+          "stage": 1
+        },
+        {
+          "bytes": "02 0c 36",
+          "stage": 2
+        },
+        {
+          "bytes": "02 0a 38",
+          "stage": 3
+        },
+        {
+          "bytes": "02 08 3b",
+          "stage": 4
+        },
+        {
+          "bytes": "02 06 43",
+          "stage": 5
+        },
+        {
+          "bytes": "01 06 4a",
+          "stage": 6
+        },
+        {
+          "bytes": "01 08 4c",
+          "stage": 7
+        },
+        {
+          "bytes": "01 09 4e",
+          "stage": 8
+        },
+        {
+          "bytes": "01 0b 52",
+          "stage": 9
+        },
+        {
+          "bytes": "00 0c 56",
+          "stage": 10
+        },
+        {
+          "bytes": "00 0f 59",
+          "stage": 11
+        },
+        {
+          "bytes": "00 11 5b",
+          "stage": 12
+        },
+        {
+          "bytes": "00 12 5d",
+          "stage": 13
+        },
+        {
+          "bytes": "00 14 5f",
+          "stage": 14
+        },
+        {
+          "bytes": "00 15 60",
+          "stage": 15
+        },
+        {
+          "bytes": "00 15 60",
+          "stage": 16
+        },
+        {
+          "bytes": "00 14 5f",
+          "stage": 17
+        },
+        {
+          "bytes": "00 12 5d",
+          "stage": 18
+        },
+        {
+          "bytes": "00 11 5b",
+          "stage": 19
+        },
+        {
+          "bytes": "00 0f 59",
+          "stage": 20
+        },
+        {
+          "bytes": "00 0c 56",
+          "stage": 21
+        },
+        {
+          "bytes": "01 0b 52",
+          "stage": 22
+        },
+        {
+          "bytes": "01 09 4e",
+          "stage": 23
+        },
+        {
+          "bytes": "01 08 4c",
+          "stage": 24
+        },
+        {
+          "bytes": "01 06 4a",
+          "stage": 25
+        },
+        {
+          "bytes": "02 06 43",
+          "stage": 26
+        },
+        {
+          "bytes": "02 08 3b",
+          "stage": 27
+        },
+        {
+          "bytes": "02 0a 38",
+          "stage": 28
+        },
+        {
+          "bytes": "02 0c 36",
+          "stage": 29
+        },
+        {
+          "bytes": "02 0d 34",
+          "stage": 30
+        }
+      ],
+      "entry_format": "[mode, x_offset, y]",
+      "index": "stage * 3 (entry 0 unused = ff ff ff)",
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$B3E2",
+        "cpu_address_int": 46050,
+        "length": 93,
+        "prg_offset": 13282,
+        "prg_offset_hex": "0x033E2",
+        "rom_file_offset": 13298,
+        "rom_file_offset_hex": "0x033F2",
+        "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+      },
+      "reachable_entries": 30
+    },
+    "$B7E2": {
+      "note": "only pairs 0..3 are reachable because $0523 is only ever 1..4; remaining bytes belong to adjacent data/other routine",
+      "pairs": [
+        {
+          "cpu": "$B7E2",
+          "dx": -6,
+          "dx_byte": 250,
+          "dy_byte": 4,
+          "index_0523": 1,
+          "raw": [
+            253,
+            2
+          ]
+        },
+        {
+          "cpu": "$B7E4",
+          "dx": -4,
+          "dx_byte": 252,
+          "dy_byte": 4,
+          "index_0523": 2,
+          "raw": [
+            254,
+            2
+          ]
+        },
+        {
+          "cpu": "$B7E6",
+          "dx": -2,
+          "dx_byte": 254,
+          "dy_byte": 6,
+          "index_0523": 3,
+          "raw": [
+            255,
+            3
+          ]
+        },
+        {
+          "cpu": "$B7E8",
+          "dx": 0,
+          "dx_byte": 0,
+          "dy_byte": 8,
+          "index_0523": 4,
+          "raw": [
+            0,
+            4
+          ]
+        }
+      ],
+      "provenance": {
+        "bank": 0,
+        "cpu_address": "$B7E2",
+        "cpu_address_int": 47074,
+        "length": 32,
+        "prg_offset": 14306,
+        "prg_offset_hex": "0x037E2",
+        "rom_file_offset": 14322,
+        "rom_file_offset_hex": "0x037F2",
+        "window": "$8000-$BFFF (switchable, mapped via $C00A/$C00B/$C00C-$C018)"
+      },
+      "reachable_pairs": 4
+    }
+  },
+  "unresolved_or_bounded": [
+    "Active animation branches of $B43F are not exercised by any existing natural capture (D3 room 0x2E frames all have $9D<5); runtime confirmation requires a new natural-input D4 capture (Stage D). Static accounting is complete and anchored to every ROM call site.",
+    "Exact screen-x preconditions for partial/suppressed D7DD/D85A during B43F depend on camera $03BB/$03BC and world coordinates; the per-call rule is fully specified."
+  ],
+  "verification_checks": [
+    {
+      "detail": [
+        "$D0C8",
+        "$D7DD",
+        "$D85A",
+        "$F328",
+        "$F98D",
+        "$FC9E"
+      ],
+      "name": "b43f_jsr_target_set",
+      "ok": true
+    },
+    {
+      "detail": [
+        "$B513",
+        "$B542",
+        "$B549",
+        "$B574"
+      ],
+      "name": "b43f_rng_sites",
+      "ok": true
+    },
+    {
+      "detail": "209efc",
+      "name": "b43f_rng_bytes_$B513",
+      "ok": true
+    },
+    {
+      "detail": "209efc",
+      "name": "b43f_rng_bytes_$B542",
+      "ok": true
+    },
+    {
+      "detail": "209efc",
+      "name": "b43f_rng_bytes_$B549",
+      "ok": true
+    },
+    {
+      "detail": "209efc",
+      "name": "b43f_rng_bytes_$B574",
+      "ok": true
+    },
+    {
+      "detail": [
+        "0xb344",
+        "0xb34a",
+        "0xb350",
+        "0xb356",
+        "0xb35c",
+        "0xb362",
+        "0xb368",
+        "0xb36e",
+        "0xb374",
+        "0xb37a",
+        "0xb380",
+        "0xb386",
+        "0xb38c",
+        "0xb392",
+        "0xb398",
+        "0xb398",
+        "0xb392",
+        "0xb38c",
+        "0xb386",
+        "0xb380",
+        "0xb37a",
+        "0xb374",
+        "0xb36e",
+        "0xb368",
+        "0xb362",
+        "0xb35c",
+        "0xb356",
+        "0xb350",
+        "0xb34a",
+        "0xb344"
+      ],
+      "name": "b39e_30_pointers",
+      "ok": true
+    },
+    {
+      "detail": [
+        1,
+        3,
+        1,
+        3,
+        7,
+        1,
+        7,
+        3
+      ],
+      "name": "b3da_8_bytes",
+      "ok": true
+    },
+    {
+      "detail": "symmetric stage table",
+      "name": "b3e2_stage1_and_30",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "cpu": "$B7E2",
+          "dx": -6,
+          "dx_byte": 250,
+          "dy_byte": 4,
+          "index_0523": 1,
+          "raw": [
+            253,
+            2
+          ]
+        },
+        {
+          "cpu": "$B7E4",
+          "dx": -4,
+          "dx_byte": 252,
+          "dy_byte": 4,
+          "index_0523": 2,
+          "raw": [
+            254,
+            2
+          ]
+        },
+        {
+          "cpu": "$B7E6",
+          "dx": -2,
+          "dx_byte": 254,
+          "dy_byte": 6,
+          "index_0523": 3,
+          "raw": [
+            255,
+            3
+          ]
+        },
+        {
+          "cpu": "$B7E8",
+          "dx": 0,
+          "dx_byte": 0,
+          "dy_byte": 8,
+          "index_0523": 4,
+          "raw": [
+            0,
+            4
+          ]
+        }
+      ],
+      "name": "b7e2_reachable_pairs",
+      "ok": true
+    },
+    {
+      "name": "b43f_skip_gate_bytes",
+      "ok": true
+    },
+    {
+      "name": "b43f_0526_gate_bytes",
+      "ok": true
+    },
+    {
+      "detail": "a904208df9",
+      "name": "b43f_sfx4_bytes",
+      "ok": true
+    },
+    {
+      "name": "b43f_f328_bytes",
+      "ok": true
+    }
+  ]
+}

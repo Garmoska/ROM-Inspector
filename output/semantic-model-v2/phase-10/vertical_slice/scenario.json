@@ -1,0 +1,503 @@
+{
+  "schema": "rom-inspector-phase10-scenario/1",
+  "scenario_id": "room0e_exploration_t02_t13_return",
+  "description": "Deterministic 2001-tick natural-input scenario from the canonical Room 0 interactive state: the Phase 9 prefix (climb to the key, B pickup, walk/fall to the door, B key use, B transition into Room 0x0E, 14-tick load) continues with natural Room 0x0E exploration: walk right and jump into the T02 handler-3 object at (835,150); walk left to the T13 record-60 object at (500,168) and pick it up with B; climb the left slope and pick up T13 record-11 at (300,136) with B while crossing the T02 handler-0 oscillating object at world X 400 (meter +20); jump into the T02 handler-2 object at (377,116) on the platform; walk right to the return door at (720,184) and press B to trigger transition record 8 back to Room 0; observe the 14-tick Room 0 re-entry load and idle.",
+  "initial_state": {
+    "kind": "documented_original_room0_interactive_state",
+    "tick_0_equivalence": "Original emulator endFrame 899 after natural boot input (Start 620-623, Start 820-823); identical to Phase 8 and Phase 9 tick 0.",
+    "runtime_source": "game_ir.json state.variables init values (statically derived from the documented frame-899 state; not copied from capture RAM).",
+    "evidence": [
+      "IR state.variables",
+      "reference capture states.ndjson frame 899",
+      "phase8:vertical_slice/game_ir.json",
+      "phase9:vertical_slice/game_ir.json"
+    ]
+  },
+  "ticks": 2001,
+  "input_script": {
+    "timing": "tick indices 1..2001; input listed for a tick is sampled before that tick's normal behavior execution. Loading ticks suspend input sampling as in the original blocking room load.",
+    "windows": [
+      {
+        "start_tick": 1,
+        "end_tick": 57,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          900,
+          956
+        ],
+        "role": "Room 0: climb toward beam"
+      },
+      {
+        "start_tick": 58,
+        "end_tick": 82,
+        "actions": [
+          "a",
+          "right"
+        ],
+        "source_frames": [
+          957,
+          981
+        ],
+        "role": "Room 0: jump right"
+      },
+      {
+        "start_tick": 83,
+        "end_tick": 111,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          982,
+          1010
+        ],
+        "role": "Room 0: jump left"
+      },
+      {
+        "start_tick": 112,
+        "end_tick": 143,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1011,
+          1042
+        ],
+        "role": "Room 0: walk left"
+      },
+      {
+        "start_tick": 144,
+        "end_tick": 201,
+        "actions": [
+          "a"
+        ],
+        "source_frames": [
+          1043,
+          1100
+        ],
+        "role": "Room 0: climb furniture"
+      },
+      {
+        "start_tick": 209,
+        "end_tick": 251,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1108,
+          1150
+        ],
+        "role": "Room 0: walk on beam"
+      },
+      {
+        "start_tick": 253,
+        "end_tick": 275,
+        "actions": [
+          "a",
+          "left"
+        ],
+        "source_frames": [
+          1152,
+          1174
+        ],
+        "role": "Room 0: jump left on beam"
+      },
+      {
+        "start_tick": 276,
+        "end_tick": 306,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1175,
+          1205
+        ],
+        "role": "Room 0: walk to key object"
+      },
+      {
+        "start_tick": 308,
+        "end_tick": 309,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1207,
+          1208
+        ],
+        "role": "Room 0: pick up T13 key"
+      },
+      {
+        "start_tick": 338,
+        "end_tick": 532,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1237,
+          1431
+        ],
+        "role": "Room 0: walk/fall to door"
+      },
+      {
+        "start_tick": 554,
+        "end_tick": 555,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1453,
+          1454
+        ],
+        "role": "Room 0: use key at door"
+      },
+      {
+        "start_tick": 650,
+        "end_tick": 651,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1549,
+          1550
+        ],
+        "role": "Room 0: open door / transition to Room 0x0E"
+      },
+      {
+        "start_tick": 691,
+        "end_tick": 761,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          1590,
+          1660
+        ],
+        "role": "Room 0x0E: walk right to T02 handler-3 object"
+      },
+      {
+        "start_tick": 773,
+        "end_tick": 774,
+        "actions": [
+          "a"
+        ],
+        "source_frames": [
+          1672,
+          1673
+        ],
+        "role": "Room 0x0E: jump into T02 handler-3 object"
+      },
+      {
+        "start_tick": 886,
+        "end_tick": 1061,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          1785,
+          1960
+        ],
+        "role": "Room 0x0E: walk left to T13 record-60 object"
+      },
+      {
+        "start_tick": 1073,
+        "end_tick": 1074,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          1972,
+          1973
+        ],
+        "role": "Room 0x0E: B action -> T13 record-60 pickup"
+      },
+      {
+        "start_tick": 1171,
+        "end_tick": 1287,
+        "actions": [
+          "left"
+        ],
+        "source_frames": [
+          2070,
+          2186
+        ],
+        "role": "Room 0x0E: climb left slope to platform"
+      },
+      {
+        "start_tick": 1301,
+        "end_tick": 1302,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          2200,
+          2201
+        ],
+        "role": "Room 0x0E: B action -> T13 record-11 pickup"
+      },
+      {
+        "start_tick": 1401,
+        "end_tick": 1453,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          2300,
+          2352
+        ],
+        "role": "Room 0x0E: walk to platform edge"
+      },
+      {
+        "start_tick": 1463,
+        "end_tick": 1464,
+        "actions": [
+          "a"
+        ],
+        "source_frames": [
+          2362,
+          2363
+        ],
+        "role": "Room 0x0E: jump into T02 handler-2 object"
+      },
+      {
+        "start_tick": 1591,
+        "end_tick": 1771,
+        "actions": [
+          "right"
+        ],
+        "source_frames": [
+          2490,
+          2670
+        ],
+        "role": "Room 0x0E: walk right to return door"
+      },
+      {
+        "start_tick": 1781,
+        "end_tick": 1782,
+        "actions": [
+          "b"
+        ],
+        "source_frames": [
+          2680,
+          2681
+        ],
+        "role": "Room 0x0E: B action at door -> return transition to Room 0"
+      }
+    ]
+  },
+  "expected_semantics": {
+    "key_pickup_tick": 332,
+    "key_use_door_tick": 576,
+    "transition_to_room0e_tick": 672,
+    "room0e_first_normal_tick": 687,
+    "rng_song8_request_tick": 792,
+    "t02_handler3_overlap_tick": 774,
+    "pickup_state_room0e_1_start_tick": 810,
+    "score_after_first_room0e_pickup_ticks": [
+      814,
+      815,
+      816,
+      817
+    ],
+    "t13_record60_pickup_tick": 1094,
+    "handler0_meter_add_tick": 1237,
+    "handler0_meter_value_after": 20,
+    "t13_record11_pickup_tick": 1322,
+    "t02_handler2_overlap_tick": 1465,
+    "pickup_state_room0e_2_start_tick": 1502,
+    "score_after_second_room0e_pickup_ticks": [
+      1506,
+      1507,
+      1508,
+      1509
+    ],
+    "return_transition_tick": 1802,
+    "room0_reentry_first_normal_tick": 1817,
+    "deferred_song11_request_tick": 1922,
+    "final_room": 0,
+    "final_player_world_x": 430,
+    "final_player_screen_x": 204,
+    "final_player_screen_y": 176,
+    "final_score": 28,
+    "final_flag_word_room0": 255,
+    "final_flag_word7_room0e": 231,
+    "final_t13_record09_active": 0,
+    "final_t13_record60_active": 0,
+    "final_t13_record11_active": 0,
+    "final_t13_record07_active": 1,
+    "final_room_ready": 1,
+    "final_visit_byte0": 1,
+    "final_visit_byte1": 64,
+    "final_scroll_left": 224,
+    "final_scroll_map_col": 15,
+    "final_scroll_ring_col": 32,
+    "final_scroll_fine": 0
+  },
+  "comparison": {
+    "reference_end_frame_mapping": "tick k <-> original emulator endFrame 899 + k",
+    "checkpoints": [
+      0,
+      1,
+      2,
+      49,
+      53,
+      72,
+      88,
+      95,
+      120,
+      202,
+      250,
+      332,
+      576,
+      671,
+      672,
+      676,
+      685,
+      686,
+      687,
+      691,
+      720,
+      750,
+      761,
+      765,
+      769,
+      773,
+      774,
+      775,
+      792,
+      800,
+      810,
+      813,
+      817,
+      834,
+      850,
+      861,
+      874,
+      901,
+      1001,
+      1042,
+      1061,
+      1079,
+      1091,
+      1094,
+      1095,
+      1117,
+      1141,
+      1165,
+      1231,
+      1236,
+      1237,
+      1241,
+      1251,
+      1257,
+      1261,
+      1293,
+      1301,
+      1321,
+      1322,
+      1323,
+      1391,
+      1411,
+      1431,
+      1461,
+      1463,
+      1465,
+      1469,
+      1502,
+      1505,
+      1506,
+      1509,
+      1521,
+      1551,
+      1571,
+      1591,
+      1601,
+      1621,
+      1701,
+      1781,
+      1801,
+      1802,
+      1803,
+      1811,
+      1815,
+      1817,
+      1818,
+      1819,
+      1851,
+      1921,
+      1922,
+      1923,
+      1951,
+      2001
+    ],
+    "graphics_checkpoints": [
+      0,
+      332,
+      576,
+      671,
+      676,
+      687,
+      691,
+      774,
+      810,
+      813,
+      1094,
+      1101,
+      1237,
+      1322,
+      1465,
+      1506,
+      1801,
+      1802,
+      1811,
+      1819,
+      2001
+    ],
+    "oam_checkpoints": [
+      0,
+      332,
+      576,
+      671,
+      687,
+      691,
+      761,
+      773,
+      774,
+      775,
+      810,
+      813,
+      817,
+      834,
+      874,
+      1001,
+      1042,
+      1061,
+      1094,
+      1095,
+      1117,
+      1237,
+      1251,
+      1293,
+      1301,
+      1322,
+      1323,
+      1465,
+      1506,
+      1509,
+      1591,
+      1621,
+      1701,
+      1801,
+      1819,
+      1851,
+      1923,
+      2001
+    ],
+    "excluded_state_fields": {},
+    "state_field_notes": {
+      "ambient_0582": "Phase 8/9 treated $0581-$0589 as presentation-only. v0.10 models the complete B8C5 state machine ($0581-$058A), so these bytes are now mapped and compared exactly.",
+      "score": "decoded from tile-encoded digits $03E2-$03E5; D3F4 hook calls include decimal carry calls (A=1,Y-1) that are not independent score additions, so score events are compared as per-tick decoded-score transitions."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "commands": [
+    "python tools/game_ir/build_phase13a_evidence.py",
+    "python tools/game_ir/build_phase13a_knowledge.py",
+    "python tools/game_ir/validate_phase13a.py",
+    "python tools/game_ir/run_phase13a_quality_gates.py"
+  ],
+  "deliverables": {
+    "docs/phase-13a/GAMEPLAY_KNOWLEDGE_CATALOG.json": {
+      "sha256": "ac825c5255023919cca02337e8d868ec762479913401ee51e77365b9518c1254",
+      "size": 668680
+    },
+    "docs/phase-13a/GAMEPLAY_KNOWLEDGE_COVERAGE_MATRIX.md": {
+      "sha256": "bc017afcde9502e39ee0808ab91ec8db4a68e77a098c5a791e3a5c3f31e94437",
+      "size": 32877
+    },
+    "docs/phase-13a/GAMEPLAY_KNOWLEDGE_INVESTIGATION_BACKLOG.md": {
+      "sha256": "7224f4367fc4dca1039858ef337cde07e68705f500254615302001c1574ca794",
+      "size": 17335
+    },
+    "docs/phase-13a/GAMEPLAY_KNOWLEDGE_SOURCE_REGISTRY.json": {
+      "sha256": "e64b5d81ebe3c6403b981dcbfa90d10f1fdde17fef4924d5e0bd8851c6e6b0f1",
+      "size": 19896
+    },
+    "docs/phase-13a/GAMEPLAY_QUEST_DEPENDENCY_GRAPH.json": {
+      "sha256": "4a84bac6e681505bf6b966b1aa6ea99cee5b290b00e52de794f0629d27813293",
+      "size": 70310
+    },
+    "docs/phase-13a/GAMEPLAY_REGION_ROOM_CROSSWALK.json": {
+      "sha256": "502e63fe84c4886783d6d5b36a5b48eb190a37e90ceeb29f87b9cf2fde21d53c",
+      "size": 113458
+    },
+    "docs/phase-13a/PHASE13A_HOLISTIC_REPORT.md": {
+      "sha256": "1de26b1d82872716e9be2d3ab3e4286170e895b710f5c0195e794e5ab986545b",
+      "size": 37307
+    }
+  },
+  "phase": "13A",
+  "schema": "rom-inspector-phase13a-repro-manifest/1",
+  "schemas": {
+    "knowledge_catalog.schema.json": {
+      "sha256": "202f866781506eb50c9e81001f3a5d17648f5864ff2aa95f50838f315d1164d1",
+      "size": 61318
+    },
+    "quest_dependency_graph.schema.json": {
+      "sha256": "b4a6604c96dfdb9a80230a1669c7e85e7b389795a2a5fdc3aef1129a42a6d259",
+      "size": 8907
+    },
+    "region_room_crosswalk.schema.json": {
+      "sha256": "137b035869dcae20b1288feb71fb3b692776c748aab35037a3886c5914fe1f88",
+      "size": 20124
+    },
+    "source_registry.schema.json": {
+      "sha256": "e1750a77f8b24615054c103969d5924fade425c7f3c73993e93792ff707bc8c6",
+      "size": 8182
+    }
+  }
+}

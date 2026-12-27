@@ -1,0 +1,46 @@
+{
+  "baseline_file_count": 1410,
+  "baseline_schema": "rom-inspector-phase9-preservation-baseline/1",
+  "expected_shared_modification_allowlist": [
+    "docs/game-ir/GAME_IR_DESIGN.md",
+    "docs/game-ir/RESOURCE_FORMATS.md",
+    "docs/game-ir/SEMANTICS.md",
+    "docs/game-ir/game-ir.schema.json",
+    "src/game_ir/loader/__init__.py",
+    "src/game_ir/runtime/engine.py",
+    "src/game_ir/schema/game-ir.schema.json",
+    "src/game_ir/systems/render.py",
+    "tests/game_ir/test_game_ir_schema.py"
+  ],
+  "expected_shared_modifications": [
+    "docs/game-ir/GAME_IR_DESIGN.md",
+    "docs/game-ir/RESOURCE_FORMATS.md",
+    "docs/game-ir/SEMANTICS.md",
+    "docs/game-ir/game-ir.schema.json",
+    "src/game_ir/loader/__init__.py",
+    "src/game_ir/runtime/engine.py",
+    "src/game_ir/schema/game-ir.schema.json",
+    "src/game_ir/systems/render.py",
+    "tests/game_ir/test_game_ir_schema.py"
+  ],
+  "missing_count": 0,
+  "modified_count": 9,
+  "notes": "All 414 Phase 5-8 output artifacts unchanged. Only 9 shared Phase 8 IR docs/infrastructure files modified additively for v0.9 compatibility: schema (docs+runtime copy), loader, engine, renderer, version-gate test, and 3 Game IR documentation files. All other 1,401 baseline files byte-identical.",
+  "phase8_vertical_slice_ir": {
+    "path": "output/semantic-model-v2/phase-8/vertical_slice/game_ir.json",
+    "sha256": "3a26c61e2bfdfb578df347dd01cd09dfd11d093c65e220b9b14c04780325f72a",
+    "unchanged": true
+  },
+  "protected_phase5_8_artifact_count": 414,
+  "protected_phase5_8_changed": [],
+  "rom": {
+    "expected": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "unchanged": true
+  },
+  "schema": "rom-inspector-phase9-preservation-verification/1",
+  "status": "passed",
+  "unchanged_count": 1401,
+  "unexpected_modifications": []
+}

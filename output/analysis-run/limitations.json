@@ -1,0 +1,9 @@
+[
+  "FCEUX `gui.savescreenshotas` output is 256x224 (8 top/bottom overscan lines cropped), while the background reconstruction is the full 256x240 PPU frame; direct pixel comparison requires aligning the top 8-line offset.",
+  "The emulator timeline is a fixed deterministic script (1,200 frames, Start presses at defined frames, Right held 1060-1140). Different ROMs will need different input schedules; timing is approximate because FCEUX ran at maximum speed.",
+  "The mapper write log is capped at 3,000 entries (11,581 writes occurred); counts and distinct-value statistics come from the Lua counters for the full run, while the detailed per-write log covers only the first 3,000 events.",
+  "Input timeline and captures were validated on FCEUX 2.8.1 only; real hardware mapper behaviour (bus conflicts, reset timing) and Mesen 2 were not compared.",
+  "Ghidra analysis ran on a 32 KiB flat image (bank 0 + fixed bank 15). Bank 0 contains only ~small code; most switchable-bank code (banks 2-14) is absent from the Ghidra program, and switch analysis produced a spurious zero-page case (switchD_8c2c::caseD_82 at $01A9).",
+  "Text strings in bank 1 use a custom mixed-case tile/font encoding; the byte runs are confirmed but their exact glyph mapping was not decoded.",
+  "MCP modification tools (rename_*, set_*_comment, set_function_prototype, set_local_variable_type) were not exercised, so write-path behaviour in headless mode is untested."
+]

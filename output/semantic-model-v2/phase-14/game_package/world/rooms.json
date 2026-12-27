@@ -1,0 +1,925 @@
+{
+ "room_count": 8,
+ "rooms": [
+  {
+   "background_tilemap_ref": "tilemap.room0",
+   "collision_map_ref": "tilemap.room0",
+   "exit_list_counts": {
+    "bottom": 1,
+    "top": 1
+   },
+   "height_tiles": 24,
+   "item_use_rule_count": 1,
+   "load": {
+    "adjust_iterations": 32,
+    "column_fine_mask": 7,
+    "evidence": [
+     "phase7:room_descriptor_inventory.json#room_headers[room_id=0]",
+     "fixed:$C500-$C712",
+     "bank0:$83F2/$845E/$84EC-$852C",
+     "validation:natural return Room 0x0E->Room 0 frames 2702-2718 (Phase 10 capture)"
+    ],
+    "left_boundary_fine_mask": 31,
+    "left_limit_map_col": 8,
+    "loader": "ordinary_room_change",
+    "queue_reset_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "queue_reset_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ring_init": 32,
+    "script_table_end_index": 2,
+    "script_table_start_index": 0,
+    "start_coord": 0,
+    "stream_columns": 32,
+    "ticks": 14,
+    "width_blocks": 15
+   },
+   "name": "Dizzy's house (starting room)",
+   "out_of_scope": [
+    "Room 0 low-screen exit ($7A special room) is not naturally reachable; not modeled",
+    "Room-0 script object handler 3 high object is rendered but not naturally reachable in this scenario",
+    "Room 0 per-frame auxiliary script stream entries $F4E1 (two $87E4 meter +2 objects at (408,88)/(440,88)), $BDE3 room-ready banner and $F4B8 bank-8 OAM priority pass are presentation/unreachable and not modeled; verified no mapped-state effect in the scenario",
+    "$9754 deferred door-opening nametable overlay remains presentation-only (Phase 9 U15)"
+   ],
+   "room_id": 0,
+   "room_script_entry_count": 5,
+   "room_script_kinds": [
+    "ambient_b8c5",
+    "meter_bonus_object",
+    "room_ready_banner",
+    "t13_slot_scan"
+   ],
+   "scene_id": "room_0",
+   "scene_transition_count": 1,
+   "script_handlers": [
+    {
+     "id": "room0.h2.p11",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room0.h3.p11",
+     "kind": "overlap_toggle_object"
+    }
+   ],
+   "sprite_palette_ref": "palette.room0_sprites",
+   "t02_init_handler_count": 0,
+   "width_tiles": 60,
+   "world_object_count": 1
+  },
+  {
+   "background_tilemap_ref": "tilemap.room0e",
+   "collision_map_ref": "tilemap.room0e",
+   "exit_list_counts": {
+    "bottom": 1,
+    "top": 1
+   },
+   "height_tiles": 24,
+   "item_use_rule_count": 0,
+   "load": {
+    "adjust_iterations": 32,
+    "column_fine_mask": 7,
+    "evidence": [
+     "fixed:$C500-$C712 ordinary room enter",
+     "bank0:$83F2/$845E/$84EC-$852C room change path",
+     "phase7:room_descriptor_inventory.json#room_headers[room_id=14]",
+     "validation:natural capture frames 1571-1586"
+    ],
+    "left_boundary_fine_mask": 31,
+    "left_limit_map_col": 8,
+    "loader": "ordinary_room_change",
+    "queue_reset_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "queue_reset_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ring_init": 32,
+    "script_table_end_index": 63,
+    "script_table_start_index": 54,
+    "start_coord": 32896,
+    "stream_columns": 32,
+    "ticks": 14,
+    "width_blocks": 78
+   },
+   "name": "Room 0x0E (house exit room)",
+   "out_of_scope": [
+    "B8C5 ambient effect sprite drawing ($BA4B-$BAC9), $87E4 two-sprite drawing and T13/ambient decorative OAM groups are presentation-only.",
+    "T13 item-use jump table at bank0 $8C3D ($8BC0/$8C80 path when a pickup lands while queue slots 1-3 are all filled) is not reached and not modeled.",
+    "T02 handler 1,4,5,7-12 outside Rooms 0, 0x0D, 0x0E are out of scope; handler 6 is modeled only for Room 0x0D param 3.",
+    "Room 0x0E collision is exercised through the full tilemap; the original $DF48 9-column screen-map window is represented by direct lookup.",
+    "Room 0x0E CHR-RAM T13 tile slot persistence across room changes remains a classified presentation difference (P10-DIFF-08)."
+   ],
+   "room_id": 14,
+   "room_script_entry_count": 9,
+   "room_script_kinds": [
+    "ambient_b8c5",
+    "ambient_overlap_cooldown",
+    "meter_bonus_object",
+    "oam_priority_pass",
+    "region_meter_effect",
+    "t13_slot_scan"
+   ],
+   "scene_id": "room_0e",
+   "scene_transition_count": 1,
+   "script_handlers": [
+    {
+     "id": "room0e.h0.p25",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room0e.h0.p26",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room0e.h0.p27",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room0e.h0.p28",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room0e.h0.p29",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room0e.h2.p8",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room0e.h3.p8",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room0e.h2.p9",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room0e.h3.p9",
+     "kind": "overlap_toggle_object"
+    }
+   ],
+   "sprite_palette_ref": "palette.room0e_sprites",
+   "t02_init_handler_count": 0,
+   "width_tiles": 312,
+   "world_object_count": 5
+  },
+  {
+   "background_tilemap_ref": "tilemap.room13",
+   "collision_map_ref": "tilemap.room13",
+   "exit_list_counts": {
+    "bottom": 1,
+    "top": 1
+   },
+   "height_tiles": 24,
+   "item_use_rule_count": 0,
+   "load": {
+    "adjust_iterations": 32,
+    "column_fine_mask": 7,
+    "evidence": [
+     "phase7:room_descriptor_inventory.json#room_headers[room_id=13]",
+     "fixed:$C500-$C712",
+     "bank0:$83F2/$845E/$84EC-$852C",
+     "validation:natural capture frames 1979-1994 (Room 0x0E -> Room 0x0D)"
+    ],
+    "left_boundary_fine_mask": 31,
+    "left_limit_map_col": 8,
+    "loader": "ordinary_room_change",
+    "queue_reset_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "queue_reset_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ring_init": 32,
+    "script_table_end_index": 54,
+    "script_table_start_index": 44,
+    "start_coord": 33024,
+    "stream_columns": 32,
+    "ticks": 14,
+    "width_blocks": 69
+   },
+   "name": "Room 0x0D: forest, top exit from Room 0x0E (visual reconstruction)",
+   "out_of_scope": [
+    "T02 handler 6 platform drawing and Room 0x0D CHR-RAM/background/OAM are reconstructed in v0.12; any residual rendered-pixel differences are classified in verification.",
+    "A5E1 scripted transitions 6 (source room 13 -> room 2, trigger 1904,136, flag index 6) and 14 (source room 13 -> room 3, trigger 1136,152, flag $FF) and Room 0x0D top exit ($C75D -> room 12) remain statically defined and are investigated in Phase 12; target scenes are not reconstructed.",
+    "Room 0x0D T13 records 18 (x1610,y30) and 51 (x2380,y240) are represented generically; natural pickup not observed."
+   ],
+   "room_id": 13,
+   "room_script_entry_count": 8,
+   "room_script_kinds": [
+    "ambient_b8c5",
+    "ambient_overlap_cooldown",
+    "meter_bonus_object",
+    "oam_priority_pass",
+    "t13_slot_scan"
+   ],
+   "scene_id": "room_13",
+   "scene_transition_count": 0,
+   "script_handlers": [
+    {
+     "id": "room13.h0.p19",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room13.h0.p20",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room13.h0.p21",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room13.h0.p22",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room13.h0.p23",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room13.h2.p6",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room13.h3.p6",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room13.h2.p7",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room13.h3.p7",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room13.h6.p3",
+     "kind": "moving_meter_platform"
+    }
+   ],
+   "sprite_palette_ref": "palette.room13_sprites",
+   "t02_init_handler_count": 4,
+   "width_tiles": 276,
+   "world_object_count": 2
+  },
+  {
+   "background_tilemap_ref": "tilemap.room15",
+   "collision_map_ref": "tilemap.room15",
+   "exit_list_counts": {
+    "bottom": 2,
+    "top": 1
+   },
+   "height_tiles": 24,
+   "item_use_rule_count": 1,
+   "load": {
+    "adjust_iterations": 32,
+    "column_fine_mask": 7,
+    "evidence": [
+     "phase7:room_descriptor_inventory.json#room_headers[room_id=15]",
+     "fixed:$C500-$C712",
+     "bank0:$83F2/$845E/$84EC-$852C",
+     "bank12:$A821 room header",
+     "validation:natural Room 0x0E bottom exit frame 1843 (probe) and Room 0x0F scene capture"
+    ],
+    "left_boundary_fine_mask": 31,
+    "left_limit_map_col": 8,
+    "loader": "ordinary_room_change",
+    "queue_reset_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "queue_reset_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ring_init": 32,
+    "script_table_end_index": 71,
+    "script_table_start_index": 63,
+    "start_coord": 32768,
+    "stream_columns": 32,
+    "ticks": 14,
+    "width_blocks": 85
+   },
+   "name": "Room 0x0F: long hillside room reached from Room 0x0E bottom exit",
+   "out_of_scope": [
+    "Bottom exit records ($C76C threshold 500 -> Room 0x13; $C76F threshold 65535 -> Room 0x11) are declared as unmodeled exit records; target scenes are not reconstructed in Phase 12.",
+    "Room 0x0F bottom exits are not claimed reachable; investigation status is recorded in evidence/world_graph.json.",
+    "Room 0x0F special secret pickup state machine $910E (sets $0724, queues item, score) is only reachable through the $99FD trigger; not observed in natural gameplay in Phase 12 and remains partially modeled.",
+    "Ambient bank-14 OAM snow sprites are presentation-only; their RNG consumption and $B4/$B5 state effects are modeled, OAM records are not mapped semantically.",
+    "Room 0x0F T13 records 17/33/37/56/59 and T02 entries 63-70 are statically represented; natural reachability is recorded per object in evidence/world_graph.json."
+   ],
+   "room_id": 15,
+   "room_script_entry_count": 9,
+   "room_script_kinds": [
+    "ambient_bank14_effect",
+    "meter_bonus_object",
+    "oam_priority_pass",
+    "region_damage_effect",
+    "secret_trigger_99fd",
+    "t13_slot_scan",
+    "vertical_lift_object"
+   ],
+   "scene_id": "room_15",
+   "scene_transition_count": 0,
+   "script_handlers": [
+    {
+     "id": "room15.h0.p30",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room15.h0.p31",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room15.h0.p32",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room15.h0.p33",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room15.h0.p34",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room15.h2.p10",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room15.h3.p10",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room15.h8.p1",
+     "kind": "bouncing_meter_object"
+    }
+   ],
+   "sprite_palette_ref": "palette.room15_sprites",
+   "t02_init_handler_count": 4,
+   "width_tiles": 340,
+   "world_object_count": 5
+  },
+  {
+   "background_tilemap_ref": "tilemap.room11",
+   "collision_map_ref": "tilemap.room11",
+   "exit_list_counts": {
+    "bottom": 2,
+    "top": 1
+   },
+   "height_tiles": 24,
+   "item_use_rule_count": 1,
+   "load": {
+    "adjust_iterations": 32,
+    "column_fine_mask": 7,
+    "evidence": [
+     "phase7:room_descriptor_inventory.json#room_headers[room_id=17]",
+     "fixed:$C500-$C712",
+     "bank0:$83F2/$845E/$84EC-$852C",
+     "phase13:0x11 load metadata"
+    ],
+    "left_boundary_fine_mask": 31,
+    "left_limit_map_col": 8,
+    "loader": "ordinary_room_change",
+    "queue_reset_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "queue_reset_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ring_init": 32,
+    "room_entry_init": {
+     "decor_state_value": 250,
+     "decor_state_var": "script.decor_state_b1",
+     "popup_var": "secret.popup",
+     "scratch_vars": [
+      "scratch.0517",
+      "scratch.0518",
+      "scratch.0519",
+      "scratch.051A",
+      "scratch.051B",
+      "scratch.051C",
+      "scratch.051D",
+      "scratch.051E",
+      "scratch.051F",
+      "scratch.0520",
+      "scratch.0521",
+      "scratch.0522",
+      "scratch.0523",
+      "scratch.0524",
+      "scratch.0525",
+      "scratch.0526",
+      "scratch.0527",
+      "scratch.0528",
+      "scratch.0529",
+      "scratch.052A",
+      "scratch.052B",
+      "scratch.052C",
+      "scratch.052D",
+      "scratch.052E"
+     ],
+     "submode_var": "player.submode"
+    },
+    "script_table_end_index": 79,
+    "script_table_start_index": 71,
+    "skip_room_change_reset": false,
+    "start_coord": 35328,
+    "stream_columns": 32,
+    "ticks": 14,
+    "width_blocks": 56
+   },
+   "name": "Room 0x11: countryside near the old wooden bridge over Silver Stream (wrench pickup, axe bridge)",
+   "out_of_scope": [
+    "0x11 save/checkpoint state outside CPU RAM is not modeled (no battery RAM).",
+    "OAM sprite cursor accounting for the new mine drawings (T13 objects, T02 handlers 5/9/10/12, meter bonus groups, control machine, bridge, bonus entity groups, ambient fill) is not modeled; oam.cursor differs are classified PRESENTATION_DIFFERENCE in differential verification.",
+    "Bonus entity groups ($B252 room 0x11, $B129 room 0x2F) and the dragon egg lair effect ($B43F room 0x2E) are declared as unmodeled_script_handler entries with static semantics; their RAM state is not mapped or compared.",
+    "Tile updates queued by $9754 (axe bridge, dynamite blast) are presentation-only nametable writes in this model; dynamic background changes are not reflected in the static tilemap resources.",
+    "Special stub 0x7D (mine cart ride) target scene is not reconstructed; the 0x2E top exit record threshold 200 is declared unmodeled."
+   ],
+   "room_id": 17,
+   "room_script_entry_count": 7,
+   "room_script_kinds": [
+    "ambient_bank14_effect_befc",
+    "bank8_scratch_particles",
+    "bonus_entity_group_room11",
+    "bridge_animation",
+    "decor_animation",
+    "region_decor_b1",
+    "t13_slot_scan"
+   ],
+   "scene_id": "room_11",
+   "scene_transition_count": 0,
+   "script_handlers": [
+    {
+     "id": "room11.h0.p0",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room11.h0.p1",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room11.h2.p0",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room11.h3.p0",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room11.h2.p1",
+     "kind": "overlap_toggle_object"
+    },
+    {
+     "id": "room11.h6.p4",
+     "kind": "moving_meter_platform"
+    },
+    {
+     "id": "room11.h6.p5",
+     "kind": "moving_meter_platform"
+    },
+    {
+     "id": "room11.h9.p1",
+     "kind": "wandering_hazard_object"
+    }
+   ],
+   "sprite_palette_ref": "palette.room11_sprites",
+   "t02_init_handler_count": 8,
+   "width_tiles": 224,
+   "world_object_count": 2
+  },
+  {
+   "background_tilemap_ref": "tilemap.room2d",
+   "collision_map_ref": "tilemap.room2d",
+   "exit_list_counts": {
+    "bottom": 1,
+    "top": 1
+   },
+   "height_tiles": 24,
+   "item_use_rule_count": 1,
+   "load": {
+    "adjust_iterations": 32,
+    "column_fine_mask": 7,
+    "evidence": [
+     "phase7:room_descriptor_inventory.json#room_headers[room_id=45]",
+     "fixed:$C500-$C712",
+     "bank0:$83F2/$845E/$84EC-$852C",
+     "phase13:0x2D load metadata"
+    ],
+    "left_boundary_fine_mask": 31,
+    "left_limit_map_col": 8,
+    "loader": "ordinary_room_change",
+    "queue_reset_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "queue_reset_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ring_init": 32,
+    "room_entry_init": {
+     "decor_state_value": 250,
+     "decor_state_var": "script.decor_state_b1",
+     "popup_var": "secret.popup",
+     "scratch_vars": [
+      "scratch.0517",
+      "scratch.0518",
+      "scratch.0519",
+      "scratch.051A",
+      "scratch.051B",
+      "scratch.051C",
+      "scratch.051D",
+      "scratch.051E",
+      "scratch.051F",
+      "scratch.0520",
+      "scratch.0521",
+      "scratch.0522",
+      "scratch.0523",
+      "scratch.0524",
+      "scratch.0525",
+      "scratch.0526",
+      "scratch.0527",
+      "scratch.0528",
+      "scratch.0529",
+      "scratch.052A",
+      "scratch.052B",
+      "scratch.052C",
+      "scratch.052D",
+      "scratch.052E"
+     ],
+     "submode_var": "player.submode"
+    },
+    "script_table_end_index": 304,
+    "script_table_start_index": 296,
+    "skip_room_change_reset": false,
+    "start_coord": 34880,
+    "stream_columns": 32,
+    "ticks": 14,
+    "width_blocks": 60
+   },
+   "name": "Room 0x2D: diamond mines near the elevator control machines (wrench controller, lifts)",
+   "out_of_scope": [
+    "0x2D save/checkpoint state outside CPU RAM is not modeled (no battery RAM).",
+    "OAM sprite cursor accounting for the new mine drawings (T13 objects, T02 handlers 5/9/10/12, meter bonus groups, control machine, bridge, bonus entity groups, ambient fill) is not modeled; oam.cursor differs are classified PRESENTATION_DIFFERENCE in differential verification.",
+    "Bonus entity groups ($B252 room 0x11, $B129 room 0x2F) and the dragon egg lair effect ($B43F room 0x2E) are declared as unmodeled_script_handler entries with static semantics; their RAM state is not mapped or compared.",
+    "Tile updates queued by $9754 (axe bridge, dynamite blast) are presentation-only nametable writes in this model; dynamic background changes are not reflected in the static tilemap resources.",
+    "Special stub 0x7D (mine cart ride) target scene is not reconstructed; the 0x2E top exit record threshold 200 is declared unmodeled."
+   ],
+   "room_id": 45,
+   "room_script_entry_count": 14,
+   "room_script_kinds": [
+    "bank8_scratch_particles",
+    "control_machine_draw",
+    "meter_bonus_object",
+    "oam_priority_pass_alt",
+    "region_decor_b1",
+    "t13_slot_scan",
+    "vertical_lift_object"
+   ],
+   "scene_id": "room_2d",
+   "scene_transition_count": 0,
+   "script_handlers": [
+    {
+     "id": "room2d.h12.p0",
+     "kind": "visited_bonus_pickup"
+    },
+    {
+     "id": "room2d.h12.p1",
+     "kind": "visited_bonus_pickup"
+    },
+    {
+     "id": "room2d.h5.p21",
+     "kind": "oscillating_bonus_object"
+    },
+    {
+     "id": "room2d.h5.p22",
+     "kind": "oscillating_bonus_object"
+    },
+    {
+     "id": "room2d.h5.p23",
+     "kind": "oscillating_bonus_object"
+    },
+    {
+     "id": "room2d.h10.p23",
+     "kind": "horizontal_moving_platform"
+    },
+    {
+     "id": "room2d.h10.p24",
+     "kind": "horizontal_moving_platform"
+    },
+    {
+     "id": "room2d.h10.p25",
+     "kind": "horizontal_moving_platform"
+    }
+   ],
+   "sprite_palette_ref": "palette.room2d_sprites",
+   "t02_init_handler_count": 8,
+   "width_tiles": 240,
+   "world_object_count": 2
+  },
+  {
+   "background_tilemap_ref": "tilemap.room2e",
+   "collision_map_ref": "tilemap.room2e",
+   "exit_list_counts": {
+    "bottom": 1,
+    "top": 2
+   },
+   "height_tiles": 24,
+   "item_use_rule_count": 0,
+   "load": {
+    "adjust_iterations": 32,
+    "column_fine_mask": 7,
+    "evidence": [
+     "phase7:room_descriptor_inventory.json#room_headers[room_id=46]",
+     "fixed:$C500-$C712",
+     "bank0:$83F2/$845E/$84EC-$852C",
+     "phase13:0x2E load metadata"
+    ],
+    "left_boundary_fine_mask": 31,
+    "left_limit_map_col": 8,
+    "loader": "ordinary_room_change",
+    "queue_reset_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "queue_reset_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ring_init": 32,
+    "room_entry_init": {
+     "decor_state_value": 250,
+     "decor_state_var": "script.decor_state_b1",
+     "popup_var": "secret.popup",
+     "scratch_vars": [
+      "scratch.0517",
+      "scratch.0518",
+      "scratch.0519",
+      "scratch.051A",
+      "scratch.051B",
+      "scratch.051C",
+      "scratch.051D",
+      "scratch.051E",
+      "scratch.051F",
+      "scratch.0520",
+      "scratch.0521",
+      "scratch.0522",
+      "scratch.0523",
+      "scratch.0524",
+      "scratch.0525",
+      "scratch.0526",
+      "scratch.0527",
+      "scratch.0528",
+      "scratch.0529",
+      "scratch.052A",
+      "scratch.052B",
+      "scratch.052C",
+      "scratch.052D",
+      "scratch.052E"
+     ],
+     "submode_var": "player.submode"
+    },
+    "script_table_end_index": 315,
+    "script_table_start_index": 304,
+    "skip_room_change_reset": false,
+    "start_coord": 34880,
+    "stream_columns": 32,
+    "ticks": 14,
+    "width_blocks": 60
+   },
+   "name": "Room 0x2E: underground mines near the disused railway track (mine cart trigger, dragon egg)",
+   "out_of_scope": [
+    "0x2E save/checkpoint state outside CPU RAM is not modeled (no battery RAM).",
+    "OAM sprite cursor accounting for the new mine drawings (T13 objects, T02 handlers 5/9/10/12, meter bonus groups, control machine, bridge, bonus entity groups, ambient fill) is not modeled; oam.cursor differs are classified PRESENTATION_DIFFERENCE in differential verification.",
+    "Bonus entity groups ($B252 room 0x11, $B129 room 0x2F) and the dragon egg lair effect ($B43F room 0x2E) are declared as unmodeled_script_handler entries with static semantics; their RAM state is not mapped or compared.",
+    "Tile updates queued by $9754 (axe bridge, dynamite blast) are presentation-only nametable writes in this model; dynamic background changes are not reflected in the static tilemap resources.",
+    "Special stub 0x7D (mine cart ride) target scene is not reconstructed; the 0x2E top exit record threshold 200 is declared unmodeled."
+   ],
+   "room_id": 46,
+   "room_script_entry_count": 16,
+   "room_script_kinds": [
+    "dragon_egg_lair_effect",
+    "meter_bonus_object",
+    "mine_cart_trigger",
+    "oam_priority_pass_alt",
+    "t13_slot_scan",
+    "vertical_lift_object"
+   ],
+   "scene_id": "room_2e",
+   "scene_transition_count": 0,
+   "script_handlers": [
+    {
+     "id": "room2e.h5.p24",
+     "kind": "oscillating_bonus_object"
+    },
+    {
+     "id": "room2e.h5.p25",
+     "kind": "oscillating_bonus_object"
+    },
+    {
+     "id": "room2e.h5.p26",
+     "kind": "oscillating_bonus_object"
+    },
+    {
+     "id": "room2e.h5.p27",
+     "kind": "oscillating_bonus_object"
+    },
+    {
+     "id": "room2e.h5.p28",
+     "kind": "oscillating_bonus_object"
+    },
+    {
+     "id": "room2e.h5.p29",
+     "kind": "oscillating_bonus_object"
+    },
+    {
+     "id": "room2e.h12.p2",
+     "kind": "visited_bonus_pickup"
+    },
+    {
+     "id": "room2e.h12.p3",
+     "kind": "visited_bonus_pickup"
+    },
+    {
+     "id": "room2e.h12.p4",
+     "kind": "visited_bonus_pickup"
+    },
+    {
+     "id": "room2e.h12.p5",
+     "kind": "visited_bonus_pickup"
+    },
+    {
+     "id": "room2e.h8.p25",
+     "kind": "bouncing_meter_object"
+    }
+   ],
+   "sprite_palette_ref": "palette.room2e_sprites",
+   "t02_init_handler_count": 11,
+   "width_tiles": 240,
+   "world_object_count": 3
+  },
+  {
+   "background_tilemap_ref": "tilemap.room2f",
+   "collision_map_ref": "tilemap.room2f",
+   "exit_list_counts": {
+    "bottom": 1,
+    "top": 1
+   },
+   "height_tiles": 24,
+   "item_use_rule_count": 1,
+   "load": {
+    "adjust_iterations": 32,
+    "column_fine_mask": 7,
+    "evidence": [
+     "phase7:room_descriptor_inventory.json#room_headers[room_id=47]",
+     "fixed:$C500-$C712",
+     "bank0:$83F2/$845E/$84EC-$852C",
+     "phase13:0x2F load metadata"
+    ],
+    "left_boundary_fine_mask": 31,
+    "left_limit_map_col": 8,
+    "loader": "ordinary_room_change",
+    "queue_reset_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "queue_reset_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ring_init": 32,
+    "room_entry_init": {
+     "decor_state_value": 250,
+     "decor_state_var": "script.decor_state_b1",
+     "popup_var": "secret.popup",
+     "scratch_vars": [
+      "scratch.0517",
+      "scratch.0518",
+      "scratch.0519",
+      "scratch.051A",
+      "scratch.051B",
+      "scratch.051C",
+      "scratch.051D",
+      "scratch.051E",
+      "scratch.051F",
+      "scratch.0520",
+      "scratch.0521",
+      "scratch.0522",
+      "scratch.0523",
+      "scratch.0524",
+      "scratch.0525",
+      "scratch.0526",
+      "scratch.0527",
+      "scratch.0528",
+      "scratch.0529",
+      "scratch.052A",
+      "scratch.052B",
+      "scratch.052C",
+      "scratch.052D",
+      "scratch.052E"
+     ],
+     "submode_var": "player.submode"
+    },
+    "script_table_end_index": 320,
+    "script_table_start_index": 315,
+    "skip_room_change_reset": false,
+    "start_coord": 34880,
+    "stream_columns": 32,
+    "ticks": 14,
+    "width_blocks": 60
+   },
+   "name": "Room 0x2F: deepest and least charted tunnels of the diamond mines (dynamite blast, lifts)",
+   "out_of_scope": [
+    "0x2F save/checkpoint state outside CPU RAM is not modeled (no battery RAM).",
+    "OAM sprite cursor accounting for the new mine drawings (T13 objects, T02 handlers 5/9/10/12, meter bonus groups, control machine, bridge, bonus entity groups, ambient fill) is not modeled; oam.cursor differs are classified PRESENTATION_DIFFERENCE in differential verification.",
+    "Bonus entity groups ($B252 room 0x11, $B129 room 0x2F) and the dragon egg lair effect ($B43F room 0x2E) are declared as unmodeled_script_handler entries with static semantics; their RAM state is not mapped or compared.",
+    "Tile updates queued by $9754 (axe bridge, dynamite blast) are presentation-only nametable writes in this model; dynamic background changes are not reflected in the static tilemap resources.",
+    "Special stub 0x7D (mine cart ride) target scene is not reconstructed; the 0x2E top exit record threshold 200 is declared unmodeled."
+   ],
+   "room_id": 47,
+   "room_script_entry_count": 10,
+   "room_script_kinds": [
+    "bonus_entity_group_room2f",
+    "decor_animation",
+    "dynamite_blast_sequence",
+    "meter_bonus_object",
+    "oam_priority_pass_alt",
+    "t13_slot_scan",
+    "vertical_lift_object"
+   ],
+   "scene_id": "room_2f",
+   "scene_transition_count": 0,
+   "script_handlers": [
+    {
+     "id": "room2f.h12.p6",
+     "kind": "visited_bonus_pickup"
+    },
+    {
+     "id": "room2f.h12.p7",
+     "kind": "visited_bonus_pickup"
+    },
+    {
+     "id": "room2f.h12.p8",
+     "kind": "visited_bonus_pickup"
+    },
+    {
+     "id": "room2f.h0.p55",
+     "kind": "oscillating_meter_object"
+    },
+    {
+     "id": "room2f.h0.p56",
+     "kind": "oscillating_meter_object"
+    }
+   ],
+   "sprite_palette_ref": "palette.room2f_sprites",
+   "t02_init_handler_count": 5,
+   "width_tiles": 240,
+   "world_object_count": 0
+  }
+ ],
+ "schema": "phase14-package-rooms/1"
+}
