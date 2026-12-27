@@ -1,0 +1,231 @@
+"""Phase 15 presentation renderer for the Room 0 interactive prototype.
+
+This module reuses the existing Game IR presentation semantics
+(``game_ir.systems.render.Renderer``: scene/asset resolution, tilemaps,
+attributes, palettes, CHR decoding and the semantic OAM builder).  It does not
+simulate any game rule and reads runtime state read-only.
+
+Presentation corrections vs. the historical Phase 8 renderer
+-------------------------------------------------------------
+1. NES sprites use OAM Y as (screen_y - 1): the PPU displays an OAM entry at
+   ``Y + 1`` on the following scanline.  The historical renderer drew raw OAM
+   Y directly, shifting every sprite up by one pixel.  Phase 15 renders at
+   ``y + 1`` (without 8-bit wrap so Y=$FF/off-screen entries stay hidden).
+   Verified pixel-exact against the Phase 8 reference PPU dumps and reference
+   emulator screenshots.
+2. OAM priority: lower OAM byte index has higher priority.  Records are
+   composited in reverse order and sprite sources are ordered so the player
+   metasprite (OAM slots 18-27 at Room 0 frame 899) is on top, above hidden
+   secret star (slot 28), T02 script objects (29-32) and world objects/key
+   (33-36), matching the reference OAM order.
+3. Sprite attribute bit 5 (behind-background priority) is respected using a
+   background-opacity mask.  Room 0 playfield sprites do not use it; HUD OAM
+   sprites (which do) are not reconstructed in Game IR (U06).
+
+Known missing presentation data (documented, not worked around with
+placeholder graphics):
+* HUD mid-frame raster palette writes (U07): the static room palette is used.
+* HUD tile row 28 (PPU scanlines 224-231) is not present in the 32x4 IR HUD
+  tilemap.
+* IR display canvas is 256x224 (24 playfield rows + 4 HUD rows) whereas the
+  the reference emulator default 256x224 screenshot crops PPU scanlines 8-231 (23 playfield
+  rows + 5 HUD rows).
+"""
+from __future__ import annotations
+
+from typing import Any
+
+from ..errors import GameIrRuntimeError
+from ..systems.render import RenderedFrame, Renderer
+
+# Drawing rank: lower rank is drawn first (lowest OAM priority).  The order
+# reproduces the Room 0 reference OAM slot order (player highest priority,
+# key/world objects lowest among the sprites reconstructed in Game IR).
+_SPRITE_DRAW_RANK = {
+    "static_quad": 0,
+    "world_object_quad": 0,
+    "scripted_object_quad": 1,
+    "t02_object_quad": 1,
+    "t02_oscillating_group": 1,
+    "t02_moving_meter_platform_group": 1,
+    "t02_bouncing_group": 1,
+    "meter_bonus_group": 2,
+    "ambient_b8c5_group": 2,
+    "hidden_secret_sprite": 2,
+    "vertical_lift_group": 2,
+    "metasprite": 3,
+}
+
+
+def scale_rgb_nearest(rgb: bytes, width: int, height: int, scale: int) -> bytes:
+    """Return an integer nearest-neighbour upscale of a raw RGB byte buffer."""
+    if scale < 1:
+        raise ValueError("scale must be >= 1")
+    if len(rgb) != width * height * 3:
+        raise ValueError("rgb buffer size does not match width*height*3")
+    if scale == 1:
+        return bytes(rgb)
+    rows = []
+    for y in range(height):
+        row = rgb[y * width * 3 : (y + 1) * width * 3]
+        expanded = bytearray()
+        for x in range(width):
+            px = row[x * 3 : x * 3 + 3]
+            expanded.extend(px * scale)
+        row_bytes = bytes(expanded)
+        for _ in range(scale):
+            rows.append(row_bytes)
+    return b"".join(rows)
+
+
+class Room0Renderer(Renderer):
+    """Presentation renderer for the Room 0 vertical slice.
+
+    Inherits :class:`Renderer` for scene lookup, layer resolution, tilemap /
+    palette / CHR access and semantic OAM construction; overrides only the
+    pixel composition pass.
+    """
+
+    def sprite_draw_rank(self, source: dict[str, Any]) -> int:
+        return _SPRITE_DRAW_RANK.get(source["kind"], 2)
+
+    def sprite_draw_order(self, oam_sources: dict[str, list[list[int]]]) -> list[dict[str, Any]]:
+        indexed = [
+            (self.sprite_draw_rank(src), idx, src)
+            for idx, src in enumerate(self.sprite_sources)
+            if src["id"] in oam_sources
+        ]
+        indexed.sort(key=lambda item: (item[0], item[1]))
+        return [item[2] for item in indexed]
+
+    def render(
+        self,
+        vars: dict[str, int],
+        *,
+        events: list[dict[str, Any]] | None = None,
+        current_tick: int | None = None,
+    ) -> RenderedFrame:
+        scene = self.scene_for(vars)
+        bg_layer = self._layer_for(scene, "background")
+        hud_layer = self._layer_for(scene, "hud")
+        if bg_layer is None:
+            raise GameIrRuntimeError(f"no background layer for scene {scene['id']}")
+        w, h = self.width, self.height
+        idx_buf = bytearray(w * h)
+        opaque = bytearray(w * h)  # 1 where a BG/HUD pixel has pixel value != 0
+        bgpal = self.res.palette_colors(bg_layer["palette_ref"])
+        backdrop = bgpal[0] & 0x3F
+        for i in range(len(idx_buf)):
+            idx_buf[i] = backdrop
+
+        # -- background layer ------------------------------------------
+        bg_tm = self.res.tilemap(bg_layer["tilemap_ref"])
+        bg_chr = self._chr(bg_layer["tileset_ref"])
+        bg_pt = int(bg_layer["pattern_table"])
+        left = self._left_edge(vars)
+        col0 = left // 8
+        for ty in range(24):
+            for tx in range(col0, min(bg_tm.width, col0 + 33)):
+                screen_x = tx * 8 - left
+                if screen_x + 8 <= 0 or screen_x >= w:
+                    continue
+                tile = bg_tm.tiles[ty * bg_tm.width + tx]
+                attr = (
+                    bg_tm.attributes[(ty // 4) * (bg_tm.width // 4) + (tx // 4)]
+                    if bg_tm.attributes
+                    else 0
+                )
+                pal_idx = self._attr_palette(attr, tx, ty)
+                for py in range(8):
+                    sy = ty * 8 + py
+                    if sy >= self.playfield_height:
+                        continue
+                    for px in range(8):
+                        sx = screen_x + px
+                        if 0 <= sx < w:
+                            c = self._tile_pixel_color(bg_chr, bg_pt, tile, px, py)
+                            i = sy * w + sx
+                            idx_buf[i] = bgpal[pal_idx * 4 + c] & 0x3F
+                            if c:
+                                opaque[i] = 1
+
+        # -- HUD layer --------------------------------------------------
+        if hud_layer is not None:
+            hud_snap = self.visible_hud_tiles(vars, scene)
+            hud_chr = self._chr(hud_layer["tileset_ref"])
+            hud_pt = int(hud_layer["pattern_table"])
+            hud_pal = self.res.palette_colors(hud_layer["palette_ref"])
+            y0 = int(hud_layer.get("y", self.playfield_height))
+            for r in range(hud_snap["rows"]):
+                for c in range(hud_snap["cols"]):
+                    tile = hud_snap["tiles"][r][c]
+                    pal_idx = hud_snap["palette_indices"][r][c]
+                    x0 = c * 8
+                    yy = y0 + r * 8
+                    for py in range(8):
+                        sy = yy + py
+                        if sy >= h:
+                            continue
+                        for px in range(8):
+                            sx = x0 + px
+                            if sx >= w:
+                                continue
+                            col = self._tile_pixel_color(hud_chr, hud_pt, tile, px, py)
+                            i = sy * w + sx
+                            idx_buf[i] = hud_pal[pal_idx * 4 + col] & 0x3F
+                            if col:
+                                opaque[i] = 1
+
+        # -- sprites ----------------------------------------------------
+        oam = self.build_semantic_oam(vars, events=events, current_tick=current_tick)["sources"]
+        for src in self.sprite_draw_order(oam):
+            recs = oam[src["id"]]
+            if src["kind"] == "metasprite":
+                sppal = self.res.palette_colors(self._sprite_palette_ref(src, scene, bg_layer))
+                pt = int(src["pattern_table"])
+            elif src["kind"] == "world_object_quad":
+                obj = self._scene_object(scene, src["object_id"])
+                if obj is None:
+                    raise GameIrRuntimeError(
+                        f"sprite {src['id']}: object {src['object_id']} not in scene {scene['id']}"
+                    )
+                pt = int(obj["rendering"]["pattern_table"])
+                pal_ref = src.get("palette_ref") or obj["rendering"]["palette_ref"]
+                sppal = self.res.palette_colors(pal_ref)
+            else:
+                sppal = self.res.palette_colors(self._sprite_palette_ref(src, scene, bg_layer))
+                pt = int(src["pattern_table"])
+            chr_data = self._chr(bg_layer["tileset_ref"])
+            # Reverse record order: the first OAM record has the highest
+            # priority and must be composited last.
+            for y, tile, attr, x in reversed(recs):
+                pal_idx = attr & 3
+                hflip = bool(attr & 0x40)
+                vflip = bool(attr & 0x80)
+                behind_bg = bool(attr & 0x20)
+                # NES displays OAM Y at Y+1; do not wrap $FF onto scanline 0.
+                y_display = int(y) + 1
+                for py in range(8):
+                    sy = y_display + py
+                    if not (0 <= sy < h):
+                        continue
+                    for px in range(8):
+                        sx = int(x) + px
+                        if not (0 <= sx < w):
+                            continue
+                        i = sy * w + sx
+                        if behind_bg and opaque[i]:
+                            continue
+                        c = self._tile_pixel_color(chr_data, pt, tile, px, py, hflip, vflip)
+                        if c == 0:
+                            continue
+                        idx_buf[i] = sppal[pal_idx * 4 + c] & 0x3F
+
+        # -- NES colour index -> presentation RGB ------------------------
+        rgb = bytearray(w * h * 3)
+        for i, c in enumerate(idx_buf):
+            rc = self.rgb_table[c & 0x3F]
+            rgb[i * 3] = rc[0] & 0xFF
+            rgb[i * 3 + 1] = rc[1] & 0xFF
+            rgb[i * 3 + 2] = rc[2] & 0xFF
+        return RenderedFrame(w, h, bytes(rgb), bytes(idx_buf))

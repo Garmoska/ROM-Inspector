@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "tests/game_ir/test_phase15_runtime.py::test_session_loads_v013_room0_and_initial_state",
+    "evidence/comparison/s0_initial.json"
+  ],
+  "explanation": "Room 0 scene loads from existing Game IR v0.13.0 and assets via load_game_ir + ResourceManager; initial state matches reference tick 0.",
+  "gate": "QG-04",
+  "name": "Room 0 loading",
+  "status": "PASS"
+}

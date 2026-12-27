@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "evidence/comparison/s3_jump.json",
+    "tests/game_ir/test_phase15_runtime.py::test_jump_uses_runtime_logic_and_lands"
+  ],
+  "explanation": "Jump uses IR player_update; trajectory matches FCEUX: airborne tick 1, apex tick 15 screen_y=140, landing tick 36 (grounded returns 1 at 36).",
+  "gate": "QG-10",
+  "name": "Jump",
+  "status": "PASS"
+}

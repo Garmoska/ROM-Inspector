@@ -1,0 +1,13 @@
+{
+  "evidence": [
+    "runtime/run_room0_prototype.py",
+    "docs/CONTROLS_AND_LAUNCH.md",
+    "evidence/launch_smoke_stdout.txt",
+    "evidence/launch_smoke_window.png",
+    "tests/game_ir/test_phase15_app_launch.py"
+  ],
+  "explanation": "Launcher tested in the target environment: real pygame window smoke run 10 frames exit 0 with screenshot; SDL-dummy CLI test passes; documented commands work; missing IR returns exit 2 with clear message.",
+  "gate": "QG-20",
+  "name": "Runnable application",
+  "status": "PASS"
+}

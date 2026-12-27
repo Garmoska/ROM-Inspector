@@ -1,0 +1,98 @@
+{
+  "artifacts": {
+    "capture.lua": {
+      "sha256": "7c12ec5f2330b56712f23f739622805c1d5acdedcb2c36bde1c6115767003e8b",
+      "size_bytes": 4477
+    },
+    "capture_log.txt": {
+      "sha256": "7048cc6e2e66aa069bacf000b9bc94aa17a9f8540eecaf89367422ab6cae60f0",
+      "size_bytes": 123
+    },
+    "capture_stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "capture_stdout.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "ram_frames.bin": {
+      "sha256": "026d188efa4bf11a2d9d2894f215f301a99b2cec1fb14242953569737321e542",
+      "size_bytes": 2048
+    },
+    "shot_0899.png": {
+      "sha256": "9f0e85842abbbdebba6f94bf4ec74370cd06851af6d102278168b0ada7003757",
+      "size_bytes": 5397
+    },
+    "snap_0899_chr.bin": {
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192
+    },
+    "snap_0899_nt.bin": {
+      "sha256": "cd0d135d1d83dc699cc1c3ea95ca449e0d62444e6e8d1fbd366ab133bc8a6156",
+      "size_bytes": 4096
+    },
+    "snap_0899_oam.bin": {
+      "sha256": "4ceb075cc4b3507fed337aa3283f92ea6ed4ae226554e18fcb675f66fd848586",
+      "size_bytes": 256
+    },
+    "snap_0899_pal.bin": {
+      "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73",
+      "size_bytes": 32
+    },
+    "states.ndjson": {
+      "sha256": "b3992fa64c949b9c0e71067e9fa93eaf59981a650ac2907fa7582390c1538f61",
+      "size_bytes": 342
+    }
+  },
+  "classification": "natural_input_no_state_injection",
+  "emulator": {
+    "command": "fceux64.exe -lua capture.lua <rom>",
+    "exe": "fceux64.exe",
+    "exe_sha256": "cda1246b736d24b4050606ab866ca70eaafabeaa4750fa67e447c41b4c90aa04",
+    "name": "FCEUX",
+    "version": "2.8.1"
+  },
+  "frame_mapping": {
+    "boot_windows": [
+      {
+        "buttons": [
+          "start"
+        ],
+        "end": 623,
+        "start": 620
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "end": 823,
+        "start": 820
+      }
+    ],
+    "note": "FCEUX joypad.set uses uppercase A/B; lowercase start/left/right/up/down/select.",
+    "tick0_frame": 899,
+    "tick_to_frame": "frame = 899 + tick"
+  },
+  "max_frame": 899,
+  "ram_frames_bytes": 2048,
+  "rom": {
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "scenario_id": "s0_initial",
+  "scenario_path": "s0_initial.json",
+  "scenario_sha256": "b8272a525d258cf31b5e9f81671d79601fb37306128d843a9efd5e67cc5d1d1e",
+  "schema": "rom-inspector-phase15-fceux-capture-manifest/1",
+  "screenshot_frames": [
+    899
+  ],
+  "snapshot_frames": [
+    899
+  ],
+  "template": {
+    "path": "capture_phase15.lua.tmpl",
+    "sha256": "c51affcd44ceb137dfe4c7ae17f8342bf369579cd1e497daf7e363514993ee4f"
+  },
+  "ticks": 0
+}

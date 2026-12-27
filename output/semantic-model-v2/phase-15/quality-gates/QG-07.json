@@ -1,0 +1,11 @@
+{
+  "evidence": [
+    "docs/RUNTIME_INTEGRATION.md",
+    "tests/game_ir/test_phase15_runtime.py::test_rendering_does_not_mutate_runtime_state",
+    "tests/game_ir/test_phase15_runtime.py::test_runtime_stepping_and_input_forwarding"
+  ],
+  "explanation": "Renderer and overlay consume engine.vars/engine.events/engine.tick read-only; no game logic duplicated in presentation layer.",
+  "gate": "QG-07",
+  "name": "Runtime integration",
+  "status": "PASS"
+}

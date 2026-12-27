@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "tests/game_ir/test_phase15_scheduler.py::test_render_frequency_does_not_alter_simulation_results",
+    "tests/game_ir/test_phase15_scheduler.py::test_identical_input_sequences_are_deterministic"
+  ],
+  "explanation": "Identical input sequences produce identical state hashes across repeated runs and across 60/120/240/600 Hz update chunking.",
+  "gate": "QG-13",
+  "name": "Determinism",
+  "status": "PASS"
+}

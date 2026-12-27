@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "tests/game_ir/test_phase15_renderer.py::test_rendering_does_not_mutate_runtime_state",
+    "tests/game_ir/test_phase15_runtime.py::test_app_render_viewport_nearest_scaling_and_no_mutation"
+  ],
+  "explanation": "Rendering leaves runtime vars/events/tick/state hash unchanged; repeated renders are byte-identical.",
+  "gate": "QG-14",
+  "name": "Rendering isolation",
+  "status": "PASS"
+}

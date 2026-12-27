@@ -1,0 +1,186 @@
+{
+  "all_pass": true,
+  "ir_path": "output/semantic-model-v2/phase-14/vertical_slice/game_ir.json",
+  "ir_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+  "scenarios": {
+    "s0_initial": {
+      "classified_fields": [
+        "audio.ch0.last_note",
+        "audio.ch0.note",
+        "audio.ch0.note_low_base",
+        "audio.ch0.note_low_cur",
+        "audio.ch0.slide_delay_counter",
+        "audio.ch0.vib_phase_counter",
+        "frame"
+      ],
+      "classified_mismatch_cells_total": 7,
+      "hud_pixel_mismatch_pixels": [
+        6003
+      ],
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "playfield_classified_difference_checkpoints": [],
+      "playfield_exact_checkpoints": [
+        0
+      ],
+      "ticks": 0,
+      "tilemap_snapshots_match": true,
+      "trajectory_match": true,
+      "unclassified_playfield_mismatch_pixels": 0,
+      "verdict": "PASS"
+    },
+    "s1_move_right": {
+      "classified_fields": [
+        "audio.ch0.last_note",
+        "audio.ch0.note",
+        "audio.ch0.note_low_base",
+        "audio.ch0.note_low_cur",
+        "audio.ch0.slide_delay_counter",
+        "audio.ch0.vib_phase_counter",
+        "frame",
+        "rng.a",
+        "rng.b",
+        "rng.c"
+      ],
+      "classified_mismatch_cells_total": 469,
+      "hud_pixel_mismatch_pixels": [
+        6003,
+        6005,
+        6004
+      ],
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "playfield_classified_difference_checkpoints": [],
+      "playfield_exact_checkpoints": [
+        0,
+        30,
+        60
+      ],
+      "ticks": 60,
+      "tilemap_snapshots_match": true,
+      "trajectory_match": true,
+      "unclassified_playfield_mismatch_pixels": 0,
+      "verdict": "PASS"
+    },
+    "s2_move_left": {
+      "classified_fields": [
+        "audio.ch0.last_note",
+        "audio.ch0.note",
+        "audio.ch0.note_low_base",
+        "audio.ch0.note_low_cur",
+        "audio.ch0.slide_delay_counter",
+        "audio.ch0.vib_phase_counter",
+        "frame",
+        "rng.a",
+        "rng.b",
+        "rng.c"
+      ],
+      "classified_mismatch_cells_total": 469,
+      "hud_pixel_mismatch_pixels": [
+        6003,
+        6003,
+        6003
+      ],
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "playfield_classified_difference_checkpoints": [],
+      "playfield_exact_checkpoints": [
+        0,
+        30,
+        60
+      ],
+      "ticks": 60,
+      "tilemap_snapshots_match": true,
+      "trajectory_match": true,
+      "unclassified_playfield_mismatch_pixels": 0,
+      "verdict": "PASS"
+    },
+    "s3_jump": {
+      "classified_fields": [
+        "audio.ch0.last_note",
+        "audio.ch0.note",
+        "audio.ch0.note_low_base",
+        "audio.ch0.note_low_cur",
+        "audio.ch0.slide_delay_counter",
+        "audio.ch0.vib_phase_counter",
+        "frame",
+        "rng.a",
+        "rng.b",
+        "rng.c"
+      ],
+      "classified_mismatch_cells_total": 355,
+      "hud_pixel_mismatch_pixels": [
+        6003,
+        6003,
+        6003,
+        6003,
+        6003,
+        6003,
+        6003
+      ],
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "playfield_classified_difference_checkpoints": [
+        35
+      ],
+      "playfield_exact_checkpoints": [
+        0,
+        1,
+        8,
+        15,
+        25,
+        40
+      ],
+      "ticks": 45,
+      "tilemap_snapshots_match": true,
+      "trajectory_match": true,
+      "unclassified_playfield_mismatch_pixels": 0,
+      "verdict": "PASS"
+    },
+    "s4_key_interaction": {
+      "classified_fields": [
+        "ambient.star_timer",
+        "ambient.timer",
+        "ambient.x_lo",
+        "ambient.y",
+        "audio.ch0.last_note",
+        "audio.ch0.note",
+        "audio.ch0.note_low_base",
+        "audio.ch0.note_low_cur",
+        "audio.ch0.slide_delay_counter",
+        "audio.ch0.vib_phase_counter",
+        "frame",
+        "rng.a",
+        "rng.b",
+        "rng.c"
+      ],
+      "classified_mismatch_cells_total": 4361,
+      "hud_pixel_mismatch_pixels": [
+        6003,
+        6003,
+        6003,
+        6069,
+        6066,
+        5998
+      ],
+      "mandatory_mismatch_count": 0,
+      "mapped_variables_compared": 757,
+      "playfield_classified_difference_checkpoints": [
+        576,
+        600
+      ],
+      "playfield_exact_checkpoints": [
+        0,
+        331,
+        332,
+        400
+      ],
+      "ticks": 600,
+      "tilemap_snapshots_match": true,
+      "trajectory_match": true,
+      "unclassified_playfield_mismatch_pixels": 0,
+      "verdict": "PASS"
+    }
+  },
+  "schema": "rom-inspector-phase15-differential-summary/1"
+}

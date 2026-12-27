@@ -1,0 +1,11 @@
+{
+  "evidence": [
+    "tests/game_ir/test_phase15_runtime.py::test_debug_overlay_reads_runtime_state_and_is_toggleable",
+    "screenshots/02_initial_debug_overlay.png",
+    "screenshots/06_key_inventory_tick0400.png"
+  ],
+  "explanation": "Toggleable overlay (F3/backquote) reads runtime state each render and shows room/tick/player/velocity/grounded/animation/scroll/inventory/score/flags/recent events; tested and screenshotted.",
+  "gate": "QG-15",
+  "name": "Debug overlay",
+  "status": "PASS"
+}

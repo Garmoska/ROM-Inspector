@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "evidence/test_results.json",
+    "evidence/pytest_full_safe.log"
+  ],
+  "explanation": "Safe regression run: 490 passed, 20 pre-existing historical failures out of 510 (missing local-only Ghidra cache files, schema 0.12 hardcodes, obsolete Phase 13A/14 baselines/whitelists/.git presence, local-cache Phase 7/CHR pipelines); 0 new failures attributable to Phase 15. Two historical file-rewriting tests deselected per safety rules; historical tests/baselines unmodified.",
+  "gate": "QG-19",
+  "name": "Regression",
+  "status": "PARTIAL"
+}

@@ -1,0 +1,1224 @@
+{
+  "fceux_capture_manifest": "manifest.json",
+  "input_windows": [
+    {
+      "actions": [
+        "a"
+      ],
+      "end_tick": 3,
+      "start_tick": 1
+    }
+  ],
+  "scenario_id": "s3_jump",
+  "scenario_path": "s3_jump.json",
+  "scenario_sha256": "123b2b49acf8a65060870c6b96cba7001957a55c6550fd78ab1e625d2f83f9da",
+  "schema": "rom-inspector-phase15-differential-scenario/1",
+  "state_comparison": {
+    "classified_events": [
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 46,
+        "explanation": "APU music channel 0 last-note state differs from FCEUX at boot; audio timing only (U05).",
+        "fceux_first": 52,
+        "field": "audio.ch0.last_note",
+        "first_tick": 0,
+        "ir_first": 53
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 46,
+        "explanation": "APU music channel 0 state differs from FCEUX at boot (music phase/note bytes); Phase 15 does not reconstruct APU waveforms and audio is out of scope (U05).",
+        "fceux_first": 52,
+        "field": "audio.ch0.note",
+        "first_tick": 0,
+        "ir_first": 53
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 46,
+        "explanation": "APU music channel 0 state differs from FCEUX at boot (music phase/note low bytes); Phase 15 does not reconstruct APU waveforms and audio is out of scope (U05).",
+        "fceux_first": 169,
+        "field": "audio.ch0.note_low_base",
+        "first_tick": 0,
+        "ir_first": 160
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 46,
+        "explanation": "APU music channel 0 state differs from FCEUX at boot (music phase/note low bytes); Phase 15 does not reconstruct APU waveforms and audio is out of scope (U05).",
+        "fceux_first": 169,
+        "field": "audio.ch0.note_low_cur",
+        "first_tick": 0,
+        "ir_first": 161
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 46,
+        "explanation": "APU music channel 0 slide-delay state differs from FCEUX at boot; audio timing only (U05).",
+        "fceux_first": 7,
+        "field": "audio.ch0.slide_delay_counter",
+        "first_tick": 0,
+        "ir_first": 0
+      },
+      {
+        "classification": "AUDIO_PHASE_DIFFERENCE",
+        "count": 46,
+        "explanation": "APU music channel 0 vibrato phase differs from FCEUX at boot; audio timing only (U05).",
+        "fceux_first": 2,
+        "field": "audio.ch0.vib_phase_counter",
+        "first_tick": 0,
+        "ir_first": 1
+      },
+      {
+        "classification": "TIMING_DIFFERENCE/EMULATOR_BOOT_FRAME_PHASE",
+        "count": 46,
+        "explanation": "FCEUX $48 frame counter is consistently IR frame + 4 (FCEUX frame 899 = 5 vs MesenCE/IR reference tick 0 = 1). All gameplay/mapped state matches; the +4 phase only affects frame-driven presentation (idle-composite sprite frame at jump tick 35) and frame-gated ambient RNG.",
+        "fceux_first": 5,
+        "field": "frame",
+        "first_tick": 0,
+        "ir_first": 1
+      },
+      {
+        "classification": "TIMING_DIFFERENCE/RNG_AMBIENT_PHASE",
+        "count": 11,
+        "explanation": "Room decorative-state RNG values differ on periodic ticks because the ambient/decor step is frame-phase gated and FCEUX $48 is IR frame + 4; gameplay state, inventory and interactions are unaffected (Phase 14 PRESENTATION_DERIVED state class).",
+        "fceux_first": 77,
+        "field": "rng.a",
+        "first_tick": 11,
+        "ir_first": 141
+      },
+      {
+        "classification": "TIMING_DIFFERENCE/RNG_AMBIENT_PHASE",
+        "count": 11,
+        "explanation": "Room decorative-state RNG values differ on periodic ticks because the ambient/decor step is frame-phase gated and FCEUX $48 is IR frame + 4; gameplay state, inventory and interactions are unaffected (Phase 14 PRESENTATION_DERIVED state class).",
+        "fceux_first": 254,
+        "field": "rng.b",
+        "first_tick": 11,
+        "ir_first": 170
+      },
+      {
+        "classification": "TIMING_DIFFERENCE/RNG_AMBIENT_PHASE",
+        "count": 11,
+        "explanation": "Room decorative-state RNG values differ on periodic ticks because the ambient/decor step is frame-phase gated and FCEUX $48 is IR frame + 4; gameplay state, inventory and interactions are unaffected (Phase 14 PRESENTATION_DERIVED state class).",
+        "fceux_first": 88,
+        "field": "rng.c",
+        "first_tick": 11,
+        "ir_first": 176
+      }
+    ],
+    "classified_mismatch_cells_total": 355,
+    "first_mismatch_ticks_by_field": {
+      "audio.ch0.last_note": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.note": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.note_low_base": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.note_low_cur": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.slide_delay_counter": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "audio.ch0.vib_phase_counter": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frame": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rng.a": [
+        11,
+        12,
+        13,
+        14,
+        27,
+        28,
+        29,
+        30
+      ],
+      "rng.b": [
+        11,
+        12,
+        13,
+        14,
+        27,
+        28,
+        29,
+        30
+      ],
+      "rng.c": [
+        11,
+        12,
+        13,
+        14,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    "frame_offset_plus4_holds_every_tick": true,
+    "gameplay_mismatch_fields": [],
+    "gameplay_state_match": true,
+    "mandatory_mismatch_count": 0,
+    "mandatory_mismatches": [],
+    "mapped_cells_compared": 34822,
+    "mapped_variables_compared": 757,
+    "mismatch_frames_by_field": {
+      "audio.ch0.last_note": 46,
+      "audio.ch0.note": 46,
+      "audio.ch0.note_low_base": 46,
+      "audio.ch0.note_low_cur": 46,
+      "audio.ch0.slide_delay_counter": 46,
+      "audio.ch0.vib_phase_counter": 46,
+      "frame": 46,
+      "rng.a": 11,
+      "rng.b": 11,
+      "rng.c": 11
+    },
+    "mismatched_field_count": 10,
+    "score_digit_comparisons": 46,
+    "score_mismatches": []
+  },
+  "ticks": 45,
+  "tilemap_snapshots": [
+    {
+      "background": {
+        "match": true,
+        "palette_entries_compared": 768,
+        "palette_mismatches": 0,
+        "ring_offset": 0,
+        "tile_mismatches": 0,
+        "tiles_compared": 768
+      },
+      "frame": 899,
+      "hud": {
+        "attributes_match": true,
+        "dynamic_cell_mismatch_classification": null,
+        "dynamic_cell_mismatches": [],
+        "dynamic_cell_note": "Score/life nametable cells are updated in VRAM a frame later than the displayed frame in FCEUX PPU reads; RAM score digits and displayed HUD text match every tick.",
+        "dynamic_score_life_cells": [
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            24
+          ]
+        ],
+        "match_rows_25_27_static": true,
+        "row24_note": "FCEUX physical nametable row 24 contains transient d2/df ring markers that move between nametables with the scroll streamer; the visible HUD row is unchanged and the IR static 0xD2 top-border row matches tick 0.",
+        "row28_present_in_fceux_nametable": true,
+        "row28_present_in_ir_tilemap": false,
+        "rows_25_27_static_tiles_compared": 90,
+        "static_palette_entries_compared": 90,
+        "static_palette_mismatches": 0,
+        "static_tile_mismatches": 0
+      },
+      "oam": {
+        "classification": "MISSING_RECONSTRUCTION_DATA/PRESENTATION",
+        "fceux_active_records": 36,
+        "fceux_extra_count": 17,
+        "fceux_extra_records": [
+          [
+            191,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            204,
+            215,
+            32,
+            20,
+            1
+          ],
+          [
+            204,
+            216,
+            32,
+            20,
+            1
+          ],
+          [
+            212,
+            217,
+            32,
+            20,
+            1
+          ],
+          [
+            212,
+            218,
+            32,
+            20,
+            1
+          ],
+          [
+            204,
+            219,
+            32,
+            96,
+            1
+          ],
+          [
+            204,
+            220,
+            32,
+            104,
+            1
+          ],
+          [
+            212,
+            221,
+            32,
+            96,
+            1
+          ],
+          [
+            212,
+            222,
+            32,
+            104,
+            1
+          ],
+          [
+            204,
+            223,
+            32,
+            120,
+            1
+          ],
+          [
+            204,
+            224,
+            32,
+            128,
+            1
+          ],
+          [
+            212,
+            225,
+            32,
+            120,
+            1
+          ],
+          [
+            212,
+            226,
+            32,
+            128,
+            1
+          ],
+          [
+            204,
+            227,
+            32,
+            144,
+            1
+          ],
+          [
+            204,
+            228,
+            32,
+            152,
+            1
+          ],
+          [
+            212,
+            229,
+            32,
+            144,
+            1
+          ],
+          [
+            212,
+            230,
+            32,
+            152,
+            1
+          ]
+        ],
+        "ir_active_records": 19,
+        "ir_records_not_in_fceux": [],
+        "ir_records_not_in_fceux_count": 0,
+        "note": "IR-reconstructed OAM source records all appear in FCEUX OAM. FCEUX-extra records are the HUD OAM sprites (indices 2-17, tiles 0xD7-0xE6, attr 0x20, U06), the OAM slot-0 split marker, and (after key use) the out-of-scope $F4E1 auxiliary objects (tiles 132/133, x=184/216)."
+      },
+      "snapshot": "snap_0899",
+      "tick": 0
+    },
+    {
+      "background": {
+        "match": true,
+        "palette_entries_compared": 768,
+        "palette_mismatches": 0,
+        "ring_offset": 0,
+        "tile_mismatches": 0,
+        "tiles_compared": 768
+      },
+      "frame": 914,
+      "hud": {
+        "attributes_match": true,
+        "dynamic_cell_mismatch_classification": null,
+        "dynamic_cell_mismatches": [],
+        "dynamic_cell_note": "Score/life nametable cells are updated in VRAM a frame later than the displayed frame in FCEUX PPU reads; RAM score digits and displayed HUD text match every tick.",
+        "dynamic_score_life_cells": [
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            24
+          ]
+        ],
+        "match_rows_25_27_static": true,
+        "row24_note": "FCEUX physical nametable row 24 contains transient d2/df ring markers that move between nametables with the scroll streamer; the visible HUD row is unchanged and the IR static 0xD2 top-border row matches tick 0.",
+        "row28_present_in_fceux_nametable": true,
+        "row28_present_in_ir_tilemap": false,
+        "rows_25_27_static_tiles_compared": 90,
+        "static_palette_entries_compared": 90,
+        "static_palette_mismatches": 0,
+        "static_tile_mismatches": 0
+      },
+      "oam": {
+        "classification": "MISSING_RECONSTRUCTION_DATA/PRESENTATION",
+        "fceux_active_records": 36,
+        "fceux_extra_count": 17,
+        "fceux_extra_records": [
+          [
+            191,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            204,
+            215,
+            32,
+            20,
+            1
+          ],
+          [
+            204,
+            216,
+            32,
+            20,
+            1
+          ],
+          [
+            212,
+            217,
+            32,
+            20,
+            1
+          ],
+          [
+            212,
+            218,
+            32,
+            20,
+            1
+          ],
+          [
+            204,
+            219,
+            32,
+            96,
+            1
+          ],
+          [
+            204,
+            220,
+            32,
+            104,
+            1
+          ],
+          [
+            212,
+            221,
+            32,
+            96,
+            1
+          ],
+          [
+            212,
+            222,
+            32,
+            104,
+            1
+          ],
+          [
+            204,
+            223,
+            32,
+            120,
+            1
+          ],
+          [
+            204,
+            224,
+            32,
+            128,
+            1
+          ],
+          [
+            212,
+            225,
+            32,
+            120,
+            1
+          ],
+          [
+            212,
+            226,
+            32,
+            128,
+            1
+          ],
+          [
+            204,
+            227,
+            32,
+            144,
+            1
+          ],
+          [
+            204,
+            228,
+            32,
+            152,
+            1
+          ],
+          [
+            212,
+            229,
+            32,
+            144,
+            1
+          ],
+          [
+            212,
+            230,
+            32,
+            152,
+            1
+          ]
+        ],
+        "ir_active_records": 19,
+        "ir_records_not_in_fceux": [],
+        "ir_records_not_in_fceux_count": 0,
+        "note": "IR-reconstructed OAM source records all appear in FCEUX OAM. FCEUX-extra records are the HUD OAM sprites (indices 2-17, tiles 0xD7-0xE6, attr 0x20, U06), the OAM slot-0 split marker, and (after key use) the out-of-scope $F4E1 auxiliary objects (tiles 132/133, x=184/216)."
+      },
+      "snapshot": "snap_0914",
+      "tick": 15
+    },
+    {
+      "background": {
+        "match": true,
+        "palette_entries_compared": 768,
+        "palette_mismatches": 0,
+        "ring_offset": 0,
+        "tile_mismatches": 0,
+        "tiles_compared": 768
+      },
+      "frame": 939,
+      "hud": {
+        "attributes_match": true,
+        "dynamic_cell_mismatch_classification": null,
+        "dynamic_cell_mismatches": [],
+        "dynamic_cell_note": "Score/life nametable cells are updated in VRAM a frame later than the displayed frame in FCEUX PPU reads; RAM score digits and displayed HUD text match every tick.",
+        "dynamic_score_life_cells": [
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            3,
+            24
+          ]
+        ],
+        "match_rows_25_27_static": true,
+        "row24_note": "FCEUX physical nametable row 24 contains transient d2/df ring markers that move between nametables with the scroll streamer; the visible HUD row is unchanged and the IR static 0xD2 top-border row matches tick 0.",
+        "row28_present_in_fceux_nametable": true,
+        "row28_present_in_ir_tilemap": false,
+        "rows_25_27_static_tiles_compared": 90,
+        "static_palette_entries_compared": 90,
+        "static_palette_mismatches": 0,
+        "static_tile_mismatches": 0
+      },
+      "oam": {
+        "classification": "MISSING_RECONSTRUCTION_DATA/PRESENTATION",
+        "fceux_active_records": 36,
+        "fceux_extra_count": 17,
+        "fceux_extra_records": [
+          [
+            191,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            204,
+            215,
+            32,
+            20,
+            1
+          ],
+          [
+            204,
+            216,
+            32,
+            20,
+            1
+          ],
+          [
+            212,
+            217,
+            32,
+            20,
+            1
+          ],
+          [
+            212,
+            218,
+            32,
+            20,
+            1
+          ],
+          [
+            204,
+            219,
+            32,
+            96,
+            1
+          ],
+          [
+            204,
+            220,
+            32,
+            104,
+            1
+          ],
+          [
+            212,
+            221,
+            32,
+            96,
+            1
+          ],
+          [
+            212,
+            222,
+            32,
+            104,
+            1
+          ],
+          [
+            204,
+            223,
+            32,
+            120,
+            1
+          ],
+          [
+            204,
+            224,
+            32,
+            128,
+            1
+          ],
+          [
+            212,
+            225,
+            32,
+            120,
+            1
+          ],
+          [
+            212,
+            226,
+            32,
+            128,
+            1
+          ],
+          [
+            204,
+            227,
+            32,
+            144,
+            1
+          ],
+          [
+            204,
+            228,
+            32,
+            152,
+            1
+          ],
+          [
+            212,
+            229,
+            32,
+            144,
+            1
+          ],
+          [
+            212,
+            230,
+            32,
+            152,
+            1
+          ]
+        ],
+        "ir_active_records": 19,
+        "ir_records_not_in_fceux": [],
+        "ir_records_not_in_fceux_count": 0,
+        "note": "IR-reconstructed OAM source records all appear in FCEUX OAM. FCEUX-extra records are the HUD OAM sprites (indices 2-17, tiles 0xD7-0xE6, attr 0x20, U06), the OAM slot-0 split marker, and (after key use) the out-of-scope $F4E1 auxiliary objects (tiles 132/133, x=184/216)."
+      },
+      "snapshot": "snap_0939",
+      "tick": 40
+    }
+  ],
+  "trajectory_and_interaction": {
+    "fceux": {
+      "final": {
+        "player.anim_index": 1,
+        "player.anim_state": 0,
+        "player.grounded": 1,
+        "player.screen_x": 128,
+        "player.screen_y": 176,
+        "player.vel_y": 15,
+        "player.world_x": 160,
+        "progress.visited_flag0": 0,
+        "queue.a0": 0,
+        "queue.b0": 0,
+        "queue.b3": 0,
+        "queue.timer0": 0,
+        "scene.room_id": 0,
+        "score": 0,
+        "scroll.left_x": 32,
+        "t13.record_09_active": 40
+      },
+      "jump": {
+        "airborne_tick": 1,
+        "apex_screen_y": 140,
+        "apex_tick": 15,
+        "landing_tick": 36
+      }
+    },
+    "ir": {
+      "final": {
+        "player.anim_index": 1,
+        "player.anim_state": 0,
+        "player.grounded": 1,
+        "player.screen_x": 128,
+        "player.screen_y": 176,
+        "player.vel_y": 15,
+        "player.world_x": 160,
+        "progress.visited_flag0": 0,
+        "queue.a0": 0,
+        "queue.b0": 0,
+        "queue.b3": 0,
+        "queue.timer0": 0,
+        "scene.room_id": 0,
+        "score": 0,
+        "scroll.left_x": 32,
+        "t13.record_09_active": 40
+      },
+      "jump": {
+        "airborne_tick": 1,
+        "apex_screen_y": 140,
+        "apex_tick": 15,
+        "landing_tick": 36
+      }
+    },
+    "match": true
+  },
+  "unclassified_playfield_mismatch_pixels": 0,
+  "verdict": "PASS",
+  "visual_comparison": [
+    {
+      "alignment": "prototype canvas row y equals PPU scanline y; FCEUX 256x224 screenshot starts at PPU scanline 8, so prototype row y+8 compares to FCEUX row y.",
+      "fceux_frame": 899,
+      "fceux_screenshot": "shot_0899.png",
+      "hud": {
+        "classification": {
+          "classification": "MISSING_RECONSTRUCTION_DATA",
+          "explanation": "HUD pixels differ from FCEUX because the original performs mid-frame raster palette writes ($811D-$8171) that are not reconstructed in Game IR (U07), and draws HUD sprite/nametable overlays ($F2CD/$F328) not reconstructed (U06). In addition the IR HUD tilemap is 32x4 rows whereas FCEUX's default 256x224 visible area contains five HUD rows (PPU rows 24-28): FCEUX screenshot rows 216-223 (HUD row 28) have no IR counterpart. HUD tile IDs/attributes for rows 24-27 are validated separately against captured FCEUX nametable snapshots.",
+          "known_limitations": [
+            "U07",
+            "U06"
+          ]
+        },
+        "compared_pixels": 8192,
+        "fceux_hud_row28_pixels_not_in_ir": 2048,
+        "mismatch_pixels": 6003
+      },
+      "playfield": {
+        "classifications": [],
+        "compared_pixels": 47104,
+        "match_ratio": 1.0,
+        "mismatch_bbox_fceux_coords": null,
+        "mismatch_blocks": {},
+        "mismatch_pixels": 0
+      },
+      "screenshot_color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27,
+        "note": "FCEUX screenshot RGB palette differs slightly from tools/fceux/palettes/FCEUX.pal; comparisons use mapped NES colour indices, not raw RGB."
+      },
+      "tick": 0
+    },
+    {
+      "alignment": "prototype canvas row y equals PPU scanline y; FCEUX 256x224 screenshot starts at PPU scanline 8, so prototype row y+8 compares to FCEUX row y.",
+      "fceux_frame": 900,
+      "fceux_screenshot": "shot_0900.png",
+      "hud": {
+        "classification": {
+          "classification": "MISSING_RECONSTRUCTION_DATA",
+          "explanation": "HUD pixels differ from FCEUX because the original performs mid-frame raster palette writes ($811D-$8171) that are not reconstructed in Game IR (U07), and draws HUD sprite/nametable overlays ($F2CD/$F328) not reconstructed (U06). In addition the IR HUD tilemap is 32x4 rows whereas FCEUX's default 256x224 visible area contains five HUD rows (PPU rows 24-28): FCEUX screenshot rows 216-223 (HUD row 28) have no IR counterpart. HUD tile IDs/attributes for rows 24-27 are validated separately against captured FCEUX nametable snapshots.",
+          "known_limitations": [
+            "U07",
+            "U06"
+          ]
+        },
+        "compared_pixels": 8192,
+        "fceux_hud_row28_pixels_not_in_ir": 2048,
+        "mismatch_pixels": 6003
+      },
+      "playfield": {
+        "classifications": [],
+        "compared_pixels": 47104,
+        "match_ratio": 1.0,
+        "mismatch_bbox_fceux_coords": null,
+        "mismatch_blocks": {},
+        "mismatch_pixels": 0
+      },
+      "screenshot_color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27,
+        "note": "FCEUX screenshot RGB palette differs slightly from tools/fceux/palettes/FCEUX.pal; comparisons use mapped NES colour indices, not raw RGB."
+      },
+      "tick": 1
+    },
+    {
+      "alignment": "prototype canvas row y equals PPU scanline y; FCEUX 256x224 screenshot starts at PPU scanline 8, so prototype row y+8 compares to FCEUX row y.",
+      "fceux_frame": 907,
+      "fceux_screenshot": "shot_0907.png",
+      "hud": {
+        "classification": {
+          "classification": "MISSING_RECONSTRUCTION_DATA",
+          "explanation": "HUD pixels differ from FCEUX because the original performs mid-frame raster palette writes ($811D-$8171) that are not reconstructed in Game IR (U07), and draws HUD sprite/nametable overlays ($F2CD/$F328) not reconstructed (U06). In addition the IR HUD tilemap is 32x4 rows whereas FCEUX's default 256x224 visible area contains five HUD rows (PPU rows 24-28): FCEUX screenshot rows 216-223 (HUD row 28) have no IR counterpart. HUD tile IDs/attributes for rows 24-27 are validated separately against captured FCEUX nametable snapshots.",
+          "known_limitations": [
+            "U07",
+            "U06"
+          ]
+        },
+        "compared_pixels": 8192,
+        "fceux_hud_row28_pixels_not_in_ir": 2048,
+        "mismatch_pixels": 6003
+      },
+      "playfield": {
+        "classifications": [],
+        "compared_pixels": 47104,
+        "match_ratio": 1.0,
+        "mismatch_bbox_fceux_coords": null,
+        "mismatch_blocks": {},
+        "mismatch_pixels": 0
+      },
+      "screenshot_color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27,
+        "note": "FCEUX screenshot RGB palette differs slightly from tools/fceux/palettes/FCEUX.pal; comparisons use mapped NES colour indices, not raw RGB."
+      },
+      "tick": 8
+    },
+    {
+      "alignment": "prototype canvas row y equals PPU scanline y; FCEUX 256x224 screenshot starts at PPU scanline 8, so prototype row y+8 compares to FCEUX row y.",
+      "fceux_frame": 914,
+      "fceux_screenshot": "shot_0914.png",
+      "hud": {
+        "classification": {
+          "classification": "MISSING_RECONSTRUCTION_DATA",
+          "explanation": "HUD pixels differ from FCEUX because the original performs mid-frame raster palette writes ($811D-$8171) that are not reconstructed in Game IR (U07), and draws HUD sprite/nametable overlays ($F2CD/$F328) not reconstructed (U06). In addition the IR HUD tilemap is 32x4 rows whereas FCEUX's default 256x224 visible area contains five HUD rows (PPU rows 24-28): FCEUX screenshot rows 216-223 (HUD row 28) have no IR counterpart. HUD tile IDs/attributes for rows 24-27 are validated separately against captured FCEUX nametable snapshots.",
+          "known_limitations": [
+            "U07",
+            "U06"
+          ]
+        },
+        "compared_pixels": 8192,
+        "fceux_hud_row28_pixels_not_in_ir": 2048,
+        "mismatch_pixels": 6003
+      },
+      "playfield": {
+        "classifications": [],
+        "compared_pixels": 47104,
+        "match_ratio": 1.0,
+        "mismatch_bbox_fceux_coords": null,
+        "mismatch_blocks": {},
+        "mismatch_pixels": 0
+      },
+      "screenshot_color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27,
+        "note": "FCEUX screenshot RGB palette differs slightly from tools/fceux/palettes/FCEUX.pal; comparisons use mapped NES colour indices, not raw RGB."
+      },
+      "tick": 15
+    },
+    {
+      "alignment": "prototype canvas row y equals PPU scanline y; FCEUX 256x224 screenshot starts at PPU scanline 8, so prototype row y+8 compares to FCEUX row y.",
+      "fceux_frame": 924,
+      "fceux_screenshot": "shot_0924.png",
+      "hud": {
+        "classification": {
+          "classification": "MISSING_RECONSTRUCTION_DATA",
+          "explanation": "HUD pixels differ from FCEUX because the original performs mid-frame raster palette writes ($811D-$8171) that are not reconstructed in Game IR (U07), and draws HUD sprite/nametable overlays ($F2CD/$F328) not reconstructed (U06). In addition the IR HUD tilemap is 32x4 rows whereas FCEUX's default 256x224 visible area contains five HUD rows (PPU rows 24-28): FCEUX screenshot rows 216-223 (HUD row 28) have no IR counterpart. HUD tile IDs/attributes for rows 24-27 are validated separately against captured FCEUX nametable snapshots.",
+          "known_limitations": [
+            "U07",
+            "U06"
+          ]
+        },
+        "compared_pixels": 8192,
+        "fceux_hud_row28_pixels_not_in_ir": 2048,
+        "mismatch_pixels": 6003
+      },
+      "playfield": {
+        "classifications": [],
+        "compared_pixels": 47104,
+        "match_ratio": 1.0,
+        "mismatch_bbox_fceux_coords": null,
+        "mismatch_blocks": {},
+        "mismatch_pixels": 0
+      },
+      "screenshot_color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27,
+        "note": "FCEUX screenshot RGB palette differs slightly from tools/fceux/palettes/FCEUX.pal; comparisons use mapped NES colour indices, not raw RGB."
+      },
+      "tick": 25
+    },
+    {
+      "alignment": "prototype canvas row y equals PPU scanline y; FCEUX 256x224 screenshot starts at PPU scanline 8, so prototype row y+8 compares to FCEUX row y.",
+      "fceux_frame": 934,
+      "fceux_screenshot": "shot_0934.png",
+      "hud": {
+        "classification": {
+          "classification": "MISSING_RECONSTRUCTION_DATA",
+          "explanation": "HUD pixels differ from FCEUX because the original performs mid-frame raster palette writes ($811D-$8171) that are not reconstructed in Game IR (U07), and draws HUD sprite/nametable overlays ($F2CD/$F328) not reconstructed (U06). In addition the IR HUD tilemap is 32x4 rows whereas FCEUX's default 256x224 visible area contains five HUD rows (PPU rows 24-28): FCEUX screenshot rows 216-223 (HUD row 28) have no IR counterpart. HUD tile IDs/attributes for rows 24-27 are validated separately against captured FCEUX nametable snapshots.",
+          "known_limitations": [
+            "U07",
+            "U06"
+          ]
+        },
+        "compared_pixels": 8192,
+        "fceux_hud_row28_pixels_not_in_ir": 2048,
+        "mismatch_pixels": 6003
+      },
+      "playfield": {
+        "classifications": [
+          {
+            "classification": "TIMING_DIFFERENCE/IDLE_COMPOSITE_FRAME_PHASE",
+            "explanation": "Only the player sprite differs. IR player.anim_tile=0 selects the idle-composite metasprite, whose frame_a uses (frame >> 3) & 1. IR frame is 36 while FCEUX $48 is 40 (+4 boot counter phase), so the two paths pick different idle composite halves. Gameplay state (position, velocity, grounded, anim_state/index) matches at tick 35.",
+            "pixels": 184,
+            "region_blocks": [
+              [
+                14,
+                18
+              ],
+              [
+                14,
+                19
+              ],
+              [
+                15,
+                17
+              ],
+              [
+                15,
+                18
+              ],
+              [
+                15,
+                19
+              ],
+              [
+                15,
+                20
+              ],
+              [
+                16,
+                18
+              ],
+              [
+                16,
+                19
+              ],
+              [
+                16,
+                20
+              ],
+              [
+                17,
+                18
+              ],
+              [
+                17,
+                19
+              ]
+            ],
+            "tick": 35
+          }
+        ],
+        "compared_pixels": 47104,
+        "match_ratio": 0.996094,
+        "mismatch_bbox_fceux_coords": [
+          114,
+          143,
+          140,
+          162
+        ],
+        "mismatch_blocks": {
+          "14,18": 8,
+          "14,19": 17,
+          "15,17": 1,
+          "15,18": 29,
+          "15,19": 33,
+          "15,20": 12,
+          "16,18": 26,
+          "16,19": 34,
+          "16,20": 7,
+          "17,18": 6,
+          "17,19": 11
+        },
+        "mismatch_pixels": 184
+      },
+      "screenshot_color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27,
+        "note": "FCEUX screenshot RGB palette differs slightly from tools/fceux/palettes/FCEUX.pal; comparisons use mapped NES colour indices, not raw RGB."
+      },
+      "tick": 35
+    },
+    {
+      "alignment": "prototype canvas row y equals PPU scanline y; FCEUX 256x224 screenshot starts at PPU scanline 8, so prototype row y+8 compares to FCEUX row y.",
+      "fceux_frame": 939,
+      "fceux_screenshot": "shot_0939.png",
+      "hud": {
+        "classification": {
+          "classification": "MISSING_RECONSTRUCTION_DATA",
+          "explanation": "HUD pixels differ from FCEUX because the original performs mid-frame raster palette writes ($811D-$8171) that are not reconstructed in Game IR (U07), and draws HUD sprite/nametable overlays ($F2CD/$F328) not reconstructed (U06). In addition the IR HUD tilemap is 32x4 rows whereas FCEUX's default 256x224 visible area contains five HUD rows (PPU rows 24-28): FCEUX screenshot rows 216-223 (HUD row 28) have no IR counterpart. HUD tile IDs/attributes for rows 24-27 are validated separately against captured FCEUX nametable snapshots.",
+          "known_limitations": [
+            "U07",
+            "U06"
+          ]
+        },
+        "compared_pixels": 8192,
+        "fceux_hud_row28_pixels_not_in_ir": 2048,
+        "mismatch_pixels": 6003
+      },
+      "playfield": {
+        "classifications": [],
+        "compared_pixels": 47104,
+        "match_ratio": 1.0,
+        "mismatch_bbox_fceux_coords": null,
+        "mismatch_blocks": {},
+        "mismatch_pixels": 0
+      },
+      "screenshot_color_mapping": {
+        "color_to_nes_index": {
+          "#000000": 13,
+          "#009600": 25,
+          "#00ebdb": 44,
+          "#82d310": 41,
+          "#a60000": 6,
+          "#bebebe": 16,
+          "#db2800": 22,
+          "#e70059": 21,
+          "#ff7561": 38,
+          "#ffffff": 32
+        },
+        "distinct_colors": 10,
+        "max_rgb_distance_to_presentation_palette_sq": 27,
+        "note": "FCEUX screenshot RGB palette differs slightly from tools/fceux/palettes/FCEUX.pal; comparisons use mapped NES colour indices, not raw RGB."
+      },
+      "tick": 40
+    }
+  ]
+}

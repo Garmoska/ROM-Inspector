@@ -1,0 +1,337 @@
+{
+  "phase15_tests": {
+    "cases": [
+      {
+        "classname": "tests.game_ir.test_phase15_input",
+        "file": null,
+        "name": "test_left_right_hold_and_release",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_input",
+        "file": null,
+        "name": "test_jump_and_action_default_bindings",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_input",
+        "file": null,
+        "name": "test_press_and_release_between_ticks_not_lost",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_input",
+        "file": null,
+        "name": "test_edge_press_action_delivered_once_per_press",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_input",
+        "file": null,
+        "name": "test_focus_loss_clears_held_and_pending",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_input",
+        "file": null,
+        "name": "test_repeated_keydown_does_not_retrigger_edge_action",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_input",
+        "file": null,
+        "name": "test_unknown_key_ignored_and_invalid_binding_rejected",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_input",
+        "file": null,
+        "name": "test_from_ir_input_uses_declared_semantics",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_scheduler",
+        "file": null,
+        "name": "test_fixed_step_rate_is_60hz",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_scheduler",
+        "file": null,
+        "name": "test_accumulates_fractional_time_into_fixed_ticks",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_scheduler",
+        "file": null,
+        "name": "test_long_pause_is_clamped_and_does_not_catch_up_unboundedly",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_scheduler",
+        "file": null,
+        "name": "test_negative_elapsed_and_reset",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_scheduler",
+        "file": null,
+        "name": "test_render_frequency_does_not_alter_simulation_results",
+        "status": "passed",
+        "time": 2.35
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_scheduler",
+        "file": null,
+        "name": "test_identical_input_sequences_are_deterministic",
+        "status": "passed",
+        "time": 1.162
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_renderer",
+        "file": null,
+        "name": "test_room_dimensions_and_asset_loading",
+        "status": "passed",
+        "time": 0.506
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_renderer",
+        "file": null,
+        "name": "test_initial_playfield_matches_reference_ppu_dump_pixel_exact",
+        "status": "passed",
+        "time": 0.045
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_renderer",
+        "file": null,
+        "name": "test_palette_handling_and_rgb_mapping",
+        "status": "passed",
+        "time": 0.036
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_renderer",
+        "file": null,
+        "name": "test_sprite_position_uses_oam_y_plus_one",
+        "status": "passed",
+        "time": 0.051
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_renderer",
+        "file": null,
+        "name": "test_sprite_layering_priority_matches_reference_oam_order",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_renderer",
+        "file": null,
+        "name": "test_hud_tile_rows_match_reference_nametable",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_renderer",
+        "file": null,
+        "name": "test_hud_overlays_render_semantic_score_and_lives",
+        "status": "passed",
+        "time": 0.053
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_renderer",
+        "file": null,
+        "name": "test_rendering_does_not_mutate_runtime_state",
+        "status": "passed",
+        "time": 0.08
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_renderer",
+        "file": null,
+        "name": "test_nearest_neighbour_scaling",
+        "status": "passed",
+        "time": 0.001
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_session_loads_v013_room0_and_initial_state",
+        "status": "passed",
+        "time": 0.96
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_runtime_stepping_and_input_forwarding",
+        "status": "passed",
+        "time": 0.484
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_left_right_movement_via_input_adapter",
+        "status": "passed",
+        "time": 0.501
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_jump_uses_runtime_logic_and_lands",
+        "status": "passed",
+        "time": 0.493
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_action_b_forwarded_to_runtime",
+        "status": "passed",
+        "time": 0.486
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_restart_fully_resets_room0_scenario",
+        "status": "passed",
+        "time": 0.498
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_supported_room0_pickup_and_key_use",
+        "status": "passed",
+        "time": 0.739
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_debug_overlay_reads_runtime_state_and_is_toggleable",
+        "status": "passed",
+        "time": 0.585
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_app_event_loop_input_focus_restart_and_quit",
+        "status": "passed",
+        "time": 0.485
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_app_render_viewport_nearest_scaling_and_no_mutation",
+        "status": "passed",
+        "time": 0.511
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_error_messages_for_missing_ir_and_assets",
+        "status": "passed",
+        "time": 0.487
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_runtime",
+        "file": null,
+        "name": "test_default_game_ir_path_is_repository_relative_and_present",
+        "status": "passed",
+        "time": 0.0
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_app_launch",
+        "file": null,
+        "name": "test_launcher_runs_and_saves_screenshot",
+        "status": "passed",
+        "time": 1.092
+      },
+      {
+        "classname": "tests.game_ir.test_phase15_app_launch",
+        "file": null,
+        "name": "test_launcher_reports_missing_game_ir",
+        "status": "passed",
+        "time": 0.28
+      }
+    ],
+    "duration_seconds": 11.885,
+    "failed": 0,
+    "junit_xml": "evidence/pytest_phase15.xml",
+    "log": "evidence/pytest_phase15.log",
+    "passed": 37,
+    "skipped": 0,
+    "total": 37
+  },
+  "safe_regression_run": {
+    "command": "python -m pytest tests/ -q -p no:cacheprovider --deselect tests/game_ir/test_phase13a_knowledge.py::test_validator_tool_passes --deselect tests/game_ir/test_phase13a_knowledge.py::test_deterministic_rebuild",
+    "deselected_reason": "Two historical tests directly rewrite project files in the working tree (tools/game_ir/validate_phase13a.py and build_phase13a_*.py); excluded per Phase 15 safety rules.",
+    "failed": 20,
+    "failed_ids": [
+      "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+      "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+      "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+      "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+      "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+      "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+      "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+      "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+      "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+      "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+      "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+      "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+      "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+      "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records",
+      "tests/test_phase7_evidence.py::test_reports_and_scenario_index"
+    ],
+    "failure_categories": {
+      "git_layout_and_phase14_additive_whitelist_incompatibility": [
+        "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+        "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests"
+      ],
+      "historical_schema_version_hardcode_0_12_vs_0_13": [
+        "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+        "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present"
+      ],
+      "local_only_cache_or_historical_pipeline_dependency": [
+        "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+        "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+        "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+        "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+        "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records",
+        "tests/test_phase7_evidence.py::test_reports_and_scenario_index"
+      ],
+      "missing_local_ghidra_cache_files": [
+        "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+        "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+        "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+        "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+        "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+        "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged"
+      ],
+      "phase13a_obsolete_baseline_hashes_and_additive_whitelist": [
+        "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+        "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+        "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+        "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only"
+      ]
+    },
+    "log": "evidence/pytest_full_safe.log",
+    "new_phase15_failures": [],
+    "note": "All 20 failures are pre-existing historical incompatibilities of the target Git-layout tree: missing local-only Ghidra cache files, schema-version hardcodes, obsolete Phase 13A/14 preservation baselines/whitelists including .git presence, and local-cache-dependent Phase 7/CHR timeline pipelines. Three runtime no-ROM/no-emulator guard tests initially failed on new Phase 15 source docstrings/window caption strings and were fixed; no historical tests were edited.",
+    "passed": 490,
+    "total_tests": 510
+  },
+  "schema": "rom-inspector-phase15-test-results/1"
+}

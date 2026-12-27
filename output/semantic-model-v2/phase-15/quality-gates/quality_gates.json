@@ -1,0 +1,261 @@
+{
+  "all_gates_pass_or_partial": true,
+  "gates": {
+    "QG-01": {
+      "evidence": [
+        "docs/RUNTIME_INTEGRATION.md"
+      ],
+      "explanation": "Actual runtime APIs, loader/resource/engine/renderer integration points, timing model and constraints documented from source inspection.",
+      "gate": "QG-01",
+      "name": "Architecture discovery",
+      "status": "PASS"
+    },
+    "QG-02": {
+      "evidence": [
+        "evidence/preservation_check.json",
+        "output/semantic-model-v2/phase-14/vertical_slice/game_ir.json"
+      ],
+      "explanation": "Game IR v0.13.0 SHA-256 remains 5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c.",
+      "gate": "QG-02",
+      "name": "Game IR integrity",
+      "status": "PASS"
+    },
+    "QG-03": {
+      "evidence": [
+        "evidence/preservation_check.json"
+      ],
+      "explanation": "9006/9010 Phase 14.1 baseline files are byte-identical; 0 files modified by Phase 15; 1 pre-existing Git-migration difference (.gitignore matches git HEAD) and 3 pre-existing missing local-only Ghidra cache files; all protected anchors unchanged; new files are additive only.",
+      "gate": "QG-03",
+      "name": "Historical integrity",
+      "status": "PASS"
+    },
+    "QG-04": {
+      "evidence": [
+        "tests/game_ir/test_phase15_runtime.py::test_session_loads_v013_room0_and_initial_state",
+        "evidence/comparison/s0_initial.json"
+      ],
+      "explanation": "Room 0 scene loads from existing Game IR v0.13.0 and assets via load_game_ir + ResourceManager; initial state matches reference tick 0.",
+      "gate": "QG-04",
+      "name": "Room 0 loading",
+      "status": "PASS"
+    },
+    "QG-05": {
+      "evidence": [
+        "screenshots/01_initial_room0.png",
+        "tests/game_ir/test_phase15_renderer.py::test_room_dimensions_and_asset_loading"
+      ],
+      "explanation": "Room 0 rendered from extracted tilemaps, CHR-RAM, palettes, metasprites and semantic OAM; screenshots produced via the real app path.",
+      "gate": "QG-05",
+      "name": "Static rendering",
+      "status": "PASS"
+    },
+    "QG-06": {
+      "evidence": [
+        "evidence/comparison/summary.json",
+        "discrepancy_register.json",
+        "tests/game_ir/test_phase15_renderer.py"
+      ],
+      "explanation": "Playfield rendering is pixel-exact vs reference PPU dump (0/47104 mismatches at tick 0; 0 mismatches at 17/20 FCEUX checkpoints; 3 checkpoints classified). Dimensions/assets/palettes/tiles/sprites validated. HUD differs due to missing reconstruction data: HUD raster palette (U07, D15-03), HUD row 28/display crop (D15-04), HUD OAM overlays (U06, D15-05); two interaction checkpoints differ at door-open VRAM stream and out-of-scope $F4E1 objects (D15-07/08). All explicitly recorded in discrepancy register.",
+      "gate": "QG-06",
+      "name": "Visual fidelity",
+      "status": "PARTIAL"
+    },
+    "QG-07": {
+      "evidence": [
+        "docs/RUNTIME_INTEGRATION.md",
+        "tests/game_ir/test_phase15_runtime.py::test_rendering_does_not_mutate_runtime_state",
+        "tests/game_ir/test_phase15_runtime.py::test_runtime_stepping_and_input_forwarding"
+      ],
+      "explanation": "Renderer and overlay consume engine.vars/engine.events/engine.tick read-only; no game logic duplicated in presentation layer.",
+      "gate": "QG-07",
+      "name": "Runtime integration",
+      "status": "PASS"
+    },
+    "QG-08": {
+      "evidence": [
+        "tests/game_ir/test_phase15_input.py",
+        "tests/game_ir/test_phase15_runtime.py::test_app_event_loop_input_focus_restart_and_quit"
+      ],
+      "explanation": "Keyboard events converted by InputAdapter to Game IR action IDs and delivered to Engine.step; app/input tests pass.",
+      "gate": "QG-08",
+      "name": "Input integration",
+      "status": "PASS"
+    },
+    "QG-09": {
+      "evidence": [
+        "evidence/comparison/s1_move_right.json",
+        "evidence/comparison/s2_move_left.json",
+        "tests/game_ir/test_phase15_runtime.py::test_left_right_movement_via_input_adapter"
+      ],
+      "explanation": "Left/right movement matches FCEUX mapped state on every tick (right final world_x=251, scroll_left=121; left final world_x=68, screen_x=70, scroll_left=0).",
+      "gate": "QG-09",
+      "name": "Movement",
+      "status": "PASS"
+    },
+    "QG-10": {
+      "evidence": [
+        "evidence/comparison/s3_jump.json",
+        "tests/game_ir/test_phase15_runtime.py::test_jump_uses_runtime_logic_and_lands"
+      ],
+      "explanation": "Jump uses IR player_update; trajectory matches FCEUX: airborne tick 1, apex tick 15 screen_y=140, landing tick 36 (grounded returns 1 at 36).",
+      "gate": "QG-10",
+      "name": "Jump",
+      "status": "PASS"
+    },
+    "QG-11": {
+      "evidence": [
+        "evidence/comparison/s4_key_interaction.json",
+        "tests/game_ir/test_phase15_runtime.py::test_supported_room0_pickup_and_key_use"
+      ],
+      "explanation": "Room 0 key pickup at tick 332 and key use at tick 576 (door_transition_handler, score +2, visited flag=1, inventory update) match FCEUX mapped state/timing on all compared ticks. Visual door-open post-effect is missing reconstruction data (D15-07/08, QG-06).",
+      "gate": "QG-11",
+      "name": "Interaction",
+      "status": "PASS"
+    },
+    "QG-12": {
+      "evidence": [
+        "tests/game_ir/test_phase15_scheduler.py",
+        "docs/RUNTIME_INTEGRATION.md#5-fixed-step-scheduler-and-nmi-model"
+      ],
+      "explanation": "FixedStepScheduler runs at 60 Hz with accumulator, clamping (0.125 s/update, max 8 steps), and no second clock; each scheduler tick calls Engine.step once, matching IR NMI-per-tick model.",
+      "gate": "QG-12",
+      "name": "Fixed timestep",
+      "status": "PASS"
+    },
+    "QG-13": {
+      "evidence": [
+        "tests/game_ir/test_phase15_scheduler.py::test_render_frequency_does_not_alter_simulation_results",
+        "tests/game_ir/test_phase15_scheduler.py::test_identical_input_sequences_are_deterministic"
+      ],
+      "explanation": "Identical input sequences produce identical state hashes across repeated runs and across 60/120/240/600 Hz update chunking.",
+      "gate": "QG-13",
+      "name": "Determinism",
+      "status": "PASS"
+    },
+    "QG-14": {
+      "evidence": [
+        "tests/game_ir/test_phase15_renderer.py::test_rendering_does_not_mutate_runtime_state",
+        "tests/game_ir/test_phase15_runtime.py::test_app_render_viewport_nearest_scaling_and_no_mutation"
+      ],
+      "explanation": "Rendering leaves runtime vars/events/tick/state hash unchanged; repeated renders are byte-identical.",
+      "gate": "QG-14",
+      "name": "Rendering isolation",
+      "status": "PASS"
+    },
+    "QG-15": {
+      "evidence": [
+        "tests/game_ir/test_phase15_runtime.py::test_debug_overlay_reads_runtime_state_and_is_toggleable",
+        "screenshots/02_initial_debug_overlay.png",
+        "screenshots/06_key_inventory_tick0400.png"
+      ],
+      "explanation": "Toggleable overlay (F3/backquote) reads runtime state each render and shows room/tick/player/velocity/grounded/animation/scroll/inventory/score/flags/recent events; tested and screenshotted.",
+      "gate": "QG-15",
+      "name": "Debug overlay",
+      "status": "PASS"
+    },
+    "QG-16": {
+      "evidence": [
+        "tests/game_ir/test_phase15_runtime.py::test_restart_fully_resets_room0_scenario",
+        "screenshots/08_restart_after_r.png"
+      ],
+      "explanation": "R restart constructs a fresh Engine, resets scheduler/accumulator, clears input, and restores the exact initial state hash; screenshot 08 evidence.",
+      "gate": "QG-16",
+      "name": "Restart",
+      "status": "PASS"
+    },
+    "QG-17": {
+      "evidence": [
+        "evidence/comparison/summary.json",
+        "evidence/fceux_reference/*/manifest.json",
+        "docs/RUNTIME_INTEGRATION.md"
+      ],
+      "explanation": "Five reproducible FCEUX 2.8.1 scenarios (initial appearance/position, move right, move left, jump initiation/trajectory/landing, key pickup + door use) compare all 757 mapped variables per tick with 0 mandatory mismatches and classified presentation differences; aligned playfield screenshots and tilemaps validated. Results documented in report and evidence/comparison.",
+      "gate": "QG-17",
+      "name": "FCEUX comparison",
+      "status": "PASS"
+    },
+    "QG-18": {
+      "evidence": [
+        "evidence/test_results.json",
+        "evidence/pytest_phase15.xml",
+        "evidence/pytest_phase15.log"
+      ],
+      "explanation": "Phase 15 test suite: 37 passed, 0 failed, 0 skipped (total 37).",
+      "gate": "QG-18",
+      "name": "Automated tests",
+      "status": "PASS"
+    },
+    "QG-19": {
+      "evidence": [
+        "evidence/test_results.json",
+        "evidence/pytest_full_safe.log"
+      ],
+      "explanation": "Safe regression run: 490 passed, 20 pre-existing historical failures out of 510 (missing local-only Ghidra cache files, schema 0.12 hardcodes, obsolete Phase 13A/14 baselines/whitelists/.git presence, local-cache Phase 7/CHR pipelines); 0 new failures attributable to Phase 15. Two historical file-rewriting tests deselected per safety rules; historical tests/baselines unmodified.",
+      "gate": "QG-19",
+      "name": "Regression",
+      "status": "PARTIAL"
+    },
+    "QG-20": {
+      "evidence": [
+        "runtime/run_room0_prototype.py",
+        "docs/CONTROLS_AND_LAUNCH.md",
+        "evidence/launch_smoke_stdout.txt",
+        "evidence/launch_smoke_window.png",
+        "tests/game_ir/test_phase15_app_launch.py"
+      ],
+      "explanation": "Launcher tested in the target environment: real pygame window smoke run 10 frames exit 0 with screenshot; SDL-dummy CLI test passes; documented commands work; missing IR returns exit 2 with clear message.",
+      "gate": "QG-20",
+      "name": "Runnable application",
+      "status": "PASS"
+    },
+    "QG-21": {
+      "evidence": [
+        "docs/RUNTIME_INTEGRATION.md",
+        "docs/CONTROLS_AND_LAUNCH.md",
+        "discrepancy_register.md"
+      ],
+      "explanation": "Runtime integration, controls, launch instructions, known limitations and discrepancy register are documented.",
+      "gate": "QG-21",
+      "name": "Documentation",
+      "status": "PASS"
+    },
+    "QG-22": {
+      "evidence": [
+        "screenshots/",
+        "evidence/visual_comparison/",
+        "evidence/comparison/",
+        "discrepancy_register.json"
+      ],
+      "explanation": "Evidence produced: 8 prototype screenshots, 3 side-by-side FCEUX composites, FCEUX captures for 5 scenarios, comparison JSONs and 13-entry discrepancy register.",
+      "gate": "QG-22",
+      "name": "Evidence",
+      "status": "PASS"
+    },
+    "QG-23": {
+      "evidence": [
+        "evidence/preservation_check.json",
+        "evidence/comparison/summary.json"
+      ],
+      "explanation": "Room 0 vertical slice only; existing Engine/loader/resources/renderer/IR/schema/assets/historical reports/tests unmodified; no speculative features; all new files additive.",
+      "gate": "QG-23",
+      "name": "Scope control",
+      "status": "PASS"
+    },
+    "QG-24": {
+      "evidence": [
+        "PHASE_15_IMPLEMENTATION_REPORT.md"
+      ],
+      "explanation": "PHASE_15_IMPLEMENTATION_REPORT.md created with all required sections, exact test counts, FCEUX results, screenshots, discrepancy register, QGs and next steps.",
+      "gate": "QG-24",
+      "name": "Final report",
+      "status": "PASS"
+    }
+  },
+  "schema": "rom-inspector-phase15-quality-gates/1",
+  "tally": {
+    "BLOCKED": 0,
+    "FAIL": 0,
+    "PARTIAL": 2,
+    "PASS": 22
+  }
+}

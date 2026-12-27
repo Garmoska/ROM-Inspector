@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "evidence/comparison/s4_key_interaction.json",
+    "tests/game_ir/test_phase15_runtime.py::test_supported_room0_pickup_and_key_use"
+  ],
+  "explanation": "Room 0 key pickup at tick 332 and key use at tick 576 (door_transition_handler, score +2, visited flag=1, inventory update) match FCEUX mapped state/timing on all compared ticks. Visual door-open post-effect is missing reconstruction data (D15-07/08, QG-06).",
+  "gate": "QG-11",
+  "name": "Interaction",
+  "status": "PASS"
+}

@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "tests/game_ir/test_phase15_scheduler.py",
+    "docs/RUNTIME_INTEGRATION.md#5-fixed-step-scheduler-and-nmi-model"
+  ],
+  "explanation": "FixedStepScheduler runs at 60 Hz with accumulator, clamping (0.125 s/update, max 8 steps), and no second clock; each scheduler tick calls Engine.step once, matching IR NMI-per-tick model.",
+  "gate": "QG-12",
+  "name": "Fixed timestep",
+  "status": "PASS"
+}

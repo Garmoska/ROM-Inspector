@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "tests/game_ir/test_phase15_input.py",
+    "tests/game_ir/test_phase15_runtime.py::test_app_event_loop_input_focus_restart_and_quit"
+  ],
+  "explanation": "Keyboard events converted by InputAdapter to Game IR action IDs and delivered to Engine.step; app/input tests pass.",
+  "gate": "QG-08",
+  "name": "Input integration",
+  "status": "PASS"
+}

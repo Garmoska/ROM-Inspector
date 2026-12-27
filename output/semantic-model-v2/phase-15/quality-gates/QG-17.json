@@ -1,0 +1,11 @@
+{
+  "evidence": [
+    "evidence/comparison/summary.json",
+    "evidence/fceux_reference/*/manifest.json",
+    "docs/RUNTIME_INTEGRATION.md"
+  ],
+  "explanation": "Five reproducible FCEUX 2.8.1 scenarios (initial appearance/position, move right, move left, jump initiation/trajectory/landing, key pickup + door use) compare all 757 mapped variables per tick with 0 mandatory mismatches and classified presentation differences; aligned playfield screenshots and tilemaps validated. Results documented in report and evidence/comparison.",
+  "gate": "QG-17",
+  "name": "FCEUX comparison",
+  "status": "PASS"
+}

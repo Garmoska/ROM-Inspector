@@ -1,0 +1,11 @@
+{
+  "evidence": [
+    "evidence/comparison/summary.json",
+    "discrepancy_register.json",
+    "tests/game_ir/test_phase15_renderer.py"
+  ],
+  "explanation": "Playfield rendering is pixel-exact vs reference PPU dump (0/47104 mismatches at tick 0; 0 mismatches at 17/20 FCEUX checkpoints; 3 checkpoints classified). Dimensions/assets/palettes/tiles/sprites validated. HUD differs due to missing reconstruction data: HUD raster palette (U07, D15-03), HUD row 28/display crop (D15-04), HUD OAM overlays (U06, D15-05); two interaction checkpoints differ at door-open VRAM stream and out-of-scope $F4E1 objects (D15-07/08). All explicitly recorded in discrepancy register.",
+  "gate": "QG-06",
+  "name": "Visual fidelity",
+  "status": "PARTIAL"
+}

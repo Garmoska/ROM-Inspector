@@ -1,0 +1,11 @@
+{
+  "evidence": [
+    "evidence/comparison/s1_move_right.json",
+    "evidence/comparison/s2_move_left.json",
+    "tests/game_ir/test_phase15_runtime.py::test_left_right_movement_via_input_adapter"
+  ],
+  "explanation": "Left/right movement matches FCEUX mapped state on every tick (right final world_x=251, scroll_left=121; left final world_x=68, screen_x=70, scroll_left=0).",
+  "gate": "QG-09",
+  "name": "Movement",
+  "status": "PASS"
+}

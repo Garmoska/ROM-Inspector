@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "tests/game_ir/test_phase15_runtime.py::test_restart_fully_resets_room0_scenario",
+    "screenshots/08_restart_after_r.png"
+  ],
+  "explanation": "R restart constructs a fresh Engine, resets scheduler/accumulator, clears input, and restores the exact initial state hash; screenshot 08 evidence.",
+  "gate": "QG-16",
+  "name": "Restart",
+  "status": "PASS"
+}

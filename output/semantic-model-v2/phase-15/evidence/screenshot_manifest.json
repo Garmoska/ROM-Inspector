@@ -1,0 +1,171 @@
+{
+  "driver": "pygame SDL dummy video driver; real PrototypeApp event/update/render loop",
+  "ir_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+  "schema": "rom-inspector-phase15-prototype-screenshot-manifest/1",
+  "screenshots": [
+    {
+      "debug_lines": null,
+      "description": "Initial Room 0 state (IR tick 0, FCEUX frame 899) at 3x nearest-neighbour scale.",
+      "file": "01_initial_room0.png",
+      "overlay_visible": false,
+      "scale": 3,
+      "scenario_id": "s0_initial",
+      "sha256": "d3842e23c8479bf05b0e31d0019fb9fab7f63913d4352786f825ce53e85bef00",
+      "size": [
+        768,
+        672
+      ],
+      "state_sha256": "51a63e03824a11b2dc36ed67f05f273f44c08060e22df4228251bbc37c68c867",
+      "tick": 0
+    },
+    {
+      "debug_lines": [
+        "ROOM 00/room_0  TICK 0  FRAME 1  LOAD 0(0)",
+        "PLAYER world_x=160 screen=(128,176) vel_y=15(s=15) grounded=1 air=0",
+        "MOVE dir_req=0 dir_act=0 accel=0 frac_x=0 mode=0 sub=0",
+        "ANIM state=0 idx=0 tile=0 flip=0 input_raw=00 (L0 R0 A0)",
+        "SCROLL left=32 fine=0 ring=32 map=9 bound=0 width_blocks=15",
+        "INVENTORY active(b3)=0 A=[0,1,2,3] B=[0,0,0,0] T=[0,0,0,0] f2=0",
+        "WORLD score=0 key_active=40 flags=FF visited=0 pickup_pending=0",
+        "EVENTS t0 music.start"
+      ],
+      "description": "Initial Room 0 state with the toggleable runtime-state debug overlay visible.",
+      "file": "02_initial_debug_overlay.png",
+      "overlay_visible": true,
+      "scale": 3,
+      "scenario_id": "s0_initial",
+      "sha256": "812f95646fbbf8442a2787de738e6aefae34b621fc978a7fc6aa8d2c11214a15",
+      "size": [
+        768,
+        672
+      ],
+      "state_sha256": "51a63e03824a11b2dc36ed67f05f273f44c08060e22df4228251bbc37c68c867",
+      "tick": 0
+    },
+    {
+      "debug_lines": null,
+      "description": "Room 0 after holding Right for 60 ticks (player moved right, camera scrolled).",
+      "file": "03_move_right_tick060.png",
+      "overlay_visible": false,
+      "scale": 3,
+      "scenario_id": "s1_move_right",
+      "sha256": "b9acca6c7773e7dbe026fc78da456139fe0e66ba2311bafef0a672e869cb7b2b",
+      "size": [
+        768,
+        672
+      ],
+      "state_sha256": "be451377a12f447aca63ae4d70240b63e2dd62e2bf7c4a2b5d810eea8a777a59",
+      "tick": 60
+    },
+    {
+      "debug_lines": null,
+      "description": "Room 0 at jump apex (tick 15, screen_y=140) triggered by the jump input (A).",
+      "file": "04_jump_apex_tick015.png",
+      "overlay_visible": false,
+      "scale": 3,
+      "scenario_id": "s3_jump",
+      "sha256": "78c858734c96359ea54335ac05eac413815e153098b25614e25afbbbcaff7d44",
+      "size": [
+        768,
+        672
+      ],
+      "state_sha256": "329280d252425b242904e07efede799adbe95bec977e2276568c7f41c1b8fdd5",
+      "tick": 15
+    },
+    {
+      "debug_lines": null,
+      "description": "Room 0 at the key pickup tick (object.picked_up record 9).",
+      "file": "05_key_pickup_tick0332.png",
+      "overlay_visible": false,
+      "scale": 3,
+      "scenario_id": "s4_key_interaction",
+      "sha256": "356ab42afc071f2955b346e5e74c7ea089a3e976df1516c64720cc9545e97ef1",
+      "size": [
+        768,
+        672
+      ],
+      "state_sha256": "47fe117b4becdf8d3a9f8307cb1d5a0a77ebc28d97cac195758a949127cbb41e",
+      "tick": 332
+    },
+    {
+      "debug_lines": [
+        "ROOM 00/room_0  TICK 400  FRAME 145  LOAD 0(0)",
+        "PLAYER world_x=161 screen=(128,56) vel_y=15(s=15) grounded=1 air=0",
+        "MOVE dir_req=1 dir_act=1 accel=40 frac_x=83 mode=0 sub=0",
+        "ANIM state=2 idx=2 tile=21 flip=0 input_raw=01 (L0 R1 A0)",
+        "SCROLL left=31 fine=255 ring=31 map=8 bound=0 width_blocks=15",
+        "INVENTORY active(b3)=0 A=[0,0,4,3] B=[0,0,9,0] T=[0,0,22,0] f2=22",
+        "WORLD score=0 key_active=0 flags=FF visited=0 pickup_pending=0",
+        "EVENTS t332 sound sfx12 | t332 object.picked_up object_index=4,record_index=9 | t0 music.start"
+      ],
+      "description": "Key in active inventory slot (queue.b3=9) with debug overlay showing inventory state.",
+      "file": "06_key_inventory_tick0400.png",
+      "overlay_visible": true,
+      "scale": 3,
+      "scenario_id": "s4_key_interaction",
+      "sha256": "83eaa587ce3459965449f1f46b2696ea99e743465c71cf481103aa67e0527ac8",
+      "size": [
+        768,
+        672
+      ],
+      "state_sha256": "2b6a0996d7f6003f41751e580cb18e59d97c7495b0d926ddfd654e4becd14e4b",
+      "tick": 400
+    },
+    {
+      "debug_lines": [
+        "ROOM 00/room_0  TICK 576  FRAME 65  LOAD 0(0)",
+        "PLAYER world_x=431 screen=(205,176) vel_y=15(s=15) grounded=1 air=0",
+        "MOVE dir_req=0 dir_act=1 accel=0 frac_x=202 mode=0 sub=0",
+        "ANIM state=17 idx=0 tile=42 flip=0 input_raw=00 (L0 R0 A0)",
+        "SCROLL left=224 fine=192 ring=56 map=15 bound=1 width_blocks=15",
+        "INVENTORY active(b3)=9 A=[0,0,0,4] B=[0,0,0,9] T=[1,1,1,1] f2=1",
+        "WORLD score=2 key_active=0 flags=FF visited=1 pickup_pending=0",
+        "EVENTS t576 ppu.tile_update_consumed count=2 | t576 item.used rule_room=0,record_index=9,handler_kind=door_transition_handler | t576 item.handler_result record=9,handler_index=1,hit=1"
+      ],
+      "description": "Key used at the door: item.used door_transition_handler, score +2 (0002), visited flag set; overlay on.",
+      "file": "07_key_used_score_tick0576.png",
+      "overlay_visible": true,
+      "scale": 3,
+      "scenario_id": "s4_key_interaction",
+      "sha256": "69bc455a343bf027661b1f0440c591cddbd1102df11b17163036389368cb36cf",
+      "size": [
+        768,
+        672
+      ],
+      "state_sha256": "edea1a20ce3316efe1a87e3de96b90b61b4e16112b4debcc17d1cc270bad307a",
+      "tick": 576
+    },
+    {
+      "debug_lines": [
+        "ROOM 00/room_0  TICK 0  FRAME 1  LOAD 0(0)",
+        "PLAYER world_x=160 screen=(128,176) vel_y=15(s=15) grounded=1 air=0",
+        "MOVE dir_req=0 dir_act=0 accel=0 frac_x=0 mode=0 sub=0",
+        "ANIM state=0 idx=0 tile=0 flip=0 input_raw=00 (L0 R0 A0)",
+        "SCROLL left=32 fine=0 ring=32 map=9 bound=0 width_blocks=15",
+        "INVENTORY active(b3)=0 A=[0,1,2,3] B=[0,0,0,0] T=[0,0,0,0] f2=0",
+        "WORLD score=0 key_active=40 flags=FF visited=0 pickup_pending=0",
+        "EVENTS t0 music.start"
+      ],
+      "description": "After pressing R at tick 400: scenario fully restarted to tick 0 with overlay visible.",
+      "file": "08_restart_after_r.png",
+      "overlay_visible": true,
+      "restart_before_state_sha256": "2b6a0996d7f6003f41751e580cb18e59d97c7495b0d926ddfd654e4becd14e4b",
+      "restart_before_tick": 400,
+      "restart_count": 1,
+      "scale": 3,
+      "scenario_id": "s4_key_interaction",
+      "sha256": "812f95646fbbf8442a2787de738e6aefae34b621fc978a7fc6aa8d2c11214a15",
+      "size": [
+        768,
+        672
+      ],
+      "state_sha256": "51a63e03824a11b2dc36ed67f05f273f44c08060e22df4228251bbc37c68c867",
+      "tick": 0
+    }
+  ],
+  "visual_composites": [
+    "s0_initial_prototype_vs_fceux.png",
+    "s3_jump_tick15_prototype_vs_fceux.png",
+    "s4_key_interaction_tick0576_prototype_vs_fceux.png"
+  ]
+}
