@@ -1,0 +1,13 @@
+{
+  "evidence": {
+    "evidence": "tests/game_ir/test_phase28_31_runtime_validation.py, evidence/determinism_report.json",
+    "flags": "progress.visited_flag*/script.flag_word* preserved across transitions in v0.16 N1 and v0.17 controlled routes",
+    "inventory": "queue.b persistence across room transition verified (record 13 -> room 0x0D, t13.record_13_active stays 0)",
+    "reset": "restart restores tick-0 state exactly; room-change queue reset preserved",
+    "score": "preserved/changed per ROM reward"
+  },
+  "id": "QG-28-11",
+  "schema": "rom-inspector-phase28-31-quality-gate/1",
+  "status": "PASS",
+  "title": "State Persistence"
+}

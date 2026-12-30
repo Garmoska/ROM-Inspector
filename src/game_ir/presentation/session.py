@@ -20,8 +20,10 @@ from .scheduler import FixedStepScheduler
 
 # Phase 15 legacy default path kept for historical tooling/tests.
 DEFAULT_GAME_IR_REL = Path("output/semantic-model-v2/phase-14/vertical_slice/game_ir.json")
-# Phase 16-19 current interactive default (additive Game IR v0.14.0).
+# Phase 16-19 historical interactive default (additive Game IR v0.14.0).
 PHASE16_19_GAME_IR_REL = Path("output/semantic-model-v2/phase-16-19/game_ir.json")
+# Phase 20-23 active interactive default (additive multi-room Game IR v0.15.0).
+PHASE20_23_GAME_IR_REL = Path("output/semantic-model-v2/phase-20-23/game_ir.json")
 
 
 class Room0Session:
@@ -37,13 +39,20 @@ class Room0Session:
         renderer_cls: type[Room0Renderer] = Room0Renderer,
         scheduler: FixedStepScheduler | None = None,
         hz: float = 60.0,
+        resources: ResourceManager | None = None,
+        renderer: Room0Renderer | None = None,
     ) -> None:
         self.game_ir_path = Path(game_ir_path)
         self.document = load_game_ir(self.game_ir_path)
         self.ir_data: dict[str, Any] = self.document.data
         self.base_dir = self.game_ir_path.resolve().parent
-        self.resources = ResourceManager(self.ir_data, self.base_dir)
-        self.renderer = renderer_cls(self.ir_data, self.resources)
+        self.resources = resources if resources is not None else ResourceManager(self.ir_data, self.base_dir)
+        if renderer is not None and renderer.ir is self.ir_data:
+            self.renderer = renderer
+        elif renderer is not None and resources is not None and renderer.res is resources:
+            self.renderer = renderer
+        else:
+            self.renderer = renderer_cls(self.ir_data, self.resources)
         self.audio_sink = audio_sink
         self.scheduler = scheduler or FixedStepScheduler(hz=hz)
         self.input_adapter = (
@@ -97,6 +106,16 @@ class Room0Session:
                current_tick: int | None = None):
         ev = self.engine.events if events is None else events
         tick = self.engine.tick if current_tick is None else current_tick
+        snap = None
+        if (hasattr(self.engine, "presentation_snapshot")
+                and int(self.engine.vars.get("mg.active", 0)) != 0):
+            try:
+                snap = self.engine.presentation_snapshot()
+            except Exception:
+                snap = None
+        if snap is not None:
+            return self.renderer.render(self.engine.vars, events=ev,
+                                        current_tick=tick, snapshot=snap)
         return self.renderer.render(self.engine.vars, events=ev, current_tick=tick)
 
     def debug_lines(self) -> list[str]:

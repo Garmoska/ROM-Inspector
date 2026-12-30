@@ -1,0 +1,25 @@
+{
+ "schema": "dizzy-phase68-save-load-playability/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "checks": {
+  "new_game_roundtrip_sha_preserved": true,
+  "dialogue_state_save_continue": true,
+  "minigame_save_rejected": true,
+  "corrupted_save_rejected": true,
+  "ending_finish_title_completed": true,
+  "completed_continue_restores_flag": true,
+  "persistent_world_flags_roundtrip": true,
+  "all_pass": true
+ },
+ "source_test_coverage": [
+  "tests/game_ir/test_phase52_55_shell.py::test_save_load_roundtrip_deterministic_and_render_equal",
+  "tests/game_ir/test_phase52_55_shell.py::test_room_boundary_autosave_writes_safe_continue_point",
+  "tests/game_ir/test_phase52_55_shell.py::test_save_rejects_unsafe_corrupted_and_incompatible_data",
+  "tests/game_ir/test_phase60_63.py::test_water_bucket_extinguishes_fire_persists_reentry_and_save"
+ ],
+ "notes": "Saving is intentionally rejected during room loading or an active mini-game; dialogue save/continue preserves the modal state; completed ending saves normally."
+}

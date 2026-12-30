@@ -1,0 +1,181 @@
+{
+ "schema": "dizzy-phase56-59-star-gate-analysis/1",
+ "room_id": 34,
+ "room_id_decimal": 34,
+ "room_name": "Room 0x22 (34)",
+ "hidden_secret_table_entries_in_room": 4,
+ "hidden_secret_entries": [
+  {
+   "source": "world",
+   "table_index": 153,
+   "room_id": 34,
+   "world_x": 328,
+   "y": 72,
+   "flag_byte_group": 19,
+   "flag_bit_mask": 2,
+   "flag_var": "secret.flag_byte19",
+   "score_value": 10,
+   "classification": "world_star"
+  },
+  {
+   "source": "world",
+   "table_index": 154,
+   "room_id": 34,
+   "world_x": 719,
+   "y": 77,
+   "flag_byte_group": 19,
+   "flag_bit_mask": 4,
+   "flag_var": "secret.flag_byte19",
+   "score_value": 10,
+   "classification": "world_star"
+  },
+  {
+   "source": "world",
+   "table_index": 155,
+   "room_id": 34,
+   "world_x": 830,
+   "y": 41,
+   "flag_byte_group": 19,
+   "flag_bit_mask": 8,
+   "flag_var": "secret.flag_byte19",
+   "score_value": 10,
+   "classification": "world_star"
+  },
+  {
+   "source": "world",
+   "table_index": 156,
+   "room_id": 34,
+   "world_x": 110,
+   "y": 161,
+   "flag_byte_group": 19,
+   "flag_bit_mask": 16,
+   "flag_var": "secret.flag_byte19",
+   "score_value": 10,
+   "classification": "world_star"
+  }
+ ],
+ "gate_handler": {
+  "center_world_x": 1040,
+  "half_width": 8,
+  "collision_world_x_range_open_left_right": [
+   1032,
+   1048
+  ],
+  "center_y": 176,
+  "half_height": 60,
+  "vertical_range": [
+   116,
+   236
+  ],
+  "open_condition": "secret.popup_value == 0 ($0770)",
+  "closed_behavior": "collision pushes player world_x back by 2 and forces bounce/dialog/anim",
+  "source": "bank0 $AEEE-$AF61 popup_spin_aeee handler; fixed $FC74 toggles flag bit and DEC $0770"
+ },
+ "gate_handler_in_scene_script_handlers": 0,
+ "gate_handler_in_room_script_stream": 1,
+ "room_script_handlers_kinds": [
+  "oscillating_meter_object",
+  "oscillating_meter_object",
+  "moving_object_h11",
+  "moving_object_h11",
+  "moving_object_h11",
+  "overlap_toggle_object",
+  "overlap_toggle_object",
+  "overlap_toggle_object"
+ ],
+ "room_script_stream_kinds": [
+  "t13_slot_scan",
+  "oam_priority_pass",
+  "meter_bonus_object",
+  "popup_spin_aeee",
+  "screen_y_clamp"
+ ],
+ "room22_star_world_x": [
+  110,
+  328,
+  719,
+  830
+ ],
+ "stars_beyond_gate_center_plus_halfwidth": [],
+ "gate_blocks_star_collection": false,
+ "exit_records_room_0x22": {
+  "bottom": {
+   "evidence": [
+    "phase7:exit_lists[0x22]",
+    "fixed:$C713-$C73B"
+   ],
+   "list_pointer_cpu": "$C814",
+   "records": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x22]",
+      "fixed:$C814",
+      "Phase 28-31: all 50 rooms have scenes; special targets 0x7A-0x7F/0xFF stay unmodeled"
+     ],
+     "load_ticks": 13,
+     "modeled": true,
+     "record_cpu": "$C814",
+     "target_room": 35,
+     "target_scene": "r23",
+     "threshold": 65535
+    }
+   ]
+  },
+  "top": {
+   "evidence": [
+    "phase7:exit_lists[0x22]",
+    "fixed:$C713-$C73B"
+   ],
+   "list_pointer_cpu": "$C80E",
+   "records": [
+    {
+     "evidence": [
+      "phase7:exit_lists[0x22]",
+      "fixed:$C80E",
+      "Phase 28-31: all 50 rooms have scenes; special targets 0x7A-0x7F/0xFF stay unmodeled"
+     ],
+     "modeled": false,
+     "record_cpu": "$C80E",
+     "target_room": 255,
+     "target_scene": null,
+     "threshold": 1000
+    },
+    {
+     "evidence": [
+      "phase7:exit_lists[0x22]",
+      "fixed:$C811",
+      "Phase 28-31: all 50 rooms have scenes; special targets 0x7A-0x7F/0xFF stay unmodeled",
+      "phase32-35: special entry 0x7B stub dispatch modeled"
+     ],
+     "load_ticks": 13,
+     "modeled": true,
+     "record_cpu": "$C811",
+     "special_entry": "0x7B",
+     "target_room": 123,
+     "target_scene": null,
+     "threshold": 65535
+    }
+   ]
+  }
+ },
+ "bank9_entry_analysis": {
+  "special_entry": "0x7B",
+  "entry_trigger": "room 0x22 top exit with world_x > 1000 (first record threshold 1000 -> 0xFF sentinel; second 65535 -> 0x7B)",
+  "bank9_hidden_star_count": 0,
+  "gate_left_edge_x": 1032,
+  "min_world_x_for_bank9_top_exit": 1001,
+  "reachable_before_gate_collision_interval": true
+ },
+ "progression_conclusion": {
+  "circular_dependency_for_250_stars": false,
+  "summary": "All 250 valid star flag bits are unique (210 world + 10 bank10 + 20 bank13 + 10 bank14; world table entry 210 is a room 0xFF terminator sentinel that never matches gameplay room scans). Room 0x22 contains 4 of the world stars, all at world_x <= 830, left of the gate collision interval (1032,1048]. The gate checks $0770==0 (secret.popup_value), which is initialized to 250 at new game ($F92A) and decremented once per star pickup by $FC74. Therefore the gate opens only after all 250 valid stars are collected, but it guards no star or required progression path: no star lies beyond it, room 0x22's bottom exit to room 0x23 is independent of it, and bank 9 (special entry 0x7B, already reachable for world_x > 1000, before the gate's first collision column at world_x 1033) contains zero hidden stars. The 250-star gate is an end-game reward/barrier, not a circular prerequisite. The engine models the gate literally (popup_spin_aeee reads secret.popup_value); no hardcoded counter or gate lowering was added.",
+  "evidence": [
+   "fixed $F92A-$F92C: LDA #$FA; STA $0770 (new game popup_value = 250)",
+   "fixed $FC74-$FC8C: LDA #$07 STA $C011 ... STA $074F,Y; DEC $0770; RTS",
+   "bank0 $AEEE-$AEF1: LDA $0770; BEQ $AF61 (gate skip when 0)",
+   "bank0 $AEF3-$AF04: gate overlap $F84C center $0410, halfwidth $08, y $B0, halfheight $3C",
+   "table.secret_rooms[210] = 255 sentinel (excluded from the 210 world stars)",
+   "table 8F4D bank10 (10), 8D0F bank13 (20), 9260 bank14 (10) hidden secret records"
+  ]
+ }
+}

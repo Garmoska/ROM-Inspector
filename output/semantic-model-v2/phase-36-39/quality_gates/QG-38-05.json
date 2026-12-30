@@ -1,0 +1,11 @@
+{
+  "evidence": [
+    "evidence/special_entry_validation.json",
+    "evidence/minigame_validation.json",
+    "tests/game_ir/test_phase36_39_special_entries.py"
+  ],
+  "id": "QG-38-05",
+  "rationale": "Mini-game start/finish preserves inventory/score/flags and restores player vars per $E129/$E11F/$E142; all result destinations load; bank13 result-1 dynamic return matches destination timing/state; restart/re-entry deterministic.",
+  "status": "PASS",
+  "title": "World Integration"
+}

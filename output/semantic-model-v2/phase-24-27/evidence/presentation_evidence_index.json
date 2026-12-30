@@ -1,0 +1,251 @@
+{
+  "key_rom_evidence": {
+    "door_items_handler1": "T13 records [9,13,14,15,16,17,18,62] -> flags 0..7",
+    "exit_lists": "fixed:$C73C area 3-byte records [threshold,$target]; selection $C713-$C73B",
+    "new_room_static": {
+      "0x11": "bank1 header/exit lists; maps bank2; descriptors bank5; handlers h9 $95?; script stream $A949; ambient $F9D6->$BEFC; bonus group $B252; decor $A30D/$A3C6; bridge $95DA",
+      "0x2D": "handler h12 $9F13, h5 $95D5, h10 $9C51; control machine $BAFC; T13 records; dynamic patches $C388/$C488->136,137; priority pass alt threshold115",
+      "0x2E": "h5/h12/h8 $9991; mine cart $99A2; priority pass alt; meter bonus; bouncing objects; dynamic patches/stream metadata",
+      "0x2F": "h12/h0 objects; bonus group $B129; priority pass alt; decor $A2F9/$A456; dynamic patches $C348/$C448->72,83; exit-list bottom -> 0x2F entry"
+    },
+    "room_headers": "bank1 22-byte headers; maps bank2; descriptors bank5 (17-byte tiles)",
+    "room_table": "bank1:$8003 (51 pointers; 50 T01 headers + special 0x32 non-header $8FD6)",
+    "runtime_calibrations": {
+      "bonus_draw_rng": "bank0:$B1FB (b129) / $B252 (b252) read $0A per entity during tick; v0.16 engine emits oam.b129/b252_draw_attrs events for presentation attrs",
+      "h8_visibility_gate": "bank1:$99B1-$99C3 skip when (x_min_hi-1)>p_hi or (x_max_hi+1)<p_hi; fixes Room 0x2E ticking state/RNG from tick 7178",
+      "nmi_09_gate": "fixed:$D427/$D437/$D49D: PPU/cursor/meter block runs only when RAM $09 != 0; natural load probe ticks 7228-7240/7242 show cursor+meter.timer frozen; v0.16 nmi_tick IR gate models it",
+      "room2f_x_hi_gate": "bank0:$B199-$B19C active-slot sentinel x_hi==0 skips draw"
+    },
+    "scripted_transitions": "bank0:$A5E1 (31 x 13-byte records; door table $A5D4 + 13*(byte9+1))",
+    "secret_combo": "bank0:$8A63-$8AA2 (A+B overlap F84C(288,176,half8,8) -> $03CA=3..6); bank0:$83F8 adds $79 to $03CA",
+    "special_stubs": "fixed:$E190-$E382 bank stubs; 0x32 redirect bank0:$8485-$84A2; 0x33 $84A5-$84AB + $81C2"
+  },
+  "natural_reference_summary": {
+    "fceux_attempt": "n1_route_to_2f FCEUX natural attempt retained; diverged after Room 0x11 due emulator boot/RNG phase (entered Room 0x15 backwards tick 4276, reached 0x2D late tick 7041, never 0x2E/0x2F); documented in discrepancy register D24-04",
+    "load_probe": "n1_route_to_2f_load_probe (natural prefix with RAM snapshots ticks 7226-7245)",
+    "new_capture": "n1_route_to_2f (natural MesenCE controller route 0 -> ... -> 0x2F); 7420 ticks, 29 snapshots/screenshots, natural input only",
+    "preserved_mesen": "Phase 12/13 D1/D2/D3 natural MesenCE captures used as supplementary and reproducibility anchors (n1 prefix identical to preserved D3 7299/7299 frames)",
+    "room2f_probe": "n1_route_to_2f_room2f_probe (natural prefix snapshots/screenshots ticks 7326-7333)"
+  },
+  "rom": {
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "schema": "rom-inspector-phase24-27-presentation-evidence-index/1",
+  "sources": [
+    {
+      "bytes": 262160,
+      "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "id": "target_rom",
+      "matches_expected": true,
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "present": true,
+      "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+    },
+    {
+      "bytes": 1046296,
+      "id": "v0.13_ir",
+      "path": "output/semantic-model-v2/phase-14/vertical_slice/game_ir.json",
+      "present": true,
+      "sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c"
+    },
+    {
+      "bytes": 1073635,
+      "id": "v0.14_ir",
+      "path": "output/semantic-model-v2/phase-16-19/game_ir.json",
+      "present": true,
+      "sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3"
+    },
+    {
+      "bytes": 1097888,
+      "id": "v0.15_ir",
+      "path": "output/semantic-model-v2/phase-20-23/game_ir.json",
+      "present": true,
+      "sha256": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9"
+    },
+    {
+      "bytes": 1960375,
+      "id": "v0.16_ir",
+      "path": "output/semantic-model-v2/phase-24-27/game_ir.json",
+      "present": true,
+      "sha256": "e4b31edefbc30256189aef7743747e7f284a8ba61aece1c30ba3b0e3ee2ad15c"
+    },
+    {
+      "bytes": 779723,
+      "id": "world_graph",
+      "path": "output/semantic-model-v2/phase-24-27/reconstructed/world_graph.json",
+      "present": true,
+      "sha256": "60513bb63a8ccc4bd96a9d0b02245d91928b9777e7942e1865db8da30c098064"
+    },
+    {
+      "bytes": 3621,
+      "id": "world_graph_validation",
+      "path": "output/semantic-model-v2/phase-24-27/evidence/world_graph_validation.json",
+      "present": true,
+      "sha256": "127cede89116063f4f18fa891de9e38ccdbb9bbd014ce098638c9de734134f68"
+    },
+    {
+      "bytes": 336820,
+      "id": "validation_report",
+      "path": "output/semantic-model-v2/phase-24-27/evidence/validation_report.json",
+      "present": true,
+      "sha256": "a551dec5c19260c528904c6dcf0cd9116118f314ce2a8df6b8709dc4e6ce38f0"
+    },
+    {
+      "bytes": 13429,
+      "id": "determinism_report",
+      "path": "output/semantic-model-v2/phase-24-27/evidence/determinism_report.json",
+      "present": true,
+      "sha256": "d63e729472bb65b0c9f0b370e8a37e0bec147785f84d5cc1a36cc0c0b2d9d7fc"
+    },
+    {
+      "bytes": 10042,
+      "id": "preservation_check",
+      "path": "output/semantic-model-v2/phase-24-27/evidence/preservation_check.json",
+      "present": true,
+      "sha256": "2dd8327dfd1e53b7cb41ad14a223f9a53b53590a667bc5ef223cc4fab4c41482"
+    },
+    {
+      "bytes": 14737,
+      "id": "scenario_n1",
+      "path": "output/semantic-model-v2/phase-24-27/scenarios/n1_natural_route_0_to_0x2F.json",
+      "present": true,
+      "sha256": "0ca2c78819668f63c17af9a136ca97bfae2f030859796d97881980f2e78addf8"
+    },
+    {
+      "bytes": 17407,
+      "id": "scenario_load_probe",
+      "path": "output/semantic-model-v2/phase-24-27/scenarios/n1_route_to_2f_load_probe.json",
+      "present": true,
+      "sha256": "f5cdebd0751f679f550650eb91167bf64aab51338abae0a79801f094f55fbb70"
+    },
+    {
+      "bytes": 17373,
+      "id": "scenario_room2f_probe",
+      "path": "output/semantic-model-v2/phase-24-27/scenarios/n1_route_to_2f_room2f_probe.json",
+      "present": true,
+      "sha256": "5433cc2efc780df4cd30016246077f90256dc793a278519fa101c6dee01c212c"
+    },
+    {
+      "bytes": 31247,
+      "id": "capture_n1_manifest",
+      "path": "output/semantic-model-v2/phase-24-27/evidence/mesence_reference/n1_route_to_2f/capture_manifest.json",
+      "present": true,
+      "sha256": "9c50fae0278efc87d45bd0f507ba655573cd7ffafcfb64682eb629dac83f2fbe"
+    },
+    {
+      "bytes": 33648067,
+      "id": "capture_n1_states",
+      "path": "output/semantic-model-v2/phase-24-27/evidence/mesence_reference/n1_route_to_2f/states.ndjson",
+      "present": true,
+      "sha256": "5ac641810408309b861278ee08f6290a649978b5d8ea0deec7bb9c15b196422e"
+    },
+    {
+      "bytes": 22160,
+      "id": "capture_load_probe_manifest",
+      "path": "output/semantic-model-v2/phase-24-27/evidence/mesence_reference/n1_route_to_2f_load_probe/capture_manifest.json",
+      "present": true,
+      "sha256": "96d0a84aaaa406f299d07d85761d89698bb84391127c01b1211742b782b78360"
+    },
+    {
+      "bytes": 10081,
+      "id": "capture_room2f_probe_manifest",
+      "path": "output/semantic-model-v2/phase-24-27/evidence/mesence_reference/n1_route_to_2f_room2f_probe/capture_manifest.json",
+      "present": true,
+      "sha256": "c3da5684c740630ff5de8b2d70e4db1b120f6d74aeadc52a7fca7e85bf4a04c3"
+    },
+    {
+      "bytes": 24107,
+      "id": "fceux_attempt_manifest",
+      "path": "output/semantic-model-v2/phase-24-27/evidence/fceux_reference/n1_route_to_2f/manifest.json",
+      "present": true,
+      "sha256": "9c826e2e38278af79ed3942711022b52638cf37557004534eb3432aaa6f7379b"
+    },
+    {
+      "bytes": 17621623,
+      "id": "preserved_d1_states",
+      "path": "output/semantic-model-v2/phase-13-static/runtime/d1_run1/states.ndjson",
+      "present": true,
+      "sha256": "2328c39f469cdde9beaf96439cb0b9e4cc476818c83060a68bd8656ce20e264c"
+    },
+    {
+      "bytes": 19506874,
+      "id": "preserved_d2_states",
+      "path": "output/semantic-model-v2/phase-13-static/runtime/d2_run1/states.ndjson",
+      "present": true,
+      "sha256": "76cc6a41030e2634ede9bb3e788512274153295e1e7219d94b92af3f6746afc8"
+    },
+    {
+      "bytes": 29483570,
+      "id": "preserved_d3_states",
+      "path": "output/semantic-model-v2/phase-13-static/runtime/d3_run1/states.ndjson",
+      "present": true,
+      "sha256": "fd972559644230f306bff59cb162741de772ae1462f2f90df1da28a20749c012"
+    },
+    {
+      "bytes": null,
+      "id": "phase13_static_rooms_dir",
+      "path": "output/semantic-model-v2/phase-13-static/rooms",
+      "present": false,
+      "sha256": null
+    },
+    {
+      "bytes": 529905,
+      "id": "phase7_room_inventory",
+      "path": "output/semantic-model-v2/phase-7/room_descriptor_inventory.json",
+      "present": true,
+      "sha256": "b4daa801296edb050678a157d25a1ed41614e6b7cb52d87eedc5ea9deb8d3c4d"
+    },
+    {
+      "bytes": null,
+      "id": "phase13a_evidence_dir",
+      "path": "output/semantic-model-v2/phase-13a/evidence",
+      "present": false,
+      "sha256": null
+    },
+    {
+      "bytes": 47339,
+      "id": "phase13_dossiers",
+      "path": "output/semantic-model-v2/phase-13/evidence/room_dossiers.json",
+      "present": true,
+      "sha256": "d49efbfd5c1f33eb1d2d6670ed848bec0b955ec772a6c2156dfd7b95cf959e31"
+    }
+  ],
+  "validation_artifact_sha256": {
+    "determinism_report": "d63e729472bb65b0c9f0b370e8a37e0bec147785f84d5cc1a36cc0c0b2d9d7fc",
+    "ir": "e4b31edefbc30256189aef7743747e7f284a8ba61aece1c30ba3b0e3ee2ad15c",
+    "preservation_check": "2dd8327dfd1e53b7cb41ad14a223f9a53b53590a667bc5ef223cc4fab4c41482",
+    "validation_report": "a551dec5c19260c528904c6dcf0cd9116118f314ce2a8df6b8709dc4e6ce38f0"
+  },
+  "world_graph_summary": {
+    "counts": {
+      "conditionally_reachable_rooms": 11,
+      "exit_list_transitions": 76,
+      "item_gates": 32,
+      "natural_observed_rooms": 9,
+      "naturally_reachable_rooms": 36,
+      "ordinary_rooms": 50,
+      "reachable_through_special_entry_rooms": 2,
+      "scripted_transitions": 31,
+      "special_entries": 8,
+      "special_entry_transitions": 20,
+      "transitions_by_kind": {
+        "exit_list": 76,
+        "scripted_transition": 31,
+        "secret_combo_entry": 4,
+        "special_redirect": 2,
+        "special_stub_result": 14
+      },
+      "transitions_total": 127,
+      "unknown_rooms": 0,
+      "unsatisfiable_conditions": 2,
+      "unused_or_unreferenced_rooms": 1
+    },
+    "rooms": 50,
+    "sha256": "60513bb63a8ccc4bd96a9d0b02245d91928b9777e7942e1865db8da30c098064",
+    "special_entries": 8,
+    "transitions": 127,
+    "validation_all_pass": true,
+    "validation_checks": 17
+  }
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "dizzy-phase68-gameplay-audit/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "scope": [
+  "rooms and transitions",
+  "movement/collision/jumping",
+  "death/respawn/lives",
+  "items/inventory",
+  "NPC dialogue",
+  "12 quest chains",
+  "mini-games 9/10/11/13/14",
+  "stars and 250-star gate",
+  "ending/credits",
+  "save/load",
+  "application input/UI"
+ ],
+ "method": "Reviewed IR procedures/handlers/extensions and prior evidence; replayed the ordinary-input natural route; built closed-loop ordinary-input controllers for all five mini-games; compared Bank 14 behaviour against a fresh MesenCE capture of the original ROM; ran packaged-exe diagnostic self-test and clean-directory release validation.",
+ "working_well": [
+  "New Game -> room 0x00, movement, jumping and room transitions (ordinary route N1 spans 8 rooms, 7420 ticks)",
+  "Door key pickup/use and B-button item pickup/use (records 9, 7, 2) in ordinary play",
+  "All 12 quest handler chains at controlled-entry level (Phase 60-63 tests)",
+  "Movement/traversal/collision/death F004 respawn (CORR-64-03) including packaged-exe selftest",
+  "Save/load roundtrip, autosave, corruption/unsafe rejection, dialogue modal save",
+  "Ending pages/song/completion save/Continue flow",
+  "All five mini-games can be completed with ordinary button inputs and return correctly",
+  "Bank 14 route controller collects 10/10 hidden stars; Bank 10 controller collects 5/10 in one ride"
+ ],
+ "defects_found": [
+  {
+   "id": "CORR-68-01",
+   "severity": "critical",
+   "status": "fixed",
+   "summary": "Bank 10 ending scroll sign inverted causing ending softlock; alignment retry added"
+  }
+ ],
+ "non_defects_investigated": [
+  {
+   "topic": "Bank 14 mc 0x59 dead end",
+   "conclusion": "Reproduced identically in original ROM via MesenCE (hold-down input); faithful dead-end branch, not an engine defect."
+  }
+ ],
+ "remaining_risks_and_limitations": [
+  "Natural 250-star collection and natural ending were not completed in a single playthrough (21 stars across separate scenarios; 229 remain).",
+  "World rooms beyond the 8-room natural route were not traversed with ordinary input in this phase; quest chains rely on controlled-entry handler/state tests.",
+  "Natural world-route entry into the five mini-games was not scripted (all controllers start from controlled entry/doorway state).",
+  "Bank 13 hidden stars (20) were not collected in the ordinary-input controller run.",
+  "Bank 9 mini-game background rendering is minimal/sprites on black in captured frames (presentation approximation noted in visual review)."
+ ],
+ "evidence_levels_used": [
+  "verified through ordinary gameplay input",
+  "completed through a reproducible deterministic input scenario",
+  "tested only through controlled-entry validation",
+  "partially verified",
+  "not verified",
+  "blocked by a confirmed defect"
+ ]
+}

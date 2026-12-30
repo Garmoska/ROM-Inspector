@@ -1,0 +1,27 @@
+{
+  "element_type": "u8",
+  "evidence_refs": [
+    "bank1:$95C0-$95C6",
+    "bank1:$94AD-$94D5"
+  ],
+  "length": 7,
+  "record_count": 7,
+  "record_stride": 1,
+  "semantics": "Handler 4 $9462 room limit selector table $95C0-$95C6 indexed by (room_id+$DB)&$FF (rooms 0x25-0x2B -> indices 0..6); nonzero selects $01xx clamp path, zero $00xx.",
+  "source": {
+    "bank": 1,
+    "cpu": "$95C0",
+    "file_offset": 21968,
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "table_id": "table.t02_handler4_room_limits",
+  "values": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+  ]
+}

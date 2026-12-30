@@ -1,0 +1,229 @@
+{
+ "schema": "dizzy-phase68-quest-playability-matrix/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "classification_vocabulary": [
+  "verified through ordinary gameplay input",
+  "completed through a reproducible deterministic input scenario",
+  "tested only through controlled-entry validation",
+  "partially verified",
+  "not verified",
+  "blocked by a confirmed defect"
+ ],
+ "quests": [
+  {
+   "quest_id": "Q01",
+   "name": "Grand Dizzy's medicine & golden egg",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 3,
+   "rewards": [
+    "golden egg record 48/49",
+    "score +10 per successful use"
+   ],
+   "persistence": [
+    "vars",
+    "compact_48 active/y",
+    "display slot"
+   ],
+   "evidence": [
+    "tool:phase64_67_evidence Q01 engine handler chain",
+    "tests/game_ir/test_phase60_63.py::test_medicine_mixing_phase2_and_medicine_use_reward"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q02",
+   "name": "Pogie cage, Dylan and pygmy cow",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 3,
+   "rewards": [
+    "pygmy cow record 46"
+   ],
+   "persistence": [],
+   "evidence": [
+    "tests/game_ir/test_phase60_63.py::test_cage_catch_and_shopkeeper_bean_slot_persistence",
+    "tests/game_ir/test_phase60_63.py::test_frog_cymbals_pogie_handlers_dialogs_and_repeat_guards"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q03",
+   "name": "Dora's frog and Prince Clumsy's crossbow",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 2,
+   "rewards": [
+    "crossbow record 37"
+   ],
+   "persistence": [],
+   "evidence": [
+    "tests/game_ir/test_phase60_63.py::test_frog_cymbals_pogie_handlers_dialogs_and_repeat_guards"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q04",
+   "name": "Denzil frozen in ice: straw + match -> flippers",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 3,
+   "rewards": [
+    "flippers record 21"
+   ],
+   "persistence": [],
+   "evidence": [
+    "tests/game_ir/test_phase60_63.py::test_dry_straw_match_thaws_denzil_flippers_reward_and_dialog4"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q05",
+   "name": "Dozy, cymbals and the Persian rug",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 2,
+   "rewards": [
+    "rug record 39"
+   ],
+   "persistence": [],
+   "evidence": [
+    "tests/game_ir/test_phase60_63.py::test_frog_cymbals_pogie_handlers_dialogs_and_repeat_guards"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q06",
+   "name": "Pirate rum and dock launch",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 1,
+   "rewards": [
+    "launch trigger"
+   ],
+   "persistence": [],
+   "evidence": [
+    "tests/game_ir/test_phase60_63.py::test_environment_handlers_tile_updates_and_slot_animation_outcomes"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q07",
+   "name": "Trolls, archery, bridge kit and spade",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 2,
+   "rewards": [
+    "skull key record 35 pickup"
+   ],
+   "persistence": [],
+   "evidence": [
+    "tests/game_ir/test_phase64_67.py::test_room1d_archery_doorway_trigger_natural_input",
+    "tests/game_ir/test_phase60_63.py::test_handlers_with_persistent_flags_consumption_and_guards"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q08",
+   "name": "Dragon's lair and golden egg",
+   "passed_handler_validation": true,
+   "classification": "partially verified",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 1,
+   "rewards": [],
+   "persistence": [],
+   "evidence": [
+    "phase-60-63 quest graph Q08",
+    "IR room 0x2E script stream"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q09",
+   "name": "Shamrock and river crossing",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 1,
+   "rewards": [
+    "river crossing state $0746"
+   ],
+   "persistence": [],
+   "evidence": [
+    "tests/game_ir/test_phase60_63.py::test_environment_handlers_tile_updates_and_slot_animation_outcomes"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q10",
+   "name": "Shopkeeper: cow/coin -> magic green bean",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 1,
+   "rewards": [
+    "green bean record 29"
+   ],
+   "persistence": [],
+   "evidence": [
+    "tests/game_ir/test_phase60_63.py::test_cage_catch_and_shopkeeper_bean_slot_persistence"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q11",
+   "name": "Graveyard bucket, water and Zaks' fire",
+   "passed_handler_validation": true,
+   "classification": "tested only through controlled-entry validation",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 2,
+   "rewards": [
+    "fire cleared",
+    "no more burn damage in room 0x24"
+   ],
+   "persistence": [],
+   "evidence": [
+    "tests/game_ir/test_phase60_63.py::test_water_bucket_extinguishes_fire_persists_reentry_and_save"
+   ],
+   "phase68_note": "No new Phase 68 defect found; required handler state transitions pass controlled-entry tests. Not completed in a single natural full-game route."
+  },
+  {
+   "quest_id": "Q12",
+   "name": "250 stars, stargate, Showdown and ending",
+   "passed_handler_validation": true,
+   "classification": "partially verified",
+   "full_natural_route_completed": false,
+   "steps_reviewed": 6,
+   "rewards": [
+    "ending / credits"
+   ],
+   "persistence": [],
+   "evidence": [
+    "output/phase-60-63/star_progression_validation.json",
+    "output/phase-60-63/ending_reconstruction.json",
+    "tests/game_ir/test_phase60_63.py::test_star_progression_all_250_flags_gate_and_persistence",
+    "tests/game_ir/test_phase60_63.py::test_showdown_ending_prerequisites_and_application_flow"
+   ],
+   "phase68_note": "Q12 remains partially verified: 250-star gate and ending flow are validated with controlled prerequisites; natural 250-star collection is not complete."
+  }
+ ],
+ "summary": {
+  "total": 12,
+  "handler_state_passed": 12,
+  "naturally_completed_quests": 0,
+  "controlled_entry_verified": 10,
+  "partial": 2,
+  "note": "All 12 quest chains were re-reviewed; handler/state transitions pass the Phase 60-63 controlled-entry tests. No quest was completed in a single full natural playthrough in Phase 68."
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "phase-52-55-performance/1",
+  "target_fps": 60,
+  "before": {
+    "audit_reported_fps": 32,
+    "measured_120_frames": {
+      "timing_step_render_120": 4.255880000069737,
+      "timing_render_120": 4.062770300079137,
+      "timing_step_120": 0.05704680003691465,
+      "fps_step_render_120": 28.2,
+      "fps_render_120": 29.54
+    },
+    "note": "historical per-pixel renderer measured in this workspace on v0.22 room 0 gameplay"
+  },
+  "after": {
+    "steady_step_render": {
+      "frames": 300,
+      "seconds": 0.3246,
+      "fps": 924.21,
+      "ms_per_frame": 1.082
+    },
+    "render_only": {
+      "frames": 300,
+      "seconds": 0.2447,
+      "fps": 1226.1,
+      "ms_per_frame": 0.816
+    },
+    "step_only": {
+      "frames": 300,
+      "seconds": 0.101,
+      "ms_per_step": 0.3368
+    },
+    "moving_scroll_step_render": {
+      "frames": 120,
+      "seconds": 0.2759,
+      "fps": 434.96,
+      "ms_per_frame": 2.299
+    },
+    "app_update_render_with_audio_dummy": {
+      "frames": 120,
+      "seconds": 0.4224,
+      "fps": 284.09,
+      "ms_per_frame": 3.52,
+      "audio_chunks": 288,
+      "audio_writes": 1096,
+      "audio_available": true,
+      "backend_note": "SDL dummy audio driver; queue drains immediately so chunk generation is upper-bounded"
+    }
+  },
+  "achieved_60fps": true
+}

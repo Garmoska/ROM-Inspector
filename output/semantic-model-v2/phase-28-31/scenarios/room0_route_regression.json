@@ -1,0 +1,20 @@
+{
+  "classification": "natural_controller_input_only",
+  "description": "Room 0 route regression: replay of the preserved natural-input N1 route (7420 ticks, rooms 0x00/0x0D/0x0E/0x0F/0x11/0x2D/0x2E/0x2F) on Game IR v0.17.0 compared tick-for-tick against v0.16.0 common state variables, events and presentation snapshots.",
+  "rooms_expected": [
+    0,
+    13,
+    14,
+    15,
+    17,
+    45,
+    46,
+    47
+  ],
+  "scenario_id": "room0_route_regression",
+  "scenario_ref": "scenarios/n1_natural_route_0_to_0x2F.json",
+  "schema": "rom-inspector-phase28-31-scenario/1",
+  "state_overlay": "all non-ephemeral common variables of v0.16.0 (compared every tick)",
+  "ticks": 7420,
+  "validation_ref": "evidence/natural_regression.json"
+}

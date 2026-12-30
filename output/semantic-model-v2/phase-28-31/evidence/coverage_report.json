@@ -1,0 +1,1154 @@
+{
+  "extracted_coverage": {
+    "missing_data": [],
+    "rooms_extracted": 50,
+    "rooms_total": 50,
+    "unresolved_extraction_fields": [
+      {
+        "detail": "not a bank-1 script stream ($8001)",
+        "field": "aux_pointer_2",
+        "room_id": 16
+      }
+    ]
+  },
+  "playable_coverage": {
+    "data_extracted_not_playable": 1,
+    "fully_playable": 20,
+    "fully_playable_engine_controlled_entry_only": 12,
+    "fully_playable_naturally_validated": 8,
+    "partially_playable": 29,
+    "partially_playable_rooms": [
+      1,
+      5,
+      6,
+      7,
+      11,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "presentation_coverage": {
+    "fully_reconstructed": 20,
+    "missing_or_unresolved": [
+      1,
+      5,
+      6,
+      7,
+      11,
+      16,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "partially_reconstructed": 30,
+    "static_validated": 50
+  },
+  "rows": [
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[0]",
+        "playability_ref": "existing reference (Phase 15-27)",
+        "presentation_config": "0",
+        "scene_id": "room_0",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[0]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": true,
+      "play_status": "fully_playable_reference_naturally_validated",
+      "presentation_status": "fully_reconstructed_reference",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x00",
+      "room_id": 0,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$AA2B"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[1]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[1]",
+        "presentation_config": "1",
+        "scene_id": "r01",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[1]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x01",
+      "room_id": 1,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[2]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[2]",
+        "presentation_config": "2",
+        "scene_id": "r02",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[2]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x02",
+      "room_id": 2,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[3]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[3]",
+        "presentation_config": "3",
+        "scene_id": "r03",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[3]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x03",
+      "room_id": 3,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[4]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[4]",
+        "presentation_config": "4",
+        "scene_id": "r04",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[4]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x04",
+      "room_id": 4,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$9A7D"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[5]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[5]",
+        "presentation_config": "5",
+        "scene_id": "r05",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[5]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x05",
+      "room_id": 5,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$9C92"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[6]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[6]",
+        "presentation_config": "6",
+        "scene_id": "r06",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[6]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x06",
+      "room_id": 6,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$9311"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[7]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[7]",
+        "presentation_config": "7",
+        "scene_id": "r07",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[7]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x07",
+      "room_id": 7,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[8]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[8]",
+        "presentation_config": "8",
+        "scene_id": "r08",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[8]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x08",
+      "room_id": 8,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[9]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[9]",
+        "presentation_config": "9",
+        "scene_id": "r09",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[9]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x09",
+      "room_id": 9,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[10]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[10]",
+        "presentation_config": "10",
+        "scene_id": "r0a",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[10]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x0A",
+      "room_id": 10,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[11]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[11]",
+        "presentation_config": "11",
+        "scene_id": "r0b",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[11]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x0B",
+      "room_id": 11,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[12]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[12]",
+        "presentation_config": "12",
+        "scene_id": "r0c",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[12]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x0C",
+      "room_id": 12,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[13]",
+        "playability_ref": "existing reference (Phase 15-27)",
+        "presentation_config": "13",
+        "scene_id": "room_13",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[13]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": true,
+      "play_status": "fully_playable_reference_naturally_validated",
+      "presentation_status": "fully_reconstructed_reference",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x0D",
+      "room_id": 13,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[14]",
+        "playability_ref": "existing reference (Phase 15-27)",
+        "presentation_config": "14",
+        "scene_id": "room_0e",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[14]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": true,
+      "play_status": "fully_playable_reference_naturally_validated",
+      "presentation_status": "fully_reconstructed_reference",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x0E",
+      "room_id": 14,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[15]",
+        "playability_ref": "existing reference (Phase 15-27)",
+        "presentation_config": "15",
+        "scene_id": "room_15",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[15]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": true,
+      "play_status": "fully_playable_reference_naturally_validated",
+      "presentation_status": "fully_reconstructed_reference",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x0F",
+      "room_id": 15,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[16]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[16]",
+        "presentation_config": "16",
+        "scene_id": "r10",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[16]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [
+        "aux_pointer_2 $8001 is not a stream"
+      ],
+      "naturally_observed": false,
+      "play_status": "data_extracted_not_playable_unused_unreferenced_room",
+      "presentation_status": "partially_reconstructed_data_only_unused_room",
+      "reachability_classification": "unused_or_unreferenced",
+      "room_hex": "0x10",
+      "room_id": 16,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[17]",
+        "playability_ref": "existing reference (Phase 15-27)",
+        "presentation_config": "17",
+        "scene_id": "room_11",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[17]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": true,
+      "play_status": "fully_playable_reference_naturally_validated",
+      "presentation_status": "fully_reconstructed_reference",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x11",
+      "room_id": 17,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$949C"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[18]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[18]",
+        "presentation_config": "18",
+        "scene_id": "r12",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[18]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x12",
+      "room_id": 18,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$A845",
+        "$BBC8",
+        "$F50A",
+        "$F9F5"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[19]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[19]",
+        "presentation_config": "19",
+        "scene_id": "r13",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[19]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": true,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x13",
+      "room_id": 19,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$A996"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[20]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[20]",
+        "presentation_config": "20",
+        "scene_id": "r14",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[20]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x14",
+      "room_id": 20,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[21]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[21]",
+        "presentation_config": "21",
+        "scene_id": "r15",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[21]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x15",
+      "room_id": 21,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$952E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[22]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[22]",
+        "presentation_config": "22",
+        "scene_id": "r16",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[22]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x16",
+      "room_id": 22,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[23]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[23]",
+        "presentation_config": "23",
+        "scene_id": "r17",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[23]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x17",
+      "room_id": 23,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$9C0C",
+        "$AAF2",
+        "$F50A"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[24]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[24]",
+        "presentation_config": "24",
+        "scene_id": "r18",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[24]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x18",
+      "room_id": 24,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[25]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[25]",
+        "presentation_config": "25",
+        "scene_id": "r19",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[25]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x19",
+      "room_id": 25,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$9850"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[26]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[26]",
+        "presentation_config": "26",
+        "scene_id": "r1a",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[26]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x1A",
+      "room_id": 26,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[27]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[27]",
+        "presentation_config": "27",
+        "scene_id": "r1b",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[27]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x1B",
+      "room_id": 27,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[28]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[28]",
+        "presentation_config": "28",
+        "scene_id": "r1c",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[28]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x1C",
+      "room_id": 28,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$8E75",
+        "$8FEF",
+        "$F50A"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[29]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[29]",
+        "presentation_config": "29",
+        "scene_id": "r1d",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[29]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x1D",
+      "room_id": 29,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[30]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[30]",
+        "presentation_config": "30",
+        "scene_id": "r1e",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[30]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x1E",
+      "room_id": 30,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$9793",
+        "$F50A"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[31]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[31]",
+        "presentation_config": "31",
+        "scene_id": "r1f",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[31]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x1F",
+      "room_id": 31,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$9AFE"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[32]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[32]",
+        "presentation_config": "32",
+        "scene_id": "r20",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[32]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x20",
+      "room_id": 32,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$9AFE"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[33]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[33]",
+        "presentation_config": "33",
+        "scene_id": "r21",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[33]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x21",
+      "room_id": 33,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$AEEE"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[34]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[34]",
+        "presentation_config": "34",
+        "scene_id": "r22",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[34]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x22",
+      "room_id": 34,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$A4B6"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[35]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[35]",
+        "presentation_config": "35",
+        "scene_id": "r23",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[35]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x23",
+      "room_id": 35,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$B0F2",
+        "$BB7E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[36]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[36]",
+        "presentation_config": "36",
+        "scene_id": "r24",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[36]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x24",
+      "room_id": 36,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$BB7E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[37]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[37]",
+        "presentation_config": "37",
+        "scene_id": "r25",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[37]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x25",
+      "room_id": 37,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$BB7E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[38]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[38]",
+        "presentation_config": "38",
+        "scene_id": "r26",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[38]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x26",
+      "room_id": 38,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$BB7E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[39]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[39]",
+        "presentation_config": "39",
+        "scene_id": "r27",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[39]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x27",
+      "room_id": 39,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$BB7E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[40]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[40]",
+        "presentation_config": "40",
+        "scene_id": "r28",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[40]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x28",
+      "room_id": 40,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$BB7E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[41]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[41]",
+        "presentation_config": "41",
+        "scene_id": "r29",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[41]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x29",
+      "room_id": 41,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$BB7E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[42]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[42]",
+        "presentation_config": "42",
+        "scene_id": "r2a",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[42]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x2A",
+      "room_id": 42,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$9906",
+        "$BB7E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[43]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[43]",
+        "presentation_config": "43",
+        "scene_id": "r2b",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[43]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x2B",
+      "room_id": 43,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [
+        "$BB7E"
+      ],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[44]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[44]",
+        "presentation_config": "44",
+        "scene_id": "r2c",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[44]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "partially_playable_unmodeled_handlers",
+      "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+      "reachability_classification": "reachable_through_special_entry",
+      "room_hex": "0x2C",
+      "room_id": 44,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": true
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[45]",
+        "playability_ref": "existing reference (Phase 15-27)",
+        "presentation_config": "45",
+        "scene_id": "room_2d",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[45]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": true,
+      "play_status": "fully_playable_reference_naturally_validated",
+      "presentation_status": "fully_reconstructed_reference",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x2D",
+      "room_id": 45,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[46]",
+        "playability_ref": "existing reference (Phase 15-27)",
+        "presentation_config": "46",
+        "scene_id": "room_2e",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[46]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": true,
+      "play_status": "fully_playable_reference_naturally_validated",
+      "presentation_status": "fully_reconstructed_reference",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x2E",
+      "room_id": 46,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[47]",
+        "playability_ref": "existing reference (Phase 15-27)",
+        "presentation_config": "47",
+        "scene_id": "room_2f",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[47]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": true,
+      "play_status": "fully_playable_reference_naturally_validated",
+      "presentation_status": "fully_reconstructed_reference",
+      "reachability_classification": "conditionally_reachable",
+      "room_hex": "0x2F",
+      "room_id": 47,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[48]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[48]",
+        "presentation_config": "48",
+        "scene_id": "r30",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[48]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "reachable_through_special_entry",
+      "room_hex": "0x30",
+      "room_id": 48,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    },
+    {
+      "dynamic_presentation_unresolved": [],
+      "evidence": {
+        "audit_ref": "audit/room_audit.json#rooms[49]",
+        "playability_ref": "evidence/validation_report.json#playability.rows[49]",
+        "presentation_config": "49",
+        "scene_id": "r31",
+        "static_validation_ref": "evidence/validation_report.json#static.rows[49]"
+      },
+      "extracted": true,
+      "extraction_unresolved": [],
+      "naturally_observed": false,
+      "play_status": "fully_playable_engine_validated_no_emulator_capture",
+      "presentation_status": "fully_reconstructed_static_and_dynamic",
+      "reachability_classification": "naturally_reachable",
+      "room_hex": "0x31",
+      "room_id": 49,
+      "static_presentation_validated": true,
+      "unmodeled_gameplay": false
+    }
+  ],
+  "schema": "rom-inspector-phase28-31-coverage/1"
+}

@@ -1,0 +1,27 @@
+{
+  "baseline_failure_set_identical": true,
+  "full_safe_suite": {
+    "baseline_failed_count": 21,
+    "collected": 615,
+    "deselected": 2,
+    "failed_pre_finalize": 22,
+    "full_failed_count": 22,
+    "log": "evidence/tests/pytest_full_safe.log",
+    "missing_baseline_failures": [],
+    "new_failures_vs_baseline": [
+      "FAILED tests/game_ir/test_phase28_31_preservation_manifest.py::test_manifest_and_independent_verification"
+    ],
+    "new_historical_failures": [],
+    "note": "The single extra pre-finalize failure was tests/game_ir/test_phase28_31_preservation_manifest.py::test_manifest_and_independent_verification because artifact_manifest.json did not exist yet when the full suite ran; re-run after finalize passes (24/24 Phase 28-31 tests).",
+    "passed_pre_finalize": 591
+  },
+  "phase28_31_tests": {
+    "failed": 0,
+    "log": "evidence/tests/phase28_31_tests.log",
+    "passed": 24,
+    "phase28_31_tests_log": [
+      "........................                                                 [100%]"
+    ]
+  },
+  "schema": "rom-inspector-phase28-31-test-results/1"
+}

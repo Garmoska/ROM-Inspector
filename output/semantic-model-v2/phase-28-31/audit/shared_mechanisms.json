@@ -1,0 +1,1218 @@
+{
+  "mechanisms": [
+    {
+      "evidence": [
+        "bank0:$A2CC-$A3C5",
+        "Phase 28-31 presentation chr_animation configs"
+      ],
+      "id": "decor_chr_animation_alt_tables",
+      "kind": "presentation",
+      "note": "bank0 $A2CC/$A2DB/$A2EA/$A2F9/$A308/$A30D -> $A319 decor CHR table animation (6 entry points)",
+      "room_count": 10,
+      "rooms": [
+        17,
+        18,
+        20,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        47
+      ],
+      "status": "modeled_new"
+    },
+    {
+      "evidence": [
+        "Game IR v0.16/v0.17 shared engine procedures",
+        "Phase 28-31 audit"
+      ],
+      "id": "exit_transition_check",
+      "kind": "shared",
+      "note": "exit_transition_check",
+      "room_count": 50,
+      "rooms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "Game IR v0.16/v0.17 shared engine procedures",
+        "Phase 28-31 audit"
+      ],
+      "id": "hidden_secret_sprite",
+      "kind": "shared",
+      "note": "hidden_secret_sprite",
+      "room_count": 49,
+      "rooms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "bank0:$8795-$87A4",
+        "Phase 28-31 engine region_decor_b1 profiles"
+      ],
+      "id": "region_decor_b1_const_selectors",
+      "kind": "room_script_handler",
+      "note": "bank0 $8795/$8799/$87A0 constant $B1 selector profiles added to region_decor_b1 config",
+      "room_count": 7,
+      "rooms": [
+        17,
+        18,
+        20,
+        21,
+        22,
+        45,
+        49
+      ],
+      "status": "modeled_new"
+    },
+    {
+      "evidence": [
+        "Game IR v0.16/v0.17 shared engine procedures",
+        "Phase 28-31 audit"
+      ],
+      "id": "room_inline_chr_load",
+      "kind": "shared",
+      "note": "room_inline_chr_load",
+      "room_count": 49,
+      "rooms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "bank0:$A970",
+        "bank0:$A983",
+        "Phase 28-31 engine _op_room_scripts_tick"
+      ],
+      "id": "screen_y_clamp",
+      "kind": "room_script_handler",
+      "note": "bank0 $A970/$A983: clamp player.screen_y to 0x0A when world_x hi byte/lo threshold reached",
+      "room_count": 2,
+      "rooms": [
+        30,
+        34
+      ],
+      "status": "modeled_new"
+    },
+    {
+      "evidence": [
+        "bank0:$AA0B",
+        "Phase 28-31 engine _op_room_scripts_tick"
+      ],
+      "id": "screen_y_clamp_bottom",
+      "kind": "room_script_handler",
+      "note": "bank0 $AA0B: screen_y >= 0xB0 -> screen_y=screen_y_prev=0xBD, vel_y=0",
+      "room_count": 1,
+      "rooms": [
+        19
+      ],
+      "status": "modeled_new"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.ambient_b8c5",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind ambient_b8c5",
+      "room_count": 9,
+      "rooms": [
+        0,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.ambient_bank14_effect",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind ambient_bank14_effect",
+      "room_count": 2,
+      "rooms": [
+        15,
+        18
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.ambient_bank14_effect_befc",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind ambient_bank14_effect_befc",
+      "room_count": 3,
+      "rooms": [
+        17,
+        32,
+        33
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.ambient_overlap_cooldown",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind ambient_overlap_cooldown",
+      "room_count": 2,
+      "rooms": [
+        13,
+        14
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.bank8_scratch_particles",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind bank8_scratch_particles",
+      "room_count": 7,
+      "rooms": [
+        17,
+        18,
+        20,
+        21,
+        22,
+        45,
+        49
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.bonus_entity_group_room11",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind bonus_entity_group_room11",
+      "room_count": 1,
+      "rooms": [
+        17
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.bonus_entity_group_room2f",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind bonus_entity_group_room2f",
+      "room_count": 1,
+      "rooms": [
+        47
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.bridge_animation",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind bridge_animation",
+      "room_count": 1,
+      "rooms": [
+        17
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.control_machine_draw",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind control_machine_draw",
+      "room_count": 1,
+      "rooms": [
+        45
+      ],
+      "status": "presentation"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.decor_animation",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind decor_animation",
+      "room_count": 10,
+      "rooms": [
+        17,
+        18,
+        20,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        47
+      ],
+      "status": "presentation"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.dragon_egg_lair_effect",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind dragon_egg_lair_effect",
+      "room_count": 1,
+      "rooms": [
+        46
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.dynamite_blast_sequence",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind dynamite_blast_sequence",
+      "room_count": 1,
+      "rooms": [
+        47
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.meter_bonus_object",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind meter_bonus_object",
+      "room_count": 27,
+      "rooms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.mine_cart_trigger",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind mine_cart_trigger",
+      "room_count": 1,
+      "rooms": [
+        46
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.oam_priority_pass",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind oam_priority_pass",
+      "room_count": 23,
+      "rooms": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        23,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        48
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.oam_priority_pass_alt",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind oam_priority_pass_alt",
+      "room_count": 3,
+      "rooms": [
+        45,
+        46,
+        47
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.presentation_only",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind presentation_only",
+      "room_count": 5,
+      "rooms": [
+        2,
+        6,
+        18,
+        25,
+        29
+      ],
+      "status": "presentation"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.region_damage_effect",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind region_damage_effect",
+      "room_count": 1,
+      "rooms": [
+        15
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.region_decor_b1",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind region_decor_b1",
+      "room_count": 7,
+      "rooms": [
+        17,
+        18,
+        20,
+        21,
+        22,
+        45,
+        49
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.region_meter_effect",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind region_meter_effect",
+      "room_count": 1,
+      "rooms": [
+        14
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.room_ready_banner",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind room_ready_banner",
+      "room_count": 1,
+      "rooms": [
+        0
+      ],
+      "status": "presentation"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.screen_y_clamp",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind screen_y_clamp",
+      "room_count": 2,
+      "rooms": [
+        30,
+        34
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.screen_y_clamp_bottom",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind screen_y_clamp_bottom",
+      "room_count": 1,
+      "rooms": [
+        19
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.secret_trigger_99fd",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind secret_trigger_99fd",
+      "room_count": 1,
+      "rooms": [
+        15
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.t13_slot_scan",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind t13_slot_scan",
+      "room_count": 49,
+      "rooms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.unmodeled_script_handler",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind unmodeled_script_handler",
+      "room_count": 25,
+      "rooms": [
+        1,
+        5,
+        6,
+        7,
+        18,
+        19,
+        20,
+        22,
+        24,
+        26,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "status": "unmodeled"
+    },
+    {
+      "evidence": [
+        "fixed:$F482-$F507",
+        "fixed:$F4B8-$F4DE",
+        "Phase 28-31 complete shim table"
+      ],
+      "id": "stream.vertical_lift_object",
+      "kind": "room_script_handler",
+      "note": "room-script stream handler kind vertical_lift_object",
+      "room_count": 8,
+      "rooms": [
+        10,
+        11,
+        12,
+        15,
+        36,
+        45,
+        46,
+        47
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.bouncing_meter_object",
+      "kind": "t02_handler",
+      "note": "modeled",
+      "room_count": 12,
+      "rooms": [
+        8,
+        15,
+        23,
+        25,
+        26,
+        29,
+        30,
+        31,
+        35,
+        36,
+        46,
+        48
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "bank1:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.falling_object_h7",
+      "kind": "t02_handler",
+      "note": "T02 handler 7 bank1 $985F: state byte + anim_state==9/overlap sequence, SFX 9, meter +0x61",
+      "room_count": 5,
+      "rooms": [
+        11,
+        18,
+        23,
+        24,
+        35
+      ],
+      "status": "unmodeled"
+    },
+    {
+      "evidence": [
+        "fixed:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.horizontal_moving_platform",
+      "kind": "t02_handler",
+      "note": "modeled",
+      "room_count": 9,
+      "rooms": [
+        18,
+        21,
+        22,
+        27,
+        28,
+        29,
+        31,
+        45,
+        49
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.moving_meter_platform",
+      "kind": "t02_handler",
+      "note": "modeled",
+      "room_count": 12,
+      "rooms": [
+        9,
+        10,
+        11,
+        13,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        26
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "bank1:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.moving_object_h11",
+      "kind": "t02_handler",
+      "note": "T02 handler 11 bank1 $9DF6/$9D5C: 4-byte moving object clamped between table endpoints",
+      "room_count": 7,
+      "rooms": [
+        27,
+        29,
+        30,
+        31,
+        34,
+        35,
+        44
+      ],
+      "status": "unmodeled"
+    },
+    {
+      "evidence": [
+        "fixed:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.oscillating_bonus_object",
+      "kind": "t02_handler",
+      "note": "modeled",
+      "room_count": 6,
+      "rooms": [
+        20,
+        28,
+        39,
+        41,
+        45,
+        46
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "bank1:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.oscillating_object_h1",
+      "kind": "t02_handler",
+      "note": "T02 handler 1 bank1 $929A: x state oscillation +0x40 range, direction -1/+2, meter +0x32 on overlap when dir==2",
+      "room_count": 2,
+      "rooms": [
+        29,
+        30
+      ],
+      "status": "unmodeled"
+    },
+    {
+      "evidence": [
+        "fixed:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.vertical_meter_object",
+      "kind": "t02_handler",
+      "note": "modeled (oscillating_meter_object)",
+      "room_count": 21,
+      "rooms": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        23,
+        24,
+        31,
+        34,
+        35,
+        36,
+        37,
+        44,
+        47,
+        48
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.visited_bonus_pickup",
+      "kind": "t02_handler",
+      "note": "modeled",
+      "room_count": 3,
+      "rooms": [
+        45,
+        46,
+        47
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.visited_object_a",
+      "kind": "t02_handler",
+      "note": "modeled (overlap_toggle_object)",
+      "room_count": 30,
+      "rooms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        33,
+        34,
+        36,
+        42,
+        44,
+        48
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.visited_object_b",
+      "kind": "t02_handler",
+      "note": "modeled (overlap_toggle_object)",
+      "room_count": 30,
+      "rooms": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        33,
+        34,
+        35,
+        41,
+        43,
+        44,
+        48
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "fixed:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.wandering_hazard_object",
+      "kind": "t02_handler",
+      "note": "modeled",
+      "room_count": 11,
+      "rooms": [
+        10,
+        17,
+        18,
+        21,
+        22,
+        24,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "status": "modeled"
+    },
+    {
+      "evidence": [
+        "bank1:$9F8C",
+        "bank1:T02 handler routines",
+        "Phase 28-31 audit"
+      ],
+      "id": "t02.wandering_object_h4",
+      "kind": "t02_handler",
+      "note": "T02 handler 4 bank1 $9462/$942F: 4-byte moving hazard state (world x, y clamp 0x69..0x8A, direction), random motion",
+      "room_count": 6,
+      "rooms": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "status": "unmodeled"
+    },
+    {
+      "evidence": [
+        "Game IR v0.16/v0.17 shared engine procedures",
+        "Phase 28-31 audit"
+      ],
+      "id": "t13.item_use_generic_dispatch",
+      "kind": "shared",
+      "note": "t13.item_use_generic_dispatch",
+      "room_count": 32,
+      "rooms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        45,
+        46,
+        48,
+        49
+      ],
+      "status": "modeled"
+    }
+  ],
+  "schema": "rom-inspector-phase28-31-shared-mechanisms/1"
+}

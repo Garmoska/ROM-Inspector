@@ -1,0 +1,29 @@
+{
+  "gates": [
+    {
+      "gate": "QG-40",
+      "rationale": "Cartridge identity verified (SHA256 6bc07e1f1019..., PRG CRC32 F732C8FD matches NesCartDB ALG-DZ PRG0 row; whole-file CRC32 1A93CBFC documented). 16 sources catalogued with provenance; Gold/Aladdin/DOS/Green/Superior editions separated; 23 claims carry verification status; crossbow control contradiction resolved (D01 RESOLVED); unsupported claims not implemented.",
+      "status": "PASS",
+      "title": "External Research Integrity"
+    },
+    {
+      "gate": "QG-41",
+      "rationale": "Bank13 full literal main loop/track collision/objects/obstacles/all 4 exits+crash implemented and matches MesenCE tick-for-tick on 12/13 tracked fields for 370 ticks (c74 frame-phase residual), destination commits at exact tick 237 for exits 2/3/4; shared $E08A/$DFE0 ROM map reader and exact $CDA4 implemented; new outcome captures verify bank14 exits 2/3, bank9 goal/FF precedence, bank10 death/ending (rooms match; timing/cutscene residuals). Banks 9/10/11/14 deeper bodies (tile movement/hazards/entities/cutscene/special completion) remain only partially reconstructed on top of v0.19; emulator fail/crash returns blocked by shared F004 life-lost screen waiting for input. Bank13 884 discrepancy reconciled as 372+140+372 gameplay-core variable-ticks (prologue tick excluded) vs narrower 13-field window starting tick164.",
+      "status": "PARTIAL",
+      "title": "Gameplay Mechanics"
+    },
+    {
+      "gate": "QG-42",
+      "rationale": "Dynamic presentation inventory covers 216 checkpoint sets and 1512 artifacts across all five mini-games; CHR-RAM, physical/PPU nametables, palette, OAM, RAM and screenshots hashed bytewise with per-capture delta analysis; ROM D98B/$DF2C graphics descriptor pointers inventoried. Engine renderer remains main-game only (no per-frame minigame pixel/CHR/NT/OAM replay), classified residual with quantified checkpoint deltas.",
+      "status": "PARTIAL",
+      "title": "Presentation Fidelity"
+    },
+    {
+      "gate": "QG-43",
+      "rationale": "v0.20.0 additive; v0.13-v0.19 anchors/hashes unchanged (True); determinism True; full safe suite failure set identical to baseline=True (baseline 21, current 21, new 0); consistent performance protocol (v0.20/v0.19 tick ratio 1.0182, room load ~1.0314, bank13 mg tick 1.1068); docs/manifests generated.",
+      "status": "PASS",
+      "title": "Integration and Stability"
+    }
+  ],
+  "schema": "rom-inspector-phase40-43-quality-gates/1"
+}

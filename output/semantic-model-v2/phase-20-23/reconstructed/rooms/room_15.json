@@ -1,0 +1,30 @@
+{
+  "room": {
+    "block_map_ref": "raw.room15_map",
+    "evidence": [
+      "FCEUX m3_room0f_lift Room 0x0F checkpoints (ticks 944..1895): entry, hidden secret, T13 record 59 pickup, lift item use/ride",
+      "room_15 room_script_stream entry order 1 oam_priority_pass priority_threshold 214",
+      "palette snapshot frame 3705 + RAM $DB=2C"
+    ],
+    "hud_restore_palette_ref": "palette.room15_bg",
+    "playfield_backdrop_color": 44,
+    "playfield_palette_ref": "palette.room15_bg",
+    "priority_pass": {
+      "kind": "oam_priority_pass",
+      "note": "Runs before meter_bonus/lift stream entries, so those later sprites keep their original attrs.",
+      "rom_handler": "bank8:$B8A3 (called $F4B8, stream entry order 1, parameter $D6=214)",
+      "stream_order": 1,
+      "threshold": 214
+    },
+    "room_id": 15,
+    "scene_id": "room_15",
+    "sprite_palette_ref": "palette.room15_sprites",
+    "tilemap_ref": "tilemap.room15",
+    "width_blocks": 85
+  },
+  "schema": "rom-inspector-phase20-23-room-presentation/1",
+  "shared": {
+    "meter_hud_ref": "reconstructed/meter_hud/meter_hud.json",
+    "raster_ref": "reconstructed/presentation/multi_room_presentation.json"
+  }
+}

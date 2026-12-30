@@ -17,6 +17,51 @@ output/analysis-run/ROM_ANALYSIS_REPORT.md
 
 ---
 
+## 0. Player desktop application (Phase 52-55)
+
+The reconstructed game now has a player-facing desktop application built on the deterministic **Game IR v0.22.0**
+engine (all 50 rooms). Historical Game IR versions remain available for developer diagnostics via `--game-ir`.
+
+```powershell
+# from any working directory:
+python runtime/run_game.py
+python runtime/run_room0_prototype.py      # backwards-compatible alias
+python -m game_ir.presentation             # module entry point (needs src on PYTHONPATH)
+python runtime/run_game.py --diagnostics  # prints loaded Game IR version / rooms / resource validation
+```
+
+Controls:
+
+| Input | Action |
+|---|---|
+| Arrow keys | Move / menu navigation |
+| Z or Space | A (jump) |
+| X | B (action / interact) |
+| Enter | Start / menu select |
+| Right Shift | Select |
+| Esc | Pause overlay / back / exit |
+| F3 or ` | Debug overlay (shows loaded Game IR version) |
+
+Gamepads are supported through pygame joystick (D-pad/hat, left stick, A/B, Start/Select); disconnecting or losing
+focus clears all held inputs. The application provides title/New Game/Continue/Options/Exit, pause (Resume, Restart,
+Save Game, Return to Title), game-over Restart/Title, versioned atomic JSON saves (`<data dir>/savegame.json`) and
+separate persisted settings (`<data dir>/settings.json`). Original NES music and SFX are synthesized from the
+engine's existing `apu.register_write` stream by `game_ir.systems.apu_synth` and played through `pygame.mixer`.
+
+Release resources live in `release/game_ir/game_ir.json` (byte-identical v0.22.0, SHA-256
+`c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a`) plus `release/game_ir/assets/` and
+`release/config/default_settings.json`. The runtime never depends on historical `output/semantic-model-v2/phase-*`
+directories, the original ROM, an emulator or Ghidra.
+
+Build the Windows one-folder desktop release (PyInstaller 6+):
+
+```powershell
+python -m PyInstaller --noconfirm --clean packaging/dizzy_reconstruction.spec
+# result: dist/DizzyReconstruction/DizzyReconstruction.exe (runs standalone from a clean directory)
+```
+
+---
+
 ## 1. What the PoC demonstrates
 
 | Stage | Mechanism | Result on the Dizzy run |

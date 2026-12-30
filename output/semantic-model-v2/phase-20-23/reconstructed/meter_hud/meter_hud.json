@@ -1,0 +1,151 @@
+{
+  "animation": {
+    "bottom_x_slots": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "display_var": "meter.display",
+    "flash_attr": 1,
+    "flash_display_min": 64,
+    "flash_frame_mask": 16,
+    "frame_var": "frame",
+    "note": "Per frame: $32 = display>>1; for slots 11..16: if $32 bit7 set keep, else $32 = ($32-8)&0xFF; x = ($32+$68)&0xFF; attr = 1 when display>=0x40 and (frame&0x10)!=0 else 0, also written to top-row attr slots 3..8 via $020E/$0212/.../$0222. Slots 10 and 17 keep their $F2CD values. FCEUX s6_meter_hud ticks 524..630 and scenario A ticks 1457..1601 match exactly.",
+    "routine": "fixed:$C13F-$C17A (called per frame from $C01A when $F5|$AA != 0)",
+    "step": 8,
+    "top_attr_slots": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "x_base": 104
+  },
+  "events": {
+    "note": "meter.hud_redraw is emitted by the v0.15 engine wherever the original calls $F2CD ($F328 end for every mode==0 meter_add including the negative clamp branch, and scene_load_ready when $F5 != 0 emulating bank0 $8515). hud.refresh is the existing v0.10+ event emitted by $F374/$F3AC when timer reaches 0 and mode==0.",
+    "redraw_event": "meter.hud_redraw",
+    "restore_event": "hud.refresh"
+  },
+  "evidence": [
+    "ROM fixed:$F328-$F373 meter add calls $F2CD before $F374",
+    "ROM fixed:$F2CD-$F326 OAM slots 2..17 + $D2F5/$D2FD packets",
+    "ROM fixed:$F374 meter_tick timer expiry calls $F3AC ($D305/$D30D + $C042)",
+    "ROM fixed:$C01A-$C13F($C042/$C13F) per-frame HUD OAM dispatch and meter animation",
+    "ROM bank0:$84E0-$8515 room load calls $C042 then $F2CD if $F5 != 0",
+    "FCEUX s6_meter_hud natural Room 0 jump-triggered meter +4 (ticks 524..626)",
+    "FCEUX m1_room0e_room0d natural scenario A meter +6/+12/+18 in Room 0x0D (ticks 1457..1572)",
+    "FCEUX m2_room0e_meter natural scenario A Room 0x0E meter +20/decay/refresh (ticks 2030..2731)"
+  ],
+  "oam": {
+    "bottom_row": {
+      "attr": 0,
+      "slots": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "source": "fixed:$F2CD-$F30C writes bottom row y=$D4 tile #$56 (slot 10 $0229 overwritten to $5D), x=$60; attr 0",
+      "tile_first": 93,
+      "tile_rest": 86,
+      "x": 96,
+      "y": 212
+    },
+    "top_row": {
+      "attr": 0,
+      "slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": "fixed:$F2CD-$F30A writes $0200+X/$0220+X top row y=$CC; tiles from $F320,Y; x=$32 from $5C step 8; attr 0",
+      "tiles": [
+        87,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        87
+      ],
+      "x_start": 92,
+      "x_step": 8,
+      "y": 204
+    }
+  },
+  "schema": "rom-inspector-phase20-23-meter-hud/1",
+  "source": "fixed:$F328-$F373 ($F2CD call at $F370), fixed:$F2CD-$F326 (base OAM slots 2..17 + $DA5A queue packets $D2F5/$D2FD), fixed:$F3AC/$C042 (timer expiry restore packets $D305/$D30D + inventory OAM), fixed:$C01A-$C13F (HUD raster OAM dispatch to $C042 or $C13F), bank0:$84E0-$8515 (room load calls $C042 then $F2CD when $F5 != 0)",
+  "state_vars": {
+    "display_var": "meter.display",
+    "mode_var": "player.mode",
+    "timer_var": "meter.timer",
+    "value_var": "meter.value"
+  },
+  "vram_updates": {
+    "active": [
+      {
+        "bytes": "01a72e04e1dfdfe1",
+        "col": 14,
+        "rom_stream": "$D2F5",
+        "values": [
+          225,
+          223,
+          223,
+          225
+        ]
+      },
+      {
+        "bytes": "01a73104e1dfdff3",
+        "col": 17,
+        "rom_stream": "$D2FD",
+        "values": [
+          225,
+          223,
+          223,
+          243
+        ]
+      }
+    ],
+    "layout": "NMI $DA92 type-1 packets with PPUCTRL vertical increment (+32): PPU addresses $272E and $2731 = nametable 1 rows 25..28 columns 14 and 17 (mapped to shared HUD tilemap rows 1..4).",
+    "note": "Restore column values equal the default tilemap.hud_raster rows 25..28 columns 14/17; the model uses the default tilemap whenever !meter_active. Packet queued at tick t drains in the NMI at start of tick t+1 (nametable snapshot alignment t-1; screenshot alignment t).",
+    "restore": [
+      {
+        "bytes": "01a72e04edf1f1fe",
+        "col": 14,
+        "rom_stream": "$D305",
+        "values": [
+          237,
+          241,
+          241,
+          254
+        ]
+      },
+      {
+        "bytes": "01a73104edf1f1ff",
+        "col": 17,
+        "rom_stream": "$D30D",
+        "values": [
+          237,
+          241,
+          241,
+          255
+        ]
+      }
+    ]
+  }
+}

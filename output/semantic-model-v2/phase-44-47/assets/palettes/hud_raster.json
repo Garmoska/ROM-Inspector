@@ -1,0 +1,33 @@
+{
+  "colors": [
+    13,
+    6,
+    22,
+    38,
+    13,
+    41,
+    25,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    6,
+    29,
+    16
+  ],
+  "confidence": "CONFIRMED_BY_REFERENCE_SCREENSHOT_AND_ROM_CODE",
+  "evidence_refs": [
+    "bank8:$8118-$816E mid-frame palette writes: $3F02=$16 $3F03=$26 $3F00=$0D $3F01=$06 $3F05=$29 $3F06=$19 $3F07=$26",
+    "bank8:$8200-$8291 restores RAM $DC-$EA full palette ($3F04 remains $0D, $3F08-$3F0F unchanged)",
+    "validation:frame 899 FCEUX screenshot HUD region rendered pixel-exact (0/8192 mismatches) with these palette values"
+  ],
+  "format": "nes_2c02_color_indices",
+  "palette_id": "palette.hud_raster",
+  "source": {
+    "bank": 8,
+    "cpu": "$8118-$816E",
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "classification": "controlled_entry_direct_state_injection_NOT_natural",
+  "event_addrs": [
+    "8BC0",
+    "8C2C",
+    "96AA",
+    "9754",
+    "976C",
+    "D0C8",
+    "D3F4",
+    "F98D",
+    "A845",
+    "D521",
+    "D7BF",
+    "DA5A",
+    "DA92",
+    "FC11",
+    "CDA4"
+  ],
+  "injections": {
+    "20": [
+      [
+        "u16",
+        156,
+        430
+      ],
+      [
+        160,
+        172
+      ],
+      [
+        163,
+        172
+      ],
+      [
+        165,
+        17
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        171,
+        0
+      ],
+      [
+        172,
+        1
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        1853,
+        1
+      ]
+    ],
+    "21": [
+      [
+        165,
+        17
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ],
+    "22": [
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ],
+    "40": [
+      [
+        "u16",
+        156,
+        64
+      ],
+      [
+        160,
+        196
+      ],
+      [
+        163,
+        196
+      ],
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        171,
+        0
+      ],
+      [
+        172,
+        0
+      ],
+      [
+        242,
+        0
+      ]
+    ],
+    "41": [
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ],
+    "59": [
+      [
+        "u16",
+        156,
+        501
+      ],
+      [
+        160,
+        196
+      ],
+      [
+        163,
+        196
+      ],
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        171,
+        0
+      ],
+      [
+        172,
+        0
+      ],
+      [
+        242,
+        0
+      ]
+    ],
+    "60": [
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ],
+    "80": [
+      [
+        "u16",
+        156,
+        870
+      ],
+      [
+        160,
+        100
+      ],
+      [
+        163,
+        100
+      ],
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        171,
+        0
+      ],
+      [
+        172,
+        1
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        1433,
+        19
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        149,
+        0
+      ],
+      [
+        150,
+        0
+      ],
+      [
+        151,
+        0
+      ],
+      [
+        152,
+        0
+      ]
+    ]
+  },
+  "notes": "Controlled-entry route to room 0x11; at tick 80 player is placed at the axe item-use handler hitbox (870,100) with active inventory record 19 in $0599 and B pressed at ticks 83-84. Captures item-use dispatch, animation state 16->17, deferred tile updates 137/136 and score +10. Controlled entry NOT natural.",
+  "route_schedule": [
+    {
+      "from_room": 0,
+      "kind": "script",
+      "tick": 20,
+      "to": 14,
+      "transition": "room0_to_room0e"
+    },
+    {
+      "from_room": 14,
+      "kind": "exit",
+      "side": "bottom",
+      "tick": 40,
+      "to": 15,
+      "wx": 64
+    },
+    {
+      "from_room": 15,
+      "kind": "exit",
+      "side": "bottom",
+      "tick": 59,
+      "to": 17,
+      "wx": 501
+    }
+  ],
+  "sample_stride": 1,
+  "scenario_id": "controlled_itemuse_room0x11_axe",
+  "snapshot_ticks": [
+    77,
+    78,
+    80,
+    85,
+    93,
+    103,
+    108,
+    123,
+    157
+  ],
+  "ticks": 158,
+  "validation_type": "controlled_entry_direct_state_injection",
+  "windows": [
+    {
+      "actions": [
+        "b"
+      ],
+      "end_tick": 84,
+      "start_tick": 83
+    }
+  ]
+}

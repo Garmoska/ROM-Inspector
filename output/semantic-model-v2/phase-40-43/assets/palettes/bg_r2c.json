@@ -1,0 +1,82 @@
+{
+  "colors": [
+    13,
+    32,
+    16,
+    0,
+    13,
+    38,
+    22,
+    6,
+    13,
+    44,
+    16,
+    0,
+    13,
+    22,
+    16,
+    0
+  ],
+  "confidence": "STATIC",
+  "decoding_method": "room palette block: 3-byte sprite override + 3 x 13-byte variants; bank1 $BE00-$BE65 loads variant[0] into $0183-$0192 (backdrop $0183=$DB, $0D separators) then copies to $DB-$EA",
+  "evidence_refs": [
+    "bank1:$BC8C",
+    "bank1:$BE00-$BE65"
+  ],
+  "format": "nes_2c02_color_indices",
+  "palette_id": "palette.r2c_bg",
+  "source": {
+    "bank": 1,
+    "cpu": "$BC8C=block; variant0 $BC8F-$BC9B",
+    "prg_offset": 31884,
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "variant_selected_initially": 0,
+  "variants": [
+    [
+      13,
+      32,
+      16,
+      0,
+      38,
+      22,
+      6,
+      44,
+      16,
+      0,
+      22,
+      16,
+      0
+    ],
+    [
+      13,
+      32,
+      16,
+      0,
+      38,
+      22,
+      6,
+      1,
+      16,
+      0,
+      22,
+      16,
+      0
+    ],
+    [
+      13,
+      32,
+      16,
+      0,
+      38,
+      22,
+      6,
+      13,
+      16,
+      0,
+      22,
+      16,
+      0
+    ]
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "completeness": "complete",
+  "element_type": "u8",
+  "evidence_refs": [
+    "bank1:$9F13-$9F89",
+    "bank1:$9074-$908E",
+    "phase13:T02 handler 12"
+  ],
+  "fields": [
+    "world_x_lo",
+    "world_x_hi",
+    "screen_y"
+  ],
+  "length": 27,
+  "record_count": 9,
+  "record_stride": 3,
+  "semantics": "9 x 3-byte T02 handler-12 records [world_x_lo,world_x_hi,screen_y]; indexed by T02 parameter in $9F13",
+  "source": {
+    "bank": 1,
+    "cpu": "$9074",
+    "file_offset": 20596,
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "table_id": "table.t02_handler12_visited_bonus",
+  "values": [
+    110,
+    0,
+    50,
+    48,
+    2,
+    140,
+    251,
+    4,
+    135,
+    86,
+    4,
+    150,
+    152,
+    3,
+    50,
+    204,
+    1,
+    150,
+    81,
+    4,
+    70,
+    206,
+    4,
+    140,
+    224,
+    6,
+    70
+  ]
+}

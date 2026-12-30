@@ -1,0 +1,67 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$9AFE",
+      "handler_shim_cpu": "$9AFE",
+      "kind": "unmodeled_script_handler",
+      "note": "$9AFE modifies $A0/$A3 (player position/mode scratch) not reconstructed",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 39678,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 1,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 2
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 8,
+      "handler_cpu": "$B8A3",
+      "handler_shim_cpu": "$F4B8",
+      "kind": "oam_priority_pass",
+      "note": "$F4B8 1 param -> bank8 $B8A3 OAM priority pass",
+      "order": 2,
+      "parameter_bytes_hex": "2e",
+      "parameters": {
+        "priority_threshold": 46
+      },
+      "shim_int": 62648,
+      "stream_offset": 4
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 14,
+      "handler_cpu": "$BEFC",
+      "handler_shim_cpu": "$F9D6",
+      "kind": "ambient_bank14_effect_befc",
+      "note": "$F9D6 -> bank14 $BEFC ambient effect",
+      "order": 3,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 63958,
+      "stream_offset": 7
+    }
+  ],
+  "room_hex": "0x20",
+  "room_id": 32,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$B0F8",
+  "stream_length": 11,
+  "stream_resource": "table.aux_script_stream_r20",
+  "terminator_hex": "0000"
+}

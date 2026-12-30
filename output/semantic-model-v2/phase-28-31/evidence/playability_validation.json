@@ -1,0 +1,1203 @@
+{
+  "classification": "controlled_entry_state_injection_engine_test_only_not_natural",
+  "deterministic_rooms": 42,
+  "partially_playable": 29,
+  "playable_controlled_entry": 13,
+  "rooms_total": 42,
+  "rows": [
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 632,
+        "music.request": 1,
+        "oam.fc11_draw": 37
+      },
+      "final_state": {
+        "player.screen_y": 176,
+        "player.world_x": 58,
+        "scene.room_id": 1,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x01",
+      "room_id": 1,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 36
+      },
+      "started_room": 1,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$AA2B"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 632,
+        "music.request": 1,
+        "oam.fc11_draw": 37
+      },
+      "final_state": {
+        "player.screen_y": 176,
+        "player.world_x": 58,
+        "scene.room_id": 2,
+        "score": 10
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x02",
+      "room_id": 2,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 36
+      },
+      "started_room": 2,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "t02.object_triggered": 1
+      },
+      "final_state": {
+        "player.screen_y": 80,
+        "player.world_x": 58,
+        "scene.room_id": 3,
+        "score": 0
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x03",
+      "room_id": 3,
+      "spawn": {
+        "screen_y": 104,
+        "world_x": 36
+      },
+      "started_room": 3,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 152,
+        "player.world_x": 58,
+        "scene.room_id": 4,
+        "score": 0
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x04",
+      "room_id": 4,
+      "spawn": {
+        "screen_y": 144,
+        "world_x": 36
+      },
+      "started_room": 4,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 633,
+        "music.request": 1,
+        "oam.fc11_draw": 79
+      },
+      "final_state": {
+        "player.screen_y": 176,
+        "player.world_x": 58,
+        "scene.room_id": 5,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x05",
+      "room_id": 5,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 36
+      },
+      "started_room": 5,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$9A7D"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 633,
+        "music.request": 1,
+        "oam.fc11_draw": 79
+      },
+      "final_state": {
+        "player.screen_y": 144,
+        "player.world_x": 138,
+        "scene.room_id": 6,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x06",
+      "room_id": 6,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 116
+      },
+      "started_room": 6,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$9C92"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 176,
+        "player.world_x": 138,
+        "scene.room_id": 7,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x07",
+      "room_id": 7,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 116
+      },
+      "started_room": 7,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$9311"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "scene.exit_transition": 1,
+        "scene.room_loaded": 1,
+        "scene.slot_init": 1
+      },
+      "final_state": {
+        "player.screen_y": 156,
+        "player.world_x": 32324,
+        "scene.room_id": 9,
+        "score": 10
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x08",
+      "room_id": 8,
+      "spawn": {
+        "screen_y": 144,
+        "world_x": 324
+      },
+      "started_room": 8,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "scene.exit_transition": 1,
+        "scene.room_loaded": 1,
+        "scene.slot_init": 1
+      },
+      "final_state": {
+        "player.screen_y": 100,
+        "player.world_x": 32932,
+        "scene.room_id": 10,
+        "score": 10
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x09",
+      "room_id": 9,
+      "spawn": {
+        "screen_y": 88,
+        "world_x": 804
+      },
+      "started_room": 9,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "scene.exit_transition": 1,
+        "scene.room_loaded": 1,
+        "scene.slot_init": 1
+      },
+      "final_state": {
+        "player.screen_y": 156,
+        "player.world_x": 32548,
+        "scene.room_id": 11,
+        "score": 10
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x0A",
+      "room_id": 10,
+      "spawn": {
+        "screen_y": 144,
+        "world_x": 292
+      },
+      "started_room": 10,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 120,
+        "player.world_x": 218,
+        "scene.room_id": 11,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x0B",
+      "room_id": 11,
+      "spawn": {
+        "screen_y": 112,
+        "world_x": 196
+      },
+      "started_room": 11,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": [
+        7
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 184,
+        "player.world_x": 518,
+        "scene.room_id": 12,
+        "score": 0
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x0C",
+      "room_id": 12,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 500
+      },
+      "started_room": 12,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 168,
+        "player.world_x": 58,
+        "scene.room_id": 16,
+        "score": 0
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x10",
+      "room_id": 16,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 36
+      },
+      "started_room": 16,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "scene.exit_transition": 1
+      },
+      "final_state": {
+        "player.screen_y": 179,
+        "player.world_x": 30505,
+        "scene.room_id": 17,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x12",
+      "room_id": 18,
+      "spawn": {
+        "screen_y": 88,
+        "world_x": 300
+      },
+      "started_room": 18,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$949C"
+      ],
+      "unmodeled_t02_handlers": [
+        7
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 112,
+        "player.world_x": 126,
+        "scene.room_id": 19,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x13",
+      "room_id": 19,
+      "spawn": {
+        "screen_y": 88,
+        "world_x": 100
+      },
+      "started_room": 19,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$A845",
+        "$BBC8",
+        "$F50A",
+        "$F9F5"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 144,
+        "player.world_x": 75,
+        "scene.room_id": 20,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x14",
+      "room_id": 20,
+      "spawn": {
+        "screen_y": 128,
+        "world_x": 44
+      },
+      "started_room": 20,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$A996"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 766,
+        "meter.hud_redraw": 9,
+        "unresolved_behavior": 64
+      },
+      "final_state": {
+        "player.screen_y": 168,
+        "player.world_x": 150,
+        "scene.room_id": 21,
+        "score": 0
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x15",
+      "room_id": 21,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 156
+      },
+      "started_room": 21,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "unresolved_behavior": 56
+      },
+      "final_state": {
+        "player.screen_y": 104,
+        "player.world_x": 288,
+        "scene.room_id": 22,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x16",
+      "room_id": 22,
+      "spawn": {
+        "screen_y": 96,
+        "world_x": 284
+      },
+      "started_room": 22,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$952E"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 633,
+        "music.request": 1,
+        "oam.fc11_draw": 39
+      },
+      "final_state": {
+        "player.screen_y": 176,
+        "player.world_x": 122,
+        "scene.room_id": 23,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x17",
+      "room_id": 23,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 100
+      },
+      "started_room": 23,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": [
+        7
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 631,
+        "music.request": 1,
+        "oam.fc11_draw": 39
+      },
+      "final_state": {
+        "player.screen_y": 176,
+        "player.world_x": 162,
+        "scene.room_id": 24,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x18",
+      "room_id": 24,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 140
+      },
+      "started_room": 24,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$9C0C",
+        "$AAF2",
+        "$F50A"
+      ],
+      "unmodeled_t02_handlers": [
+        7
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 695,
+        "meter.hud_redraw": 4,
+        "t02.object_triggered": 1
+      },
+      "final_state": {
+        "player.screen_y": 144,
+        "player.world_x": 172,
+        "scene.room_id": 25,
+        "score": 8
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x19",
+      "room_id": 25,
+      "spawn": {
+        "screen_y": 136,
+        "world_x": 172
+      },
+      "started_room": 25,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 168,
+        "player.world_x": 106,
+        "scene.room_id": 26,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x1A",
+      "room_id": 26,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 84
+      },
+      "started_room": 26,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$9850"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 633,
+        "music.request": 1,
+        "oam.fc11_draw": 39
+      },
+      "final_state": {
+        "player.screen_y": 112,
+        "player.world_x": 202,
+        "scene.room_id": 27,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x1B",
+      "room_id": 27,
+      "spawn": {
+        "screen_y": 104,
+        "world_x": 180
+      },
+      "started_room": 27,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": [
+        11
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "scene.exit_transition": 1,
+        "scene.room_loaded": 1,
+        "scene.slot_init": 1
+      },
+      "final_state": {
+        "player.screen_y": 112,
+        "player.world_x": 37540,
+        "scene.room_id": 29,
+        "score": 10
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x1C",
+      "room_id": 28,
+      "spawn": {
+        "screen_y": 104,
+        "world_x": 964
+      },
+      "started_room": 28,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 112,
+        "player.world_x": 154,
+        "scene.room_id": 29,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x1D",
+      "room_id": 29,
+      "spawn": {
+        "screen_y": 104,
+        "world_x": 132
+      },
+      "started_room": 29,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$8E75",
+        "$8FEF",
+        "$F50A"
+      ],
+      "unmodeled_t02_handlers": [
+        1,
+        11
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 96,
+        "player.world_x": 58,
+        "scene.room_id": 30,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x1E",
+      "room_id": 30,
+      "spawn": {
+        "screen_y": 88,
+        "world_x": 36
+      },
+      "started_room": 30,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": [
+        1,
+        11
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 144,
+        "player.world_x": 218,
+        "scene.room_id": 31,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x1F",
+      "room_id": 31,
+      "spawn": {
+        "screen_y": 136,
+        "world_x": 196
+      },
+      "started_room": 31,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$9793",
+        "$F50A"
+      ],
+      "unmodeled_t02_handlers": [
+        11
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 152,
+        "player.world_x": 130,
+        "scene.room_id": 32,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x20",
+      "room_id": 32,
+      "spawn": {
+        "screen_y": 152,
+        "world_x": 108
+      },
+      "started_room": 32,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$9AFE"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 633,
+        "music.request": 1,
+        "oam.fc11_draw": 39
+      },
+      "final_state": {
+        "player.screen_y": 88,
+        "player.world_x": 122,
+        "scene.room_id": 33,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x21",
+      "room_id": 33,
+      "spawn": {
+        "screen_y": 88,
+        "world_x": 100
+      },
+      "started_room": 33,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$9AFE"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 632,
+        "music.request": 1,
+        "oam.fc11_draw": 69
+      },
+      "final_state": {
+        "player.screen_y": 176,
+        "player.world_x": 122,
+        "scene.room_id": 34,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x22",
+      "room_id": 34,
+      "spawn": {
+        "screen_y": 168,
+        "world_x": 100
+      },
+      "started_room": 34,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$AEEE"
+      ],
+      "unmodeled_t02_handlers": [
+        11
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 633,
+        "music.request": 1,
+        "oam.fc11_draw": 79
+      },
+      "final_state": {
+        "player.screen_y": 112,
+        "player.world_x": 58,
+        "scene.room_id": 35,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x23",
+      "room_id": 35,
+      "spawn": {
+        "screen_y": 104,
+        "world_x": 36
+      },
+      "started_room": 35,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$A4B6"
+      ],
+      "unmodeled_t02_handlers": [
+        7,
+        11
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 633,
+        "music.request": 1,
+        "oam.fc11_draw": 79
+      },
+      "final_state": {
+        "player.screen_y": 160,
+        "player.world_x": 58,
+        "scene.room_id": 36,
+        "score": 10
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x24",
+      "room_id": 36,
+      "spawn": {
+        "screen_y": 152,
+        "world_x": 36
+      },
+      "started_room": 36,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$B0F2",
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 128,
+        "player.world_x": 58,
+        "scene.room_id": 37,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x25",
+      "room_id": 37,
+      "spawn": {
+        "screen_y": 120,
+        "world_x": 36
+      },
+      "started_room": 37,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": [
+        4
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 128,
+        "player.world_x": 58,
+        "scene.room_id": 38,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x26",
+      "room_id": 38,
+      "spawn": {
+        "screen_y": 120,
+        "world_x": 36
+      },
+      "started_room": 38,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": [
+        4
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 128,
+        "player.world_x": 58,
+        "scene.room_id": 39,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x27",
+      "room_id": 39,
+      "spawn": {
+        "screen_y": 120,
+        "world_x": 36
+      },
+      "started_room": 39,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": [
+        4
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 128,
+        "player.world_x": 58,
+        "scene.room_id": 40,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x28",
+      "room_id": 40,
+      "spawn": {
+        "screen_y": 120,
+        "world_x": 36
+      },
+      "started_room": 40,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": [
+        4
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 128,
+        "player.world_x": 58,
+        "scene.room_id": 41,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x29",
+      "room_id": 41,
+      "spawn": {
+        "screen_y": 120,
+        "world_x": 36
+      },
+      "started_room": 41,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": [
+        4
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625
+      },
+      "final_state": {
+        "player.screen_y": 128,
+        "player.world_x": 58,
+        "scene.room_id": 42,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x2A",
+      "room_id": 42,
+      "spawn": {
+        "screen_y": 120,
+        "world_x": 36
+      },
+      "started_room": 42,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": [
+        4
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "t02.object_triggered": 1
+      },
+      "final_state": {
+        "player.screen_y": 128,
+        "player.world_x": 58,
+        "scene.room_id": 43,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x2B",
+      "room_id": 43,
+      "spawn": {
+        "screen_y": 120,
+        "world_x": 36
+      },
+      "started_room": 43,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$9906",
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "t02.object_triggered": 1
+      },
+      "final_state": {
+        "player.screen_y": 160,
+        "player.world_x": 58,
+        "scene.room_id": 44,
+        "score": 0
+      },
+      "playability_class": "partially_playable_unmodeled_handlers",
+      "renders": 4,
+      "room_hex": "0x2C",
+      "room_id": 44,
+      "spawn": {
+        "screen_y": 152,
+        "world_x": 36
+      },
+      "started_room": 44,
+      "unmodeled_gameplay": true,
+      "unmodeled_stream_shims": [
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": [
+        11
+      ]
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 631,
+        "music.request": 1,
+        "oam.fc11_draw": 39
+      },
+      "final_state": {
+        "player.screen_y": 112,
+        "player.world_x": 58,
+        "scene.room_id": 48,
+        "score": 10
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x30",
+      "room_id": 48,
+      "spawn": {
+        "screen_y": 104,
+        "world_x": 36
+      },
+      "started_room": 48,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "deterministic": true,
+      "error": null,
+      "events": {
+        "apu.register_write": 625,
+        "unresolved_behavior": 64
+      },
+      "final_state": {
+        "player.screen_y": 80,
+        "player.world_x": 111,
+        "scene.room_id": 49,
+        "score": 0
+      },
+      "playability_class": "playable_controlled_entry_validated",
+      "renders": 4,
+      "room_hex": "0x31",
+      "room_id": 49,
+      "spawn": {
+        "screen_y": 88,
+        "world_x": 124
+      },
+      "started_room": 49,
+      "unmodeled_gameplay": false,
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    }
+  ],
+  "schema": "rom-inspector-phase28-31-playability-validation/1"
+}

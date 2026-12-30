@@ -1,0 +1,40 @@
+{
+  "classification": "controlled_entry_state_injection_engine_test_NOT_natural_gameplay",
+  "description": "Multi-room controlled-entry route through exit-list transitions across new and existing rooms: start controlled entry room 0x0A, then bottom exit -> 0x0B -> 0x0C -> 0x0D (existing room_13) -> 0x0E (existing room_0e).",
+  "route": [
+    {
+      "from_room": 10,
+      "record_threshold": 65535,
+      "to_room": 11,
+      "via": "exit_list_bottom"
+    },
+    {
+      "from_room": 11,
+      "record_threshold": 65535,
+      "to_room": 12,
+      "via": "exit_list_bottom"
+    },
+    {
+      "from_room": 12,
+      "record_threshold": 65535,
+      "to_room": 13,
+      "via": "exit_list_bottom"
+    },
+    {
+      "from_room": 13,
+      "record_threshold": 65535,
+      "to_room": 14,
+      "via": "exit_list_bottom"
+    }
+  ],
+  "scenario_id": "controlled_entry_exit_chain",
+  "schema": "rom-inspector-phase28-31-scenario/1",
+  "state_persistence_checks": [
+    "score",
+    "progress.visited_flag*",
+    "queue.b0..3",
+    "t13.record_*_active",
+    "script.flag_word*"
+  ],
+  "validation_ref": "evidence/transition_validation.json"
+}

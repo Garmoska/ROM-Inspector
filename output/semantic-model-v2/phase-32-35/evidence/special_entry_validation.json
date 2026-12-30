@@ -1,0 +1,492 @@
+{
+  "entries": [
+    {
+      "bank_routine": null,
+      "classification": "implemented",
+      "entry": "0x32",
+      "evidence": [
+        "bank0:$8485-$84A3"
+      ],
+      "kind": "special_32_rewrite",
+      "semantics": "Room 0x32 special case: if screen_y<$32 and world_x hi=0 and lo<$C0 then lo=$C0; room becomes 0x18.",
+      "stub_cpu": "$8485-$84A3",
+      "variants": [
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 24,
+            "screen_y": 176,
+            "world_x": 160
+          },
+          "invoked": true,
+          "loaded_room": 24,
+          "loading_cleared": true,
+          "result": null
+        }
+      ]
+    },
+    {
+      "bank_routine": null,
+      "classification": "implemented",
+      "entry": "0x33",
+      "evidence": [
+        "bank0:$84A5-$84AB",
+        "bank0:$81C2-$81F4"
+      ],
+      "kind": "special_33",
+      "semantics": "Room 0x33 special case: $81C2 sets $03D7=0, world_x=$00A2, screen_y=$40, spawn adjust=1, room=0x2E.",
+      "stub_cpu": "$84A5-$84AB / $81C2-$81F4",
+      "variants": [
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 46,
+            "screen_y": 64,
+            "world_x": 162
+          },
+          "invoked": true,
+          "loaded_room": 46,
+          "loading_cleared": true,
+          "result": null
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank12:$8001 (arg A=$87)",
+      "classification": "implemented_with_classified_screen_residual",
+      "entry": "0x7A",
+      "evidence": [
+        "fixed:$E190-$E1AD",
+        "fixed:$E129/$E11F/$E142",
+        "bank0:$8B89-$8B8F",
+        "bank12:$8001"
+      ],
+      "kind": "checkpoint_respawn",
+      "semantics": "Restores room from $88 / screen_y from $89 (checkpoint written by bank0 $8B89-$8B8F), requests animation state 0, sets spawn adjust flag, then normal room change; bank12 $8001 screen body is a ROM-defined transition screen whose visual/state body is classified unresolved.",
+      "stub_cpu": "$E190-$E1AD",
+      "variants": [
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 14,
+            "screen_y": 64,
+            "world_x": 160
+          },
+          "invoked": true,
+          "loaded_room": 14,
+          "loading_cleared": true,
+          "result": null
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank9:$8001",
+      "classification": "implemented_dispatch_with_classified_minigame_body",
+      "entry": "0x7B",
+      "evidence": [
+        "fixed:$E350-$E371",
+        "bank9:$8001"
+      ],
+      "kind": "fixed_transition",
+      "semantics": "Stub calls bank9 $8001 (result ignored) then sets room 0x22, world_x 0x0416, screen_y 0xB0.",
+      "stub_cpu": "$E350-$E371",
+      "variants": [
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 34,
+            "screen_y": 176,
+            "world_x": 1046
+          },
+          "invoked": true,
+          "loaded_room": 34,
+          "loading_cleared": true,
+          "result": null
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank11:$8001",
+      "classification": "implemented_dispatch_with_classified_minigame_body",
+      "entry": "0x7C",
+      "evidence": [
+        "fixed:$E2F6-$E34F",
+        "bank11:$8001"
+      ],
+      "kind": "result_transition",
+      "semantics": "Stub passes computed A (0/1/2 from $03CA, screen_y==$FF gate and queue record $25 scan) to bank11 $8001; result 0 -> room 0x1D (0x06F8,0x90), nonzero -> room 0x2C (0x03E0,0xA0).",
+      "stub_cpu": "$E2F6-$E34F",
+      "variants": [
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 29,
+            "screen_y": 144,
+            "world_x": 1784
+          },
+          "invoked": true,
+          "loaded_room": 29,
+          "loading_cleared": true,
+          "result": 0
+        },
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 44,
+            "screen_y": 160,
+            "world_x": 992
+          },
+          "invoked": true,
+          "loaded_room": 44,
+          "loading_cleared": true,
+          "result": 1
+        },
+        {
+          "events": [
+            "scene.special_entry",
+            "special_entry.unresolved_minigame"
+          ],
+          "explicit_result": false,
+          "immediate": {
+            "room_id": 29,
+            "screen_y": 144,
+            "world_x": 1784
+          },
+          "invoked": true,
+          "loaded_room": 29,
+          "loading_cleared": true,
+          "result": null
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank13:$8013 (mine-cart ride)",
+      "classification": "implemented_stub_dispatch_with_classified_minigame_body",
+      "entry": "0x7D",
+      "evidence": [
+        "fixed:$E25D-$E2F5",
+        "bank13:$8013",
+        "phase13:evidence/special_stubs.json"
+      ],
+      "kind": "result_transition",
+      "semantics": "Stub calls bank13 $8013 mine-cart mini-game; result 0/1/2/3/default map to rooms 0x2E/0x2E/0x12/0x18/0x1E with the documented positions/effects.",
+      "stub_cpu": "$E25D-$E2F5",
+      "variants": [
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 46,
+            "screen_y": 64,
+            "world_x": 162
+          },
+          "invoked": true,
+          "loaded_room": 46,
+          "loading_cleared": true,
+          "result": 0
+        },
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 46,
+            "screen_y": 40,
+            "world_x": 1488
+          },
+          "invoked": true,
+          "loaded_room": 46,
+          "loading_cleared": true,
+          "result": 1
+        },
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 18,
+            "screen_y": 96,
+            "world_x": 2832
+          },
+          "invoked": true,
+          "loaded_room": 18,
+          "loading_cleared": true,
+          "result": 2
+        },
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 24,
+            "screen_y": 120,
+            "world_x": 2028
+          },
+          "invoked": true,
+          "loaded_room": 24,
+          "loading_cleared": true,
+          "result": 3
+        },
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 30,
+            "screen_y": 29,
+            "world_x": 16
+          },
+          "invoked": true,
+          "loaded_room": 30,
+          "loading_cleared": true,
+          "result": 4
+        },
+        {
+          "events": [
+            "scene.special_entry",
+            "special_entry.unresolved_minigame"
+          ],
+          "explicit_result": false,
+          "immediate": {
+            "room_id": 46,
+            "screen_y": 64,
+            "world_x": 162
+          },
+          "invoked": true,
+          "loaded_room": 46,
+          "loading_cleared": true,
+          "result": null
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank14:$8001",
+      "classification": "implemented_dispatch_with_classified_minigame_body",
+      "entry": "0x7E",
+      "evidence": [
+        "fixed:$E1E7-$E257",
+        "bank14:$8001",
+        "bank14:$80DD",
+        "bank14:$8108"
+      ],
+      "kind": "result_transition",
+      "semantics": "Stub calls bank14 $8001; result 2 -> room 0x1F (0x0032,1) with $C5/$C6=0x0032; result 3 -> room 0x1D (0x0014,1) with $C5/$C6=0xFFE5; otherwise room 0x13 (0x0190,0x50). Bank14 $80DD and $8108 expose result 2/3 paths statically.",
+      "stub_cpu": "$E1E7-$E257",
+      "variants": [
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 31,
+            "screen_y": 1,
+            "world_x": 50
+          },
+          "invoked": true,
+          "loaded_room": 31,
+          "loading_cleared": true,
+          "result": 2
+        },
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 29,
+            "screen_y": 1,
+            "world_x": 20
+          },
+          "invoked": true,
+          "loaded_room": 29,
+          "loading_cleared": true,
+          "result": 3
+        },
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 19,
+            "screen_y": 80,
+            "world_x": 400
+          },
+          "invoked": true,
+          "loaded_room": 19,
+          "loading_cleared": true,
+          "result": 0
+        },
+        {
+          "events": [
+            "scene.special_entry",
+            "special_entry.unresolved_minigame"
+          ],
+          "explicit_result": false,
+          "immediate": {
+            "room_id": 19,
+            "screen_y": 80,
+            "world_x": 400
+          },
+          "invoked": true,
+          "loaded_room": 19,
+          "loading_cleared": true,
+          "result": null
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank10:$8001",
+      "classification": "implemented_dispatch_with_classified_minigame_body",
+      "entry": "0x7F",
+      "evidence": [
+        "fixed:$E1AE-$E1E6",
+        "bank10:$8001"
+      ],
+      "kind": "result_transition",
+      "semantics": "Stub calls bank10 $8001; result 0 -> room 0x1A (0x0474,0x50), nonzero -> room 0x12 (0x0316,0x80).",
+      "stub_cpu": "$E1AE-$E1E6",
+      "variants": [
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 26,
+            "screen_y": 80,
+            "world_x": 1140
+          },
+          "invoked": true,
+          "loaded_room": 26,
+          "loading_cleared": true,
+          "result": 0
+        },
+        {
+          "events": [
+            "scene.special_entry"
+          ],
+          "explicit_result": true,
+          "immediate": {
+            "room_id": 18,
+            "screen_y": 128,
+            "world_x": 790
+          },
+          "invoked": true,
+          "loaded_room": 18,
+          "loading_cleared": true,
+          "result": 1
+        },
+        {
+          "events": [
+            "scene.special_entry",
+            "special_entry.unresolved_minigame"
+          ],
+          "explicit_result": false,
+          "immediate": {
+            "room_id": 26,
+            "screen_y": 80,
+            "world_x": 1140
+          },
+          "invoked": true,
+          "loaded_room": 26,
+          "loading_cleared": true,
+          "result": null
+        }
+      ]
+    }
+  ],
+  "exit_record_special_targets": [
+    {
+      "modeled": true,
+      "room_id": 0,
+      "side": "bottom",
+      "special_entry": "0x7A",
+      "target_room": 122
+    },
+    {
+      "modeled": true,
+      "room_id": 46,
+      "side": "top",
+      "special_entry": "0x7D",
+      "target_room": 125
+    },
+    {
+      "modeled": true,
+      "room_id": 18,
+      "side": "top",
+      "special_entry": "0x33",
+      "target_room": 51
+    },
+    {
+      "modeled": true,
+      "room_id": 19,
+      "side": "bottom",
+      "special_entry": "0x7E",
+      "target_room": 126
+    },
+    {
+      "modeled": true,
+      "room_id": 26,
+      "side": "bottom",
+      "special_entry": "0x7F",
+      "target_room": 127
+    },
+    {
+      "modeled": true,
+      "room_id": 29,
+      "side": "top",
+      "special_entry": "0x7C",
+      "target_room": 124
+    },
+    {
+      "modeled": true,
+      "room_id": 30,
+      "side": "top",
+      "special_entry": "0x7E",
+      "target_room": 126
+    },
+    {
+      "modeled": true,
+      "room_id": 33,
+      "side": "bottom",
+      "special_entry": "0x32",
+      "target_room": 50
+    },
+    {
+      "modeled": true,
+      "room_id": 34,
+      "side": "top",
+      "special_entry": "0x7B",
+      "target_room": 123
+    }
+  ],
+  "residual_note": "0x7C-0x7F bank9/10/11/13/14 mini-game bodies are classified residuals; dispatch and ROM-defined result paths are modeled; default branch used when result unavailable and emits special_entry.unresolved_minigame.",
+  "schema": "rom-inspector-phase32-35-special-entries/1",
+  "unexplained_placeholders": 0
+}

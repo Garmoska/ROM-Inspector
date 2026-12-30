@@ -1,0 +1,14 @@
+{
+  "criteria": "Static presentation reconstructed for each selected room",
+  "evidence": [
+    "game_ir.json#presentation.rooms",
+    "reconstructed/rooms/",
+    "evidence/comparison/m1_room0e_room0d.json",
+    "evidence/comparison/m2_room0e_meter.json",
+    "evidence/comparison/m3_room0f_lift.json"
+  ],
+  "explanation": "Each selected room has declarative tilemap/attributes/palette/backdrop/CHR/block map/priority pass/objects; static and initial/destination frames validated via FCEUX OAM/NT/palette/pixel reports (0 unclassified; loading exact; relevant classifications documented).",
+  "id": "QG-21-02",
+  "name": "Static presentation",
+  "status": "PASS"
+}

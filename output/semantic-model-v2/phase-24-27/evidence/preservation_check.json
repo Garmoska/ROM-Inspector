@@ -1,0 +1,228 @@
+{
+  "all_checks_pass": true,
+  "anchors": {
+    "game_ir_v0.13.0": {
+      "actual_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+      "expected_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+      "path": "output/semantic-model-v2/phase-14/vertical_slice/game_ir.json",
+      "unchanged": true
+    },
+    "game_ir_v0.14.0": {
+      "actual_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+      "expected_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+      "path": "output/semantic-model-v2/phase-16-19/game_ir.json",
+      "unchanged": true
+    },
+    "game_ir_v0.15.0": {
+      "actual_sha256": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9",
+      "expected_sha256": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9",
+      "path": "output/semantic-model-v2/phase-20-23/game_ir.json",
+      "unchanged": true
+    },
+    "rom": {
+      "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "unchanged": true
+    }
+  },
+  "historical_package_manifests": {
+    "phase15": {
+      "changed_or_missing": [],
+      "changed_or_missing_count": 0,
+      "entries_checked": 183,
+      "extra_files_count": 0,
+      "extra_files_not_in_manifest": [],
+      "implementation_entries_in_manifest": 41,
+      "intact": true,
+      "kind": "phase15",
+      "manifest": "output/semantic-model-v2/phase-15/artifact_manifest.json",
+      "manifest_sha256": "356e4965c5a3215ad874d2a415b6aa899ac01b754cb7fe9a9a958e59d2463c09",
+      "root": "output/semantic-model-v2/phase-15"
+    },
+    "phase16_19": {
+      "changed_or_missing": [],
+      "changed_or_missing_count": 0,
+      "entries_checked": 557,
+      "extra_files_count": 0,
+      "extra_files_not_in_manifest": [],
+      "implementation_entries_in_manifest": 0,
+      "intact": true,
+      "kind": "phase16_19",
+      "manifest": "output/semantic-model-v2/phase-16-19/artifact_manifest.json",
+      "manifest_sha256": "1ce326b7ee60ef33afe8cab83412d78ae10210856c6c39cb4837bca054c780ec",
+      "root": "output/semantic-model-v2/phase-16-19"
+    },
+    "phase20_23": {
+      "changed_or_missing": [],
+      "changed_or_missing_count": 0,
+      "entries_checked": 2512,
+      "extra_files_count": 0,
+      "extra_files_not_in_manifest": [],
+      "implementation_entries_in_manifest": 0,
+      "intact": true,
+      "kind": "phase20_23",
+      "manifest": "output/semantic-model-v2/phase-20-23/artifact_manifest.json",
+      "manifest_sha256": "2c56ee91a91fdc1bc624b32c62644f032d3e77f1c0c7d6bf3548a980484e7321",
+      "root": "output/semantic-model-v2/phase-20-23"
+    }
+  },
+  "historical_schema_checks": {
+    "schemas": [
+      {
+        "bytes": 252598,
+        "matches_recorded": null,
+        "path": "src/game_ir/schema/game-ir.schema.json",
+        "present": true,
+        "recorded_in_phase_manifest": null,
+        "sha256": "59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf"
+      },
+      {
+        "bytes": 252598,
+        "matches_recorded": null,
+        "path": "docs/game-ir/game-ir.schema.json",
+        "present": true,
+        "recorded_in_phase_manifest": null,
+        "sha256": "59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf"
+      },
+      {
+        "bytes": 277057,
+        "matches_recorded": true,
+        "path": "src/game_ir/schema/game-ir-0.14.schema.json",
+        "present": true,
+        "recorded_in_phase_manifest": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189",
+        "sha256": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189"
+      },
+      {
+        "bytes": 277057,
+        "matches_recorded": null,
+        "path": "output/semantic-model-v2/phase-16-19/schema/game-ir-0.14.schema.json",
+        "present": true,
+        "recorded_in_phase_manifest": null,
+        "sha256": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189"
+      },
+      {
+        "bytes": 265117,
+        "matches_recorded": true,
+        "path": "src/game_ir/schema/game-ir-0.15.schema.json",
+        "present": true,
+        "recorded_in_phase_manifest": "16080fbd620ab9870da1f2bf12dd8af9a859e15ccb580666644fa2a58cad45a2",
+        "sha256": "16080fbd620ab9870da1f2bf12dd8af9a859e15ccb580666644fa2a58cad45a2"
+      },
+      {
+        "bytes": 265117,
+        "matches_recorded": null,
+        "path": "output/semantic-model-v2/phase-20-23/schema/game-ir-0.15.schema.json",
+        "present": true,
+        "recorded_in_phase_manifest": null,
+        "sha256": "16080fbd620ab9870da1f2bf12dd8af9a859e15ccb580666644fa2a58cad45a2"
+      }
+    ],
+    "v0_13_source_docs_equal": true,
+    "v0_14_source_package_equal_and_recorded": true,
+    "v0_15_source_package_equal_and_recorded": true
+  },
+  "new_phase24_27_source_files": [
+    "src/game_ir/schema/game-ir-0.16.schema.json",
+    "tools/game_ir/build_phase24_27_ir.py",
+    "tools/game_ir/build_phase24_27_schema.py",
+    "tools/game_ir/build_phase24_27_world_graph.py",
+    "tools/game_ir/capture_phase24_27.lua.tmpl",
+    "tools/game_ir/phase24_27_build_evidence.py",
+    "tools/game_ir/phase24_27_determinism.py",
+    "tools/game_ir/phase24_27_finalize.py",
+    "tools/game_ir/phase24_27_mesen_capture.py",
+    "tools/game_ir/phase24_27_preservation_check.py",
+    "tools/game_ir/phase24_27_validate.py"
+  ],
+  "note": "Historical packages phase-15, phase-16-19 and phase-20-23 were treated as read-only and verified file-by-file against their own artifact manifests. Shared Python implementation files were modified additively to support Game IR v0.16.0; the immutable historical Game IR documents, schemas and rendered/asset packages are byte-identical. Original reference checkout C:/Leonov/rom-inspector was never written.",
+  "phase24_27_anchors": {
+    "determinism_report": {
+      "bytes": 13429,
+      "path": "output/semantic-model-v2/phase-24-27/evidence/determinism_report.json",
+      "present": true,
+      "sha256": "d63e729472bb65b0c9f0b370e8a37e0bec147785f84d5cc1a36cc0c0b2d9d7fc"
+    },
+    "v0.16_game_ir": {
+      "bytes": 1960375,
+      "path": "output/semantic-model-v2/phase-24-27/game_ir.json",
+      "present": true,
+      "sha256": "e4b31edefbc30256189aef7743747e7f284a8ba61aece1c30ba3b0e3ee2ad15c"
+    },
+    "v0.16_schema_pkg": {
+      "bytes": 273117,
+      "path": "output/semantic-model-v2/phase-24-27/schema/game-ir-0.16.schema.json",
+      "present": true,
+      "sha256": "231dcdbf334c80173feb62851cb75c1d4f30c4f73c3e700b78289e48b35b68a5"
+    },
+    "v0.16_schema_src": {
+      "bytes": 273117,
+      "path": "src/game_ir/schema/game-ir-0.16.schema.json",
+      "present": true,
+      "sha256": "231dcdbf334c80173feb62851cb75c1d4f30c4f73c3e700b78289e48b35b68a5"
+    },
+    "validation_report": {
+      "bytes": 336820,
+      "path": "output/semantic-model-v2/phase-24-27/evidence/validation_report.json",
+      "present": true,
+      "sha256": "a551dec5c19260c528904c6dcf0cd9116118f314ce2a8df6b8709dc4e6ce38f0"
+    },
+    "world_graph": {
+      "bytes": 779723,
+      "path": "output/semantic-model-v2/phase-24-27/reconstructed/world_graph.json",
+      "present": true,
+      "sha256": "60513bb63a8ccc4bd96a9d0b02245d91928b9777e7942e1865db8da30c098064"
+    },
+    "world_graph_validation": {
+      "bytes": 3621,
+      "path": "output/semantic-model-v2/phase-24-27/evidence/world_graph_validation.json",
+      "present": true,
+      "sha256": "127cede89116063f4f18fa891de9e38ccdbb9bbd014ce098638c9de734134f68"
+    }
+  },
+  "schema": "rom-inspector-phase24-27-preservation-check/1",
+  "shared_implementation_files_additively_modified": [
+    {
+      "bytes": 90644,
+      "path": "src/game_ir/loader/__init__.py",
+      "phase20_23_sha256": "144c6a9d9f59f68599289c5460f0d7aba9683d41fdf0f4eed49b53c3dc40ab1d",
+      "phase24_27_sha256": "dc89beea0163bf2ff2b5b556586b751aa455e1ffcaa8fac069adaacd3c78a234"
+    },
+    {
+      "bytes": 204234,
+      "path": "src/game_ir/runtime/engine.py",
+      "phase20_23_sha256": "202252f2b39033d7b1414eca9827042eefce895b0608a127af4fac6bc9c8d964",
+      "phase24_27_sha256": "cb402a444ea680f31cde83a47bb106252cc600a40ce6b32539e08b2d6cba33de"
+    },
+    {
+      "bytes": 52154,
+      "path": "src/game_ir/systems/render.py",
+      "phase20_23_sha256": "bfaa2d9df4b8975eb41e77a654e91d4f757913b0bb2bf644837b8b757b01dad4",
+      "phase24_27_sha256": "95f16598c783f565ef962987c4b1c0f87cbf3b7db2e1e8221cbc2419ac3aa586"
+    },
+    {
+      "bytes": 23977,
+      "path": "src/game_ir/presentation/renderer.py",
+      "phase20_23_sha256": "9b9e9d2a1345ab02e28881f9e0a81baecb85da1c8ea4c56ad91a7896df8e8da6",
+      "phase24_27_sha256": "182962dbc243620aa707245a4c0b015d76025cf1284a4993c6754624d810f1b8"
+    },
+    {
+      "bytes": 40044,
+      "path": "src/game_ir/presentation/presentation_model_v15.py",
+      "phase20_23_sha256": "5106b8a9cc5acf78924bbbf8cee4297d01daa76dff695b9cc64054f07fc2ab49",
+      "phase24_27_sha256": "44f38b8d21543e449931cd16abb3f25b80f4fc92d3e50d3dd4b770a711ae204e"
+    },
+    {
+      "bytes": 45686,
+      "path": "src/game_ir/presentation/oam_composer_v15.py",
+      "phase20_23_sha256": "33216e3946ffb5033de9989a1c151f8110195eb055baca90fa1de7f6215d4784",
+      "phase24_27_sha256": "cdc9708e6c7f503edd210a604aa66377dbe561a3cf5454a7517fd699682e2d70"
+    },
+    {
+      "bytes": 16314,
+      "path": "src/game_ir/presentation/renderer_v15.py",
+      "phase20_23_sha256": "1e0cbb9879864005a0913d8adf757f3182fe27377ee335b7bfc03725876f8217",
+      "phase24_27_sha256": "d9b2c7f98468ca58548c3e2adcf1d74ebbe9e05e950aaa61859a5635c9618f3a"
+    }
+  ]
+}

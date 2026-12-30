@@ -1,0 +1,65 @@
+{
+  "checks": {
+    "mapper_is_71": true,
+    "mirroring_vertical": true,
+    "prg_256k_chr_ram_8k": true,
+    "prg_crc32_matches_nescartdb_prg0": true,
+    "rom_unchanged_by_check": true,
+    "sha256_matches_expected": true,
+    "whole_file_crc32_differs_from_prg_crc32": true
+  },
+  "crc32": {
+    "method": "zlib.crc32 (IEEE 802.3, init 0, no final xor), unsigned 32-bit",
+    "prg_only_262144_bytes_offset_16": "F732C8FD",
+    "prg_plus_chr_after_header": "F732C8FD",
+    "whole_file_262160_bytes_including_16_byte_header": "1A93CBFC"
+  },
+  "file_size_bytes": 262160,
+  "hashes": {
+    "md5": "69e62a47a4279163d9c02d50dd774a98",
+    "sha1": "c12fb360d1a7807b81cb9281bb94e916b8536f02",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "header_fields": {
+    "chr_ram_8k_units_byte9": 0,
+    "chr_rom_8k_units": 0,
+    "flags6": "0x71",
+    "flags7": "0x48",
+    "magic": "NES\u001a",
+    "mapper": 71,
+    "mapper_high_nibble": 64,
+    "mapper_low_nibble": 7,
+    "mirroring": "vertical",
+    "nes2_0": true,
+    "prg_ram_shift_byte10": 0,
+    "prg_rom_16k_units": 16
+  },
+  "header_hex": "4e45531a100071480000000702000001",
+  "mesen_loader_stdout_reference": {
+    "file_crc32": "0x1A93CBFC",
+    "prg_crc32": "0xF732C8FD",
+    "prg_plus_chr_crc32": "0xF732C8FD",
+    "source": "capture_stdout.txt in any Phase 36-39/40-43 controlled capture"
+  },
+  "nescartdb_profile": {
+    "board": "CAMERICA-ALGN",
+    "catalog_id": "ALG-DZ",
+    "ccu": "CCU_V2.00",
+    "cic": "PIC16C54",
+    "crc_region_interpretation": "PRG0 row -> PRG region only (262144 bytes after 16-byte iNES header), NOT whole-file CRC",
+    "mapper": 71,
+    "mfg_date": "April 1993",
+    "mfg_range": "9315",
+    "mirroring": "vertical",
+    "page_release_text": "November 1992",
+    "pcb": "ALGNV1-1 (Aladdin V2.0)",
+    "prg0_crc32": "F732C8FD",
+    "prg_chip": "Samsung KM23C2001",
+    "prg_rom_kib": 256,
+    "url": "https://nescartdb.com/profile/view/554/the-fantastic-adventures-of-dizzy",
+    "vram_kib": 8,
+    "wram_kib": 0
+  },
+  "rom_path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+  "schema": "rom-inspector-cartridge-verification/1"
+}

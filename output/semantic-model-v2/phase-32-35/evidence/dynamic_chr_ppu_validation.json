@@ -1,0 +1,69 @@
+{
+  "natural_event_counts": {
+    "D0C8": 4112,
+    "D63F": 2882,
+    "DA5A": 1597,
+    "DA92": 8063,
+    "F328": 54
+  },
+  "notes": "Room 0x13 controlled-entry capture exercises $F9F5/$F50A/$A845/$BBC8/$9754/$976C/$96E5 and $CFF9 packet queue. Engine presentation event replay matches MesenCE CHR-RAM bytes exactly for compared windows.",
+  "room0x13_chr_checks": [
+    {
+      "emulator_changed_bytes": 35,
+      "emulator_changed_tiles": [
+        "0x1b8",
+        "0x1b9",
+        "0x1ba",
+        "0x1bb"
+      ],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 90,
+      "to_tick": 180
+    },
+    {
+      "emulator_changed_bytes": 0,
+      "emulator_changed_tiles": [],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 180,
+      "to_tick": 260
+    },
+    {
+      "emulator_changed_bytes": 35,
+      "emulator_changed_tiles": [
+        "0x1b8",
+        "0x1b9",
+        "0x1ba",
+        "0x1bb"
+      ],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 260,
+      "to_tick": 360
+    }
+  ],
+  "room0x13_event_counts": {
+    "96E5": 1,
+    "9754": 351,
+    "976C": 379,
+    "A845": 351,
+    "AA0B": 351,
+    "BBC8": 351,
+    "CFF9": 702,
+    "D0C8": 361,
+    "D522": 758,
+    "D63F": 358,
+    "D7BF": 379,
+    "D7DD": 55,
+    "D8D8": 4,
+    "DA5A": 391,
+    "DA92": 583,
+    "F50A": 351,
+    "F9F5": 351
+  },
+  "schema": "rom-inspector-phase32-35-dynamic-chr-ppu/1"
+}

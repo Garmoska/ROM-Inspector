@@ -1,0 +1,44 @@
+{
+  "audit_refs": [
+    "audit/room_audit.json",
+    "audit/room_complexity.json",
+    "audit/shared_mechanisms.json",
+    "audit/dependency_graph.json",
+    "audit/room_grouping.json",
+    "audit/extracted_coverage.json",
+    "audit/room_audit.md"
+  ],
+  "rom_routines": [
+    "bank1 $8003-$8068 T01 pointers",
+    "bank1 room headers/maps bank2/descriptors/palette block $BE00-$BE65/inline CHR lists",
+    "bank1 $8650-$86CE T02 dispatch/init",
+    "bank1 $8AB3-$9166 T02 tables (full)",
+    "bank1 $9F8C/$9FA9 T02 frame/init tables",
+    "bank1 $F599-$F81E T13 records",
+    "bank1 room script streams $A004-$B9... (50 streams)",
+    "fixed $F482-$F507 stream dispatcher/shims",
+    "fixed $F918-$F928 flag init",
+    "fixed $C300/$C400 patch descriptor pointer tables",
+    "bank0 $8C3D/$8BC0 item-use jump table/dispatch",
+    "bank0 $A54D-$A5D3 scripted transition scan",
+    "bank0 $A5E1 scripted transitions table"
+  ],
+  "schema": "rom-inspector-phase28-31-presentation-evidence-index/1",
+  "source_hashes": {
+    "base_ir_v016": "e4b31edefbc30256189aef7743747e7f284a8ba61aece1c30ba3b0e3ee2ad15c",
+    "game_ir_v017": "ba9c6a55238fb916ffb7e34768c1b89c188c520865354f27b14cc51766543609",
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "schema_v017": "02d05d49c79f6b2fd7deed6414246bca41588425f94d7dc5035475572fb78f51",
+    "world_graph": "60513bb63a8ccc4bd96a9d0b02245d91928b9777e7942e1865db8da30c098064"
+  },
+  "validation_refs": [
+    "evidence/static_presentation_validation.json",
+    "evidence/natural_regression.json",
+    "evidence/transition_validation.json",
+    "evidence/playability_validation.json",
+    "evidence/coverage_report.json",
+    "evidence/determinism_report.json",
+    "evidence/preservation_check.json",
+    "evidence/validation_report.json"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "derivation": "Room 0 header (bank1 $9FC6) fields width/start; $C500/$845E path; T02 scan start 0 / next-room index 2 from $F883 scan over bank1 $86CE; constants shared with Room 0x0E load ($C500-$C712).",
+  "evidence": [
+    "phase7:room_descriptor_inventory.json#room_headers[room_id=0]",
+    "phase7:t02_script_table.entries[room_id=0] == 2 entries",
+    "fixed:$C500-$C712",
+    "bank0:$83F2/$845E/$84EC-$852C",
+    "validation:natural return transition Room 0x0E->Room 0 frames 2701-2718 (Phase 10 capture)"
+  ],
+  "header_pointer": "$9FC6",
+  "load": {
+    "adjust_iterations": 32,
+    "column_fine_mask": 7,
+    "left_boundary_fine_mask": 31,
+    "left_limit_map_col": 8,
+    "loader": "ordinary_room_change",
+    "queue_reset_a": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "queue_reset_b": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ring_init": 32,
+    "script_table_end_index": 2,
+    "script_table_start_index": 0,
+    "start_coord": 0,
+    "stream_columns": 32,
+    "ticks": 14,
+    "width_blocks": 15
+  },
+  "raw_header_hex": "0f000001803cc73fc705aab980b9ee9f04a0dc9f0180",
+  "room_id": 0,
+  "schema": "rom-inspector-phase10-room0-load/1",
+  "start_coord_word": 0,
+  "width_in_4tile_blocks": 15
+}

@@ -1,0 +1,142 @@
+{
+  "artifacts": {
+    "capture.lua": {
+      "sha256": "ce51ae289113647df6106187ecd5759aac6acf6177d2335d045912d996990158",
+      "size_bytes": 4524
+    },
+    "capture_log.txt": {
+      "sha256": "c9eb90712906aea09a8deceb2e03db0908511a3b1cd858bf82af06729ba9ede5",
+      "size_bytes": 259
+    },
+    "capture_stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "capture_stdout.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "ram_frames.bin": {
+      "sha256": "db2315c5a392955183a0e1977b4fe92ed448836c7067ac4d3b8b20ebbc49c08b",
+      "size_bytes": 124928
+    },
+    "shot_0899.png": {
+      "sha256": "9f0e85842abbbdebba6f94bf4ec74370cd06851af6d102278168b0ada7003757",
+      "size_bytes": 5397
+    },
+    "shot_0929.png": {
+      "sha256": "c734174c342324e63f853d12dd9dc39dd2f205f01b368e1b951938accc735157",
+      "size_bytes": 5519
+    },
+    "shot_0959.png": {
+      "sha256": "846a9d283be46e17363be542783df09b194b74bf27c46c5a33ff4931a0e656fc",
+      "size_bytes": 5538
+    },
+    "snap_0899_chr.bin": {
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192
+    },
+    "snap_0899_nt.bin": {
+      "sha256": "cd0d135d1d83dc699cc1c3ea95ca449e0d62444e6e8d1fbd366ab133bc8a6156",
+      "size_bytes": 4096
+    },
+    "snap_0899_oam.bin": {
+      "sha256": "4ceb075cc4b3507fed337aa3283f92ea6ed4ae226554e18fcb675f66fd848586",
+      "size_bytes": 256
+    },
+    "snap_0899_pal.bin": {
+      "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73",
+      "size_bytes": 32
+    },
+    "snap_0929_chr.bin": {
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192
+    },
+    "snap_0929_nt.bin": {
+      "sha256": "c449c9e4f013a6a8c2d6a8c02d7d4df3e154fec2aefd0c277da315803a100d72",
+      "size_bytes": 4096
+    },
+    "snap_0929_oam.bin": {
+      "sha256": "f5ed2bd26c0eb651c16a6d6c56019d5d3b55d8693cfc933d08f35e167e99a13b",
+      "size_bytes": 256
+    },
+    "snap_0929_pal.bin": {
+      "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73",
+      "size_bytes": 32
+    },
+    "snap_0959_chr.bin": {
+      "sha256": "8e4136ec98bcd4eb650fd4681935454877f655147882dfeaf5bb82809bd2d226",
+      "size_bytes": 8192
+    },
+    "snap_0959_nt.bin": {
+      "sha256": "123aaef612e37f2b98ead6cf10cf7d37b8f944f84f0c1f2d95daa6ec3df57f0a",
+      "size_bytes": 4096
+    },
+    "snap_0959_oam.bin": {
+      "sha256": "ea24f172aa7162132fa537cb450e47f4f492341524791b12567413b2c5638dba",
+      "size_bytes": 256
+    },
+    "snap_0959_pal.bin": {
+      "sha256": "1ba0096d00bbed08c6416ab27c96ee34a7b3078880da95fad965157e10ff9d73",
+      "size_bytes": 32
+    },
+    "states.ndjson": {
+      "sha256": "da295736d447ca02d26f0dbfdd415c9c586a35b64de16640c11469d86fd48f8b",
+      "size_bytes": 21040
+    }
+  },
+  "classification": "natural_input_no_state_injection",
+  "emulator": {
+    "command": "fceux64.exe -lua capture.lua <rom>",
+    "exe": "fceux64.exe",
+    "exe_sha256": "cda1246b736d24b4050606ab866ca70eaafabeaa4750fa67e447c41b4c90aa04",
+    "name": "FCEUX",
+    "version": "2.8.1"
+  },
+  "frame_mapping": {
+    "boot_windows": [
+      {
+        "buttons": [
+          "start"
+        ],
+        "end": 623,
+        "start": 620
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "end": 823,
+        "start": 820
+      }
+    ],
+    "note": "FCEUX joypad.set uses uppercase A/B; lowercase start/left/right/up/down/select.",
+    "tick0_frame": 899,
+    "tick_to_frame": "frame = 899 + tick"
+  },
+  "max_frame": 959,
+  "ram_frames_bytes": 124928,
+  "rom": {
+    "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "scenario_id": "s1_move_right",
+  "scenario_path": "s1_move_right.json",
+  "scenario_sha256": "6f9d6a1b5293ca63a20adeaae84a8ffcb926abef0cafc84d1b71b81026ffb271",
+  "schema": "rom-inspector-phase20-23-fceux-capture-manifest/1",
+  "screenshot_frames": [
+    899,
+    929,
+    959
+  ],
+  "snapshot_frames": [
+    899,
+    929,
+    959
+  ],
+  "template": {
+    "path": "capture_phase20_23.lua.tmpl",
+    "sha256": "c51affcd44ceb137dfe4c7ae17f8342bf369579cd1e497daf7e363514993ee4f"
+  },
+  "ticks": 60
+}

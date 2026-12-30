@@ -1,0 +1,24 @@
+{
+  "room": {
+    "block_map_ref": "raw.r19_map",
+    "evidence": [
+      "phase28-31:audit/room_audit.json rooms[25]",
+      "bank1:$BBDA palette block; backdrop=13 (variant[0])",
+      "rom_inspector.room_extraction static tilemap/palette/collision"
+    ],
+    "hud_restore_palette_ref": "palette.r19_bg",
+    "notes": "Room 0x19 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+    "playfield_backdrop_color": 13,
+    "playfield_palette_ref": "palette.r19_bg",
+    "room_id": 25,
+    "scene_id": "r19",
+    "sprite_palette_ref": "palette.r19_sprites",
+    "tilemap_ref": "tilemap.r19",
+    "width_blocks": 40
+  },
+  "schema": "rom-inspector-phase28-31-room-presentation/1",
+  "shared": {
+    "base": "output/semantic-model-v2/phase-24-27/reconstructed/",
+    "presentation_ref": "reconstructed/presentation/multi_room_presentation_v017.json"
+  }
+}

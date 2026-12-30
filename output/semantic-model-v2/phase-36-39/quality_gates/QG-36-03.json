@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "src/game_ir/runtime/engine.py",
+    "docs/ARCHITECTURE_V019.md"
+  ],
+  "id": "QG-36-03",
+  "rationale": "Implemented via shared Engine minigame_tick op, shared RAM-mapped variables, deterministic state, event emission; renderer remains read-only and contains no minigame logic.",
+  "status": "PASS",
+  "title": "Mini-Game Engine Integration"
+}

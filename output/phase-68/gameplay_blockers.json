@@ -1,0 +1,30 @@
+{
+ "schema": "dizzy-phase68-gameplay-blockers/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "confirmed_blockers_found": 1,
+ "confirmed_blockers_fixed": 1,
+ "blockers": [
+  {
+   "id": "BLK-68-01",
+   "severity": "critical",
+   "status": "fixed",
+   "summary": "Bank 10 Bubble Dizzy ending softlock (CORR-68-01) prevented returning to the world after a valid mini-game completion.",
+   "reproduced_with": "ordinary-input bubble controller reaching ending phase; observed a5=2, $2C wrap stall and fine driven to 0/boundary",
+   "fix": "CORR-68-01"
+  },
+  {
+   "id": "BLK-68-02",
+   "severity": "information",
+   "status": "not_a_defect",
+   "summary": "Holding down in Bank 14 Down the Rapids enters a dead-end branch at map_col 0x59. The real ROM shows the same dead end under identical input (Mesen capture output/phase-68/mesen_b14), so the engine physics/scroll are faithful; the correct route is found by steering left at the fork.",
+   "evidence": [
+    "output/phase-68/mesen_b14/states.ndjson",
+    "runtime/exe playability selftest bank14 10/10 stars completion"
+   ]
+  }
+ ]
+}

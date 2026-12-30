@@ -1,0 +1,12 @@
+{
+  "criteria": "v0.13 and v0.14 remain independently usable",
+  "evidence": [
+    "evidence/determinism_report.json",
+    "evidence/legacy_renderer_equivalence.json",
+    "tests/game_ir/test_phase20_23_runtime_validation.py"
+  ],
+  "explanation": "v0.13/v0.14/v0.15 independently loadable; v0.14 tests 30/30 pass, v0.15 new 23 tests pass; v0.13 legacy render byte-identical to Phase15 reference; v0.14/v0.15 Room0 parity on s4/pre-meter s6; Engine state equivalent v0.13/v0.14/v0.15; explicit --game-ir launch works.",
+  "id": "QG-22-05",
+  "name": "Backward compatibility",
+  "status": "PASS"
+}

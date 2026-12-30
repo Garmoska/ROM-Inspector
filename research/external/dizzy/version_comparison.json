@@ -1,0 +1,75 @@
+{
+  "conclusion": "The working ROM is the Aladdin Compact Cartridge (PRG CRC32 F732C8FD matches NesCartDB ALG-DZ PRG0 row). All engine behavior is validated against this ROM and MesenCE; gold/16-bit/DOS claims are kept separate and never merged into the Aladdin model.",
+  "editions": [
+    {
+      "edition": "Gold cartridge (1991, 'Blue' in speedrun community, 100-star)",
+      "inventory": "original insertion ordering",
+      "mine_elevators": "four separate control machines; toggling one affects adjacent machines (KGifford); rcarter2 calls them four separate elevator controls",
+      "movement": "slower Dizzy walking",
+      "stars": "100",
+      "terrain_items": "original layout; pickaxe at rapids finish; skull key at mine cart exit 4; large bag of salt left of broken bridge; medicine in mine",
+      "version_evidence": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH",
+        "S09_VIZZED_RCARTER2",
+        "S07_SPEEDRUN_GUIDE_FYG9V"
+      ]
+    },
+    {
+      "edition": "Aladdin Compact Cartridge (1993, 'Red', 250-star) [TARGET]",
+      "inventory": "simplified; picked-up item placed as far right as possible",
+      "mine_elevators": "one elevator control machine activated using a nearby item; afterwards all elevators work",
+      "movement": "faster Dizzy walking",
+      "stars": "250",
+      "terrain_items": "small terrain changes and some relocated items; barrel of rum at rapids finish; gravedigger's spade at mine cart exit 4; wrench Aladdin-only repairs elevator control; salt on beach right of ocean; medicine in Grand Dizzy's house; action-stage stars required",
+      "version_evidence": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH",
+        "S08_SPEEDRUN_SITE_AND_FORUM_SEARCH",
+        "S14_WORLD_OF_LONGPLAYS_750"
+      ]
+    },
+    {
+      "base": "NES 1991 NTSC/U (gold/blue base), NINJA2 .rup/IPS patch; MD5 FE4E19F31ADACFD9FEDC8AE6FBEB1E06; SHA256 6AC7F74D...",
+      "edition": "Green Dizzy ROM hack (v1.1, Berion)",
+      "status": "NOT TARGET (EDITION_MISMATCH); no source code/tools released publicly; credits Chronix/Grimm/FFGriever/Dr00id88/Dizzy9/Berion per forum",
+      "version_evidence": [
+        "S11_GREEN_DIZZY_RETRO_REPLAY",
+        "S12_GREEN_DIZZY_PEGASUS_FORUM"
+      ]
+    },
+    {
+      "edition": "Fantastic Dizzy Superior (Lukasz Kur)",
+      "status": "IPS patch project; no public source/tools found; not target",
+      "version_evidence": [
+        "S13_SUPERIOR_VITNO"
+      ]
+    },
+    {
+      "edition": "DOS Fantastic Dizzy (RyanMallon/dizzy tools)",
+      "status": "DOS tools (DIZZY.NDX/.RES/.stg); not NES; not imported",
+      "version_evidence": [
+        "S10_RYANMALLON_DIZZY_GITHUB"
+      ]
+    }
+  ],
+  "schema": "rom-inspector-version-comparison/1",
+  "target_edition": {
+    "catalog_id": "ALG-DZ",
+    "chr_ram_kib": 8,
+    "crc32_methods": {
+      "nescartdb_alg_dz_prg0_crc32": "F732C8FD -> matches PRG-only region, NOT whole-file CRC",
+      "prg_plus_chr_after_header": "0xF732C8FD (CHR ROM 0 bytes; CHR is 8 KiB RAM)",
+      "prg_region_262144_bytes_after_header": "0xF732C8FD",
+      "whole_file_262160_bytes_including_16_byte_header": "0x1A93CBFC"
+    },
+    "mapper": "71 (submapper 0)",
+    "mirroring": "vertical",
+    "name": "The Fantastic Adventures of Dizzy, USA Aladdin Compact Cartridge (Unl)",
+    "prg_kib": 256,
+    "rom_md5": "69e62a47a4279163d9c02d50dd774a98",
+    "rom_sha1": "c12fb360d1a7807b81cb9281bb94e916b8536f02",
+    "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "year": "1993 (PCB mfg range 9315 / April 1993; NesCartDB page text also shows Nov 1992)"
+  }
+}

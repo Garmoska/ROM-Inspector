@@ -1,0 +1,139 @@
+{
+  "schema": "rom-inspector-phase20-23-scenario/1",
+  "scenario_id": "s6_meter_hud",
+  "description": "Room 0 natural key pickup/door interaction plus a single natural jump (A) at tick 484 while walking right, touching the $F4E1 meter-bonus torch at world x=408 (overlap at tick 524, meter +2), then exercising meter display ramping, timer countdown and expiry HUD refresh (tick 626). Natural input only; no state injection.",
+  "ticks": 700,
+  "windows": [
+    {
+      "start_tick": 1,
+      "end_tick": 57,
+      "actions": [
+        "right"
+      ]
+    },
+    {
+      "start_tick": 58,
+      "end_tick": 82,
+      "actions": [
+        "a",
+        "right"
+      ]
+    },
+    {
+      "start_tick": 83,
+      "end_tick": 111,
+      "actions": [
+        "a",
+        "left"
+      ]
+    },
+    {
+      "start_tick": 112,
+      "end_tick": 143,
+      "actions": [
+        "left"
+      ]
+    },
+    {
+      "start_tick": 144,
+      "end_tick": 201,
+      "actions": [
+        "a"
+      ]
+    },
+    {
+      "start_tick": 209,
+      "end_tick": 251,
+      "actions": [
+        "left"
+      ]
+    },
+    {
+      "start_tick": 253,
+      "end_tick": 275,
+      "actions": [
+        "a",
+        "left"
+      ]
+    },
+    {
+      "start_tick": 276,
+      "end_tick": 306,
+      "actions": [
+        "left"
+      ]
+    },
+    {
+      "start_tick": 308,
+      "end_tick": 309,
+      "actions": [
+        "b"
+      ]
+    },
+    {
+      "start_tick": 338,
+      "end_tick": 532,
+      "actions": [
+        "right"
+      ]
+    },
+    {
+      "start_tick": 484,
+      "end_tick": 484,
+      "actions": [
+        "a"
+      ]
+    },
+    {
+      "start_tick": 554,
+      "end_tick": 555,
+      "actions": [
+        "b"
+      ]
+    }
+  ],
+  "screenshot_ticks": [
+    0,
+    400,
+    522,
+    523,
+    524,
+    525,
+    526,
+    530,
+    540,
+    576,
+    577,
+    600,
+    624,
+    625,
+    626,
+    627,
+    628,
+    630,
+    650,
+    660,
+    690
+  ],
+  "snapshot_ticks": [
+    0,
+    522,
+    523,
+    524,
+    525,
+    526,
+    530,
+    540,
+    600,
+    624,
+    625,
+    626,
+    627,
+    628,
+    630,
+    650,
+    660,
+    690
+  ],
+  "source": "Phase 16-19 s4_key_interaction windows + single-tick jump window at tick 484 (natural input derived by simulation search for $F4E1 overlap at world x=400/408)."
+}

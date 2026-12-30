@@ -1,0 +1,32 @@
+{
+  "room": {
+    "block_map_ref": "raw.room2e_map",
+    "evidence": [
+      "phase13-static:rooms/room_2e.json, renders/room_2e_full.png",
+      "D3 natural capture frames 7100-7250 (room 0x2E entry after 0x2D bottom exit)",
+      "palette snapshots pal_7100..pal_7250 match palette.room2e_bg/sprites; CHR matches static asset"
+    ],
+    "hud_restore_palette_ref": "palette.room2e_bg",
+    "notes": "Script stream OAM: mine_cart_trigger ($99A2), meter bonus, vertical lift, dragon_egg_lair ($B43F active path requires world_x hi>=5; static-only in natural capture); T02 h5/h8/h12; alt priority pass order 2.",
+    "playfield_backdrop_color": 13,
+    "playfield_palette_ref": "palette.room2e_bg",
+    "priority_pass": {
+      "kind": "oam_priority_pass_alt",
+      "note": "Room 0x2E stream entry order 2.",
+      "rom_handler": "fixed:$F4DB -> bank8:$B8D3",
+      "stream_order": 2,
+      "threshold": 115
+    },
+    "room_id": 46,
+    "scene_id": "room_2e",
+    "sprite_palette_ref": "palette.room2e_sprites",
+    "tilemap_ref": "tilemap.room2e",
+    "width_blocks": 60
+  },
+  "schema": "rom-inspector-phase24-27-room-presentation/1",
+  "shared": {
+    "base": "output/semantic-model-v2/phase-20-23/reconstructed/",
+    "meter_hud_ref": "reconstructed/meter_hud/meter_hud.json",
+    "raster_ref": "reconstructed/presentation/multi_room_presentation.json"
+  }
+}

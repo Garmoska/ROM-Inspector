@@ -1,0 +1,28 @@
+{
+  "channel_slot_nibble_from_f9ae": "0x0",
+  "confidence": "STATIC request API; waveform out of scope",
+  "evidence_refs": [
+    "fixed:$F98D-$F9AD",
+    "fixed:$F9AE",
+    "fixed:$F9C3",
+    "bank0:$8A5D",
+    "bank0:$8BC6",
+    "bank0:$A5B1"
+  ],
+  "fallback_channel_table_cpu": "$F9C3 indexed by current music/channel state $03CE",
+  "fallback_table_hex": "00000004000400040400040400000404",
+  "format": "sfx_request_descriptor",
+  "original_sfx_id": 15,
+  "reproduction": {
+    "context": "scripted transition entry at $A5B1",
+    "exact_event": "sound event id 15",
+    "kind": "event_exact_waveform_not_reconstructed"
+  },
+  "request_api_cpu": "$F98D",
+  "sound_id": "sfx.15",
+  "source": {
+    "request_routine_cpu": "$F98D-$F9AD",
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "sfx_request_table_cpu": "$F9AE[15]"
+  }
+}

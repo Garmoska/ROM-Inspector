@@ -1,0 +1,166 @@
+{
+  "activities": [
+    {
+      "bank": 13,
+      "captures": [
+        "controlled_minigame_bank13_entry",
+        "controlled_minigame_bank13_result1",
+        "controlled_bank13_exit2",
+        "controlled_bank13_exit3",
+        "controlled_bank13_exit4",
+        "controlled_bank13_crash"
+      ],
+      "claims": [
+        "C003",
+        "C015",
+        "C019"
+      ],
+      "external_name": "Mine Cart Ride",
+      "implementation": "full main loop, track collision, boost/braking/junction tiles, hazards/objects, all 4 exit branches + crash in v0.20",
+      "ir_name": "bank13_mine_cart_ride (v0.19) / mine_cart_ride (v0.20)",
+      "rom_routines": [
+        "bank13:$8013-$8D0E",
+        "bank13:$82A3-$83A5",
+        "bank13:$88BC-$8BC9",
+        "bank13:$83E0-$85D8"
+      ],
+      "sources": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH",
+        "S08_SPEEDRUN_SITE_AND_FORUM_SEARCH",
+        "S12_GREEN_DIZZY_PEGASUS_FORUM"
+      ],
+      "special_entry": "0x7D"
+    },
+    {
+      "bank": 10,
+      "captures": [
+        "controlled_minigame_bank10_entry"
+      ],
+      "claims": [
+        "C004",
+        "C014"
+      ],
+      "external_name": "Bubble Dizzy",
+      "implementation": "v0.19 entry/oxygen drain/scroll/score/death/ending rules; cutscene $8A82 and entity/arena bodies classified residual",
+      "ir_name": "bank10_scrolling_action (v0.19) / bubble_dizzy (v0.20)",
+      "rom_routines": [
+        "bank10:$8001-$80D2",
+        "bank10:$8A82-$8D4C",
+        "bank10:$839B-$83AB",
+        "bank10:$822A-$8380"
+      ],
+      "sources": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH",
+        "S08_SPEEDRUN_SITE_AND_FORUM_SEARCH"
+      ],
+      "special_entry": "0x7F"
+    },
+    {
+      "bank": 11,
+      "captures": [
+        "controlled_minigame_bank11_entry",
+        "controlled_bank11_controls_ab"
+      ],
+      "claims": [
+        "C001",
+        "C002",
+        "C012",
+        "C019"
+      ],
+      "external_name": "The Archery Game (Crossbow)",
+      "implementation": "v0.19 arg/alt/intro/motion/clamps/countdowns; v0.20 A=shoot/B=duck verified dynamically; target/projectile entity tables residual",
+      "ir_name": "bank11_action_paddle (v0.19) / archery_game (v0.20)",
+      "rom_routines": [
+        "bank11:$8001-$8119",
+        "bank11:$813D-$8224",
+        "bank11:$9227-$93C3",
+        "bank11:$8597-$8657",
+        "bank11:$8667-$8A80",
+        "bank11:$8BCD-$9018"
+      ],
+      "sources": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH",
+        "S07_SPEEDRUN_GUIDE_FYG9V",
+        "S08_SPEEDRUN_SITE_AND_FORUM_SEARCH",
+        "S09_VIZZED_RCARTER2"
+      ],
+      "special_entry": "0x7C"
+    },
+    {
+      "bank": 14,
+      "captures": [
+        "controlled_minigame_bank14_entry",
+        "controlled_minigame_bank14_result2",
+        "controlled_bank14_exit2",
+        "controlled_bank14_exit3"
+      ],
+      "claims": [
+        "C005",
+        "C011"
+      ],
+      "external_name": "Dizzy Down the Rapids (NES only)",
+      "implementation": "v0.19 entry/input code/exits/mode8A/health/bonus; v0.20 collision map + movement/exits/special completion (see evidence)",
+      "ir_name": "bank14_exit_action (v0.19) / dizzy_down_the_rapids (v0.20)",
+      "rom_routines": [
+        "bank14:$8001-$8087",
+        "bank14:$8E0C-$92FF",
+        "bank14:$931E-$949C",
+        "bank14:$80AD-$8108",
+        "bank14:$9504-$9692"
+      ],
+      "sources": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH",
+        "S03_YOLKFOLK_GAME_ARCHIVE"
+      ],
+      "special_entry": "0x7E"
+    },
+    {
+      "bank": 9,
+      "captures": [
+        "controlled_minigame_bank9_entry",
+        "controlled_bank9_goal",
+        "controlled_bank9_gameover"
+      ],
+      "claims": [
+        "C006"
+      ],
+      "external_name": "Showdown in Zaks' Tower",
+      "implementation": "v0.19 entry/input/jump/physics/timers/goal/gameover; v0.20 collision map/hazards/death/respawn (see evidence)",
+      "ir_name": "bank9_side_scrolling_action (v0.19) / showdown_in_zaks_tower (v0.20)",
+      "rom_routines": [
+        "bank9:$8001-$80E6",
+        "bank9:$811C-$835D",
+        "bank9:$835E-$8C65",
+        "bank9:$8CE0-$8D3A",
+        "bank9:$860C-$896B"
+      ],
+      "sources": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH"
+      ],
+      "special_entry": "0x7B"
+    },
+    {
+      "bank": null,
+      "captures": [],
+      "claims": [
+        "C008"
+      ],
+      "external_name": "Puzzle Swap",
+      "implementation": "not reconstructed; recorded UNVERIFIED",
+      "ir_name": "unresolved P2427-U01 0x7A bank12 screen body",
+      "rom_routines": [],
+      "sources": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S03_YOLKFOLK_GAME_ARCHIVE"
+      ],
+      "special_entry": "0x7A? (unconfirmed)"
+    }
+  ],
+  "schema": "rom-inspector-minigame-reference-index/1",
+  "target_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+}

@@ -1,0 +1,262 @@
+{
+  "ir_version": "0.21.0",
+  "minigames": {
+    "10": {
+      "bank": 10,
+      "collision_map": {
+        "evidence": [
+          "bank10 init JSR $CB94",
+          "fixed:$CB94-$CD67",
+          "fixed:$CDA4-$CFC2",
+          "fixed:$DFE0-$E11E"
+        ],
+        "map_table": "$9BBB",
+        "max_col": 52,
+        "reader": "fixed:$E08A (called via $DFE0 when $4D!=0; direct from bank9 $8CE0)",
+        "record_count": 71,
+        "record_layout": "16 collision bytes indexed by (((($03B8&3)*8+y)&31)>>3)*4 + ((x&31)>>3); byte16 attr/palette",
+        "record_pointer_table": "$9D53",
+        "record_size": 17,
+        "romdata_base": "$8F4D",
+        "romdata_length": 12467,
+        "romdata_table": "table.mg_bank10_romdata",
+        "setter": "fixed:$CB94 sets $4D=1,$52=$50,$53=$51; $CDA4 maintains $52/$53/$4E/$4F/$03B8/$0F",
+        "width_bytes": 8
+      },
+      "entry_cpu": "$8001",
+      "evidence": [
+        "bank10:$8001-$84FF",
+        "bank10:$8A82-$8D4C",
+        "fixed:$E1AE-$E1E6"
+      ],
+      "external_activity": "Bubble Dizzy",
+      "identity_evidence": "MesenCE screenshot controlled_minigame_bank10_entry shot_01391: pirate ship/sea surface with OXYGEN HUD; $839B health drain (oxygen) + $82AA surface ending.",
+      "implemented_mechanics": [
+        "inherited v0.19 entry init/oxygen drain (frame&$3F in {0,$14,$28})/scroll ramp/input/A acceleration/score/death phase $822A-$8294/ending $82AA-$8380",
+        "exact shared $CDA4 scroll state machine with column queue scratch vars ($54-$59/$49)",
+        "MesenCE outcome captures: controlled_bank10_death (room 0x1A at tick 2073, lives--), controlled_bank10_ending (room 0x12 at tick 1802)",
+        "v0.21 literal death sequence ($822A-$82A7) through shared F004 ($A5C2) + $D365 life decrement, and literal ending state machine ($82BC-$8398: $A5 states 0/2/5, $87 timers, $2C scroll steps, A5->5/A5->0 transitions); normalized-state ending state machine reproduces emulator destination commit tick 1802 exactly; death destination room matches with -4 tick offset from inherited +4 engine frame phase",
+        "v0.21 shared result commit latency modeling ($E142 restore path) and F004 integration"
+      ],
+      "name": "bubble_dizzy",
+      "previous_name": "bank10_scrolling_action",
+      "prologue_ticks": 41,
+      "result_values": {
+        "0": "death phase completion -> stub 0x7F room 0x1A (0x0474,0x50)",
+        "1": "ending timer completion -> stub 0x7F room 0x12 (0x0316,0x80)"
+      },
+      "special_entry": "0x7F",
+      "unresolved_details": [
+        "bank10 intro/cutscene $8A82-$8C35 and intro scroll/ready overlay $80D2-$8224 still not ported; pre-injection screen_y differs (80 vs 111) which delays/prevents unnormalized ending completion from divergent the pre-state (normalized state-machine test exact)",
+        "bank10 gameplay arena entity scripts $8650-$8A7B ($877B/$88BB scroll/entity state) and tile collision drawing side effects remain partially modeled",
+        "full per-frame minigame pixel replay reconstructed only for validated CHR/NT/palette regions"
+      ],
+      "v021_mechanics_status": "PARTIAL_VALIDATED_STATE_MACHINES"
+    },
+    "11": {
+      "bank": 11,
+      "collision_map": {
+        "evidence": [
+          "bank11:$8001-$8119",
+          "bank11:$9227-$93C3"
+        ],
+        "note": "Bank 11 does not call $CB94 and has no tilemap collision map; player/aim motion is bounded by code ($9231-$93C3 clamps $61/$62) and targets are RAM entities $0517-$0546."
+      },
+      "entry_cpu": "$8001",
+      "evidence": [
+        "bank11:$8001-$8119",
+        "bank11:$9227-$93C3",
+        "bank11:$83C6-$850E",
+        "fixed:$E2F6-$E34F"
+      ],
+      "external_activity": "Archery Game (crossbow)",
+      "identity_evidence": "MesenCE screenshot controlled_minigame_bank11_entry shot_01296: castle wall with aim cursor; health pips at $0221 (+1 per hit, 8 max) filled by shooting targets with A ($9227-$926E,$9189).",
+      "implemented_mechanics": [
+        "inherited v0.19 arg computation ($E2F6-$E31C), alt mode $905B, intro countdown $813D-$81C6, main motion/clamps $9227-$93C3, motion table $93C4, fail/success countdowns",
+        "v0.20 dynamic control verification: A = shoot (latch $78=1 + projectile timer $6C), B = duck ($A3 +3/tick to $C4) from controlled_bank11_controls_ab",
+        "ROM control trace $9227-$926E and $9189-$9227 mapped to external claim C001 (A=shoot,B=duck) vs C002 (contradicted)",
+        "v0.21 failure path routed through shared F004 ($8382-$838A) with $D365 life decrement and deferred $E142 destination commit validated against extended controlled_bank11_fail_f004_long capture (F004 entry/room commit within frame-phase +3 ticks)",
+        "v0.21 control mapping preserved (A=shoot $9189-$9227, B=duck $9227-$926E)"
+      ],
+      "name": "archery_game",
+      "previous_name": "bank11_action_paddle",
+      "prologue_ticks": 30,
+      "result_values": {
+        "0": "fail/alt/quit -> stub 0x7C room 0x1D (0x06F8,0x90)",
+        "1": "success countdown -> stub 0x7C room 0x2C (0x03E0,0xA0)"
+      },
+      "special_entry": "0x7C",
+      "unresolved_details": [
+        "target entity subsystem $8667-$88B3/$8977 (three target slots, RNG spawn, type trajectories $8AB9 records, hit detection $8BCD-$9018) NOT ported in v0.21; remains classified residual",
+        "projectile $8597-$8657 spawn/timer still only partially modeled in inherited v0.19 core",
+        "bank11 alternate mode $905B-$90DA draw state remains partially modeled",
+        "F004 game-over input-wait path validated structurally; no dedicated capture yet for lives=0"
+      ],
+      "v021_mechanics_status": "PARTIAL_LIFECYCLE_ONLY"
+    },
+    "13": {
+      "bank": 13,
+      "collision_map": {
+        "evidence": [
+          "bank13 init JSR $CB94",
+          "fixed:$CB94-$CD67",
+          "fixed:$CDA4-$CFC2",
+          "fixed:$DFE0-$E11E"
+        ],
+        "map_table": "$9E88",
+        "max_col": 254,
+        "reader": "fixed:$E08A (called via $DFE0 when $4D!=0; direct from bank9 $8CE0)",
+        "record_count": 75,
+        "record_layout": "16 collision bytes indexed by (((($03B8&3)*8+y)&31)>>3)*4 + ((x&31)>>3); byte16 attr/palette",
+        "record_pointer_table": "$9EC0",
+        "record_size": 17,
+        "romdata_base": "$8D0F",
+        "romdata_length": 13041,
+        "romdata_table": "table.mg_bank13_romdata",
+        "setter": "fixed:$CB94 sets $4D=1,$52=$50,$53=$51; $CDA4 maintains $52/$53/$4E/$4F/$03B8/$0F",
+        "width_bytes": 8
+      },
+      "entry_cpu": "$8013",
+      "evidence": [
+        "bank13:$8013-$83DF",
+        "bank13:$876D-$88B9",
+        "fixed:$E25D-$E2F5"
+      ],
+      "external_activity": "Mine Cart Ride",
+      "identity_evidence": "MesenCE screenshot controlled_minigame_bank13_entry shot_01315: mine tracks, rocks and cart with DIZZY; track collision $88BC uses map at $9E88.",
+      "implemented_mechanics": [
+        "full v0.20 literal port of main loop $80DC-$829E: frame parity events, obstacle input suppression $80FC, $8806/$881C/$885C advance with state $6E transitions, speed block $8131-$816C (cart speed $63, boost timer $64, half speed when off), Up lateral check $816C",
+        "literal track collision/lateral steering $88BC-$8BC9 with $8B4F index and $8B4E/A2 snapping, junction steering helpers $8B6D/$8B83/$8B94/$8BB0, particle spawner $8BCC",
+        "falling obstacle table $85D9 spawner/motion/collision $85F4-$8692, track object table $83E0 animation/collision $8419-$85D8, tile draw scratch $6D $8195-$822A, rotation table $87D5 state progression $8693/$876D",
+        "CMOS/scroll shared $CDA4 exact + column queue scratch; map data window $96C8-$9EB7 + record pointer table $9EC0-$A440",
+        "outcomes $82A3-$8345: result1 (4+12+10 frame animations), exits 2/3/4 (-5 y for exit2) and crash $83AA-$83DF (100 frames, life--); destination commits match emulator at tick 237 for exits 2/3/4 in new captures; result1 tick 217 preserved",
+        "v0.21 shared F004 life-lost screen inserted after the 100-frame crash countdown ($83AA-$83DF), life decrement at F004 exit ($D365), and 15-tick $E142 restore/commit latency verified against extended 900-tick MesenCE capture (F004 entered tick 300, loop 359-558, life-- 559, room 0x2E 574)",
+        "v0.21 deferred destination commit restructured so body return/result occurs at $E142 tick and room commit occurs after restore latency (same total tick as v0.20 for exits)"
+      ],
+      "name": "mine_cart_ride",
+      "previous_name": "bank13_mine_cart_ride",
+      "prologue_ticks": 48,
+      "result_values": {
+        "0": "crash/game over -> stub 0x7D default path (room 0x1E, wx16, y29)",
+        "1": "cols DC-DF/x=82 -> room 0x2E (1488,40) anim 3",
+        "2": "cols 70-74/x=62 -> room 0x12 (2832,96) item.flag_03D7=2",
+        "3": "cols 19-1C/x=42 -> room 0x18 (2028,120) accel/vel cleared",
+        "4": "cols <08 -> stub default branch * (room 0x1E, wx16, y29, accel=30)"
+      },
+      "special_entry": "0x7D",
+      "unresolved_details": [
+        "mg.c74 frame-phase residual ($48 pre-entry sampling offset +2) investigated: engine $48 phase offset comes from controlled-entry injection/loader sampling; classified CAPTURE_ALIGNMENT and not compensated in mechanics",
+        "hidden-secret $FC53/$FC74/$D7BF collection remains unmodeled (animation tick $0773 tracked)",
+        "presentation drawing calls beyond validated ROM loader replay"
+      ],
+      "v021_mechanics_status": "IMPLEMENTED_AND_VALIDATED"
+    },
+    "14": {
+      "bank": 14,
+      "collision_map": {
+        "evidence": [
+          "bank14 init JSR $CB94",
+          "fixed:$CB94-$CD67",
+          "fixed:$CDA4-$CFC2",
+          "fixed:$DFE0-$E11E"
+        ],
+        "map_table": "$AC53",
+        "max_col": 143,
+        "reader": "fixed:$E08A (called via $DFE0 when $4D!=0; direct from bank9 $8CE0)",
+        "record_count": 93,
+        "record_layout": "16 collision bytes indexed by (((($03B8&3)*8+y)&31)>>3)*4 + ((x&31)>>3); byte16 attr/palette",
+        "record_pointer_table": "$99B1",
+        "record_size": 17,
+        "romdata_base": "$99A6",
+        "romdata_length": 9818,
+        "romdata_table": "table.mg_bank14_romdata",
+        "setter": "fixed:$CB94 sets $4D=1,$52=$50,$53=$51; $CDA4 maintains $52/$53/$4E/$4F/$03B8/$0F",
+        "width_bytes": 8
+      },
+      "entry_cpu": "$8001",
+      "evidence": [
+        "bank14:$8001-$8285",
+        "bank14:$8E0C-$8F7B",
+        "bank14:$9504-$95E1",
+        "fixed:$E1E7-$E257"
+      ],
+      "external_activity": "Dizzy Down the Rapids",
+      "identity_evidence": "MesenCE screenshot controlled_minigame_bank14_entry shot_01277: river, bridge and Dizzy in barrel; exits left/right $80AD-$8108, barrel-mode $8A drain $81DC.",
+      "implemented_mechanics": [
+        "inherited v0.19 init/input direction code/exits result2 & result3 (meter min($9B>>1,$5A))/mode $8A start+progression/health drain/life loss/bonus heal",
+        "ROM collision map data window $A80B-$AC82 + record table $99B1 extracted for $DFE0 movement checks",
+        "v0.20 new controlled captures: controlled_bank14_exit2 -> room 0x1F at tick 1016 meter 32; controlled_bank14_exit3 -> room 0x1D at tick 1016 meter 32; engine matches destination room/meter (commit timing residual 15 ticks)",
+        "v0.21 $8A==$C8 life-lost path routed through shared F004 ($826C/$D365); $FF exhausts to result 0 else restarts $8A=$64 respawn countdown",
+        "v0.21 exit destination commit latency aligned via shared $E142 restore/commit model: exit2/exit3 room commits now occur at emulator tick 1016 exactly (previously 15 ticks early)"
+      ],
+      "name": "dizzy_down_the_rapids",
+      "previous_name": "bank14_exit_action",
+      "prologue_ticks": 32,
+      "result_values": {
+        "0": "lives exhausted in $8A completion -> stub 0x7E default room 0x13 (400,80)",
+        "2": "left corridor exit -> room 0x1F (50,1) c5/c6=50/0",
+        "3": "right corridor exit -> room 0x1D (20,1) c5/c6=229/255"
+      },
+      "special_entry": "0x7E",
+      "unresolved_details": [
+        "bank14 barrel movement/collision physics $8E0C-$92FF/$931E-$949C, current/momentum, mode $8A script $9528-$95E1, bonus/heal $9504, hidden-secret $916F, special completion $9692 and intro $9846 remain NOT ported in v0.21 (inherited v0.19 behavior only); baseline capture diverges from tick ~120/190 onward",
+        "entity routines ($76/$6C/$65-$73) and presentation side effects remain residual"
+      ],
+      "v021_mechanics_status": "PARTIAL_LIFECYCLE_AND_TIMING_ONLY"
+    },
+    "9": {
+      "bank": 9,
+      "collision_map": {
+        "evidence": [
+          "bank9 init JSR $CB94",
+          "fixed:$CB94-$CD67",
+          "fixed:$CDA4-$CFC2",
+          "fixed:$DFE0-$E11E"
+        ],
+        "map_table": "$97E4",
+        "max_col": 48,
+        "reader": "fixed:$E08A (called via $DFE0 when $4D!=0; direct from bank9 $8CE0)",
+        "record_count": 128,
+        "record_layout": "16 collision bytes indexed by (((($03B8&3)*8+y)&31)>>3)*4 + ((x&31)>>3); byte16 attr/palette",
+        "record_pointer_table": "$A96D",
+        "record_size": 17,
+        "romdata_base": "$8F74",
+        "romdata_length": 12428,
+        "romdata_table": "table.mg_bank9_romdata",
+        "setter": "fixed:$CB94 sets $4D=1,$52=$50,$53=$51; $CDA4 maintains $52/$53/$4E/$4F/$03B8/$0F",
+        "width_bytes": 8
+      },
+      "entry_cpu": "$8001",
+      "evidence": [
+        "bank9:$8001-$80E6",
+        "bank9:$831D-$8D3A",
+        "fixed:$E350-$E371"
+      ],
+      "external_activity": "Showdown in Zaks' Tower",
+      "identity_evidence": "MesenCE screenshot controlled_minigame_bank9_entry shot_01461: purple tower interior with platforms/spikes, HUD SCORE/DAMAGE/LIVES; $83A0 death/respawn + goal at map_col $96.",
+      "implemented_mechanics": [
+        "inherited v0.19 entry init/input decode/horizontal world_x/vertical velocity/jump/hit timers/goal & game-over checks",
+        "ROM collision map data window extracted at $9694-$9813 (bank9) and $8CE0 solidity component (table $8CC6, 26-bit patterns) implemented as shared v0.20 helper _mg20_tile_test_bank9",
+        "exact shared $CDA4-$CFC2 scroll state machine available for v0.20 banks",
+        "MesenCE outcome captures: controlled_bank9_goal (goal meter $9B>>1=32, room 0x22 at tick 1615); controlled_bank9_gameover (goal precedence with lives=$FF returned meter 8)",
+        "v0.21 literal main-loop port: fixed $D0C8/$D12E animation state machine with ROM script tables; bank9 intro/title sequence ($8001-$831A phases: 60-iteration prelude, title walk, scripted transition scroll, ready overlay) and gameplay loop ($831D-$835D/$8420-$85D8) with collision-gated horizontal movement ($8C92/$8C65/$8CB5 vs $8CE0/$E08A/$DFE0 solidity), vertical physics/jump/landing ($8A7D-$8C28), enemy spawn/motion/damage ($860C/$8710/$877B/$8732), hit timers ($8420), death counter/respawn ($83A0-$841A) through shared F004, and goal check ($8347-$835D)",
+        "v0.21 ROM-derived animation script tables table.player_anim_state_ptrs/scripts"
+      ],
+      "name": "showdown_in_zaks_tower",
+      "previous_name": "bank9_side_scrolling_action",
+      "prologue_ticks": 22,
+      "result_values": {
+        "0xFFFF_game_over_ignored": "A=$FF on lives=$FF; stub 0x7B ignores result",
+        "goal": "A=$9B>>1, stub 0x7B ignores result and commits room 0x22 (0x0416,0xB0)"
+      },
+      "special_entry": "0x7B",
+      "unresolved_details": [
+        "bank9 drawing/text/metasprite call side effects beyond animation state ($8981/$8A56/$86CE/$D521/$D7BF)",
+        "unsynchronized 60-iteration prelude loop is executed on a calibrated CPU-time approximation (60 loop iterations at ~6 iterations/frame; classified CPU_TIMING_APPROX)",
+        "sprite/CHR presentation streams ($D521/$DA5A/$DA92) rendered via ROM loader presentation model only where validated"
+      ],
+      "v021_mechanics_status": "IMPLEMENTED_AND_VALIDATED"
+    }
+  },
+  "schema": "rom-inspector-phase44-47-minigames/1"
+}

@@ -1,0 +1,37 @@
+{
+  "room": {
+    "block_map_ref": "raw.r1c_map",
+    "chr_animation": {
+      "affects_tiles": "0x0C (frame bit1=0), 0x0D (frame bit1=1) bytes 5..7 and 13..15",
+      "b2_base": 12,
+      "kind": "decor_chr_patch",
+      "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "rom_routine": "bank0:$A2EA -> $A319 decor_animation (stream order 0)",
+      "rom_signature_verified": true,
+      "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+      "state_note": "B2=0x0C set every call; frame phase reads original $0048 (presentation frame_counter)",
+      "table_byte_length": 48,
+      "table_cpu": "$A3F6",
+      "table_hex": "1fe3fcff1f03f8e71ffff8e0817effff8100ff3ec1ffff3ef8e71ffff8e01fe3fcff1f03ff3ec1ffff3e817effff8100"
+    },
+    "evidence": [
+      "phase28-31:audit/room_audit.json rooms[28]",
+      "bank1:$BBDA palette block; backdrop=13 (variant[0])",
+      "rom_inspector.room_extraction static tilemap/palette/collision"
+    ],
+    "hud_restore_palette_ref": "palette.r1c_bg",
+    "notes": "Room 0x1C static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+    "playfield_backdrop_color": 13,
+    "playfield_palette_ref": "palette.r1c_bg",
+    "room_id": 28,
+    "scene_id": "r1c",
+    "sprite_palette_ref": "palette.r1c_sprites",
+    "tilemap_ref": "tilemap.r1c",
+    "width_blocks": 40
+  },
+  "schema": "rom-inspector-phase28-31-room-presentation/1",
+  "shared": {
+    "base": "output/semantic-model-v2/phase-24-27/reconstructed/",
+    "presentation_ref": "reconstructed/presentation/multi_room_presentation_v017.json"
+  }
+}

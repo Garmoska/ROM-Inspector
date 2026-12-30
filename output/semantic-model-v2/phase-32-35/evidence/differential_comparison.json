@@ -1,0 +1,849 @@
+{
+  "capture_index": [
+    {
+      "artifact_count": 73,
+      "checkpoint_ticks": [
+        55,
+        56,
+        57,
+        70,
+        90,
+        120,
+        180,
+        260,
+        360,
+        420
+      ],
+      "classification": "controlled_entry_direct_state_injection_NOT_natural",
+      "id": "controlled_chain_room0x13",
+      "manifest_sha256": "2ecf635104a049e2875266490d7db643282a021d394ea87af7da6586bedb6ac5",
+      "scenario_id": "controlled_chain_room0x13",
+      "scenario_sha256": "ec95c1d8564c707ce379cf571a8cabe46de979e0bb68d23c856a7a054d89b290",
+      "ticks": 420,
+      "validation_type": "controlled_entry_direct_state_injection"
+    },
+    {
+      "artifact_count": 80,
+      "checkpoint_ticks": [
+        92,
+        550,
+        552,
+        553,
+        554,
+        555,
+        556,
+        560,
+        570,
+        600,
+        640
+      ],
+      "classification": "controlled_entry_direct_state_injection_NOT_natural",
+      "id": "controlled_room0x0B_h7_drag",
+      "manifest_sha256": "b693eb4acd80b8fcf56a227af9c2af7d5abf1d20c1d8927c63eca339a32c3516",
+      "scenario_id": "controlled_room0x0B_h7_drag",
+      "scenario_sha256": "2dc19351b3fa6c7ed9d77b9ed8ce19efd824769684b9ec5dd64e39768638cb7c",
+      "ticks": 640,
+      "validation_type": "controlled_entry_direct_state_injection"
+    },
+    {
+      "artifact_count": 94,
+      "checkpoint_ticks": [
+        1,
+        500,
+        1000,
+        1790,
+        2100,
+        2790,
+        3227,
+        4000,
+        4825,
+        6116,
+        7000,
+        7227,
+        7420
+      ],
+      "classification": "natural_controller_input_only",
+      "id": "natural_route_n1_0_to_0x2F",
+      "manifest_sha256": "d7a2c701826e11eaff28976b573412aff185b9bd004fd18a397565d94b3d0681",
+      "scenario_id": "natural_route_n1_0_to_0x2F",
+      "scenario_sha256": "d9e448a9d16addf45cc759985b1df5f73d4b420a80001139ff5f1daa5f4f7aa0",
+      "ticks": 7420,
+      "validation_type": "natural_controller_input_only"
+    }
+  ],
+  "capture_stats": {
+    "controlled_chain_room0x13": {
+      "capture_id": "controlled_chain_room0x13",
+      "chr_checkpoints": 10,
+      "chr_unique_hashes": 5,
+      "event_counts": {
+        "96E5": 1,
+        "9754": 351,
+        "976C": 379,
+        "A845": 351,
+        "AA0B": 351,
+        "BBC8": 351,
+        "CFF9": 702,
+        "D0C8": 361,
+        "D522": 758,
+        "D63F": 358,
+        "D7BF": 379,
+        "D7DD": 55,
+        "D8D8": 4,
+        "DA5A": 391,
+        "DA92": 583,
+        "F50A": 351,
+        "F9F5": 351
+      },
+      "nametable_checkpoints": 10,
+      "oam_checkpoints": 10,
+      "oam_unique_hashes": 7,
+      "palette_checkpoints": 10
+    },
+    "controlled_room0x0B_h7_drag": {
+      "capture_id": "controlled_room0x0B_h7_drag",
+      "chr_checkpoints": 11,
+      "chr_unique_hashes": 1,
+      "event_counts": {
+        "985F": 552,
+        "D0C8": 26,
+        "D7BF": 4491,
+        "F2CD": 1,
+        "F328": 1,
+        "F48A": 5743,
+        "F81A": 1286
+      },
+      "nametable_checkpoints": 11,
+      "oam_checkpoints": 11,
+      "oam_unique_hashes": 11,
+      "palette_checkpoints": 11
+    },
+    "natural_route_n1_0_to_0x2F": {
+      "capture_id": "natural_route_n1_0_to_0x2F",
+      "chr_checkpoints": 13,
+      "chr_unique_hashes": 8,
+      "event_counts": {
+        "D0C8": 4112,
+        "D63F": 2882,
+        "DA5A": 1597,
+        "DA92": 8063,
+        "F328": 54
+      },
+      "nametable_checkpoints": 13,
+      "oam_checkpoints": 13,
+      "oam_unique_hashes": 13,
+      "palette_checkpoints": 13
+    }
+  },
+  "h7": {
+    "capture_id": "controlled_room0x0B_h7_drag",
+    "classification_counts": {
+      "inherited_hidden_star_cooldown_residual": 88,
+      "known_audio_driver_approximation": 5315,
+      "presentation_mismatch_animation_phase": 47,
+      "presentation_oam_cursor_residual": 1,
+      "state_mismatch_controlled_entry_prehistory": 1050,
+      "state_mismatch_other_variable": 106,
+      "timing_mismatch_capture_alignment": 88
+    },
+    "compared_fields": 73304,
+    "mandatory_mismatch_count": 0,
+    "mismatch_ticks_count": 88,
+    "mismatch_variables": {
+      "ambient.effect": 88,
+      "ambient.seq": 88,
+      "ambient.star_timer": 86,
+      "ambient.timer": 88,
+      "ambient.x_hi": 88,
+      "ambient.x_lo": 88,
+      "ambient.y": 84,
+      "audio.ch0.cmd_offset": 48,
+      "audio.ch0.duration_counter": 37,
+      "audio.ch0.duration_reload": 37,
+      "audio.ch0.envelope_current": 83,
+      "audio.ch0.envelope_target": 85,
+      "audio.ch0.fade_out_counter": 49,
+      "audio.ch0.fade_out_interval": 85,
+      "audio.ch0.instrument": 85,
+      "audio.ch0.last_note": 85,
+      "audio.ch0.note": 85,
+      "audio.ch0.note_high_base": 32,
+      "audio.ch0.note_high_cur": 32,
+      "audio.ch0.note_low_base": 85,
+      "audio.ch0.note_low_cur": 85,
+      "audio.ch0.release_rate": 85,
+      "audio.ch0.saved_instrument": 85,
+      "audio.ch0.vib_phase": 63,
+      "audio.ch0.vib_phase_len": 85,
+      "audio.ch0.vibrato_active": 85,
+      "audio.ch1.cmd_offset": 48,
+      "audio.ch1.duration_counter": 37,
+      "audio.ch1.duration_reload": 85,
+      "audio.ch1.envelope_current": 72,
+      "audio.ch1.envelope_target": 85,
+      "audio.ch1.fade_out_counter": 85,
+      "audio.ch1.fade_out_interval": 72,
+      "audio.ch1.instrument": 85,
+      "audio.ch1.last_note": 85,
+      "audio.ch1.note": 85,
+      "audio.ch1.note_high_base": 85,
+      "audio.ch1.note_high_cur": 85,
+      "audio.ch1.note_low_base": 85,
+      "audio.ch1.note_low_cur": 88,
+      "audio.ch1.release_rate": 85,
+      "audio.ch1.saved_instrument": 85,
+      "audio.ch1.vib_phase": 67,
+      "audio.ch1.vib_phase_counter": 88,
+      "audio.ch1.vib_phase_len": 85,
+      "audio.ch1.vibrato_active": 85,
+      "audio.ch2.arp_active": 85,
+      "audio.ch2.arp_step": 64,
+      "audio.ch2.cmd_offset": 48,
+      "audio.ch2.duration_counter": 37,
+      "audio.ch2.duration_reload": 85,
+      "audio.ch2.envelope_current": 84,
+      "audio.ch2.envelope_target": 85,
+      "audio.ch2.fade_in_counter": 85,
+      "audio.ch2.fade_out_counter": 85,
+      "audio.ch2.fade_out_interval": 62,
+      "audio.ch2.instrument": 85,
+      "audio.ch2.last_note": 77,
+      "audio.ch2.note": 77,
+      "audio.ch2.note_low_base": 77,
+      "audio.ch2.note_low_cur": 77,
+      "audio.ch2.release_rate": 85,
+      "audio.ch2.saved_instrument": 85,
+      "audio.ch2.vib_phase": 88,
+      "audio.ch2.vib_phase_counter": 88,
+      "audio.ch3.duration_counter": 85,
+      "audio.ch3.duration_reload": 85,
+      "audio.ch3.envelope_current": 84,
+      "audio.ch3.fade_out_counter": 72,
+      "audio.ch3.fade_out_interval": 32,
+      "audio.ch3.note": 1,
+      "audio.ch3.note_high_cur": 16,
+      "audio.ch3.note_low_cur": 85,
+      "audio.ch3.saved_instrument": 85,
+      "audio.ch3.sfx_duration": 85,
+      "audio.ch3.sfx_id": 85,
+      "audio.current_song": 87,
+      "audio.driver.song_request": 86,
+      "audio.driver.tempo_counter": 75,
+      "fall.counter": 88,
+      "frame": 88,
+      "oam.cursor": 1,
+      "player.anim_index": 47,
+      "player.anim_tile": 14,
+      "player.b5": 4,
+      "rng.a": 88,
+      "rng.b": 88,
+      "rng.c": 88,
+      "secret.anim_tick": 88,
+      "t02.state_04E7": 88,
+      "t02.state_04EC": 88
+    },
+    "post_trigger_core_exact_ticks": 88,
+    "post_trigger_core_total_ticks": 88,
+    "post_trigger_trace": [
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 1,
+          "meter": 95,
+          "mode": 1,
+          "room": 11,
+          "state_04ED": 160,
+          "sy": 180,
+          "timer": 100,
+          "wx": 1196
+        },
+        "engine": {
+          "anim": 9,
+          "display": 1,
+          "meter": 95,
+          "mode": 1,
+          "room": 11,
+          "state_04ED": 160,
+          "sy": 180,
+          "timer": 100,
+          "wx": 1196
+        },
+        "tick": 553
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 2,
+          "meter": 95,
+          "mode": 2,
+          "room": 11,
+          "state_04ED": 159,
+          "sy": 179,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 2,
+          "meter": 95,
+          "mode": 2,
+          "room": 11,
+          "state_04ED": 159,
+          "sy": 179,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 554
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 3,
+          "meter": 95,
+          "mode": 3,
+          "room": 11,
+          "state_04ED": 158,
+          "sy": 178,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 3,
+          "meter": 95,
+          "mode": 3,
+          "room": 11,
+          "state_04ED": 158,
+          "sy": 178,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 555
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 4,
+          "meter": 95,
+          "mode": 4,
+          "room": 11,
+          "state_04ED": 157,
+          "sy": 177,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 4,
+          "meter": 95,
+          "mode": 4,
+          "room": 11,
+          "state_04ED": 157,
+          "sy": 177,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 556
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 5,
+          "meter": 95,
+          "mode": 5,
+          "room": 11,
+          "state_04ED": 156,
+          "sy": 176,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 5,
+          "meter": 95,
+          "mode": 5,
+          "room": 11,
+          "state_04ED": 156,
+          "sy": 176,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 557
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 6,
+          "meter": 95,
+          "mode": 6,
+          "room": 11,
+          "state_04ED": 155,
+          "sy": 175,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 6,
+          "meter": 95,
+          "mode": 6,
+          "room": 11,
+          "state_04ED": 155,
+          "sy": 175,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 558
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 7,
+          "meter": 95,
+          "mode": 7,
+          "room": 11,
+          "state_04ED": 154,
+          "sy": 174,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 7,
+          "meter": 95,
+          "mode": 7,
+          "room": 11,
+          "state_04ED": 154,
+          "sy": 174,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 559
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 8,
+          "meter": 95,
+          "mode": 8,
+          "room": 11,
+          "state_04ED": 153,
+          "sy": 173,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 8,
+          "meter": 95,
+          "mode": 8,
+          "room": 11,
+          "state_04ED": 153,
+          "sy": 173,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 560
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 86,
+          "meter": 95,
+          "mode": 86,
+          "room": 11,
+          "state_04ED": 75,
+          "sy": 95,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 86,
+          "meter": 95,
+          "mode": 86,
+          "room": 11,
+          "state_04ED": 75,
+          "sy": 95,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 638
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 87,
+          "meter": 95,
+          "mode": 87,
+          "room": 11,
+          "state_04ED": 75,
+          "sy": 94,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 87,
+          "meter": 95,
+          "mode": 87,
+          "room": 11,
+          "state_04ED": 75,
+          "sy": 94,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 639
+      },
+      {
+        "diff": {},
+        "emulator": {
+          "anim": 9,
+          "display": 88,
+          "meter": 95,
+          "mode": 88,
+          "room": 11,
+          "state_04ED": 75,
+          "sy": 94,
+          "timer": 100,
+          "wx": 1204
+        },
+        "engine": {
+          "anim": 9,
+          "display": 88,
+          "meter": 95,
+          "mode": 88,
+          "room": 11,
+          "state_04ED": 75,
+          "sy": 94,
+          "timer": 100,
+          "wx": 1204
+        },
+        "tick": 640
+      }
+    ],
+    "samples": [
+      {
+        "diffs": [
+          {
+            "addr": "000A",
+            "emulator": 213,
+            "engine": 195,
+            "var": "rng.a"
+          },
+          {
+            "addr": "000B",
+            "emulator": 226,
+            "engine": 31,
+            "var": "rng.b"
+          },
+          {
+            "addr": "000C",
+            "emulator": 25,
+            "engine": 67,
+            "var": "rng.c"
+          },
+          {
+            "addr": "0015",
+            "emulator": 200,
+            "engine": 176,
+            "var": "oam.cursor"
+          },
+          {
+            "addr": "0048",
+            "emulator": 240,
+            "engine": 242,
+            "var": "frame"
+          },
+          {
+            "addr": "00A9",
+            "emulator": 1,
+            "engine": 0,
+            "var": "player.anim_index"
+          },
+          {
+            "addr": "0338",
+            "emulator": 88,
+            "engine": 87,
+            "var": "audio.ch1.note_low_cur"
+          },
+          {
+            "addr": "034B",
+            "emulator": 1,
+            "engine": 2,
+            "var": "audio.ch1.vib_phase"
+          }
+        ],
+        "tick": 553
+      },
+      {
+        "diffs": [
+          {
+            "addr": "000A",
+            "emulator": 213,
+            "engine": 195,
+            "var": "rng.a"
+          },
+          {
+            "addr": "000B",
+            "emulator": 226,
+            "engine": 31,
+            "var": "rng.b"
+          },
+          {
+            "addr": "000C",
+            "emulator": 25,
+            "engine": 67,
+            "var": "rng.c"
+          },
+          {
+            "addr": "0048",
+            "emulator": 241,
+            "engine": 243,
+            "var": "frame"
+          },
+          {
+            "addr": "00A9",
+            "emulator": 1,
+            "engine": 0,
+            "var": "player.anim_index"
+          },
+          {
+            "addr": "0338",
+            "emulator": 88,
+            "engine": 87,
+            "var": "audio.ch1.note_low_cur"
+          },
+          {
+            "addr": "034B",
+            "emulator": 1,
+            "engine": 2,
+            "var": "audio.ch1.vib_phase"
+          },
+          {
+            "addr": "034F",
+            "emulator": 1,
+            "engine": 2,
+            "var": "audio.ch2.vib_phase"
+          }
+        ],
+        "tick": 554
+      },
+      {
+        "diffs": [
+          {
+            "addr": "000A",
+            "emulator": 213,
+            "engine": 195,
+            "var": "rng.a"
+          },
+          {
+            "addr": "000B",
+            "emulator": 226,
+            "engine": 31,
+            "var": "rng.b"
+          },
+          {
+            "addr": "000C",
+            "emulator": 25,
+            "engine": 67,
+            "var": "rng.c"
+          },
+          {
+            "addr": "0048",
+            "emulator": 242,
+            "engine": 244,
+            "var": "frame"
+          },
+          {
+            "addr": "0300",
+            "emulator": 171,
+            "engine": 14,
+            "var": "audio.driver.song_request"
+          },
+          {
+            "addr": "0338",
+            "emulator": 88,
+            "engine": 87,
+            "var": "audio.ch1.note_low_cur"
+          },
+          {
+            "addr": "034B",
+            "emulator": 1,
+            "engine": 2,
+            "var": "audio.ch1.vib_phase"
+          },
+          {
+            "addr": "034F",
+            "emulator": 1,
+            "engine": 2,
+            "var": "audio.ch2.vib_phase"
+          }
+        ],
+        "tick": 555
+      }
+    ],
+    "scenario_file": "controlled_room0x0B_h7_drag.json",
+    "tick0_mismatches": 0
+  },
+  "natural": {
+    "capture_id": "natural_route_n1_0_to_0x2F",
+    "classification_counts": {
+      "inherited_hidden_star_cooldown_residual": 109,
+      "known_audio_driver_approximation": 1201,
+      "presentation_oam_cursor_residual": 8,
+      "timing_mismatch_capture_boundary": 2
+    },
+    "compared_fields": 314874,
+    "mandatory_mismatch_count": 0,
+    "mismatch_ticks_count": 135,
+    "mismatch_variables": {
+      "audio.ch0.duration_counter": 17,
+      "audio.ch0.envelope_current": 3,
+      "audio.ch0.fade_out_counter": 6,
+      "audio.ch0.note_low_cur": 128,
+      "audio.ch0.slide_delay_counter": 4,
+      "audio.ch0.vib_phase": 127,
+      "audio.ch0.vib_phase_counter": 116,
+      "audio.ch1.cmd_offset": 1,
+      "audio.ch1.duration_counter": 17,
+      "audio.ch1.envelope_current": 57,
+      "audio.ch1.fade_in_counter": 18,
+      "audio.ch1.fade_out_counter": 77,
+      "audio.ch1.last_note": 1,
+      "audio.ch1.note": 1,
+      "audio.ch1.note_low_base": 1,
+      "audio.ch1.note_low_cur": 48,
+      "audio.ch1.slide_delay_counter": 26,
+      "audio.ch1.vib_phase": 49,
+      "audio.ch1.vib_phase_counter": 45,
+      "audio.ch2.arp_step": 126,
+      "audio.ch2.cmd_offset": 1,
+      "audio.ch2.duration_counter": 16,
+      "audio.ch2.envelope_current": 10,
+      "audio.ch2.fade_out_counter": 5,
+      "audio.ch2.last_note": 1,
+      "audio.ch2.note": 1,
+      "audio.ch2.note_low_base": 1,
+      "audio.ch2.note_low_cur": 6,
+      "audio.ch2.vib_phase": 3,
+      "audio.ch2.vib_phase_counter": 5,
+      "audio.ch3.cmd_offset": 1,
+      "audio.ch3.duration_counter": 17,
+      "audio.ch3.envelope_current": 30,
+      "audio.ch3.fade_out_counter": 2,
+      "audio.ch3.fade_out_interval": 1,
+      "audio.ch3.last_note": 1,
+      "audio.ch3.note": 1,
+      "audio.ch3.note_low_base": 1,
+      "audio.ch3.note_low_cur": 29,
+      "audio.ch3.sfx_duration": 1,
+      "audio.ch3.vib_phase": 60,
+      "audio.desired_song": 1,
+      "audio.driver.tempo_counter": 132,
+      "audio.song_countdown": 7,
+      "oam.cursor": 8,
+      "room.script_start_index": 1,
+      "scroll.map_col": 1,
+      "secret.anim_tick": 85,
+      "secret.cooldown": 24
+    },
+    "samples": [
+      {
+        "diffs": [
+          {
+            "addr": "03D1",
+            "emulator": 6,
+            "engine": 54,
+            "var": "room.script_start_index"
+          }
+        ],
+        "tick": 1380
+      },
+      {
+        "diffs": [
+          {
+            "addr": "004E",
+            "emulator": 63,
+            "engine": 71,
+            "var": "scroll.map_col"
+          }
+        ],
+        "tick": 2960
+      },
+      {
+        "diffs": [
+          {
+            "addr": "03CF",
+            "emulator": 11,
+            "engine": 7,
+            "var": "audio.desired_song"
+          },
+          {
+            "addr": "03D0",
+            "emulator": 0,
+            "engine": 120,
+            "var": "audio.song_countdown"
+          }
+        ],
+        "tick": 4825
+      }
+    ],
+    "scenario_file": "natural_route_n1_0_to_0x2F.json",
+    "tick0_mismatches": 0
+  },
+  "room0x13_chr_checks": [
+    {
+      "emulator_changed_bytes": 35,
+      "emulator_changed_tiles": [
+        "0x1b8",
+        "0x1b9",
+        "0x1ba",
+        "0x1bb"
+      ],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 90,
+      "to_tick": 180
+    },
+    {
+      "emulator_changed_bytes": 0,
+      "emulator_changed_tiles": [],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 180,
+      "to_tick": 260
+    },
+    {
+      "emulator_changed_bytes": 35,
+      "emulator_changed_tiles": [
+        "0x1b8",
+        "0x1b9",
+        "0x1ba",
+        "0x1bb"
+      ],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 260,
+      "to_tick": 360
+    }
+  ],
+  "room0x13_engine_replay_transitions": {
+    "room_at_20": 14,
+    "room_at_38": 15,
+    "room_at_56": 19
+  }
+}

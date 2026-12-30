@@ -1,0 +1,57 @@
+{
+ "schema": "dizzy-phase60-63-performance/1",
+ "game_ir_version": "0.22.1",
+ "budget_ms_60fps": 16.67,
+ "results": {
+  "normal_room_step_render": {
+   "avg_ms": 2.3506,
+   "median_ms": 2.5529,
+   "p95_ms": 3.3906,
+   "max_ms": 4.3499,
+   "samples": 120
+  },
+  "item_interaction_animation_render": {
+   "avg_ms": 0.4852,
+   "median_ms": 0.4562,
+   "p95_ms": 0.6758,
+   "max_ms": 0.9052,
+   "samples": 33
+  },
+  "dialogue_modal_render": {
+   "avg_ms": 1.1126,
+   "median_ms": 1.0636,
+   "p95_ms": 1.5557,
+   "max_ms": 1.5978,
+   "samples": 60
+  },
+  "minigame_bank10_step_render": {
+   "avg_ms": 8.3928,
+   "median_ms": 8.1323,
+   "p95_ms": 10.409,
+   "max_ms": 10.6545,
+   "samples": 60
+  },
+  "minigame_bank13_step_render": {
+   "avg_ms": 8.3666,
+   "median_ms": 8.1771,
+   "p95_ms": 9.9192,
+   "max_ms": 10.8006,
+   "samples": 60
+  },
+  "room_transition_step_render": {
+   "avg_ms": 0.9475,
+   "median_ms": 0.2939,
+   "p95_ms": 5.2012,
+   "max_ms": 5.9129,
+   "samples": 75
+  },
+  "ending_credits_frame": {
+   "avg_ms": 0.3042,
+   "median_ms": 0.2622,
+   "p95_ms": 0.4922,
+   "max_ms": 0.6358,
+   "samples": 100
+  }
+ },
+ "all_within_budget": true
+}

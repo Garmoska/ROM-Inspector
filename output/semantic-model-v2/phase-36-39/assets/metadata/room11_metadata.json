@@ -1,0 +1,157 @@
+{
+  "collision_aux_hex": "000000007fffff0000000003c103401ec1700010020070000e071205270d2627",
+  "dimensions_px": {
+    "height": 192,
+    "width": 1792
+  },
+  "evidence_refs": [
+    "phase7:room_descriptor_inventory.json",
+    "phase7:t02_script_table",
+    "phase7:t13_object_graphics",
+    "fixed:$C500-$C712",
+    "bank0:$83F2/$845E/$84EC-$852C"
+  ],
+  "header": {
+    "aux_pointer_1": "$BA86",
+    "aux_pointer_2": "$A949",
+    "description_text_pointer": "$A8FD",
+    "descriptor_table_bank": 5,
+    "descriptor_table_pointer": "$A7B5",
+    "exit_list_pointer_1": "$C778",
+    "exit_list_pointer_2": "$C77B",
+    "header_pointer": "$A8C2",
+    "inline_chr_list_pointer": "$A8D8",
+    "map_pointer": "$9393",
+    "palette_block_pointer": "$BA32",
+    "raw_header_hex": "38008ab5a778c77bc70586ba32bad8a8fda849a99393",
+    "start_coord_word": 35328,
+    "start_coord_word_hex": "$8A00",
+    "width_in_4tile_blocks": 56
+  },
+  "room_hex": "0x11",
+  "room_id": 17,
+  "room_scripts_t02": [
+    {
+      "classification": "STATIC",
+      "cpu_address": "$87A3",
+      "handler_index": 0,
+      "parameter": 0,
+      "parameter_hex": "0x00",
+      "raw_record_hex": "110000",
+      "room_id": 17,
+      "room_id_hex": "0x11",
+      "table_index": 71
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$87A6",
+      "handler_index": 0,
+      "parameter": 1,
+      "parameter_hex": "0x01",
+      "raw_record_hex": "110001",
+      "room_id": 17,
+      "room_id_hex": "0x11",
+      "table_index": 72
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$87A9",
+      "handler_index": 2,
+      "parameter": 0,
+      "parameter_hex": "0x00",
+      "raw_record_hex": "110200",
+      "room_id": 17,
+      "room_id_hex": "0x11",
+      "table_index": 73
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$87AC",
+      "handler_index": 3,
+      "parameter": 0,
+      "parameter_hex": "0x00",
+      "raw_record_hex": "110300",
+      "room_id": 17,
+      "room_id_hex": "0x11",
+      "table_index": 74
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$87AF",
+      "handler_index": 2,
+      "parameter": 1,
+      "parameter_hex": "0x01",
+      "raw_record_hex": "110201",
+      "room_id": 17,
+      "room_id_hex": "0x11",
+      "table_index": 75
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$87B2",
+      "handler_index": 6,
+      "parameter": 4,
+      "parameter_hex": "0x04",
+      "raw_record_hex": "110604",
+      "room_id": 17,
+      "room_id_hex": "0x11",
+      "table_index": 76
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$87B5",
+      "handler_index": 6,
+      "parameter": 5,
+      "parameter_hex": "0x05",
+      "raw_record_hex": "110605",
+      "room_id": 17,
+      "room_id_hex": "0x11",
+      "table_index": 77
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$87B8",
+      "handler_index": 9,
+      "parameter": 1,
+      "parameter_hex": "0x01",
+      "raw_record_hex": "110901",
+      "room_id": 17,
+      "room_id_hex": "0x11",
+      "table_index": 78
+    }
+  ],
+  "schema": "rom-inspector-phase13-room/1",
+  "t13_objects": [
+    {
+      "compact_ram_address": "$05D7",
+      "compact_y_ram_address": "$05DA",
+      "item_use_jump_index": 31,
+      "object_index": 4,
+      "record_index": 2,
+      "rom_record_hex": "1166057805aa1f038200",
+      "rom_table_cpu": "$F5AD",
+      "screen_y": 120,
+      "source_tiles_bank": 3,
+      "source_tiles_cpu": "$AA05",
+      "special_flag_index": 0,
+      "tile_base": 231,
+      "world_x": 1382
+    },
+    {
+      "compact_ram_address": "$05E6",
+      "compact_y_ram_address": "$05E9",
+      "item_use_jump_index": 2,
+      "object_index": 5,
+      "record_index": 5,
+      "rom_record_hex": "116c027e7d8a02568202",
+      "rom_table_cpu": "$F5CB",
+      "screen_y": 126,
+      "source_tiles_bank": 3,
+      "source_tiles_cpu": "$8A7D",
+      "special_flag_index": 2,
+      "tile_base": 235,
+      "world_x": 620
+    }
+  ],
+  "width_in_4tile_blocks": 56
+}

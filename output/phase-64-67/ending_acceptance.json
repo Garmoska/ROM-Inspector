@@ -1,0 +1,40 @@
+{
+ "schema": "dizzy-phase64-67-ending-acceptance/1",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "reconstruction_condition": {
+  "minigame_entry": "0x7B",
+  "minigame_bank": 9,
+  "success_result_not": 255,
+  "secret_popup_value": 0,
+  "secret_popup_initial": 250,
+  "all_stars_required": true
+ },
+ "checks": {
+  "prerequisite_logic": {
+   "popup_value_5_ending_ready": 0,
+   "popup_value_0_ending_ready": 1,
+   "pass": true
+  },
+  "application_flow": {
+   "entered_ending_after_real_room_commit": true,
+   "page_count": 8,
+   "rendered_frames": 8,
+   "final_state": "title",
+   "title_message": "Adventure Complete!",
+   "completion_save_ending_completed": 1,
+   "continue_restores_completed_save": true,
+   "rom_pages_exact_text_order": true,
+   "pass": true
+  }
+ },
+ "classifications": {
+  "prerequisite_condition": "completed through a reproducible deterministic engine scenario (popup_value gate)",
+  "application_pages_completion_save_continue": "completed through a reproducible deterministic input scenario (engine/application flow from ending.ready)",
+  "natural_playthrough_to_ending": "partially verified / not completed: requires all 250 stars + Showdown via natural gameplay; Phase 64-67 natural routes collected 6/250 stars"
+ },
+ "acceptance_met": true,
+ "natural_ending_reached": false,
+ "blocking_reason": "Ending logic, exact ROM cast/credits pages, song 1 request, completion save and Continue restore pass deterministically, but the natural prerequisite path (250 stars + Showdown) was not completed in Phase 64-67."
+}

@@ -1,0 +1,419 @@
+{
+  "claims": [
+    {
+      "bank": 11,
+      "confidence": "high_after_rom_check",
+      "edition": "NES (both; wording from 1998 multi-edition FAQ)",
+      "emulator_evidence": "controlled_bank11_controls_ab (Phase 40-43): arg=1, A held ticks 204-205 -> $78=1 and projectile timer $6C starts at 24 (from $19 initiated, decremented by draw timer); B held ticks 224-232 -> $A3 steps 172,175,178,...,196 ($C4) and clamps, $78 stays 0.",
+      "id": "C001",
+      "implementation_location": "engine _mg_tick_bank11 / v0.20 controls documentation; engine maps raw input bits directly ($40 duck, $80 shoot)",
+      "minigame": "archery",
+      "notes": "Old FAQ wording matches Aladdin ROM; modern guide wording (C002) is contradicted.",
+      "platform": "NES",
+      "rom_evidence": "bank11 $9227-$926E: bit $40 (B) held moves player y $A3 +3/tick toward $C4 (clamped) and zeroes velocities $63/$64 ($9231-$9248) = duck; at $A3==$AC, bit $80 (A) with B not held sets latch $78=1, plays sfx 8 and calls $9189 which starts projectile timer $6C/$6D/$6E ($9252-$926E, $9189-$9227) = shoot.",
+      "source_ids": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH"
+      ],
+      "text": "Archery mini-game controls: A = shoot, B = duck.",
+      "verification_status": "EMULATOR_CONFIRMED"
+    },
+    {
+      "bank": 11,
+      "confidence": "low",
+      "edition": "sources target Gold/Blue 100-star or generic",
+      "emulator_evidence": "controlled_bank11_controls_ab: A triggers $6C projectile timer; B only raises $A3 toward $C4.",
+      "id": "C002",
+      "implementation_location": "same as C001",
+      "minigame": "archery",
+      "notes": "Probable inversion/edition confusion in modern summaries.",
+      "platform": "NES",
+      "rom_evidence": "bank11 $9231-$926E and $9189-$9227: bit $40 (B) is duck only (velocity zero, y->$C4); bit $80 (A) triggers projectile via $9189. No path maps B to shooting; arg=1 main gameplay verified dynamically.",
+      "source_ids": [
+        "S07_SPEEDRUN_GUIDE_FYG9V",
+        "S08_SPEEDRUN_SITE_AND_FORUM_SEARCH",
+        "S09_VIZZED_RCARTER2"
+      ],
+      "text": "Archery mini-game controls: B = shoot, A = duck (Speedrun guide/Vizzed summary).",
+      "verification_status": "CONTRADICTED_BY_ROM"
+    },
+    {
+      "bank": 13,
+      "confidence": "medium-high",
+      "edition": "both (item differences noted)",
+      "emulator_evidence": "controlled_minigame_bank13_result1 (result1 room 0x2E tick 217); Phase40-43 controlled_bank13_exit2/exit3/exit4/crash captures",
+      "id": "C003",
+      "implementation_location": "engine _mg20_bank13_outcome / _mg20_tick_bank13 phases 9/10/12/14 + existing _invoke_special_entry 0x7D",
+      "minigame": "mine_cart",
+      "notes": "Route topology/track data $9E88 now modeled; external statement verified for code branches, not for walkthrough narrative.",
+      "platform": "NES",
+      "rom_evidence": "bank13 $82A3-$8345 selects four result codes from map_col/x branches: result1 cols $DC-$DF & x=$82 -> stub 0x7D room 0x2E (underground mine near disused railway track); result2 cols $70/$71/$72/$74 & x=$62 (y-=5) -> stub $E29B room 0x12 + item.flag_03D7=2; result3 cols $19-$1C & x=$42 -> stub $E2B5 room 0x18 (clears accel/vel $CF/$D0/$D1); result4 cols<$08 -> stub default path (room 0x1E, wx16, y29, accel=30), identical stub path to crash result0 ($E2D2-$E2F5). External 'town/gravedigger spade' corresponds to room 0x1E path item context not directly in stub; four ROM result codes exist and are confirmed, but external encounter-order mapping and item descriptions are not fully proven from stub bytes alone. External exit 2 'beach' vs ROM room 0x12 item flag context partially matches; exit 4 shares default crash destination room 0x1E in stub.",
+      "source_ids": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH"
+      ],
+      "text": "Mine Cart Ride has four exits with distinct route outcomes: (1) another part of the mine, (2) beach right of the ocean, (3) area below Zaks' castle, (4) town / gravedigger's spade on Aladdin (skull key on gold).",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": 10,
+      "confidence": "medium",
+      "edition": "both (Aladdin requires action-stage stars)",
+      "emulator_evidence": "controlled_minigame_bank10_entry (612 ticks; covers entry + arrival in cutscene $8A82 state: A2=$58,A3=$50,2C=10,46=6 at tick 232).",
+      "id": "C004",
+      "implementation_location": "engine v0.19 core timers/endings; v0.20 evidence index (cutscene/main bodies classified residual)",
+      "minigame": "bubble_dizzy",
+      "notes": "Oxygen drain rate bits confirmed; bubble entity physics remains residual.",
+      "platform": "NES",
+      "rom_evidence": "bank10 HUD string OXYGEN in screenshot; $9B=$C0 at entry ($800F-$8013), health drain $839B-$83AB when frame&$3F in {0,$14,$28}; death phase $822A-$8294 result0 room 0x1A; surface/ending phase $82AA-$8380 result1 room 0x12. Cutscene $8A82-$8D4C implements ship/plank intro. Bubble-riding mechanic details and island destination narrative are not fully identified in validated runtime.",
+      "source_ids": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH"
+      ],
+      "text": "Bubble Dizzy: after walking off Blackheart's ship plank, ride air bubbles upward to the surface before oxygen runs out; success lands on an ocean island.",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": 14,
+      "confidence": "medium",
+      "edition": "both (reward pickaxe gold / barrel of rum Aladdin)",
+      "emulator_evidence": "controlled_minigame_bank14_entry (moves A2 16->96, A3 52->120 with $76 entity active from tick ~398); controlled_minigame_bank14_result2/result3 captures.",
+      "id": "C005",
+      "implementation_location": "engine v0.19 exits/mode8A/health; Phase40-43 evidence.",
+      "minigame": "rapids",
+      "notes": "Map/exit/mode logic confirmed; obstacle entity details partially modeled.",
+      "platform": "NES",
+      "rom_evidence": "bank14 entry $8001-$8087 sets health $9B=meter<<1, scroll $4E=$06/$4F=$18/$0F=0, player (0x10,0x34); $8E0C-$92FF movement/collision map $AC53 (DFE0); exit corridors left/right results 2/3 at $80AD-$8108; barrel/entity vars $76/$6C/$65-$73, spawn gate $83B1/$8411/$8485; mode $8A drain $81DC; result2 stub 0x7E room 0x1F (50,1), result3 room 0x1D (20,1), result0 room 0x13. External crocodile/troll specifics and waterfall reward narrative not fully verified.",
+      "source_ids": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH"
+      ],
+      "text": "Dizzy Down the Rapids: Dizzy hops into a barrel on the Silver River, avoids crocodiles and two trolls (one throwing debris, one in a barrel), and finishes near the waterfall.",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": 9,
+      "confidence": "medium",
+      "edition": "both; 100/250 star barrier requirement",
+      "emulator_evidence": "controlled_minigame_bank9_entry (screenshot tower; gameplay ticks 234-632 show player move/scroll/hazard spawn at tick 632 $69=1,$6A=70,$6B=153).",
+      "id": "C006",
+      "implementation_location": "engine v0.19 bank9 core + v0.20 collision/hazard helpers",
+      "minigame": "zaks_tower",
+      "notes": "Core platforming/hazards confirmed; mirror boss narrative unverified.",
+      "platform": "NES",
+      "rom_evidence": "MesenCE screenshot bank9 shows purple tower interior with platforms/spikes and SCORE/DAMAGE/LIVES HUD. bank9 implements side-scrolling movement/jump ($8C2B-$8C64, $8A7D-$8C65), tile collision $8CE0 via $E08A/collision-bits $8CC6, bouncing hazards $860C/$8710 and moving hazard $877B-$896B, death/respawn $83A0-$841A, goal $8347-$835D at map_col $96 & x<$1E. Mirror/Zaks finale sequencing not explicitly matched to a routine in this bank within current validation.",
+      "source_ids": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH"
+      ],
+      "text": "Showdown in Zaks' Tower: climb platforms avoiding bouncing evil balls; at the top jump over Zaks' magic flame so it reflects off a mirror and kills Zaks.",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": null,
+      "confidence": "high for edition distinction; medium for each detail",
+      "edition": "Gold vs Aladdin comparison",
+      "emulator_evidence": "Target ROM boot in MesenCE: NES2.0 mapper71 sub0, PRG 256KB, CHR RAM 8KB, Vertical mirroring; file/PRG CRC32 computed.",
+      "id": "C007",
+      "implementation_location": "world_graph / item gating extensions (inherited); research version_comparison.json",
+      "minigame": "all",
+      "notes": "Do not import gold-only claims into Aladdin model without ROM check.",
+      "platform": "NES",
+      "rom_evidence": "Target ROM SHA-256 6bc07e1f... and header identify USA Aladdin Compact Cartridge (mapper71, 256KiB PRG, CHR-RAM 8KiB, vertical); PRG CRC32 F732C8FD matches NesCartDB ALG-DZ PRG0. Edition-specific tables (star count, elevator gate logic, item placement) exist in IR world graph/flags; full 250-star count and every terrain delta were not exhaustively re-derived in Phase 40-43. Gold edition ROM is not present in the workspace, so gold claims are EDITION_MISMATCH/UNVERIFIED from ROM.",
+      "source_ids": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH",
+        "S03_YOLKFOLK_GAME_ARCHIVE",
+        "S14_WORLD_OF_LONGPLAYS_750"
+      ],
+      "text": "Gold cartridge (1991) has 100 stars, slower Dizzy, original inventory ordering, four mine elevator machines, original terrain/item placement; Aladdin cartridge (1993) has 250 stars, faster Dizzy, simplified inventory, one elevator machine activated by nearby item then all elevators work, small terrain and item placement changes (wrench Aladdin-only, medicine in Grand Dizzy's house, salt on beach, etc.).",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": null,
+      "confidence": "medium",
+      "edition": "both (locations differ gold/Aladdin)",
+      "emulator_evidence": null,
+      "id": "C008",
+      "implementation_location": "none (unresolved P2427-U01 0x7A)",
+      "minigame": "puzzle_swap",
+      "notes": "Listed in external sources and IR unresolved; no ROM routine identified.",
+      "platform": "NES",
+      "rom_evidence": "Not among the five implemented special-entry mini-game banks 9/10/11/13/14 (stubs 0x7B-0x7F). Special stub 0x7A / bank12 screen body remains classified residual in IR; Puzzle Swap may be represented there or in another room mechanism, not established in Phase 40-43.",
+      "source_ids": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S03_YOLKFOLK_GAME_ARCHIVE"
+      ],
+      "text": "Puzzle Swap: sliding puzzle spelling 'Hocus pocus / Busy wizzy / Conjure up / Another Dizzy' before time runs out for an extra life; multiple locations including Exit 3 of mine carts.",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "bank": null,
+      "confidence": "medium",
+      "edition": "edition summary",
+      "emulator_evidence": null,
+      "id": "C009",
+      "implementation_location": "research/version_comparison.json",
+      "minigame": "all",
+      "notes": "Terminology differs (Yolkfolk 'original NES' = 1991 gold).",
+      "platform": "NES",
+      "rom_evidence": "Target is the 1993 Aladdin Compact Cartridge; sources S04/S05/S14 consistently identify it as 250 stars. Direct ROM star-count enumeration not repeated in Phase 40-43.",
+      "source_ids": [
+        "S03_YOLKFOLK_GAME_ARCHIVE"
+      ],
+      "text": "Yolkfolk states original NES cartridge has 100 magic stars while later versions have 250.",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": null,
+      "confidence": "low_for_maps",
+      "edition": "NES",
+      "emulator_evidence": null,
+      "id": "C010",
+      "implementation_location": "none",
+      "minigame": "all",
+      "notes": "No external maps preserved; internal ROM maps (bank maps $97E4/$9BBB/$9E88/$AC53) used instead.",
+      "platform": "NES",
+      "rom_evidence": "Yolkfolk NES map links at retrieval all pointed to placeholder SVG assets/images/placeholders/generic.svg; no map images existed to compare against ROM room/collision map layouts.",
+      "source_ids": [
+        "S03_YOLKFOLK_GAME_ARCHIVE"
+      ],
+      "text": "NES map category list includes Bubble Dizzy, Mine Cart Ride, The Rapids (NES only), and others; map images available on Yolkfolk.",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "bank": 14,
+      "confidence": "medium",
+      "edition": "12-bit vs 16-bit",
+      "emulator_evidence": "controlled_minigame_bank14_entry screenshot",
+      "id": "C011",
+      "implementation_location": "bank14 evidence",
+      "minigame": "rapids",
+      "notes": "Edition/platform comparison cannot be cross-checked without non-NES ROMs.",
+      "platform": "NES",
+      "rom_evidence": "Bank14 exists as a distinct minigame stub 0x7E in the target NES ROM with river/rapids-like screenshot (bridge/water/barrel) and exit stubs; no 16-bit ROM available for comparison.",
+      "source_ids": [
+        "S03_YOLKFOLK_GAME_ARCHIVE"
+      ],
+      "text": "The Rapids mini-game is NES-only (not on 16-bit versions).",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "bank": 11,
+      "confidence": "medium-high",
+      "edition": "both",
+      "emulator_evidence": "controlled_bank11_controls_ab shows $0537 stays 4 across A/B tests; alt-mode capture shows result0 at $60=$3C.",
+      "id": "C012",
+      "implementation_location": "engine v0.19 bank11 fail/success countdowns; v0.20 controls evidence",
+      "minigame": "archery",
+      "notes": "Exact target hit routing is part of residual $8BCD-$9011 analysis.",
+      "platform": "NES",
+      "rom_evidence": "bank11 OAM health/meter pips $0221-$0240 drawn by $850E/$8523 from $0537 (8 segments, 4 start); $8C30 INC $0537 on target hit (cap 8) + $83=10; $0537==8 at $81E2 starts fail countdown $0539=1 -> $8C result0; success countdown $841F-$84A7 with $7C/$79 reaching result1. Mapping of $0537 to 'meter' vs damage is inverted from external phrasing (hits on Dizzy increase counter toward fail?), needs further target/hit validation.",
+      "source_ids": [
+        "S04_TSR_FAQ_ATARIHQ",
+        "S05_SAMSOLUTIONS_WALKTHROUGH"
+      ],
+      "text": "Archery meter fills as you shoot people; when completely white you win and can enter the castle; taking hits loses meter / time constraints.",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": null,
+      "confidence": "medium-high",
+      "edition": "Aladdin/Red vs Gold/Blue",
+      "emulator_evidence": null,
+      "id": "C013",
+      "implementation_location": "IR elevator.* variables / mine scripts (inherited)",
+      "minigame": "all",
+      "notes": "Edition identified; star count not re-enumerated.",
+      "platform": "NES",
+      "rom_evidence": "Target cartridge identity matches Aladdin ALG-DZ (PRG CRC32 F732C8FD); one-machine elevator logic/world states exist in IR but not re-audited end-to-end in Phase 40-43.",
+      "source_ids": [
+        "S08_SPEEDRUN_SITE_AND_FORUM_SEARCH"
+      ],
+      "text": "Aladdin version (Red) is the main speedrun category; 250 stars and one elevator control machine vs four on gold.",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": 10,
+      "confidence": "low",
+      "edition": "NES (gold/blue comments?)",
+      "emulator_evidence": null,
+      "id": "C014",
+      "implementation_location": "none",
+      "minigame": "bubble_dizzy",
+      "notes": "Forum comment summary; might describe gold/blue differences; requires target-ROM test.",
+      "platform": "NES",
+      "rom_evidence": "Not verified against bank10 disassembly in Phase 40-43; bank10 cutscene/main entity physics residual.",
+      "source_ids": [
+        "S08_SPEEDRUN_SITE_AND_FORUM_SEARCH"
+      ],
+      "text": "Bubble mini-game: holding A while a bubble pops lets Dizzy hover ~1 extra second; bubble-burst timers reset when stepping off.",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "bank": 13,
+      "confidence": "low",
+      "edition": "comment mentions skull key/shovel",
+      "emulator_evidence": "controlled_bank13_exit2/3/4 captures (Phase 40-43); crash capture",
+      "id": "C015",
+      "implementation_location": "engine v0.20 _mg20_tick_bank13 state transitions",
+      "minigame": "mine_cart",
+      "notes": "Further route simulation or capture needed for exact shortcut verification.",
+      "platform": "NES",
+      "rom_evidence": "bank13 main loop $811C: state $6E set to $28 (outcome) when player y $A3 >= $C0 OR when collision/obstacle sets $6E=1 and $8693 advances state to $28; at $82A3 outcome branches depend on map_col and x. Result4 cols<$08 shares default stub path with crash (room 0x1E). Whether low-y crash can map to exit result requires route/map simulation; code structure is consistent with a low-position outcome entering the normal exit table, but exact shortcut condition not yet dynamically captured.",
+      "source_ids": [
+        "S08_SPEEDRUN_SITE_AND_FORUM_SEARCH"
+      ],
+      "text": "Mine-cart shortcut: hitting the last deadly obstacle while the cart is at the very bottom of the screen drops Dizzy onto the skull key/shovel on Bridge Street like a successful exit.",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": null,
+      "confidence": "high_for_gold_only",
+      "edition": "Gold (100 stars)",
+      "emulator_evidence": null,
+      "id": "C016",
+      "implementation_location": "research/version_comparison.json",
+      "minigame": "all",
+      "notes": "Comparative source only.",
+      "platform": "NES",
+      "rom_evidence": "Target ROM is Aladdin ALG-DZ (PRG CRC32 F732C8FD, SHA256 6bc07e1f...), not the 100-star gold release; gold details must not be merged into Aladdin model.",
+      "source_ids": [
+        "S09_VIZZED_RCARTER2"
+      ],
+      "text": "Vizzed rcarter2 walkthrough describes 100-star gold cartridge rules and four separate mine elevator controls.",
+      "verification_status": "EDITION_MISMATCH"
+    },
+    {
+      "bank": null,
+      "confidence": "high",
+      "edition": "DOS 1991",
+      "emulator_evidence": null,
+      "id": "C017",
+      "implementation_location": "none (not imported)",
+      "minigame": "all",
+      "notes": "Conceptual techniques noted only; incompatible with NES ROM.",
+      "platform": "DOS",
+      "rom_evidence": "Repository README explicitly restricts tools to DOS version; formats DIZZY.NDX/.RES chunks and .stg stages are not present in NES PRG bank layout; no code imported.",
+      "source_ids": [
+        "S10_RYANMALLON_DIZZY_GITHUB"
+      ],
+      "text": "RyanMallon/dizzy tools work with the DOS version of Fantastic Dizzy, not the NES version.",
+      "verification_status": "EDITION_MISMATCH"
+    },
+    {
+      "bank": 13,
+      "confidence": "high",
+      "edition": "NES 1991 NTSC/U base (gold)",
+      "emulator_evidence": null,
+      "id": "C018",
+      "implementation_location": "none (research lead only)",
+      "minigame": "mine_cart",
+      "notes": "Do not apply Green Dizzy offsets/fixes to Aladdin ROM.",
+      "platform": "NES",
+      "rom_evidence": "Green Dizzy base ROM listing hashes (CRC32 59318584, MD5 FE4E19F3..., SHA256 6AC7F74D...) differ from target Aladdin SHA256 6bc07e1f..., SHA1 c12fb360d1a7807b81cb9281bb94e916b8536f02, MD5 69e62a47a4279163d9c02d50dd774a98, PRG CRC32 F732C8FD; forum states NINJA2 patch targets 1991 NTSC/U version and rejects betas/overdumps/later releases. Hack credits (Chronix compression, Grimm map editor/Poogie, FFGriever tool, Dr00id88 crossbow fix, Dizzy9 tables, Berion author) concern that base, not Aladdin target; no source code released.",
+      "source_ids": [
+        "S11_GREEN_DIZZY_RETRO_REPLAY",
+        "S12_GREEN_DIZZY_PEGASUS_FORUM"
+      ],
+      "text": "Green Dizzy is a ROM hack based on the 1991 NES gold release (not Aladdin), with different credits/base checksums and modified levels/palettes/mine-cart speed.",
+      "verification_status": "EDITION_MISMATCH"
+    },
+    {
+      "bank": 11,
+      "confidence": "medium",
+      "edition": "NES 1991 NTSC/U base",
+      "emulator_evidence": null,
+      "id": "C019",
+      "implementation_location": "none",
+      "minigame": "archery/mine_cart",
+      "notes": "Research lead only.",
+      "platform": "NES",
+      "rom_evidence": "Pertains to modified 1991-base hack ROM, not target Aladdin; no patch bytes/notes available publicly in retrieved text to map onto Aladdin banks.",
+      "source_ids": [
+        "S12_GREEN_DIZZY_PEGASUS_FORUM"
+      ],
+      "text": "Green Dizzy hack includes a crossbow fix and maximal mine-cart speed modification.",
+      "verification_status": "EDITION_MISMATCH"
+    },
+    {
+      "bank": null,
+      "confidence": "high",
+      "edition": "Aladdin Compact Cartridge ALG-DZ",
+      "emulator_evidence": "controlled captures capture_stdout.txt (MesenCE rom loader report)",
+      "id": "C020",
+      "implementation_location": "tools/game_ir/phase40_43_cartridge_check.py + evidence/cartridge/crc32_verification.json",
+      "minigame": "all",
+      "notes": "matches exactly; tool docs list release Nov 1992 while prompt/mfg range says April 1993 - date discrepancy recorded in source_discrepancies.json.",
+      "platform": "NES",
+      "rom_evidence": "Working ROM file size 262160 = 16-byte header + 262144 PRG; SHA256 6bc07e1f...; CRC32 whole file 1A93CBFC, CRC32 PRG-only (offset 16..len) F732C8FD, CRC32 PRG+CHR (no header; CHR=0) F732C8FD. iNES/NES2.0 header flags: mapper 71 sub0, vertical mirroring, CHR-RAM 8KB, 256KB PRG. MesenCE stdout: 'File CRC32: 0x1A93CBFC / PRG CRC32: 0xF732C8FD / PRG+CHR CRC32: 0xF732C8FD', 'Mapper: 71 Sub: 0', 'PRG ROM: 256 KB, CHR RAM: 8 KB, Mirroring: Vertical'.",
+      "source_ids": [
+        "S01_NESCARTDB_554"
+      ],
+      "text": "NesCartDB ALG-DZ profile: PRG0 row CRC32 F732C8FD (PRG region), mapper 71, vertical mirroring, 256 KB PRG, 8 KB VRAM, PCB ALGNV1-1 Aladdin V2.0, CCU_V2.00, CIC PIC16C54, Samsung KM23C2001 PRG.",
+      "verification_status": "ROM_CONFIRMED"
+    },
+    {
+      "bank": null,
+      "confidence": "high",
+      "edition": "hardware reference",
+      "emulator_evidence": "MesenCE execution of all five bank entries reproduces ROM behavior with mapper71 bank writes at $C013-$C018.",
+      "id": "C021",
+      "implementation_location": "rom_inspector/mappers.py + fixed stub evidence; engine bank extraction helpers",
+      "minigame": "all",
+      "notes": "Hardware reference only; no game-specific behavior inferred from mapper doc.",
+      "platform": "NES",
+      "rom_evidence": "Header mapper 71 sub0/CHR RAM 8KB/vertical confirmed; fixed bank 15 acts as $C000-$FFFF (vectors at $FFFA-$FFFF, shared helpers $CB94-$E3xx) and minigame banks 9/10/11/13/14 are switchable 16 KiB banks at $8000-$BFFF as used by stubs ($E1AE writes $C014-$C018 bank register, $E190 writes $C016, etc.). Bus conflicts not tested dynamically; CCU outer-bank register behavior not needed because 256KiB linear mapping works in MesenCE. Bank-select writes in stubs target $C000-$FFFF region addresses $C013-$C018, consistent with documented register range.",
+      "source_ids": [
+        "S02_NESDEV_MAPPER71"
+      ],
+      "text": "Mapper 71: $8000-$BFFF switchable 16 KiB PRG bank selected by write to $C000-$FFFF; $C000-$FFFF fixed last 16 KiB bank; CHR 8 KiB RAM; no PRG RAM; no bus conflicts; outer 64 KiB bank bits on Aladdin CCU/mapper 232.",
+      "verification_status": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "bank": null,
+      "confidence": "medium",
+      "edition": "multi-variant hack",
+      "emulator_evidence": null,
+      "id": "C022",
+      "implementation_location": "none",
+      "minigame": "all",
+      "notes": "Investigation result: no public implementation details; do not spend further effort.",
+      "platform": "NES",
+      "rom_evidence": "No source/tools found; not applicable to target ROM reconstruction. Recorded as unavailable research lead.",
+      "source_ids": [
+        "S13_SUPERIOR_VITNO"
+      ],
+      "text": "Fantastic Dizzy Superior by Lukasz Kur is distributed as an IPS patch; no public source code or tools were released in retrieved sources.",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "bank": null,
+      "confidence": "medium",
+      "edition": "USA Aladdin Compact Cartridge (RED), 250 stars",
+      "emulator_evidence": null,
+      "id": "C023",
+      "implementation_location": "none",
+      "minigame": "all",
+      "notes": "Supplementary; internal state evidence comes from MesenCE captures.",
+      "platform": "NES",
+      "rom_evidence": "Video not downloaded; used only as pointer for visual/timing comparison; no ROM behavior inferred from it.",
+      "source_ids": [
+        "S14_WORLD_OF_LONGPLAYS_750"
+      ],
+      "text": "A 250-star Aladdin (RED) NES longplay is available as supplementary visual reference (World of Longplays #750, 1:26:47, may use save states).",
+      "verification_status": "VISUAL_REFERENCE_ONLY"
+    }
+  ],
+  "schema": "rom-inspector-external-claims/1",
+  "target_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "verification_vocabulary": [
+    "ROM_CONFIRMED",
+    "EMULATOR_CONFIRMED",
+    "PARTIALLY_CONFIRMED",
+    "CONTRADICTED_BY_ROM",
+    "EDITION_MISMATCH",
+    "UNVERIFIED",
+    "VISUAL_REFERENCE_ONLY"
+  ]
+}

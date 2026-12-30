@@ -38,6 +38,7 @@ from typing import Any
 from ..errors import GameIrRuntimeError
 from ..systems.render import RenderedFrame, Renderer
 from .presentation_model import Room0Presentation
+from .presentation_model_v15 import MultiRoomPresentation
 
 # Drawing rank: lower rank is drawn first (lowest OAM priority).  The order
 # reproduces the Room 0 reference OAM slot order (player highest priority,
@@ -50,6 +51,11 @@ _SPRITE_DRAW_RANK = {
     "t02_oscillating_group": 1,
     "t02_moving_meter_platform_group": 1,
     "t02_bouncing_group": 1,
+    "t02_h1_group": 1,
+    "t02_h4_group": 1,
+    "t02_h7_group": 1,
+    "t02_h11_group": 1,
+    "bank0_draw_group": 1,
     "meter_bonus_group": 2,
     "ambient_b8c5_group": 2,
     "hidden_secret_sprite": 2,
@@ -96,13 +102,38 @@ class Room0Renderer(Renderer):
 
     def __init__(self, ir_data: dict[str, Any], resources: Any):
         super().__init__(ir_data, resources)
-        self.presentation = Room0Presentation(ir_data, resources)
+        pres_cfg = ir_data.get("presentation")
+        version = str(ir_data.get("ir_version", ""))
+        schema_id = pres_cfg.get("schema") if isinstance(pres_cfg, dict) else None
+        if (isinstance(pres_cfg, dict)
+                and ((version.startswith("0.15.") and schema_id == "game-ir-presentation/0.15.0")
+                     or (version.startswith("0.16.") and schema_id == "game-ir-presentation/0.16.0")
+                     or (version.startswith("0.17.") and schema_id == "game-ir-presentation/0.17.0")
+                     or (version.startswith("0.18.") and schema_id == "game-ir-presentation/0.18.0")
+                     or (version.startswith("0.19.") and schema_id == "game-ir-presentation/0.19.0")
+                 or (version.startswith(("0.20.", "0.21.", "0.22.")) and schema_id in ("game-ir-presentation/0.20.0", "game-ir-presentation/0.21.0", "game-ir-presentation/0.22.0")))):
+            self.presentation = MultiRoomPresentation(ir_data, resources)
+            self._presentation_v15 = True
+        else:
+            self.presentation = Room0Presentation(ir_data, resources)
+            self._presentation_v15 = False
+        self._v21 = version.startswith(("0.21.", "0.22."))
+        self.minigame_presentation = None
+        if self._v21:
+            from .minigame_presentation import MinigamePresentationModel
+            self.minigame_presentation = MinigamePresentationModel(ir_data, resources)
 
     def sprite_draw_rank(self, source: dict[str, Any]) -> int:
         return _SPRITE_DRAW_RANK.get(source["kind"], 2)
 
-    def visible_hud_tiles(self, vars: dict[str, int], scene: dict[str, Any] | None = None) -> dict[str, Any]:
+    def visible_hud_tiles(self, vars: dict[str, int], scene: dict[str, Any] | None = None, *,
+                          events: list[dict[str, Any]] | None = None,
+                          current_tick: int | None = None) -> dict[str, Any]:
         sc = scene or self.scene_for(vars)
+        if self._presentation_v15 and self.presentation.enabled:
+            if self.presentation.has_room(int(vars.get("scene.room_id", 0))):
+                return self.presentation.hud_tiles(vars, events=events, current_tick=current_tick)
+            return super().visible_hud_tiles(vars, scene)
         if self.presentation.enabled and sc.get("id") == "room_0" and int(vars.get("scene.room_id", 0)) == 0:
             return self.presentation.hud_tiles(vars)
         return super().visible_hud_tiles(vars, scene)
@@ -128,9 +159,24 @@ class Room0Renderer(Renderer):
         *,
         events: list[dict[str, Any]] | None = None,
         current_tick: int | None = None,
+        snapshot: dict[str, Any] | None = None,
+        inherited: dict[str, Any] | None = None,
     ) -> RenderedFrame:
+        if self._v21 and self.minigame_presentation is not None:
+            f004 = self.minigame_presentation.f004_active(vars, events)
+            if int(vars.get("mg.active", 0)) != 0 or f004:
+                inh = inherited if inherited is not None else getattr(self, "_last_main_inherited", None)
+                return self.minigame_presentation.render(
+                    vars, events, current_tick, self.rgb_table, self.width,
+                    self.height, snapshot=snapshot, inherited=inh)
         scene = self.scene_for(vars)
-        if (self.presentation.enabled and scene.get("id") == "room_0"
+        if self._presentation_v15 and self.presentation.enabled:
+            if self.presentation.has_room(int(vars.get("scene.room_id", 0))):
+                from .renderer_v15 import render_v15
+                return render_v15(self, vars, scene, events=events, current_tick=current_tick)
+            # Unsupported room in a v0.15 document: fall back to the legacy
+            # composition (no v0.15 presentation data declared for that room).
+        elif (self.presentation.enabled and scene.get("id") == "room_0"
                 and int(vars.get("scene.room_id", 0)) == 0):
             return self._render_v14(vars, scene, events=events, current_tick=current_tick)
         bg_layer = self._layer_for(scene, "background")

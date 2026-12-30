@@ -1,0 +1,131 @@
+{
+  "room": {
+    "block_map_ref": "raw.r20_map",
+    "dynamic_background": {
+      "initial_pending": [],
+      "kind": "deferred_patch_queue",
+      "note": "Emitted by generic door item-use handler 1 ($8C80) via ppu.tile_update_enqueued events for scripted transition record(s) [7].",
+      "patches": {
+        "76": {
+          "attr_byte": 170,
+          "columns": [
+            [
+              35,
+              35,
+              35,
+              38
+            ],
+            [
+              36,
+              36,
+              36,
+              39
+            ],
+            [
+              37,
+              37,
+              37,
+              40
+            ],
+            [
+              16,
+              16,
+              16,
+              16
+            ]
+          ],
+          "patch_id": 76,
+          "rom_source": {
+            "bank": 5,
+            "base_pointer_ram": "$001E/$001F = $8001",
+            "cpu": "$850D",
+            "descriptor_bytes_hex": "23242510232425102324251026272810aa",
+            "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+            "pointer_offset": "0x050C",
+            "pointer_table_hi": "fixed:$C44C=$05",
+            "pointer_table_lo": "fixed:$C34C=$0C",
+            "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+          },
+          "visible_effect": "Door item-use handler 1 patch 76 (scripted transition 7): 4x4 block at world tile col 28 row 20",
+          "world_tile_col": 28,
+          "world_tile_row": 20,
+          "x_arg": 7,
+          "y_arg": 5
+        },
+        "85": {
+          "attr_byte": 170,
+          "columns": [
+            [
+              16,
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16,
+              177
+            ]
+          ],
+          "patch_id": 85,
+          "rom_source": {
+            "bank": 5,
+            "base_pointer_ram": "$001E/$001F = $8001",
+            "cpu": "$85A6",
+            "descriptor_bytes_hex": "101010101010101010101010101010b1aa",
+            "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+            "pointer_offset": "0x05A5",
+            "pointer_table_hi": "fixed:$C455=$05",
+            "pointer_table_lo": "fixed:$C355=$A5",
+            "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+          },
+          "visible_effect": "Door item-use handler 1 patch 85 (scripted transition 7): 4x4 block at world tile col 28 row 16",
+          "world_tile_col": 28,
+          "world_tile_row": 16,
+          "x_arg": 7,
+          "y_arg": 4
+        }
+      },
+      "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+    },
+    "evidence": [
+      "phase28-31:audit/room_audit.json rooms[32]",
+      "bank1:$BC1E palette block; backdrop=44 (variant[0])",
+      "rom_inspector.room_extraction static tilemap/palette/collision"
+    ],
+    "hud_restore_palette_ref": "palette.r20_bg",
+    "notes": "Room 0x20 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+    "playfield_backdrop_color": 44,
+    "playfield_palette_ref": "palette.r20_bg",
+    "priority_pass": {
+      "kind": "oam_priority_pass",
+      "note": "Room 0x20 stream entry order 2 (shim $F4B8).",
+      "rom_handler": "$B8A3",
+      "stream_order": 2,
+      "threshold": 46
+    },
+    "room_id": 32,
+    "scene_id": "r20",
+    "sprite_palette_ref": "palette.r20_sprites",
+    "tilemap_ref": "tilemap.r20",
+    "width_blocks": 32
+  },
+  "schema": "rom-inspector-phase28-31-room-presentation/1",
+  "shared": {
+    "base": "output/semantic-model-v2/phase-24-27/reconstructed/",
+    "presentation_ref": "reconstructed/presentation/multi_room_presentation_v017.json"
+  }
+}

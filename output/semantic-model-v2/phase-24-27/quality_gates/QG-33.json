@@ -1,0 +1,14 @@
+{
+  "evidence": {
+    "fceux_attempt": "evidence/fceux_reference/n1_route_to_2f/manifest.json (diverged, documented D24-04)",
+    "load_complete_tick": 7241,
+    "new_capture": "evidence/mesence_reference/n1_route_to_2f/capture_manifest.json",
+    "preserved_d3_prefix_identical": "7299/7299",
+    "ticks": 7420,
+    "to_room_0x2f_tick": 7227
+  },
+  "explanation": "Natural controller-only MesenCE capture reaches 0x11->0x2D->0x2E->0x2F; probe captures isolate load gate and bonus draw RNG. FCEUX natural attempt is retained and honestly classified as boot-phase divergence; no state/RAM injection used.",
+  "id": "QG-33",
+  "status": "PASS",
+  "title": "Natural route validation to target rooms"
+}

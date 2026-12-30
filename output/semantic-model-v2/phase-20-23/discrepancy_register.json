@@ -1,0 +1,207 @@
+{
+  "count": 14,
+  "entries": [
+    {
+      "area": "raster",
+      "classification": "NON_MANDATORY_TIMING_DIFFERENCE",
+      "detail": "FCEUX Phase 20-23 natural captures observed extents 0..6 per room (Phase 16-19 observed up to 7 Room 0); x=0 sprite-0 pixel $0D; pre-blank color = room playfield palette0 color3 (Room 0 $06; others $0D); remainder room backdrop ($0D / $2C). Exactness requires cycle-accurate CPU/PPU timing, out of scope; deterministic approximation justified.",
+      "evidence": [
+        "evidence/ppu_write_trace/raster_analysis.json",
+        "evidence/comparison/summary.json"
+      ],
+      "id": "D20-01",
+      "impact": "<=7 pixels on one transitional row per frame; 155/290 pixel checkpoints fully exact, 131 checkpoints have transition class, 0 unclassified pixels.",
+      "phase": 20,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "Scanline-192 sprite-0 transition pre-blank extent varies 0..7 pixels with CPU-poll/PPU-dot phase; renderer uses nominal 7-pixel extent."
+    },
+    {
+      "area": "timing/emulator",
+      "classification": "NON_MANDATORY_TIMING_DIFFERENCE/EMULATOR_BOOT_FRAME_PHASE",
+      "detail": "Inherited Phase 16-19 finding; presentation RNG/frame-phase animations follow FCEUX original $48. Mapped IR frame variable keeps documented Phase 14/15 value; preserved Phase 12 MesenCE aligned reference has $48 = IR frame and matches model state on every tick with only load-transient scratch differences. Audio/SFX request phase differences are out of scope (U05, no waveform synthesis).",
+      "evidence": [
+        "evidence/comparison/mesen_aligned_state_validation.json",
+        "evidence/comparison/summary.json"
+      ],
+      "id": "D20-02",
+      "impact": "State fields classified: frame boot phase, rng.a/b/c, audio.*, ambient.*, player.b5 phase; no mandatory gameplay mismatch.",
+      "phase": 20,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "FCEUX $48 frame counter equals IR frame + 4; presentation uses frame_counter offset 4; all audio fields out of scope (U05)."
+    },
+    {
+      "area": "ambient_b8c5/OAM",
+      "classification": "PRESENTATION_DERIVED_STATE_DIFFERENCE",
+      "detail": "Presentation builds ambient OAM from authoritative ambient.* state; FCEUX phase shift (D20-02) drives different ambient x/y/effect/star_timer on long captures. Model ambient state matches preserved Phase 12 MesenCE aligned reference on every captured tick/checkpoint; OAM records are filtered/compared modulo this state-derived class; zero unclassified OAM/pixel mismatches.",
+      "evidence": [
+        "evidence/comparison/m1_room0e_room0d.json",
+        "evidence/comparison/m2_room0e_meter.json",
+        "evidence/comparison/mesen_aligned_state_validation.json"
+      ],
+      "id": "D20-03",
+      "impact": "Ambient decorative sprite position/tile only; gameplay/player/score/inventory/HUD match FCEUX.",
+      "phase": 20,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "B8C5 ambient decorative state/OAM follows phase-shifted RNG/ambient tick on FCEUX long scenarios."
+    },
+    {
+      "area": "T02_RNG/OAM",
+      "classification": "PRESENTATION_DERIVED_STATE_DIFFERENCE",
+      "detail": "Engine implements T02 handler state machines; oscillating/bouncing handlers consume RNG and frame phase, so FCEUX captures diverge when RNG phase differs (D20-02). Model state matches preserved Phase 12 MesenCE reference on every tick; OAM composer predicts FCEUX state-derived sprites and removes them from deterministic sequence comparison, classifies rects, and compares all non-state-derived OAM exactly.",
+      "evidence": [
+        "evidence/comparison/m1_room0e_room0d.json",
+        "evidence/comparison/m2_room0e_meter.json",
+        "evidence/comparison/m3_room0f_lift.json",
+        "evidence/comparison/mesen_aligned_state_validation.json"
+      ],
+      "id": "D20-04",
+      "impact": "Oscillating/bouncing meter object position/hit timing shifts; no unclassified presentation mismatch.",
+      "phase": 20,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "T02 handler shared state ($04E5-$04F4) for RNG/frame-driven oscillating/bouncing meter objects and their OAM differ on FCEUX captures in the same RNG-phase class."
+    },
+    {
+      "area": "meter/gameplay cascade",
+      "classification": "KNOWN_EMULATOR_SPECIFIC_DIFFERENCE",
+      "detail": "Model and preserved Phase 12 MesenCE reference_a agree on every state field every tick 0-2800 including meter.value/display/timer; FCEUX RNG phase (D20-02) drives a Room 0x0E oscillating meter object collision at tick 2600. HUD/OAM/pixel differences after tick 2600 classified EMULATOR_BOOT_PHASE/METER_HUD_STATE_CASCADE or T02/player frame phase; no presentation defect in model when following authoritative state (validated in m1/s6 where meter active).",
+      "evidence": [
+        "evidence/comparison/m2_room0e_meter.json",
+        "evidence/comparison/mesen_aligned_state_validation.json",
+        "evidence/comparison/meter_hud_summary.json"
+      ],
+      "id": "D20-05",
+      "impact": "FCEUX long-scenario meter state/timer/HUD differs from model; model matches aligned MesenCE reference; score/player/inventory match FCEUX.",
+      "phase": 20,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "FCEUX Scenario A tick 2600 RNG-phase oscillating meter object collision adds +20 meter in FCEUX but not in model/MesenCE aligned reference, cascading meter/HUD state/pixels."
+    },
+    {
+      "area": "room15->room14 load-resume timing",
+      "classification": "KNOWN_EMULATOR_SPECIFIC_DIFFERENCE",
+      "detail": "FCEUX $48=42 at tick 1872 (IR-equivalent frame 38) while model and preserved Phase 12 MesenCE reference_b resume at tick 1873 (frame 38 at 1873). Model matches MesenCE on all mapped variables and full RAM checkpoints (except documented loading scratch); classification EMULATOR_TIMING_DIFFERENCE/FCEUX_LOAD_RESUME_ONE_FRAME covers all state/OAM/NT/palette/pixel differences from tick 1870 onward. Phase 12 U36 inferred load/NMI-skip timing limits remain a hypothesis, not cycle-exact.",
+      "evidence": [
+        "evidence/comparison/m3_room0f_lift.json",
+        "evidence/comparison/mesen_aligned_state_validation.json"
+      ],
+      "id": "D20-06",
+      "impact": "FCEUX terminal world_x differs by 2 px (one movement tick) and final 6 checkpoints differ full-frame (scroll shift); model aligned reference matches.",
+      "phase": 20,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "FCEUX Scenario B resumes gameplay one tick earlier than model at Room 0x0F top exit load (tick 1872 vs 1873), causing full-frame/trajectory offset after tick 1870."
+    },
+    {
+      "area": "scratch/animation",
+      "classification": "NON_MANDATORY_TIMING_DIFFERENCE",
+      "detail": "$874F 64-frame decorative tick uses original $48 phase; meter display increments set $B5=8 and reset 3-4 ticks apart (player.b5 class TIMING_DIFFERENCE/FRAME_PHASE_DECOR_B5). oam.cursor is presentation-only draw cursor; room.script_start_index/scroll.map_col transient during blocking loads (pre-existing v0.13 limitation; model also differs from Phase 12 reference at same loading ticks).",
+      "evidence": [
+        "evidence/comparison/s6_meter_hud.json",
+        "evidence/comparison/m1_room0e_room0d.json",
+        "evidence/comparison/mesen_aligned_state_validation.json"
+      ],
+      "id": "D20-07",
+      "impact": "No gameplay/score/transition impact; classified only.",
+      "phase": 20,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "Scratch byte $B5 decorative reset phase and pre-existing loading transient scratch ($03D1/$4E/$15) differ on a few phase/loading ticks."
+    },
+    {
+      "area": "loading snapshots",
+      "classification": "OUT_OF_SCOPE_BEHAVIOR",
+      "detail": "During the 13-14 blocking load ticks the rendered frame is blank/backdrop/uniform and shadow OAM/VRAM/palette RAM are stale or mid-update; snapshot comparisons are not meaningful there. Loading phases themselves are validated densely at every transition by screenshots (m4/s5/m1/m3 all exact on loading frames) and room-loaded frames are compared normally.",
+      "evidence": [
+        "evidence/comparison/m4_loading_transitions.json",
+        "evidence/comparison/summary.json"
+      ],
+      "id": "D20-08",
+      "impact": "59 OAM, 56 NT, 59 palette loading ticks skipped; 0 normal snapshot failures modulo classified state-derived differences.",
+      "phase": 20,
+      "status": "DOCUMENTED",
+      "summary": "OAM/nametable/palette snapshots during blocking-load blank frames are skipped as LOADING_BLANK_TRANSIENT."
+    },
+    {
+      "area": "audio",
+      "classification": "OUT_OF_SCOPE_BEHAVIOR",
+      "detail": "Per mission audio scope, APU waveform synthesis is out of scope; semantic audio events preserved. All audio.* and m2 last_sfx_id differences classified AUDIO_PHASE_DIFFERENCE; no gameplay/meter-value effect.",
+      "evidence": [
+        "evidence/comparison/summary.json",
+        "evidence/comparison/m2_room0e_meter.json"
+      ],
+      "id": "D20-09",
+      "impact": "Audio state only; out of scope.",
+      "phase": 20,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "APU channel/audio driver phase and SFX request phase fields differ on long scenarios; waveform synthesis remains out of scope."
+    },
+    {
+      "area": "historical tests",
+      "classification": "INCOMPLETE_RECONSTRUCTION",
+      "detail": "Three new runtime dependency checks initially flagged tool-name words in new v0.15 presentation comments; corrected by rewording comments, restoring all three to pass. Failure set after correction matches Phase 16-19 baseline exactly. Two historical artifact-rewriting tests deselected as before.",
+      "evidence": [
+        "evidence/tests/test_results.json",
+        "evidence/tests/pytest_full_safe.log"
+      ],
+      "id": "D20-10",
+      "impact": "No functional regression; historical tests/baselines untouched.",
+      "phase": 20,
+      "status": "PRE_EXISTING_DOCUMENTED",
+      "summary": "Safe full suite retains 21 failures identical to Phase 16-19 baseline (20 pre-existing historical Git-layout/cache/baseline failures + 1 expected shared-interface manifest check); 0 new unexplained regressions."
+    },
+    {
+      "area": "CHR-RAM",
+      "classification": "KNOWN_EMULATOR_SPECIFIC_DIFFERENCE",
+      "detail": "Initial v0.15 render used chr.room0 for HUD sprites/background, causing HUD item icon pattern mismatch in Room 0x0E (m2 tick 2000 etc). Fixed renderer_v15 to share loaded room bg CHR with HUD background/sprites; all affected checkpoints became exact. Phase 12 CHR carryover edge cases not exercised as pixel differences in Phase 20-23 scenarios remain documented in Phase 12 discrepancy register.",
+      "evidence": [
+        "src/game_ir/presentation/renderer_v15.py",
+        "evidence/comparison/m2_room0e_meter.json",
+        "evidence/comparison/m3_room0f_lift.json"
+      ],
+      "id": "D20-11",
+      "impact": "Resolved; validated exact.",
+      "phase": 20,
+      "status": "DOCUMENTED",
+      "summary": "HUD/background CHR selection must follow loaded room CHR-RAM image (dynamic T13/item tiles $DF-$FA); corrected in v0.15 after HUD mismatch."
+    },
+    {
+      "area": "room coverage",
+      "classification": "OUT_OF_SCOPE_BEHAVIOR",
+      "detail": "Mission scope selects meaningful additional rooms accessible naturally; closed reachable set from Room 0 is {0,14,13,15}. Three additional rooms 0x0E/0x0D/0x0F reconstructed and validated; unreachable rooms not included.",
+      "evidence": [
+        "evidence/room_selection.json"
+      ],
+      "id": "D21-01",
+      "impact": "Supported declarative rooms: 0, 0x0E, 0x0D, 0x0F; others render via legacy fallback if reached manually.",
+      "phase": 21,
+      "status": "DOCUMENTED",
+      "summary": "Rooms 0x11/0x2D/0x2E/0x2F semantic scenes exist but are unreachable from Room 0 through modeled transitions; left as legacy fallback."
+    },
+    {
+      "area": "historical renderer parity",
+      "classification": "INTENTIONAL_V015_EXTENSION",
+      "detail": "s4 all 9 checkpoints exact v0.14 vs v0.15; s6 checkpoints before tick 522 exact; ticks >=522 differ only by new meter HUD and v0.15 matches FCEUX exactly at those checkpoints (mismatch only non-mandatory sprite-0 row at some ticks). v0.13 legacy renderer remains byte-identical to Phase 15 reference PNG; Engine gameplay state hashes equivalent across v0.13/v0.14/v0.15.",
+      "evidence": [
+        "evidence/legacy_renderer_equivalence.json",
+        "evidence/determinism_report.json"
+      ],
+      "id": "D22-01",
+      "impact": "Intentional additive feature; backward compatibility preserved.",
+      "phase": 22,
+      "status": "DOCUMENTED",
+      "summary": "v0.14 vs v0.15 Room 0 render differs only at s6 checkpoints after meter activation because v0.15 implements validated meter HUD."
+    },
+    {
+      "area": "meter high-display flash",
+      "classification": "INCOMPLETE_RECONSTRUCTION",
+      "detail": "Natural scenarios reach meter.display <= 40; high-display attr flash ($C13F) is unit-tested and room-load timer redraw ($8515/$F2CD via Engine scene_load_ready with meter.timer!=0) is unit-tested including emitted meter.hud_redraw source=room_load; natural FCEUX observation for display>=0x40 or room load with nonzero timer is not present in this mission's captures. No speculative gameplay rules invented.",
+      "evidence": [
+        "docs/METER_HUD_INVESTIGATION.md",
+        "tests/game_ir/test_phase20_23_meter_hud.py"
+      ],
+      "id": "D23-01",
+      "impact": "Low: unreached visual branch; not required for s6/m1/m2 evidence; marked honestly.",
+      "phase": 23,
+      "status": "UNRESOLVED_OBSERVATION",
+      "summary": "Meter attr-flash branch (display>=0x40, frame phase bit 0x10) and room-load meter warning redraw are implemented from ROM/unit-tested but not naturally observed in Phase 20-23 FCEUX captures."
+    }
+  ],
+  "schema": "rom-inspector-phase20-23-discrepancy-register/1"
+}

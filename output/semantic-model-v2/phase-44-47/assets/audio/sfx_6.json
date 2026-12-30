@@ -1,0 +1,26 @@
+{
+  "channel_slot_nibble_from_f9ae": "0x0",
+  "confidence": "request OBSERVED; driver register behavior differentially verified",
+  "evidence_refs": [
+    "fixed:$F98D-$F9AD",
+    "fixed:$F9AE",
+    "fixed:$F9C3",
+    "phase11:audio driver register model"
+  ],
+  "fallback_channel_table_cpu": "$F9C3 indexed by current music/channel state $03CE",
+  "fallback_table_hex": "00000004000400040400040400000404",
+  "format": "sfx_request_descriptor",
+  "original_sfx_id": 6,
+  "reproduction": {
+    "context": "Room 0x0E/Room 0x0D auxiliary script $9390 ambient overlap -> $F98D(A=6)",
+    "exact_event": "sound event id 6",
+    "kind": "request_exact_and_register_model"
+  },
+  "request_api_cpu": "$F98D",
+  "sound_id": "sfx.6",
+  "source": {
+    "request_routine_cpu": "$F98D-$F9AD",
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "sfx_request_table_cpu": "$F9AE[6]"
+  }
+}

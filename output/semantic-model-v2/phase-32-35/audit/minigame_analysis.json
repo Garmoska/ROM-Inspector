@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "body_status": "classified_residual",
+      "dispatch": "result ignored; fixed room 0x22/wx1046/y176",
+      "entry": "0x7B",
+      "routine": "bank9:$8001"
+    },
+    {
+      "body_status": "classified_residual",
+      "dispatch": "result 0 -> room 0x1D/wx1784/y144; else room 0x2C/wx992/y160; default result 0",
+      "entry": "0x7C",
+      "routine": "bank11:$8001"
+    },
+    {
+      "body_status": "classified_residual",
+      "dispatch": "results 0/1/2/3/default map to rooms 0x2E/0x2E/0x12/0x18/0x1E with configured effects",
+      "entry": "0x7D",
+      "routine": "bank13:$8013"
+    },
+    {
+      "body_status": "classified_residual",
+      "dispatch": "result 2 -> room 0x1F/wx50/y1 + c5/c6=50/0; result 3 -> room 0x1D/wx20/y1 + c5/c6=229/255; default room 0x13/wx400/y80",
+      "entry": "0x7E",
+      "routine": "bank14:$8001"
+    },
+    {
+      "body_status": "classified_residual",
+      "dispatch": "result 0 -> room 0x1A/wx1140/y80; nonzero -> room 0x12/wx790/y128",
+      "entry": "0x7F",
+      "routine": "bank10:$8001"
+    }
+  ],
+  "honesty_note": "No mini-game rules, timings, scores or random distributions are invented. Result-path dispatch is validated; body simulation is explicitly residual.",
+  "note": "Mini-game internal rule bodies (bank9/10/11/13/14) were located and their entry/result dispatch contracts reconstructed; full rule simulation is classified residual and not claimed.",
+  "schema": "rom-inspector-phase32-35-minigame-audit/1"
+}

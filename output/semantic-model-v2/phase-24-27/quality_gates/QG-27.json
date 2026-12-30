@@ -1,0 +1,17 @@
+{
+  "evidence": {
+    "by_kind": {
+      "exit_list": 76,
+      "scripted_transition": 31,
+      "secret_combo_entry": 4,
+      "special_redirect": 2,
+      "special_stub_result": 14
+    },
+    "fields": "source/target/transition_type/conditions/requires_items/requires_flags/one_way/state_carried/state_reset/rom_evidence/validation_status",
+    "transitions_total": 127
+  },
+  "explanation": "All 127 ROM transitions decoded from exit lists (76), scripted $A5E1 table (31) and special entries/redirects/stubs/secret combo (20), with triggers, item/flag prerequisites, one-way flags, state carry/reset, ROM evidence and validation status. Minigame internals driving stub result values remain documented unresolved (WG-U01) without inventing conditions.",
+  "id": "QG-27",
+  "status": "PASS",
+  "title": "Transition completeness and condition/state reconstruction"
+}

@@ -1,0 +1,2517 @@
+{
+  "assumptions": [
+    "world_x is assumed to lie within 0..room_width_pixels (width_in_4tile_blocks*32) for exit-record threshold satisfiability; threshold 4900 in room 0x12 (width 3072) is therefore unsatisfiable.",
+    "scripted transitions with flag_index 0-7 require the corresponding handler-1 door item record to be picked up in a reachable room and used at the source-room door trigger; the item pickups themselves are treated as collectable without additional new prerequisites (not independently simulated in Phase 24-27 for non-IR rooms).",
+    "special stub outcome branches depend on minigame results in banks 9-14; branch outcome distributions are not decoded, so targets only reached by a stub are classified reachable_through_special_entry with medium confidence, never naturally_reachable.",
+    "natural captures cover rooms 0x00/0x0D/0x0E/0x0F/0x2D/0x11/0x2E/0x13/0x2F; other natural classifications are derived from the static ROM transition graph."
+  ],
+  "conditional_closure_rooms": [
+    "0x00",
+    "0x01",
+    "0x02",
+    "0x03",
+    "0x04",
+    "0x05",
+    "0x06",
+    "0x07",
+    "0x08",
+    "0x09",
+    "0x0A",
+    "0x0B",
+    "0x0C",
+    "0x0D",
+    "0x0E",
+    "0x0F",
+    "0x11",
+    "0x12",
+    "0x13",
+    "0x14",
+    "0x15",
+    "0x16",
+    "0x17",
+    "0x18",
+    "0x19",
+    "0x1A",
+    "0x1B",
+    "0x1C",
+    "0x1D",
+    "0x1E",
+    "0x1F",
+    "0x20",
+    "0x21",
+    "0x22",
+    "0x23",
+    "0x24",
+    "0x25",
+    "0x26",
+    "0x27",
+    "0x28",
+    "0x29",
+    "0x2A",
+    "0x2B",
+    "0x2D",
+    "0x2E",
+    "0x2F",
+    "0x31"
+  ],
+  "controlled_state_only_rooms": [
+    "0x10"
+  ],
+  "counts": {
+    "conditionally_reachable_rooms": 11,
+    "exit_list_transitions": 76,
+    "item_gates": 32,
+    "natural_observed_rooms": 9,
+    "naturally_reachable_rooms": 36,
+    "ordinary_rooms": 50,
+    "reachable_through_special_entry_rooms": 2,
+    "scripted_transitions": 31,
+    "special_entries": 8,
+    "special_entry_transitions": 20,
+    "transitions_by_kind": {
+      "exit_list": 76,
+      "scripted_transition": 31,
+      "secret_combo_entry": 4,
+      "special_redirect": 2,
+      "special_stub_result": 14
+    },
+    "transitions_total": 127,
+    "unknown_rooms": 0,
+    "unsatisfiable_conditions": 2,
+    "unused_or_unreferenced_rooms": 1
+  },
+  "initial_state": {
+    "room_hex": "0x00",
+    "room_id": 0,
+    "source": "new game start (reset profile cold)"
+  },
+  "method": "deterministic fixed-point closure over decoded ROM transitions; conditions are evaluated from ROM guards and documented item placement; outcome-dependent special stub branches are evaluated separately as special-entry closure",
+  "natural_closure_rooms": [
+    "0x00",
+    "0x03",
+    "0x08",
+    "0x09",
+    "0x0A",
+    "0x0B",
+    "0x0C",
+    "0x0D",
+    "0x0E",
+    "0x0F",
+    "0x11",
+    "0x12",
+    "0x13",
+    "0x14",
+    "0x15",
+    "0x16",
+    "0x17",
+    "0x18",
+    "0x19",
+    "0x1A",
+    "0x1B",
+    "0x1C",
+    "0x1D",
+    "0x1E",
+    "0x1F",
+    "0x20",
+    "0x21",
+    "0x25",
+    "0x26",
+    "0x27",
+    "0x28",
+    "0x29",
+    "0x2A",
+    "0x2B",
+    "0x2D",
+    "0x31"
+  ],
+  "natural_runtime_observed_rooms": [
+    "0x00",
+    "0x0D",
+    "0x0E",
+    "0x0F",
+    "0x11",
+    "0x13",
+    "0x2D",
+    "0x2E",
+    "0x2F"
+  ],
+  "natural_runtime_observed_transitions": [
+    {
+      "arrival_screen_y": 234,
+      "arrival_world_x": 60138,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 0,
+      "commit_world_x_prev": 0,
+      "frame": 20,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": -879,
+      "to_room": 234,
+      "to_room_hex": "0xEA"
+    },
+    {
+      "arrival_screen_y": 0,
+      "arrival_world_x": 0,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 234,
+      "commit_world_x_prev": 60138,
+      "frame": 35,
+      "from_room": 234,
+      "from_room_hex": "0xEA",
+      "tick": -864,
+      "to_room": 0,
+      "to_room_hex": "0x00"
+    },
+    {
+      "arrival_screen_y": 184,
+      "arrival_world_x": 720,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 176,
+      "commit_world_x_prev": 431,
+      "frame": 1571,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": 672,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 452,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 450,
+      "frame": 1979,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1080,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 526,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 524,
+      "frame": 2094,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1195,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 996,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 994,
+      "frame": 2279,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1380,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1326,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 1324,
+      "frame": 2522,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1623,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1837,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 1835,
+      "frame": 3689,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 2790,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 2148,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 2146,
+      "frame": 3857,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 2958,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2158,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2156,
+      "frame": 3941,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 3042,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2599,
+      "capture": "D1_prefix_4400",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2597,
+      "frame": 4126,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 3227,
+      "to_room": 17,
+      "to_room_hex": "0x11"
+    },
+    {
+      "arrival_screen_y": 234,
+      "arrival_world_x": 60138,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 0,
+      "commit_world_x_prev": 0,
+      "frame": 20,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": -879,
+      "to_room": 234,
+      "to_room_hex": "0xEA"
+    },
+    {
+      "arrival_screen_y": 0,
+      "arrival_world_x": 0,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 234,
+      "commit_world_x_prev": 60138,
+      "frame": 35,
+      "from_room": 234,
+      "from_room_hex": "0xEA",
+      "tick": -864,
+      "to_room": 0,
+      "to_room_hex": "0x00"
+    },
+    {
+      "arrival_screen_y": 184,
+      "arrival_world_x": 720,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 176,
+      "commit_world_x_prev": 431,
+      "frame": 1571,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": 672,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 452,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 450,
+      "frame": 1979,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1080,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 526,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 524,
+      "frame": 2094,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1195,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 996,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 994,
+      "frame": 2279,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1380,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1326,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 1324,
+      "frame": 2522,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1623,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1837,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 1835,
+      "frame": 3689,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 2790,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 2148,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 2146,
+      "frame": 3857,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 2958,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2158,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2156,
+      "frame": 3941,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 3042,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2599,
+      "capture": "D2_wrench",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2597,
+      "frame": 4126,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 3227,
+      "to_room": 17,
+      "to_room_hex": "0x11"
+    },
+    {
+      "arrival_screen_y": 234,
+      "arrival_world_x": 60138,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 0,
+      "commit_world_x_prev": 0,
+      "frame": 20,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": -879,
+      "to_room": 234,
+      "to_room_hex": "0xEA"
+    },
+    {
+      "arrival_screen_y": 0,
+      "arrival_world_x": 0,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 234,
+      "commit_world_x_prev": 60138,
+      "frame": 35,
+      "from_room": 234,
+      "from_room_hex": "0xEA",
+      "tick": -864,
+      "to_room": 0,
+      "to_room_hex": "0x00"
+    },
+    {
+      "arrival_screen_y": 184,
+      "arrival_world_x": 720,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 176,
+      "commit_world_x_prev": 431,
+      "frame": 1571,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": 672,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 452,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 450,
+      "frame": 1979,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1080,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 526,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 524,
+      "frame": 2094,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1195,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 996,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 994,
+      "frame": 2279,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1380,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1326,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 1324,
+      "frame": 2522,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1623,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1837,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 1835,
+      "frame": 3689,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 2790,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 2148,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 2146,
+      "frame": 3857,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 2958,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2158,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2156,
+      "frame": 3941,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 3042,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2599,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2597,
+      "frame": 4126,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 3227,
+      "to_room": 17,
+      "to_room_hex": "0x11"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 80,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 82,
+      "frame": 5724,
+      "from_room": 17,
+      "from_room_hex": "0x11",
+      "tick": 4825,
+      "to_room": 45,
+      "to_room_hex": "0x2D"
+    },
+    {
+      "arrival_screen_y": 32,
+      "arrival_world_x": 482,
+      "capture": "D3_controller_lift",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 480,
+      "frame": 7015,
+      "from_room": 45,
+      "from_room_hex": "0x2D",
+      "tick": 6116,
+      "to_room": 46,
+      "to_room_hex": "0x2E"
+    },
+    {
+      "arrival_screen_y": 234,
+      "arrival_world_x": 60138,
+      "capture": "P12_probe_room15_left_exit",
+      "commit_screen_y_prev": 0,
+      "commit_world_x_prev": 0,
+      "frame": 20,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": -879,
+      "to_room": 234,
+      "to_room_hex": "0xEA"
+    },
+    {
+      "arrival_screen_y": 0,
+      "arrival_world_x": 0,
+      "capture": "P12_probe_room15_left_exit",
+      "commit_screen_y_prev": 234,
+      "commit_world_x_prev": 60138,
+      "frame": 35,
+      "from_room": 234,
+      "from_room_hex": "0xEA",
+      "tick": -864,
+      "to_room": 0,
+      "to_room_hex": "0x00"
+    },
+    {
+      "arrival_screen_y": 184,
+      "arrival_world_x": 720,
+      "capture": "P12_probe_room15_left_exit",
+      "commit_screen_y_prev": 176,
+      "commit_world_x_prev": 431,
+      "frame": 1571,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": 672,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1107,
+      "capture": "P12_probe_room15_left_exit",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 1109,
+      "frame": 1843,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 944,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 121,
+      "capture": "P12_probe_room15_left_exit",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 123,
+      "frame": 2421,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 1522,
+      "to_room": 19,
+      "to_room_hex": "0x13"
+    },
+    {
+      "arrival_screen_y": 234,
+      "arrival_world_x": 60138,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 0,
+      "commit_world_x_prev": 0,
+      "frame": 20,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": -879,
+      "to_room": 234,
+      "to_room_hex": "0xEA"
+    },
+    {
+      "arrival_screen_y": 0,
+      "arrival_world_x": 0,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 234,
+      "commit_world_x_prev": 60138,
+      "frame": 35,
+      "from_room": 234,
+      "from_room_hex": "0xEA",
+      "tick": -864,
+      "to_room": 0,
+      "to_room_hex": "0x00"
+    },
+    {
+      "arrival_screen_y": 184,
+      "arrival_world_x": 720,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 176,
+      "commit_world_x_prev": 431,
+      "frame": 1571,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": 672,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 452,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 450,
+      "frame": 1979,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1080,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 526,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 524,
+      "frame": 2094,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1195,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 996,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 994,
+      "frame": 2279,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1380,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1326,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 1324,
+      "frame": 2522,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1623,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1837,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 1835,
+      "frame": 3689,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 2790,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 2148,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 2146,
+      "frame": 3857,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 2958,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2158,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2156,
+      "frame": 3941,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 3042,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2599,
+      "capture": "P12_probe_room15_right_exit",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2597,
+      "frame": 4126,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 3227,
+      "to_room": 17,
+      "to_room_hex": "0x11"
+    },
+    {
+      "arrival_screen_y": 234,
+      "arrival_world_x": 60138,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 0,
+      "commit_world_x_prev": 0,
+      "frame": 20,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": -879,
+      "to_room": 234,
+      "to_room_hex": "0xEA"
+    },
+    {
+      "arrival_screen_y": 0,
+      "arrival_world_x": 0,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 234,
+      "commit_world_x_prev": 60138,
+      "frame": 35,
+      "from_room": 234,
+      "from_room_hex": "0xEA",
+      "tick": -864,
+      "to_room": 0,
+      "to_room_hex": "0x00"
+    },
+    {
+      "arrival_screen_y": 184,
+      "arrival_world_x": 720,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 176,
+      "commit_world_x_prev": 431,
+      "frame": 1571,
+      "from_room": 0,
+      "from_room_hex": "0x00",
+      "tick": 672,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 452,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 450,
+      "frame": 1979,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1080,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 526,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 524,
+      "frame": 2094,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1195,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 996,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 994,
+      "frame": 2279,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 1380,
+      "to_room": 13,
+      "to_room_hex": "0x0D"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1326,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 1324,
+      "frame": 2522,
+      "from_room": 13,
+      "from_room_hex": "0x0D",
+      "tick": 1623,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 1837,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 1835,
+      "frame": 3689,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 2790,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 187,
+      "arrival_world_x": 2148,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 28,
+      "commit_world_x_prev": 2146,
+      "frame": 3857,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 2958,
+      "to_room": 14,
+      "to_room_hex": "0x0E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2158,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2156,
+      "frame": 3941,
+      "from_room": 14,
+      "from_room_hex": "0x0E",
+      "tick": 3042,
+      "to_room": 15,
+      "to_room_hex": "0x0F"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 2599,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 2597,
+      "frame": 4126,
+      "from_room": 15,
+      "from_room_hex": "0x0F",
+      "tick": 3227,
+      "to_room": 17,
+      "to_room_hex": "0x11"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 80,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 82,
+      "frame": 5724,
+      "from_room": 17,
+      "from_room_hex": "0x11",
+      "tick": 4825,
+      "to_room": 45,
+      "to_room_hex": "0x2D"
+    },
+    {
+      "arrival_screen_y": 32,
+      "arrival_world_x": 482,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 189,
+      "commit_world_x_prev": 480,
+      "frame": 7015,
+      "from_room": 45,
+      "from_room_hex": "0x2D",
+      "tick": 6116,
+      "to_room": 46,
+      "to_room_hex": "0x2E"
+    },
+    {
+      "arrival_screen_y": 30,
+      "arrival_world_x": 157,
+      "capture": "N1_route_to_2f_extension",
+      "commit_screen_y_prev": 187,
+      "commit_world_x_prev": 159,
+      "frame": 8126,
+      "from_room": 46,
+      "from_room_hex": "0x2E",
+      "tick": 7227,
+      "to_room": 47,
+      "to_room_hex": "0x2F"
+    }
+  ],
+  "per_room": {
+    "0x00": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "high",
+      "evidence_basis": "observed_natural_and_static",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": true,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 0,
+      "unconditional_no_item_route": true,
+      "unresolved": []
+    },
+    "0x01": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "flags": [
+            "progress.visited_flag3"
+          ],
+          "item_placement_rooms": [
+            "0x0A"
+          ],
+          "item_records": [
+            15
+          ],
+          "item_texts": [
+            "dYLAN'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x0A.to.0x01.rec03"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 1,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x02": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "flags": [
+            "progress.visited_flag6"
+          ],
+          "item_placement_rooms": [
+            "0x0D"
+          ],
+          "item_records": [
+            18
+          ],
+          "item_texts": [
+            "dAISY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x0D.to.0x02.rec06"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 2,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x03": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 3,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x04": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "flags": [
+            "progress.visited_flag2"
+          ],
+          "item_placement_rooms": [
+            "0x0C"
+          ],
+          "item_records": [
+            14
+          ],
+          "item_texts": [
+            "dORA'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x09.to.0x04.rec02"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 4,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x05": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "flags": [
+            "progress.visited_flag4"
+          ],
+          "item_placement_rooms": [
+            "0x03"
+          ],
+          "item_records": [
+            16
+          ],
+          "item_texts": [
+            "GRAND dIZZY'S / DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x0B.to.0x05.rec04"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 5,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x06": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "flags": [
+            "progress.visited_flag1"
+          ],
+          "item_placement_rooms": [
+            "0x02"
+          ],
+          "item_records": [
+            13
+          ],
+          "item_texts": [
+            "dOZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x08.to.0x06.rec01"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 6,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x07": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "flags": [
+            "progress.visited_flag5"
+          ],
+          "item_placement_rooms": [
+            "0x0F"
+          ],
+          "item_records": [
+            17
+          ],
+          "item_texts": [
+            "dENZIL'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x0C.to.0x07.rec05"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 7,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x08": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 8,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x09": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 9,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x0A": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 10,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x0B": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 11,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x0C": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 12,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x0D": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "high",
+      "evidence_basis": "observed_natural_and_static",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": true,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 13,
+      "unconditional_no_item_route": true,
+      "unresolved": []
+    },
+    "0x0E": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "high",
+      "evidence_basis": "observed_natural_and_static",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": true,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 14,
+      "unconditional_no_item_route": true,
+      "unresolved": []
+    },
+    "0x0F": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "high",
+      "evidence_basis": "observed_natural_and_static",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": true,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 15,
+      "unconditional_no_item_route": true,
+      "unresolved": []
+    },
+    "0x10": {
+      "classification": "unused_or_unreferenced",
+      "conditions": [
+        {
+          "kind": "controlled_state_only",
+          "mechanism": "directly poke $93=0x10"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": false,
+      "natural_runtime_observed": false,
+      "rationale": "no incoming transition in any ROM table (exit lists, scripted $A5E1, special stubs, item handlers); T01 header exists with duplicate 0x2D description/exit pointers, empty inline CHR list, 0 T02 entries, 0 T13 records; only reachable by direct $93 state injection (controlled state)",
+      "reachable_in_conditional_closure": false,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": false,
+      "reachable_only_from_controlled_state": true,
+      "reachable_via_special_entry": false,
+      "room_id": 16,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x11": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "high",
+      "evidence_basis": "observed_natural_and_static",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": true,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 17,
+      "unconditional_no_item_route": true,
+      "unresolved": []
+    },
+    "0x12": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 18,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x13": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "high",
+      "evidence_basis": "observed_natural_and_static",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": true,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 19,
+      "unconditional_no_item_route": true,
+      "unresolved": []
+    },
+    "0x14": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 20,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x15": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 21,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x16": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 22,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x17": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 23,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x18": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 24,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x19": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 25,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x1A": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 26,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x1B": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 27,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x1C": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 28,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x1D": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 29,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x1E": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 30,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x1F": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 31,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x20": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 32,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x21": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 33,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x22": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "flags": [
+            "progress.visited_flag7"
+          ],
+          "item_placement_rooms": [
+            "0x1B"
+          ],
+          "item_records": [
+            62
+          ],
+          "item_texts": [
+            "ZAKS' PORTCULLIS / WwINCH HANDLE"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x20.to.0x24.rec07"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 34,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x23": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "flags": [
+            "progress.visited_flag7"
+          ],
+          "item_placement_rooms": [
+            "0x1B"
+          ],
+          "item_records": [
+            62
+          ],
+          "item_texts": [
+            "ZAKS' PORTCULLIS / WwINCH HANDLE"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x20.to.0x24.rec07"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 35,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x24": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "flags": [
+            "progress.visited_flag7"
+          ],
+          "item_placement_rooms": [
+            "0x1B"
+          ],
+          "item_records": [
+            62
+          ],
+          "item_texts": [
+            "ZAKS' PORTCULLIS / WwINCH HANDLE"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x20.to.0x24.rec07"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 36,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x25": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 37,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x26": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 38,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x27": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 39,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x28": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 40,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x29": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 41,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x2A": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 42,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x2B": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 43,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    },
+    "0x2C": {
+      "classification": "reachable_through_special_entry",
+      "conditions": [
+        {
+          "entries": [
+            "0x32",
+            "0x7A",
+            "0x7B",
+            "0x7C",
+            "0x7D",
+            "0x7E",
+            "0x7F"
+          ],
+          "kind": "special_stub_result"
+        }
+      ],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": false,
+      "natural_runtime_observed": false,
+      "rationale": "only reachable via a special-entry stub outcome (minigame result branch) from a reachable special entry",
+      "reachable_in_conditional_closure": false,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": true,
+      "room_id": 44,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x2D": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "high",
+      "evidence_basis": "observed_natural_and_static",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": true,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 45,
+      "unconditional_no_item_route": true,
+      "unresolved": []
+    },
+    "0x2E": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "evidence": "D3 natural route tick 5264 wrench use sets $0738-$073B; lift $0738 ride to bottom exit -> 0x2E; Phase 24-27 engine search checks necessity",
+          "flag_vars": [
+            "elevator.room2d_lift_enabled",
+            "elevator.room2e_lift_enabled",
+            "elevator.room2f_lift_enabled",
+            "elevator.room2f_far_lift_enabled"
+          ],
+          "handler_index": 31,
+          "item_record": 2,
+          "item_text": "A SOLID MmETAL / WwRENCH",
+          "kind": "mine_lift_enable_flag",
+          "required_room": 45
+        },
+        {
+          "kind": "natural_runtime_observation",
+          "note": "Natural MesenCE gameplay capture (D1/D2/D3/N1) satisfied the progression condition; room was entered with real controller input only (no state/RAM injection)"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "observed_natural_and_static",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": true,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 46,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x2F": {
+      "classification": "conditionally_reachable",
+      "conditions": [
+        {
+          "flags": [
+            "progress.visited_flag0"
+          ],
+          "item_placement_rooms": [
+            "0x00"
+          ],
+          "item_records": [
+            9
+          ],
+          "item_texts": [
+            "dIZZY'S DOOR KEY"
+          ],
+          "kind": "door_key_item",
+          "transition_id": "scripted.0x00.to.0x0E.rec00"
+        },
+        {
+          "evidence": "D3 natural route tick 5264 wrench use sets $0738-$073B; lift $0738 ride to bottom exit -> 0x2E; Phase 24-27 engine search checks necessity",
+          "flag_vars": [
+            "elevator.room2d_lift_enabled",
+            "elevator.room2e_lift_enabled",
+            "elevator.room2f_lift_enabled",
+            "elevator.room2f_far_lift_enabled"
+          ],
+          "handler_index": 31,
+          "item_record": 2,
+          "item_text": "A SOLID MmETAL / WwRENCH",
+          "kind": "mine_lift_enable_flag",
+          "required_room": 45
+        },
+        {
+          "kind": "natural_runtime_observation",
+          "note": "Natural MesenCE gameplay capture (D1/D2/D3/N1) satisfied the progression condition; room was entered with real controller input only (no state/RAM injection)"
+        }
+      ],
+      "confidence": "high",
+      "evidence_basis": "observed_natural_and_static",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": true,
+      "rationale": "gameplay route exists only after satisfying a decoded progression condition (door key inventory item/use or mine lift enable flag); statically satisfiable",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 47,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x30": {
+      "classification": "reachable_through_special_entry",
+      "conditions": [
+        {
+          "entries": [
+            "0x32",
+            "0x7A",
+            "0x7B",
+            "0x7C",
+            "0x7D",
+            "0x7E",
+            "0x7F"
+          ],
+          "kind": "special_stub_result"
+        }
+      ],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": false,
+      "natural_runtime_observed": false,
+      "rationale": "only reachable via a special-entry stub outcome (minigame result branch) from a reachable special entry",
+      "reachable_in_conditional_closure": false,
+      "reachable_in_natural_closure": false,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": true,
+      "room_id": 48,
+      "unconditional_no_item_route": false,
+      "unresolved": []
+    },
+    "0x31": {
+      "classification": "naturally_reachable",
+      "conditions": [],
+      "confidence": "medium",
+      "evidence_basis": "derived_static_graph",
+      "natural_gameplay_route_established": true,
+      "natural_runtime_observed": false,
+      "rationale": "ROM-defined route from initial state room 0 using exit lists, scripted flag_index $FF records and the initial-room key exit (record 9 flag 0); no progression item/flag beyond the starting room is required",
+      "reachable_in_conditional_closure": true,
+      "reachable_in_natural_closure": true,
+      "reachable_in_rom_topology": true,
+      "reachable_only_from_controlled_state": false,
+      "reachable_via_special_entry": false,
+      "room_id": 49,
+      "unconditional_no_item_route": true,
+      "unresolved": [
+        "Static graph reachability only; no natural-input runtime capture of this room exists in the preserved evidence set."
+      ]
+    }
+  },
+  "per_special_entry": {
+    "0x32": {
+      "classification": "reachable_through_special_entry",
+      "confidence": "high",
+      "entry_id": "0x32",
+      "evidence": [
+        "phase7:room_headers[room_id=0x32] anomaly",
+        "fixed/bank0:$8485-$84A2",
+        "phase7:exit_lists[0x21][1] -> target 50 (0x32)"
+      ],
+      "kind": "special_redirect_entry",
+      "natural_entry_via_exit_list": true,
+      "rationale": "entered from room 0x21 bottom exit (0x21 reachable via 0x18 top exit world_x in (1400,1500]); redirects into room 0x18",
+      "reachable_entry": true,
+      "secret_combo_entry": false,
+      "unresolved": []
+    },
+    "0x33": {
+      "classification": "unused_or_unreferenced",
+      "confidence": "high",
+      "entry_id": "0x33",
+      "evidence": [
+        "phase7:room_headers anomaly room 0x33",
+        "phase7:exit_lists[0x12][2] $C787",
+        "fixed:$C713-$C73B threshold selection",
+        "bank0:$84A5-$84AB",
+        "bank0:$81C2-$81F0"
+      ],
+      "kind": "special_redirect_entry",
+      "natural_entry_via_exit_list": false,
+      "rationale": "ROM exit guard threshold 4900 exceeds room 0x12 max world_x 3072; no other reference exists (static unsatisfiable condition)",
+      "reachable_entry": false,
+      "secret_combo_entry": false,
+      "unresolved": [
+        "Whether the guard was intended for an out-of-bounds/glitch state is not established; the record condition is unsatisfiable with room 0x12 width 3072."
+      ]
+    },
+    "0x7A": {
+      "classification": "unknown",
+      "confidence": "low",
+      "entry_id": "0x7A",
+      "evidence": [
+        "fixed:$E190-$E1AD",
+        "bank0:$8B89-$8B8F",
+        "phase7:exit_lists[0x00][1] $C73F"
+      ],
+      "kind": "special_stub_handler",
+      "natural_entry_via_exit_list": true,
+      "rationale": "exit-list entry from room 0 bottom is ROM-defined but natural reachability of screen_y >= 190 in room 0 is not established (floor geometry); the saved-room path ($8B89) is linked to special T13 record-use handling",
+      "reachable_entry": true,
+      "secret_combo_entry": false,
+      "unresolved": [
+        "Natural trigger condition for room 0 bottom exit / saved $88/$89 path is not fully resolved; bank-12 subgame body is out of presentation scope."
+      ]
+    },
+    "0x7B": {
+      "classification": "reachable_through_special_entry",
+      "confidence": "high",
+      "entry_id": "0x7B",
+      "evidence": [
+        "fixed:$E350-$E371",
+        "fixed:$E372-$E382",
+        "phase7:exit_lists[0x22][1] $C811",
+        "bank0:$83F8-$8441 stub dispatch"
+      ],
+      "kind": "special_stub_handler",
+      "natural_entry_via_exit_list": true,
+      "rationale": "room 0x22 is reachable via room 0x24 -> 0x23 -> 0x22 when room 0x20 scripted door 7 (record 62) is used; exit from 0x22 top returns to 0x22",
+      "reachable_entry": true,
+      "secret_combo_entry": false,
+      "unresolved": [
+        "Bank-9 minigame body is not reconstructed in Phase 24-27."
+      ]
+    },
+    "0x7C": {
+      "classification": "reachable_through_special_entry",
+      "confidence": "medium",
+      "entry_id": "0x7C",
+      "evidence": [
+        "fixed:$E2F6-$E34F",
+        "phase7:exit_lists[0x1D][1] $C7E1",
+        "bank0:$83F8-$8441 stub dispatch",
+        "bank0:$8A63-$8AA2 $03CA combo"
+      ],
+      "kind": "special_stub_handler",
+      "natural_entry_via_exit_list": true,
+      "rationale": "entry room 0x1D natural via 0x13 top exit; outcome to 0x2C depends on bank-11 minigame result (branch condition decoded, outcome not observed)",
+      "reachable_entry": true,
+      "secret_combo_entry": true,
+      "unresolved": [
+        "Bank-11 minigame body/result distribution not reconstructed; $03CA combo is a special input mechanism in room 0."
+      ]
+    },
+    "0x7D": {
+      "classification": "reachable_through_special_entry",
+      "confidence": "medium",
+      "entry_id": "0x7D",
+      "evidence": [
+        "fixed:$E25D-$E2F5",
+        "phase7:exit_lists[0x2E][0] $C859",
+        "bank0:$99A2-$99F7 mine_cart_trigger",
+        "bank0:$83F8-$8441 stub dispatch"
+      ],
+      "kind": "special_stub_handler",
+      "natural_entry_via_exit_list": true,
+      "rationale": "entry room 0x2E reachable via natural route D3; mine-cart trigger $99A2 active at world_x<0x87; special outcome branches static only",
+      "reachable_entry": true,
+      "secret_combo_entry": true,
+      "unresolved": [
+        "Bank-13 mine cart minigame body/result distribution not reconstructed."
+      ]
+    },
+    "0x7E": {
+      "classification": "reachable_through_special_entry",
+      "confidence": "medium",
+      "entry_id": "0x7E",
+      "evidence": [
+        "fixed:$E1E7-$E25C",
+        "phase7:exit_lists[0x13][1] $C793",
+        "phase7:exit_lists[0x1E][2] $C7F0",
+        "bank0:$83F8-$8441 stub dispatch"
+      ],
+      "kind": "special_stub_handler",
+      "natural_entry_via_exit_list": true,
+      "rationale": "entry room 0x13 naturally observed via 0x0F bottom-left probe (tick 1522, frame 2421) and 0x1E top static route",
+      "reachable_entry": true,
+      "secret_combo_entry": true,
+      "unresolved": [
+        "Bank-14 minigame body/result distribution not reconstructed."
+      ]
+    },
+    "0x7F": {
+      "classification": "reachable_through_special_entry",
+      "confidence": "medium",
+      "entry_id": "0x7F",
+      "evidence": [
+        "fixed:$E1AE-$E1E6",
+        "phase7:exit_lists[0x1A][2] $C7CF",
+        "bank0:$83F8-$8441 stub dispatch"
+      ],
+      "kind": "special_stub_handler",
+      "natural_entry_via_exit_list": true,
+      "rationale": "entry room 0x1A reachable via 0x1F top / 0x1B top; special outcome static only",
+      "reachable_entry": true,
+      "secret_combo_entry": true,
+      "unresolved": [
+        "Bank-10 minigame body/result distribution not reconstructed."
+      ]
+    }
+  },
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase24-27-reachability-analysis/1",
+  "special_entries_reached": [
+    "0x32",
+    "0x7A",
+    "0x7B",
+    "0x7C",
+    "0x7D",
+    "0x7E",
+    "0x7F"
+  ],
+  "special_entry_closure_rooms": [
+    "0x00",
+    "0x01",
+    "0x02",
+    "0x03",
+    "0x04",
+    "0x05",
+    "0x06",
+    "0x07",
+    "0x08",
+    "0x09",
+    "0x0A",
+    "0x0B",
+    "0x0C",
+    "0x0D",
+    "0x0E",
+    "0x0F",
+    "0x11",
+    "0x12",
+    "0x13",
+    "0x14",
+    "0x15",
+    "0x16",
+    "0x17",
+    "0x18",
+    "0x19",
+    "0x1A",
+    "0x1B",
+    "0x1C",
+    "0x1D",
+    "0x1E",
+    "0x1F",
+    "0x20",
+    "0x21",
+    "0x22",
+    "0x23",
+    "0x24",
+    "0x25",
+    "0x26",
+    "0x27",
+    "0x28",
+    "0x29",
+    "0x2A",
+    "0x2B",
+    "0x2C",
+    "0x2D",
+    "0x2E",
+    "0x2F",
+    "0x30",
+    "0x31"
+  ],
+  "unresolved": [
+    "0x7A saved-room stub trigger conditions ($88/$89 path) and bank-12 subgame body",
+    "minigame result conditions/distributions for banks 9/10/11/13/14 behind stubs 0x7B-0x7F",
+    "0x33 exit record threshold 4900 unsatisfiable within room 0x12 bounds; intended use unknown",
+    "room 0x10 purpose (duplicate 0x2D description/exit pointers, empty CHR, no T02/T13); no incoming ROM reference found",
+    "natural traversability of some statically present exit intervals (terrain/obstacle requirements) not runtime-tested for non-IR rooms"
+  ],
+  "unsatisfiable_transitions": [
+    "exit.0x12.top.c787",
+    "redirect.0x33"
+  ],
+  "wrench_lift_necessity_input": true
+}

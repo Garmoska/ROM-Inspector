@@ -1,0 +1,12 @@
+{
+  "criteria": "All required scenarios validated",
+  "evidence": [
+    "evidence/comparison/summary.json",
+    "evidence/comparison/mesen_aligned_state_validation.json",
+    "evidence/fceux_reference/"
+  ],
+  "explanation": "11 natural FCEUX scenarios (s0-s6,m1-m4) validated: 9,710 ticks, 7,358,797 mapped cells, 0 mandatory state/score/gameplay mismatches; all 11 verdict PASS; OAM/NT/palette/pixel modulo-classified all pass; aligned Phase12 MesenCE state/checkpoint validation PASS (0 mandatory). Loading blank snapshot ticks explicitly skipped/classified.",
+  "id": "QG-23-01",
+  "name": "FCEUX differential validation",
+  "status": "PASS"
+}

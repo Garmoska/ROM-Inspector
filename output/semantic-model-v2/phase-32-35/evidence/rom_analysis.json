@@ -1,0 +1,175 @@
+{
+  "evidence_refs": [
+    "audit/t02_handler_analysis.json",
+    "audit/bank0_script_analysis.json",
+    "audit/special_entry_analysis.json",
+    "audit/dynamic_ppu_chr_inventory.json",
+    "audit/minigame_analysis.json"
+  ],
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase32-35-rom-analysis/1",
+  "special_entries": {
+    "0x32": {
+      "bank_routine": null,
+      "kind": "special_32_rewrite",
+      "stub_cpu": "$8485-$84A3"
+    },
+    "0x33": {
+      "bank_routine": null,
+      "kind": "special_33",
+      "stub_cpu": "$84A5-$84AB / $81C2-$81F4"
+    },
+    "0x7A": {
+      "bank_routine": "bank12:$8001 (arg A=$87)",
+      "kind": "checkpoint_respawn",
+      "stub_cpu": "$E190-$E1AD"
+    },
+    "0x7B": {
+      "bank_routine": "bank9:$8001",
+      "kind": "fixed_transition",
+      "stub_cpu": "$E350-$E371"
+    },
+    "0x7C": {
+      "bank_routine": "bank11:$8001",
+      "kind": "result_transition",
+      "stub_cpu": "$E2F6-$E34F"
+    },
+    "0x7D": {
+      "bank_routine": "bank13:$8013 (mine-cart ride)",
+      "kind": "result_transition",
+      "stub_cpu": "$E25D-$E2F5"
+    },
+    "0x7E": {
+      "bank_routine": "bank14:$8001",
+      "kind": "result_transition",
+      "stub_cpu": "$E1E7-$E257"
+    },
+    "0x7F": {
+      "bank_routine": "bank10:$8001",
+      "kind": "result_transition",
+      "stub_cpu": "$E1AE-$E1E6"
+    }
+  },
+  "t02_routines": {
+    "1": {
+      "entries": 3,
+      "handler_cpu": "$929A",
+      "kind": "oscillating_object_h1",
+      "rom_range": "bank1:$929A-$9362",
+      "semantics": "2-byte state [y,dir]; visibility margin 8; RNG-driven direction; 2x2 $D7DD draw; $F81A hazard overlap with meter add $32.",
+      "stride": 3,
+      "table": "$8B97"
+    },
+    "11": {
+      "entries": 27,
+      "handler_cpu": "$9DF6",
+      "init_cpu": "$9D5C",
+      "kind": "moving_object_h11",
+      "rom_range": "bank1:$9D5C-$9F10",
+      "semantics": "4-byte state [xlo,xhi,dir,timer]; table [xmin,xmax,y,attr,timer_limit,meter_add]; $D8D8/$D931 draw; $F81A hazard overlap; ROM inverted-order init clamp preserved.",
+      "stride": 8,
+      "table": "$908F"
+    },
+    "4": {
+      "entries": 22,
+      "handler_cpu": "$9462",
+      "init_cpu": "$942F",
+      "kind": "wandering_object_h4",
+      "rom_range": "bank1:$942F-$95AD",
+      "semantics": "4-byte state [xlo,xhi,y,phase]; 8-direction vector table; x/y clamps; $D8D8 draw; meter add 1 hazard overlap.",
+      "stride": "vectors 2 / limits 1",
+      "table": "$95B0 vectors / $95C0 room limits"
+    },
+    "7": {
+      "entries": 7,
+      "handler_cpu": "$985F",
+      "kind": "falling_object_h7",
+      "rom_range": "bank1:$985F-$9921",
+      "semantics": "1-byte state length; table [wx_lo,wx_hi,y_base,state_init,attr]; proximity window; $D7BF chain+cap draw; trigger sub $14/anim 9/meter add $61; ride branch anim 9.",
+      "stride": 5,
+      "table": "$8D23"
+    }
+  },
+  "tables": [
+    {
+      "id": "table.t02_handler10_moving",
+      "path": "assets/tables/t02_handler10_moving.json",
+      "source": null
+    },
+    {
+      "id": "table.t02_handler12_visited_bonus",
+      "path": "assets/tables/t02_handler12_visited_bonus.json",
+      "source": null
+    },
+    {
+      "id": "table.t02_handler10_full",
+      "path": "assets/tables/table.t02_handler10_full.json",
+      "source": null
+    },
+    {
+      "id": "table.t02_handler12_full",
+      "path": "assets/tables/table.t02_handler12_full.json",
+      "source": null
+    },
+    {
+      "id": "table.t02_handler1_oscillating",
+      "path": "assets/tables/table.t02_handler1_oscillating.json",
+      "source": null
+    },
+    {
+      "id": "table.t02_handler7_rope",
+      "path": "assets/tables/table.t02_handler7_rope.json",
+      "source": null
+    },
+    {
+      "id": "table.t02_handler11_moving",
+      "path": "assets/tables/table.t02_handler11_moving.json",
+      "source": null
+    },
+    {
+      "id": "table.t02_handler4_vectors",
+      "path": "assets/tables/table.t02_handler4_vectors.json",
+      "source": null
+    },
+    {
+      "id": "table.t02_handler4_room_limits",
+      "path": "assets/tables/table.t02_handler4_room_limits.json",
+      "source": null
+    },
+    {
+      "id": "table.special_warp_bb7e",
+      "path": "assets/tables/table.special_warp_bb7e.json",
+      "source": null
+    },
+    {
+      "id": "table.f9f5_chr_frames",
+      "path": "assets/tables/table.f9f5_chr_frames.json",
+      "source": null
+    },
+    {
+      "id": "table.a4b6_chr_blocks",
+      "path": "assets/tables/table.a4b6_chr_blocks.json",
+      "source": null
+    },
+    {
+      "id": "table.8e75_winch_chr",
+      "path": "assets/tables/table.8e75_winch_chr.json",
+      "source": null
+    },
+    {
+      "id": "table.8e75_patch_rows",
+      "path": "assets/tables/table.8e75_patch_rows.json",
+      "source": null
+    },
+    {
+      "id": "table.bbc8_y_sequence",
+      "path": "assets/tables/table.bbc8_y_sequence.json",
+      "source": null
+    },
+    {
+      "id": "table.aaf2_y_table",
+      "path": "assets/tables/table.aaf2_y_table.json",
+      "source": null
+    }
+  ]
+}

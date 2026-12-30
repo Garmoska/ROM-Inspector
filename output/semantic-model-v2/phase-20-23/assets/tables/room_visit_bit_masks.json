@@ -1,0 +1,30 @@
+{
+  "completeness": "complete",
+  "element_type": "u8",
+  "evidence_refs": [
+    "fixed:$F918-$F91F",
+    "fixed:$F8E6-$F908",
+    "bank1:$9167-$918F"
+  ],
+  "length": 8,
+  "record_count": 8,
+  "record_stride": 1,
+  "semantics": "8-byte bit mask table 01 02 04 08 10 20 40 80; bit index = room id & 7 (or T02 table index & 7 for T02 visited flags)",
+  "source": {
+    "bank": 15,
+    "cpu": "$F918",
+    "file_offset": 260392,
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "table_id": "table.room_visit_bit_masks",
+  "values": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "criteria": "Existing Room 0 functionality remains correct",
+  "evidence": [
+    "evidence/comparison/s0_initial.json",
+    "evidence/comparison/s4_key_interaction.json",
+    "evidence/comparison/s6_meter_hud.json",
+    "evidence/tests/pytest_phase16_19_recheck.log",
+    "evidence/determinism_report.json"
+  ],
+  "explanation": "s0-s4 Room 0 validation PASS; s0-s6 PASS (0 mandatory; s6 meter validated); Phase 16-19 tests 30/30 pass; Phase 15 tests 37/37 pass; engine gameplay state hashes identical v0.13/v0.14/v0.15 on s6/m1; v0.13 legacy render byte-identical to Phase 15 reference.",
+  "id": "QG-20-05",
+  "name": "Room 0 regression",
+  "status": "PASS"
+}

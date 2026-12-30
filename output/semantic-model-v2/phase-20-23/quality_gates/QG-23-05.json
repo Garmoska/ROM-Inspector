@@ -1,0 +1,11 @@
+{
+  "criteria": "No unexplained new regressions",
+  "evidence": [
+    "evidence/tests/pytest_full_safe.log",
+    "evidence/tests/test_results.json"
+  ],
+  "explanation": "Safe full suite 21 failed / 543 passed / 2 deselected; failure set identical to Phase16-19 baseline (20 pre-existing historical failures + 1 expected shared-interface manifest check); 0 new unexplained failures; historical baselines untouched.",
+  "id": "QG-23-05",
+  "name": "Regression safety",
+  "status": "PASS"
+}

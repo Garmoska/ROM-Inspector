@@ -1,0 +1,45 @@
+{
+  "handlers": {
+    "1": {
+      "entries": 3,
+      "handler_cpu": "$929A",
+      "kind": "oscillating_object_h1",
+      "rom_range": "bank1:$929A-$9362",
+      "semantics": "2-byte state [y,dir]; visibility margin 8; RNG-driven direction; 2x2 $D7DD draw; $F81A hazard overlap with meter add $32.",
+      "stride": 3,
+      "table": "$8B97"
+    },
+    "11": {
+      "entries": 27,
+      "handler_cpu": "$9DF6",
+      "init_cpu": "$9D5C",
+      "kind": "moving_object_h11",
+      "rom_range": "bank1:$9D5C-$9F10",
+      "semantics": "4-byte state [xlo,xhi,dir,timer]; table [xmin,xmax,y,attr,timer_limit,meter_add]; $D8D8/$D931 draw; $F81A hazard overlap; ROM inverted-order init clamp preserved.",
+      "stride": 8,
+      "table": "$908F"
+    },
+    "4": {
+      "entries": 22,
+      "handler_cpu": "$9462",
+      "init_cpu": "$942F",
+      "kind": "wandering_object_h4",
+      "rom_range": "bank1:$942F-$95AD",
+      "semantics": "4-byte state [xlo,xhi,y,phase]; 8-direction vector table; x/y clamps; $D8D8 draw; meter add 1 hazard overlap.",
+      "stride": "vectors 2 / limits 1",
+      "table": "$95B0 vectors / $95C0 room limits"
+    },
+    "7": {
+      "entries": 7,
+      "handler_cpu": "$985F",
+      "kind": "falling_object_h7",
+      "rom_range": "bank1:$985F-$9921",
+      "semantics": "1-byte state length; table [wx_lo,wx_hi,y_base,state_init,attr]; proximity window; $D7BF chain+cap draw; trigger sub $14/anim 9/meter add $61; ride branch anim 9.",
+      "stride": 5,
+      "table": "$8D23"
+    }
+  },
+  "schema": "rom-inspector-phase32-35-t02-audit/1",
+  "unmodeled_remaining": 0,
+  "validation": "evidence/t02_handler_validation.json"
+}

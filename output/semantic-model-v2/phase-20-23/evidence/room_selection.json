@@ -1,0 +1,132 @@
+{
+  "diversity_matrix": {
+    "room_0": {
+      "dynamic": "door patches, fc11 popup, T13 key, meter_bonus, ambient_b8c5",
+      "hud": "inventory + dynamic meter HUD (s6)",
+      "palette": "room0_bg / NMI sprite palette",
+      "priority_pass": false
+    },
+    "room_13": {
+      "dynamic": "T02 h0 oscillating + h6 moving meter platform, h2/h3, ambient_b8c5, collectibles/secret star, priority pass",
+      "hud": "shared HUD",
+      "palette": "room13_bg/room13_sprites backdrop0x2C",
+      "priority_pass": "oam_priority_pass threshold208 order7"
+    },
+    "room_14": {
+      "dynamic": "T02 h0 oscillating, h2/h3 toggles, ambient_b8c5, region $AE0B, T13 item tiles, priority pass",
+      "hud": "inventory/meter shared HUD, dynamic T13 item CHR",
+      "palette": "room0e_bg/room0e_sprites backdrop0x2C",
+      "priority_pass": "oam_priority_pass threshold208 order8"
+    },
+    "room_15": {
+      "dynamic": "vertical lift chain, T02 h0 oscillating + h8 bouncing, ambient_bank14 snow gate, secret_trigger, priority pass",
+      "hud": "shared HUD",
+      "palette": "room15_bg/room15_sprites backdrop0x2C",
+      "priority_pass": "oam_priority_pass threshold214 order1"
+    }
+  },
+  "ir_path": "output/semantic-model-v2/phase-20-23/game_ir.json",
+  "ir_sha256": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9",
+  "modeled_transitions_by_room": {
+    "0": [
+      14
+    ],
+    "13": [
+      14
+    ],
+    "14": [
+      0,
+      13,
+      15
+    ],
+    "15": [
+      14
+    ],
+    "17": [
+      15,
+      45
+    ],
+    "45": [
+      17,
+      46
+    ],
+    "46": [
+      45,
+      47
+    ],
+    "47": [
+      46,
+      47
+    ]
+  },
+  "not_selected": {
+    "reason": "Semantic scenes exist (0x11/0x2D/0x2E/0x2F) but none is reachable from Room 0 through modeled transitions in the v0.14 world graph; their presentation remains legacy fallback and out of Phase 20-23 scope.",
+    "room_ids": [
+      17,
+      45,
+      46,
+      47
+    ]
+  },
+  "reachable_closed_set_from_room0_via_modeled_transitions": [
+    0,
+    13,
+    14,
+    15
+  ],
+  "scenes_with_semantic_model": [
+    0,
+    13,
+    14,
+    15,
+    17,
+    45,
+    46,
+    47
+  ],
+  "schema": "rom-inspector-phase20-23-room-selection/1",
+  "selected_additional_rooms": [
+    {
+      "criteria": [
+        "first natural Room 0->0x0E exit and hub connecting 0x0D/0x0F",
+        "different palette/backdrop ($2C), 78-block map with scrolling",
+        "OAM priority pass ($B8A3 threshold208), T02 oscillating meter objects (RNG-driven), region effect $AE0B-$AEEB, hidden secret stars, T13 collectibles/dynamic HUD item CHR tiles, door-like loading transitions"
+      ],
+      "hex": "0x0E",
+      "reference_scenarios": [
+        "m1_room0e_room0d",
+        "m2_room0e_meter",
+        "m4_loading_transitions"
+      ],
+      "room_id": 14,
+      "scene_id": "room_0e"
+    },
+    {
+      "criteria": [
+        "natural 0x0E->0x0D transition; 69-block map",
+        "OAM priority pass ($B8A3 threshold208), T02 oscillating objects + moving meter platform handler6 with state/RNG",
+        "hidden secret star, region-visible effect + T13 items; validates loading/revisit and meter during Room0x0D"
+      ],
+      "hex": "0x0D",
+      "reference_scenarios": [
+        "m1_room0e_room0d",
+        "m2_room0e_meter"
+      ],
+      "room_id": 13,
+      "scene_id": "room_13"
+    },
+    {
+      "criteria": [
+        "natural 0x0E->0x0F transition; 85-block map",
+        "vertical lift object ($9DDC-$9FED) chain tiles, bouncing T02 meter object, oam_priority_pass threshold214, T13/pickup/secret trigger, no-hidden-star room; exercises exit-load top transition"
+      ],
+      "hex": "0x0F",
+      "reference_scenarios": [
+        "m2_room0e_meter",
+        "m3_room0f_lift"
+      ],
+      "room_id": 15,
+      "scene_id": "room_15"
+    }
+  ]
+}

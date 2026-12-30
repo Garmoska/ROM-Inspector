@@ -1,0 +1,79 @@
+{
+  "all_checks_true": true,
+  "checks": {
+    "chunking": true,
+    "controlled_repeat": true,
+    "identical_runs": true,
+    "ir_rebuild": true,
+    "restart": true
+  },
+  "controlled_entry_repeat_identical": true,
+  "identical_runs": {
+    "elapsed_seconds": 5.82,
+    "final_vars": {
+      "frame": 79,
+      "player.screen_y": 104,
+      "player.world_x": 366,
+      "scene.room_id": 47,
+      "score": 186
+    },
+    "frame_hashes_identical": true,
+    "presentation_hashes_identical": true,
+    "state_chain_digest": "e7776fe6caac3386aa21b160a0be31c98015afefc0e4f54070117e40e5ec4b8d",
+    "state_hashes_identical": true
+  },
+  "ir_path": "output/semantic-model-v2/phase-28-31/game_ir.json",
+  "ir_rebuild_byte_identical": true,
+  "ir_sha256": "ba9c6a55238fb916ffb7e34768c1b89c188c520865354f27b14cc51766543609",
+  "ir_sha256_before": "ba9c6a55238fb916ffb7e34768c1b89c188c520865354f27b14cc51766543609",
+  "performance": {
+    "v0_16_ms_per_tick": 0.3775,
+    "v0_17_ms_per_tick": 0.3802
+  },
+  "restart_restores_tick0": true,
+  "scenario": "n1_natural_route_0_to_0x2F",
+  "scheduler_chunk_hashes": {
+    "120": "176676302e72a4afe8376f788d6b0e1c1430271453be8abd296ec6b9f2bbe598",
+    "240": "176676302e72a4afe8376f788d6b0e1c1430271453be8abd296ec6b9f2bbe598",
+    "60": "176676302e72a4afe8376f788d6b0e1c1430271453be8abd296ec6b9f2bbe598",
+    "600": "176676302e72a4afe8376f788d6b0e1c1430271453be8abd296ec6b9f2bbe598"
+  },
+  "scheduler_chunking_identical": true,
+  "scheduler_chunks_full": {
+    "120": {
+      "frame_hash": "2d9df787f330ce860e01adfd1045bc0e3557641f423205a43455f63e1bb69f68",
+      "hz": 120,
+      "presentation_hash": "3dad0516e99c6bb1b1ce923a19c716c4bd585d872546743c6f2041fc039addde",
+      "room": 14,
+      "state_hash": "176676302e72a4afe8376f788d6b0e1c1430271453be8abd296ec6b9f2bbe598",
+      "ticks": 700
+    },
+    "240": {
+      "frame_hash": "2d9df787f330ce860e01adfd1045bc0e3557641f423205a43455f63e1bb69f68",
+      "hz": 240,
+      "presentation_hash": "3dad0516e99c6bb1b1ce923a19c716c4bd585d872546743c6f2041fc039addde",
+      "room": 14,
+      "state_hash": "176676302e72a4afe8376f788d6b0e1c1430271453be8abd296ec6b9f2bbe598",
+      "ticks": 700
+    },
+    "60": {
+      "frame_hash": "2d9df787f330ce860e01adfd1045bc0e3557641f423205a43455f63e1bb69f68",
+      "hz": 60,
+      "presentation_hash": "3dad0516e99c6bb1b1ce923a19c716c4bd585d872546743c6f2041fc039addde",
+      "room": 14,
+      "state_hash": "176676302e72a4afe8376f788d6b0e1c1430271453be8abd296ec6b9f2bbe598",
+      "ticks": 700
+    },
+    "600": {
+      "frame_hash": "2d9df787f330ce860e01adfd1045bc0e3557641f423205a43455f63e1bb69f68",
+      "hz": 600,
+      "presentation_hash": "3dad0516e99c6bb1b1ce923a19c716c4bd585d872546743c6f2041fc039addde",
+      "room": 14,
+      "state_hash": "176676302e72a4afe8376f788d6b0e1c1430271453be8abd296ec6b9f2bbe598",
+      "ticks": 700
+    }
+  },
+  "scheduler_reference_hash": "176676302e72a4afe8376f788d6b0e1c1430271453be8abd296ec6b9f2bbe598",
+  "schema": "rom-inspector-phase28-31-determinism/1",
+  "ticks": 7420
+}

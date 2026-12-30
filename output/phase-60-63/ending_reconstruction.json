@@ -1,0 +1,116 @@
+{
+ "schema": "dizzy-phase60-63-ending-reconstruction/1",
+ "game_ir_version": "0.22.1",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "rom_offset_evidence": "ROM bank 11 (file offsets ~0x2EC00-0x2EE20) contains the cast/credits text and bank-11 routines $A15E (cast roll) / $AD20 (credits) dispatched by dialog table $A13C index 0.",
+ "ending": {
+  "schema": "dizzy-phase60-63-ending/1",
+  "trigger": {
+   "rom_evidence": [
+    "fixed $E350-$E371 (special entry 0x7B): runs bank9 $8001 Showdown, restores world via $E142,",
+    "then commits room 0x22 world_x 0x0416 screen_y 0xB0 ($E361-$E371). Stub ignores result register.",
+    "ROM has no separate post-Showdown credits jump; the only credits/cast sequence is bank11 dialog 0",
+    "($A15E cast pages + $AD20 credits), invoked from fixed $EEC0/$EF01 title attract loop with song 1 ($EEDE).",
+    "The reconstruction triggers this ROM cast/credits sequence as the completion presentation when the",
+    "Showdown finishes successfully after all 250 stars were collected (secret.popup_value == 0, the",
+    "same literal condition that opens the room 0x22 stargate barrier)."
+   ],
+   "requirements": {
+    "minigame_entry": "0x7B",
+    "minigame_bank": 9,
+    "success_result_not": 255,
+    "secret_popup_value": 0,
+    "secret_popup_initial": 250,
+    "all_stars_required": true
+   },
+   "state_before_ending": "engine room 0x22, world_x 0x0416, screen_y 0xB0, world state restored by $E142"
+  },
+  "presentation": {
+   "dialog_id": 0,
+   "pages": [
+    "  STARRING\n   DIZZY:\n  OUR HERO   ",
+    "   DAISY:\nTHE DAMSEL \nIN DISTRESS ",
+    "    DENZIL:\nTHE COOL DUDE!",
+    "     DOZY:     \nTHE SLEEPY ONE!",
+    "   DORA:\nDIZZY'S SIS.",
+    "GRAND DIZZY:\nTHE WISE ONE",
+    "   DYLAN:\nPEACE MAN!",
+    " PROGRAMMED BY\nTHE OLIVER TWINS\n       AND\nPETER WILLIAMSON\n \n     GRAPHICS\n  LEIGH CHRISTIAN\n \n     MUSIC BY\n    MATT GRAY"
+   ],
+   "music_request": 1,
+   "music_source": "fixed $EEDE LDA #$01; JSR $EFF0 before the bank-11 cast/credits loop",
+   "source_rom": "bank11:$A15E-$A4F4 cast roll ($A335/$A392/$A3EA/$A432/$A483/$A4A8/$A4EA), bank11:$AD20 credits box $AD7C",
+   "controls": "auto-advance timer, A/B/Start advances page, after final credits page completion returns to title",
+   "post_ending_state": "ending.completed=1; return to title screen; Continue remains available (autosaved at last safe room)"
+  },
+  "differences": [
+   "ROM plays the cast/credits roll in the title attract loop, not after Showdown; the reconstruction reuses the identical ROM text/order as the post-Showdown ending and documents this integration choice.",
+   "Cast portrait/logo graphics ($AE01/$AF14/$AD19 tile streams/$DF2C) are presented as text cards over the existing title/game backdrop rather than exact PPU tile art.",
+   "ROM has no explicit ending-specific song request; song 1 is the song active in the ROM title/attract cast loop and is requested for the ending."
+  ]
+ },
+ "reconstruction": {
+  "entry_condition": {
+   "minigame_entry": "0x7B",
+   "minigame_bank": 9,
+   "success_result_not": 255,
+   "secret_popup_value": 0,
+   "secret_popup_initial": 250,
+   "all_stars_required": true
+  },
+  "state_machine": [
+   "ending.ready set by engine._mg_finish(bank 9, entry 0x7B, result != 0xFF, secret.popup_value == 0)",
+   "GameApplication enters STATE_ENDING after result commit (mg.active=0, scene.loading=0)",
+   "ROM cast/credits pages presented with song request 1; A/B/Start or 4.5s auto-advance; Up previous page",
+   "engine.complete_ending() sets ending.ready=0, ending.completed=1; safe completion save; return to title; Continue available"
+  ],
+  "validation": {
+   "prerequisite_failure_run": {
+    "popup_value": 5,
+    "invoked": true,
+    "reached_play_phase": true,
+    "ending_ready": 0,
+    "mg_result": 0,
+    "room_after": 34,
+    "world_x_after": 33814,
+    "screen_y_after": 176,
+    "ending_completed": 0
+   },
+   "prerequisite_success_run": {
+    "popup_value": 0,
+    "invoked": true,
+    "reached_play_phase": true,
+    "ending_ready": 1,
+    "mg_result": 0,
+    "room_after": 34,
+    "world_x_after": 33814,
+    "screen_y_after": 176,
+    "ending_completed": 0
+   },
+   "ending_music_validation": {
+    "desired_song": 1,
+    "current_song": 1,
+    "music_request_ids": [
+     1
+    ],
+    "apu_writes_emitted": 49
+   },
+   "application_entered_ending": true,
+   "application_ending_pages": 8,
+   "application_rendered_frames": 8,
+   "application_final_state": "title",
+   "application_title_message": "Adventure Complete!",
+   "completion_save_ending_completed": 1
+  },
+  "classification": {
+   "gameplay_ending": "implemented_rom_verified_with_documented_integration",
+   "credits_text": "exact_rom_text_known",
+   "credits_tile_graphics": "approximate_text_cards_documented"
+  }
+ },
+ "presentation_residuals": [
+  "ROM plays the cast/credits roll in the title attract loop, not after Showdown; the reconstruction reuses the identical ROM text/order as the post-Showdown ending and documents this integration choice.",
+  "Cast portrait/logo graphics ($AE01/$AF14/$AD19 tile streams/$DF2C) are presented as text cards over the existing title/game backdrop rather than exact PPU tile art.",
+  "ROM has no explicit ending-specific song request; song 1 is the song active in the ROM title/attract cast loop and is requested for the ending."
+ ]
+}

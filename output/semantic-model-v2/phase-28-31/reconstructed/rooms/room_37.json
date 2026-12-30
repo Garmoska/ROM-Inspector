@@ -1,0 +1,31 @@
+{
+  "room": {
+    "block_map_ref": "raw.r25_map",
+    "evidence": [
+      "phase28-31:audit/room_audit.json rooms[37]",
+      "bank1:$BCD0 palette block; backdrop=13 (variant[0])",
+      "rom_inspector.room_extraction static tilemap/palette/collision"
+    ],
+    "hud_restore_palette_ref": "palette.r25_bg",
+    "notes": "Room 0x25 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+    "playfield_backdrop_color": 13,
+    "playfield_palette_ref": "palette.r25_bg",
+    "priority_pass": {
+      "kind": "oam_priority_pass",
+      "note": "Room 0x25 stream entry order 2 (shim $F4B8).",
+      "rom_handler": "$B8A3",
+      "stream_order": 2,
+      "threshold": 3
+    },
+    "room_id": 37,
+    "scene_id": "r25",
+    "sprite_palette_ref": "palette.r25_sprites",
+    "tilemap_ref": "tilemap.r25",
+    "width_blocks": 16
+  },
+  "schema": "rom-inspector-phase28-31-room-presentation/1",
+  "shared": {
+    "base": "output/semantic-model-v2/phase-24-27/reconstructed/",
+    "presentation_ref": "reconstructed/presentation/multi_room_presentation_v017.json"
+  }
+}

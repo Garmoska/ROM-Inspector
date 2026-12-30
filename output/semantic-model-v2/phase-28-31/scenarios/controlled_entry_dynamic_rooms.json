@@ -1,0 +1,22 @@
+{
+  "classification": "controlled_entry_state_injection_engine_test_NOT_natural_gameplay",
+  "description": "Dynamic-room presentation/gameplay smoke route across rooms exercising modeled dynamic mechanisms: 0x0A (vertical lift + ambient B8C5 + priority pass), 0x1C (decor CHR animation + oscillating bonus objects), 0x31 (bouncing meter object + priority pass), 0x20 (door dynamic background patches + priority pass).",
+  "mechanisms": [
+    "vertical_lift_object",
+    "ambient_b8c5",
+    "oam_priority_pass",
+    "decor_animation",
+    "t02_oscillating_bonus_object",
+    "t02_bouncing_meter_object",
+    "dynamic_background_door_patches"
+  ],
+  "rooms": [
+    10,
+    28,
+    49,
+    32
+  ],
+  "scenario_id": "controlled_entry_dynamic_rooms",
+  "schema": "rom-inspector-phase28-31-scenario/1",
+  "validation_ref": "evidence/playability_validation.json"
+}

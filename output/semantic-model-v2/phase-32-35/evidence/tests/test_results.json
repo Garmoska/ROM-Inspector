@@ -1,0 +1,35 @@
+{
+  "baseline": {
+    "deselected": [
+      "tests/game_ir/test_phase13a_knowledge.py::test_validator_tool_passes",
+      "tests/game_ir/test_phase13a_knowledge.py::test_deterministic_rebuild"
+    ],
+    "failed_count": 21,
+    "failed_ids_file": "evidence/tests/baseline_failed_ids.txt",
+    "recorded": "592 passed / 21 pre-existing failures / 2 deselected",
+    "selected_total": 613
+  },
+  "full_safe_suite": {
+    "baseline_failed_count": 21,
+    "baseline_failure_set_identical": true,
+    "deselected": 2,
+    "failed": 21,
+    "failed_ids_file": "evidence/tests/full_safe_failed_ids.txt",
+    "full_failed_count": 21,
+    "log": "evidence/tests/pytest_full_safe.log",
+    "missing_baseline_failures": [],
+    "new_failures_vs_baseline": [],
+    "note": "pytest -q invocation with two --deselect flags did not emit a summary line in this environment; totals derived from collect-only selected count minus exact failed IDs. No collection errors/skips.",
+    "passed": 627,
+    "selected_total": 648,
+    "total_including_deselected": 650
+  },
+  "new_unexplained_failures": 0,
+  "phase32_35_tests": {
+    "failed": 0,
+    "log": "evidence/tests/phase32_35_tests.log",
+    "passed": 35
+  },
+  "schema": "rom-inspector-phase32-35-test-results/1",
+  "summary": "Safe full suite: 627 passed / 21 pre-existing failures / 2 deselected; failure IDs identical to baseline (21/21); new failures 0. Phase 32-35 focused tests: 35 passed / 0 failed."
+}

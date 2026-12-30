@@ -1,0 +1,328 @@
+{
+  "allowed_statuses": [
+    "PASS",
+    "PARTIAL",
+    "FAIL",
+    "BLOCKED",
+    "NOT APPLICABLE"
+  ],
+  "counts": {
+    "BLOCKED": 0,
+    "FAIL": 0,
+    "NOT APPLICABLE": 0,
+    "PARTIAL": 0,
+    "PASS": 25
+  },
+  "gates": {
+    "QG-20-01": {
+      "criteria": "v0.13.0, v0.14.0, ROM and historical artifacts remain unchanged",
+      "evidence": [
+        "evidence/preservation_check.json",
+        "src/game_ir/schema/game-ir-0.15.schema.json"
+      ],
+      "explanation": "ROM, v0.13.0 and v0.14.0 IR SHA-256 anchors match; Phase 15 package (183 entries) and Phase 16-19 package (557 entries) manifests verified unchanged; v0.14 schema unchanged; original source project untouched.",
+      "id": "QG-20-01",
+      "name": "Baseline preservation",
+      "status": "PASS"
+    },
+    "QG-20-02": {
+      "criteria": "End-to-end Room 0 interaction verified through genuine OS input",
+      "evidence": [
+        "evidence/real_window/real_window_result.json",
+        "evidence/real_window/input_log.ndjson",
+        "evidence/real_window/state_log.ndjson",
+        "evidence/real_window/*.png"
+      ],
+      "explanation": "Actual SDL desktop v0.15.0 window driven with genuine user32.keybd_event events via adaptive state-log scheduling: move, jump, key pickup, HUD key icon sequence (slot0 -> slot3), door use, door patch visual update, score 0->2->12, Room0->0x0E transition, restart (restart_count=1), clean Esc exit rc=0; all checks true, 11 milestone screenshots + client-area exit screenshot.",
+      "id": "QG-20-02",
+      "name": "Real-window interaction",
+      "status": "PASS"
+    },
+    "QG-20-03": {
+      "criteria": "Meter behavior understood and reconstructed where evidence supports it",
+      "evidence": [
+        "evidence/comparison/meter_hud_summary.json",
+        "evidence/comparison/s6_meter_hud.json",
+        "reconstructed/meter_hud/meter_hud.json",
+        "docs/METER_HUD_INVESTIGATION.md"
+      ],
+      "explanation": "ROM routines $F2CD/$F328/$F374/$F3AC/$C13F/$C100 traced and declaratively modeled; natural Room 0 trigger at s6 tick 524 via jump near x=408 (no RAM injection); OAM slots 2-17 layout/animation, VRAM columns 14/17, inventory dispatch/clamp and restore validated against FCEUX: s6 PASS 0 mandatory, 20/21 exact + 1 sprite-0 row (7px), 0 unclassified; also validated in m1/m2. High-display flash/room-load redraw static/unit-tested (D23-01).",
+      "id": "QG-20-03",
+      "name": "Meter HUD investigation",
+      "status": "PASS"
+    },
+    "QG-20-04": {
+      "criteria": "Remaining transition difference resolved or technically justified",
+      "evidence": [
+        "evidence/ppu_write_trace/raster_analysis.json",
+        "docs/SCANLINE_192_TIMING.md",
+        "evidence/comparison/summary.json"
+      ],
+      "explanation": "Difference traced to sprite-0 hit/CPU poll/PPU dot phase; observed extents 0..6 (Phase16-19 up to7); nominal 7-pixel deterministic approximation retained and justified (exactness would require cycle-accurate CPU/PPU emulation, out of scope). Classification non-mandatory; 0 unclassified pixels.",
+      "id": "QG-20-04",
+      "name": "Scanline transition",
+      "status": "PASS"
+    },
+    "QG-20-05": {
+      "criteria": "Existing Room 0 functionality remains correct",
+      "evidence": [
+        "evidence/comparison/s0_initial.json",
+        "evidence/comparison/s4_key_interaction.json",
+        "evidence/comparison/s6_meter_hud.json",
+        "evidence/tests/pytest_phase16_19_recheck.log",
+        "evidence/determinism_report.json"
+      ],
+      "explanation": "s0-s4 Room 0 validation PASS; s0-s6 PASS (0 mandatory; s6 meter validated); Phase 16-19 tests 30/30 pass; Phase 15 tests 37/37 pass; engine gameplay state hashes identical v0.13/v0.14/v0.15 on s6/m1; v0.13 legacy render byte-identical to Phase 15 reference.",
+      "id": "QG-20-05",
+      "name": "Room 0 regression",
+      "status": "PASS"
+    },
+    "QG-21-01": {
+      "criteria": "Additional rooms selected using documented technical criteria",
+      "evidence": [
+        "evidence/room_selection.json"
+      ],
+      "explanation": "Closed naturally reachable set from Room 0 = {0,14,13,15}; selected 3 additional rooms 0x0E, 0x0D, 0x0F based on accessibility, progression, semantic completeness, evidence availability, presentation diversity (palette/backdrop, scrolling, priority pass, T02 oscillators/platforms/bouncer, region effect, lift, ambient snow, T13/secret, dynamic HUD CHR) and validation feasibility.",
+      "id": "QG-21-01",
+      "name": "Room selection",
+      "status": "PASS"
+    },
+    "QG-21-02": {
+      "criteria": "Static presentation reconstructed for each selected room",
+      "evidence": [
+        "game_ir.json#presentation.rooms",
+        "reconstructed/rooms/",
+        "evidence/comparison/m1_room0e_room0d.json",
+        "evidence/comparison/m2_room0e_meter.json",
+        "evidence/comparison/m3_room0f_lift.json"
+      ],
+      "explanation": "Each selected room has declarative tilemap/attributes/palette/backdrop/CHR/block map/priority pass/objects; static and initial/destination frames validated via FCEUX OAM/NT/palette/pixel reports (0 unclassified; loading exact; relevant classifications documented).",
+      "id": "QG-21-02",
+      "name": "Static presentation",
+      "status": "PASS"
+    },
+    "QG-21-03": {
+      "criteria": "Relevant dynamic behavior reconstructed or documented",
+      "evidence": [
+        "src/game_ir/presentation/oam_composer_v15.py",
+        "src/game_ir/presentation/renderer_v15.py",
+        "evidence/comparison/m1_room0e_room0d.json",
+        "evidence/comparison/m2_room0e_meter.json",
+        "evidence/comparison/m3_room0f_lift.json",
+        "evidence/comparison/m4_loading_transitions.json"
+      ],
+      "explanation": "Reconstructed/validated: scrolling, room loading phases (black/backdrop/full), priority pass incl stale one-tick table, T02 oscillating/toggling/moving platform/bouncing state-derived OAM, ambient $B8C5, room0x0E region effect $AE0B, T13 collectibles/pickup, hidden secret pickup-tick star, vertical lift chain, meter HUD/VRAM columns, dynamic HUD room CHR, Room0 door patches. RNG/frame-phase FCEUX divergences classified and model matches aligned MesenCE reference.",
+      "id": "QG-21-03",
+      "name": "Dynamic presentation",
+      "status": "PASS"
+    },
+    "QG-21-04": {
+      "criteria": "New room data has traceable ROM/FCEUX evidence",
+      "evidence": [
+        "game_ir.json#provenance",
+        "evidence/presentation_evidence_index.json",
+        "evidence/fceux_reference/",
+        "assets/"
+      ],
+      "explanation": "Every room config/source references ROM addresses/banks/stream entries; assets copied from immutable Phase 16-19 package plus existing raw map refs; 11 natural FCEUX captures with manifests; evidence index E20-01..E23-03 labels verified/observed/inferred/unresolved.",
+      "id": "QG-21-04",
+      "name": "Evidence provenance",
+      "status": "PASS"
+    },
+    "QG-21-05": {
+      "criteria": "Meaningful multi-room scope achieved; target at least three additional rooms where evidence permits",
+      "evidence": [
+        "evidence/room_selection.json",
+        "game_ir.json#presentation.scope == multi_room"
+      ],
+      "explanation": "Three additional rooms reconstructed and validated (0x0E room_id14, 0x0D room_id13, 0x0F room_id15) plus Room 0; naturally reachable closed set fully covered.",
+      "id": "QG-21-05",
+      "name": "Room coverage",
+      "status": "PASS"
+    },
+    "QG-22-01": {
+      "criteria": "Shared and room-specific data correctly separated",
+      "evidence": [
+        "docs/MULTI_ROOM_RUNTIME.md",
+        "src/game_ir/presentation/presentation_model_v15.py",
+        "game_ir.json#presentation.rooms"
+      ],
+      "explanation": "Shared MultiRoomPresentation/renderer_v15/oam_composer_v15/raster/HUD/meter infrastructure consumes declarative per-room data (tilemap/palette/backdrop/CHR/block map/priority pass/region effect/dynamic patches); no per-room hardcoded renderer sequence; loader validates config.",
+      "id": "QG-22-01",
+      "name": "Presentation architecture",
+      "status": "PASS"
+    },
+    "QG-22-02": {
+      "criteria": "Selected rooms render through the existing runtime",
+      "evidence": [
+        "src/game_ir/presentation/app.py",
+        "evidence/real_window/real_window_result.json",
+        "evidence/determinism_report.json",
+        "tests/game_ir/test_phase20_23_multiroom_presentation.py"
+      ],
+      "explanation": "Default active IR v0.15.0; existing InputAdapter/FixedStepScheduler/Room0Session/Engine path preserved; real-window test transitions Room0->0x0E and renders destination; m1/m2/m3 render 0x0E/0x0D/0x0F via Engine state.",
+      "id": "QG-22-02",
+      "name": "Runtime integration",
+      "status": "PASS"
+    },
+    "QG-22-03": {
+      "criteria": "Presentation state changes correctly with authoritative room transitions",
+      "evidence": [
+        "evidence/comparison/m1_room0e_room0d.json",
+        "evidence/comparison/m3_room0f_lift.json",
+        "evidence/comparison/m4_loading_transitions.json",
+        "evidence/determinism_report.json"
+      ],
+      "explanation": "Transitions 0->0x0E, 0x0E->0x0D, 0x0E->0x0F, 0x0F->0x0E validated incl loading phases per transition; room/loading/loaded event replay, stale priority table, palette/backdrop/tilemap/CHR switches; deterministic per-tick hashes; presentation state resets on room change.",
+      "id": "QG-22-03",
+      "name": "Room transitions",
+      "status": "PASS"
+    },
+    "QG-22-04": {
+      "criteria": "No stale presentation state leaks between rooms",
+      "evidence": [
+        "tests/game_ir/test_phase20_23_multiroom_presentation.py",
+        "evidence/comparison/m1_room0e_room0d.json",
+        "evidence/determinism_report.json"
+      ],
+      "explanation": "No Room0 door patches/tilemap/palette/CHR leak in 0x0E/0x0D/0x0F; applied patches empty after transition; presentation snapshot room/config changes with authoritative room; restart restores exact tick0 state/presentation/frame.",
+      "id": "QG-22-04",
+      "name": "State isolation",
+      "status": "PASS"
+    },
+    "QG-22-05": {
+      "criteria": "v0.13 and v0.14 remain independently usable",
+      "evidence": [
+        "evidence/determinism_report.json",
+        "evidence/legacy_renderer_equivalence.json",
+        "tests/game_ir/test_phase20_23_runtime_validation.py"
+      ],
+      "explanation": "v0.13/v0.14/v0.15 independently loadable; v0.14 tests 30/30 pass, v0.15 new 23 tests pass; v0.13 legacy render byte-identical to Phase15 reference; v0.14/v0.15 Room0 parity on s4/pre-meter s6; Engine state equivalent v0.13/v0.14/v0.15; explicit --game-ir launch works.",
+      "id": "QG-22-05",
+      "name": "Backward compatibility",
+      "status": "PASS"
+    },
+    "QG-22-06": {
+      "criteria": "Existing Engine remains authoritative",
+      "evidence": [
+        "tests/game_ir/test_phase20_23_runtime_validation.py",
+        "src/game_ir/runtime/engine.py",
+        "src/game_ir/presentation/renderer_v15.py"
+      ],
+      "explanation": "Presentation consumes read-only vars/events/tick; events meter.hud_redraw/scene.room_loaded/from_map_col are v0.15-only presentation hooks; gameplay interaction/collection/transition/meter values owned by Engine; engine state hashes equal across versions; renderer purity test and real-window gameplay confirm.",
+      "id": "QG-22-06",
+      "name": "Architectural integrity",
+      "status": "PASS"
+    },
+    "QG-23-01": {
+      "criteria": "All required scenarios validated",
+      "evidence": [
+        "evidence/comparison/summary.json",
+        "evidence/comparison/mesen_aligned_state_validation.json",
+        "evidence/fceux_reference/"
+      ],
+      "explanation": "11 natural FCEUX scenarios (s0-s6,m1-m4) validated: 9,710 ticks, 7,358,797 mapped cells, 0 mandatory state/score/gameplay mismatches; all 11 verdict PASS; OAM/NT/palette/pixel modulo-classified all pass; aligned Phase12 MesenCE state/checkpoint validation PASS (0 mandatory). Loading blank snapshot ticks explicitly skipped/classified.",
+      "id": "QG-23-01",
+      "name": "FCEUX differential validation",
+      "status": "PASS"
+    },
+    "QG-23-02": {
+      "criteria": "Static and dynamic checkpoints quantified",
+      "evidence": [
+        "evidence/comparison/summary.json",
+        "evidence/pixel_validation/",
+        "evidence/ppu_write_trace/raster_analysis.json"
+      ],
+      "explanation": "290 checkpoints: 155 exact, 135 with only classified non-mandatory/state-derived/emulator-phase differences, 0 unclassified pixels; regions playfield/transition/HUD & subregions; palette conversion method documented; dynamic checkpoints include key/door/popup/meter/room transitions/lifts.",
+      "id": "QG-23-02",
+      "name": "Pixel-level validation",
+      "status": "PASS"
+    },
+    "QG-23-03": {
+      "criteria": "Engine and presentation determinism demonstrated",
+      "evidence": [
+        "evidence/determinism_report.json"
+      ],
+      "explanation": "Identical runs give identical state/presentation/frame hashes; chunking 60/120/240/600 Hz identical; restart exact; room transitions deterministic/reset; transitions repeatable; v0.13/v0.14/v0.15 gameplay equivalence.",
+      "id": "QG-23-03",
+      "name": "Determinism",
+      "status": "PASS"
+    },
+    "QG-23-04": {
+      "criteria": "New and relevant existing tests pass",
+      "evidence": [
+        "evidence/tests/test_results.json",
+        "evidence/tests/pytest_phase20_23.xml",
+        "evidence/tests/pytest_phase16_19_recheck.xml",
+        "evidence/tests/pytest_phase15_recheck.xml"
+      ],
+      "explanation": "New Phase 20-23: 24 passed / 0 failed; Phase 16-19 recheck: 30 passed; Phase 15 recheck: 37 passed; safe full suite new unexplained regressions: 0.",
+      "id": "QG-23-04",
+      "name": "Automated tests",
+      "status": "PASS"
+    },
+    "QG-23-05": {
+      "criteria": "No unexplained new regressions",
+      "evidence": [
+        "evidence/tests/pytest_full_safe.log",
+        "evidence/tests/test_results.json"
+      ],
+      "explanation": "Safe full suite 21 failed / 543 passed / 2 deselected; failure set identical to Phase16-19 baseline (20 pre-existing historical failures + 1 expected shared-interface manifest check); 0 new unexplained failures; historical baselines untouched.",
+      "id": "QG-23-05",
+      "name": "Regression safety",
+      "status": "PASS"
+    },
+    "QG-23-06": {
+      "criteria": "Actual desktop application interaction tested",
+      "evidence": [
+        "evidence/real_window/real_window_result.json",
+        "evidence/real_window/*.png",
+        "evidence/real_window/input_log.ndjson",
+        "evidence/real_window/state_log.ndjson"
+      ],
+      "explanation": "Actual desktop SDL v0.15.0 window tested with genuine OS keyboard events and adaptive state-aware scheduling; full Room0 interaction + room transition + restart + clean exit all checks true; screenshots/hashes/window info/exit status captured.",
+      "id": "QG-23-06",
+      "name": "Real-window testing",
+      "status": "PASS"
+    },
+    "QG-23-07": {
+      "criteria": "Reproduction instructions and evidence complete",
+      "evidence": [
+        "PHASE_20_23_HOLISTIC_REPORT.md",
+        "README.md",
+        "docs/CONTROLS_AND_LAUNCH.md",
+        "docs/MULTI_ROOM_RUNTIME.md",
+        "docs/VALIDATION_REPRODUCTION.md",
+        "docs/METER_HUD_INVESTIGATION.md",
+        "docs/SCANLINE_192_TIMING.md"
+      ],
+      "explanation": "Single authoritative 24-section holistic report, package README, updated runtime/launch/controls/multi-room/validation/meter/scanline docs, evidence index, reproduction commands.",
+      "id": "QG-23-07",
+      "name": "Documentation",
+      "status": "PASS"
+    },
+    "QG-23-08": {
+      "criteria": "Independent final review completed",
+      "evidence": [
+        "audit/independent_holistic_audit.md",
+        "audit/independent_holistic_audit.json"
+      ],
+      "explanation": "Independent reviewer sub-agent audited implementation, evidence, preservation, validation classifications and residual limitations; final sign-off result PASS (43/43 checks true, no remaining findings). Earlier minor reporting/doc precision notes (m3 HUD label, Mesen classified_only flag, determinism tick0 hash label, legacy equivalence explanation, documentation wording, OAM statistics wording, sequencing, Section 15 test row) were corrected and re-verified; see audit files.",
+      "id": "QG-23-08",
+      "name": "Holistic audit",
+      "status": "PASS"
+    },
+    "QG-23-09": {
+      "criteria": "SHA-256 manifest generated and verified",
+      "evidence": [
+        "artifact_manifest.json",
+        "evidence/preservation_check.json"
+      ],
+      "explanation": "SHA-256/size/description manifest covers all package files; every entry hash re-verified after generation; preservation anchors verified.",
+      "id": "QG-23-09",
+      "name": "Artifact integrity",
+      "status": "PASS"
+    }
+  },
+  "schema": "rom-inspector-phase20-23-quality-gates/1"
+}

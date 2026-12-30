@@ -1,0 +1,45 @@
+{
+  "schema": "rom-inspector-phase32-35-performance/1",
+  "baseline_v0_17": {
+    "label": "v0.17.0",
+    "path": "output/semantic-model-v2/phase-28-31/game_ir.json",
+    "tick_1000_seconds": 0.3746,
+    "ms_per_tick": 0.3746,
+    "room_load_seconds": {
+      "0": 0.82028,
+      "11": 0.8309
+    },
+    "all_rooms_load_plus_60_idle_ticks_seconds": 43.4495,
+    "all_rooms_completed": 49,
+    "all_rooms_errors": 1,
+    "render_20_frames_seconds": 0.5274,
+    "python_tracemalloc_peak_bytes_300_ticks": 15464733,
+    "python_tracemalloc_current_bytes": 15399060
+  },
+  "new_v0_18": {
+    "label": "v0.18.0",
+    "path": "output/semantic-model-v2/phase-32-35/game_ir.json",
+    "tick_1000_seconds": 0.4376,
+    "ms_per_tick": 0.4376,
+    "room_load_seconds": {
+      "0": 1.05386,
+      "11": 1.05924
+    },
+    "all_rooms_load_plus_60_idle_ticks_seconds": 55.7594,
+    "all_rooms_completed": 50,
+    "all_rooms_errors": 0,
+    "render_20_frames_seconds": 0.725,
+    "python_tracemalloc_peak_bytes_300_ticks": 15942927,
+    "python_tracemalloc_current_bytes": 15722092
+  },
+  "ratios": {
+    "tick_ms_ratio_v18_over_v17": 1.168,
+    "room_load_ratio_v18_over_v17": {
+      "0": 1.285,
+      "11": 1.275
+    },
+    "render_ratio_v18_over_v17": 1.375
+  },
+  "reasonable": true,
+  "note": "Python wall-clock measurements on the same machine; v0.18 executes additional handler/script logic in rooms that v0.17 left unmodeled. All-rooms best-effort benchmark counts v0.17 errors on v0.18-only special-exit dispatch; ratios use tick/room-load/render benchmarks."
+}

@@ -1,0 +1,153 @@
+{
+  "entries": [
+    {
+      "area": "hidden-secret scan cooldown / OAM / pixels",
+      "classification": "PRESENTATION_DERIVED_STATE_DIFFERENCE/HIDDEN_STAR_SCAN_COOLDOWN_RESIDUAL",
+      "detail": "The original skips the bank-13 $B31F hidden-secret scan while $0590 is nonzero; the model increments $0773/scan every frame. In natural MesenCE capture this changes star tile ping-pong phase, star visibility on some frames (e.g. Room 0x2D tick 5866; Room 0x2F at tick 7380/7420), oam.cursor scratch by +/-4, and popup OAM occupancy (Room 0x2D tick 5866 one popup sprite missing in model when extra star consumes cursor). Secret availability flags, score, pickup overlap, SFX, player state and room progression are identical on every tick (0 mandatory state mismatches; only audio/secret-cooldown/oam.cursor classified).",
+      "evidence": [
+        "evidence/validation_report.json",
+        "evidence/mesence_reference/n1_route_to_2f/states.ndjson",
+        "reconstructed/world_graph.json"
+      ],
+      "id": "D24-01",
+      "impact": "212 of 618 pixel mismatches across 12 checkpoints and all 12 OAM residual checkpoints belong to this Phase 14 residual; 0 unclassified pixels/OAM records; gameplay unaffected.",
+      "phase": 24,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "Hidden-secret scan cooldown $0590 and animation tick $0773 differ from the original because the conditional $CFC6 $0590=$98 write (Phase 14 U56 static-only) is not modeled."
+    },
+    {
+      "area": "capture alignment",
+      "classification": "EMULATOR_CAPTURE_PIPELINE_ALIGNMENT",
+      "detail": "Established empirically: OAM/CHR/palette/RAM match model tick t; ntppu matches tick t-1 (scroll-streamer one-frame PPU write latency, same as Phase 20-23); screenshots match model render tick t-2 across scroll/animation phase (e.g. tick3429 left285 matches render tick3427 left281; tick7241 exact). Validation tool encodes per-channel alignment and crops MesenCE 256x240 PNG rows 8..231 (PPU scanlines 8..231).",
+      "evidence": [
+        "evidence/validation_report.json",
+        "evidence/validation_report.json#alignment_conventions"
+      ],
+      "id": "D24-02",
+      "impact": "Capture timing convention only; no model state/gameplay change; documented per checkpoint.",
+      "phase": 24,
+      "status": "DOCUMENTED_CALIBRATED",
+      "summary": "MesenCE endFrame snapshots align at tick t for RAM/OAM/CHR/palette, tick t-1 for ntppu, and tick t-2 for takeScreenshot() framebuffer."
+    },
+    {
+      "area": "frame counter phase / presentation",
+      "classification": "TIMING_DIFFERENCE/EMULATOR_BOOT_FRAME_PHASE",
+      "detail": "The v0.16 IR preserves the Phase 20-23 FCEUX-calibrated offset 4 on disk for historical rendering compatibility. For supplementary MesenCE natural reference comparison the validator applies an in-memory MesenCE-aligned presentation view with offset 0; engine gameplay state and on-disk IR are untouched. This is the Phase 16-19 D16-02 / Phase 20-23 D20-02 limitation preserved, not a new defect.",
+      "evidence": [
+        "evidence/validation_report.json",
+        "game_ir.json#/presentation/frame_counter"
+      ],
+      "id": "D24-03",
+      "impact": "FCEUX long-scenario RNG/ambient/frame phase differences remain classified; MesenCE aligned validation uses offset 0 and matches all OAM/CHR/palette/NT/pixels modulo residuals.",
+      "phase": 24,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "MesenCE $0048 equals IR frame (offset 0); Phase 20-23 v0.15 presentation.frame_counter.offset=4 is calibrated to FCEUX $0048 = IR frame + 4."
+    },
+    {
+      "area": "FCEUX natural route attempt",
+      "classification": "EMULATOR_BOOT_PHASE_DIVERGENCE",
+      "detail": "FCEUX capture (natural input only, same scenario windows) reached Room 0x11 at tick 3227 but later entered Room 0x15 backwards at tick 4276 due phase-shifted player/mode state, reached Room 0x2D only at tick 7041, and never entered 0x2E/0x2F within 7420 ticks. The FCEUX artifacts are retained under evidence/fceux_reference/n1_route_to_2f/. MesenCE natural capture n1_route_to_2f (same controller script) reaches Room 0x11, 0x2D, 0x2E at the preserved D3 ticks and newly reaches 0x2F at tick 7227/7241; its frames 899-7299 states are identical to the preserved Phase 13 D3 capture (7299/7299).",
+      "evidence": [
+        "evidence/fceux_reference/n1_route_to_2f/manifest.json",
+        "evidence/mesence_reference/n1_route_to_2f/capture_manifest.json",
+        "evidence/validation_report.json#preserved_reference_continuity"
+      ],
+      "id": "D24-04",
+      "impact": "FCEUX cannot serve as aligned dynamic reference for the extended route; MesenCE natural capture is the primary aligned reference for Rooms 0x11/0x2D/0x2E/0x2F, with FCEUX historical alignment preserved for earlier rooms.",
+      "phase": 24,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "FCEUX natural replay of the combined D3+extension route diverged after Room 0x11 due to FCEUX boot/RNG phase (+4 frame phase vs MesenCE), so it did not reach 0x2E/0x2F."
+    },
+    {
+      "area": "loading transients",
+      "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_TRANSIENT",
+      "detail": "Overlay classified: scroll.map_col 32 ticks (loading incremental column stream), room.script_start_index 5 ticks (loading T02 scan), oam.cursor 1 load tick, and a single-tick Room 0x2F load scroll/screen_x transient at tick 7231 (resolved tick 7232; loading blocks gameplay). Full-RAM checkpoints are all normal frames. Snapshot OAM/NT/palette/CHR loading ticks skipped (2/2/1/1). Pixel residuals: tick 3227 row 186 (256 px loading boundary line), tick 3242 2x2 HUD inventory icon (39 px, room_loaded frame HUD VRAM write latency; tick 3261 exact).",
+      "evidence": [
+        "evidence/validation_report.json#state_validation",
+        "evidence/validation_report.json#oam_validation",
+        "evidence/validation_report.json#pixel_validation"
+      ],
+      "id": "D24-05",
+      "impact": "Blocking-load boundary ticks only; all normal gameplay ticks/checkpoints match.",
+      "phase": 24,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "Blocking-load transient scratch fields and two loading-boundary pixel residuals are classified/documented; normal frames match."
+    },
+    {
+      "area": "raster dot phase",
+      "classification": "NON_MANDATORY_TIMING_DIFFERENCE",
+      "detail": "Inherited Phase 16-19/20-23 sprite-0 dot phase plus HUD start/end mid-scanline raster transitions in new rooms. Model renders nominal raster; original shows 0..7 edge pixels of HUD/playfield colors on boundary scanlines. 43 pixels total across checkpoints (row184/188/222-223), 0 unclassified.",
+      "evidence": [
+        "evidence/validation_report.json#pixel_validation"
+      ],
+      "id": "D24-06",
+      "impact": "111 of 618 pixel mismatches (sprite-0 85 px / 22 checkpoints, HUD start 12 px / 4, HUD end 14 px / 4) on boundary scanlines only; playfield/HUD interior exact.",
+      "phase": 24,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "Transition sprite-0 scanline (row 184), HUD start scanline 196 (row 188 x0..7) and HUD end forced-blank boundary rows 222-223 edge pixels vary with CPU/PPU dot phase."
+    },
+    {
+      "area": "audio",
+      "classification": "AUDIO_PHASE_DIFFERENCE",
+      "detail": "All audio.* overlay/full-RAM mismatches classified AUDIO_PHASE_DIFFERENCE; semantic audio events preserved; no gameplay/score/inventory effect.",
+      "evidence": [
+        "evidence/validation_report.json#state_validation"
+      ],
+      "id": "D24-07",
+      "impact": "Audio state only; out of scope per mission.",
+      "phase": 24,
+      "status": "CLASSIFIED_DOCUMENTED",
+      "summary": "APU channel/audio driver/SFX request phase fields differ on MesenCE natural route; waveform synthesis remains out of scope (U05)."
+    },
+    {
+      "area": "historical test suite",
+      "classification": "PRE_EXISTING_DOCUMENTED",
+      "detail": "See evidence/tests/test_results.json; 25 new Phase 24-27 tests all pass; historical prefix suites (Phase 15/16-19/20-23) 91/91 pass; safe full failure IDs equal baseline.",
+      "evidence": [
+        "evidence/tests/test_results.json",
+        "evidence/tests/pytest_full_safe.log"
+      ],
+      "id": "D24-08",
+      "impact": "0 new unexplained regressions.",
+      "phase": 24,
+      "status": "PRE_EXISTING_DOCUMENTED",
+      "summary": "Safe full suite preserves the Phase 20-23 baseline failure set exactly; two historical artifact-rewriting tests deselected as before."
+    },
+    {
+      "area": "world graph coverage/confidence",
+      "classification": "UNRESOLVED_SPECIAL_STUB_BODIES",
+      "detail": "All 127 ROM transition edges and stub branch targets are machine-readable; rooms 0x2C/0x30 reachable only via stub outcomes are classified reachable_through_special_entry (medium confidence); 0x10 has no incoming transfer; 0x12 top threshold 4900 exceeds width 3072 (0x33 unsatisfiable). No natural reachability is claimed for stub-only rooms.",
+      "evidence": [
+        "reconstructed/world_graph.json",
+        "reconstructed/world_graph/reachability_analysis.json",
+        "evidence/world_graph_validation.json"
+      ],
+      "id": "D24-09",
+      "impact": "Documented in world graph unresolved registry; does not affect target rooms 0x11/0x2D/0x2E/0x2F.",
+      "phase": 24,
+      "status": "UNRESOLVED_DOCUMENTED",
+      "summary": "Bank 9/10/11/13/14 special-stub mini-game bodies and result distributions, 0x7A saved-room trigger, 0x10 purpose and some non-IR terrain traversability remain static-only/unresolved."
+    },
+    {
+      "area": "Room 0x2F reachability semantics",
+      "classification": "CONDITIONAL_REACHABILITY_OBSERVED",
+      "detail": "World graph distinguishes ROM topology, natural no-item closure (36), conditional closure (11), special-entry closure, and runtime natural observation (9 rooms). 0x2F was entered with controller input only at tick 7227 (load complete 7241) after wrench pickup tick 3945 and control-machine use tick 5264; this is conditional natural gameplay, not an unconditional no-item route and not debugger injection.",
+      "evidence": [
+        "reconstructed/world_graph.json",
+        "reconstructed/world_graph/reachability_analysis.json",
+        "evidence/validation_report.json#state_validation"
+      ],
+      "id": "D24-10",
+      "impact": "No classification change: observed=true, conditionally_reachable=true.",
+      "phase": 24,
+      "status": "DOCUMENTED",
+      "summary": "Room 0x2F is naturally observed (new N1 capture) but retains classification conditionally_reachable because the route requires the Room 0x2D wrench control-machine progression flags ($0738-$073B) enabling the 0x2D/0x2E/0x2F lifts."
+    }
+  ],
+  "schema": "rom-inspector-phase24-27-discrepancy-register/1",
+  "summary": {
+    "items_with_actions_required": 0,
+    "total": 10,
+    "unclassified_or_unexplained": 0
+  }
+}

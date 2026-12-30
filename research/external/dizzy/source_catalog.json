@@ -1,0 +1,427 @@
+{
+  "failed_accesses": [
+    {
+      "source_id": "S06_MOGELPOWER_20837",
+      "status": "http_404_not_found"
+    },
+    {
+      "source_id": "S07_SPEEDRUN_GUIDE_FYG9V",
+      "status": "http_403_forbidden"
+    },
+    {
+      "source_id": "S15_GEMEPIC",
+      "status": "http_403_forbidden"
+    },
+    {
+      "source_id": "S16_DATACRYSTAL_TCRF",
+      "status": "http_403_forbidden"
+    },
+    {
+      "status": "http_404_not_found",
+      "url": "https://yolkfolk.com/forum/viewtopic.php?f=22&t=784..."
+    },
+    {
+      "status": "page_metadata_only_no_walkthrough_content",
+      "url": "https://www.vizzed.com/play/the-fantastic-adventures-of-dizzy-nes-48077"
+    },
+    {
+      "status": "links_point_to_placeholder_generic.svg",
+      "url": "https://yolkfolk.com/game/... map images"
+    }
+  ],
+  "policy": "External descriptions are research leads, never engine rules. Every claim carries provenance and a verification classification; only ROM/emulator-confirmed behavior is implemented.",
+  "project": "The Fantastic Adventures of Dizzy (NES, USA Aladdin Compact Cartridge, 1993) reconstruction",
+  "retrieval_date": "2026-12-29",
+  "schema": "rom-inspector-external-research-catalog/1",
+  "sources": [
+    {
+      "author_or_org": "NEScartDB (Bootgod database)",
+      "claims": [
+        "C020"
+      ],
+      "content_type": "cartridge_database_profile",
+      "description": "Hardware/cartridge technical profile: ALG-DZ, USA NTSC, Unlicensed, Camerica/Codemasters, PRG0 label FANTASTIC ADV OF DIZZY DZ7A47, PRG 256 KB, CHR RAM 8 KB, PCB ALGNV1-1 (Aladdin V2.0), board CAMERICA-ALGN, mapper 71, vertical mirroring, WRAM 0 KB, CIC PIC16C54, CCU_V2.00, PRG chip Samsung KM23C2001, CRC32 F732C8FD on the PRG0 row (PRG region). Page lists release date 'November 1992' and mfg range 9315 / April 1993.",
+      "game_edition": "Aladdin Compact Cartridge (ALG-DZ)",
+      "id": "S01_NESCARTDB_554",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "n.d. (database entry)",
+      "relevant_minigames": [],
+      "reliability": "primary_hardware_catalogue",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "ok",
+      "source_class": "primary",
+      "title": "NEScartDB profile 554 - The Fantastic Adventures of Dizzy (Aladdin)",
+      "url": "https://nescartdb.com/profile/view/554/the-fantastic-adventures-of-dizzy"
+    },
+    {
+      "author_or_org": "NESdev Wiki contributors",
+      "claims": [
+        "C021"
+      ],
+      "content_type": "hardware_reference",
+      "description": "Mapper 71: UNROM-like Camerica/Codemasters mapper; $8000-$BFFF switchable 16 KiB inner PRG bank, $8000-$FFFF fixed last 16 KiB bank; CHR 8 KiB RAM not bank-switched; PRG RAM absent; no bus conflicts; inner bank select register $C000-$FFFF ('xxxx PPPP'); outer 64 KiB bank select $8000-$BFFF (bits 4-3) on mapper 232 / Aladdin CCU; mirroring fixed on most boards. Used as hardware reference only, not game-specific behavior evidence.",
+      "game_edition": "hardware reference (Camerica/Codemasters/CCU boards)",
+      "id": "S02_NESDEV_MAPPER71",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "n.d. (wiki)",
+      "relevant_minigames": [],
+      "reliability": "community_hardware_documentation",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "ok",
+      "source_class": "secondary",
+      "title": "NESdev Wiki - INES Mapper 071",
+      "url": "https://www.nesdev.org/wiki/INES_Mapper_071"
+    },
+    {
+      "author_or_org": "Yolkfolk community",
+      "claims": [
+        "C006",
+        "C007",
+        "C010",
+        "C011"
+      ],
+      "content_type": "community_archive_index",
+      "description": "Lists activities: Puzzle Swap, The Mine Cart Ride, Bubble Dizzy, The Archery Game, Dizzy Down the Rapids, Showdown in Zaks' Tower, Puzzle Hole (unused). Lists NES map categories (Beach Area, Blackheart's Pirate Ship, Bubble Dizzy, Graveyard, Keldor Town, Keldor Castle, Mine Area, Mine Cart Ride, Other Side, Rapids - NES only, Road, Yolkfolk Village, Treehouses, Zaks' Castle). All NES map links currently point to a placeholder SVG (assets/images/placeholders/generic.svg), so no map images were retrievable. Mentions original NES cartridge has 100 magic stars while other versions have 250 and that the Aladdin Deck Enhancer release updated features; no Green Dizzy/Superior/tools mentioned.",
+      "game_edition": "mixed (NES original 100 stars / later 250-star releases noted)",
+      "id": "S03_YOLKFOLK_GAME_ARCHIVE",
+      "local_artifact": null,
+      "platform": "NES / 16-bit",
+      "publication_date": "n.d.",
+      "relevant_minigames": [
+        "mine_cart",
+        "bubble_dizzy",
+        "archery",
+        "rapids",
+        "zaks_tower",
+        "puzzle_swap"
+      ],
+      "reliability": "community_index",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "ok_but_map_links_placeholders",
+      "source_class": "community_generated",
+      "title": "Yolkfolk.com - Fantastic Dizzy game archive page",
+      "url": "https://yolkfolk.com/game/fantastic-dizzy-the-fantastic-adventures-of-dizzy/"
+    },
+    {
+      "author_or_org": "|tsr / k.gifford",
+      "claims": [
+        "C001",
+        "C003",
+        "C004",
+        "C005",
+        "C006",
+        "C007",
+        "C008",
+        "C012"
+      ],
+      "content_type": "text_faq_walkthrough",
+      "description": "Classic FAQ explicitly distinguishing the gold cartridge (100 stars, slower Dizzy, 4 mine elevator machines) from the Aladdin cartridge (250 stars, faster walking, simplified inventory, one elevator control machine activated by a nearby item so all elevators work). Archery controls quoted: 'Press A to shoot and B to duck down and avoid shots.' Shooting fills the bottom meter; full white wins and allows castle entry. Mine-cart: avoid dead ends and oncoming trolls; four exits in encounter order: (1) another part of the mine, (2) beach right of ocean, (3) below Zaks' castle, (4) town (skull-motif key on gold / gravedigger's spade on Aladdin). Rapids: hop into barrel on Silver River from Bridge St., avoid crocodiles and two trolls, finish near waterfall (pickaxe gold / barrel of rum Aladdin). Bubble: dropped from Blackheart's ship, ride air bubbles to surface before oxygen runs out, lands on island. Zaks' Tower final battle: jump platforms avoiding bouncing balls; jump over Zaks' magic flame so it hits mirror and rebounds to kill Zaks. Puzzle Swap: sliding puzzle spelled verse, timer, extra life.",
+      "game_edition": "covers both Gold (100 stars) and Aladdin (250 stars) explicitly",
+      "id": "S04_TSR_FAQ_ATARIHQ",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "1998-09-06 (credits 1998-04-02, 1998-09-05)",
+      "relevant_minigames": [
+        "mine_cart",
+        "bubble_dizzy",
+        "archery",
+        "rapids",
+        "zaks_tower",
+        "puzzle_swap"
+      ],
+      "reliability": "high_for_its_era_secondary",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "ok",
+      "source_class": "secondary",
+      "title": "The Fantastic Adventures of Dizzy FAQ by |tsr (k.gifford), 1998 (AtariHQ mirror)",
+      "url": "https://atarihq.com/tsr/faqs/dizzy.txt"
+    },
+    {
+      "author_or_org": "Dizzy's Domain (fan site)",
+      "claims": [
+        "C001",
+        "C003",
+        "C005",
+        "C007"
+      ],
+      "content_type": "fan_walkthrough",
+      "description": "Distinguishes 1991 gold (100 stars) and 1993 Aladdin (250 stars, faster Dizzy, simplified inventory, terrain/item changes). Repeats archery wording 'Press A to shoot and B to duck down and avoid shots', four mine-cart exits (mine, beach right of ocean, below Zaks' castle with sliding puzzle, town/gravedigger's spade), rapids barrel route, Bubble oxygen goal, and Zaks' Tower bounce/mirror fight.",
+      "game_edition": "NES Gold 1991 and Aladdin 1993 distinguished",
+      "id": "S05_SAMSOLUTIONS_WALKTHROUGH",
+      "local_artifact": null,
+      "platform": "NES (notes other versions)",
+      "publication_date": "n.d.",
+      "relevant_minigames": [
+        "mine_cart",
+        "bubble_dizzy",
+        "archery",
+        "rapids",
+        "zaks_tower",
+        "puzzle_swap"
+      ],
+      "reliability": "secondary_mirror_of_tsr_faq",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "ok",
+      "source_class": "secondary",
+      "title": "Dizzy's Domain - Fantastic Adventures of Dizzy fan walkthrough",
+      "url": "https://www.samsolutions.co.uk/dizzy/hints/fan-walk.htm"
+    },
+    {
+      "author_or_org": "mogelpower.de mirror",
+      "claims": [],
+      "content_type": "walkthrough_mirror",
+      "description": "HTTP 404 Not Found at retrieval time; no content retrieved. Recorded as unavailable lead.",
+      "game_edition": "unknown (not retrievable)",
+      "id": "S06_MOGELPOWER_20837",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "n.d.",
+      "relevant_minigames": [
+        "rapids",
+        "bubble_dizzy",
+        "mine_cart",
+        "archery",
+        "zaks_tower",
+        "puzzle_swap"
+      ],
+      "reliability": "unavailable",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "http_404_not_found",
+      "source_class": "secondary",
+      "title": "Mogelpower cheat/walkthrough mirror id=20837",
+      "url": "https://www.mogelpower.de/cheats/loesung.php?id=20837"
+    },
+    {
+      "author_or_org": "Speedrun.com community",
+      "claims": [
+        "C002"
+      ],
+      "content_type": "speedrun_route_guide",
+      "description": "Direct fetch returned HTTP 403 Forbidden. Search-index excerpt identifies a 100 Star/Blue (gold) beginner route; not used as Aladdin evidence.",
+      "game_edition": "100 Star / Blue (Gold) version",
+      "id": "S07_SPEEDRUN_GUIDE_FYG9V",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "n.d.",
+      "relevant_minigames": [
+        "mine_cart",
+        "rapids",
+        "bubble_dizzy",
+        "archery"
+      ],
+      "reliability": "unavailable_direct_403",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "http_403_forbidden",
+      "source_class": "community_generated",
+      "title": "Speedrun.com guide fyg9v - Beginner's Route (100 Star/Blue Version, NES)",
+      "url": "https://www.speedrun.com/it-IT/the_fantastic_adventures_of_dizzy/guides/fyg9v"
+    },
+    {
+      "author_or_org": "Speedrun.com community (route posts by faddy91, yojc, BagOfMagicFood comments)",
+      "claims": [
+        "C002",
+        "C013",
+        "C014",
+        "C015"
+      ],
+      "content_type": "speedrun_forum_and_comments",
+      "description": "Search-indexed summaries: Aladdin/Red version is the main speedrun category (250 stars, one elevator control machine vs four gold); route order roughly extras -> rapids -> pirate ship/Bubble -> mine cart -> archery. Comments describe bubble hovering by holding A during pop, mine cart shortcut hitting last deadly obstacle at bottom drops to Bridge Street skull key/shovel, and route variations. Modern guide/search snippets claim B shoots/A ducks for archery (contradicted by ROM+emulator).",
+      "game_edition": "Aladdin (Red, 250 stars) primary category; PAL and gold/blue also discussed",
+      "id": "S08_SPEEDRUN_SITE_AND_FORUM_SEARCH",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "2021-2025 (community posts)",
+      "relevant_minigames": [
+        "mine_cart",
+        "bubble_dizzy",
+        "rapids",
+        "archery",
+        "puzzle_swap"
+      ],
+      "reliability": "community_secondary_search_summary",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "search_index_only",
+      "source_class": "community_generated",
+      "title": "Speedrun.com The Fantastic Adventures of Dizzy boards/forum (search-indexed summary)",
+      "url": "https://www.speedrun.com/the_fantastic_adventures_of_dizzy"
+    },
+    {
+      "author_or_org": "rcarter2 / Vizzed",
+      "claims": [
+        "C002",
+        "C016"
+      ],
+      "content_type": "walkthrough_secondary",
+      "description": "Direct page fetch returned only play-page metadata (no walkthrough). Search-index summary describes a 100-star gold-cartridge walkthrough and states 'B shoots, A ducks' for archery; treat as gold-edition comparative source, not Aladdin authority.",
+      "game_edition": "Gold cartridge ruleset (describes 100 stars and four mine elevator controls)",
+      "id": "S09_VIZZED_RCARTER2",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "n.d.",
+      "relevant_minigames": [
+        "mine_cart",
+        "bubble_dizzy",
+        "rapids",
+        "archery",
+        "zaks_tower",
+        "puzzle_swap"
+      ],
+      "reliability": "secondary_gold_edition",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "page_metadata_only_search_summary_for_walkthrough",
+      "source_class": "secondary",
+      "title": "Vizzed The Fantastic Adventures of Dizzy NES page and rcarter2 walkthrough (search-indexed)",
+      "url": "https://www.vizzed.com/play/the-fantastic-adventures-of-dizzy-nes-48077"
+    },
+    {
+      "author_or_org": "Ryan Mallon",
+      "claims": [
+        "C017"
+      ],
+      "content_type": "reverse_engineering_tools",
+      "description": "README limitation quoted: 'The tools work with the DOS version of the game.' Tools: unpack.py/repack.py (DIZZY.NDX+DIZZY.RES chunk extraction/repack, 16-bit chunk IDs, out/file_<chunk_id>_<file_index>.bin), sprite_view.py (5 sprite sets), stage_view.py (.stg stages with layers), dizzy_pack.py, chunks.txt. Public-domain reuse note. No NES support, no Green Dizzy references, no external links.",
+      "game_edition": "Fantastic Dizzy DOS (1991)",
+      "id": "S10_RYANMALLON_DIZZY_GITHUB",
+      "local_artifact": null,
+      "platform": "DOS (README limitation)",
+      "publication_date": "n.d. (GitHub repository)",
+      "relevant_minigames": [],
+      "reliability": "primary_tool_readme_but_wrong_platform",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "ok",
+      "source_class": "community_generated",
+      "title": "RyanMallon/dizzy - reverse-engineering tools for Fantastic Dizzy",
+      "url": "https://github.com/RyanMallon/dizzy"
+    },
+    {
+      "author_or_org": "Berion (hack author); Retro Replay listing",
+      "claims": [
+        "C018"
+      ],
+      "content_type": "romhack_listing",
+      "description": "Complete hack by Berion: 'Redesigned all locations in game, changed several colors, few tiles and key items/stars position.' Required base ROM named 'Fantastic Adventures of Dizzy, The (USA) (Unl).nes - NOINTRO'; listing gives CRC32 59318584, MD5 FE4E19F31ADACFD9FEDC8AE6FBEB1E06, SHA-1 8700CB469BA4E0F7BBC04A6AB6F6CE06D9009513, SHA-256 6AC7F74D73D1D6937AF1D9D25AD9F2931ED935AE820465F5A44D4A71BE613C79. No attached README; credits not mentioned on this listing.",
+      "game_edition": "NES 1991 NTSC/U base (not the Aladdin 1993 target)",
+      "id": "S11_GREEN_DIZZY_RETRO_REPLAY",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "v1.1, 2008-06-26 (modified 2016-02-16)",
+      "relevant_minigames": [],
+      "reliability": "community_listing",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "ok",
+      "source_class": "community_generated",
+      "title": "Green Dizzy ROM hack entry (Retro Replay / ROMhacking mirror)",
+      "url": "https://retro-replay.com/romhacking/hacks/green-dizzy/"
+    },
+    {
+      "author_or_org": "Berion / Dizzy9 and forum members",
+      "claims": [
+        "C018",
+        "C019"
+      ],
+      "content_type": "forum_technical_posts",
+      "description": "Credits Chronix (program + explanation of in-game bitmap compression algorithm and Codemasters-logo decompression tool), Grimm (map editor, Poogie movement reverse-engineering, ASM mods), FFGriever (rewrote/improved Chronix tool; can crash on diamonds), Dr00id88 (furball immobilization and crossbow fix 'May the ASM6502 be with you!'), Dizzy9 (helped find data tables for level redesign), Berion (author: redesign, star/item moves, palettes, start conditions, mine-cart speed maxed 'Zwiększona do maksimum prędkość wagoników', unused music module, dialog edits, Poogie no longer runs in air). Archive contains NINJA2 .rup patch for the 1991 NTSC/U version and a simpler .ips; MD5 validation rejects betas/overdumps/later releases (no MD5 value stated in text). Links: youtube mine-cart video vmpQdcP5l00, romhacking.net hacks/413, mirror rar on konsole.cdrinfo.pl. No source repository.",
+      "game_edition": "NES 1991 NTSC/U base (NINJA2 .rup for 1991 NTSC/U; .ips generic) - not Aladdin",
+      "id": "S12_GREEN_DIZZY_PEGASUS_FORUM",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "thread started 2009-05-19",
+      "relevant_minigames": [
+        "mine_cart",
+        "archery"
+      ],
+      "reliability": "primary_community_credits_but_1991_base",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "ok",
+      "source_class": "community_generated",
+      "title": "Pegasus Gry forum thread 'The Fantastic Adventures of Dizzy - Green Dizzy' (print view)",
+      "url": "https://forum.pegasus-gry.com/index.php?action=printpage;topic=1153.0"
+    },
+    {
+      "author_or_org": "Vintage is The New Old (about Łukasz Kur's hack)",
+      "claims": [
+        "C022"
+      ],
+      "content_type": "news_article",
+      "description": "Announces Fantastic Dizzy Superior by Łukasz Kur, planned as IPS patch only (no source code/tools publicly released). Features: improved 'Red' engine (faster walking, better inventory handling), 3-slot saves, inventory improvements, glove customization, Techs, difficulty settings, achievements, cheats, extra tracks, NTSC/PAL/Pegasus support. Links only to Facebook groups/blog; no public source repository.",
+      "game_edition": "multi-variant hack (Red/Blue/Green/White), not target Aladdin cartridge",
+      "id": "S13_SUPERIOR_VITNO",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "2018-01-12",
+      "relevant_minigames": [],
+      "reliability": "secondary_news_article",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "ok",
+      "source_class": "community_generated",
+      "title": "Fantastic Dizzy Superior, 'Fantastic Adventures of Dizzy' NES Hack Work In Progress (Vintage is The New Old)",
+      "url": "https://vitno.org/2018/01/12/fantastic-dizzy-superior-fantastic-adventures-of-dizzy-nes-hack-work-in-progress/"
+    },
+    {
+      "author_or_org": "World of Longplays / Lemmy556",
+      "claims": [
+        "C007"
+      ],
+      "content_type": "video_playthrough",
+      "description": "Search-index description explicitly states USA Aladdin Compact Cartridge (RED) version with 250 stars; video may use save states. Supplementary visual reference only; not used for internal state or collision evidence (video frames were not downloaded).",
+      "game_edition": "USA Aladdin Compact Cartridge (RED) version, 250 stars",
+      "id": "S14_WORLD_OF_LONGPLAYS_750",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "n.d. (video 1:26:47)",
+      "relevant_minigames": [
+        "mine_cart",
+        "bubble_dizzy",
+        "archery",
+        "rapids",
+        "zaks_tower",
+        "puzzle_swap"
+      ],
+      "reliability": "visual_reference_only",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "search_index_description_only",
+      "source_class": "visual_only",
+      "title": "NES Longplay [750] The Fantastic Adventures of Dizzy (World of Longplays, Lemmy556)",
+      "url": "https://www.youtube.com/watch?v=fha8FEynhfs"
+    },
+    {
+      "author_or_org": "gemepic.com",
+      "claims": [],
+      "content_type": "website",
+      "description": "HTTP 403 Forbidden at retrieval time; no Dizzy content retrieved. Recorded as failed access.",
+      "game_edition": "unknown",
+      "id": "S15_GEMEPIC",
+      "local_artifact": null,
+      "platform": "unknown",
+      "publication_date": "n.d.",
+      "relevant_minigames": [],
+      "reliability": "unavailable",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "http_403_forbidden",
+      "source_class": "secondary",
+      "title": "gemepic.com",
+      "url": "https://gemepic.com/"
+    },
+    {
+      "author_or_org": "DataCrystal / TCRF contributors",
+      "claims": [],
+      "content_type": "rom_data_wiki",
+      "description": "HTTP 403 Forbidden at retrieval time; potential ROM map/RAM map source not retrieved.",
+      "game_edition": "unknown (not retrievable)",
+      "id": "S16_DATACRYSTAL_TCRF",
+      "local_artifact": null,
+      "platform": "NES",
+      "publication_date": "n.d.",
+      "relevant_minigames": [],
+      "reliability": "unavailable",
+      "retrieval_date": "2026-12-29",
+      "retrieval_status": "http_403_forbidden",
+      "source_class": "community_generated",
+      "title": "DataCrystal wiki (TCRF mirror) - The Fantastic Adventures of Dizzy",
+      "url": "https://datacrystal.tcrf.net/w/index.php?oldid=23808&title=The_Fantastic_Adventures_of_Dizzy"
+    }
+  ],
+  "target_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+}

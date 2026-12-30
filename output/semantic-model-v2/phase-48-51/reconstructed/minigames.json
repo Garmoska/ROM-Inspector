@@ -1,0 +1,53 @@
+{
+  "ir_version": "0.22.0",
+  "minigames": {
+    "10": {
+      "implemented": [
+        "v0.21 death/ending state machines + shared F004 retained"
+      ],
+      "residuals": [
+        "intro/cutscene $8A82-$8D4C and arena entities $8650-$8A7B still not ported (remains classified unmodeled subsystem)"
+      ],
+      "status": "PARTIAL_INHERITED_V021"
+    },
+    "11": {
+      "implemented": [
+        "literal $9227-$93C3 player control/velocity/friction/integration (A=shoot, B=rise/duck)",
+        "literal $8597-$8657 outgoing projectile state machine ($0533-$0536, $0538, RNG)",
+        "literal target slots $0517/$051E/$0525/$052C with RNG spawn/dedup/thresholds, record-driven path table $8AB9/$8ADD-$8BB8, direction movement, direction $14 falling hazard launch",
+        "$9189/$91E9/$8DE9/$8E65/$8F26 projectile entity slots $6C/$6D/$6E homing/fade/hit test and score +2 ($9011 -> D3F4 A=2,Y=3), $0537 target-count updates",
+        "$8CE0/$8D59/$8BCC/$8C58 hazards ($7F/$80/$81/$82, $87/$88/$89/$8A) spawn/motion/player hit",
+        "$84C4 fail timer $0539/$62/$A3 drift, BCD timer $053A-$053D, success state machine $83B7-$84A7, $0539==$8C -> shared F004"
+      ],
+      "residuals": [
+        "OAM sprite composition/pixel output (metasprite draws) not byte-compared in capture scenario (OAM snapshot model implemented separately; per-frame OAM not yet replayed for bank11 in renderer)",
+        "entry prehistory: engine consumes room-script RNG 3 steps on the transition tick that the controlled capture does not; classified CAPTURE_PREHISTORY; aligned validation reports both raw and prestate-aligned runs"
+      ],
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "validation": "controlled_bank11_controls_ab: gameplay fields match every tick 181-421 with capture frame parity aligned (only OAM cursor $15/$86 and inactive pre-entry scratch $0518/$0530/$0532 differ); RNG state exact; fail F004 entry 338 / commit 611 exact vs extended capture."
+    },
+    "13": {
+      "status": "VALIDATED_ANCHOR_PRESERVED"
+    },
+    "14": {
+      "implemented": [
+        "literal $8001-$8087 init, $CB94 map pointer state, $9846/$9912 intro cutscene (A2 walk-in, $7B arc/rise/fall, D0C8 animation states, 3 LFSR calls/tick via $960B)",
+        "literal $8E0C barrel direction-code approach/input mapping/velocity decay/bounds, $92FE/$927E/$931E/$940D collision response, $8F7B/$8FAF/$9041/$9075 wall collision, exact $CDA4 scroll stream",
+        "literal $9504 bonus heal, $936F crocodile/heal interactions, $916F hidden-secret scan/$FC53/$FC74/$0770 popup state, $81A5 special completion trigger, $81DC/$8A mode drain with $C8 F004 routing, exit corridors 2/3 exact",
+        "$960B ripple RNG consumption (3 LFSR steps/tick)"
+      ],
+      "residuals": [
+        "entity/crocodile motion state $86D6/$8990/$89ED/$8BBE only partially modeled (simplified integration), so entity-carried barrel hits/bonuses and hidden-secret overlap involving entities are not fully validated",
+        "special completion $9692/$9745 animation runs in simplified phase (trigger + state machine start wired; final result-1 animation tick sequence not yet cycle-literal)",
+        "$9528 mode-$8A trajectory simplified (core increments/A3 curve modeled)",
+        "capture prehistory RNG 3-step offset at special-entry transition tick"
+      ],
+      "status": "PARTIAL_IMPLEMENTED_VALIDATED_CORE",
+      "validation": "controlled_minigame_bank14_entry: intro tick 109-363 matches all tracked fields exactly after aligning the 3-step RNG prehistory at tick 109; barrel coordinates/scroll match through tick 479; residual divergences are the unported $76/$81/$86 entity motion/collision subsystem ($65-$75/$77/$78/$7F) and one scroll tick near tick 480. controlled_bank14_steering (new Phase 48-51 MesenCE capture, 700 ticks with right/left/up/down input windows): after RNG alignment, player A2/A3, direction codes $60/$63, pending scroll $5B, scroll stream $4E/$4F/$0F, and map/collision response match every tick 109-699; only health $9B diverges from tick 634 when the capture's partial entity subsystem triggers a +0x20 heal. exits 2/3 commit ticks 1016 preserved."
+    },
+    "9": {
+      "status": "VALIDATED_ANCHOR_PRESERVED"
+    }
+  },
+  "schema": "rom-inspector-phase48-51-minigames/1"
+}

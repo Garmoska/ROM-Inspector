@@ -1,0 +1,167 @@
+{
+  "collision_aux_hex": "204009304a40001608080902c8003800004000000000000000000919290d0919",
+  "dimensions_px": {
+    "height": 192,
+    "width": 256
+  },
+  "evidence_refs": [
+    "phase7:room_descriptor_inventory.json",
+    "phase28-31:audit/room_audit.json"
+  ],
+  "header": {
+    "collision_aux_bank": 1,
+    "collision_aux_pointer": "$BD24",
+    "description_pointer": "$B3F2",
+    "descriptor_bank": 4,
+    "descriptor_bytes": 459,
+    "descriptor_table_pointer": "$A3CC",
+    "exit_list_pointer_bottom": "$C838",
+    "exit_list_pointer_top": "$C835",
+    "header_bank": 1,
+    "header_pointer": "$B3C6",
+    "header_raw_hex": "080080cca335c838c80424bdd0bcdcb3f2b3fab2cba6",
+    "inline_chr_bank": 1,
+    "inline_chr_list_pointer": "$B3DC",
+    "map_bank": 2,
+    "map_bytes": 48,
+    "map_pointer": "$A6CB",
+    "palette_block_bank": 1,
+    "palette_block_pointer": "$BCD0",
+    "stream_bank": 1,
+    "stream_pointer": "$B2FA",
+    "t01_pointer": "$8051"
+  },
+  "room_hex": "0x27",
+  "room_id": 39,
+  "room_scripts_t02": [
+    {
+      "cpu_address": "$89EC",
+      "dispatch_index_03d2": 10,
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "ir_kind": "unmodeled_t02_handler",
+      "kind_label": "wandering_object_h4",
+      "modeled": false,
+      "parameter": 0,
+      "placement": null,
+      "raw_record_hex": "270400",
+      "state_offset": 0,
+      "state_ram_start": "$04E5",
+      "stride": 4,
+      "table_index": 266,
+      "visited_flag_group": 1,
+      "visited_flag_ram": "$0775"
+    },
+    {
+      "cpu_address": "$89EF",
+      "dispatch_index_03d2": 11,
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "ir_kind": "unmodeled_t02_handler",
+      "kind_label": "wandering_object_h4",
+      "modeled": false,
+      "parameter": 0,
+      "placement": null,
+      "raw_record_hex": "270400",
+      "state_offset": 4,
+      "state_ram_start": "$04E9",
+      "stride": 4,
+      "table_index": 267,
+      "visited_flag_group": 1,
+      "visited_flag_ram": "$0775"
+    },
+    {
+      "cpu_address": "$89F2",
+      "dispatch_index_03d2": 12,
+      "handler_cpu": "$95D5",
+      "handler_index": 5,
+      "ir_kind": "oscillating_bonus_object",
+      "kind_label": "oscillating_bonus_object",
+      "modeled": true,
+      "parameter": 17,
+      "placement": {
+        "fields": {
+          "rng_threshold": 30,
+          "world_x_hi": 0,
+          "world_x_lo": 100,
+          "y_max": 120,
+          "y_min": 60
+        },
+        "provenance": {
+          "bank": 1,
+          "cpu_address": "$8CE2",
+          "cpu_address_int": 36066,
+          "length": 5,
+          "prg_offset": 19682,
+          "prg_offset_hex": "0x04CE2",
+          "rom_file_offset": 19698,
+          "rom_file_offset_hex": "0x04CF2"
+        },
+        "raw_bytes_hex": "64003c781e",
+        "table_cpu": "$8C8D",
+        "table_entry_cpu": "$8CE2",
+        "table_stride": 5,
+        "world_x": 100,
+        "y_range": [
+          60,
+          120
+        ]
+      },
+      "raw_record_hex": "270511",
+      "state_offset": 8,
+      "state_ram_start": "$04ED",
+      "stride": 2,
+      "table_index": 268,
+      "visited_flag_group": 1,
+      "visited_flag_ram": "$0775"
+    },
+    {
+      "cpu_address": "$89F5",
+      "dispatch_index_03d2": 13,
+      "handler_cpu": "$95D5",
+      "handler_index": 5,
+      "ir_kind": "oscillating_bonus_object",
+      "kind_label": "oscillating_bonus_object",
+      "modeled": true,
+      "parameter": 18,
+      "placement": {
+        "fields": {
+          "rng_threshold": 50,
+          "world_x_hi": 0,
+          "world_x_lo": 180,
+          "y_max": 120,
+          "y_min": 60
+        },
+        "provenance": {
+          "bank": 1,
+          "cpu_address": "$8CE7",
+          "cpu_address_int": 36071,
+          "length": 5,
+          "prg_offset": 19687,
+          "prg_offset_hex": "0x04CE7",
+          "rom_file_offset": 19703,
+          "rom_file_offset_hex": "0x04CF7"
+        },
+        "raw_bytes_hex": "b4003c7832",
+        "table_cpu": "$8C8D",
+        "table_entry_cpu": "$8CE7",
+        "table_stride": 5,
+        "world_x": 180,
+        "y_range": [
+          60,
+          120
+        ]
+      },
+      "raw_record_hex": "270512",
+      "state_offset": 10,
+      "state_ram_start": "$04EF",
+      "stride": 2,
+      "table_index": 269,
+      "visited_flag_group": 1,
+      "visited_flag_ram": "$0775"
+    }
+  ],
+  "schema": "rom-inspector-phase28-31-room/1",
+  "t13_objects": [],
+  "width_in_4tile_blocks": 8
+}

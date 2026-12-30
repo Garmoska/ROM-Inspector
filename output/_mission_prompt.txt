@@ -1,0 +1,1210 @@
+# Unified Engineering Mission: Phases 20–23
+## Room 0 Completion, Multi-Room Presentation Reconstruction, and World-Level Validation
+
+**Project:** ROM Inspector & Game IR Reconstruction  
+**Target game:** The Fantastic Adventures of Dizzy (USA), Aladdin Compact Cartridge, 1993  
+**Platform:** NES, Mapper 71, Submapper 0  
+**Current Game IR:** v0.14.0  
+**Mission:** Complete the remaining Room 0 presentation investigations and extend the validated presentation reconstruction architecture to additional rooms, producing a coherent multi-room interactive prototype with reproducible differential validation.
+
+---
+
+# 1. EXECUTIVE MISSION
+
+You are assigned one unified autonomous engineering mission encompassing the intended scope of Phases 20, 21, 22, and 23.
+
+This is ONE assignment, not four separate tasks requiring owner approval between stages.
+
+The mission has two major objectives:
+
+**Objective A — Complete outstanding Room 0 work.**
+
+Investigate and, where possible, resolve the remaining Room 0 presentation and validation limitations identified in Phase 16–19:
+
+- Complete the real-window interactive door/HUD validation.
+- Investigate and reconstruct the dynamic energy-meter HUD behavior associated with `$F2CD/$F328`.
+- Improve scanline-192 sprite-0 transition fidelity if the required timing can be reconstructed without disproportionate architectural complexity.
+- Preserve all already validated Room 0 functionality.
+
+**Objective B — Extend presentation reconstruction to additional rooms.**
+
+Use the existing Game IR v0.14.0 presentation architecture as the foundation for reconstructing additional rooms.
+
+Select the next rooms based on evidence, world graph structure, existing Game IR coverage, accessibility through normal gameplay, available ROM/PPU evidence, and implementation feasibility.
+
+The mission should produce a coherent multi-room presentation system, not a collection of unrelated hardcoded room renderers.
+
+The result must preserve the existing Game IR architecture and provide evidence that the new rooms are reconstructed from the original game rather than visually approximated.
+
+**Do not stop after producing a plan or audit.**
+
+Investigate, implement, test, correct, validate, document, and conduct a final holistic review.
+
+Do not request owner approval for ordinary technical decisions.
+
+Stop and request owner input only when:
+- A genuine blocker cannot be resolved using available evidence and tools.
+- An irreversible operation or significant risk to existing project data is unavoidable.
+- A decision requires information or authorization only the project owner can provide.
+
+If a Quality Gate initially fails, investigate and attempt to correct the cause before assigning its final status.
+
+---
+
+# 2. ENVIRONMENT AND PROJECT LOCATIONS
+
+Operating environment:
+- Windows 11
+- Python 3.13
+- Java Temurin 21.0.13
+- Ghidra 12.1.4
+- FCEUX 2.8.1
+- MesenCE
+
+Primary working repository:
+
+`C:\Leonov\ROM-Inspector-git`
+
+Original source project:
+
+`C:\Leonov\rom-inspector`
+
+The original source project is read-only.
+
+All implementation work must take place in:
+
+`C:\Leonov\ROM-Inspector-git`
+
+Do not modify, reorganize, or delete anything in the original source project.
+
+ROM identification:
+- Game: The Fantastic Adventures of Dizzy (USA), Aladdin Compact Cartridge, 1993
+- Mapper: 71
+- Submapper: 0
+- PRG ROM: 256 KiB
+- CHR: 8 KiB CHR-RAM
+- ROM SHA-256:
+
+`6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05`
+
+Before implementation, verify the current repository state and the expected Phase 16–19 artifacts.
+
+Do not assume historical reports perfectly describe the current working tree. Verify relevant files, hashes, schemas, and runtime behavior directly.
+
+---
+
+# 3. AUTHORITATIVE BASELINE AND PRESERVATION
+
+The current authoritative Game IR is:
+
+`output/semantic-model-v2/phase-16-19/game_ir.json`
+
+Version: `v0.14.0`
+
+SHA-256:
+
+`1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3`
+
+This artifact is immutable for the duration of this mission.
+
+Do not modify or regenerate it in place.
+
+If new semantic or presentation information is required, create a new additive Game IR version, expected to be:
+
+`v0.15.0`
+
+Follow the established versioning, schema, package, provenance, loader, and validation conventions.
+
+The new version must preserve all existing v0.14.0 functionality.
+
+Historical Game IR versions and Phase 1–19 evidence must remain intact.
+
+Verify at minimum:
+- ROM SHA-256.
+- Game IR v0.13.0 SHA-256.
+- Game IR v0.14.0 SHA-256.
+- Phase 15 package integrity.
+- Phase 16–19 package integrity.
+- Relevant historical schemas.
+- Existing runtime and test baselines.
+
+The new version must not silently replace any previous version.
+
+---
+
+# 4. CURRENT ARCHITECTURE
+
+Phase 16–19 established the following architecture:
+
+```text
+PyGame input
+    |
+    v
+InputAdapter
+    |
+    v
+FixedStepScheduler (60 Hz)
+    |
+    v
+Room0Session / existing session infrastructure
+    |
+    v
+Game IR Engine.step(actions)
+    |
+    v
+Authoritative engine.vars / engine.events / engine.tick
+    |
+    v
+Presentation Model
+    |
+    v
+Version-aware Renderer
+    |
+    v
+pygame Surface
+    |
+    v
+Desktop Window
+```
+
+The Game IR Engine remains authoritative for:
+- Movement.
+- Collision.
+- Inventory.
+- Object interaction.
+- Door semantics.
+- Room transitions.
+- World state.
+- Gameplay events.
+
+The presentation model handles:
+- Room-specific visual state.
+- Tilemap and nametable presentation.
+- PPU palette state.
+- Raster behavior.
+- HUD.
+- OAM overlays.
+- Dynamic PPU updates.
+- Presentation animation.
+- Visual state snapshots and hashes.
+
+The renderer consumes the presentation model and produces pixels.
+
+The renderer must not independently invent gameplay semantics.
+
+The existing input adapter and fixed-step scheduler should remain reusable across rooms.
+
+Do not replace the existing engine or introduce a parallel gameplay simulation.
+
+---
+
+# 5. PHASE 16–19 BASELINE RESULTS
+
+Phase 16–19 produced Game IR v0.14.0 and a substantially improved Room 0 prototype.
+
+Important validated results:
+
+- HUD rows 25–28 reconstructed.
+- HUD attributes reconstructed.
+- HUD raster palette reconstructed.
+- HUD OAM overlay groups reconstructed.
+- Sprite-0 marker modeled.
+- Raster split and forced-blank intervals modeled.
+- Dynamic door PPU updates reconstructed.
+- Two deferred door patches, IDs 44 and 52, reconstructed.
+- Auxiliary `$F4E1` Room 0 meter-bonus objects at world x=408 and x=440 reconstructed.
+- New version-aware presentation model integrated.
+- v0.13.0 remains independently loadable.
+- v0.13.0 legacy renderer remains byte-identical to the Phase 15 reference output.
+
+Differential validation:
+- 6 FCEUX scenarios.
+- 1,113,547 mapped comparison cells.
+- 0 mandatory mismatches.
+- 24/24 exact OAM snapshots.
+- 24/24 exact nametable snapshots.
+- 22/29 pixel-exact checkpoints.
+- Remaining pixel differences classified as sprite-0 transition timing differences.
+- 0 unclassified pixel mismatches.
+
+Determinism:
+- Identical input sequences produce identical engine state.
+- Presentation state hashes are deterministic.
+- Different scheduler chunking produces identical results.
+- Restart restores the expected initial state.
+
+Tests:
+- Phase 16–19: 30 passed.
+- Phase 15: 37 passed.
+- Historical full-suite failures documented; no new unexplained failures.
+
+One important incomplete validation remains:
+
+**QG-19-06 — Real-window testing: PARTIAL.**
+
+The real desktop application was launched and exercised using genuine OS keyboard events for movement, jump, action, overlay, restart, and exit.
+
+However, the exact natural sequence of key pickup, HUD key-icon changes, door opening, and subsequent interaction was not automated through the real OS keyboard path.
+
+A manual procedure exists in the Phase 16–19 runtime documentation.
+
+Other documented limitations:
+- Dynamic energy-meter HUD behavior associated with `$F2CD/$F328` has not been validated in a scenario where the meter changes.
+- Room 0 scanline-192 sprite-0 transition timing has a small classified pixel difference.
+- Room 0x0E presentation and some post-transition loading behavior remain outside the previous mission's scope.
+- APU waveform synthesis remains out of scope.
+
+Treat the Phase 16–19 holistic report and its evidence as the authoritative technical baseline.
+
+---
+
+# 6. WORKSTREAM 20 — COMPLETE ROOM 0 VALIDATION AND REMAINING PRESENTATION
+
+## 6.1 Real-window end-to-end interaction
+
+### Objective
+
+Close the remaining real-window validation gap from Phase 16–19.
+
+Use the actual desktop application and real OS keyboard input.
+
+Do not rely exclusively on SDL dummy mode or synthetic PyGame events for this gate.
+
+### Required scenario
+
+Reproduce the following sequence through the actual application:
+
+1. Launch the prototype using Game IR v0.15.0, once available, or v0.14.0 if the new version is not yet integrated.
+2. Start from the natural initial Room 0 state.
+3. Move the player through the room.
+4. Jump where required.
+5. Pick up the key.
+6. Verify that the inventory state changes.
+7. Verify the corresponding HUD key icon and its visual movement.
+8. Reach the door.
+9. Use the key.
+10. Verify the door's visual update.
+11. Verify the corresponding score and world-state changes.
+12. Exercise the subsequent interaction and room transition where the scenario permits.
+13. Restart.
+14. Verify that the initial presentation and gameplay state are restored.
+15. Exit cleanly.
+
+The sequence must be driven by genuine OS keyboard events.
+
+Use adaptive state-aware input scheduling rather than assuming fixed delays are sufficient.
+
+The test should inspect observable application state and use it to decide when to send the next action.
+
+Avoid arbitrary sleeps where a state-based wait is possible.
+
+Capture:
+- Input event log.
+- Application state checkpoints.
+- Engine state hashes.
+- Presentation state hashes.
+- Screenshots.
+- Window information.
+- Exit status.
+
+If full OS-level automation cannot be completed, provide the strongest possible real-window evidence and a precise manual procedure.
+
+Do not mark the gate PASS merely because the application window launched.
+
+## 6.2 Dynamic energy-meter HUD investigation
+
+### Objective
+
+Investigate the unresolved meter presentation behavior associated with ROM routines `$F2CD` and `$F328`.
+
+Phase 16–19 confirmed the relevant code paths but did not observe a natural Room 0 scenario in which the meter changes.
+
+The relevant unresolved presentation elements include:
+- Meter-specific OAM layout.
+- OAM slots 2–17 when used for the meter presentation.
+- Related VRAM streams around `$D2F5/$D2FD`.
+- Interaction between the meter state and the existing HUD inventory representation.
+
+### Investigation requirements
+
+1. Trace the relevant ROM routines and their callers.
+2. Identify all conditions under which the meter changes.
+3. Identify the objects or interactions that trigger the meter update.
+4. Determine whether the relevant scenario is naturally reachable in Room 0.
+5. Search existing room scripts and Game IR data for potential triggering objects.
+6. Use FCEUX to reproduce the behavior when possible.
+7. Capture relevant RAM, OAM, PPU and nametable state before and after the meter update.
+8. Determine whether the meter is:
+   - A gameplay state.
+   - A presentation-only state.
+   - A combination of both.
+
+Do not use arbitrary RAM injection as proof of natural gameplay behavior.
+
+Controlled emulator state manipulation may be used as a supplementary reverse-engineering experiment, but it must be clearly distinguished from natural gameplay evidence.
+
+### Implementation requirements
+
+If the behavior is sufficiently understood:
+- Add the required meter presentation data to the new Game IR.
+- Model its OAM and VRAM behavior.
+- Connect presentation to authoritative engine state or events.
+- Preserve the existing HUD behavior.
+- Add deterministic tests.
+- Validate the new state against FCEUX.
+
+If the behavior cannot be triggered naturally in Room 0:
+- Document the exact reason.
+- Identify the minimum state conditions required.
+- Provide reproducible controlled-experiment evidence if useful.
+- Avoid speculative implementation.
+
+Do not invent a meter gameplay rule merely to make the visual state testable.
+
+## 6.3 Scanline-192 transition fidelity
+
+Investigate the remaining sprite-0 transition difference.
+
+Phase 16–19 classified a difference of up to seven pixels on the transition scanline.
+
+Determine whether the difference is caused by:
+- Sprite-0 hit timing.
+- CPU polling loop alignment.
+- PPU dot timing.
+- Forced blank transition.
+- Emulator screenshot capture conventions.
+- Renderer canvas mapping.
+
+Use FCEUX traces and relevant ROM code.
+
+If accurate timing can be represented cleanly, implement it.
+
+If not, preserve the current documented approximation and explain why a more exact model would require disproportionate cycle-level emulation.
+
+Do not compromise the determinism or architecture of the renderer merely to remove a small, well-understood difference.
+
+### Workstream 20 acceptance
+
+- Real-window end-to-end interaction is tested as fully as the environment permits.
+- The previous PARTIAL gate is either resolved or remains honestly documented.
+- Meter behavior is reconstructed where supported by evidence.
+- Scanline transition behavior is either improved or explicitly justified.
+- Existing Room 0 functionality remains intact.
+
+---
+
+# 7. WORKSTREAM 21 — SELECT AND RECONSTRUCT ADDITIONAL ROOMS
+
+## 7.1 Objective
+
+Extend presentation reconstruction beyond Room 0.
+
+The existing Game IR contains multiple scenes and a world graph. Some rooms already have semantic information but do not yet have the complete presentation model established for Room 0.
+
+The goal is to select a meaningful subset of additional rooms and reconstruct their presentation using the existing architecture.
+
+Do not assume that all rooms can be handled identically.
+
+## 7.2 Room selection strategy
+
+Inspect:
+- Existing Game IR scene definitions.
+- World graph and room transitions.
+- Existing room tilemaps.
+- Existing extracted CHR and palette data.
+- Existing metasprite definitions.
+- Existing room scripts and dynamic object handlers.
+- Phase 1–19 reports and evidence.
+- Available FCEUX captures.
+- Existing differential scenarios.
+
+Select the next rooms based on:
+
+1. Natural accessibility from already supported rooms.
+2. Importance to normal gameplay progression.
+3. Existing semantic-model completeness.
+4. Availability of reference evidence.
+5. Diversity of presentation behavior.
+6. Feasibility of differential validation.
+7. Reuse potential for the multi-room presentation architecture.
+
+Prioritize rooms that exercise different presentation mechanisms rather than selecting several visually trivial rooms.
+
+Prefer rooms that introduce useful new behavior, for example:
+- Different palettes.
+- Different tilemap arrangements.
+- Different scrolling behavior.
+- Different object presentation.
+- Different OAM composition.
+- Dynamic background updates.
+- Different HUD or status behavior, if present.
+- Room-specific animation.
+
+Do not assume all listed features exist in the target rooms. Confirm them from ROM and emulator evidence.
+
+## 7.3 Scope control
+
+Choose a realistic number of rooms that can be reconstructed and validated properly within this mission.
+
+The target should be a meaningful expansion, not a superficial increase in room count.
+
+Aim for at least three additional rooms if the available evidence and architecture support that scope.
+
+If three rooms cannot be reconstructed to the required standard, complete the maximum evidence-backed subset and explain the limiting factors.
+
+Do not include a room merely to increase the count.
+
+## 7.4 Per-room reconstruction requirements
+
+For every selected room, investigate and reconstruct:
+
+### Static presentation
+- Background tilemap.
+- Attribute data.
+- Palette data.
+- CHR references.
+- Background layer composition.
+- Initial OAM composition.
+- Relevant room-specific graphical assets.
+
+### Dynamic presentation
+Where present:
+- Animated objects.
+- Moving sprites.
+- Dynamic tilemap updates.
+- Palette changes.
+- Scrolling.
+- Screen transitions.
+- Room-specific visual state.
+- Object-specific animation.
+- Environmental effects.
+
+### Semantic integration
+Use existing Game IR state and events.
+
+The presentation model must not independently decide:
+- Whether an object was collected.
+- Whether a door opened.
+- Whether an enemy was defeated.
+- Whether a transition occurred.
+- Whether a gameplay condition was satisfied.
+
+Those decisions belong to the existing Engine.
+
+### Evidence
+
+For each room, preserve:
+- ROM addresses and bank mappings.
+- Relevant disassembly.
+- Extracted data provenance.
+- FCEUX reference screenshots.
+- PPU snapshots.
+- OAM snapshots.
+- Nametable snapshots.
+- Differential comparison output.
+- Pixel comparison output.
+
+Clearly identify which parts are:
+- Directly extracted.
+- Reconstructed from code.
+- Observed in FCEUX.
+- Inferred.
+- Unresolved.
+
+---
+
+# 8. WORKSTREAM 22 — MULTI-ROOM PRESENTATION ARCHITECTURE AND RUNTIME
+
+## 8.1 Objective
+
+Evolve the existing Room 0-specific presentation implementation into a coherent multi-room presentation architecture.
+
+The objective is not to create a universal NES emulator.
+
+The objective is to support the selected rooms and provide a sound foundation for further reconstruction.
+
+## 8.2 Architectural requirements
+
+Inspect the existing v0.14.0 implementation before changing anything.
+
+Identify which components are genuinely reusable and which contain Room 0-specific assumptions.
+
+Separate:
+
+**Shared presentation infrastructure**
+- Presentation state model.
+- PPU state representation.
+- Palette management.
+- Tilemap composition.
+- Attribute handling.
+- OAM composition.
+- Raster event handling where shared.
+- Dynamic update sequencing.
+- Deterministic presentation snapshots.
+- Presentation state hashing.
+- Evidence/provenance handling.
+
+**Room-specific configuration and data**
+- Initial tilemap.
+- Attributes.
+- Palette.
+- CHR references.
+- OAM definitions.
+- Raster configuration.
+- Dynamic update definitions.
+- Object presentation definitions.
+- Room-specific visual effects.
+
+Avoid an excessive abstraction layer that makes simple room-specific data harder to understand.
+
+Prefer declarative data-driven configuration for room-specific behavior.
+
+Where rooms share identical mechanisms, reuse the implementation.
+
+Where they genuinely differ, represent the difference explicitly rather than hiding it behind excessive conditional logic.
+
+## 8.3 Multi-room runtime
+
+Update the interactive prototype so that it can render and transition between the selected supported rooms.
+
+The existing Game IR Engine must continue to control gameplay and room transitions.
+
+The presentation system must detect the current room and select the corresponding room presentation model.
+
+Requirements:
+- Correct room initialization.
+- Correct presentation reset on transition.
+- Correct room-specific tilemap and palette selection.
+- Correct OAM and dynamic object presentation.
+- Correct update of room-specific presentation state.
+- No leakage of visual state from the previous room.
+- Deterministic room transitions.
+- Correct restart behavior.
+- Correct debug overlay information.
+
+Do not hardcode the current room sequence into the renderer.
+
+Use authoritative room state and existing transition events.
+
+## 8.4 Backward compatibility
+
+The following must remain independently usable:
+- Game IR v0.13.0.
+- Game IR v0.14.0.
+- The new Game IR version.
+
+If a new version is needed, expected version is v0.15.0.
+
+Use version-aware schema and loader selection.
+
+Do not modify historical schema files in place.
+
+The default prototype should use the new version once it has passed validation.
+
+The owner must retain the ability to launch older versions explicitly.
+
+## 8.5 Runtime interaction
+
+Preserve the existing keyboard controls and scheduler.
+
+The application should support normal gameplay transitions between the selected rooms, where the existing Game IR semantics permit them.
+
+Do not simulate room transitions in the renderer.
+
+Do not introduce a second room graph.
+
+Do not modify gameplay logic merely to make a presentation demonstration easier.
+
+### Workstream 22 acceptance
+
+- A coherent multi-room presentation model exists.
+- At least three additional rooms are supported if evidence permits.
+- Existing Room 0 functionality remains correct.
+- Room-specific data is declarative where practical.
+- Shared presentation mechanisms are reused.
+- Room transitions do not leak stale presentation state.
+- Game IR version compatibility is preserved.
+- Determinism is demonstrated.
+
+---
+
+# 9. WORKSTREAM 23 — MULTI-ROOM DIFFERENTIAL VALIDATION AND HOLISTIC AUDIT
+
+## 9.1 Objective
+
+Validate the entire new implementation against FCEUX and conduct an independent architectural and functional audit.
+
+Do not consider a room reconstructed merely because its screenshot looks plausible.
+
+Each supported room must have reproducible reference evidence.
+
+## 9.2 FCEUX reference scenarios
+
+Create natural-input scenarios for:
+- Initial state of every selected room.
+- Entry into each selected room through normal transitions where possible.
+- Representative player movement.
+- Jumping where relevant.
+- Relevant object interaction.
+- Relevant dynamic presentation changes.
+- Room exit or transition where applicable.
+
+Do not use arbitrary RAM injection as the primary acceptance evidence.
+
+Controlled emulator manipulation may supplement the evidence for otherwise unreachable states.
+
+Mark controlled experiments separately.
+
+For every scenario:
+- Record the input sequence.
+- Record the FCEUX frame/tick alignment.
+- Capture mapped RAM state.
+- Capture OAM.
+- Capture nametable data.
+- Capture palette state.
+- Capture screenshots.
+- Record the relevant PPU state.
+
+## 9.3 Differential validation
+
+Compare the existing Game IR runtime against FCEUX.
+
+Preserve the established comparison methodology.
+
+Compare:
+- Relevant mapped gameplay variables.
+- Room state.
+- Player coordinates.
+- Object state.
+- Inventory.
+- Transition state.
+- Relevant timers.
+- OAM snapshots.
+- Nametable snapshots.
+- Palette data.
+- Dynamic PPU updates.
+
+Classify discrepancies as:
+- Mandatory mismatch.
+- Non-mandatory timing difference.
+- Known emulator-specific difference.
+- Incomplete reconstruction.
+- Out-of-scope behavior.
+- Unresolved discrepancy.
+
+Do not weaken the comparison criteria to obtain a passing result.
+
+## 9.4 Pixel-level validation
+
+For each selected room, compare FCEUX screenshots and prototype output.
+
+Report:
+- Number of checkpoints.
+- Exact pixel matches.
+- Mismatch count.
+- Mismatch percentage.
+- Region-specific results.
+- Palette conversion methodology.
+- Known emulator-specific differences.
+
+Where appropriate, split the image into:
+- Playfield.
+- HUD.
+- Status area.
+- Transition region.
+- Other room-specific visual regions.
+
+Do not claim complete visual fidelity if only the static background was compared.
+
+Validate representative dynamic states, not only initial room screenshots.
+
+## 9.5 Determinism
+
+Verify:
+- Identical input sequences produce identical engine state.
+- Identical input sequences produce identical presentation state.
+- Identical input sequences produce identical rendered frame hashes.
+- Scheduler chunking does not alter results.
+- Room transitions are deterministic.
+- Presentation state resets correctly on room transitions.
+- Restart restores the expected initial state.
+
+Use the existing Phase 15–19 methodology.
+
+## 9.6 Automated tests
+
+Add tests for:
+- Multi-room presentation model.
+- Room-specific data loading.
+- Room-specific tilemap and palette selection.
+- OAM composition.
+- Dynamic PPU updates.
+- Room transitions.
+- Presentation state reset.
+- Absence of stale state.
+- Runtime room selection.
+- Backward compatibility.
+- Determinism.
+- Renderer purity.
+- Meter HUD behavior if reconstructed.
+- Real-window automation where possible.
+
+Run:
+- New Phase 20–23 tests.
+- Phase 16–19 tests.
+- Phase 15 tests.
+- Relevant historical tests.
+- The broadest practical project test suite.
+
+Do not modify historical baselines to conceal regressions.
+
+Report pre-existing failures separately from new regressions.
+
+## 9.7 Real desktop-window testing
+
+Run the actual desktop application.
+
+Test:
+- Initial Room 0 rendering.
+- Movement and jumping.
+- Key pickup.
+- HUD changes.
+- Door interaction.
+- Door visual update.
+- Room transition.
+- Rendering in the destination room.
+- Restart.
+- Debug overlay.
+- Clean exit.
+
+Use genuine OS input events.
+
+Capture screenshots and relevant logs.
+
+Where a test cannot be automated, provide a precise manual test procedure and mark the corresponding Quality Gate honestly.
+
+---
+
+# 10. ARCHITECTURAL AND PRESERVATION CONSTRAINTS
+
+These constraints are mandatory.
+
+## 10.1 Historical artifacts
+
+Do not modify:
+- Game IR v0.13.0.
+- Game IR v0.14.0.
+- Historical Phase 1–19 packages.
+- Historical reference captures.
+- Historical test baselines.
+- Existing ROM files.
+- Original source-project files.
+
+All new deliverables must be additive.
+
+## 10.2 Evidence-backed reconstruction
+
+Every reconstructed behavior must have an evidence basis.
+
+Use:
+- ROM disassembly.
+- Ghidra analysis.
+- FCEUX traces.
+- PPU captures.
+- OAM snapshots.
+- RAM traces.
+- Existing Game IR data.
+- Reproducible experiments.
+
+Do not present technical inference as confirmed behavior.
+
+Do not invent visual data to fill gaps.
+
+## 10.3 Gameplay and presentation separation
+
+The existing Engine remains authoritative.
+
+The presentation model may:
+- Interpret authoritative variables.
+- Consume engine events.
+- Maintain deterministic visual state.
+- Represent PPU updates.
+- Generate presentation snapshots.
+
+It must not independently:
+- Decide gameplay interactions.
+- Change inventory.
+- Trigger room transitions.
+- Apply gameplay damage.
+- Decide whether objects are collected.
+
+## 10.4 No general-purpose emulator rewrite
+
+Do not attempt to implement a complete NES emulator.
+
+The target is a faithful reconstruction of the supported game behavior using the existing Game IR architecture.
+
+Do not introduce a cycle-accurate CPU/PPU emulator unless a specific required behavior cannot reasonably be represented otherwise and the evidence demonstrates that such work is necessary.
+
+## 10.5 Audio scope
+
+APU waveform synthesis remains out of scope.
+
+Preserve semantic audio events and existing audio behavior.
+
+Do not expand this mission into a new audio subsystem.
+
+## 10.6 Scope discipline
+
+Focus on:
+- Completing remaining Room 0 work.
+- Supporting additional selected rooms.
+- Establishing reusable multi-room presentation infrastructure.
+
+Do not attempt full-game reconstruction in this mission.
+
+Do not generalize every subsystem prematurely.
+
+---
+
+# 11. QUALITY GATES
+
+Maintain a machine-readable Quality Gate register and a human-readable report.
+
+Allowed statuses:
+- PASS
+- PARTIAL
+- FAIL
+- BLOCKED
+- NOT APPLICABLE
+
+A gate can be PASS only when supporting evidence exists.
+
+If a gate initially fails, investigate and attempt correction before assigning its final status.
+
+## Phase 20 — Room 0 completion
+
+| ID | Quality Gate | PASS criteria |
+|---|---|---|
+| QG-20-01 | Baseline preservation | v0.13.0, v0.14.0, ROM and historical artifacts remain unchanged |
+| QG-20-02 | Real-window interaction | End-to-end Room 0 interaction verified through genuine OS input |
+| QG-20-03 | Meter HUD investigation | Meter behavior understood and reconstructed where evidence supports it |
+| QG-20-04 | Scanline transition | Remaining transition difference resolved or technically justified |
+| QG-20-05 | Room 0 regression | Existing Room 0 functionality remains correct |
+
+## Phase 21 — Additional room reconstruction
+
+| ID | Quality Gate | PASS criteria |
+|---|---|---|
+| QG-21-01 | Room selection | Additional rooms selected using documented technical criteria |
+| QG-21-02 | Static presentation | Static presentation reconstructed for each selected room |
+| QG-21-03 | Dynamic presentation | Relevant dynamic behavior reconstructed or documented |
+| QG-21-04 | Evidence provenance | New room data has traceable ROM/FCEUX evidence |
+| QG-21-05 | Room coverage | Meaningful multi-room scope achieved; target at least three additional rooms where evidence permits |
+
+## Phase 22 — Multi-room architecture
+
+| ID | Quality Gate | PASS criteria |
+|---|---|---|
+| QG-22-01 | Presentation architecture | Shared and room-specific data correctly separated |
+| QG-22-02 | Runtime integration | Selected rooms render through the existing runtime |
+| QG-22-03 | Room transitions | Presentation state changes correctly with authoritative room transitions |
+| QG-22-04 | State isolation | No stale presentation state leaks between rooms |
+| QG-22-05 | Backward compatibility | v0.13 and v0.14 remain independently usable |
+| QG-22-06 | Architectural integrity | Existing Engine remains authoritative |
+
+## Phase 23 — Validation and audit
+
+| ID | Quality Gate | PASS criteria |
+|---|---|---|
+| QG-23-01 | FCEUX differential validation | All required scenarios validated |
+| QG-23-02 | Pixel-level validation | Static and dynamic checkpoints quantified |
+| QG-23-03 | Determinism | Engine and presentation determinism demonstrated |
+| QG-23-04 | Automated tests | New and relevant existing tests pass |
+| QG-23-05 | Regression safety | No unexplained new regressions |
+| QG-23-06 | Real-window testing | Actual desktop application interaction tested |
+| QG-23-07 | Documentation | Reproduction instructions and evidence complete |
+| QG-23-08 | Holistic audit | Independent final review completed |
+| QG-23-09 | Artifact integrity | SHA-256 manifest generated and verified |
+
+Additional gates may be added where investigation identifies important requirements.
+
+Do not remove or weaken gates to improve the final status.
+
+If a requirement cannot be fully achieved, use PARTIAL or BLOCKED with an evidence-backed explanation.
+
+---
+
+# 12. DELIVERABLES
+
+Create a new package:
+
+`output/semantic-model-v2/phase-20-23/`
+
+Follow the existing project conventions.
+
+The package must contain:
+
+1. `PHASE_20_23_HOLISTIC_REPORT.md`
+   - Single authoritative final report.
+
+2. `README.md`
+   - Package overview and navigation.
+
+3. New Game IR version, if created.
+   - Expected v0.15.0.
+   - Schema.
+   - Provenance.
+   - Validation metadata.
+
+4. Room 0 remaining reconstruction data.
+   - Meter HUD information, if supported.
+   - Additional raster timing data, if reconstructed.
+   - Supporting evidence.
+
+5. Additional room presentation data.
+   - Tilemaps.
+   - Attributes.
+   - Palettes.
+   - CHR references.
+   - OAM definitions.
+   - Dynamic presentation data.
+   - Room-specific metadata.
+
+6. Multi-room presentation architecture documentation.
+
+7. FCEUX reference captures.
+   - Natural-input scenarios.
+   - Relevant controlled experiments, clearly labeled.
+   - RAM, PPU, OAM and nametable snapshots.
+
+8. Differential validation results.
+   - Machine-readable reports.
+   - Human-readable summaries.
+
+9. Pixel comparison results.
+   - Reference screenshots.
+   - Prototype screenshots.
+   - Difference images.
+   - Quantitative summaries.
+
+10. Real-window testing evidence.
+    - Input logs.
+    - Application state checkpoints.
+    - Screenshots.
+    - Window information.
+    - Exit status.
+
+11. Automated test evidence.
+    - Test logs.
+    - JUnit XML where appropriate.
+    - Test summaries.
+
+12. Quality Gate register.
+    - Machine-readable.
+    - Human-readable.
+
+13. Discrepancy register.
+    - Machine-readable.
+    - Human-readable.
+
+14. Artifact manifest.
+    - File paths.
+    - File sizes.
+    - SHA-256 hashes.
+    - Artifact descriptions.
+
+15. Updated runtime documentation.
+    - Launch instructions.
+    - Controls.
+    - Supported rooms.
+    - Debugging.
+    - Reproduction instructions.
+
+Do not create four competing final reports.
+
+The single authoritative report is:
+
+`PHASE_20_23_HOLISTIC_REPORT.md`
+
+Supporting evidence may be distributed in subdirectories.
+
+---
+
+# 13. REQUIRED FINAL REPORT STRUCTURE
+
+The final report must contain:
+
+1. Executive Summary
+2. Final Mission Verdict
+3. Scope and Baseline
+4. Architecture Before and After
+5. Workstream 20 — Room 0 Completion
+6. Workstream 21 — Additional Room Reconstruction
+7. Room Selection Rationale
+8. Per-Room Reconstruction Results
+9. Workstream 22 — Multi-Room Presentation Architecture
+10. Game IR Evolution and Integrity
+11. Runtime and Room Transition Behavior
+12. FCEUX Differential Results
+13. Pixel-Level Visual Fidelity Results
+14. Determinism Results
+15. Automated Test Results
+16. Real Desktop-Window Test Results
+17. Quality Gate Matrix
+18. Discrepancy Register Summary
+19. Known Limitations
+20. Files Created and Modified
+21. Artifact Integrity and SHA-256 Manifest
+22. Reproduction Instructions
+23. Remaining Work and Recommendations
+24. Final Acceptance Statement
+
+Clearly distinguish:
+- Verified facts.
+- Experimental observations.
+- Technical inferences.
+- Unresolved questions.
+
+Never present an inference as a verified fact.
+
+---
+
+# 14. EXECUTION STRATEGY
+
+Proceed autonomously through the four workstreams.
+
+Recommended execution sequence:
+
+1. Verify the v0.14.0 baseline and historical artifact integrity.
+2. Inspect the existing Room 0 implementation and Phase 16–19 evidence.
+3. Complete the real-window Room 0 interaction test.
+4. Investigate meter HUD behavior.
+5. Investigate scanline-192 timing.
+6. Inspect existing world graph and room coverage.
+7. Select additional rooms based on evidence and technical value.
+8. Reconstruct static and dynamic presentation for selected rooms.
+9. Design and implement the multi-room presentation model.
+10. Create the new Game IR version if required.
+11. Integrate room selection and presentation into the runtime.
+12. Add automated tests.
+13. Capture FCEUX reference scenarios.
+14. Run differential and pixel validation.
+15. Verify determinism and backward compatibility.
+16. Run real-window multi-room tests.
+17. Correct discrepancies where possible.
+18. Conduct the independent holistic audit.
+19. Generate final report, Quality Gate register, discrepancy register, and artifact manifest.
+
+This is an execution sequence, not a series of approval checkpoints.
+
+Adapt the order if technical dependencies require it.
+
+---
+
+# 15. GIT AND FILESYSTEM SAFETY
+
+The project is under Git version control.
+
+The project owner controls all Git operations.
+
+Do not execute:
+- `git add`
+- `git commit`
+- `git push`
+- Any operation that stages or publishes changes.
+
+Do not change branches.
+
+Do not rewrite Git history.
+
+Do not delete existing files simply because they are not tracked by Git.
+
+Do not clean or reset the working tree.
+
+Do not overwrite historical evidence.
+
+Do not modify `.gitignore`, `.gitattributes`, or repository-wide Git policy unless an unavoidable blocker requires it. Document such a blocker instead of silently changing policy.
+
+Before changing any existing file:
+- Determine whether it is historical or current.
+- Determine whether it is immutable.
+- Prefer additive changes.
+- Record changes in the final manifest.
+
+---
+
+# 16. FINAL ACCEPTANCE CONDITIONS
+
+The mission is fully successful only if:
+
+1. Existing Room 0 behavior remains correct.
+2. The real-window Room 0 interaction sequence is verified, or its remaining limitation is precisely documented.
+3. Meter HUD behavior is investigated and reconstructed where evidence supports it.
+4. Scanline transition behavior is improved or technically justified.
+5. Additional rooms are reconstructed from evidence.
+6. The presentation architecture supports multiple rooms coherently.
+7. Room transitions select and reset presentation state correctly.
+8. The existing Game IR Engine remains authoritative.
+9. Older Game IR versions remain usable.
+10. Differential validation demonstrates no mandatory unexplained gameplay mismatches.
+11. Pixel-level validation covers both static and dynamic states.
+12. Determinism is preserved.
+13. No new unexplained regression is introduced.
+14. Historical artifacts remain intact.
+15. The final report and supporting evidence are reproducible.
+16. All Quality Gate statuses are honest and evidence-based.
+
+If some conditions cannot be achieved, complete all feasible work and explain the remaining limitations.
+
+Do not label the mission fully successful merely because the application launches or a few room screenshots look correct.
+
+A room is not considered reconstructed until its important static and dynamic presentation behavior has been validated against reference evidence.
+
+---
+
+# 17. FINAL INSTRUCTIONS
+
+Work autonomously.
+
+Make ordinary technical decisions yourself.
+
+Do not ask for intermediate approval.
+
+Do not stop after planning.
+
+Do not stop after discovering problems.
+
+Investigate, implement, test, correct, and repeat validation.
+
+Preserve historical artifacts.
+
+Prefer evidence-backed reconstruction over assumptions and hardcoded visual patches.
+
+Keep the mission focused on Room 0 completion and meaningful multi-room expansion.
+
+Do not expand into APU waveform synthesis or full-game emulator implementation.
+
+At the end, provide a concise terminal summary containing:
+
+- Final mission verdict.
+- New Game IR version, if applicable.
+- Number and identities of additional rooms reconstructed.
+- Room 0 remaining work completed.
+- Quality Gate counts: PASS / PARTIAL / FAIL / BLOCKED.
+- Automated test results.
+- FCEUX differential results.
+- Pixel-level comparison results.
+- Determinism results.
+- Real-window testing status.
+- Number of files created and modified.
+- Final holistic report location.
+- Most important remaining limitations.
+
+**Authoritative final deliverable:**
+
+`output/semantic-model-v2/phase-20-23/PHASE_20_23_HOLISTIC_REPORT.md`
+
+Do not stage, commit, or push anything.
+
+The mission is complete only when implementation, verification, documentation, and the final holistic audit are complete.

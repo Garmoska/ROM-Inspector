@@ -1,0 +1,343 @@
+{
+  "classification": "controlled_entry_direct_state_injection_NOT_natural",
+  "event_addrs": [
+    "E11F",
+    "E129",
+    "E142",
+    "E25D",
+    "E268",
+    "E2F6",
+    "E322",
+    "E1E7",
+    "E1F2",
+    "E1AE",
+    "E1B9",
+    "E350",
+    "E35B",
+    "8001",
+    "8013",
+    "D0C8",
+    "D7BF",
+    "FC11",
+    "CDA4",
+    "DA5A",
+    "DA92"
+  ],
+  "injections": {
+    "20": [
+      [
+        "u16",
+        156,
+        430
+      ],
+      [
+        160,
+        172
+      ],
+      [
+        163,
+        172
+      ],
+      [
+        165,
+        17
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        171,
+        0
+      ],
+      [
+        172,
+        1
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        1853,
+        1
+      ]
+    ],
+    "21": [
+      [
+        165,
+        17
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ],
+    "22": [
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ],
+    "40": [
+      [
+        "u16",
+        156,
+        64
+      ],
+      [
+        160,
+        196
+      ],
+      [
+        163,
+        196
+      ],
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        171,
+        0
+      ],
+      [
+        172,
+        0
+      ],
+      [
+        242,
+        0
+      ]
+    ],
+    "41": [
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ],
+    "59": [
+      [
+        "u16",
+        156,
+        64
+      ],
+      [
+        160,
+        196
+      ],
+      [
+        163,
+        196
+      ],
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        171,
+        0
+      ],
+      [
+        172,
+        0
+      ],
+      [
+        242,
+        0
+      ]
+    ],
+    "60": [
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ],
+    "78": [
+      [
+        "u16",
+        156,
+        64
+      ],
+      [
+        160,
+        196
+      ],
+      [
+        163,
+        196
+      ],
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        171,
+        0
+      ],
+      [
+        172,
+        0
+      ],
+      [
+        242,
+        0
+      ]
+    ],
+    "79": [
+      [
+        165,
+        0
+      ],
+      [
+        169,
+        0
+      ],
+      [
+        242,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ]
+  },
+  "notes": "Route room 0 -> 0x13 via injected exit/scripted transitions (last route tick 77); at tick 78 player is placed at the ROM exit record dispatching special entry 0x7e (bank 14). Controlled entry NOT natural; captures mini-game entry initialization + frames.",
+  "route_schedule": [
+    {
+      "from_room": 0,
+      "kind": "script",
+      "tick": 20,
+      "to": 14,
+      "transition": "room0_to_room0e"
+    },
+    {
+      "from_room": 14,
+      "kind": "exit",
+      "side": "bottom",
+      "tick": 40,
+      "to": 15,
+      "wx": 64
+    },
+    {
+      "from_room": 15,
+      "kind": "exit",
+      "side": "bottom",
+      "tick": 59,
+      "to": 19,
+      "wx": 64
+    },
+    {
+      "from_room": 19,
+      "kind": "special_exit",
+      "side": "bottom",
+      "special_entry": "0x7E",
+      "tick": 78,
+      "wx": 64
+    }
+  ],
+  "sample_stride": 1,
+  "scenario_id": "controlled_minigame_bank14_entry",
+  "snapshot_ticks": [
+    77,
+    78,
+    79,
+    83,
+    88,
+    98,
+    118,
+    122,
+    123,
+    124,
+    125,
+    126,
+    128,
+    133,
+    138,
+    148,
+    168,
+    198,
+    238,
+    278,
+    328,
+    378,
+    428,
+    497
+  ],
+  "ticks": 498,
+  "validation_type": "controlled_entry_direct_state_injection",
+  "windows": []
+}

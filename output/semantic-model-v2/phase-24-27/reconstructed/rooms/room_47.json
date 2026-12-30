@@ -1,0 +1,146 @@
+{
+  "room": {
+    "block_map_ref": "raw.room2f_map",
+    "chr_animation": {
+      "affects_tiles": "0x17 (frame bit1=0), 0x18 (frame bit1=1) bytes 5..7 and 13..15",
+      "b2_base": 23,
+      "kind": "decor_chr_patch",
+      "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "rom_routine": "bank0:$A2F9-$A3C5 decor_animation (stream order 8)",
+      "rom_signature_verified": true,
+      "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+      "state_note": "B2=0x17 set every call; frame phase reads original $0048",
+      "table_byte_length": 48,
+      "table_cpu": "$A456",
+      "table_hex": "0021270021270004af0004af0002300002300050f80050f820048f20048f0001770001770051f80051f8022070022070"
+    },
+    "dynamic_background": {
+      "initial_pending": [],
+      "kind": "deferred_patch_queue",
+      "note": "Emitted by dynamite_blast_sequence at state 0x16 ($9D65/$9D6E) via ppu.tile_update_enqueued events; not triggered in natural capture (no dynamite record 61).",
+      "patches": {
+        "72": {
+          "attr_byte": 169,
+          "columns": [
+            [
+              135,
+              137,
+              1,
+              3
+            ],
+            [
+              136,
+              138,
+              2,
+              81
+            ],
+            [
+              16,
+              16,
+              2,
+              81
+            ],
+            [
+              16,
+              16,
+              2,
+              81
+            ]
+          ],
+          "patch_id": 72,
+          "rom_source": {
+            "bank": 5,
+            "base_pointer_ram": "$001E/$001F = $8001",
+            "cpu": "$84C9",
+            "descriptor_bytes_hex": "87881010898a10100102020203515151a9",
+            "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+            "pointer_offset": "0x04C8",
+            "pointer_table_hi": "fixed:$C448=$04",
+            "pointer_table_lo": "fixed:$C348=$C8",
+            "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+          },
+          "visible_effect": "Dynamite blast sequence ($9D1B) patch 0x48: 4x4 block at world tile col 180 row 4",
+          "world_tile_col": 180,
+          "world_tile_row": 4,
+          "x_arg": 45,
+          "y_arg": 1
+        },
+        "83": {
+          "attr_byte": 170,
+          "columns": [
+            [
+              16,
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              161,
+              163,
+              16
+            ],
+            [
+              16,
+              162,
+              164,
+              16
+            ],
+            [
+              16,
+              16,
+              16,
+              16
+            ]
+          ],
+          "patch_id": 83,
+          "rom_source": {
+            "bank": 5,
+            "base_pointer_ram": "$001E/$001F = $8001",
+            "cpu": "$8584",
+            "descriptor_bytes_hex": "1010101010a1a21010a3a41010101010aa",
+            "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+            "pointer_offset": "0x0583",
+            "pointer_table_hi": "fixed:$C453=$05",
+            "pointer_table_lo": "fixed:$C353=$83",
+            "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+          },
+          "visible_effect": "Dynamite blast sequence ($9D1B) patch 0x53: 4x4 block at world tile col 184 row 4",
+          "world_tile_col": 184,
+          "world_tile_row": 4,
+          "x_arg": 46,
+          "y_arg": 1
+        }
+      },
+      "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+    },
+    "evidence": [
+      "phase13-static:rooms/room_2f.json, renders/room_2f_full.png",
+      "ROM palettes palette.room2f_bg/sprites; room header $B77D; exit list $C862/$C865",
+      "ROM bank0:$A2F9 decor animation table $A456; bank0:$9D1B dynamite blast + patches 72/83",
+      "Phase 24-27 natural-input FCEUX/MesenCE capture to room 0x2F (evidence/natural_2f)"
+    ],
+    "hud_restore_palette_ref": "palette.room2f_bg",
+    "notes": "Script stream OAM: bonus_entity_group_room2f ($B129), meter bonus, vertical lift, decor_animation ($A2F9 CHR animation), dynamite_blast_sequence ($9D1B); T02 h0/h12; alt priority pass order 2.",
+    "playfield_backdrop_color": 13,
+    "playfield_palette_ref": "palette.room2f_bg",
+    "priority_pass": {
+      "kind": "oam_priority_pass_alt",
+      "note": "Room 0x2F stream entry order 2.",
+      "rom_handler": "fixed:$F4DB -> bank8:$B8D3",
+      "stream_order": 2,
+      "threshold": 115
+    },
+    "room_id": 47,
+    "scene_id": "room_2f",
+    "sprite_palette_ref": "palette.room2f_sprites",
+    "tilemap_ref": "tilemap.room2f",
+    "width_blocks": 60
+  },
+  "schema": "rom-inspector-phase24-27-room-presentation/1",
+  "shared": {
+    "base": "output/semantic-model-v2/phase-20-23/reconstructed/",
+    "meter_hud_ref": "reconstructed/meter_hud/meter_hud.json",
+    "raster_ref": "reconstructed/presentation/multi_room_presentation.json"
+  }
+}

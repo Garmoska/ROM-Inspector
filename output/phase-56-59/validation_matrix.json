@@ -1,0 +1,254 @@
+{
+ "schema": "dizzy-phase56-59-validation-matrix/1",
+ "ir_version": "0.22.0",
+ "comparison_space": "NES 6-bit color index via MesenCE 2C02 RGB palette remap; project RGB palette is not compared directly",
+ "mesen_rgb_source": "phase24_27_validate.MESEN_RGB (MesenCE Core/NES/NesDefaultVideoFilter.cpp _paletteLut)",
+ "rows": [
+  {
+   "name": "bank9_controls_play",
+   "bank": 9,
+   "capture_dir": "output/semantic-model-v2/phase-44-47/evidence/emulator/controlled_bank9_controls",
+   "global_tick": 2449,
+   "local_tick": 1550,
+   "phase_used": "play",
+   "oam": {
+    "dynamic_slots": 46,
+    "dynamic_slot_diffs_raw": 21,
+    "dynamic_slot_diffs": 0,
+    "dynamic_stale_capture_tail_slots": 21,
+    "dynamic_byte_diffs": 0,
+    "dynamic_diff_examples": [],
+    "stale_diff_examples": [
+     {
+      "slot": 40,
+      "capture": "00000300",
+      "model": "00000000"
+     },
+     {
+      "slot": 41,
+      "capture": "00000300",
+      "model": "00000000"
+     },
+     {
+      "slot": 42,
+      "capture": "00000300",
+      "model": "00000000"
+     },
+     {
+      "slot": 43,
+      "capture": "00000300",
+      "model": "00000000"
+     }
+    ],
+    "hud_slot_diffs": 0,
+    "hud_diff_examples": []
+   },
+   "note": "Gameplay OAM slots 18..39 exact; HUD blink parity capture-history dependent.",
+   "raster": {
+    "playfield_pixels": 47104,
+    "playfield_color_index_diffs": 211,
+    "playfield_color_index_error_pct": 0.448,
+    "scanline192_backdrop_diffs": 0,
+    "hud_pixels": 8192,
+    "hud_color_index_diffs": 143,
+    "hud_color_index_error_pct": 1.746,
+    "scroll_lag_applied": 0,
+    "backdrop_override": "0x0D"
+   }
+  },
+  {
+   "name": "bank11_controls_ab",
+   "bank": 11,
+   "capture_dir": "output/semantic-model-v2/phase-40-43/evidence/emulator/controlled_bank11_controls_ab",
+   "global_tick": 1125,
+   "local_tick": 226,
+   "phase_used": "play",
+   "oam": {
+    "dynamic_slots": 46,
+    "dynamic_slot_diffs_raw": 6,
+    "dynamic_slot_diffs": 0,
+    "dynamic_stale_capture_tail_slots": 6,
+    "dynamic_byte_diffs": 0,
+    "dynamic_diff_examples": [],
+    "stale_diff_examples": [
+     {
+      "slot": 26,
+      "capture": "00000000",
+      "model": "c7690070"
+     },
+     {
+      "slot": 27,
+      "capture": "00000000",
+      "model": "c7670078"
+     },
+     {
+      "slot": 28,
+      "capture": "00000000",
+      "model": "c7670080"
+     },
+     {
+      "slot": 29,
+      "capture": "00000000",
+      "model": "c76a0088"
+     }
+    ],
+    "hud_slot_diffs": 0,
+    "hud_diff_examples": []
+   },
+   "note": "Player rows at y>=199 and stale capture tail differences documented as capture OAM-window artifact; HUD capture NT/CHR timing residual.",
+   "raster": {
+    "playfield_pixels": 47104,
+    "playfield_color_index_diffs": 401,
+    "playfield_color_index_error_pct": 0.851,
+    "scanline192_backdrop_diffs": 254,
+    "hud_pixels": 8192,
+    "hud_color_index_diffs": 2655,
+    "hud_color_index_error_pct": 32.41,
+    "scroll_lag_applied": 0,
+    "backdrop_override": "0x0D"
+   }
+  },
+  {
+   "name": "bank14_entry_gameplay",
+   "bank": 14,
+   "capture_dir": "output/semantic-model-v2/phase-36-39/evidence/emulator/controlled_minigame_bank14_entry",
+   "global_tick": 1396,
+   "local_tick": 497,
+   "phase_used": "play",
+   "oam": {
+    "dynamic_slots": 46,
+    "dynamic_slot_diffs_raw": 0,
+    "dynamic_slot_diffs": 0,
+    "dynamic_stale_capture_tail_slots": 0,
+    "dynamic_byte_diffs": 0,
+    "dynamic_diff_examples": [],
+    "stale_diff_examples": [],
+    "hud_slot_diffs": 0,
+    "hud_diff_examples": []
+   },
+   "note": "Dynamic OAM composer port matches capture at gameplay tick; scroll lag -2 matches PPU raster.",
+   "raster": {
+    "playfield_pixels": 47104,
+    "playfield_color_index_diffs": 1243,
+    "playfield_color_index_error_pct": 2.639,
+    "scanline192_backdrop_diffs": 0,
+    "hud_pixels": 8192,
+    "hud_color_index_diffs": 143,
+    "hud_color_index_error_pct": 1.746,
+    "scroll_lag_applied": -2,
+    "backdrop_override": "0x11"
+   }
+  },
+  {
+   "name": "bank10_snap_gameplay",
+   "bank": 10,
+   "capture_dir": "output/phase-56-59/captures/bank10_snap",
+   "global_tick": 2299,
+   "local_tick": 1400,
+   "phase_used": "play",
+   "oam": {
+    "dynamic_slots": 46,
+    "dynamic_slot_diffs_raw": 15,
+    "dynamic_slot_diffs": 0,
+    "dynamic_stale_capture_tail_slots": 15,
+    "dynamic_byte_diffs": 0,
+    "dynamic_diff_examples": [],
+    "stale_diff_examples": [
+     {
+      "slot": 49,
+      "capture": "00002300",
+      "model": "00000000"
+     },
+     {
+      "slot": 50,
+      "capture": "00006000",
+      "model": "00000000"
+     },
+     {
+      "slot": 51,
+      "capture": "00002000",
+      "model": "00000000"
+     },
+     {
+      "slot": 52,
+      "capture": "00002000",
+      "model": "00000000"
+     }
+    ],
+    "hud_slot_diffs": 0,
+    "hud_diff_examples": []
+   },
+   "note": "Playfield NT shadow validated separately (0/1024 tile+attr diffs at 7 snapshots); OAM residual noted.",
+   "raster": {
+    "playfield_pixels": 47104,
+    "playfield_color_index_diffs": 473,
+    "playfield_color_index_error_pct": 1.004,
+    "scanline192_backdrop_diffs": 0,
+    "hud_pixels": 8192,
+    "hud_color_index_diffs": 234,
+    "hud_color_index_error_pct": 2.856,
+    "scroll_lag_applied": -2,
+    "backdrop_override": "0x11"
+   }
+  },
+  {
+   "name": "bank13_crash_capture",
+   "bank": 13,
+   "capture_dir": "output/semantic-model-v2/phase-40-43/evidence/emulator/controlled_bank13_crash",
+   "global_tick": 1219,
+   "local_tick": 320,
+   "phase_used": "play",
+   "oam": {
+    "dynamic_slots": 46,
+    "dynamic_slot_diffs_raw": 42,
+    "dynamic_slot_diffs": 0,
+    "dynamic_stale_capture_tail_slots": 42,
+    "dynamic_byte_diffs": 0,
+    "dynamic_diff_examples": [],
+    "stale_diff_examples": [
+     {
+      "slot": 18,
+      "capture": "00000100",
+      "model": "e3080153"
+     },
+     {
+      "slot": 19,
+      "capture": "00000100",
+      "model": "e309015b"
+     },
+     {
+      "slot": 20,
+      "capture": "00000100",
+      "model": "e30a0163"
+     },
+     {
+      "slot": 21,
+      "capture": "00000100",
+      "model": "eb0b0153"
+     }
+    ],
+    "hud_slot_diffs": 0,
+    "hud_diff_examples": []
+   },
+   "note": "Bank 13 capture checkpoint is intro/crash transition, not full gameplay; composer compared for coverage only.",
+   "raster": {
+    "playfield_pixels": 47104,
+    "playfield_color_index_diffs": 0,
+    "playfield_color_index_error_pct": 0.0,
+    "scanline192_backdrop_diffs": 0,
+    "hud_pixels": 8192,
+    "hud_color_index_diffs": 26,
+    "hud_color_index_error_pct": 0.317,
+    "scroll_lag_applied": 0,
+    "backdrop_override": "0x0D"
+   }
+  }
+ ],
+ "known_limitations": [
+  "MesenCE screenshot playfield uses the scroll value from two PPU scanlines earlier; bank10/bank14 rows apply scroll_lag=-2 to isolate raster/composition agreement.",
+  "Bank 11 capture HUD differs from the capture PPU NT/CHR snapshot at the checkpoint (HUD timing/overlay residual); playfield agreement is 0.85%.",
+  "Bank 13 has no preserved full-gameplay screenshot checkpoint; its composer is covered by engine/unit tests and the intro/crash capture only.",
+  "OAM capture files contain stale tail bytes beyond active sprites; dynamic comparison focuses on slots 18..63 per slot.",
+  "MesenCE RGB remapping is exact for colors present in the default 2C02 LUT; duplicate black entries (0x0D/0x0E/0x0F etc.) are all 0x0D in captures."
+ ]
+}

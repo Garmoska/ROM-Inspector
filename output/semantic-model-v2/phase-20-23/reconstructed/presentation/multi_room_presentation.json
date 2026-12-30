@@ -1,0 +1,721 @@
+{
+  "notes": [
+    {
+      "id": "N2023-01",
+      "text": "Backdrop $DB for Rooms 0x0E/0x0D/0x0F is 0x2C (teal); static palette.<room>_bg color 0 is the HUD-restore $3F00 value 0x0D. Playfield palette substitutes $DB at colour 0."
+    },
+    {
+      "id": "N2023-02",
+      "text": "Meter HUD ($F2CD/$F328) is reconstructed for all supported rooms as a shared presentation state machine driven by meter.hud_redraw / hud.refresh events; validated against natural Room 0 (s6) and Room 0x0D/0x0E (m1/m2) scenarios."
+    },
+    {
+      "id": "N2023-03",
+      "text": "OAM priority pass $B8A3 (Rooms 0x0E/0x0D) and Room 0x0F uses threshold 208/208/214 and stream order 8/7/1 from each scene room_script_stream; the 72-byte $052F table is the 9x6 block-map window starting at map_col-8."
+    },
+    {
+      "id": "N2023-04",
+      "text": "The $FC11 celebration popup draw ($B8ED-$BA31) is included as rendering source sprite.fc11_popup from the IR fc11_tick config/vars; it is a global presentation effect, not gameplay semantics."
+    },
+    {
+      "id": "N2023-05",
+      "text": "Rooms 0x11/0x2D/0x2E/0x2F remain in the IR/engine (v0.13/v0.14 compatibility) but are outside the Phase 20-23 multi-room presentation scope; the prototype cannot reach them through modeled transitions from Room 0."
+    }
+  ],
+  "presentation_schema": "game-ir-presentation/0.15.0",
+  "rooms": {
+    "0": {
+      "dynamic_background": {
+        "initial_pending": [
+          {
+            "patch": 44,
+            "x_arg": 13,
+            "y_arg": 4
+          },
+          {
+            "patch": 52,
+            "x_arg": 13,
+            "y_arg": 5
+          }
+        ],
+        "kind": "deferred_patch_queue",
+        "note": "Room 0 door item-use handler $8C80-$8CF1 reads door transition table entry 1 ($A5D4+13) bytes 9..12 = 0D 04 2C 34 and calls $9754 twice: (patch $2C, X=13, Y=4) and (patch $34, X=13, Y=5). The handler already emits the two ppu.tile_update_enqueued events in v0.13; v0.14 drains them one per tick through ppu_patch_queue_tick so patch 44 applies on the item-use tick and patch 52 on the following tick, matching FCEUX screenshots shot_1475 (tick 576) and shot_1476 (tick 577). FCEUX PPU nametable snapshots show the same updates one frame later (snap_1476 and snap_1477), the documented capture-latency convention.",
+        "patches": {
+          "44": {
+            "attr_byte": 136,
+            "columns": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                196,
+                197,
+                195,
+                197
+              ]
+            ],
+            "patch_id": 44,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001 ($5E/$5F observed $8001)",
+              "cpu": "$82ED",
+              "descriptor_bytes_hex": "000000c4000000c5000000c3000000c588",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B deferred enqueue",
+              "file_offset": "0x142FD",
+              "pointer_offset": "0x02EC",
+              "pointer_table_hi": "fixed:$C400+44=$02",
+              "pointer_table_lo": "fixed:$C300+44=$EC",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Replaces the 4x4 tile block at world tile coordinates (52,16)..(55,19) and the corresponding 4x4 tile attribute byte. Applied one patch per tick by $976C draining the $9754 queue; VRAM packets are written by NMI $DA92 with vertical increment ($2000 bit2) for tiles and normal increment for the attribute byte.",
+            "world_tile_col": 52,
+            "world_tile_row": 16,
+            "x_arg": 13,
+            "y_arg": 4
+          },
+          "52": {
+            "attr_byte": 168,
+            "columns": [
+              [
+                0,
+                0,
+                93,
+                95
+              ],
+              [
+                0,
+                0,
+                94,
+                96
+              ],
+              [
+                0,
+                0,
+                94,
+                96
+              ],
+              [
+                195,
+                197,
+                94,
+                96
+              ]
+            ],
+            "patch_id": 52,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001 ($5E/$5F observed $8001)",
+              "cpu": "$8375",
+              "descriptor_bytes_hex": "000000c3000000c55d5e5e5e5f606060a8",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B deferred enqueue",
+              "file_offset": "0x14385",
+              "pointer_offset": "0x0374",
+              "pointer_table_hi": "fixed:$C400+52=$03",
+              "pointer_table_lo": "fixed:$C300+52=$74",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Replaces the 4x4 tile block at world tile coordinates (52,20)..(55,23) and the corresponding 4x4 tile attribute byte. Applied one patch per tick by $976C draining the $9754 queue; VRAM packets are written by NMI $DA92 with vertical increment ($2000 bit2) for tiles and normal increment for the attribute byte.",
+            "world_tile_col": 52,
+            "world_tile_row": 20,
+            "x_arg": 13,
+            "y_arg": 5
+          }
+        },
+        "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+      },
+      "evidence": [
+        "FCEUX s0-s5 Room 0 reference captures + Phase 16-19 preserved evidence",
+        "FCEUX s6_meter_hud natural meter +4 validation"
+      ],
+      "hud_restore_palette_ref": "palette.room0_bg",
+      "notes": "Room 0 keeps the exact Phase 16-19 reconstruction (HUD raster, HUD OAM, door patches, $F4E1 auxiliary objects) and adds the shared meter HUD state machine.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.room0_bg",
+      "room_id": 0,
+      "scene_id": "room_0",
+      "sprite_palette_ref": "palette.room0_sprites_nmi",
+      "tilemap_ref": "tilemap.room0"
+    },
+    "13": {
+      "block_map_ref": "raw.room13_map",
+      "evidence": [
+        "FCEUX m1_room0e_room0d Room 0x0D checkpoints (ticks 1081..1624) incl. meter +6/+12/+18",
+        "room_13 room_script_stream entry order 7 oam_priority_pass priority_threshold 208",
+        "palette.room13_bg / palette.room13_sprites match FCEUX ref snapshot palette"
+      ],
+      "hud_restore_palette_ref": "palette.room13_bg",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.room13_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "OAM priority bit5 set when table value < threshold and attr bit4 clear.",
+        "rom_handler": "bank8:$B8A3 (called $F4B8, stream entry order 7, parameter $D0=208)",
+        "stream_order": 7,
+        "threshold": 208
+      },
+      "room_id": 13,
+      "scene_id": "room_13",
+      "sprite_palette_ref": "palette.room13_sprites",
+      "tilemap_ref": "tilemap.room13",
+      "width_blocks": 69
+    },
+    "14": {
+      "block_map_ref": "raw.room0e_map",
+      "evidence": [
+        "FCEUX m1_room0e_room0d / m2_room0e_meter / m3_room0f_lift reference captures",
+        "palette snapshot pal_1586: bg 0D 19 29 0D ... / sprites static room0e_sprites; RAM $DB=2C",
+        "room_0e room_script_stream entry order 8 oam_priority_pass priority_threshold 208",
+        "bank0:$AE0B-$AEEB region effect sprites validated against FCEUX OAM (m2 tick1900 records 175-177/174)"
+      ],
+      "hud_restore_palette_ref": "palette.room0e_bg",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.room0e_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "OAM priority bit5 set when table value < threshold and attr bit4 clear.",
+        "rom_handler": "bank8:$B8A3 (called $F4B8, stream entry order 8, parameter $D0=208)",
+        "stream_order": 8,
+        "threshold": 208
+      },
+      "region_effect": {
+        "chain_attr": 34,
+        "chain_tile": 174,
+        "chain_world_x": 1304,
+        "chain_y_delta": 236,
+        "chain_y_min": 119,
+        "chain_y_step": -8,
+        "descriptor_ref": "metasprite.descriptors_E383",
+        "evidence": [
+          "bank0:$AE0B-$AE2A index/timer selection ($0748, $48>>3&3 + $74)",
+          "bank0:$AE2B-$AE72 F84C overlap and dx<3/$60 meter hazard / $35 offset",
+          "bank0:$AE96-$AEA5 Y anchor $8F + ($0748? -4) + $35",
+          "bank0:$AEB6-$AEBA JSR $D63E metasprite draw index $34 at world x $051C",
+          "bank0:$AEBD-$AEE9 $D7BF vertical tile $AE attr $22 chain at world x $0518"
+        ],
+        "frame_index_base": 116,
+        "frame_mask": 3,
+        "frame_shift": 3,
+        "frame_var": "frame",
+        "hazard_dx_lt": 3,
+        "left_x_hi_var": "scroll.left_x_hi",
+        "left_x_var": "scroll.left_x",
+        "metasprite_index_idle": 116,
+        "metasprite_index_timer": 120,
+        "metasprite_world_x": 1308,
+        "meter_mode_var": "player.mode",
+        "offset_span": 30,
+        "overlap_center_x": 1300,
+        "overlap_center_y": 176,
+        "overlap_half_h": 40,
+        "overlap_half_w": 40,
+        "player_screen_y_var": "player.screen_y",
+        "player_world_x_var": "player.world_x",
+        "rom_routine": "bank0:$AE0B-$AEEB (room_0e room_script_stream order 6 region_meter_effect)",
+        "sprite_source": "sprite.room0e.region_effect",
+        "timer_var": "script.ae0b_timer"
+      },
+      "room_id": 14,
+      "scene_id": "room_0e",
+      "sprite_palette_ref": "palette.room0e_sprites",
+      "tilemap_ref": "tilemap.room0e",
+      "width_blocks": 78
+    },
+    "15": {
+      "block_map_ref": "raw.room15_map",
+      "evidence": [
+        "FCEUX m3_room0f_lift Room 0x0F checkpoints (ticks 944..1895): entry, hidden secret, T13 record 59 pickup, lift item use/ride",
+        "room_15 room_script_stream entry order 1 oam_priority_pass priority_threshold 214",
+        "palette snapshot frame 3705 + RAM $DB=2C"
+      ],
+      "hud_restore_palette_ref": "palette.room15_bg",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.room15_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Runs before meter_bonus/lift stream entries, so those later sprites keep their original attrs.",
+        "rom_handler": "bank8:$B8A3 (called $F4B8, stream entry order 1, parameter $D6=214)",
+        "stream_order": 1,
+        "threshold": 214
+      },
+      "room_id": 15,
+      "scene_id": "room_15",
+      "sprite_palette_ref": "palette.room15_sprites",
+      "tilemap_ref": "tilemap.room15",
+      "width_blocks": 85
+    }
+  },
+  "schema": "rom-inspector-phase20-23-multi-room-presentation/1",
+  "shared_raster_hud": {
+    "canvas": {
+      "height": 224,
+      "note": "FCEUX 256x224 visible crop: PPU scanlines 8..231. Canvas row y = PPU scanline y+8 (matches Phase 15 reference screenshots 1:1). PPU scanlines 0..7 and 232..239 are outside this viewport; playfield rows 8..191 and HUD rows 197..228 are fully represented.",
+      "source_ppu_scanlines": [
+        8,
+        231
+      ],
+      "width": 256
+    },
+    "frame_counter": {
+      "evidence": [
+        "validation:FCEUX $48 == (IR frame + 4) & 0xFF every tick (Phase 15 D15-06)",
+        "bank0:$87E4-$882C reads $0048 for meter bonus animation tile/attr phase",
+        "player idle-composite metasprite selection reads the same $0048 phase"
+      ],
+      "ir_var": "frame",
+      "note": "Presentation-only calibration: the IR models $0048 as frame starting at 1 at tick 0 while FCEUX $48 is 5 (boot-phase offset +4 documented in Phase 15). Gameplay state comparison keeps the classified frame-offset difference; rendering evaluates original $0048-driven sprite animation using (frame + 4) & 0xFF so reference screenshots match at all checkpoints.",
+      "offset": 4
+    },
+    "hud": {
+      "oam_overlay": {
+        "inventory_groups": {
+          "attr": 32,
+          "clamp_rules": [
+            {
+              "comparison": "lt",
+              "set_x": 20,
+              "slots": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "threshold": 84
+            },
+            {
+              "comparison": "ge",
+              "set_x": 20,
+              "slots": [
+                14,
+                15,
+                16,
+                17
+              ],
+              "threshold": 160
+            }
+          ],
+          "first_slot": 2,
+          "group_count": 4,
+          "item_vars": [
+            "queue.a0",
+            "queue.a1",
+            "queue.a2",
+            "queue.a3"
+          ],
+          "note": "fixed:$C01A-$C0AE builds four 2x2 groups (OAM slots 2-17) from queue.a0..a3 and queue.timer0..3: tile = ($D7 + 4*queue.a[g]) + layout offset (8-bit wrap), y rows $CC/$D4, attr $20, x = base[g] + queue.timer[g] (+8 for right column). fixed:$C100-$C126 clamps slots 2-5 when x<$54 and slots 14-17 when x>=$A0 to x=$14. Slot 0 is the sprite-0 split marker. Verified exactly against FCEUX $0200 dumps at ticks 0, 331, 332, 400, 403, 576, 577, 600.",
+          "slots_per_group": 4,
+          "tile_base": 215,
+          "tile_layout": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "x_bases": [
+            72,
+            96,
+            120,
+            144
+          ],
+          "x_group_step": 24,
+          "x_offset_vars": [
+            "queue.timer0",
+            "queue.timer1",
+            "queue.timer2",
+            "queue.timer3"
+          ],
+          "y_rows": [
+            204,
+            212
+          ]
+        },
+        "slot0_marker": {
+          "attr": 0,
+          "slot": 0,
+          "tile": 0,
+          "x": 0,
+          "y": 191
+        }
+      },
+      "overlay_source": "rendering.hud_overlays",
+      "palette_ref": "palette.hud_raster",
+      "tilemap_ref": "tilemap.hud_raster",
+      "visible_tilemap_rows": [
+        1,
+        4
+      ]
+    },
+    "raster": {
+      "forced_blank": [
+        {
+          "color_from": "room_playfield_backdrop",
+          "note": "before bank8 $813A $3F00=$0D write lands: PPU outputs current backdrop RAM $DB",
+          "ppu_scanlines": [
+            193,
+            194
+          ]
+        },
+        {
+          "color_index": 13,
+          "note": "after $3F00=$0D HUD palette write",
+          "ppu_scanlines": [
+            195,
+            196
+          ]
+        },
+        {
+          "color_index": 13,
+          "note": "bank8 $81E5/$82A1 forced blank after HUD window",
+          "ppu_scanlines": [
+            229,
+            239
+          ]
+        }
+      ],
+      "hud_sprite_window": {
+        "behind_background_from": "attr_bit5",
+        "left_column_clip_scanlines": [
+          197,
+          204
+        ],
+        "note": "$81B4 sets $2001=$1E at ~scanline 205, $81DB $2001=$0E at ~scanline 220; sprite priority follows OAM attr bit5.",
+        "ppu_mask": 30,
+        "ppu_scanlines": [
+          205,
+          220
+        ]
+      },
+      "hud_window": {
+        "canvas_rows": [
+          189,
+          220
+        ],
+        "coarse_y_preset": 25,
+        "left_column_clip": {
+          "color_index": 13,
+          "ppu_scanlines": [
+            197,
+            204
+          ],
+          "x_pixels": [
+            0,
+            7
+          ]
+        },
+        "mirroring": "vertical",
+        "nametable_base": 3,
+        "note": "Shared bank8 $817B-$819F HUD raster window used in every gameplay room.",
+        "palette_ref": "palette.hud_raster",
+        "ppu_ctrl": 147,
+        "ppu_mask_bg_only": 8,
+        "ppu_mask_full": 30,
+        "ppu_mask_sprites_off": 14,
+        "ppu_scanlines": [
+          197,
+          228
+        ],
+        "source_tilemap_rows": [
+          1,
+          4
+        ],
+        "tilemap_ref": "tilemap.hud_raster"
+      },
+      "loading_color_index": 13,
+      "palette_state": {
+        "hud_palette_writes": [
+          {
+            "order": 1,
+            "ppu_addr": "$3F02",
+            "source": "bank8:$811A",
+            "value": 22
+          },
+          {
+            "order": 2,
+            "ppu_addr": "$3F03",
+            "source": "bank8:$811F",
+            "value": 38
+          },
+          {
+            "order": 3,
+            "ppu_addr": "$3F00",
+            "source": "bank8:$813A",
+            "value": 13
+          },
+          {
+            "order": 4,
+            "ppu_addr": "$3F01",
+            "source": "bank8:$813F",
+            "value": 6
+          },
+          {
+            "order": 5,
+            "ppu_addr": "$3F05",
+            "source": "bank8:$8161",
+            "value": 41
+          },
+          {
+            "order": 6,
+            "ppu_addr": "$3F06",
+            "source": "bank8:$8166",
+            "value": 25
+          },
+          {
+            "order": 7,
+            "ppu_addr": "$3F07",
+            "source": "bank8:$816B",
+            "value": 38
+          }
+        ],
+        "nmi_sprite_palette_write": {
+          "count": 7,
+          "ppu_addr": "$3F19",
+          "source": "fixed:$DA92/$DAB8 NMI queue packet observed every frame 895-910; result palette.room0_sprites_nmi",
+          "values": [
+            13,
+            16,
+            21,
+            13,
+            13,
+            38,
+            54
+          ]
+        },
+        "playfield_palette_rule": {
+          "backdrop_color_from": "$room.playfield_backdrop_color",
+          "colors_1_15_from": "room.playfield_palette_ref[1:16]",
+          "source": "fixed:$D43E NMI writes $3F00=RAM $DB; RAM $DC-$EA holds palette bytes 1..15"
+        },
+        "ppu_write_timeline": [
+          {
+            "pc": "$D43E-$D49A",
+            "phase": "vblank_nmi",
+            "writes": [
+              "$2001=00",
+              "$3F00=0D",
+              "queue $3F19 (7 bytes)",
+              "$2001=1E",
+              "$2000=90",
+              "$2005=00 x2",
+              "$2003=00",
+              "$4014=02 OAM DMA"
+            ]
+          },
+          {
+            "pc": "$80E7-$80EB",
+            "phase": "sprite0_wait",
+            "writes": [
+              "BIT $2002 / BVC (waits sprite-0 hit bit 6)"
+            ]
+          },
+          {
+            "pc": "$80F8-$816E",
+            "phase": "hud_setup_blank",
+            "writes": [
+              "$2000=00",
+              "$2001=00",
+              "$3F02=16",
+              "$3F03=26",
+              "$3F00=0D",
+              "$3F01=06",
+              "$3F05=29",
+              "$3F06=19",
+              "$3F07=26"
+            ]
+          },
+          {
+            "pc": "$817B-$819C",
+            "phase": "hud_scroll_nt",
+            "writes": [
+              "$2006=07",
+              "$2006=20",
+              "$2001=08",
+              "$2000=93",
+              "$2005=00 x2"
+            ]
+          },
+          {
+            "pc": "$81AC-$81AF",
+            "phase": "hud_oam_build",
+            "writes": [
+              "JSR $C01A",
+              "JSR $C100"
+            ]
+          },
+          {
+            "pc": "$81B2-$81B4",
+            "phase": "hud_sprites_on",
+            "writes": [
+              "$2001=1E"
+            ]
+          },
+          {
+            "pc": "$81D7-$81DB",
+            "phase": "hud_sprites_off",
+            "writes": [
+              "$2001=0E"
+            ]
+          },
+          {
+            "pc": "$81E3-$81EB",
+            "phase": "hud_end_blank",
+            "writes": [
+              "$2001=00",
+              "$2000=00"
+            ]
+          },
+          {
+            "pc": "$8200-$82A7",
+            "phase": "restore_palette",
+            "writes": [
+              "$3F00-$3F0F = RAM $DC-$EA",
+              "$2001=10",
+              "$2000=90"
+            ]
+          }
+        ],
+        "restore_rule": {
+          "hud_restore_palette_ref": "$room.hud_restore_palette_ref",
+          "source": "bank8:$8200-$8291 writes $3F00=$0D then 15 bytes from RAM $DC-$EA",
+          "writes_3f00_color": 13,
+          "writes_3f01_3f0f_from": "room.hud_restore_palette_ref[1:16]"
+        },
+        "room_runtime_playfield_palettes": {
+          "0": [
+            13,
+            44,
+            22,
+            6,
+            13,
+            32,
+            41,
+            6,
+            13,
+            6,
+            22,
+            38,
+            13,
+            6,
+            29,
+            16
+          ],
+          "13": [
+            44,
+            25,
+            41,
+            13,
+            13,
+            39,
+            38,
+            13,
+            13,
+            22,
+            38,
+            13,
+            13,
+            25,
+            22,
+            13
+          ],
+          "14": [
+            44,
+            25,
+            41,
+            13,
+            13,
+            39,
+            38,
+            13,
+            13,
+            22,
+            38,
+            13,
+            13,
+            25,
+            22,
+            13
+          ],
+          "15": [
+            44,
+            25,
+            41,
+            13,
+            13,
+            39,
+            21,
+            13,
+            13,
+            22,
+            38,
+            13,
+            13,
+            25,
+            22,
+            13
+          ]
+        },
+        "sprite_palette_rule": "Room 0: NMI queue packet at $3F19-$3F1F (7 bytes 0D 10 15 0D 0D 26 36) queued every frame by the Room 0 room-ready script entry bank0:$BDE3 (packet $BDD9, $074B=0) -> palette.room0_sprites_nmi. Rooms 0x0E/0x0D/0x0F: static sprite palettes loaded by $C19F; FCEUX reference palette snapshots match palette.room0e/room13/room15_sprites."
+      },
+      "playfield": {
+        "canvas_rows": [
+          0,
+          183
+        ],
+        "note": "NMI $D43E sets $3F00=RAM $DB (room backdrop) and playfield colours 1..15 come from palette.<room>_bg[1:16] (RAM $DC-$EA); scroll is the existing IR scroll stream.",
+        "palette_ref": "$room.playfield_palette_ref",
+        "ppu_scanlines": [
+          8,
+          191
+        ],
+        "scroll": "camera",
+        "sprite_palette_ref": "$room.sprite_palette_ref"
+      },
+      "sprite0": {
+        "hit_scanline": 192,
+        "note": "Shared sprite-0 marker in OAM slot 0; bank8 $80E7 BIT $2002/BVC waits for hit flag.",
+        "oam_record": [
+          191,
+          0,
+          0,
+          0
+        ],
+        "oam_slot": 0
+      },
+      "transition_scanline": {
+        "backdrop_from": "$room.playfield_backdrop_color",
+        "background": {
+          "coarse_x": 0,
+          "color_source": "playfield_palette_palette0_color3",
+          "nametable_row": 24,
+          "palette_index": 0,
+          "tile": 210,
+          "x_end": 7,
+          "x_start": 1
+        },
+        "canvas_row": 184,
+        "dot_timing_note": "Same bank8 $80E7/$80FF sprite-0 wait and mid-scanline $2001=0 in every room. Pre-blank background colour is palette0 colour3 (Room 0 $06; Rooms 0x0E/0x0D/0x0F $0D) and backdrop is RAM $DB (Room 0 $0D; other supported rooms $2C). Observed pre-blank extent spans 0..7 px across frames (FCEUX s6/m1/m2/m3); nominal 7 px x=1..7 modelled; sub-scanline CPU/PPU dot phase is a classified non-mandatory timing difference.",
+        "ppu_scanline": 192,
+        "sprite0_pixel": {
+          "color_index": 13,
+          "x": 0
+        }
+      }
+    }
+  }
+}

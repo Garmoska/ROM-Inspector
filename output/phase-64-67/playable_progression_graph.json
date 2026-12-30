@@ -1,0 +1,3365 @@
+{
+ "schema": "dizzy-phase64-67-playable-progression-graph/1",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "room_classification_summary": {
+  "ordinary_rooms": 50,
+  "categories": [
+   "required_progression",
+   "optional_naturally_accessible",
+   "alternative_route",
+   "conditional",
+   "special_entry",
+   "unused_or_inaccessible"
+  ],
+  "rom_derived_reachability": {
+   "naturally_reachable": [
+    "0x00",
+    "0x03",
+    "0x08",
+    "0x09",
+    "0x0A",
+    "0x0B",
+    "0x0C",
+    "0x0D",
+    "0x0E",
+    "0x0F",
+    "0x11",
+    "0x12",
+    "0x13",
+    "0x14",
+    "0x15",
+    "0x16",
+    "0x17",
+    "0x18",
+    "0x19",
+    "0x1A",
+    "0x1B",
+    "0x1C",
+    "0x1D",
+    "0x1E",
+    "0x1F",
+    "0x20",
+    "0x21",
+    "0x25",
+    "0x26",
+    "0x27",
+    "0x28",
+    "0x29",
+    "0x2A",
+    "0x2B",
+    "0x2D",
+    "0x31"
+   ],
+   "conditional_closure": [
+    "0x00",
+    "0x01",
+    "0x02",
+    "0x03",
+    "0x04",
+    "0x05",
+    "0x06",
+    "0x07",
+    "0x08",
+    "0x09",
+    "0x0A",
+    "0x0B",
+    "0x0C",
+    "0x0D",
+    "0x0E",
+    "0x0F",
+    "0x11",
+    "0x12",
+    "0x13",
+    "0x14",
+    "0x15",
+    "0x16",
+    "0x17",
+    "0x18",
+    "0x19",
+    "0x1A",
+    "0x1B",
+    "0x1C",
+    "0x1D",
+    "0x1E",
+    "0x1F",
+    "0x20",
+    "0x21",
+    "0x22",
+    "0x23",
+    "0x24",
+    "0x25",
+    "0x26",
+    "0x27",
+    "0x28",
+    "0x29",
+    "0x2A",
+    "0x2B",
+    "0x2D",
+    "0x2E",
+    "0x2F",
+    "0x31"
+   ],
+   "controlled_state_only": [
+    "0x10"
+   ],
+   "special_entry_rooms": {
+    "0x32": {
+     "classification": "reachable_through_special_entry",
+     "confidence": "high",
+     "effect": "always rewrites $93 to 0x18 (room 0x18); when arrival screen_y ($A3) < 0x32 and world_x hi ($9D) == 0 and world_x lo ($9C) < 0xC0, sets world_x lo = 0xC0 (clamped landing in room 0x18); no T01 header load, no T02/T13 data.",
+     "entry_condition": "room id $93 == 0x32 (reached only via exit-list target 0x32 from room 0x21 bottom)",
+     "entry_id": "0x32",
+     "evidence": [
+      "phase7:room_headers[room_id=0x32] anomaly",
+      "fixed/bank0:$8485-$84A2",
+      "phase7:exit_lists[0x21][1] -> target 50 (0x32)"
+     ],
+     "kind": "special_redirect_entry",
+     "ordinary_room": false,
+     "reachability_basis": "entered from room 0x21 bottom exit (0x21 reachable via 0x18 top exit world_x in (1400,1500]); redirects into room 0x18",
+     "rom_code": [
+      "bank0:$8485-$84A2"
+     ],
+     "spawn_rule": {
+      "clamp_world_x_min_if_top": 192,
+      "screen_y_lt": 50,
+      "world_x_hi_eq": 0
+     },
+     "t01_pointer_hex": "$8FD6",
+     "t01_pointer_is_standard_header": false,
+     "target_room": 24,
+     "target_room_hex": "0x18"
+    },
+    "0x33": {
+     "classification": "unused_or_unreferenced",
+     "confidence": "high",
+     "effect": "JSR $81C2: clears $9D/$9F/$03C0/$03D7, sets world_x=$00A2 (162), screen_y=$0040 (64), $91/$92=0, $03C6=0x01 and room $93=0x2E; enters room 0x2E",
+     "entry_condition": "room id $93 == 0x33; only ROM reference is room 0x12 top exit record $C787 threshold 65535 (selected when world_x > 4900); room 0x12 width is 96 blocks = 3072 px, so the guard is unsatisfiable within room bounds",
+     "entry_id": "0x33",
+     "evidence": [
+      "phase7:room_headers anomaly room 0x33",
+      "phase7:exit_lists[0x12][2] $C787",
+      "fixed:$C713-$C73B threshold selection",
+      "bank0:$84A5-$84AB",
+      "bank0:$81C2-$81F0"
+     ],
+     "kind": "special_redirect_entry",
+     "ordinary_room": false,
+     "reachability_basis": "ROM exit guard threshold 4900 exceeds room 0x12 max world_x 3072; no other reference exists (static unsatisfiable condition)",
+     "rom_code": [
+      "bank0:$84A5-$84AB",
+      "bank0:$81C2-$81F0"
+     ],
+     "spawn_rule": {
+      "screen_y": 64,
+      "world_x": 162
+     },
+     "t01_pointer_hex": null,
+     "target_room": 46,
+     "target_room_hex": "0x2E",
+     "unresolved": [
+      "Whether the guard was intended for an out-of-bounds/glitch state is not established; the record condition is unsatisfiable with room 0x12 width 3072."
+     ]
+    },
+    "0x7A": {
+     "bank_switched": 12,
+     "branches": [
+      {
+       "condition": "dynamic saved room $88 (same room as caller)",
+       "spawn_screen_y": "$89",
+       "target_kind": "saved_room",
+       "target_room": null,
+       "target_room_hex": null
+      }
+     ],
+     "classification": "unknown",
+     "confidence": "low",
+     "effect": "saves player state ($E129), clears $60-$89 ($E11F), runs bank 12 $8001, restores ($E142), sets room=$88, screen_y=$89",
+     "entry_condition": "exit-list target 0x7A from room 0x00 bottom ($C73F, screen_y >= 0xBE); the handler restores the saved room ($88) and screen_y ($89) written by bank0 $8B89/$8B8F",
+     "entry_id": "0x7A",
+     "evidence": [
+      "fixed:$E190-$E1AD",
+      "bank0:$8B89-$8B8F",
+      "phase7:exit_lists[0x00][1] $C73F"
+     ],
+     "handler_cpu": "$E190-$E1AD",
+     "kind": "special_stub_handler",
+     "ordinary_room": false,
+     "reachability_basis": "exit-list entry from room 0 bottom is ROM-defined but natural reachability of screen_y >= 190 in room 0 is not established (floor geometry); the saved-room path ($8B89) is linked to special T13 record-use handling",
+     "unresolved": [
+      "Natural trigger condition for room 0 bottom exit / saved $88/$89 path is not fully resolved; bank-12 subgame body is out of presentation scope."
+     ]
+    },
+    "0x7B": {
+     "bank_switched": 9,
+     "branches": [
+      {
+       "condition": "unconditional return after bank 9 subgame",
+       "evidence_cpu": "$E350-$E371",
+       "literal_hex": "$0416",
+       "spawn_screen_y": 176,
+       "spawn_world_x": 1046,
+       "target_room": 34,
+       "target_room_hex": "0x22"
+      },
+      {
+       "condition": "alternate static code path $E372-$E382 (not referenced by dispatch)",
+       "evidence_cpu": "$E372-$E382",
+       "literal_hex": "$03F2",
+       "reachable_from_dispatch": false,
+       "spawn_screen_y": 176,
+       "spawn_world_x": 1010,
+       "target_room": 34,
+       "target_room_hex": "0x22"
+      }
+     ],
+     "classification": "reachable_through_special_entry",
+     "confidence": "high",
+     "effect": "runs bank 9 $8001 then returns to room 0x22 at world_x 1046, screen_y 176",
+     "entry_condition": "exit-list target 0x7B from room 0x22 top ($C811, world_x > 1000) OR the $03CA secret combo in room 0 selecting offset 2? (0x79 + $03CA produces 0x7C..0x7F only; 0x7B is exit-list only)",
+     "entry_id": "0x7B",
+     "evidence": [
+      "fixed:$E350-$E371",
+      "fixed:$E372-$E382",
+      "phase7:exit_lists[0x22][1] $C811",
+      "bank0:$83F8-$8441 stub dispatch"
+     ],
+     "handler_cpu": "$E350-$E371",
+     "kind": "special_stub_handler",
+     "ordinary_room": false,
+     "reachability_basis": "room 0x22 is reachable via room 0x24 -> 0x23 -> 0x22 when room 0x20 scripted door 7 (record 62) is used; exit from 0x22 top returns to 0x22",
+     "unresolved": [
+      "Bank-9 minigame body is not reconstructed in Phase 24-27."
+     ]
+    },
+    "0x7C": {
+     "bank_switched": 11,
+     "branches": [
+      {
+       "condition": "bank-11 result == 0",
+       "evidence_cpu": "$E33F-$E34F",
+       "literal_hex": "$06F8,$90",
+       "spawn_screen_y": 144,
+       "spawn_world_x": 1784,
+       "target_room": 29,
+       "target_room_hex": "0x1D"
+      },
+      {
+       "condition": "bank-11 result != 0",
+       "evidence_cpu": "$E32E-$E33E",
+       "literal_hex": "$03E0,$A0",
+       "spawn_screen_y": 160,
+       "spawn_world_x": 992,
+       "target_room": 44,
+       "target_room_hex": "0x2C"
+      }
+     ],
+     "classification": "reachable_through_special_entry",
+     "confidence": "medium",
+     "effect": "selects bank 11 subgame input from $03CA / world_x hi==$FF / inventory record $25; runs bank 11 $8001; result A: 0 -> room 0x1D (world_x 1784, screen_y 144); nonzero -> room 0x2C (world_x 992, screen_y 160)",
+     "entry_condition": "exit-list target 0x7C from room 0x1D top ($C7E1, world_x > 300) OR $03CA == 3 secret combo in room 0 (A+B+Direction at room 0 spot) before an exit",
+     "entry_id": "0x7C",
+     "evidence": [
+      "fixed:$E2F6-$E34F",
+      "phase7:exit_lists[0x1D][1] $C7E1",
+      "bank0:$83F8-$8441 stub dispatch",
+      "bank0:$8A63-$8AA2 $03CA combo"
+     ],
+     "handler_cpu": "$E2F6-$E34F",
+     "kind": "special_stub_handler",
+     "ordinary_room": false,
+     "reachability_basis": "entry room 0x1D natural via 0x13 top exit; outcome to 0x2C depends on bank-11 minigame result (branch condition decoded, outcome not observed)",
+     "unresolved": [
+      "Bank-11 minigame body/result distribution not reconstructed; $03CA combo is a special input mechanism in room 0."
+     ]
+    },
+    "0x7D": {
+     "bank_switched": 13,
+     "branches": [
+      {
+       "condition": "result == 0",
+       "evidence_cpu": "$E274-$E29A",
+       "literal_hex": "$00A2,$40",
+       "spawn_screen_y": 64,
+       "spawn_world_x": 162,
+       "target_room": 46,
+       "target_room_hex": "0x2E"
+      },
+      {
+       "condition": "result == 1",
+       "evidence_cpu": "$E285-$E29A",
+       "extra_state": "JSR $D0C8(A=3)",
+       "literal_hex": "$05D0,$28",
+       "spawn_screen_y": 40,
+       "spawn_world_x": 1488,
+       "target_room": 46,
+       "target_room_hex": "0x2E"
+      },
+      {
+       "condition": "result == 2",
+       "evidence_cpu": "$E29F-$E2B4",
+       "extra_state": "$03D7=2",
+       "literal_hex": "$0B10,$60",
+       "spawn_screen_y": 96,
+       "spawn_world_x": 2832,
+       "target_room": 18,
+       "target_room_hex": "0x12"
+      },
+      {
+       "condition": "result == 3",
+       "evidence_cpu": "$E2B9-$E2D1",
+       "extra_state": "$CF/$D0/$D1=0",
+       "literal_hex": "$07EC,$78",
+       "spawn_screen_y": 120,
+       "spawn_world_x": 2028,
+       "target_room": 24,
+       "target_room_hex": "0x18"
+      },
+      {
+       "condition": "result >= 4 (default)",
+       "evidence_cpu": "$E2D2-$E2F5",
+       "extra_state": "$CF=0x1E,$D0=1,$D1=1,$AC=0,JSR $D0C8(A=5)",
+       "literal_hex": "$0010,$1D",
+       "spawn_screen_y": 29,
+       "spawn_world_x": 16,
+       "target_room": 30,
+       "target_room_hex": "0x1E"
+      }
+     ],
+     "classification": "reachable_through_special_entry",
+     "confidence": "medium",
+     "effect": "runs bank 13 $8013 mine-cart minigame; result A selects destination",
+     "entry_condition": "exit-list target 0x7D from room 0x2E top ($C859, world_x <= 200; also the in-room mine-cart trigger $99A2 sets anim_state $1D and drives this top exit) OR $03CA == 4 secret combo",
+     "entry_id": "0x7D",
+     "evidence": [
+      "fixed:$E25D-$E2F5",
+      "phase7:exit_lists[0x2E][0] $C859",
+      "bank0:$99A2-$99F7 mine_cart_trigger",
+      "bank0:$83F8-$8441 stub dispatch"
+     ],
+     "handler_cpu": "$E25D-$E2F5",
+     "kind": "special_stub_handler",
+     "ordinary_room": false,
+     "reachability_basis": "entry room 0x2E reachable via natural route D3; mine-cart trigger $99A2 active at world_x<0x87; special outcome branches static only",
+     "unresolved": [
+      "Bank-13 mine cart minigame body/result distribution not reconstructed."
+     ]
+    },
+    "0x7E": {
+     "bank_switched": 14,
+     "branches": [
+      {
+       "condition": "result == 2",
+       "evidence_cpu": "$E1FA-$E222",
+       "extra_state": "$C5=0,$C6=0,$C0=$B0,$C3/$C4=$BD16",
+       "literal_hex": "$0032,$01",
+       "spawn_screen_y": 1,
+       "spawn_world_x": 50,
+       "target_room": 31,
+       "target_room_hex": "0x1F"
+      },
+      {
+       "condition": "result == 3",
+       "evidence_cpu": "$E223-$E24B",
+       "extra_state": "$C5=$E5,$C6=$FF,$C0=$90,$C3/$C4=$BD16",
+       "literal_hex": "$0014,$01",
+       "spawn_screen_y": 1,
+       "spawn_world_x": 20,
+       "target_room": 29,
+       "target_room_hex": "0x1D"
+      },
+      {
+       "condition": "default",
+       "evidence_cpu": "$E24C-$E25C",
+       "literal_hex": "$0190,$50",
+       "spawn_screen_y": 80,
+       "spawn_world_x": 400,
+       "target_room": 19,
+       "target_room_hex": "0x13"
+      }
+     ],
+     "classification": "reachable_through_special_entry",
+     "confidence": "medium",
+     "effect": "runs bank 14 $8001; result A selects destination",
+     "entry_condition": "exit-list target 0x7E from room 0x13 bottom ($C793) or room 0x1E top ($C7F0, world_x > 2500) OR $03CA == 5 secret combo",
+     "entry_id": "0x7E",
+     "evidence": [
+      "fixed:$E1E7-$E25C",
+      "phase7:exit_lists[0x13][1] $C793",
+      "phase7:exit_lists[0x1E][2] $C7F0",
+      "bank0:$83F8-$8441 stub dispatch"
+     ],
+     "handler_cpu": "$E1E7-$E25C",
+     "kind": "special_stub_handler",
+     "ordinary_room": false,
+     "reachability_basis": "entry room 0x13 naturally observed via 0x0F bottom-left probe (tick 1522, frame 2421) and 0x1E top static route",
+     "unresolved": [
+      "Bank-14 minigame body/result distribution not reconstructed."
+     ]
+    },
+    "0x7F": {
+     "bank_switched": 10,
+     "branches": [
+      {
+       "condition": "result == 0",
+       "evidence_cpu": "$E1C3-$E1E6",
+       "literal_hex": "$0474,$50",
+       "spawn_screen_y": 80,
+       "spawn_world_x": 1140,
+       "target_room": 26,
+       "target_room_hex": "0x1A"
+      },
+      {
+       "condition": "result != 0",
+       "evidence_cpu": "$E1C3-$E1E6",
+       "literal_hex": "$0316,$80",
+       "spawn_screen_y": 128,
+       "spawn_world_x": 790,
+       "target_room": 18,
+       "target_room_hex": "0x12"
+      }
+     ],
+     "classification": "reachable_through_special_entry",
+     "confidence": "medium",
+     "effect": "runs bank 10 $8001; result A: 0 -> room 0x1A (world_x 1140, screen_y 80); nonzero -> room 0x12 (world_x 790, screen_y 128)",
+     "entry_condition": "exit-list target 0x7F from room 0x1A bottom ($C7CF, world_x > 1160) OR $03CA == 6 secret combo",
+     "entry_id": "0x7F",
+     "evidence": [
+      "fixed:$E1AE-$E1E6",
+      "phase7:exit_lists[0x1A][2] $C7CF",
+      "bank0:$83F8-$8441 stub dispatch"
+     ],
+     "handler_cpu": "$E1AE-$E1E6",
+     "kind": "special_stub_handler",
+     "ordinary_room": false,
+     "reachability_basis": "entry room 0x1A reachable via 0x1F top / 0x1B top; special outcome static only",
+     "unresolved": [
+      "Bank-10 minigame body/result distribution not reconstructed."
+     ]
+    }
+   }
+  },
+  "note": "Phase 64-67 natural-input coverage actually executed: rooms 0x00, 0x0E, 0x0D (segments 1-2); other room reachability remains ROM static/graph evidence and controlled-entry validation. Completion does not require visiting every optional room."
+ },
+ "special_entry_corrections_phase64_67": {
+  "0x7C": {
+   "natural_entry": "room 0x1D $944A doorway trigger: room 0x1D + item.flag_0722 == 0x82 (portcullis winch) + overlap(1784,144,40,10) during item-use scan -> world_x high=0xFF, screen_y=0x0A -> top exit dispatch 0x7C; crossbow record 0x25 in queue.b1-b3 selects bank11 arg=1 gameplay, else arg=0",
+   "implementation": "engine._archery_doorway_trigger (Phase 64-67 CORR-64-02)",
+   "verified_by": "tests/game_ir/test_phase64_67.py::test_room1d_archery_doorway_trigger_natural_input"
+  },
+  "0x7B": "room 0x22 top exit after 250 stars (popup_value==0); Showdown bank 9",
+  "0x7D": "room 0x2E top exit wx<=200 or mine-cart trigger (bank 13)",
+  "0x7E": "room 0x13 bottom / room 0x1E top >2500 (bank 14)",
+  "0x7F": "room 0x1A bottom wx>1160 / room 0x26 bottom (bank 10)",
+  "0x7A": "room 0x00 bottom / hidden checkpoint pickup hook (bank 12, screen body residual)"
+ },
+ "rooms": [
+  {
+   "room_id": 0,
+   "room_hex": "0x00",
+   "classification": "naturally_reachable",
+   "naturally_observed": true,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "observed_natural_and_static",
+    "natural_closure": true,
+    "natural_runtime_observed": true,
+    "via_special_entry": false
+   },
+   "description_text": "HOMmE SWwEET HOMmE! / YOU ARE IN YOUR VERY OWwN / TREEHOUSE HUT,",
+   "region": "Yolkfolk Treehouses: Interiors",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 122,
+      "special_entry": "0x7A",
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room0_to_room0e",
+     "target_room": 14,
+     "trigger_x": 430,
+     "trigger_y": 170
+    }
+   ],
+   "objects": [
+    {
+     "record": 9,
+     "world_x": 100,
+     "screen_y": 40
+    }
+   ]
+  },
+  {
+   "room_id": 1,
+   "room_hex": "0x01",
+   "classification": "conditionally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "A PEACEFUL ATMmOSPHERE / ENGULFS YOU IN dYLANS HUT. / YOU'RE",
+   "region": "Yolkfolk Treehouses: Interiors",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room01_scripted_11",
+     "target_room": 10,
+     "trigger_x": 334,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 46,
+     "world_x": 250,
+     "screen_y": 240
+    }
+   ]
+  },
+  {
+   "room_id": 2,
+   "room_hex": "0x02",
+   "classification": "conditionally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "OH WwOE! YOU FEEL SO SAD / STANDING IN dAISY'S EMmPTY / HUT,",
+   "region": "Yolkfolk Treehouses: Interiors",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room02_scripted_16",
+     "target_room": 13,
+     "trigger_x": 238,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 13,
+     "world_x": 110,
+     "screen_y": 158
+    },
+    {
+     "record": 50,
+     "world_x": 170,
+     "screen_y": 134
+    }
+   ]
+  },
+  {
+   "room_id": 3,
+   "room_hex": "0x03",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU ARE IN THE MmEETING / HALL, BUT NOBODY ELSE IS / AROUND. YOU ARE",
+   "region": "Yolkfolk Treehouses: Interiors",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room03_scripted_15",
+     "target_room": 13,
+     "trigger_x": 462,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 16,
+     "world_x": 60,
+     "screen_y": 118
+    }
+   ]
+  },
+  {
+   "room_id": 4,
+   "room_hex": "0x04",
+   "classification": "conditionally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU FEEL SO COMmFORTABLE / IN dORA'S HOMmELY HUT, AND / YOU'RE",
+   "region": "Yolkfolk Treehouses: Interiors",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room04_scripted_10",
+     "target_room": 9,
+     "trigger_x": 236,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 36,
+     "world_x": 130,
+     "screen_y": 126
+    }
+   ]
+  },
+  {
+   "room_id": 5,
+   "room_hex": "0x05",
+   "classification": "conditionally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN GRAND dIZZY'S / HUT NEAR A LARGE CAST IRON / COOKING CAULDRON,",
+   "region": "Yolkfolk Treehouses: Interiors",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room05_scripted_12",
+     "target_room": 11,
+     "trigger_x": 236,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 3,
+     "world_x": 590,
+     "screen_y": 240
+    },
+    {
+     "record": 48,
+     "world_x": 148,
+     "screen_y": 240
+    },
+    {
+     "record": 55,
+     "world_x": 310,
+     "screen_y": 62
+    }
+   ]
+  },
+  {
+   "room_id": 6,
+   "room_hex": "0x06",
+   "classification": "conditionally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YAWwN! JUST BEING HERE IN / dOZY'S HUT MmAKES YOU FEEL / TIRED. YOU ARE",
+   "region": "Yolkfolk Treehouses: Interiors",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room06_scripted_9",
+     "target_room": 8,
+     "trigger_x": 74,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 39,
+     "world_x": 173,
+     "screen_y": 240
+    }
+   ]
+  },
+  {
+   "room_id": 7,
+   "room_hex": "0x07",
+   "classification": "conditionally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN dENZIL'S PARTY / PAD WwITH NO REASON TO / CELEBRATE. YOU'RE",
+   "region": "Yolkfolk Treehouses: Interiors",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room07_scripted_13",
+     "target_room": 12,
+     "trigger_x": 74,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 21,
+     "world_x": 184,
+     "screen_y": 240
+    }
+   ]
+  },
+  {
+   "room_id": 8,
+   "room_hex": "0x08",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE AT THE VERY TOP OF / THE TREEHOUSE VILLAGE NEAR / dOZY'S DROWwSY HUT HOLDING",
+   "region": "Yolkfolk Treehouse Village",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 9,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room08_scripted_1",
+     "target_room": 6,
+     "trigger_x": 592,
+     "trigger_y": 136
+    }
+   ],
+   "objects": []
+  },
+  {
+   "room_id": 9,
+   "room_hex": "0x09",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "HIGH IN THE TREES / EXPLORING NEAR dORA'S / HOMmELY HUT,",
+   "region": "Yolkfolk Treehouse Village",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 8,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 10,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room09_scripted_2",
+     "target_room": 4,
+     "trigger_x": 368,
+     "trigger_y": 176
+    }
+   ],
+   "objects": []
+  },
+  {
+   "room_id": 10,
+   "room_hex": "0x0A",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE BUSY SEARCHING HIGH / AND LOWw FOR USEFUL THINGS / NEAR dYLAN'S HUT,",
+   "region": "Yolkfolk Treehouse Village",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 9,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 11,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room0a_scripted_3",
+     "target_room": 1,
+     "trigger_x": 912,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 8,
+     "world_x": 1222,
+     "screen_y": 136
+    },
+    {
+     "record": 15,
+     "world_x": 544,
+     "screen_y": 104
+    }
+   ]
+  },
+  {
+   "room_id": 11,
+   "room_hex": "0x0B",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN THE CENTER OF / THE TREEHOUSE VILLAGE NEAR / GRAND dIZZY'S HUT, HOLDING",
+   "region": "Yolkfolk Treehouse Village",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 10,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 12,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room0b_scripted_4",
+     "target_room": 5,
+     "trigger_x": 464,
+     "trigger_y": 136
+    }
+   ],
+   "objects": [
+    {
+     "record": 4,
+     "world_x": 841,
+     "screen_y": 104
+    },
+    {
+     "record": 10,
+     "world_x": 1500,
+     "screen_y": 104
+    }
+   ]
+  },
+  {
+   "room_id": 12,
+   "room_hex": "0x0C",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE WwANDERING AROUND / THE TREEHOUSE PATHS NEAR / dENZIL'S CRUCIAL PAD WwITH",
+   "region": "Yolkfolk Treehouse Village",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 11,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 13,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room0c_scripted_5",
+     "target_room": 7,
+     "trigger_x": 1264,
+     "trigger_y": 112
+    }
+   ],
+   "objects": [
+    {
+     "record": 6,
+     "world_x": 837,
+     "screen_y": 40
+    },
+    {
+     "record": 14,
+     "world_x": 170,
+     "screen_y": 168
+    },
+    {
+     "record": 54,
+     "world_x": 970,
+     "screen_y": 168
+    }
+   ]
+  },
+  {
+   "room_id": 13,
+   "room_hex": "0x0D",
+   "classification": "naturally_reachable",
+   "naturally_observed": true,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "observed_natural_and_static",
+    "natural_closure": true,
+    "natural_runtime_observed": true,
+    "via_special_entry": false
+   },
+   "description_text": "NEAR dAISY'S NOWw / DESERTED HOMmE IN THE / TREEHOUSE,",
+   "region": "Yolkfolk Treehouse Village",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 12,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 14,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room0d_scripted_6",
+     "target_room": 2,
+     "trigger_x": 1904,
+     "trigger_y": 136
+    },
+    {
+     "id": "room0d_scripted_14",
+     "target_room": 3,
+     "trigger_x": 1136,
+     "trigger_y": 152
+    }
+   ],
+   "objects": [
+    {
+     "record": 18,
+     "world_x": 1610,
+     "screen_y": 30
+    },
+    {
+     "record": 51,
+     "world_x": 2380,
+     "screen_y": 240
+    }
+   ]
+  },
+  {
+   "room_id": 14,
+   "room_hex": "0x0E",
+   "classification": "naturally_reachable",
+   "naturally_observed": true,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "observed_natural_and_static",
+    "natural_closure": true,
+    "natural_runtime_observed": true,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE ON SOMmE FAMmILIAR / PATHS THROUGH THE VILLAGE / NEAR YOUR OWwN HUT, WwITH",
+   "region": "Yolkfolk Treehouse Village",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 13,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 15,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room0e_to_room0",
+     "target_room": 0,
+     "trigger_x": 720,
+     "trigger_y": 184
+    }
+   ],
+   "objects": [
+    {
+     "record": 7,
+     "world_x": 1320,
+     "screen_y": 104
+    },
+    {
+     "record": 11,
+     "world_x": 300,
+     "screen_y": 136
+    },
+    {
+     "record": 26,
+     "world_x": 2372,
+     "screen_y": 104
+    },
+    {
+     "record": 52,
+     "world_x": 2380,
+     "screen_y": 240
+    },
+    {
+     "record": 60,
+     "world_x": 500,
+     "screen_y": 168
+    }
+   ]
+  },
+  {
+   "room_id": 15,
+   "room_hex": "0x0F",
+   "classification": "naturally_reachable",
+   "naturally_observed": true,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "observed_natural_and_static",
+    "natural_closure": true,
+    "natural_runtime_observed": true,
+    "via_special_entry": false
+   },
+   "description_text": "YOU ARE AT THE BASE OF THE / YOLKFOLK'S SECRET TREEHOUSE / VILLAGE,",
+   "region": "Yolkfolk Treehouse Village",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 14,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 500,
+      "target_room": 19,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 65535,
+      "target_room": 17,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 17,
+     "world_x": 1956,
+     "screen_y": 72
+    },
+    {
+     "record": 33,
+     "world_x": 260,
+     "screen_y": 160
+    },
+    {
+     "record": 37,
+     "world_x": 467,
+     "screen_y": 240
+    },
+    {
+     "record": 56,
+     "world_x": 1730,
+     "screen_y": 158
+    },
+    {
+     "record": 59,
+     "world_x": 651,
+     "screen_y": 140
+    }
+   ]
+  },
+  {
+   "room_id": 16,
+   "room_hex": "0x10",
+   "classification": "unused_or_unreferenced",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": false,
+    "confidence": "high",
+    "controlled_state_only": true,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN THE DIAMmOND / MmINES NEAR THE ELEVATOR / CONTROL MmACHINES, HOLDING",
+   "region": "Mine Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 17,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 46,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 17,
+   "room_hex": "0x11",
+   "classification": "naturally_reachable",
+   "naturally_observed": true,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "observed_natural_and_static",
+    "natural_closure": true,
+    "natural_runtime_observed": true,
+    "via_special_entry": false
+   },
+   "description_text": "IN THE COUNTRYSIDE / NEAR AN OLD WwOODEN BRIDGE / OVER SILVER STREAMm, WwITH",
+   "region": "The Road",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 15,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 1000,
+      "target_room": 45,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 65535,
+      "target_room": 18,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 2,
+     "world_x": 1382,
+     "screen_y": 120
+    },
+    {
+     "record": 5,
+     "world_x": 620,
+     "screen_y": 126
+    }
+   ]
+  },
+  {
+   "room_id": 18,
+   "room_hex": "0x12",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "AT CARBER BAY / GAZING OVER GOLDEN SANDS / AND PALMm TREES,",
+   "region": "Beach Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 300,
+      "target_room": 17,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 4900,
+      "target_room": 24,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 65535,
+      "target_room": 51,
+      "special_entry": "0x33",
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 21,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 20,
+     "world_x": 762,
+     "screen_y": 128
+    },
+    {
+     "record": 30,
+     "world_x": 2616,
+     "screen_y": 111
+    },
+    {
+     "record": 45,
+     "world_x": 312,
+     "screen_y": 80
+    }
+   ]
+  },
+  {
+   "room_id": 19,
+   "room_hex": "0x13",
+   "classification": "naturally_reachable",
+   "naturally_observed": true,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "observed_natural_and_static",
+    "natural_closure": true,
+    "natural_runtime_observed": true,
+    "via_special_entry": false
+   },
+   "description_text": "NEAR THE DANGEROUS / BUT GLORIOUS CRYSTAL FALLS / OF SWwIFT RIVER,",
+   "region": "The Rapids",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 500,
+      "target_room": 29,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 65535,
+      "target_room": 15,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 126,
+      "special_entry": "0x7E",
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 23,
+     "world_x": 220,
+     "screen_y": 128
+    },
+    {
+     "record": 28,
+     "world_x": 673,
+     "screen_y": 128
+    },
+    {
+     "record": 63,
+     "world_x": 428,
+     "screen_y": 64
+    }
+   ]
+  },
+  {
+   "room_id": 20,
+   "room_hex": "0x14",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN A SMmALL EERIE / CAVE BELOWw THE HAUNTED / GRAVEYARD,",
+   "region": "Graveyard Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 23,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 31,
+     "world_x": 500,
+     "screen_y": 80
+    },
+    {
+     "record": 32,
+     "world_x": 900,
+     "screen_y": 134
+    },
+    {
+     "record": 44,
+     "world_x": 120,
+     "screen_y": 80
+    }
+   ]
+  },
+  {
+   "room_id": 21,
+   "room_hex": "0x15",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN THE CRYSTAL / CLEAR WwATERS OF CARBER / BAY,",
+   "region": "Beach Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 18,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 22,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 22,
+   "room_hex": "0x16",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "UNDER THE SEA NEAR / THE WwRECK OF AN OLD / PIRATE'S GALLEON,",
+   "region": "Beach Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 21,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 49,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 35,
+     "world_x": 1420,
+     "screen_y": 72
+    }
+   ]
+  },
+  {
+   "room_id": 23,
+   "room_hex": "0x17",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN A COLD AND DARK / GRAVEYARD NEAR AN OLD / HAUNTED CHURCH,",
+   "region": "Graveyard Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 21,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 500,
+      "target_room": 24,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 1300,
+      "target_room": 20,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 65535,
+      "target_room": 30,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 34,
+     "world_x": 1680,
+     "screen_y": 44
+    }
+   ]
+  },
+  {
+   "room_id": 24,
+   "room_hex": "0x18",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "ON THE GRASSLANDS / NEAR A BROKEN BRIDGE OVER / A DANGEROUS POND,",
+   "region": "The Road",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 1400,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     },
+     {
+      "threshold": 1500,
+      "target_room": 33,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 65535,
+      "target_room": 23,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 18,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 25,
+     "world_x": 2028,
+     "screen_y": 104
+    },
+    {
+     "record": 27,
+     "world_x": 156,
+     "screen_y": 158
+    },
+    {
+     "record": 53,
+     "world_x": 1034,
+     "screen_y": 96
+    }
+   ]
+  },
+  {
+   "room_id": 25,
+   "room_hex": "0x19",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "HIGH IN THE / RIGGING OF BLACKHEART THE / PIRATES SHIP,",
+   "region": "Blackheart's Pirate Ship",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 26,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 40,
+     "world_x": 200,
+     "screen_y": 124
+    }
+   ]
+  },
+  {
+   "room_id": 26,
+   "room_hex": "0x1A",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "ON THE UPPER DECKS / OF BLACKHEART THE PIRATE'S / DREADED SHIP,",
+   "region": "Blackheart's Pirate Ship",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 25,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 100,
+      "target_room": 31,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 1160,
+      "target_room": 27,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 65535,
+      "target_room": 127,
+      "special_entry": "0x7F",
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 27,
+   "room_hex": "0x1B",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE EXPLORING DEEP INTO / THIS OLD SHIP NOWw OWwNED / BY BLACKHEART,",
+   "region": "Blackheart's Pirate Ship",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 26,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 28,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 62,
+     "world_x": 780,
+     "screen_y": 96
+    }
+   ]
+  },
+  {
+   "room_id": 28,
+   "room_hex": "0x1C",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "DEEP IN THE HULL / OF THE PIRATE SHIP, WwELL / BELOWw SEA LEVEL,",
+   "region": "Blackheart's Pirate Ship",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 27,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 29,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 61,
+     "world_x": 1016,
+     "screen_y": 62
+    }
+   ]
+  },
+  {
+   "room_id": 29,
+   "room_hex": "0x1D",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "ON CASTLE STREET, / WwHERE YOU'LL FIND THE / SHOPKEEEPER,",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 300,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     },
+     {
+      "threshold": 65535,
+      "target_room": 124,
+      "special_entry": "0x7C",
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 500,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     },
+     {
+      "threshold": 65535,
+      "target_room": 19,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room1d_scripted_18",
+     "target_room": 42,
+     "trigger_x": 1968,
+     "trigger_y": 144
+    },
+    {
+     "id": "room1d_scripted_19",
+     "target_room": 43,
+     "trigger_x": 2256,
+     "trigger_y": 144
+    },
+    {
+     "id": "room1d_scripted_24",
+     "target_room": 40,
+     "trigger_x": 1136,
+     "trigger_y": 144
+    },
+    {
+     "id": "room1d_scripted_25",
+     "target_room": 39,
+     "trigger_x": 1072,
+     "trigger_y": 144
+    },
+    {
+     "id": "room1d_scripted_27",
+     "target_room": 38,
+     "trigger_x": 816,
+     "trigger_y": 144
+    },
+    {
+     "id": "room1d_scripted_29",
+     "target_room": 37,
+     "trigger_x": 176,
+     "trigger_y": 112
+    }
+   ],
+   "objects": [
+    {
+     "record": 29,
+     "world_x": 934,
+     "screen_y": 240
+    },
+    {
+     "record": 43,
+     "world_x": 2340,
+     "screen_y": 143
+    }
+   ]
+  },
+  {
+   "room_id": 30,
+   "room_hex": "0x1E",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE IN THE VILLAGE OF / KELDOR WwANDERING ALONG / BRIDGE ST.,",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 190,
+      "target_room": 23,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 2500,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     },
+     {
+      "threshold": 65535,
+      "target_room": 126,
+      "special_entry": "0x7E",
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 31,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room1e_scripted_20",
+     "target_room": 43,
+     "trigger_x": 2256,
+     "trigger_y": 128
+    },
+    {
+     "id": "room1e_scripted_21",
+     "target_room": 41,
+     "trigger_x": 1520,
+     "trigger_y": 144
+    },
+    {
+     "id": "room1e_scripted_26",
+     "target_room": 39,
+     "trigger_x": 1072,
+     "trigger_y": 176
+    },
+    {
+     "id": "room1e_scripted_28",
+     "target_room": 38,
+     "trigger_x": 816,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 38,
+     "world_x": 1698,
+     "screen_y": 112
+    },
+    {
+     "record": 42,
+     "world_x": 60,
+     "screen_y": 78
+    }
+   ]
+  },
+  {
+   "room_id": 31,
+   "room_hex": "0x1F",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN DOCK ST. IN THE / TROLL'S VILLAGE OF KELDOR, / CARRYING",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 2975,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     },
+     {
+      "threshold": 65535,
+      "target_room": 26,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 500,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     },
+     {
+      "threshold": 65535,
+      "target_room": 30,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room1f_scripted_17",
+     "target_room": 42,
+     "trigger_x": 2480,
+     "trigger_y": 128
+    },
+    {
+     "id": "room1f_scripted_22",
+     "target_room": 41,
+     "trigger_x": 2030,
+     "trigger_y": 144
+    },
+    {
+     "id": "room1f_scripted_23",
+     "target_room": 40,
+     "trigger_x": 1648,
+     "trigger_y": 176
+    },
+    {
+     "id": "room1f_scripted_30",
+     "target_room": 37,
+     "trigger_x": 624,
+     "trigger_y": 176
+    }
+   ],
+   "objects": [
+    {
+     "record": 22,
+     "world_x": 1109,
+     "screen_y": 160
+    }
+   ]
+  },
+  {
+   "room_id": 32,
+   "room_hex": "0x20",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOUR FEET ARE SINKING / THROUGH THE SOFT WwHITE / CLOUDS AND YOU'RE",
+   "region": "Zaks' Castle",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 33,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [
+    {
+     "id": "room20_scripted_7",
+     "target_room": 36,
+     "trigger_x": 239,
+     "trigger_y": 160
+    }
+   ],
+   "objects": []
+  },
+  {
+   "room_id": 33,
+   "room_hex": "0x21",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE NEAR WwIZARD ZAKS' / MmAGICAL CLOUD CASTLE, / CARRYING",
+   "region": "Zaks' Castle",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 32,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 50,
+      "special_entry": "0x32",
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 34,
+   "room_hex": "0x22",
+   "classification": "conditionally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "APPROACHING ZAKS' / TOWwER WwHERE dAISY IS / BEING HELD CAPTIVE, WwITH",
+   "region": "Zaks' Castle",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 1000,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     },
+     {
+      "threshold": 65535,
+      "target_room": 123,
+      "special_entry": "0x7B",
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 35,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 24,
+     "world_x": 820,
+     "screen_y": 38
+    }
+   ]
+  },
+  {
+   "room_id": 35,
+   "room_hex": "0x23",
+   "classification": "conditionally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN THE CENTRAL / PART OF ZAKS' AWwESOMmE / CASTLE,",
+   "region": "Zaks' Castle",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 330,
+      "target_room": 34,
+      "special_entry": null,
+      "modeled": true
+     },
+     {
+      "threshold": 640,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     },
+     {
+      "threshold": 65535,
+      "target_room": 34,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 36,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 36,
+   "room_hex": "0x24",
+   "classification": "conditionally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "ON THE LOWwER / LEVEL OF THE EVIL WwIZARD / ZAKS' CASTLE,",
+   "region": "Zaks' Castle",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 35,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 37,
+   "room_hex": "0x25",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE IN A DANK AND DINGY / TUNNEL BETWwEEN DOCK ST. / AND CASTLE ST.,",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 38,
+   "room_hex": "0x26",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE IN A SMmELLY AND / DARK TUNNEL LINKING CASTLE / ST. TO BRIDGE ST., HOLDING",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 39,
+   "room_hex": "0x27",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN A DARK PASSAGE / BETWwEEN CASTLE ST. AND / BRIDGE ST.,",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 40,
+   "room_hex": "0x28",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN A LONG DARK / TUNNEL BETWwEEN DOCK ST. / AND CASTLE ST.,",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 41,
+   "room_hex": "0x29",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN THE PASSAGEWwAY / BETWwEEN DOCK ST. AND / AND BRIDGE ST.,",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 42,
+   "room_hex": "0x2A",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE WwALKING THROUGH A / PASSAGE THAT LINKS CASTLE / ST. TO DOCK ST.,",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 43,
+   "room_hex": "0x2B",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN A SPOOKY TUNNEL / BETWwEEN CASTLE ST. AND / BRIDGE ST.,",
+   "region": "Keldor Town",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 44,
+   "room_hex": "0x2C",
+   "classification": "reachable_through_special_entry",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": false,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": true
+   },
+   "description_text": "IN THE RECEPTION / HALL OF THE TROLLS' / ERRIE CASTLE",
+   "region": "Keldor Castle Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 48,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 45,
+   "room_hex": "0x2D",
+   "classification": "naturally_reachable",
+   "naturally_observed": true,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "observed_natural_and_static",
+    "natural_closure": true,
+    "natural_runtime_observed": true,
+    "via_special_entry": false
+   },
+   "description_text": "IN THE DIAMmOND / MmINES NEAR THE ELEVATOR / CONTROL MmACHINES, HOLDING",
+   "region": "Mine Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 17,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 46,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 12,
+     "world_x": 726,
+     "screen_y": 120
+    },
+    {
+     "record": 58,
+     "world_x": 1800,
+     "screen_y": 90
+    }
+   ]
+  },
+  {
+   "room_id": 46,
+   "room_hex": "0x2E",
+   "classification": "conditionally_reachable",
+   "naturally_observed": true,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "observed_natural_and_static",
+    "natural_closure": false,
+    "natural_runtime_observed": true,
+    "via_special_entry": false
+   },
+   "description_text": "UNDERGROUND IN THE / MmINES NEAR THE DISUSED / RAILWwAY TRACK,",
+   "region": "Mine Cart Ride",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 200,
+      "target_room": 125,
+      "special_entry": "0x7D",
+      "modeled": true
+     },
+     {
+      "threshold": 65535,
+      "target_room": 45,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 47,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 19,
+     "world_x": 264,
+     "screen_y": 144
+    },
+    {
+     "record": 49,
+     "world_x": 1680,
+     "screen_y": 160
+    },
+    {
+     "record": 57,
+     "world_x": 1850,
+     "screen_y": 120
+    }
+   ]
+  },
+  {
+   "room_id": 47,
+   "room_hex": "0x2F",
+   "classification": "conditionally_reachable",
+   "naturally_observed": true,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "high",
+    "controlled_state_only": false,
+    "evidence_basis": "observed_natural_and_static",
+    "natural_closure": false,
+    "natural_runtime_observed": true,
+    "via_special_entry": false
+   },
+   "description_text": "YOU'RE IN THE DEEPEST AND / LEAST CHARTED TUNNELS OF / THE DIAMmOND MmINES, WwITH",
+   "region": "Mine Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 46,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 47,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": []
+  },
+  {
+   "room_id": 48,
+   "room_hex": "0x30",
+   "classification": "reachable_through_special_entry",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": false,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": false,
+    "natural_runtime_observed": false,
+    "via_special_entry": true
+   },
+   "description_text": "YOU'RE VERY BOLD EXPLORING / THIS FAR INTO THIS DEADLY / CASTLE AND YOU'RE",
+   "region": "Keldor Castle Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 44,
+      "special_entry": null,
+      "modeled": true
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 41,
+     "world_x": 190,
+     "screen_y": 64
+    }
+   ]
+  },
+  {
+   "room_id": 49,
+   "room_hex": "0x31",
+   "classification": "naturally_reachable",
+   "naturally_observed": false,
+   "reachability": {
+    "conditional_closure": true,
+    "confidence": "medium",
+    "controlled_state_only": false,
+    "evidence_basis": "derived_static_graph",
+    "natural_closure": true,
+    "natural_runtime_observed": false,
+    "via_special_entry": false
+   },
+   "description_text": "IN A SMmALL DEEP / CAVE BELOWw THE OCEAN / FLOOR,",
+   "region": "Beach Area",
+   "exit_records": {
+    "top": [
+     {
+      "threshold": 65535,
+      "target_room": 22,
+      "special_entry": null,
+      "modeled": true
+     }
+    ],
+    "bottom": [
+     {
+      "threshold": 65535,
+      "target_room": 255,
+      "special_entry": null,
+      "modeled": false
+     }
+    ]
+   },
+   "scene_transitions": [],
+   "objects": [
+    {
+     "record": 47,
+     "world_x": 240,
+     "screen_y": 60
+    }
+   ]
+  }
+ ],
+ "natural_routes_phase64_67": [
+  {
+   "file": "output/phase-64-67/natural_routes/seg1_new_game_room0.json",
+   "classification": "natural_controller_input_only_via_Room0Session_InputAdapter",
+   "start": "new game (fresh Engine room 0x00)",
+   "end_room_hex": null,
+   "ticks": null,
+   "steps": [
+    {
+     "step": "star room0 352,81",
+     "ok": true,
+     "info": {
+      "label": "star r0 idx0",
+      "reason": "end",
+      "attempt": 0,
+      "ticks": 180,
+      "star": {
+       "room_id": 0,
+       "world_x": 352,
+       "y": 81,
+       "flag": "secret.flag_byte0",
+       "mask": 1,
+       "table_index": 0
+      }
+     },
+     "tick": 180,
+     "room": 0,
+     "pos": [
+      447,
+      176
+     ]
+    },
+    {
+     "step": "star room0 44,109",
+     "ok": true,
+     "info": {
+      "label": "star r0 idx1",
+      "reason": "end",
+      "attempt": 1,
+      "ticks": 492,
+      "star": {
+       "room_id": 0,
+       "world_x": 44,
+       "y": 109,
+       "flag": "secret.flag_byte0",
+       "mask": 2,
+       "table_index": 1
+      }
+     },
+     "tick": 492,
+     "room": 0,
+     "pos": [
+      32,
+      144
+     ]
+    },
+    {
+     "step": "pickup key rec9",
+     "ok": true,
+     "info": {
+      "label": "pickup_ready_rec9",
+      "reason": "goal",
+      "attempt": 0,
+      "ticks": 728,
+      "record": 9,
+      "picked": true,
+      "before": 40,
+      "after": 0
+     },
+     "tick": 823,
+     "room": 0,
+     "pos": [
+      106,
+      56
+     ]
+    },
+    {
+     "step": "walk to room0 door trigger",
+     "ok": true,
+     "info": {
+      "label": "door",
+      "reason": "goal",
+      "attempt": 0,
+      "ticks": 998
+     },
+     "tick": 998,
+     "room": 0,
+     "pos": [
+      427,
+      176
+     ]
+    },
+    {
+     "step": "use key opens door & enter 0x0E",
+     "ok": true,
+     "info": {
+      "room": 14
+     },
+     "tick": 1130,
+     "room": 14,
+     "pos": [
+      720,
+      184
+     ]
+    }
+   ],
+   "final_summary": null,
+   "save": {
+    "path": "output\\phase-64-67\\saves\\seg1_savegame.json",
+    "sha256": "9f661cd8777693fa630fefdf6fbc5e729f9ae066255d0f5a056859beb0e52fff",
+    "room": 14,
+    "score": 40
+   }
+  },
+  {
+   "file": "output/phase-64-67/natural_routes/seg1_new_game_room0_to_0x0E.json",
+   "classification": "natural_controller_input_only",
+   "start": "fresh new game (Engine room 0x00)",
+   "end_room_hex": "0x0E",
+   "ticks": 1130,
+   "steps": [
+    {
+     "step": "star room0 (352,81)",
+     "ok": true,
+     "info": {
+      "label": "star r0 idx0",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 180,
+     "room": 0,
+     "pos": [
+      447,
+      176
+     ]
+    },
+    {
+     "step": "star room0 (44,109)",
+     "ok": true,
+     "info": {
+      "label": "star r0 idx1",
+      "reason": "end",
+      "attempt": 1
+     },
+     "tick": 492,
+     "room": 0,
+     "pos": [
+      32,
+      144
+     ]
+    },
+    {
+     "step": "pickup_key_record_9_room0",
+     "ok": true,
+     "info": {
+      "label": "pickup_ready_rec9",
+      "reason": "goal",
+      "attempt": 0,
+      "record": 9,
+      "picked": true
+     },
+     "tick": 823,
+     "room": 0,
+     "pos": [
+      106,
+      56
+     ]
+    },
+    {
+     "step": "walk_to_door_trigger",
+     "ok": true,
+     "info": {
+      "label": "door",
+      "reason": "goal",
+      "attempt": 0
+     },
+     "tick": 998,
+     "room": 0,
+     "pos": [
+      427,
+      176
+     ]
+    },
+    {
+     "step": "use_key_and_enter_room0x0E",
+     "ok": true,
+     "info": {
+      "label": "door_transition",
+      "reason": "ok",
+      "from_room": 0,
+      "to_room": 14
+     },
+     "tick": 1130,
+     "room": 14,
+     "pos": [
+      720,
+      184
+     ]
+    }
+   ],
+   "final_summary": {
+    "tick": 1130,
+    "room": 14,
+    "room_hex": "0x0E",
+    "world_x": 720,
+    "screen_y": 184,
+    "score": 40,
+    "stars_left": 248,
+    "stars_collected": 2,
+    "life_count": 2,
+    "queue_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "queue_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flags": {
+     "progress.visited_flag0": 1,
+     "script.handler_072B": 128,
+     "item.flag_00FA": 11,
+     "item.flag_00FB": 4
+    },
+    "dialogs_seen": []
+   },
+   "save": {
+    "path": "output/phase-64-67/saves/seg1_savegame.json",
+    "sha256": "d9e618f1ebf49a022d0fe06410cfac223f9a4fc4571edfcd97b4e759538f159f",
+    "room_id": 14,
+    "summary": {
+     "room_id": 14,
+     "score": 40,
+     "lives": 2,
+     "world_x": 720
+    }
+   }
+  },
+  {
+   "file": "output/phase-64-67/natural_routes/seg2_room0x0E_stars_exit_0x0D_star.json",
+   "classification": "natural_controller_input_only",
+   "start": {
+    "path": "output/phase-64-67/saves/seg1_savegame.json",
+    "sha256": "d9e618f1ebf49a022d0fe06410cfac223f9a4fc4571edfcd97b4e759538f159f",
+    "room_id": 14,
+    "summary": {
+     "room_id": 14,
+     "score": 40,
+     "lives": 2,
+     "world_x": 720
+    }
+   },
+   "end_room_hex": "0x0D",
+   "ticks": 1214,
+   "steps": [
+    {
+     "step": "star room0x0E (626,144)",
+     "ok": true,
+     "info": {
+      "label": "star r14 idx42",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 92,
+     "room": 14,
+     "pos": [
+      565,
+      184
+     ]
+    },
+    {
+     "step": "star room0x0E (307,117)",
+     "ok": true,
+     "info": {
+      "label": "star r14 idx45",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 252,
+     "room": 14,
+     "pos": [
+      273,
+      152
+     ]
+    },
+    {
+     "step": "star room0x0E (916,125)",
+     "ok": true,
+     "info": {
+      "label": "star r14 idx46",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 612,
+     "room": 14,
+     "pos": [
+      964,
+      184
+     ]
+    },
+    {
+     "step": "exit_room0x0E_top_to_0x0D",
+     "ok": true,
+     "info": {
+      "label": "exit_top_0e",
+      "reason": "loading",
+      "from_room": 14,
+      "to_room": 13,
+      "wx": 395,
+      "sy": 152,
+      "tick": 2304
+     },
+     "tick": 1174,
+     "room": 13,
+     "pos": [
+      395,
+      152
+     ]
+    },
+    {
+     "step": "star room0x0D (400,112)",
+     "ok": true,
+     "info": {
+      "label": "star r13 idx38",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 1214,
+     "room": 13,
+     "pos": [
+      467,
+      160
+     ]
+    }
+   ],
+   "final_summary": {
+    "tick": 2344,
+    "room": 13,
+    "room_hex": "0x0D",
+    "world_x": 467,
+    "screen_y": 160,
+    "score": 90,
+    "stars_left": 244,
+    "stars_collected": 6,
+    "life_count": 2,
+    "queue_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "queue_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flags": {
+     "progress.visited_flag0": 1,
+     "script.handler_072B": 128,
+     "item.flag_00FA": 11,
+     "item.flag_00FB": 4
+    },
+    "dialogs_seen": []
+   },
+   "save": {
+    "path": "output/phase-64-67/saves/seg2_savegame.json",
+    "sha256": "c7d2f939cf94c487c8305b39b08a20d53ba95aad96f5114dece43f6d66f315d0",
+    "room_id": 13,
+    "summary": {
+     "room_id": 13,
+     "score": 90,
+     "lives": 2,
+     "world_x": 467
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "evidence/residual_analysis.json",
+    "evidence/residual_cooldown_windows.json"
+  ],
+  "id": "QG-38-01",
+  "rationale": "Root cause precisely identified ($EF88 gating of $B31F scan/$0773 anim tick on $0590; $0590 set by $CFC6 sprite-0 split when popup active); gating semantics implemented and tested; trigger remains PPU raster timing limitation documented with every-tick probe windows.",
+  "status": "PASS",
+  "title": "Hidden-Star Residual"
+}

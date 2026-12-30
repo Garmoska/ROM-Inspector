@@ -1,0 +1,2856 @@
+{
+  "ir_sha256": "6bcefd7225b2d23a706cb07ae846d9a24b03e2e9b3ad62395eb3fab0a4a880e9",
+  "ir_version": "0.21.0",
+  "mismatch_taxonomy": {
+    "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": "genuine remaining behavioral divergence or subsystem not yet reconstructed (e.g. bank 10 intro/cutscene/entities, bank 11 targets/hits, bank 14 movement/intro)",
+    "FRAME_COUNTER_PHASE": "engine $48 / frame-gated counters differ by inherited pre-entry sampling offset; simulation not distorted",
+    "PRESENTATION_SCRATCH": "draw cursor / VRAM queue / snapshot scratch not simulation-authoritative",
+    "PREV_FRAME_SAVE": "previous-frame coordinate save cells differ from entry injection/prehistory",
+    "RNG_PREHISTORY": "PRNG state at controlled entry differs from capture prehistory; deterministic mechanics use engine-authoritative RNG state",
+    "SCROLL_OR_RENDER_STATE": "scroll column/fine state dependent on unmodeled presentation calls or frame phase"
+  },
+  "scenarios": {
+    "controlled_bank10_death": {
+      "bank": 10,
+      "entry_tick": 192,
+      "mismatching_tracked_fields": 18,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 12,
+        "FRAME_COUNTER_PHASE": 1,
+        "SCROLL_OR_RENDER_STATE": 5
+      },
+      "ticks_compared": 2300,
+      "tracked_details": {
+        "frame": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 62,
+            "engine": 66,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 2109
+        },
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 10,
+            "engine": 0,
+            "tick": 227
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 2074
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 1030
+          },
+          "last_mismatch_tick": 2056,
+          "mismatch_ticks_post_entry": 962
+        },
+        "mg.c2c": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1134
+        },
+        "mg.c2d": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 60,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 2109
+        },
+        "mg.c46": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 10,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 552
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 234
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1616
+        },
+        "mg.c62": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 742
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1259
+        },
+        "mg.c87": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 179,
+            "tick": 1615
+          },
+          "last_mismatch_tick": 1797,
+          "mismatch_ticks_post_entry": 183
+        },
+        "mg.res_9b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 192,
+            "tick": 192
+          },
+          "last_mismatch_tick": 1617,
+          "mismatch_ticks_post_entry": 1355
+        },
+        "player.anim_desired": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 394
+          },
+          "last_mismatch_tick": 2072,
+          "mismatch_ticks_post_entry": 346
+        },
+        "player.anim_index": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 1,
+            "tick": 394
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1166
+        },
+        "player.anim_state": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 394
+          },
+          "last_mismatch_tick": 2058,
+          "mismatch_ticks_post_entry": 621
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 135,
+            "engine": 88,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2075,
+          "mismatch_ticks_post_entry": 1357
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 36,
+            "engine": 80,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2072,
+          "mismatch_ticks_post_entry": 1082
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 6,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2075,
+          "mismatch_ticks_post_entry": 1070
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2061,
+          "mismatch_ticks_post_entry": 928
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 24,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2075,
+          "mismatch_ticks_post_entry": 1005
+        }
+      },
+      "tracked_field_count": 18
+    },
+    "controlled_bank10_ending": {
+      "bank": 10,
+      "entry_tick": 192,
+      "mismatching_tracked_fields": 18,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 12,
+        "FRAME_COUNTER_PHASE": 1,
+        "SCROLL_OR_RENDER_STATE": 5
+      },
+      "ticks_compared": 2300,
+      "tracked_details": {
+        "frame": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 62,
+            "engine": 66,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1921
+        },
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 10,
+            "engine": 0,
+            "tick": 227
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 2074
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 1030
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1169
+        },
+        "mg.c2c": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1497
+        },
+        "mg.c2d": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 60,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 2109
+        },
+        "mg.c46": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 10,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 823
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 234
+          },
+          "last_mismatch_tick": 1813,
+          "mismatch_ticks_post_entry": 1299
+        },
+        "mg.c62": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 742
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1259
+        },
+        "mg.c87": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 99,
+            "engine": 101,
+            "tick": 1688
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 613
+        },
+        "mg.res_9b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 192,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 2052
+        },
+        "player.anim_desired": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 394
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 931
+        },
+        "player.anim_index": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 1,
+            "tick": 394
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1312
+        },
+        "player.anim_state": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 394
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1220
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 135,
+            "engine": 88,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1855
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 36,
+            "engine": 80,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1610
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 6,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1232
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 1687,
+          "mismatch_ticks_post_entry": 517
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 24,
+            "tick": 192
+          },
+          "last_mismatch_tick": 2300,
+          "mismatch_ticks_post_entry": 1196
+        }
+      },
+      "tracked_field_count": 18
+    },
+    "controlled_bank11_controls_ab": {
+      "bank": 11,
+      "entry_tick": 97,
+      "mismatching_tracked_fields": 24,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 24
+      },
+      "ticks_compared": 420,
+      "tracked_details": {
+        "checkpoint.y_0089": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 50,
+            "engine": 0,
+            "tick": 287
+          },
+          "last_mismatch_tick": 342,
+          "mismatch_ticks_post_entry": 56
+        },
+        "mg.arg": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 97
+          },
+          "last_mismatch_tick": 97,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 54,
+            "tick": 97
+          },
+          "last_mismatch_tick": 125,
+          "mismatch_ticks_post_entry": 29
+        },
+        "mg.c61": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 136,
+            "engine": 128,
+            "tick": 97
+          },
+          "last_mismatch_tick": 123,
+          "mismatch_ticks_post_entry": 27
+        },
+        "mg.c62": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 156,
+            "engine": 216,
+            "tick": 97
+          },
+          "last_mismatch_tick": 123,
+          "mismatch_ticks_post_entry": 27
+        },
+        "mg.c63": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 39,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 97,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c64": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 246,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 97,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c6c": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 24,
+            "engine": 0,
+            "tick": 204
+          },
+          "last_mismatch_tick": 241,
+          "mismatch_ticks_post_entry": 38
+        },
+        "mg.c78": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 204
+          },
+          "last_mismatch_tick": 205,
+          "mismatch_ticks_post_entry": 2
+        },
+        "mg.c79": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 50,
+            "engine": 0,
+            "tick": 181
+          },
+          "last_mismatch_tick": 420,
+          "mismatch_ticks_post_entry": 240
+        },
+        "mg.c7a": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 44,
+            "engine": 0,
+            "tick": 181
+          },
+          "last_mismatch_tick": 420,
+          "mismatch_ticks_post_entry": 240
+        },
+        "mg.c7b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 181
+          },
+          "last_mismatch_tick": 420,
+          "mismatch_ticks_post_entry": 238
+        },
+        "mg.c7c": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 128,
+            "engine": 0,
+            "tick": 204
+          },
+          "last_mismatch_tick": 420,
+          "mismatch_ticks_post_entry": 216
+        },
+        "mg.c7d": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 185,
+            "engine": 0,
+            "tick": 204
+          },
+          "last_mismatch_tick": 420,
+          "mismatch_ticks_post_entry": 217
+        },
+        "mg.c7e": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 9,
+            "engine": 0,
+            "tick": 187
+          },
+          "last_mismatch_tick": 404,
+          "mismatch_ticks_post_entry": 212
+        },
+        "mg.s0533": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 185,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 123,
+          "mismatch_ticks_post_entry": 27
+        },
+        "mg.s0534": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 123,
+          "mismatch_ticks_post_entry": 27
+        },
+        "mg.s0537": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 4,
+            "tick": 97
+          },
+          "last_mismatch_tick": 123,
+          "mismatch_ticks_post_entry": 27
+        },
+        "mg.s053A": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 54,
+            "engine": 1,
+            "tick": 97
+          },
+          "last_mismatch_tick": 123,
+          "mismatch_ticks_post_entry": 27
+        },
+        "mg.s053B": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 53,
+            "engine": 2,
+            "tick": 97
+          },
+          "last_mismatch_tick": 420,
+          "mismatch_ticks_post_entry": 208
+        },
+        "mg.s053C": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 420,
+          "mismatch_ticks_post_entry": 208
+        },
+        "mg.s053D": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 181
+          },
+          "last_mismatch_tick": 419,
+          "mismatch_ticks_post_entry": 236
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 47,
+            "engine": 152,
+            "tick": 97
+          },
+          "last_mismatch_tick": 123,
+          "mismatch_ticks_post_entry": 27
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 176,
+            "engine": 196,
+            "tick": 97
+          },
+          "last_mismatch_tick": 420,
+          "mismatch_ticks_post_entry": 297
+        }
+      },
+      "tracked_field_count": 33
+    },
+    "controlled_bank11_fail_f004_long": {
+      "bank": 11,
+      "entry_tick": 97,
+      "mismatching_tracked_fields": 26,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 26
+      },
+      "ticks_compared": 820,
+      "tracked_details": {
+        "checkpoint.y_0089": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 50,
+            "engine": 0,
+            "tick": 287
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 534
+        },
+        "mg.arg": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 97
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 196
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 54,
+            "tick": 97
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 343
+        },
+        "mg.c61": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 136,
+            "engine": 128,
+            "tick": 97
+          },
+          "last_mismatch_tick": 597,
+          "mismatch_ticks_post_entry": 229
+        },
+        "mg.c62": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 156,
+            "engine": 216,
+            "tick": 97
+          },
+          "last_mismatch_tick": 315,
+          "mismatch_ticks_post_entry": 143
+        },
+        "mg.c63": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 39,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 97,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c64": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 246,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 97,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c79": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 50,
+            "engine": 0,
+            "tick": 181
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 640
+        },
+        "mg.c7a": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 44,
+            "engine": 0,
+            "tick": 181
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 640
+        },
+        "mg.c7b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 181
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 639
+        },
+        "mg.c7c": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 265
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 556
+        },
+        "mg.c7e": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 9,
+            "engine": 0,
+            "tick": 187
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 626
+        },
+        "mg.c83": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 35,
+            "engine": 0,
+            "tick": 611
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 210
+        },
+        "mg.s0533": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 185,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 495
+        },
+        "mg.s0534": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 502
+        },
+        "mg.s0535": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 12,
+            "engine": 0,
+            "tick": 338
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 477
+        },
+        "mg.s0536": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 13,
+            "engine": 0,
+            "tick": 338
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 478
+        },
+        "mg.s0537": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 4,
+            "tick": 97
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 510
+        },
+        "mg.s0538": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 15,
+            "engine": 0,
+            "tick": 338
+          },
+          "last_mismatch_tick": 625,
+          "mismatch_ticks_post_entry": 282
+        },
+        "mg.s0539": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 1,
+            "tick": 200
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 621
+        },
+        "mg.s053A": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 54,
+            "engine": 1,
+            "tick": 97
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 510
+        },
+        "mg.s053B": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 53,
+            "engine": 2,
+            "tick": 97
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 222
+        },
+        "mg.s053C": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 222
+        },
+        "mg.s053D": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 181
+          },
+          "last_mismatch_tick": 820,
+          "mismatch_ticks_post_entry": 640
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 47,
+            "engine": 152,
+            "tick": 97
+          },
+          "last_mismatch_tick": 617,
+          "mismatch_ticks_post_entry": 32
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 176,
+            "engine": 196,
+            "tick": 97
+          },
+          "last_mismatch_tick": 613,
+          "mismatch_ticks_post_entry": 490
+        }
+      },
+      "tracked_field_count": 33
+    },
+    "controlled_bank13_crash_f004_long": {
+      "bank": 13,
+      "entry_tick": 116,
+      "mismatching_tracked_fields": 15,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 8,
+        "FRAME_COUNTER_PHASE": 1,
+        "SCROLL_OR_RENDER_STATE": 6
+      },
+      "ticks_compared": 900,
+      "tracked_details": {
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 27,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 24,
+            "tick": 116
+          },
+          "last_mismatch_tick": 900,
+          "mismatch_ticks_post_entry": 386
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 96,
+            "tick": 559
+          },
+          "last_mismatch_tick": 900,
+          "mismatch_ticks_post_entry": 342
+        },
+        "mg.c61": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 136,
+            "engine": 0,
+            "tick": 116
+          },
+          "last_mismatch_tick": 116,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c62": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 156,
+            "engine": 0,
+            "tick": 116
+          },
+          "last_mismatch_tick": 116,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c63": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        },
+        "mg.c6d": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 122,
+            "engine": 123,
+            "tick": 182
+          },
+          "last_mismatch_tick": 900,
+          "mismatch_ticks_post_entry": 719
+        },
+        "mg.c74": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 4,
+            "engine": 5,
+            "tick": 167
+          },
+          "last_mismatch_tick": 300,
+          "mismatch_ticks_post_entry": 134
+        },
+        "mg.c84": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 28,
+            "engine": 130,
+            "tick": 574
+          },
+          "last_mismatch_tick": 900,
+          "mismatch_ticks_post_entry": 327
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 66,
+            "engine": 130,
+            "tick": 116
+          },
+          "last_mismatch_tick": 577,
+          "mismatch_ticks_post_entry": 46
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 175,
+            "engine": 49,
+            "tick": 116
+          },
+          "last_mismatch_tick": 573,
+          "mismatch_ticks_post_entry": 59
+        },
+        "scroll.boundary": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 116
+          },
+          "last_mismatch_tick": 158,
+          "mismatch_ticks_post_entry": 43
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 254,
+            "tick": 116
+          },
+          "last_mismatch_tick": 577,
+          "mismatch_ticks_post_entry": 47
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 254,
+            "engine": 248,
+            "tick": 116
+          },
+          "last_mismatch_tick": 577,
+          "mismatch_ticks_post_entry": 58
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 27,
+            "tick": 116
+          },
+          "last_mismatch_tick": 574,
+          "mismatch_ticks_post_entry": 45
+        }
+      },
+      "tracked_field_count": 38
+    },
+    "controlled_bank13_exit2": {
+      "bank": 13,
+      "entry_tick": 116,
+      "mismatching_tracked_fields": 15,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 8,
+        "FRAME_COUNTER_PHASE": 1,
+        "SCROLL_OR_RENDER_STATE": 6
+      },
+      "ticks_compared": 260,
+      "tracked_details": {
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 27,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 24,
+            "tick": 116
+          },
+          "last_mismatch_tick": 260,
+          "mismatch_ticks_post_entry": 83
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 222
+          },
+          "last_mismatch_tick": 248,
+          "mismatch_ticks_post_entry": 27
+        },
+        "mg.c61": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 136,
+            "engine": 0,
+            "tick": 116
+          },
+          "last_mismatch_tick": 116,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c62": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 156,
+            "engine": 0,
+            "tick": 116
+          },
+          "last_mismatch_tick": 116,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c63": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        },
+        "mg.c6d": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 122,
+            "engine": 123,
+            "tick": 182
+          },
+          "last_mismatch_tick": 199,
+          "mismatch_ticks_post_entry": 18
+        },
+        "mg.c74": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 4,
+            "engine": 5,
+            "tick": 167
+          },
+          "last_mismatch_tick": 260,
+          "mismatch_ticks_post_entry": 94
+        },
+        "mg.c84": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 52,
+            "engine": 130,
+            "tick": 237
+          },
+          "last_mismatch_tick": 260,
+          "mismatch_ticks_post_entry": 24
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 66,
+            "engine": 130,
+            "tick": 116
+          },
+          "last_mismatch_tick": 240,
+          "mismatch_ticks_post_entry": 46
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 175,
+            "engine": 49,
+            "tick": 116
+          },
+          "last_mismatch_tick": 260,
+          "mismatch_ticks_post_entry": 61
+        },
+        "scroll.boundary": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 116
+          },
+          "last_mismatch_tick": 158,
+          "mismatch_ticks_post_entry": 43
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 254,
+            "tick": 116
+          },
+          "last_mismatch_tick": 260,
+          "mismatch_ticks_post_entry": 67
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 254,
+            "engine": 248,
+            "tick": 116
+          },
+          "last_mismatch_tick": 240,
+          "mismatch_ticks_post_entry": 58
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 27,
+            "tick": 116
+          },
+          "last_mismatch_tick": 240,
+          "mismatch_ticks_post_entry": 46
+        }
+      },
+      "tracked_field_count": 38
+    },
+    "controlled_bank14_exit2": {
+      "bank": 14,
+      "entry_tick": 78,
+      "mismatching_tracked_fields": 17,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 11,
+        "SCROLL_OR_RENDER_STATE": 6
+      },
+      "ticks_compared": 1350,
+      "tracked_details": {
+        "checkpoint.y_0089": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 40,
+            "engine": 0,
+            "tick": 911
+          },
+          "last_mismatch_tick": 950,
+          "mismatch_ticks_post_entry": 40
+        },
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 24,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 978
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 365
+          },
+          "last_mismatch_tick": 1000,
+          "mismatch_ticks_post_entry": 630
+        },
+        "mg.c45": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 19,
+            "engine": 0,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 404
+        },
+        "mg.c46": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 5,
+            "engine": 255,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 378
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 363
+          },
+          "last_mismatch_tick": 1028,
+          "mismatch_ticks_post_entry": 394
+        },
+        "mg.c63": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 627
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 724
+        },
+        "mg.c64": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 9,
+            "engine": 0,
+            "tick": 627
+          },
+          "last_mismatch_tick": 1000,
+          "mismatch_ticks_post_entry": 105
+        },
+        "mg.c76": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 364
+          },
+          "last_mismatch_tick": 999,
+          "mismatch_ticks_post_entry": 636
+        },
+        "mg.c81": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 764
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 587
+        },
+        "mg.res_9b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 0,
+            "tick": 911
+          },
+          "last_mismatch_tick": 999,
+          "mismatch_ticks_post_entry": 89
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 66,
+            "engine": 16,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1106,
+          "mismatch_ticks_post_entry": 981
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 36,
+            "engine": 52,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 1072
+        },
+        "scroll.boundary": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1109,
+          "mismatch_ticks_post_entry": 377
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 48,
+            "engine": 6,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 938
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 254,
+            "tick": 364
+          },
+          "last_mismatch_tick": 1200,
+          "mismatch_ticks_post_entry": 803
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 24,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 948
+        }
+      },
+      "tracked_field_count": 21
+    },
+    "controlled_bank14_exit3": {
+      "bank": 14,
+      "entry_tick": 78,
+      "mismatching_tracked_fields": 17,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 11,
+        "SCROLL_OR_RENDER_STATE": 6
+      },
+      "ticks_compared": 1350,
+      "tracked_details": {
+        "checkpoint.y_0089": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 40,
+            "engine": 0,
+            "tick": 911
+          },
+          "last_mismatch_tick": 950,
+          "mismatch_ticks_post_entry": 40
+        },
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 24,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 978
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 365
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 950
+        },
+        "mg.c45": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 19,
+            "engine": 0,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 404
+        },
+        "mg.c46": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 5,
+            "engine": 255,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 378
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 363
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 713
+        },
+        "mg.c63": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 627
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 724
+        },
+        "mg.c64": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 9,
+            "engine": 0,
+            "tick": 627
+          },
+          "last_mismatch_tick": 1000,
+          "mismatch_ticks_post_entry": 105
+        },
+        "mg.c76": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 364
+          },
+          "last_mismatch_tick": 999,
+          "mismatch_ticks_post_entry": 636
+        },
+        "mg.c81": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 764
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 587
+        },
+        "mg.res_9b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 0,
+            "tick": 911
+          },
+          "last_mismatch_tick": 999,
+          "mismatch_ticks_post_entry": 89
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 66,
+            "engine": 16,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1275,
+          "mismatch_ticks_post_entry": 1150
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 36,
+            "engine": 52,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 1073
+        },
+        "scroll.boundary": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1135,
+          "mismatch_ticks_post_entry": 403
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 48,
+            "engine": 6,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 938
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 254,
+            "tick": 364
+          },
+          "last_mismatch_tick": 1275,
+          "mismatch_ticks_post_entry": 861
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 24,
+            "tick": 78
+          },
+          "last_mismatch_tick": 1350,
+          "mismatch_ticks_post_entry": 831
+        }
+      },
+      "tracked_field_count": 21
+    },
+    "controlled_bank9_controls": {
+      "bank": 9,
+      "entry_tick": 212,
+      "mismatching_tracked_fields": 20,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 14,
+        "FRAME_COUNTER_PHASE": 1,
+        "SCROLL_OR_RENDER_STATE": 5
+      },
+      "ticks_compared": 1720,
+      "tracked_details": {
+        "frame": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 68,
+            "engine": 72,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 7,
+            "engine": 0,
+            "tick": 220
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 2
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 24,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "mg.c69": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 1228
+          },
+          "last_mismatch_tick": 1720,
+          "mismatch_ticks_post_entry": 108
+        },
+        "mg.c6a": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 131,
+            "engine": 118,
+            "tick": 1228
+          },
+          "last_mismatch_tick": 1720,
+          "mismatch_ticks_post_entry": 493
+        },
+        "mg.c6b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 9,
+            "engine": 237,
+            "tick": 1228
+          },
+          "last_mismatch_tick": 1720,
+          "mismatch_ticks_post_entry": 359
+        },
+        "mg.c6d": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 255,
+            "tick": 1261
+          },
+          "last_mismatch_tick": 1505,
+          "mismatch_ticks_post_entry": 158
+        },
+        "mg.c6e": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 1230
+          },
+          "last_mismatch_tick": 1720,
+          "mismatch_ticks_post_entry": 294
+        },
+        "mg.c6f": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 5,
+            "engine": 8,
+            "tick": 1228
+          },
+          "last_mismatch_tick": 1720,
+          "mismatch_ticks_post_entry": 307
+        },
+        "mg.c70": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 5,
+            "engine": 0,
+            "tick": 1411
+          },
+          "last_mismatch_tick": 1720,
+          "mismatch_ticks_post_entry": 86
+        },
+        "mg.c87": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 33,
+            "tick": 227
+          },
+          "last_mismatch_tick": 231,
+          "mismatch_ticks_post_entry": 5
+        },
+        "player.air_frames": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 10,
+            "engine": 0,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "player.anim_index": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 213
+          },
+          "last_mismatch_tick": 231,
+          "mismatch_ticks_post_entry": 13
+        },
+        "player.anim_state": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 231,
+            "engine": 50,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 176,
+            "engine": 100,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "player.vel_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 212
+          },
+          "last_mismatch_tick": 225,
+          "mismatch_ticks_post_entry": 12
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 150,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 248,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 27,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        }
+      },
+      "tracked_field_count": 30
+    },
+    "controlled_bank9_goal": {
+      "bank": 9,
+      "entry_tick": 212,
+      "mismatching_tracked_fields": 26,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 19,
+        "FRAME_COUNTER_PHASE": 2,
+        "SCROLL_OR_RENDER_STATE": 5
+      },
+      "ticks_compared": 1850,
+      "tracked_details": {
+        "frame": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 68,
+            "engine": 72,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 260
+        },
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 7,
+            "engine": 0,
+            "tick": 220
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 249
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 24,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 323
+        },
+        "mg.c65": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 49,
+            "engine": 0,
+            "tick": 1477
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 334
+        },
+        "mg.c66": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 22,
+            "engine": 0,
+            "tick": 1477
+          },
+          "last_mismatch_tick": 1582,
+          "mismatch_ticks_post_entry": 34
+        },
+        "mg.c67": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 1469
+          },
+          "last_mismatch_tick": 1589,
+          "mismatch_ticks_post_entry": 48
+        },
+        "mg.c69": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 1228
+          },
+          "last_mismatch_tick": 1260,
+          "mismatch_ticks_post_entry": 33
+        },
+        "mg.c6a": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 131,
+            "engine": 118,
+            "tick": 1228
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 623
+        },
+        "mg.c6b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 9,
+            "engine": 237,
+            "tick": 1228
+          },
+          "last_mismatch_tick": 1588,
+          "mismatch_ticks_post_entry": 360
+        },
+        "mg.c6d": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 255,
+            "tick": 1261
+          },
+          "last_mismatch_tick": 1505,
+          "mismatch_ticks_post_entry": 158
+        },
+        "mg.c6e": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 1230
+          },
+          "last_mismatch_tick": 1571,
+          "mismatch_ticks_post_entry": 283
+        },
+        "mg.c6f": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 5,
+            "engine": 8,
+            "tick": 1228
+          },
+          "last_mismatch_tick": 1565,
+          "mismatch_ticks_post_entry": 314
+        },
+        "mg.c70": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 5,
+            "engine": 0,
+            "tick": 1416
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 360
+        },
+        "mg.c74": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 172,
+            "engine": 0,
+            "tick": 1670
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 181
+        },
+        "mg.c87": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 33,
+            "tick": 227
+          },
+          "last_mismatch_tick": 231,
+          "mismatch_ticks_post_entry": 5
+        },
+        "mg.res_9b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 16,
+            "engine": 0,
+            "tick": 1477
+          },
+          "last_mismatch_tick": 1599,
+          "mismatch_ticks_post_entry": 123
+        },
+        "player.air_frames": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 10,
+            "engine": 0,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1742,
+          "mismatch_ticks_post_entry": 154
+        },
+        "player.anim_index": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 213
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 277
+        },
+        "player.anim_state": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1762,
+          "mismatch_ticks_post_entry": 233
+        },
+        "player.grounded": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 1469
+          },
+          "last_mismatch_tick": 1742,
+          "mismatch_ticks_post_entry": 144
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 231,
+            "engine": 50,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1642,
+          "mismatch_ticks_post_entry": 24
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 176,
+            "engine": 100,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 226
+        },
+        "player.vel_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 311
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 150,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 256
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 248,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1767,
+          "mismatch_ticks_post_entry": 184
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 27,
+            "tick": 212
+          },
+          "last_mismatch_tick": 1850,
+          "mismatch_ticks_post_entry": 286
+        }
+      },
+      "tracked_field_count": 30
+    },
+    "controlled_minigame_bank10_entry": {
+      "bank": 10,
+      "entry_tick": 192,
+      "mismatching_tracked_fields": 14,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 9,
+        "FRAME_COUNTER_PHASE": 1,
+        "SCROLL_OR_RENDER_STATE": 4
+      },
+      "ticks_compared": 612,
+      "tracked_details": {
+        "frame": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 62,
+            "engine": 66,
+            "tick": 192
+          },
+          "last_mismatch_tick": 612,
+          "mismatch_ticks_post_entry": 421
+        },
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 10,
+            "engine": 0,
+            "tick": 227
+          },
+          "last_mismatch_tick": 612,
+          "mismatch_ticks_post_entry": 386
+        },
+        "mg.c2c": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 612,
+          "mismatch_ticks_post_entry": 421
+        },
+        "mg.c46": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 10,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 585,
+          "mismatch_ticks_post_entry": 324
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 234
+          },
+          "last_mismatch_tick": 612,
+          "mismatch_ticks_post_entry": 323
+        },
+        "mg.res_9b": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 192,
+            "tick": 192
+          },
+          "last_mismatch_tick": 612,
+          "mismatch_ticks_post_entry": 364
+        },
+        "player.anim_desired": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 394
+          },
+          "last_mismatch_tick": 463,
+          "mismatch_ticks_post_entry": 70
+        },
+        "player.anim_index": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 1,
+            "tick": 394
+          },
+          "last_mismatch_tick": 463,
+          "mismatch_ticks_post_entry": 70
+        },
+        "player.anim_state": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 394
+          },
+          "last_mismatch_tick": 463,
+          "mismatch_ticks_post_entry": 70
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 135,
+            "engine": 88,
+            "tick": 192
+          },
+          "last_mismatch_tick": 612,
+          "mismatch_ticks_post_entry": 259
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 36,
+            "engine": 80,
+            "tick": 192
+          },
+          "last_mismatch_tick": 231,
+          "mismatch_ticks_post_entry": 40
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 6,
+            "tick": 192
+          },
+          "last_mismatch_tick": 228,
+          "mismatch_ticks_post_entry": 37
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 192
+          },
+          "last_mismatch_tick": 215,
+          "mismatch_ticks_post_entry": 24
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 24,
+            "tick": 192
+          },
+          "last_mismatch_tick": 228,
+          "mismatch_ticks_post_entry": 37
+        }
+      },
+      "tracked_field_count": 18
+    },
+    "controlled_minigame_bank11_entry": {
+      "bank": 11,
+      "entry_tick": 97,
+      "mismatching_tracked_fields": 16,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 16
+      },
+      "ticks_compared": 517,
+      "tracked_details": {
+        "mg.arg": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 2,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 168
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 255,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 226
+        },
+        "mg.c61": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 136,
+            "engine": 225,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 417
+        },
+        "mg.c62": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 156,
+            "engine": 130,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 373
+        },
+        "mg.c63": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 39,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 97,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c64": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 246,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 97,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c83": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 35,
+            "engine": 0,
+            "tick": 336
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 182
+        },
+        "mg.s0533": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 185,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 194
+        },
+        "mg.s0534": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 194
+        },
+        "mg.s0537": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 4,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 194
+        },
+        "mg.s0539": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 24,
+            "engine": 0,
+            "tick": 351
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 167
+        },
+        "mg.s053A": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 54,
+            "engine": 1,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 194
+        },
+        "mg.s053B": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 53,
+            "engine": 2,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 194
+        },
+        "mg.s053C": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 0,
+            "tick": 97
+          },
+          "last_mismatch_tick": 517,
+          "mismatch_ticks_post_entry": 194
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 47,
+            "engine": 152,
+            "tick": 97
+          },
+          "last_mismatch_tick": 341,
+          "mismatch_ticks_post_entry": 30
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 176,
+            "engine": 196,
+            "tick": 97
+          },
+          "last_mismatch_tick": 337,
+          "mismatch_ticks_post_entry": 43
+        }
+      },
+      "tracked_field_count": 33
+    },
+    "controlled_minigame_bank13_entry": {
+      "bank": 13,
+      "entry_tick": 116,
+      "mismatching_tracked_fields": 13,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 6,
+        "FRAME_COUNTER_PHASE": 1,
+        "SCROLL_OR_RENDER_STATE": 6
+      },
+      "ticks_compared": 536,
+      "tracked_details": {
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 27,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 24,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        },
+        "mg.c61": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 136,
+            "engine": 0,
+            "tick": 116
+          },
+          "last_mismatch_tick": 116,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c62": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 156,
+            "engine": 0,
+            "tick": 116
+          },
+          "last_mismatch_tick": 116,
+          "mismatch_ticks_post_entry": 1
+        },
+        "mg.c63": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        },
+        "mg.c6d": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 122,
+            "engine": 123,
+            "tick": 182
+          },
+          "last_mismatch_tick": 536,
+          "mismatch_ticks_post_entry": 355
+        },
+        "mg.c74": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 4,
+            "engine": 5,
+            "tick": 167
+          },
+          "last_mismatch_tick": 534,
+          "mismatch_ticks_post_entry": 313
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 66,
+            "engine": 130,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 175,
+            "engine": 49,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        },
+        "scroll.boundary": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 116
+          },
+          "last_mismatch_tick": 158,
+          "mismatch_ticks_post_entry": 43
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 254,
+            "tick": 116
+          },
+          "last_mismatch_tick": 158,
+          "mismatch_ticks_post_entry": 43
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 254,
+            "engine": 248,
+            "tick": 116
+          },
+          "last_mismatch_tick": 158,
+          "mismatch_ticks_post_entry": 43
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 27,
+            "tick": 116
+          },
+          "last_mismatch_tick": 159,
+          "mismatch_ticks_post_entry": 44
+        }
+      },
+      "tracked_field_count": 38
+    },
+    "controlled_minigame_bank14_entry": {
+      "bank": 14,
+      "entry_tick": 78,
+      "mismatching_tracked_fields": 12,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 6,
+        "SCROLL_OR_RENDER_STATE": 6
+      },
+      "ticks_compared": 498,
+      "tracked_details": {
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 24,
+            "tick": 78
+          },
+          "last_mismatch_tick": 498,
+          "mismatch_ticks_post_entry": 126
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 365
+          },
+          "last_mismatch_tick": 498,
+          "mismatch_ticks_post_entry": 134
+        },
+        "mg.c45": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 19,
+            "engine": 0,
+            "tick": 78
+          },
+          "last_mismatch_tick": 479,
+          "mismatch_ticks_post_entry": 69
+        },
+        "mg.c46": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 5,
+            "engine": 255,
+            "tick": 78
+          },
+          "last_mismatch_tick": 108,
+          "mismatch_ticks_post_entry": 31
+        },
+        "mg.c60": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 0,
+            "tick": 363
+          },
+          "last_mismatch_tick": 376,
+          "mismatch_ticks_post_entry": 14
+        },
+        "mg.c76": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 364
+          },
+          "last_mismatch_tick": 498,
+          "mismatch_ticks_post_entry": 135
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 66,
+            "engine": 16,
+            "tick": 78
+          },
+          "last_mismatch_tick": 498,
+          "mismatch_ticks_post_entry": 390
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 36,
+            "engine": 52,
+            "tick": 78
+          },
+          "last_mismatch_tick": 498,
+          "mismatch_ticks_post_entry": 250
+        },
+        "scroll.boundary": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 78
+          },
+          "last_mismatch_tick": 364,
+          "mismatch_ticks_post_entry": 287
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 48,
+            "engine": 6,
+            "tick": 78
+          },
+          "last_mismatch_tick": 498,
+          "mismatch_ticks_post_entry": 102
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 254,
+            "tick": 364
+          },
+          "last_mismatch_tick": 498,
+          "mismatch_ticks_post_entry": 135
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 24,
+            "tick": 78
+          },
+          "last_mismatch_tick": 498,
+          "mismatch_ticks_post_entry": 126
+        }
+      },
+      "tracked_field_count": 21
+    },
+    "controlled_minigame_bank9_entry": {
+      "bank": 9,
+      "entry_tick": 212,
+      "mismatching_tracked_fields": 13,
+      "taxonomy_counts": {
+        "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM": 7,
+        "FRAME_COUNTER_PHASE": 1,
+        "SCROLL_OR_RENDER_STATE": 5
+      },
+      "ticks_compared": 632,
+      "tracked_details": {
+        "frame": {
+          "classification": "FRAME_COUNTER_PHASE",
+          "first_mismatch": {
+            "emulator": 68,
+            "engine": 72,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "mg.c03b8": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 7,
+            "engine": 0,
+            "tick": 220
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 2
+        },
+        "mg.c0f": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 24,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "mg.c87": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 33,
+            "tick": 227
+          },
+          "last_mismatch_tick": 231,
+          "mismatch_ticks_post_entry": 5
+        },
+        "player.air_frames": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 10,
+            "engine": 0,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "player.anim_index": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 213
+          },
+          "last_mismatch_tick": 231,
+          "mismatch_ticks_post_entry": 13
+        },
+        "player.anim_state": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 0,
+            "engine": 1,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "player.screen_x": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 231,
+            "engine": 50,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "player.screen_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 176,
+            "engine": 100,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "player.vel_y": {
+          "classification": "BEHAVIORAL_OR_UNMODELED_SUBSYSTEM",
+          "first_mismatch": {
+            "emulator": 1,
+            "engine": 0,
+            "tick": 212
+          },
+          "last_mismatch_tick": 225,
+          "mismatch_ticks_post_entry": 12
+        },
+        "scroll.map_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 8,
+            "engine": 150,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "scroll.pending": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 2,
+            "engine": 248,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        },
+        "scroll.ring_col": {
+          "classification": "SCROLL_OR_RENDER_STATE",
+          "first_mismatch": {
+            "emulator": 32,
+            "engine": 27,
+            "tick": 212
+          },
+          "last_mismatch_tick": 221,
+          "mismatch_ticks_post_entry": 10
+        }
+      },
+      "tracked_field_count": 30
+    }
+  },
+  "schema": "rom-inspector-phase44-47-differential/1"
+}

@@ -1,0 +1,96 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$95DA",
+      "handler_shim_cpu": "$95DA",
+      "id": "stream00",
+      "kind": "bridge_animation",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 0
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87A5",
+      "handler_shim_cpu": "$87A5",
+      "id": "stream01",
+      "kind": "region_decor_b1_room11",
+      "order": 1,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 2
+    },
+    {
+      "handler_bank": 8,
+      "handler_cpu": "$B9FA",
+      "handler_shim_cpu": "$FC2B",
+      "id": "stream02",
+      "kind": "bank8_presentation",
+      "order": 2,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 4
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$A30D",
+      "handler_shim_cpu": "$A30D",
+      "id": "stream03",
+      "kind": "decor_animation_room11",
+      "order": 3,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 6
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "id": "stream04",
+      "kind": "t13_slot_scan",
+      "order": 4,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 8
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$B252",
+      "handler_shim_cpu": "$B252",
+      "id": "stream05",
+      "kind": "bonus_entity_group_room11",
+      "order": 5,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 10
+    },
+    {
+      "handler_bank": 14,
+      "handler_cpu": "$BEFC",
+      "handler_shim_cpu": "$F9D6",
+      "id": "stream06",
+      "kind": "ambient_bank14_effect_befc",
+      "order": 6,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 12
+    }
+  ],
+  "evidence_refs": [
+    "fixed:$F482-$F4B7",
+    "fixed:$F4E1-$F507",
+    "fixed:$F4B8-$F4DA",
+    "fixed:$F4DB-$F4DE"
+  ],
+  "room_hex": "0x11",
+  "room_id": 17,
+  "schema": "rom-inspector-phase13-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$A949",
+  "stream_length": 16,
+  "stream_resource": "table.aux_script_stream_room11",
+  "terminator_hex": "0000"
+}

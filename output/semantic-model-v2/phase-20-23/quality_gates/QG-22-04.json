@@ -1,0 +1,12 @@
+{
+  "criteria": "No stale presentation state leaks between rooms",
+  "evidence": [
+    "tests/game_ir/test_phase20_23_multiroom_presentation.py",
+    "evidence/comparison/m1_room0e_room0d.json",
+    "evidence/determinism_report.json"
+  ],
+  "explanation": "No Room0 door patches/tilemap/palette/CHR leak in 0x0E/0x0D/0x0F; applied patches empty after transition; presentation snapshot room/config changes with authoritative room; restart restores exact tick0 state/presentation/frame.",
+  "id": "QG-22-04",
+  "name": "State isolation",
+  "status": "PASS"
+}

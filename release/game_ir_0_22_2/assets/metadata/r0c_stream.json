@@ -1,0 +1,147 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 0,
+      "parameter_bytes_hex": "b20078",
+      "parameters": {
+        "screen_y": 120,
+        "world_x": 178
+      },
+      "shim_int": 62689,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 1,
+      "parameter_bytes_hex": "660218",
+      "parameters": {
+        "screen_y": 24,
+        "world_x": 614
+      },
+      "shim_int": 62689,
+      "stream_offset": 5
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 2,
+      "parameter_bytes_hex": "920378",
+      "parameters": {
+        "screen_y": 120,
+        "world_x": 914
+      },
+      "shim_int": 62689,
+      "stream_offset": 10
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 3,
+      "parameter_bytes_hex": "a60438",
+      "parameters": {
+        "screen_y": 56,
+        "world_x": 1190
+      },
+      "shim_int": 62689,
+      "stream_offset": 15
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 4,
+      "parameter_bytes_hex": "920538",
+      "parameters": {
+        "screen_y": 56,
+        "world_x": 1426
+      },
+      "shim_int": 62689,
+      "stream_offset": 20
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$B88B",
+      "handler_shim_cpu": "$B88B",
+      "kind": "ambient_b8c5",
+      "note": "$B88B -> $B8C5 ambient effect logic",
+      "order": 5,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 47243,
+      "stream_offset": 25
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 6,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 27
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 8,
+      "handler_cpu": "$B8A3",
+      "handler_shim_cpu": "$F4B8",
+      "kind": "oam_priority_pass",
+      "note": "$F4B8 1 param -> bank8 $B8A3 OAM priority pass",
+      "order": 7,
+      "parameter_bytes_hex": "d0",
+      "parameters": {
+        "priority_threshold": 208
+      },
+      "shim_int": 62648,
+      "stream_offset": 29
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$9DDC",
+      "handler_shim_cpu": "$9DDC",
+      "kind": "vertical_lift_object",
+      "note": "$9DDC-$9FED vertical lift object",
+      "order": 8,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 40412,
+      "stream_offset": 32
+    }
+  ],
+  "room_hex": "0x0C",
+  "room_id": 12,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$A65B",
+  "stream_length": 36,
+  "stream_resource": "table.aux_script_stream_r0c",
+  "terminator_hex": "0000"
+}

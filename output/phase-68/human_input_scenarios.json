@@ -1,0 +1,162 @@
+{
+ "schema": "dizzy-phase68-human-input-scenarios/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "legend": {
+  "ordinary gameplay input": "only normal controller/keyboard actions via the runtime input path",
+  "ordinary button input after controlled entry": "mini-game/room entered with diagnostic state placement; all actions inside are ordinary inputs"
+ },
+ "scenarios": [
+  {
+   "id": "HIS-68-01",
+   "name": "Natural new-game route N1 (rooms 0x00..0x2F)",
+   "inputs": "ordinary NES D-pad/A/B windows via Room0Session + InputAdapter (no state injection)",
+   "evidence_level": "ordinary gameplay input",
+   "result": {
+    "ticks": 7420,
+    "rooms": [
+     "0x0D",
+     "0x0E",
+     "0x0F",
+     "0x11",
+     "0x2D",
+     "0x2E",
+     "0x2F"
+    ],
+    "items_picked": [
+     2,
+     7,
+     9
+    ],
+    "items_used": [
+     2,
+     7,
+     9
+    ],
+    "score": 186,
+    "stars_collected": 6,
+    "save_load_boundary_tick": 2600
+   },
+   "reproducible_test": "tests/game_ir/test_phase64_67.py::test_existing_natural_route_still_replays_under_v0222; tests/game_ir/test_phase60_63.py::test_scenario_c_multi_room_natural_input_route_with_save_load_boundary"
+  },
+  {
+   "id": "HIS-68-02",
+   "name": "Bank 9 Showdown completion",
+   "inputs": "controlled mini-game entry 0x7B; hold left during play phase",
+   "evidence_level": "ordinary button input after controlled entry",
+   "result": {
+    "ok": true,
+    "ticks": 1159,
+    "result": 0,
+    "room": 34,
+    "ending_ready": 1
+   },
+   "reproducible_test": "tests/game_ir/test_phase68.py::test_bank9_showdown_completes_with_ordinary_input_and_ending_gate"
+  },
+  {
+   "id": "HIS-68-03",
+   "name": "Bank 10 Bubble Dizzy completion + fixed ending",
+   "inputs": "controlled mini-game entry 0x7F; bubble-seeking D-pad/A controller, right at left end; none during ending",
+   "evidence_level": "ordinary button input after controlled entry",
+   "result": {
+    "ok": true,
+    "ticks": 5187,
+    "ending_ticks": 210,
+    "result": 1,
+    "room": 18,
+    "stars_collected": 5,
+    "stars_total": 10,
+    "lives": 2
+   },
+   "reproducible_test": "tests/game_ir/test_phase68.py::test_bank10_bubble_dizzy_completes_with_ordinary_input_and_ending_returns"
+  },
+  {
+   "id": "HIS-68-04",
+   "name": "Bank 11 Archery completion",
+   "inputs": "controlled room 0x1D doorway state (flag 0x82 + crossbow), B to enter; D-pad aim, A shoot, B duck",
+   "evidence_level": "ordinary button input after controlled doorway state",
+   "result": {
+    "ok": true,
+    "entry_ok": true,
+    "success_phase": true,
+    "ticks": 5528,
+    "result": 1,
+    "room": 44,
+    "world_x": 992,
+    "screen_y": 160
+   },
+   "reproducible_test": "tests/game_ir/test_phase68.py::test_bank11_archery_completes_with_ordinary_controller_via_session"
+  },
+  {
+   "id": "HIS-68-05",
+   "name": "Bank 13 Mine Cart completion + failure path",
+   "inputs": "controlled mini-game entry 0x7D; timed ordinary inputs: 256 idle, left x4, 172 idle, right x4, 628 idle, up x16, 40 idle",
+   "evidence_level": "ordinary button input after controlled entry",
+   "result": {
+    "ok": true,
+    "ticks": 1157,
+    "result": 1,
+    "room": 46,
+    "lives": 2,
+    "failure_result": 0,
+    "failure_lives": 1
+   },
+   "reproducible_test": "tests/game_ir/test_phase68.py::test_bank13_mine_cart_completes_with_ordinary_input_and_failure_path"
+  },
+  {
+   "id": "HIS-68-06",
+   "name": "Bank 14 Down the Rapids completion + 10/10 stars",
+   "inputs": "controlled mini-game entry 0x7E; route-guided D-pad controller (ordinary 9-combination inputs, 3-tick decision cadence)",
+   "evidence_level": "ordinary button input after controlled entry",
+   "result": {
+    "ok": true,
+    "ticks": 5944,
+    "result": 1,
+    "room": 19,
+    "stars_collected": 10,
+    "stars_total": 10
+   },
+   "reproducible_test": "tests/game_ir/test_phase68.py::test_bank14_rapids_route_controller_completes_with_10_of_10_stars"
+  },
+  {
+   "id": "HIS-68-07",
+   "name": "World death F004 -> respawn recovery",
+   "inputs": "controlled room 0x0E meter-trigger placement; ordinary right input triggers collapse; shared F004 respawn",
+   "evidence_level": "ordinary input after controlled room placement",
+   "result": {
+    "ok": true,
+    "triggered_tick": 2,
+    "f004_started": true,
+    "respawn": {
+     "room_id": 14,
+     "checkpoint_x": 1296,
+     "checkpoint_y": 184,
+     "lives_after": 1
+    },
+    "room": 14,
+    "lives": 1
+   },
+   "reproducible_test": "tests/game_ir/test_phase64_67.py::test_room0e_meter_trigger_collapses_and_respawns_like_rom; playability.py::run_world_death_recovery (also in packaged exe selftest)"
+  },
+  {
+   "id": "HIS-68-08",
+   "name": "Save/load, dialogue, ending and completed title",
+   "inputs": "GameApplication new game, movement, save/continue, modal dialogue, ending pages, title/Continue",
+   "evidence_level": "application-level flow (controlled ending-ready state for ending pages)",
+   "result": {
+    "new_game_roundtrip_sha_preserved": true,
+    "dialogue_state_save_continue": true,
+    "minigame_save_rejected": true,
+    "corrupted_save_rejected": true,
+    "ending_finish_title_completed": true,
+    "completed_continue_restores_flag": true,
+    "persistent_world_flags_roundtrip": true,
+    "all_pass": true
+   },
+   "reproducible_test": "tests/game_ir/test_phase52_55_shell.py; tests/game_ir/test_phase60_63.py::test_showdown_ending_prerequisites_and_application_flow"
+  }
+ ]
+}

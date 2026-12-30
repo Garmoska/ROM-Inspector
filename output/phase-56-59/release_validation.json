@@ -1,0 +1,42 @@
+{
+ "schema": "dizzy-phase56-59-release-validation/1",
+ "build_command": "python -m PyInstaller --noconfirm --clean packaging/dizzy_reconstruction.spec",
+ "build_log": "output/phase-56-59/pyinstaller_build.log",
+ "build_exit": 0,
+ "executable": "dist/DizzyReconstruction/DizzyReconstruction.exe",
+ "executable_sha256": "9afc35a372956992530991ddb35058ce785fb692d5e1f8273a27b2df824e7326",
+ "executable_bytes": 5802253,
+ "one_folder": true,
+ "clean_launch": {
+  "working_directory": "output/phase-56-59/clean_launch (empty except outputs)",
+  "command": "DizzyReconstruction.exe --no-audio --max-frames 8 --start-screen game --screenshot shot.png --state-log states.ndjson --data-dir data",
+  "exit_code": 0,
+  "result": {
+   "apu_writes": 56,
+   "audio_available": false,
+   "dropped_seconds": 0.0,
+   "final_state_sha256": "0fa3ffe1cb958a1f329c3517a9d6550a0c1138194dc6b8ccef60bf96d2241352",
+   "frames_run": 8,
+   "game_ir": "C:\\Leonov\\ROM-Inspector-git\\dist\\DizzyReconstruction\\_internal\\release\\game_ir\\game_ir.json",
+   "ir_version": "0.22.0",
+   "music_events": 1,
+   "overlay_shown": false,
+   "restart_count": 0,
+   "rooms": 50,
+   "scheduler_ticks": 7,
+   "screenshot": "shot.png",
+   "sfx_events": 0,
+   "simulation_ticks": 7,
+   "state": "playing"
+  },
+  "screenshot_bytes": 14894,
+  "state_log_lines": 10
+ },
+ "bundled_game_ir": {
+  "path_in_bundle": "release/game_ir/game_ir.json",
+  "sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+  "ir_version": "0.22.0"
+ },
+ "release_game_ir_sha256_matches_preserved": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+ "fixed_runtime_issue": "game_app state-log frame hash now supports pygame logical Surface as well as RenderedFrame.rgb"
+}

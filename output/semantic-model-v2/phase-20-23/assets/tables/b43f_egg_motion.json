@@ -1,0 +1,27 @@
+{
+  "table_id": "table.b43f_egg_motion",
+  "element_type": "u8",
+  "completeness": "complete",
+  "length": 8,
+  "values": [
+    253,
+    2,
+    254,
+    2,
+    255,
+    3,
+    0,
+    4
+  ],
+  "source": "ROM bank 0 $B7E2 (4 reachable motion pairs)",
+  "evidence_refs": [
+    "bank0:$B7E2-$B7E9",
+    "evidence:phase14/evidence/b43f_branch_ledger.json#tables"
+  ],
+  "fields": [
+    "dx_byte",
+    "dy_byte"
+  ],
+  "record_count": 4,
+  "record_stride": 2
+}

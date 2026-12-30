@@ -1,0 +1,148 @@
+{
+  "game_ir_v0.13.0_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+  "game_ir_v0.14.0_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+  "game_ir_v0.15.0_sha256": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9",
+  "items": [
+    {
+      "description": "Dynamic energy-meter HUD routines $F2CD/$F328/$F374/$F3AC, HUD OAM $C01A/$C042/$C13F/$C100 and room-load $84E0/$8515 callers; meter vars $F3/$F4/$F5 and player.mode $AA.",
+      "id": "E20-01",
+      "kind": "DISASSEMBLY",
+      "refs": [
+        "tools/game_ir/build_phase20_23_ir.py",
+        "reconstructed/meter_hud/meter_hud.json",
+        "evidence/comparison/meter_hud_summary.json"
+      ]
+    },
+    {
+      "description": "Natural-input FCEUX captures s6_meter_hud (Room 0 meter trigger via jump at x~408), m1/m2 (Room0x0E/0x0D meter + transitions), m3 (Room0x0F lift), m4 (dense loading transitions) with RAM/OAM/NT/palette/screenshots.",
+      "id": "E20-02",
+      "kind": "FCEUX_NATURAL_CAPTURE",
+      "refs": [
+        "evidence/fceux_reference/",
+        "scenarios/",
+        "evidence/comparison/summary.json"
+      ]
+    },
+    {
+      "description": "Phase 20-23 differential validation across 11 scenarios (s0-s6,m1-m4), mapped state + OAM/HUD/NT/palette/pixels with classified discrepancies; 0 mandatory mismatches, 0 unclassified pixels.",
+      "id": "E20-03",
+      "kind": "DIFFERENTIAL_VALIDATION",
+      "refs": [
+        "tools/game_ir/phase20_23_validate.py",
+        "evidence/comparison/summary.json",
+        "evidence/comparison/*.json"
+      ]
+    },
+    {
+      "description": "Preserved Phase 12 MesenCE Scenario A/B natural references confirm model state equals aligned reference for 164 mapped overlay keys each tick and all 757 mapped variables at 68/63 full-RAM checkpoints (only documented load-transient/cursor differences); FCEUX long-scenario divergence classified as boot-phase RNG/ambient phase (A) and one-frame load-resume timing (B).",
+      "id": "E20-04",
+      "kind": "ALIGNED_REFERENCE",
+      "refs": [
+        "tools/game_ir/phase20_23_validate_mesen_aligned.py",
+        "evidence/comparison/mesen_aligned_state_validation.json"
+      ]
+    },
+    {
+      "description": "Genuine desktop SDL window driven through user32.keybd_event adaptive state-log scheduling: move, jump, key pickup, HUD key icon movement, door use, door patch updates/score, Room0->0x0E transition, restart, clean exit.",
+      "id": "E20-05",
+      "kind": "REAL_WINDOW_OS_INPUT",
+      "refs": [
+        "evidence/real_window/real_window_result.json",
+        "evidence/real_window/state_log.ndjson",
+        "evidence/real_window/input_log.ndjson",
+        "evidence/real_window/*.png"
+      ]
+    },
+    {
+      "description": "Scanline-192 sprite-0 transition nominal 7-pixel approximation justified; observed FCEUX pre-blank extents 0..7 documented per room; deterministic renderer retained without cycle-accurate CPU/PPU.",
+      "id": "E20-06",
+      "kind": "RASTER_TIMING_ANALYSIS",
+      "refs": [
+        "evidence/ppu_write_trace/raster_analysis.json",
+        "output/semantic-model-v2/phase-16-19/evidence/ppu_write_trace/raster_analysis.json"
+      ]
+    },
+    {
+      "description": "Selected Rooms 0x0E(14),0x0D(13),0x0F(15): reachable closed set {0,14,13,15}, diversity of palette/priority pass/T02/region effect/lift/ambient snow/HUD dynamic CHR.",
+      "id": "E21-01",
+      "kind": "ROOM_SELECTION",
+      "refs": [
+        "evidence/room_selection.json",
+        "output/semantic-model-v2/phase-20-23/game_ir.json#presentation.rooms"
+      ]
+    },
+    {
+      "description": "Per-room declarative tilemap/attributes/palette/backdrop/CHR/block-map/priority-pass/region-effect config plus shared HUD/raster/meter config; 5 T13 collectibles per room where present.",
+      "id": "E21-02",
+      "kind": "STATIC_AND_DYNAMIC_PRESENTATION",
+      "refs": [
+        "reconstructed/presentation/multi_room_presentation.json",
+        "reconstructed/rooms/",
+        "reconstructed/presentation/priority_pass.json",
+        "assets/"
+      ]
+    },
+    {
+      "description": "HUD background/sprites use the loaded room CHR-RAM image (including dynamic T13/item tiles $DF-$FA), validated against FCEUX Room 0x0E/0x0D/0x0F screenshots.",
+      "id": "E21-03",
+      "kind": "FCEUX_ROOM_CHR_AND_HUD_FIX",
+      "refs": [
+        "src/game_ir/presentation/renderer_v15.py",
+        "evidence/comparison/m2_room0e_meter.json",
+        "evidence/comparison/m3_room0f_lift.json"
+      ]
+    },
+    {
+      "description": "Shared MultiRoomPresentation + v0.15 renderer/composer consuming authoritative engine vars/events/tick; per-room config selected by scene.room_id; events scene.room_loaded/meter.hud_redraw; no room-sequence hardcoding.",
+      "id": "E22-01",
+      "kind": "MULTI_ROOM_ARCHITECTURE",
+      "refs": [
+        "src/game_ir/presentation/presentation_model_v15.py",
+        "src/game_ir/presentation/renderer_v15.py",
+        "src/game_ir/presentation/oam_composer_v15.py",
+        "docs/MULTI_ROOM_RUNTIME.md"
+      ]
+    },
+    {
+      "description": "v0.13.0/v0.14.0 remain independently loadable; gameplay engine state hashes identical across v0.13/v0.14/v0.15 on validated scenarios; v0.13 legacy renderer byte-identical to Phase 15 reference; v0.14/v0.15 Room0 parity before intended v0.15 meter HUD addition.",
+      "id": "E22-02",
+      "kind": "VERSION_COMPATIBILITY",
+      "refs": [
+        "evidence/determinism_report.json",
+        "evidence/legacy_renderer_equivalence.json",
+        "tools/game_ir/phase20_23_determinism.py"
+      ]
+    },
+    {
+      "description": "Identical input runs identical state/presentation/frame hashes; scheduler chunking 60/120/240/600Hz identical; restart restores tick0; room transitions deterministic and reset presentation state; gameplay-state equivalent across v0.13/v0.14/v0.15.",
+      "id": "E23-01",
+      "kind": "DETERMINISM",
+      "refs": [
+        "evidence/determinism_report.json"
+      ]
+    },
+    {
+      "description": "ROM, v0.13.0 IR, v0.14.0 IR, Phase 15 package (183 files), Phase 16-19 package (557 files) and historical schemas unchanged.",
+      "id": "E23-02",
+      "kind": "PRESERVATION",
+      "refs": [
+        "evidence/preservation_check.json"
+      ]
+    },
+    {
+      "description": "Quality gate register, discrepancy register, artifact manifest and independent holistic audit.",
+      "id": "E23-03",
+      "kind": "AUDIT_AND_GATES",
+      "refs": [
+        "quality_gates/quality_gates.json",
+        "quality_gates/QUALITY_GATE_REPORT.md",
+        "discrepancy_register.json",
+        "discrepancy_register.md",
+        "artifact_manifest.json",
+        "audit/independent_holistic_audit.md"
+      ]
+    }
+  ],
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase20-23-evidence-index/1"
+}

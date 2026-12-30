@@ -1,0 +1,152 @@
+{
+  "audio": {
+    "affects_core_gameplay": false,
+    "findings": "Audio APU driver state/counters differ from MesenCE (known phase-11 approximation; classified known_audio_driver_approximation in every scenario). No gameplay state or frame timing depends on the audio core; event contract (music/sfx ids) and pinned audio-state tests pass. No waveform synthesis expansion performed.",
+    "status": "existing_classified_approximation_isolated"
+  },
+  "chr_predecessor_timeline": {
+    "classification": "presentation_predecessor_residual",
+    "determination": "Remaining mismatch is a checkpoint alignment / static predecessor-room stale-tile artifact, not an event-emission ordering error: engine v0.19 and v0.18 produce identical engine event streams for the room 0x13 controlled-chain scenario (verified in preservation/equivalence check).",
+    "evidence": [
+      "phase-32-35/evidence/dynamic_chr_ppu_validation.json: room 0x13 windows 90->180,180->260,260->360 exact (0 diff bytes)",
+      "phase-32-35/evidence/emulator/controlled_chain_room0x13 (F9F5=351, CFF9=702, F50A=351, A845=351, BBC8=351, 9754=351, 976C=379)",
+      "new controlled_bank0_room0x1d_winch_portcullis capture: F9F5=54, CFF9=108, F50A=65, A845=54, BBC8=54"
+    ],
+    "status": "checkpoint_alignment_validated_dynamic_windows_exact_static_predecessor_classified"
+  },
+  "controlled_entry_transient": {
+    "finding": "Controlled-entry scenarios inject room/player state directly; engine vs MesenCE reveal 1-2 tick load/animation phase offsets on input/gravity windows that reconverge (final_tick_core_match=True for all 16 scenarios). They are classified timing_mismatch_controlled_entry_transient; no mechanism rule mismatch remains (mandatory_gameplay_mismatch_count=0 across all scenarios).",
+    "status": "explained_load_phase_offsets"
+  },
+  "decompressor_scratch_0719": {
+    "classification": "known_shared_scratch_residual",
+    "impact": "Capture-only mismatch during stream decode/room setup; tracked visit flags for normal room transitions are updated by the engine's own reward model. No core gameplay effect observed (all scenarios final-tick core match).",
+    "root_cause": "$0719-$0720 is the fixed-bank $FA94-$FB56 stream-decompressor temporary buffer (bank15:$FB47 STA $0719,X, $FB4F LDA $0719,X). IR also maps $0719 as progress.visit_byte7; stream decoding during room loads/mini-game prologues overwrites it. Engine does not model stream decode scratch writes.",
+    "status": "root_cause_identified_classified"
+  },
+  "hidden_star_cooldown": {
+    "affects_core_gameplay": false,
+    "classification": "timing_model_limitation_ppu_raster_split",
+    "gating_tests": [
+      "tests/game_ir/test_phase36_39_residuals.py::test_hidden_star_cooldown_gating_exact_ef88_semantics"
+    ],
+    "natural_route_evidence": {
+      "capture": "phase-32-35/evidence/emulator/natural_route_n1_0_to_0x2F",
+      "cooldown_set_events_observed": [
+        {
+          "anim_tick": 2,
+          "cooldown": 133,
+          "popup": 24,
+          "room": 45,
+          "tick": 5780
+        },
+        {
+          "anim_tick": 15,
+          "cooldown": 141,
+          "popup": 18,
+          "room": 45,
+          "tick": 6020
+        },
+        {
+          "anim_tick": 15,
+          "cooldown": 143,
+          "popup": 33,
+          "room": 46,
+          "tick": 6940
+        }
+      ],
+      "engine_vs_emulator": {
+        "secret_anim_tick_mismatch_ticks": 85,
+        "secret_cooldown_mismatch_ticks": 24
+      },
+      "note": "Cooldown is set ~4-23 ticks after each hidden-secret pickup (popup start), depending on popup sprite drawing load/scroll state; anim_tick freezes while cooldown is nonzero and resumes afterward, exactly matching the $EF88 gate semantics now modelled."
+    },
+    "rom_evidence": [
+      "fixed:$EF88-$EF9C",
+      "fixed:$CFC6-$CFDA",
+      "fixed:$80E7/$90F9",
+      "fixed:$D427-$D4D0 (NMI, sprite-0 split flow)"
+    ],
+    "root_cause": "$EF88 gates the bank13 $B31F hidden-secret scan and $0773 anim_tick while RAM $0590 is nonzero (decrement each frame; scan runs when it reaches 0). $0590 is set to $98 by $CFC6 when PPU status bit6 (sprite-0 hit) is set at the end-of-frame read and $076F popup != 0. The sprite-0 split flow consumes the flag mid-frame in $80E7/$90F9; whether the end-of-frame $CFC6 read observes bit6=1 depends on CPU/PPU raster phase (main-loop work length, popup drawing sprite count, etc.). This is a cycle/raster timing condition, not a rule/table value.",
+    "status": "root_cause_identified_trigger_remains_ppu_raster_timing_residual",
+    "v0_19_implementation": "hidden_secrets_tick now receives cooldown_var=secret.cooldown and implements the exact $EF88 gating: while cooldown nonzero it decrements and skips scan + anim_tick; on reaching 0 the scan runs. The trigger (cooldown=$98 write from $CFC6) is not synthesized because the engine tick model has no PPU raster/scanline timing."
+  },
+  "oam_cursor": {
+    "affects_core_gameplay": false,
+    "classification": "presentation_ordering_linked_residual",
+    "natural_route_evidence": {
+      "count": 8,
+      "oam_cursor_mismatch_ticks": [
+        {
+          "cooldown": 36,
+          "emulator": 140,
+          "engine": 148,
+          "popup": 0,
+          "room": 46,
+          "tick": 6140
+        },
+        {
+          "cooldown": 16,
+          "emulator": 148,
+          "engine": 156,
+          "popup": 0,
+          "room": 46,
+          "tick": 6160
+        },
+        {
+          "cooldown": 103,
+          "emulator": 224,
+          "engine": 228,
+          "popup": 73,
+          "room": 46,
+          "tick": 6980
+        },
+        {
+          "cooldown": 83,
+          "emulator": 244,
+          "engine": 248,
+          "popup": 93,
+          "room": 46,
+          "tick": 7000
+        },
+        {
+          "cooldown": 63,
+          "emulator": 252,
+          "engine": 0,
+          "popup": 113,
+          "room": 46,
+          "tick": 7020
+        },
+        {
+          "cooldown": 43,
+          "emulator": 248,
+          "engine": 0,
+          "popup": 133,
+          "room": 46,
+          "tick": 7040
+        },
+        {
+          "cooldown": 23,
+          "emulator": 144,
+          "engine": 152,
+          "popup": 0,
+          "room": 46,
+          "tick": 7060
+        },
+        {
+          "cooldown": 3,
+          "emulator": 132,
+          "engine": 140,
+          "popup": 0,
+          "room": 46,
+          "tick": 7080
+        }
+      ],
+      "relation": "deltas 4 and 8 equal 4 * (1 or 2 visible hidden secrets) in room 0x2E during popup/cooldown"
+    },
+    "root_cause": "The 8 sampled oam.cursor mismatches on the natural route occur only while secret.popup is active and map to hidden-secret OAM draws (+4 per visible secret in room 0x2E). Engine v0.19 scans every frame (no $0590 trigger), so it emits +4/+8 more cursor writes than the ROM during cooldown windows.",
+    "status": "root_cause_linked_to_hidden_star_cooldown_scan_gating",
+    "v0_19_test": "test_hidden_star_cooldown_freeze_links_to_oam_cursor_residual verifies cursor delta == 4*visible_secrets and anim/score freeze when cooldown is nonzero."
+  },
+  "schema": "rom-inspector-phase36-39-residual-analysis/1"
+}

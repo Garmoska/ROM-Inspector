@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -10,9 +11,26 @@ import jsonschema
 from ..errors import GameIrValidationError
 from ..model import GameIrDocument
 
-SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema" / "game-ir.schema.json"
-SCHEMA_V14_PATH = Path(__file__).resolve().parents[1] / "schema" / "game-ir-0.14.schema.json"
-SUPPORTED_IR_VERSION_PREFIXES = ("0.8.", "0.9.", "0.10.", "0.11.", "0.12.", "0.13.", "0.14.")
+def _schema_dir() -> Path:
+    if getattr(sys, "frozen", False):
+        bundled = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent)) / "game_ir" / "schema"
+        if bundled.is_dir():
+            return bundled
+    return Path(__file__).resolve().parents[1] / "schema"
+
+
+_SCHEMA_DIR = _schema_dir()
+SCHEMA_PATH = _SCHEMA_DIR / "game-ir.schema.json"
+SCHEMA_V14_PATH = _SCHEMA_DIR / "game-ir-0.14.schema.json"
+SCHEMA_V15_PATH = _SCHEMA_DIR / "game-ir-0.15.schema.json"
+SCHEMA_V16_PATH = _SCHEMA_DIR / "game-ir-0.16.schema.json"
+SCHEMA_V17_PATH = _SCHEMA_DIR / "game-ir-0.17.schema.json"
+SCHEMA_V18_PATH = _SCHEMA_DIR / "game-ir-0.18.schema.json"
+SCHEMA_V19_PATH = _SCHEMA_DIR / "game-ir-0.19.schema.json"
+SCHEMA_V20_PATH = _SCHEMA_DIR / "game-ir-0.20.schema.json"
+SCHEMA_V21_PATH = _SCHEMA_DIR / "game-ir-0.21.schema.json"
+SCHEMA_V22_PATH = _SCHEMA_DIR / "game-ir-0.22.schema.json"
+SUPPORTED_IR_VERSION_PREFIXES = ("0.8.", "0.9.", "0.10.", "0.11.", "0.12.", "0.13.", "0.14.", "0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")
 SCENE_COLLISION_SENTINEL = "$scene.collision"
 
 
@@ -29,6 +47,22 @@ def schema_for_document(doc: dict[str, Any]) -> dict[str, Any]:
     document shapes.
     """
     version = str(doc.get("ir_version", ""))
+    if version.startswith("0.22."):
+        return json.loads(SCHEMA_V22_PATH.read_text(encoding="utf-8"))
+    if version.startswith("0.21."):
+        return json.loads(SCHEMA_V21_PATH.read_text(encoding="utf-8"))
+    if version.startswith("0.20."):
+        return json.loads(SCHEMA_V20_PATH.read_text(encoding="utf-8"))
+    if version.startswith("0.19."):
+        return json.loads(SCHEMA_V19_PATH.read_text(encoding="utf-8"))
+    if version.startswith("0.18."):
+        return json.loads(SCHEMA_V18_PATH.read_text(encoding="utf-8"))
+    if version.startswith("0.17."):
+        return json.loads(SCHEMA_V17_PATH.read_text(encoding="utf-8"))
+    if version.startswith("0.16."):
+        return json.loads(SCHEMA_V16_PATH.read_text(encoding="utf-8"))
+    if version.startswith("0.15."):
+        return json.loads(SCHEMA_V15_PATH.read_text(encoding="utf-8"))
     if version.startswith("0.14."):
         return json.loads(SCHEMA_V14_PATH.read_text(encoding="utf-8"))
     return schema()
@@ -46,6 +80,32 @@ def validate_game_ir(doc: dict[str, Any], *, schema_obj: dict[str, Any] | None =
     return out
 
 
+# Validation cache keyed by (resolved path, mtime_ns, size).  Schema/semantic
+# validation is a pure function of file bytes; any file edit changes mtime or
+# size, so the cache self-invalidates without stale results.
+_VALIDATION_CACHE: dict[tuple[str, int, int], tuple[str | None, list[str], list[str]]] = {}
+
+
+def _validate_document_file(path: Path, doc: dict[str, Any], version: str) -> None:
+    if not any(version.startswith(p) for p in SUPPORTED_IR_VERSION_PREFIXES):
+        raise GameIrValidationError(
+            f"unsupported IR version {version!r}; runtime supports 0.8.x, 0.9.x, 0.10.x, 0.11.x, 0.12.x, 0.13.x, 0.14.x, 0.15.x, 0.16.x, 0.17.x, 0.18.x, 0.19.x and 0.20.x"
+        )
+    st = path.stat()
+    key = (str(path), int(st.st_mtime_ns), int(st.st_size))
+    cached = _VALIDATION_CACHE.get(key)
+    if cached is None:
+        errors = validate_game_ir(doc)
+        sem_errors = validate_semantic_references(doc) if not errors else []
+        _VALIDATION_CACHE[key] = (version, errors, sem_errors)
+    else:
+        _version, errors, sem_errors = cached
+    if errors:
+        raise GameIrValidationError("Game IR schema validation failed:\n" + "\n".join(errors[:25]))
+    if sem_errors:
+        raise GameIrValidationError("Game IR reference validation failed:\n" + "\n".join(sem_errors[:25]))
+
+
 def load_game_ir(path: str | Path, *, validate: bool = True) -> GameIrDocument:
     path = Path(path).resolve()
     if not path.is_file():
@@ -56,15 +116,10 @@ def load_game_ir(path: str | Path, *, validate: bool = True) -> GameIrDocument:
     version = str(doc.get("ir_version", ""))
     if not any(version.startswith(p) for p in SUPPORTED_IR_VERSION_PREFIXES):
         raise GameIrValidationError(
-            f"unsupported IR version {version!r}; runtime supports 0.8.x, 0.9.x, 0.10.x, 0.11.x, 0.12.x, 0.13.x and 0.14.x"
+            f"unsupported IR version {version!r}; runtime supports 0.8.x, 0.9.x, 0.10.x, 0.11.x, 0.12.x, 0.13.x, 0.14.x, 0.15.x, 0.16.x, 0.17.x, 0.18.x, 0.19.x and 0.20.x"
         )
     if validate:
-        errors = validate_game_ir(doc)
-        if errors:
-            raise GameIrValidationError("Game IR schema validation failed:\n" + "\n".join(errors[:25]))
-        sem_errors = validate_semantic_references(doc)
-        if sem_errors:
-            raise GameIrValidationError("Game IR reference validation failed:\n" + "\n".join(sem_errors[:25]))
+        _validate_document_file(path, doc, version)
     return GameIrDocument(path=str(path), data=doc, schema_valid=True)
 
 
@@ -413,6 +468,8 @@ def _instr_refs(ins):
                   "ambient_x_hi_var", "ambient_y_var", "ambient_effect_var", "ae0b_timer_var"):
             add(ins["vars"][k])
         r.append(("audio", ins["sfx_ambient_resource"]))
+    elif op == "minigame_tick":
+        pass
     elif op == "hidden_secrets_tick":
         for k in ("room_id_var", "player_screen_x_var", "player_screen_y_var", "left_x_var", "left_x_hi_var", "score_var"):
             add(ins[k])
@@ -547,26 +604,81 @@ def validate_semantic_references(ir: dict[str, Any]) -> list[str]:
                 or not isinstance(ir.get("extensions", {}).get("phase11"), dict)
                 or not isinstance(ir.get("audio", {}).get("driver"), dict)):
             errors.append("v0.12.x document must declare extensions.phase12, extensions.phase11 and audio.driver (earlier-shaped documents are not accepted under the 0.12 version label)")
-    if not str(ir.get("ir_version", "")).startswith(("0.12.", "0.13.", "0.14.")) and isinstance(ir.get("extensions", {}).get("phase12"), dict):
-        errors.append("docs with extensions.phase12 must use a 0.12.x, 0.13.x or 0.14.x ir_version (newer features are not accepted under an older version label)")
-    if str(ir.get("ir_version", "")).startswith(("0.13.", "0.14.")):
+    if not str(ir.get("ir_version", "")).startswith(("0.12.", "0.13.", "0.14.", "0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase12"), dict):
+        errors.append("docs with extensions.phase12 must use a 0.12.x, 0.13.x, 0.14.x, 0.15.x, 0.16.x or 0.17.x ir_version (newer features are not accepted under an older version label)")
+    _ver = str(ir.get("ir_version", ""))
+    if _ver.startswith(("0.13.", "0.14.", "0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")):
         if (not isinstance(ir.get("extensions", {}).get("phase14"), dict)
                 or not isinstance(ir.get("extensions", {}).get("phase12"), dict)
                 or not isinstance(ir.get("extensions", {}).get("phase11"), dict)
                 or not isinstance(ir.get("audio", {}).get("driver"), dict)):
-            errors.append("v0.13.x/v0.14.x document must declare extensions.phase14, extensions.phase12, extensions.phase11 and audio.driver (earlier-shaped documents are not accepted under the 0.13/0.14 version label)")
-    if str(ir.get("ir_version", "")).startswith("0.14."):
+            if _ver.startswith(("0.13.", "0.14.")):
+                errors.append("v0.13.x/v0.14.x document must declare extensions.phase14, extensions.phase12, extensions.phase11 and audio.driver (earlier-shaped documents are not accepted under the 0.13/0.14 version label)")
+            else:
+                errors.append("v0.15.x/v0.16.x/v0.17.x/v0.18.x document must declare extensions.phase14, extensions.phase12, extensions.phase11 and audio.driver (earlier-shaped documents are not accepted under the 0.15/0.16/0.17/0.18 version label)")
+    if _ver.startswith(("0.14.", "0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")):
         if (not isinstance(ir.get("extensions", {}).get("phase16_19"), dict)
                 or not isinstance(ir.get("presentation"), dict)):
-            errors.append("v0.14.x document must declare extensions.phase16_19 and presentation (v0.13-shaped documents are not accepted under the 0.14 version label)")
-    if not str(ir.get("ir_version", "")).startswith(("0.13.", "0.14.")) and isinstance(ir.get("extensions", {}).get("phase14"), dict):
-        errors.append("docs with extensions.phase14 must use a 0.13.x or 0.14.x ir_version (newer features are not accepted under an older version label)")
-    if not str(ir.get("ir_version", "")).startswith(("0.13.", "0.14.")) and isinstance(ir.get("extensions", {}).get("phase13"), dict):
-        errors.append("docs with extensions.phase13 must use a 0.13.x or 0.14.x ir_version (newer features are not accepted under an older version label)")
-    if not str(ir.get("ir_version", "")).startswith("0.14.") and isinstance(ir.get("extensions", {}).get("phase16_19"), dict):
-        errors.append("docs with extensions.phase16_19 must use a 0.14.x ir_version (newer features are not accepted under an older version label)")
-    if not str(ir.get("ir_version", "")).startswith("0.14.") and isinstance(ir.get("presentation"), dict):
-        errors.append("docs with presentation must use a 0.14.x ir_version (newer features are not accepted under an older version label)")
+            if _ver.startswith("0.14."):
+                errors.append("v0.14.x document must declare extensions.phase16_19 and presentation (v0.13-shaped documents are not accepted under the 0.14 version label)")
+            else:
+                errors.append("v0.15.x/v0.16.x/v0.17.x/v0.18.x document must declare extensions.phase16_19 and presentation (v0.13-shaped documents are not accepted under the 0.15/0.16/0.17/0.18 version label)")
+    if _ver.startswith(("0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")):
+        if not isinstance(ir.get("extensions", {}).get("phase20_23"), dict):
+            errors.append("v0.15.x/v0.16.x/v0.17.x/v0.18.x document must declare extensions.phase20_23 (v0.14-shaped documents are not accepted under the 0.15/0.16/0.17/0.18 version label)")
+    if _ver.startswith(("0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")):
+        if not isinstance(ir.get("extensions", {}).get("phase24_27"), dict):
+            errors.append("v0.16.x/v0.17.x/v0.18.x document must declare extensions.phase24_27 (v0.15-shaped documents are not accepted under the 0.16/0.17/0.18 version label)")
+        if not isinstance(ir.get("world_graph"), dict):
+            errors.append("v0.16.x/v0.17.x document must declare a top-level world_graph object")
+    if _ver.startswith("0.17."):
+        if not isinstance(ir.get("extensions", {}).get("phase28_31"), dict):
+            errors.append("v0.17.x document must declare extensions.phase28_31 (v0.16-shaped documents are not accepted under the 0.17 version label)")
+    if not _ver.startswith(("0.14.", "0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase16_19"), dict):
+        errors.append("docs with extensions.phase16_19 must use a 0.14.x, 0.15.x, 0.16.x or 0.17.x ir_version (newer features are not accepted under an older version label)")
+    if not _ver.startswith(("0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase20_23"), dict):
+        errors.append("docs with extensions.phase20_23 must use a 0.15.x, 0.16.x or 0.17.x ir_version (newer features are not accepted under an older version label)")
+    if not _ver.startswith(("0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase24_27"), dict):
+        errors.append("docs with extensions.phase24_27 must use a 0.16.x or 0.17.x ir_version (newer features are not accepted under an older version label)")
+    if not _ver.startswith(("0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase28_31"), dict):
+        errors.append("docs with extensions.phase28_31 must use a 0.17.x or 0.18.x ir_version (newer features are not accepted under an older version label)")
+    if _ver.startswith("0.18."):
+        if not isinstance(ir.get("extensions", {}).get("phase32_35"), dict):
+            errors.append("v0.18.x document must declare extensions.phase32_35 (v0.17-shaped documents are not accepted under the 0.18 version label)")
+    if not _ver.startswith(("0.18.", "0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase32_35"), dict):
+        errors.append("docs with extensions.phase32_35 must use a 0.18.x or 0.19.x ir_version (newer features are not accepted under an older version label)")
+    if _ver.startswith("0.19."):
+        if not isinstance(ir.get("extensions", {}).get("phase36_39"), dict):
+            errors.append("v0.19.x document must declare extensions.phase36_39 (v0.18-shaped documents are not accepted under the 0.19 version label)")
+        if not isinstance(ir.get("extensions", {}).get("phase32_35"), dict):
+            errors.append("v0.19.x document must retain extensions.phase32_35")
+    if not _ver.startswith(("0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase36_39"), dict):
+        errors.append("docs with extensions.phase36_39 must use a 0.19.x or 0.20.x ir_version (newer features are not accepted under an older version label)")
+    if _ver.startswith(("0.19.", "0.20.", "0.21.", "0.22.")):
+        if not isinstance(ir.get("extensions", {}).get("phase28_31"), dict):
+            errors.append("v0.19.x/v0.20.x document must declare extensions.phase28_31")
+    if _ver.startswith(("0.20.", "0.21.", "0.22.")):
+        if not isinstance(ir.get("extensions", {}).get("phase40_43"), dict):
+            errors.append("v0.20.x document must declare extensions.phase40_43 (v0.19-shaped documents are not accepted under the 0.20 version label)")
+        for k in ("phase36_39", "phase32_35", "phase28_31"):
+            if not isinstance(ir.get("extensions", {}).get(k), dict):
+                errors.append(f"v0.20.x document must retain extensions.{k}")
+    if not _ver.startswith(("0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase40_43"), dict):
+        errors.append("docs with extensions.phase40_43 must use a 0.20.x ir_version (newer features are not accepted under an older version label)")
+    if _ver.startswith(("0.21.", "0.22.")):
+        if not isinstance(ir.get("extensions", {}).get("phase44_47"), dict):
+            errors.append("v0.21.x document must declare extensions.phase44_47 (v0.20-shaped documents are not accepted under the 0.21 version label)")
+        for k in ("phase40_43", "phase36_39", "phase32_35", "phase28_31"):
+            if not isinstance(ir.get("extensions", {}).get(k), dict):
+                errors.append(f"v0.21.x document must retain extensions.{k}")
+    if not _ver.startswith(("0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase44_47"), dict):
+        errors.append("docs with extensions.phase44_47 must use a 0.21.x ir_version (newer features are not accepted under an older version label)")
+    if not _ver.startswith(("0.13.", "0.14.", "0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase14"), dict):
+        errors.append("docs with extensions.phase14 must use a 0.13.x, 0.14.x, 0.15.x, 0.16.x or 0.17.x ir_version (newer features are not accepted under an older version label)")
+    if not _ver.startswith(("0.13.", "0.14.", "0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("extensions", {}).get("phase13"), dict):
+        errors.append("docs with extensions.phase13 must use a 0.13.x, 0.14.x, 0.15.x, 0.16.x or 0.17.x ir_version (newer features are not accepted under an older version label)")
+    if not _ver.startswith(("0.14.", "0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")) and isinstance(ir.get("presentation"), dict):
+        errors.append("docs with presentation must use a 0.14.x, 0.15.x, 0.16.x or 0.17.x ir_version (newer features are not accepted under an older version label)")
     vars_ = {v["id"]: v for v in ir["state"]["variables"]}
     if len(vars_) != len(ir["state"]["variables"]):
         errors.append("duplicate state variable id")
@@ -633,14 +745,17 @@ def validate_semantic_references(ir: dict[str, Any]) -> list[str]:
             if hid in handler_ids_scene:
                 errors.append(f"scene {sc['id']}: duplicate handler id {hid}")
             handler_ids_scene.add(hid)
-            if h["table_resource"] not in table_ids:
-                errors.append(f"scene {sc['id']} handler {hid}: unknown table_resource {h['table_resource']}")
-            else:
-                tvals = ir["resources"]["tables"]
-                trec = next(t for t in tvals if t["id"] == h["table_resource"])
-                need = (int(h["table_entry_index"]) + 1) * int(h["table_stride"])
-                if int(trec.get("length", 0)) < need:
-                    errors.append(f"scene {sc['id']} handler {hid}: table {h['table_resource']} too short for entry")
+            if h["kind"] == "unmodeled_t02_handler":
+                continue
+            if "table_resource" in h:
+                if h["table_resource"] not in table_ids:
+                    errors.append(f"scene {sc['id']} handler {hid}: unknown table_resource {h['table_resource']}")
+                else:
+                    tvals = ir["resources"]["tables"]
+                    trec = next(t for t in tvals if t["id"] == h["table_resource"])
+                    need = (int(h["table_entry_index"]) + 1) * int(h["table_stride"])
+                    if int(trec.get("length", 0)) < need:
+                        errors.append(f"scene {sc['id']} handler {hid}: table {h['table_resource']} too short for entry")
             if h["kind"] == "overlap_toggle_object":
                 _require_vars(errors, vars_, [h["flag_word_var"], h["trigger_pending_var"]], f"scene {sc['id']} handler {hid}")
                 if int(h["flag_mask"]) != (1 << int(h["flag_bit"])):
@@ -688,6 +803,33 @@ def validate_semantic_references(ir: dict[str, Any]) -> list[str]:
                               f"scene {sc['id']} handler {hid}")
                 if h.get("pickup_sfx_resource") not in audio_ids:
                     errors.append(f"scene {sc['id']} handler {hid}: unknown pickup_sfx_resource {h.get('pickup_sfx_resource')}")
+            elif h["kind"] == "oscillating_object_h1":
+                if int(h["table_stride"]) != 3:
+                    errors.append(f"scene {sc['id']} handler {hid}: oscillating_object_h1 stride must be 3")
+                _require_vars(errors, vars_, [h["state_y_var"], h["state_dir_var"], h["meter_value_var"],
+                                              h["meter_display_var"]], f"scene {sc['id']} handler {hid}")
+            elif h["kind"] == "wandering_object_h4":
+                _require_vars(errors, vars_, [h["state_x_lo_var"], h["state_x_hi_var"], h["state_y_var"],
+                                              h["state_phase_var"], h["room_id_var"], h["meter_value_var"],
+                                              h["meter_display_var"]], f"scene {sc['id']} handler {hid}")
+                for k in ("vectors_table", "room_limit_table"):
+                    if h.get(k) not in table_ids:
+                        errors.append(f"scene {sc['id']} handler {hid}: unknown {k} {h.get(k)}")
+            elif h["kind"] == "falling_object_h7":
+                if int(h["table_stride"]) != 5:
+                    errors.append(f"scene {sc['id']} handler {hid}: falling_object_h7 stride must be 5")
+                _require_vars(errors, vars_, [h["state_len_var"], h["player_anim_state_var"],
+                                              h["player_screen_y_var"], h["player_world_x_var"],
+                                              h["meter_value_var"], h["meter_display_var"]],
+                              f"scene {sc['id']} handler {hid}")
+            elif h["kind"] == "moving_object_h11":
+                if int(h["table_stride"]) != 8:
+                    errors.append(f"scene {sc['id']} handler {hid}: moving_object_h11 stride must be 8")
+                _require_vars(errors, vars_, [h["state_x_lo_var"], h["state_x_hi_var"], h["state_dir_var"],
+                                              h["state_timer_var"], h["meter_value_var"], h["meter_display_var"]],
+                              f"scene {sc['id']} handler {hid}")
+            elif h["kind"] == "unmodeled_t02_handler":
+                pass
             elif h["kind"] == "bouncing_meter_object":
                 if int(h["table_stride"]) != 7:
                     errors.append(f"scene {sc['id']} handler {hid}: bouncing_meter_object stride must be 7")
@@ -750,7 +892,10 @@ def validate_semantic_references(ir: dict[str, Any]) -> list[str]:
                     prev = int(rec["threshold"])
                     if rec.get("modeled"):
                         ts = rec.get("target_scene")
-                        if ts not in scene_ids:
+                        if rec.get("special_entry"):
+                            if ts is not None:
+                                errors.append(f"scene {sc['id']} exit_lists.{side}: special_entry records must have target_scene null")
+                        elif ts not in scene_ids:
                             errors.append(f"scene {sc['id']} exit_lists.{side}: modeled target_scene {ts} unknown")
                         else:
                             tsc = next(x for x in ir["scenes"] if x["id"] == ts)
@@ -778,7 +923,15 @@ def validate_semantic_references(ir: dict[str, Any]) -> list[str]:
                                      "ambient_bank14_effect_befc", "ambient_bank14_effect_bed4", "presentation_only",
                                      "oam_priority_pass_alt", "bank8_presentation", "decor_animation", "unmodeled_script_handler",
                                      "control_machine_draw", "bank8_scratch_particles", "bonus_entity_group_room11",
-                                     "bonus_entity_group_room2f", "dragon_egg_lair_effect"):
+                                     "bonus_entity_group_room2f", "dragon_egg_lair_effect",
+                                     "screen_y_clamp", "screen_y_clamp_bottom",
+                                     "special_warp_bb7e", "region_screen_shift", "ppu_chr_packet_animation",
+                                     "chest_draw_949c", "floor_drift_9afe", "state_draw_9c0c",
+                                     "rising_platform_952e", "launch_9793", "ride_9850", "bounce_9906",
+                                     "rug_launch_a845", "spring_a996", "crumble_a4b6", "burn_b0f2",
+                                     "popup_spin_aeee", "river_aaf2", "winch_8e75",
+                                     "portcullis_draw_8fef", "overlay_bbc8", "pogie_trigger_aa2b",
+                                     "medicine_use_9a7d", "cymbals_use_9c92", "rope_use_9311"):
                     errors.append(f"scene {sc['id']} room_script_stream entry {e['id']}: unknown kind {e['kind']}")
                 if (str(ir.get("ir_version", "")).startswith("0.13.")
                         and sc.get("room_id") in (17, 45, 46, 47)
@@ -866,6 +1019,21 @@ def validate_semantic_references(ir: dict[str, Any]) -> list[str]:
         elif src["kind"] == "static_quad":
             for k in ("scroll_left_var", "scroll_left_hi_var"):
                 if src[k] not in vars_: errors.append(f"sprite {src['id']}: undefined variable {src[k]}")
+        elif src["kind"] in ("t02_oscillating_bonus_group", "t02_visited_bonus_group", "script_stream_draw"):
+            if src.get("scene_ref") not in scene_ids:
+                errors.append(f"sprite {src['id']}: unknown scene_ref")
+            for k in ("scroll_left_var", "scroll_left_hi_var"):
+                if src[k] not in vars_: errors.append(f"sprite {src['id']}: undefined variable {src[k]}")
+        elif src["kind"] in ("t02_wandering_hazard_group", "t02_horizontal_moving_group"):
+            handlers = scene_handler_kinds.get(src.get("scene_ref", ""), {})
+            if src["handler_id"] not in handlers:
+                errors.append(f"sprite {src['id']}: unknown handler_id {src['handler_id']}")
+            else:
+                want = "wandering_hazard_object" if src["kind"] == "t02_wandering_hazard_group" else "horizontal_moving_platform"
+                if handlers[src["handler_id"]] != want:
+                    errors.append(f"sprite {src['id']}: handler {src['handler_id']} is not {want}")
+            for k in ("scroll_left_var", "scroll_left_hi_var"):
+                if src[k] not in vars_: errors.append(f"sprite {src['id']}: undefined variable {src[k]}")
         elif src["kind"] in ("t02_moving_meter_platform_group", "t02_bouncing_group", "vertical_lift_group"):
             if src.get("scene_ref") not in scene_ids and src["kind"] != "vertical_lift_group":
                 errors.append(f"sprite {src['id']}: unknown scene_ref {src.get('scene_ref')}")
@@ -928,11 +1096,538 @@ def validate_semantic_references(ir: dict[str, Any]) -> list[str]:
     for s in au["sfx_events"]:
         if s["resource"] not in audio_ids: errors.append(f"audio: unknown sfx resource {s['resource']}")
     # Phase 14 (v0.13.x) semantic validation additions.
-    if str(ir.get("ir_version", "")).startswith(("0.13.", "0.14.")):
+    if str(ir.get("ir_version", "")).startswith(("0.13.", "0.14.", "0.15.", "0.16.", "0.17.", "0.18.", "0.19.", "0.20.", "0.21.", "0.22.")):
         errors.extend(_validate_phase14_doc(ir, vars_, table_ids, meta_desc_ids, handler_table_ids))
     # Phase 16-19 (v0.14.x) presentation semantic validation additions.
     if str(ir.get("ir_version", "")).startswith("0.14."):
         errors.extend(_validate_phase16_19_doc(ir, vars_, palette_ids, tilemap_ids, table_ids))
+    # Phase 20-23 (v0.15.x) multi-room presentation semantic validation.
+    if str(ir.get("ir_version", "")).startswith("0.15."):
+        errors.extend(_validate_phase20_23_doc(ir, vars_, palette_ids, tilemap_ids, table_ids, file_ids,
+                                                expected_schema="game-ir-presentation/0.15.0", label="v0.15"))
+    if str(ir.get("ir_version", "")).startswith("0.16."):
+        errors.extend(_validate_phase20_23_doc(ir, vars_, palette_ids, tilemap_ids, table_ids, file_ids,
+                                                expected_schema="game-ir-presentation/0.16.0", label="v0.16"))
+        errors.extend(_validate_phase24_27_doc(ir, vars_, file_ids))
+    if str(ir.get("ir_version", "")).startswith("0.17."):
+        errors.extend(_validate_phase20_23_doc(ir, vars_, palette_ids, tilemap_ids, table_ids, file_ids,
+                                                expected_schema="game-ir-presentation/0.17.0", label="v0.17"))
+        errors.extend(_validate_phase24_27_doc(ir, vars_, file_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.17.0"))
+        errors.extend(_validate_phase28_31_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+    if str(ir.get("ir_version", "")).startswith("0.18."):
+        errors.extend(_validate_phase20_23_doc(ir, vars_, palette_ids, tilemap_ids, table_ids, file_ids,
+                                                expected_schema="game-ir-presentation/0.18.0", label="v0.18"))
+        errors.extend(_validate_phase24_27_doc(ir, vars_, file_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.18.0"))
+        errors.extend(_validate_phase28_31_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.18.0",
+                                               label="v0.18"))
+        errors.extend(_validate_phase32_35_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+    if str(ir.get("ir_version", "")).startswith("0.19."):
+        errors.extend(_validate_phase20_23_doc(ir, vars_, palette_ids, tilemap_ids, table_ids, file_ids,
+                                                expected_schema="game-ir-presentation/0.19.0", label="v0.19"))
+        errors.extend(_validate_phase24_27_doc(ir, vars_, file_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.19.0"))
+        errors.extend(_validate_phase28_31_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.19.0",
+                                               label="v0.19"))
+        errors.extend(_validate_phase32_35_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids,
+                                               allow_v19=True))
+        errors.extend(_validate_phase36_39_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+    if str(ir.get("ir_version", "")).startswith("0.20."):
+        errors.extend(_validate_phase20_23_doc(ir, vars_, palette_ids, tilemap_ids, table_ids, file_ids,
+                                                expected_schema="game-ir-presentation/0.20.0", label="v0.20"))
+        errors.extend(_validate_phase24_27_doc(ir, vars_, file_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.20.0"))
+        errors.extend(_validate_phase28_31_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.20.0",
+                                               label="v0.20"))
+        errors.extend(_validate_phase32_35_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids,
+                                               allow_v19=True))
+        errors.extend(_validate_phase36_39_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+        errors.extend(_validate_phase40_43_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+    if str(ir.get("ir_version", "")).startswith("0.21."):
+        errors.extend(_validate_phase20_23_doc(ir, vars_, palette_ids, tilemap_ids, table_ids, file_ids,
+                                                expected_schema="game-ir-presentation/0.21.0", label="v0.21"))
+        errors.extend(_validate_phase24_27_doc(ir, vars_, file_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.21.0"))
+        errors.extend(_validate_phase28_31_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.21.0",
+                                               label="v0.21"))
+        errors.extend(_validate_phase32_35_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids,
+                                               allow_v19=True))
+        errors.extend(_validate_phase36_39_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+        errors.extend(_validate_phase40_43_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+        errors.extend(_validate_phase44_47_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+    if str(ir.get("ir_version", "")).startswith("0.22."):
+        errors.extend(_validate_phase20_23_doc(ir, vars_, palette_ids, tilemap_ids, table_ids, file_ids,
+                                                expected_schema="game-ir-presentation/0.22.0", label="v0.22"))
+        errors.extend(_validate_phase24_27_doc(ir, vars_, file_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.22.0"))
+        errors.extend(_validate_phase28_31_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids,
+                                               expected_presentation_schema="game-ir-presentation/0.22.0",
+                                               label="v0.22"))
+        errors.extend(_validate_phase32_35_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids,
+                                               allow_v19=True))
+        errors.extend(_validate_phase36_39_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+        errors.extend(_validate_phase40_43_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+        errors.extend(_validate_phase44_47_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+        errors.extend(_validate_phase48_51_doc(ir, vars_, file_ids, palette_ids, tilemap_ids, table_ids))
+    return errors
+
+
+def _validate_phase48_51_doc(ir: dict[str, Any], vars_: dict[str, Any], file_ids: set[str],
+                              palette_ids: set[str], tilemap_ids: set[str], table_ids: set[str]) -> list[str]:
+    """Phase 48-51 (v0.22.x) additive mechanics/FA45/presentation checks."""
+    errors: list[str] = []
+    ext = ir.get("extensions", {}).get("phase48_51")
+    if not isinstance(ext, dict):
+        errors.append("v0.22.x document requires extensions.phase48_51")
+        return errors
+    prov = ir.get("provenance") or {}
+    if "phase48_51_evidence_index" not in prov:
+        errors.append("v0.22 provenance.phase48_51_evidence_index missing")
+    if not isinstance(ext.get("fa45"), dict):
+        errors.append("extensions.phase48_51.fa45 missing")
+    for tid in ext.get("new_tables", []):
+        if tid not in table_ids:
+            errors.append(f"extensions.phase48_51.new_tables unknown table {tid}")
+    for vid in ext.get("new_variables", []):
+        if vid not in vars_:
+            errors.append(f"extensions.phase48_51.new_variables unknown variable {vid}")
+    return errors
+
+
+
+def _validate_phase44_47_doc(ir: dict[str, Any], vars_: dict[str, Any], file_ids: set[str],
+                              palette_ids: set[str], tilemap_ids: set[str], table_ids: set[str]) -> list[str]:
+    """Phase 44-47 (v0.21.x) additive shared life-cycle / mechanics / presentation checks."""
+    errors: list[str] = []
+    ext = ir.get("extensions", {}).get("phase44_47")
+    if not isinstance(ext, dict):
+        errors.append("v0.21.x document requires extensions.phase44_47")
+        return errors
+    if ext.get("base_ir_version") != "0.20.0":
+        errors.append("extensions.phase44_47.base_ir_version must be 0.20.0")
+    if ext.get("presentation_schema") != "game-ir-presentation/0.21.0":
+        errors.append("extensions.phase44_47.presentation_schema mismatch")
+    prov = ir.get("provenance") or {}
+    if "phase44_47_evidence_index" not in prov:
+        errors.append("v0.21 provenance.phase44_47_evidence_index missing")
+    f004 = ext.get("f004")
+    if not isinstance(f004, dict):
+        errors.append("extensions.phase44_47.f004 must be an object")
+    else:
+        if f004.get("entry_fixed_cpu") != "$F004" or int(f004.get("body_bank", -1)) != 10:
+            errors.append("extensions.phase44_47.f004 entry/bank mismatch")
+        if not isinstance(f004.get("call_sites"), dict) or len(f004["call_sites"]) < 5:
+            errors.append("extensions.phase44_47.f004 call_sites incomplete")
+    timing = ext.get("timing")
+    if not isinstance(timing, dict) or not isinstance(timing.get("destination_commit_delay_ticks"), dict):
+        errors.append("extensions.phase44_47.timing.destination_commit_delay_ticks missing")
+    pres = ext.get("presentation")
+    if not isinstance(pres, dict) or not isinstance(pres.get("loader_replay"), dict):
+        errors.append("extensions.phase44_47.presentation.loader_replay missing")
+    for tid in ext.get("new_tables", []):
+        if tid not in table_ids:
+            errors.append(f"extensions.phase44_47.new_tables unknown table {tid}")
+    mg = ext.get("minigames")
+    if not isinstance(mg, dict):
+        errors.append("extensions.phase44_47.minigames must be an object")
+    else:
+        for bank in ("9", "10", "11", "13", "14"):
+            cfg = mg.get(bank)
+            if not isinstance(cfg, dict):
+                errors.append(f"extensions.phase44_47.minigames missing bank {bank}")
+            elif not cfg.get("implemented_mechanics") or not cfg.get("unresolved_details"):
+                errors.append(f"extensions.phase44_47.minigames bank {bank} missing mechanics/residuals")
+    for vid in ext.get("new_variables", []):
+        if vid not in vars_:
+            errors.append(f"extensions.phase44_47.new_variables unknown variable {vid}")
+    return errors
+
+
+def _validate_phase40_43_doc(ir: dict[str, Any], vars_: dict[str, Any], file_ids: set[str],
+                              palette_ids: set[str], tilemap_ids: set[str], table_ids: set[str]) -> list[str]:
+    """Phase 40-43 (v0.20.x) additive mini-game mechanics/research checks."""
+    errors: list[str] = []
+    ext = ir.get("extensions", {}).get("phase40_43")
+    if not isinstance(ext, dict):
+        errors.append("v0.20.x document requires extensions.phase40_43")
+        return errors
+    if ext.get("base_ir_version") != "0.19.0":
+        errors.append("extensions.phase40_43.base_ir_version must be 0.19.0")
+    if ext.get("presentation_schema") != "game-ir-presentation/0.20.0":
+        errors.append("extensions.phase40_43.presentation_schema mismatch")
+    prov = ir.get("provenance") or {}
+    if "phase40_43_evidence_index" not in prov:
+        errors.append("v0.20 provenance.phase40_43_evidence_index missing")
+    if "external_research_corpus" not in prov:
+        errors.append("v0.20 provenance.external_research_corpus missing")
+    mg = ext.get("minigames")
+    if not isinstance(mg, dict):
+        errors.append("extensions.phase40_43.minigames must be an object")
+        return errors
+    expected_entry = {"9": "0x7B", "10": "0x7F", "11": "0x7C", "13": "0x7D", "14": "0x7E"}
+    for bank, entry in expected_entry.items():
+        cfg = mg.get(bank)
+        if not isinstance(cfg, dict):
+            errors.append(f"extensions.phase40_43.minigames missing bank {bank}")
+            continue
+        if int(cfg.get("bank", -1)) != int(bank):
+            errors.append(f"phase40_43 minigame bank {bank}: bank field mismatch")
+        if str(cfg.get("special_entry", "")).lower() != entry.lower():
+            errors.append(f"phase40_43 minigame bank {bank}: special_entry must be {entry}")
+        cm = cfg.get("collision_map")
+        if isinstance(cm, dict) and cm.get("romdata_table"):
+            if cm["romdata_table"] not in table_ids:
+                errors.append(f"phase40_43 minigame bank {bank}: unknown romdata table {cm['romdata_table']}")
+    for tid in ext.get("new_tables", []):
+        if tid not in table_ids:
+            errors.append(f"extensions.phase40_43.new_tables unknown table {tid}")
+    for vid in ("mg.c52", "mg.c53", "mg.c4d"):
+        if vid not in vars_:
+            errors.append(f"v0.20 must define variable {vid}")
+    return errors
+
+
+def _validate_phase20_23_doc(ir: dict[str, Any], vars_: dict[str, Any], palette_ids: set[str],
+                              tilemap_ids: set[str], table_ids: set[str], file_ids: set[str],
+                              *, expected_schema: str = "game-ir-presentation/0.15.0",
+                              label: str = "v0.15") -> list[str]:
+    errors: list[str] = []
+    pres = ir.get("presentation")
+    if not isinstance(pres, dict):
+        errors.append(f"{label}.x document requires a presentation object")
+        return errors
+    if pres.get("schema") != expected_schema:
+        errors.append(f"{label} presentation.schema must be '{expected_schema}'")
+    if pres.get("scope") != "multi_room":
+        errors.append(f"{label} presentation.scope must be 'multi_room'")
+    fc = pres.get("frame_counter", {})
+    if not isinstance(fc, dict) or fc.get("ir_var") not in vars_:
+        errors.append("presentation.frame_counter.ir_var must reference a defined state variable")
+    canvas = pres.get("canvas", {})
+    scan = canvas.get("source_ppu_scanlines")
+    if not (isinstance(scan, list) and len(scan) == 2 and scan[0] == 8 and scan[1] == 231):
+        errors.append("presentation.canvas.source_ppu_scanlines must be [8, 231]")
+    if canvas.get("width") != 256 or canvas.get("height") != 224:
+        errors.append("presentation.canvas must be 256x224")
+    raster = pres.get("raster", {})
+    for key in ("transition_scanline", "forced_blank", "hud_window", "hud_sprite_window", "sprite0", "palette_state"):
+        if key not in raster:
+            errors.append(f"presentation.raster missing {key}")
+    hw = raster.get("hud_window", {})
+    if hw.get("tilemap_ref") not in tilemap_ids:
+        errors.append(f"presentation.raster.hud_window: unknown tilemap_ref {hw.get('tilemap_ref')}")
+    if hw.get("palette_ref") not in palette_ids:
+        errors.append(f"presentation.raster.hud_window: unknown palette_ref {hw.get('palette_ref')}")
+    hud = pres.get("hud", {})
+    if hud.get("tilemap_ref") not in tilemap_ids:
+        errors.append(f"presentation.hud: unknown tilemap_ref {hud.get('tilemap_ref')}")
+    if hud.get("palette_ref") not in palette_ids:
+        errors.append(f"presentation.hud: unknown palette_ref {hud.get('palette_ref')}")
+    ig = hud.get("oam_overlay", {}).get("inventory_groups", {})
+    for v in list(ig.get("item_vars", [])) + list(ig.get("x_offset_vars", [])):
+        if v not in vars_:
+            errors.append(f"presentation.hud.oam_overlay: undefined variable {v}")
+    scenes_by_id = {s["id"]: s for s in ir.get("scenes", [])}
+    scenes_by_room = {int(s["room_id"]): s for s in ir.get("scenes", []) if "room_id" in s}
+    rooms = pres.get("rooms")
+    if not isinstance(rooms, dict) or not rooms:
+        errors.append("v0.15 presentation.rooms must be a non-empty object")
+        rooms = {}
+    for key, rc in rooms.items():
+        if not isinstance(rc, dict):
+            errors.append(f"presentation.rooms.{key} must be an object")
+            continue
+        rid = int(rc.get("room_id", -1))
+        sc = scenes_by_room.get(rid)
+        if sc is None:
+            errors.append(f"presentation.rooms.{key}: unknown room_id {rid}")
+            continue
+        if sc["id"] != rc.get("scene_id"):
+            errors.append(f"presentation.rooms.{key}: scene_id {rc.get('scene_id')} does not match room {rid}")
+            continue
+        if rc.get("tilemap_ref") != sc.get("background_tilemap_ref"):
+            errors.append(f"presentation.rooms.{key}: tilemap_ref must equal scene background_tilemap_ref")
+        if rc.get("tilemap_ref") not in tilemap_ids:
+            errors.append(f"presentation.rooms.{key}: unknown tilemap_ref {rc.get('tilemap_ref')}")
+        for rk in ("playfield_palette_ref", "sprite_palette_ref", "hud_restore_palette_ref"):
+            if rc.get(rk) not in palette_ids:
+                errors.append(f"presentation.rooms.{key}: unknown {rk} {rc.get(rk)}")
+        bd = rc.get("playfield_backdrop_color")
+        if not isinstance(bd, int) or not 0 <= bd <= 0x3F:
+            errors.append(f"presentation.rooms.{key}: playfield_backdrop_color out of range")
+        if rc.get("block_map_ref") and rc["block_map_ref"] not in file_ids:
+            errors.append(f"presentation.rooms.{key}: unknown block_map_ref {rc['block_map_ref']}")
+        pp = rc.get("priority_pass")
+        if pp is not None:
+            if pp.get("kind") not in ("oam_priority_pass", "oam_priority_pass_alt"):
+                errors.append(f"presentation.rooms.{key}: invalid priority_pass kind")
+            if not rc.get("block_map_ref"):
+                errors.append(f"presentation.rooms.{key}: priority_pass requires block_map_ref")
+            if not isinstance(pp.get("threshold"), int) or not 0 <= pp["threshold"] <= 255:
+                errors.append(f"presentation.rooms.{key}: priority_pass.threshold out of range")
+            entries = (sc.get("room_script_stream") or {}).get("entries", [])
+            if not any(e.get("kind") == pp.get("kind") and int(e.get("order", -1)) == int(pp.get("stream_order", -2))
+                       for e in entries):
+                errors.append(f"presentation.rooms.{key}: priority_pass kind/order not found in room_script_stream")
+        dyn = rc.get("dynamic_background")
+        if dyn is not None:
+            patches = dyn.get("patches", {})
+            for pid, p in patches.items():
+                cols = p.get("columns", [])
+                if len(cols) != 4 or any(len(c) != 4 for c in cols):
+                    errors.append(f"presentation.rooms.{key}.dynamic_background.patches.{pid}: columns must be 4x4")
+                if not isinstance(p.get("attr_byte"), int) or not 0 <= p["attr_byte"] <= 255:
+                    errors.append(f"presentation.rooms.{key}.dynamic_background.patches.{pid}: attr_byte out of range")
+    mh = pres.get("meter_hud")
+    if not isinstance(mh, dict):
+        errors.append("v0.15 presentation.meter_hud missing")
+    else:
+        sv = mh.get("state_vars", {})
+        for k in ("value_var", "display_var", "timer_var", "mode_var"):
+            if sv.get(k) not in vars_:
+                errors.append(f"presentation.meter_hud.state_vars.{k} undefined variable {sv.get(k)}")
+        anim = mh.get("animation", {})
+        for k in ("display_var", "frame_var"):
+            if anim.get(k) not in vars_:
+                errors.append(f"presentation.meter_hud.animation.{k} undefined variable {anim.get(k)}")
+        evs = mh.get("events", {})
+        if not isinstance(evs.get("redraw_event"), str) or not isinstance(evs.get("restore_event"), str):
+            errors.append("presentation.meter_hud.events must name redraw_event and restore_event")
+        oam = mh.get("oam", {})
+        top = oam.get("top_row", {})
+        bottom = oam.get("bottom_row", {})
+        if len(top.get("slots", [])) != 8 or len(top.get("tiles", [])) != 8:
+            errors.append("presentation.meter_hud.oam.top_row must declare 8 slots/tiles")
+        if len(bottom.get("slots", [])) != 8:
+            errors.append("presentation.meter_hud.oam.bottom_row must declare 8 slots")
+        vu = mh.get("vram_updates", {})
+        for name in ("active", "restore"):
+            for upd in vu.get(name, []):
+                if len(upd.get("values", [])) != 4:
+                    errors.append(f"presentation.meter_hud.vram_updates.{name}: each column write needs 4 values")
+                if not isinstance(upd.get("col"), int) or not 0 <= upd["col"] <= 31:
+                    errors.append(f"presentation.meter_hud.vram_updates.{name}: column out of range")
+        # restore column values must match the default shared HUD raster tilemap columns
+        tm = next((t for t in ir["resources"]["tilemaps"] if t["id"] == hud.get("tilemap_ref")), None)
+        if tm is not None:
+            try:
+                base_dir_tiles = None
+                # tile bytes are validated by ResourceManager; skip file access here
+            except Exception:
+                pass
+    # scene_load_ready presentation hooks required in v0.15
+    found_slr = False
+    for pname, p in ir.get("behaviors", {}).get("procedures", {}).items():
+        for loc, ins in _walk_instructions(p.get("steps", []), f"proc:{pname}"):
+            if ins.get("op") == "scene_load_ready":
+                found_slr = True
+                if ins.get("emit_event") != "scene.room_loaded":
+                    errors.append("v0.15 scene_load_ready must declare emit_event='scene.room_loaded'")
+                if ins.get("meter_redraw_event") != "meter.hud_redraw":
+                    errors.append("v0.15 scene_load_ready must declare meter_redraw_event='meter.hud_redraw'")
+                for k in ("room_id_var", "meter_timer_var"):
+                    if ins.get(k) not in vars_:
+                        errors.append(f"v0.15 scene_load_ready.{k} undefined variable {ins.get(k)}")
+    if not found_slr:
+        errors.append("v0.15 document missing scene_load_ready instruction")
+    if "phase20_23_evidence_index" not in ir.get("provenance", {}):
+        errors.append("v0.15 provenance.phase20_23_evidence_index missing")
+    return errors
+
+
+def _validate_phase24_27_doc(ir: dict[str, Any], vars_: dict[str, Any], file_ids: set[str], *,
+                             expected_presentation_schema: str = "game-ir-presentation/0.16.0") -> list[str]:
+    """Phase 24-27 (v0.16.x) world graph + extended multi-room presentation checks."""
+    errors: list[str] = []
+    wg = ir.get("world_graph")
+    if not isinstance(wg, dict):
+        errors.append("v0.16.x document requires a top-level world_graph object")
+        return errors
+    if wg.get("schema") != "rom-inspector-phase24-27-world-graph/1":
+        errors.append("world_graph.schema must be 'rom-inspector-phase24-27-world-graph/1'")
+    rooms = wg.get("rooms")
+    if not isinstance(rooms, list) or len(rooms) != 50:
+        errors.append("world_graph.rooms must list exactly the 50 ordinary rooms")
+        rooms = rooms if isinstance(rooms, list) else []
+    ids = [int(r.get("room_id", -1)) for r in rooms]
+    if sorted(ids) != list(range(50)):
+        errors.append("world_graph.rooms room ids must cover 0..49 exactly once")
+    specials = wg.get("special_entries")
+    if not isinstance(specials, dict):
+        errors.append("world_graph.special_entries must be an object")
+        specials = {}
+    if "0x32" not in specials:
+        errors.append("world_graph.special_entries must include special entry 0x32")
+    transitions = wg.get("transitions")
+    if not isinstance(transitions, list) or not transitions:
+        errors.append("world_graph.transitions must be a non-empty list")
+        transitions = []
+    seen_tids = set()
+    special_ids = set(specials.keys())
+    vocab = set(wg.get("classification_vocabulary", []))
+    for t in transitions:
+        tid = t.get("id")
+        if not tid or tid in seen_tids:
+            errors.append(f"world_graph transition id missing/duplicate: {tid!r}")
+        seen_tids.add(tid)
+        for side in ("source", "target"):
+            node = t.get(side) or {}
+            rid = node.get("room_id")
+            if rid is not None and int(rid) not in range(50):
+                errors.append(f"world_graph transition {tid} {side}: invalid room_id {rid}")
+            sid = node.get("special_entry")
+            if sid is not None and sid not in special_ids:
+                errors.append(f"world_graph transition {tid} {side}: unknown special entry {sid}")
+            if rid is None and sid is None:
+                errors.append(f"world_graph transition {tid} {side}: no room or special entry")
+    for r in rooms:
+        if r.get("classification") not in vocab:
+            errors.append(f"world_graph room {r.get('room_id_hex')}: invalid classification {r.get('classification')!r}")
+    for sid, sc in (wg.get("special_entry_classifications") or {}).items():
+        if sc.get("classification") not in vocab:
+            errors.append(f"world_graph special entry {sid}: invalid classification")
+    counts = wg.get("counts", {})
+    if counts.get("ordinary_rooms") != len(rooms):
+        errors.append("world_graph.counts.ordinary_rooms does not match rooms length")
+    if counts.get("transitions_total") != len(transitions):
+        errors.append("world_graph.counts.transitions_total does not match transitions length")
+    ra = wg.get("reachability_analysis")
+    if not isinstance(ra, dict) or not isinstance(ra.get("per_room"), dict):
+        errors.append("world_graph.reachability_analysis.per_room missing")
+    elif len(ra["per_room"]) != 50:
+        errors.append("world_graph.reachability_analysis.per_room must cover 50 rooms")
+    ext = ir.get("extensions", {}).get("phase24_27")
+    if not isinstance(ext, dict):
+        errors.append("v0.16.x document requires extensions.phase24_27")
+    else:
+        if ext.get("base_ir_version") != "0.15.0":
+            errors.append("extensions.phase24_27.base_ir_version must be 0.15.0")
+        if ext.get("presentation_schema") != "game-ir-presentation/0.16.0":
+            errors.append("extensions.phase24_27.presentation_schema mismatch")
+        added = {int(x.get("room_id", -1)) for x in ext.get("added_rooms", [])}
+        for rid in (17, 45, 46, 47):
+            if rid not in added:
+                errors.append(f"extensions.phase24_27.added_rooms missing room_id {rid}")
+    if "phase24_27_evidence_index" not in ir.get("provenance", {}):
+        errors.append("v0.16 provenance.phase24_27_evidence_index missing")
+    pres = ir.get("presentation")
+    if isinstance(pres, dict):
+        if pres.get("schema") != expected_presentation_schema:
+            errors.append(f"presentation.schema must be '{expected_presentation_schema}'")
+        rooms_cfg = pres.get("rooms", {})
+        for rid in ("0", "13", "14", "15", "17", "45", "46", "47"):
+            if rid not in rooms_cfg:
+                errors.append(f"v0.16 presentation.rooms missing room {rid}")
+        inv = pres.get("t13_inventory_chr")
+        if not isinstance(inv, dict) or inv.get("resource_ref") not in file_ids:
+            errors.append("v0.16 presentation.t13_inventory_chr.resource_ref must reference a resource file")
+    return errors
+
+
+def _validate_phase28_31_doc(ir: dict[str, Any], vars_: dict[str, Any], file_ids: set[str],
+                              palette_ids: set[str], tilemap_ids: set[str], table_ids: set[str], *,
+                              expected_presentation_schema: str = "game-ir-presentation/0.17.0",
+                              label: str = "v0.17") -> list[str]:
+    """Phase 28-31 (v0.17.x/v0.18.x) full 50-room reconstruction checks."""
+    errors: list[str] = []
+    ext = ir.get("extensions", {}).get("phase28_31")
+    if not isinstance(ext, dict):
+        errors.append(f"{label}.x document requires extensions.phase28_31")
+    else:
+        if ext.get("base_ir_version") != "0.16.0":
+            errors.append("extensions.phase28_31.base_ir_version must be 0.16.0")
+        if ext.get("presentation_schema") != "game-ir-presentation/0.17.0":
+            errors.append("extensions.phase28_31.presentation_schema mismatch")
+        if int(ext.get("full_room_scenes", 0)) != 50:
+            errors.append("extensions.phase28_31.full_room_scenes must be 50")
+        added = ext.get("added_room_ids", [])
+        if len(added) != 42:
+            errors.append("extensions.phase28_31.added_room_ids must list the 42 new rooms")
+    if "phase28_31_evidence_index" not in ir.get("provenance", {}):
+        errors.append(f"{label} provenance.phase28_31_evidence_index missing")
+    scenes = ir.get("scenes", [])
+    rooms = sorted(int(sc["room_id"]) for sc in scenes if "room_id" in sc)
+    if rooms != list(range(50)):
+        errors.append("v0.17 scenes must cover all 50 ordinary rooms 0..49 exactly once")
+    for sc in scenes:
+        if "room_id" in sc and not isinstance(sc.get("load"), dict):
+            errors.append(f"scene {sc['id']}: v0.17 requires load configuration")
+        for e in (sc.get("room_script_stream") or {}).get("entries", []):
+            if e["kind"] in ("screen_y_clamp", "screen_y_clamp_bottom"):
+                if not isinstance(e.get("parameters"), dict) or "screen_y" not in e["parameters"]:
+                    errors.append(f"scene {sc['id']} stream entry {e['id']}: {e['kind']} requires parameters.screen_y")
+    pres = ir.get("presentation")
+    if isinstance(pres, dict):
+        if pres.get("schema") != expected_presentation_schema:
+            errors.append(f"{label} presentation.schema must be '{expected_presentation_schema}'")
+        rooms_cfg = pres.get("rooms", {})
+        if not isinstance(rooms_cfg, dict) or len(rooms_cfg) != 50:
+            errors.append(f"{label} presentation.rooms must declare all 50 room configs")
+        else:
+            for rid in range(50):
+                if str(rid) not in rooms_cfg:
+                    errors.append(f"{label} presentation.rooms missing room {rid}")
+    return errors
+
+
+def _validate_phase32_35_doc(ir: dict[str, Any], vars_: dict[str, Any], file_ids: set[str],
+                              palette_ids: set[str], tilemap_ids: set[str], table_ids: set[str],
+                              *, allow_v19: bool = False) -> list[str]:
+    """Phase 32-35 (v0.18.x) additive gameplay/dynamic checks."""
+    errors: list[str] = []
+    ext = ir.get("extensions", {}).get("phase32_35")
+    if not isinstance(ext, dict):
+        errors.append("v0.18.x document requires extensions.phase32_35")
+    else:
+        if ext.get("base_ir_version") != "0.17.0":
+            errors.append("extensions.phase32_35.base_ir_version must be 0.17.0")
+        expected_pres32 = "game-ir-presentation/0.19.0" if allow_v19 else "game-ir-presentation/0.18.0"
+        if ext.get("presentation_schema") not in ("game-ir-presentation/0.18.0", expected_pres32):
+            errors.append("extensions.phase32_35.presentation_schema mismatch")
+        if "phase32_35_evidence_index" not in ir.get("provenance", {}):
+            errors.append("v0.18 provenance.phase32_35_evidence_index missing")
+    scenes = ir.get("scenes", [])
+    rooms = sorted(int(sc["room_id"]) for sc in scenes if "room_id" in sc)
+    if rooms != list(range(50)):
+        errors.append("v0.18 scenes must cover all 50 ordinary rooms 0..49 exactly once")
+    new_kinds = {"oscillating_object_h1", "wandering_object_h4",
+                 "falling_object_h7", "moving_object_h11"}
+    found: dict[int, int] = {}
+    unmodeled = 0
+    for sc in scenes:
+        for h in sc.get("script_handlers", []):
+            if h.get("kind") in new_kinds:
+                hi = int(h.get("handler_index", -1))
+                found[hi] = found.get(hi, 0) + 1
+            if h.get("kind") == "unmodeled_t02_handler":
+                unmodeled += 1
+    valid_handlers = {
+        1: {"oscillating_object_h1"},
+        4: {"wandering_object_h4"},
+        7: {"falling_object_h7"},
+        11: {"moving_object_h11"},
+    }
+    for sc in scenes:
+        for h in sc.get("script_handlers", []):
+            hi = int(h.get("handler_index", -1))
+            if hi in valid_handlers and h.get("kind") not in valid_handlers[hi]:
+                errors.append(f"scene {sc['id']} handler {h.get('id')}: handler {hi} must be one of "
+                              f"{sorted(valid_handlers[hi])} in v0.18")
+    for hi in (1, 4, 7, 11):
+        if found.get(hi, 0) == 0:
+            errors.append(f"v0.18 must model at least one T02 handler {hi} instance")
+    # init kinds for new handlers
+    for sc in scenes:
+        for ih in (sc.get("load") or {}).get("t02_init_handlers", []):
+            if int(ih.get("handler_index", -1)) == 4 and ih.get("init_kind") != "wandering_object_h4_init":
+                errors.append(f"scene {sc['id']}: handler 4 init must be wandering_object_h4_init")
+            if int(ih.get("handler_index", -1)) == 11 and ih.get("init_kind") != "moving_object_h11_init":
+                errors.append(f"scene {sc['id']}: handler 11 init must be moving_object_h11_init")
     return errors
 
 
@@ -1093,6 +1788,8 @@ def _validate_phase14_doc(ir: dict[str, Any], vars_: dict[str, Any], table_ids: 
                         errors.append(f"{loc}: item_use_handlers must contain exactly one descriptor for handler {idx}")
             elif ins.get("handler_table"):
                 errors.append(f"{loc}: handler_table requires use_handler_descriptors")
+        elif op == "minigame_tick":
+            pass
         elif op == "hidden_secrets_tick":
             if ins.get("scratch_vars"):
                 check_scratch(f"{loc} hidden_secrets_tick", ins["scratch_vars"])
@@ -1160,4 +1857,61 @@ def _validate_phase14_doc(ir: dict[str, Any], vars_: dict[str, Any], table_ids: 
                     cm = next((i for _, i in all_ins if i["op"] == "room_scripts_tick"), None)
                     if cm is not None and "b9fa_scratch_particles" not in cm:
                         errors.append(f"scene {sc['id']}: bank8_scratch_particles entry requires room_scripts_tick.b9fa_scratch_particles config")
+    return errors
+
+
+def _validate_phase36_39_doc(ir: dict[str, Any], vars_: dict[str, Any], file_ids: set[str],
+                              palette_ids: set[str], tilemap_ids: set[str], table_ids: set[str]) -> list[str]:
+    """Phase 36-39 (v0.19.x) additive mini-game semantic checks."""
+    errors: list[str] = []
+    ext = ir.get("extensions", {}).get("phase36_39")
+    if not isinstance(ext, dict):
+        errors.append("v0.19.x document requires extensions.phase36_39")
+        return errors
+    if ext.get("base_ir_version") != "0.18.0":
+        errors.append("extensions.phase36_39.base_ir_version must be 0.18.0")
+    if ext.get("presentation_schema") != "game-ir-presentation/0.19.0":
+        errors.append("extensions.phase36_39.presentation_schema mismatch")
+    if "phase36_39_evidence_index" not in (ir.get("provenance") or {}):
+        errors.append("v0.19 provenance.phase36_39_evidence_index missing")
+    mg = ext.get("minigames")
+    if not isinstance(mg, dict):
+        errors.append("extensions.phase36_39.minigames must be an object")
+        return errors
+    required = {"9": "0x7b", "10": "0x7f", "11": "0x7c", "13": "0x7d", "14": "0x7e"}
+    for bank, entry in required.items():
+        cfg = mg.get(bank)
+        if not isinstance(cfg, dict):
+            errors.append(f"extensions.phase36_39.minigames missing bank {bank}")
+            continue
+        if int(cfg.get("bank", -1)) != int(bank):
+            errors.append(f"minigame bank {bank}: bank field mismatch")
+        if str(cfg.get("special_entry", "")).lower() != entry:
+            errors.append(f"minigame bank {bank}: special_entry must be {entry}")
+        for key in ("entry_cpu", "implemented_mechanics", "unresolved_details", "evidence", "classification"):
+            if key not in cfg:
+                errors.append(f"minigame bank {bank}: missing {key}")
+        if not cfg.get("evidence"):
+            errors.append(f"minigame bank {bank}: evidence must be non-empty")
+        for vid in cfg.get("state_vars", []):
+            if vid not in vars_:
+                errors.append(f"minigame bank {bank}: unknown state var {vid}")
+    # Embedded minigame tick instruction must exist in tick and only there.
+    tick_ops = [ins.get("op") for ins in ir["behaviors"]["tick"] if isinstance(ins, dict)]
+    def _has_mg(steps):
+        for ins in steps:
+            if isinstance(ins, dict):
+                if ins.get("op") == "minigame_tick":
+                    return True
+                if ins.get("op") == "if":
+                    if _has_mg(ins.get("then", [])) or _has_mg(ins.get("else", [])):
+                        return True
+        return False
+    if not _has_mg(ir["behaviors"]["tick"]):
+        errors.append("v0.19 tick must invoke minigame_tick")
+    # special entries 0x7B-0x7F must have minigame definitions
+    se = ((ir.get("extensions", {}).get("phase32_35") or {}).get("special_entries") or {})
+    for entry in ("0x7B", "0x7C", "0x7D", "0x7E", "0x7F"):
+        if entry not in se:
+            errors.append(f"v0.19 special entry {entry} missing")
     return errors

@@ -8,6 +8,7 @@ from typing import Any
 
 from ..errors import GameIrRuntimeError
 from .resources import ResourceManager
+from .event_index import get_event_index
 
 
 class RenderedFrame:
@@ -113,6 +114,13 @@ class Renderer:
     def _left_edge(self, vars: dict[str, int]) -> int:
         return (vars.get("scroll.left_x_hi", 0) << 8) | vars.get("scroll.left_x", 0)
 
+    def _events_at_tick(self, events: list[dict[str, Any]] | None,
+                        current_tick: int | None) -> list[dict[str, Any]]:
+        if not events or current_tick is None:
+            return []
+        idx = get_event_index(self, events)
+        return idx.events_at_tick(current_tick) if idx is not None else []
+
     @staticmethod
     def _attr_palette(attr: int, tile_col: int, tile_row: int) -> int:
         qx = (tile_col & 3) // 2
@@ -153,11 +161,155 @@ class Renderer:
         recs.append([(y + 8) & 0xFF, (base + 3) & 0xFF, attr & 0xFF, x2 & 0xFF])
         return recs
 
+    @staticmethod
+    def _d85a_quad(x_lo: int, x_hi: int, y: int, base: int, attr: int) -> list[list[int]]:
+        """Original $D85A 2x2 variant (left column base+1/base+3, right base/base+2)."""
+        recs: list[list[int]] = []
+        if x_hi != 0:
+            if x_hi != 0xFF or x_lo < 0xF8:
+                return recs
+            x = (x_lo + 8) & 0xFF
+            recs.append([y & 0xFF, base & 0xFF, attr & 0xFF, x])
+            recs.append([(y + 8) & 0xFF, (base + 2) & 0xFF, attr & 0xFF, x])
+            return recs
+        recs.append([y & 0xFF, (base + 1) & 0xFF, attr & 0xFF, x_lo & 0xFF])
+        recs.append([(y + 8) & 0xFF, (base + 3) & 0xFF, attr & 0xFF, x_lo & 0xFF])
+        x2 = x_lo + 8
+        if x2 > 0xFF:
+            return recs
+        recs.append([y & 0xFF, base & 0xFF, attr & 0xFF, x2 & 0xFF])
+        recs.append([(y + 8) & 0xFF, (base + 2) & 0xFF, attr & 0xFF, x2 & 0xFF])
+        return recs
+
     def _scene_handler(self, scene: dict[str, Any], handler_id: str) -> dict[str, Any] | None:
         for h in scene.get("script_handlers", []):
             if h["id"] == handler_id:
                 return h
         return None
+
+    def _phase20_fc11_cfg(self) -> dict[str, Any] | None:
+        """Locate the first fc11_tick instruction config in the tick program (v0.15)."""
+        cache = self.__dict__.setdefault("_phase20_fc11_cache", None)
+        if cache is not None:
+            return cache if cache is not False else None
+        found: list[dict[str, Any]] = []
+
+        def walk(node: Any) -> None:
+            if found:
+                return
+            if isinstance(node, dict):
+                if node.get("op") == "fc11_tick":
+                    found.append(node)
+                    return
+                for v in node.values():
+                    walk(v)
+            elif isinstance(node, list):
+                for v in node:
+                    walk(v)
+
+        walk(self.ir.get("behaviors", {}).get("tick"))
+        self.__dict__["_phase20_fc11_cache"] = found[0] if found else False
+        return found[0] if found else None
+
+    def _celebration_popup_records(self, src: dict[str, Any], vars: dict[str, int],
+                                   events: list[dict[str, Any]] | None, current_tick: int | None) -> list[list[int]]:
+        """Reconstruct bank-3 $B8ED-$BA31 celebration popup OAM writes (Phase 20-23)."""
+        cfg = self._phase20_fc11_cfg()
+        if cfg is None:
+            return []
+        if current_tick is None:
+            return []
+        # $FC11 only draws on ticks where fc11_tick actually executed (event emitted).
+        ev_name = cfg.get("emit_event") or "oam.fc11_draw"
+        draw_event = None
+        if events is not None:
+            for e in self._events_at_tick(events, current_tick):
+                if (e.get("tick") == current_tick and e.get("type") == "emit"
+                        and e.get("event") == ev_name):
+                    draw_event = e
+                    break
+        if draw_event is None:
+            return []
+        if vars.get(cfg["script_mode_var"], 0) != 0:
+            return []
+        popup = vars.get(cfg["popup_var"], 0) & 0xFF
+        if popup == 0:
+            return []
+        tile = vars[cfg["popup_tile_var"]] & 0xFF
+        ef = vars[cfg["popup_x_var"]] & 0xFF
+        f0 = vars[cfg["popup_y_var"]] & 0xFF
+        frame = vars[cfg["frame_var"]] & 0xFF
+        value = vars[cfg["popup_value_var"]] & 0xFF
+        attr = (((frame >> 2) & 3) | int(cfg.get("attr_base", 0x10))) & 0xFF
+        shift = int(cfg.get("shift", 2))
+        max_stride = int(cfg.get("max_stride", 7))
+        ee = popup >> shift
+        if ee > max_stride:
+            ee = max_stride
+        thresholds = [int(x) for x in cfg["digit_thresholds"]]
+        hundreds = value // thresholds[0]
+        rem = value % thresholds[0]
+        tens = rem // thresholds[1] if len(thresholds) > 1 else 0
+        units = rem % thresholds[1] if len(thresholds) > 1 else rem
+        stride = (ee << 1) & 0xFF
+        a0 = (ef - stride) & 0xFF
+        x_h = x_t = x_u = None
+        if (hundreds | tens) == 0:
+            x_u = a0
+        else:
+            a1 = (a0 - stride) & 0xFF
+            if hundreds == 0:
+                x_t = a1
+                x_u = (a1 + 2 * stride) & 0xFF
+            else:
+                a2 = (a1 - stride) & 0xFF
+                x_h = a2
+                x_t = (a2 + 2 * stride) & 0xFF
+                x_u = (a2 + 4 * stride) & 0xFF
+        masks = self.res.table_values(cfg["mask_table"])
+        row_count = int(cfg.get("row_count", 3))
+        col_count = int(cfg.get("col_count", 5))
+        vals = draw_event.get("values", {}) if draw_event is not None else {}
+        cursor = vals.get("cursor_before")
+        if not isinstance(cursor, int):
+            cursor = 0
+        cursor &= 0xFF
+        slot_records: dict[int, list[int]] = {}
+
+        def draw_digit(digit: int, start_x: int | None) -> None:
+            nonlocal cursor
+            if start_x is None or cursor == 0:
+                return
+            ec = start_x & 0xFF
+            for r in range(row_count):
+                ed = (((ee << 1) + f0) & 0xFF)
+                m = int(masks[(digit * row_count + r) % len(masks)]) & 0xFF
+                for _c in range(col_count):
+                    if m & 1:
+                        # $B9FC-$BA17: write at cursor; TYA+4; when Y==$FC the increment
+                        # yields zero and the routine stores the OLD Y ($FC) and returns
+                        # (subsequent digit calls write once more at slot $FC and return).
+                        slot_records[cursor] = [ed & 0xFF, tile, attr, ec & 0xFF]
+                        if cursor == 0xFC:
+                            return
+                        cursor = (cursor + 4) & 0xFF
+                    m >>= 1
+                    ed = (ed - ee) & 0xFF
+                ec = (ec + ee) & 0xFF
+
+        if (frame & 1) != 0:
+            if hundreds != 0:
+                draw_digit(hundreds, x_h)
+            if (tens | hundreds) != 0:
+                draw_digit(tens, x_t)
+            draw_digit(units, x_u)
+        else:
+            draw_digit(units, x_u)
+            if (tens | hundreds) != 0:
+                draw_digit(tens, x_t)
+            if hundreds != 0:
+                draw_digit(hundreds, x_h)
+        return [slot_records[k] for k in sorted(slot_records)]
 
     def build_semantic_oam(self, vars: dict[str, int], *, events: list[dict[str, Any]] | None = None, current_tick: int | None = None) -> dict[str, Any]:
         scene = self.scene_for(vars)
@@ -211,7 +363,7 @@ class Renderer:
                 flag_word = vars[src["flag_word_var"]]
                 triggered_this_tick = False
                 if events is not None and current_tick is not None:
-                    for e in events:
+                    for e in self._events_at_tick(events, current_tick):
                         if (e.get("tick") == current_tick and e.get("type") == "emit"
                                 and e.get("event") == "script_object.triggered"
                                 and e.get("values", {}).get("entry") == entry):
@@ -255,7 +407,7 @@ class Renderer:
                 if inter.get("kind") == "collectible" and active_var is not None:
                     visible = bool(vars[active_var])
                     if not visible and events is not None and current_tick is not None:
-                        for e in events:
+                        for e in self._events_at_tick(events, current_tick):
                             if (e.get("tick") == current_tick and e.get("type") == "emit"
                                     and e.get("event") == "object.picked_up"
                                     and e.get("values", {}).get("record_index") == int(obj["record_index"])):
@@ -293,7 +445,7 @@ class Renderer:
                 sy = tvals[base_i + 2]
                 triggered_this_tick = False
                 if events is not None and current_tick is not None:
-                    for e in events:
+                    for e in self._events_at_tick(events, current_tick):
                         if (e.get("tick") == current_tick and e.get("type") == "emit"
                                 and e.get("event") == "t02.object_triggered"
                                 and e.get("values", {}).get("entry_index") == int(h["entry_index"])):
@@ -342,6 +494,90 @@ class Renderer:
                             else:
                                 break
                         recs.append([min_y & 0xFF, chain_tile, attr, x_tail & 0xFF])
+            elif kind == "t02_oscillating_bonus_group":
+                for h in scene.get("script_handlers", []):
+                    if h.get("kind") != "oscillating_bonus_object":
+                        continue
+                    tvals = self.res.table_values(h["table_resource"])
+                    stride = int(h.get("table_stride", 5))
+                    base_i = int(h["table_entry_index"]) * stride
+                    wx = int(tvals[base_i]) | (int(tvals[base_i + 1]) << 8)
+                    sxw = (wx - left) & 0xFFFF
+                    if (sxw >> 8) != 0:
+                        continue
+                    lo = sxw & 0xFF
+                    y = vars.get(h["state_y_var"], 0) & 0xFF
+                    d = vars.get(h["state_dir_var"], 0) & 0xFF
+                    if d == 0:
+                        continue
+                    tile = 0xA4
+                    if 0x10 < d <= 0x1F:
+                        dd = (d + 1) & 0x1F
+                        if dd == 0:
+                            dd = 0x1F
+                        tile = (tile + (dd >> 3)) & 0xFF
+                    recs.append([y, tile, 0, lo])
+            elif kind == "t02_wandering_hazard_group":
+                h = self._scene_handler(scene, src["handler_id"])
+                if h is not None and h.get("kind") == "wandering_hazard_object":
+                    tvals = self.res.table_values(h["table_resource"])
+                    stride = int(h.get("table_stride", 7))
+                    base_i = int(h["table_entry_index"]) * stride
+                    attr = int(tvals[base_i + 6]) & 0xFF
+                    cur_x = ((vars.get(h["state_x_hi_var"], 0) & 0xFF) << 8) | (vars.get(h["state_x_lo_var"], 0) & 0xFF)
+                    sxw = (cur_x - left) & 0xFFFF
+                    lo, hi = sxw & 0xFF, (sxw >> 8) & 0xFF
+                    bounce = (0, 1, 2, 3, 4, 5, 6, 6, 6, 5, 4, 3, 2, 1, 0, 0)
+                    cnt = vars.get(h["state_counter_var"], 0) & 0xFF
+                    bval = bounce[cnt & 0x0F]
+                    yb = ((vars.get(h["state_y_var"], 0) & 0xFF) + bval) & 0xFF
+                    tile = (0x60 + (4 if (bval & 4) else 0)) & 0xFF
+                    dlow = (vars.get(h["state_rnd_var"], 0) & 0x0F)
+                    if dlow < 8:
+                        recs.extend(self._d7dd_quad(lo, hi, yb, tile, attr))
+                    else:
+                        recs.extend(self._d85a_quad(lo, hi, yb, tile, (attr + 0x40) & 0xFF))
+            elif kind == "t02_horizontal_moving_group":
+                h = self._scene_handler(scene, src["handler_id"])
+                if h is not None and h.get("kind") == "horizontal_moving_platform":
+                    tvals = self.res.table_values(h["table_resource"])
+                    stride = int(h.get("table_stride", 8))
+                    base_i = int(h["table_entry_index"]) * stride
+                    cur_x = ((vars.get(h["state_x_hi_var"], 0) & 0xFF) << 8) | (vars.get(h["state_x_lo_var"], 0) & 0xFF)
+                    sxw = (cur_x - left) & 0xFFFF
+                    lo, hi = sxw & 0xFF, (sxw >> 8) & 0xFF
+                    y = int(tvals[base_i + 4]) & 0xFF
+                    attr = int(tvals[base_i + 5]) & 0xFF
+                    d = vars.get(h["state_dir_var"], 0) & 0xFF
+                    if d == 1:
+                        attr = (attr + 0x40) & 0xFF
+                    frame = vars.get("frame", 0) & 0xFF
+                    tile = (0x68 + (((frame >> 1) & 4))) & 0xFF
+                    if d & 0x80:
+                        recs.extend(self._d7dd_quad(lo, hi, y, tile, attr))
+                    else:
+                        recs.extend(self._d85a_quad(lo, hi, y, tile, attr))
+            elif kind == "t02_visited_bonus_group":
+                for h in scene.get("script_handlers", []):
+                    if h.get("kind") != "visited_bonus_pickup":
+                        continue
+                    flag_val = vars.get(h["flag_word_var"], 0) & 0xFF
+                    if (flag_val & int(h["flag_mask"])) == 0:
+                        continue
+                    tvals = self.res.table_values(h["table_resource"])
+                    stride = int(h.get("table_stride", 3))
+                    base_i = int(h["table_entry_index"]) * stride
+                    wx = int(tvals[base_i]) | (int(tvals[base_i + 1]) << 8)
+                    sy = int(tvals[base_i + 2]) & 0xFF
+                    sxw = (wx - left) & 0xFFFF
+                    lo, hi = sxw & 0xFF, (sxw >> 8) & 0xFF
+                    if not (hi == 0 or (hi == 0xFF and lo >= 0xF8)):
+                        continue
+                    frame = vars.get("frame", 0) & 0xFF
+                    tile_base = 0xA8 if frame >= 0xF5 else 0x88
+                    recs.extend(self._d7dd_quad(lo, hi, (sy - 8) & 0xFF, tile_base, 0))
+            elif kind == "script_stream_draw":
+                recs = []
             elif kind == "t02_moving_meter_platform_group":
                 h = self._scene_handler(scene, src["handler_id"])
                 if h is None:
@@ -349,6 +585,16 @@ class Renderer:
                 tvals = self.res.table_values(h["table_resource"])
                 stride = int(h["table_stride"])
                 base_i = int(h["table_entry_index"]) * stride
+                x_min = int(tvals[base_i]) | (int(tvals[base_i + 1]) << 8)
+                x_max = int(tvals[base_i + 2]) | (int(tvals[base_i + 3]) << 8)
+                p_hi = (int(vars.get("player.world_x", 0)) >> 8) & 0xFF
+                _min_hi = (x_min >> 8) & 0xFF
+                if _min_hi != 0 and ((_min_hi - 1) & 0xFF) > p_hi:
+                    oam["sources"][sid] = recs
+                    continue
+                if ((x_max >> 8) + 1) & 0xFF < p_hi:
+                    oam["sources"][sid] = recs
+                    continue
                 state_x = (vars[h["state_x_lo_var"]] | (vars[h["state_x_hi_var"]] << 8)) & 0xFFFF
                 d = vars[h["state_dir_var"]] & 0xFF
                 sxw = (state_x - left) & 0xFFFF
@@ -546,6 +792,16 @@ class Renderer:
                                 # $9FD6-$9FDC sets attribute byte $22 on the last drawn sprite
                                 chain[-1][2] = cattr
                             recs.extend(chain)
+            elif kind == "celebration_popup":
+                recs = self._celebration_popup_records(src, vars, events, current_tick)
+            elif kind == "region_effect_metasprite":
+                # Composed with cursor-accurate ordering in oam_composer_v15.
+                recs = []
+            elif kind in ("t02_h1_group", "t02_h4_group", "t02_h7_group", "t02_h11_group",
+                          "bank0_draw_group"):
+                # Phase 32-35 v0.18 T02 handler draws are composed directly in
+                # oam_composer_v15 (cursor-accurate dynamic geometry).
+                recs = []
             else:
                 raise GameIrRuntimeError(f"unknown sprite source kind {kind}")
             oam["sources"][sid] = recs

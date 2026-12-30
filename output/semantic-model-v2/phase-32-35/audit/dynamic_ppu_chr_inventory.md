@@ -1,0 +1,10 @@
+# Dynamic PPU/CHR/OAM Inventory
+
+- **F9F5** (fixed:$F9F5 / bank0:$BE6E?): PPU CHR packet animation tiles B8-BB pattern table 1 -- model: bank0 script kind ppu_chr_packet_animation; emits two 16-byte ppu.chr_write packets on frame phase ((frame<<3)&0x60); validation: MesenCE room 0x13 events F9F5=351, CFF9=702; CHR checkpoint diffs exact via engine presentation replay.
+- **CFF9/DA5A/DA92** (fixed:$CFF9, $DA5A, $DA92): 16-byte CHR packet construction, staging queue, NMI drain -- model: engine events ppu.chr_write; presentation room_chr_image one-frame delayed replay; validation: dynamic_chr_ppu_validation.json exact windows.
+- **9754/976C/96E5/F3BD** (fixed/bank0): patch queue / dynamic background tiles -- model: engine ppu_queue drained by ppu_patch_queue_tick -> ppu.patch_applied; presentation dynamic_background.patches; validation: capture events room0x13 9754=351, 976C=379, 96E5=1; presentation patch config tested.
+- **F50A** (fixed:$F50A -> bank1:$BE6E): region screen shift -- model: bank0 kind region_screen_shift with 5-byte params x_min,x_max,threshold; validation: engine controlled-entry test + MesenCE room 0x13 events F50A=351 + engine event script.region_screen_shift.
+- **BB7E** (bank0:$BB7E): side-edge special warp table $FF2A -- model: bank0 kind special_warp_bb7e; scene.special_warp + room commit/special entry routing; validation: engine tests for left/right table records rooms 0x24-0x2C.
+- **8E75/8FEF** (bank0): winch/portcullis state $0722 + CHR packets + patches + D7DD draw -- model: bank0 kinds winch_8e75/portcullis_draw_8fef; validation: engine controlled-entry tests; events.
+- **BBC8/A845/AA0B** (bank0): overlay state $0517, rug launch, screen y clamp bottom -- model: bank0 kinds overlay_bbc8, rug_launch_a845, screen_y_clamp_bottom; validation: MesenCE room 0x13 event counts BBC8=351,A845=351,AA0B=351; engine deterministic tests.
+- **OAM D7DD/D7BF/D8D8/D931/D63F/D522** (fixed): sprite draws and cursors -- model: T02/bank0 draw events + oam_composer_v15 exact cursor/guard/wrap record replay; validation: OAM shadows captured at checkpoints; handler7 trace and OAM cursor tests.

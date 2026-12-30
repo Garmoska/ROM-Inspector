@@ -1,0 +1,21 @@
+{
+  "table_id": "table.collision_mask_e03b",
+  "element_type": "u8",
+  "completeness": "complete",
+  "length": 8,
+  "values": [
+    128,
+    64,
+    32,
+    16,
+    8,
+    4,
+    2,
+    1
+  ],
+  "source": "ROM fixed bank $E03B (bit mask table)",
+  "evidence_refs": [
+    "fixed:$E03B-$E042",
+    "evidence:phase13-static/evidence/collision_evidence.json"
+  ]
+}

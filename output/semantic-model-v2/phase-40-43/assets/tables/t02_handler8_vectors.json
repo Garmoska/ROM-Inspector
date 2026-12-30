@@ -1,0 +1,45 @@
+{
+  "completeness": "complete",
+  "element_type": "u8",
+  "evidence_refs": [
+    "bank1:$9AB4-$9ACB",
+    "bank1:$9991-$9AAB"
+  ],
+  "length": 24,
+  "record_count": 24,
+  "record_stride": 1,
+  "semantics": "handler-8 movement/bounce vectors: offsets low $9AB4[0..3]=FE FF 01 02, high $9AB8[0..3]=FF FF 00 00 (16-bit dx), bounce $9ABC[0..15]=00 01 02 03 04 05 06 06 06 05 04 03 02 01 00 00",
+  "source": {
+    "bank": 1,
+    "cpu": "$9AB4",
+    "file_offset": 23236,
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "table_id": "table.t02_handler8_vectors",
+  "values": [
+    254,
+    255,
+    1,
+    2,
+    255,
+    255,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    0
+  ]
+}

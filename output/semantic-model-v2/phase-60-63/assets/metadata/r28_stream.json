@@ -1,0 +1,54 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$BB7E",
+      "handler_shim_cpu": "$BB7E",
+      "kind": "unmodeled_script_handler",
+      "note": "$BB7E special room warp/teleport via fixed $FF2A table + $83F2; not reconstructed",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 47998,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 1,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 2
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 8,
+      "handler_cpu": "$B8A3",
+      "handler_shim_cpu": "$F4B8",
+      "kind": "oam_priority_pass",
+      "note": "$F4B8 1 param -> bank8 $B8A3 OAM priority pass",
+      "order": 2,
+      "parameter_bytes_hex": "03",
+      "parameters": {
+        "priority_threshold": 3
+      },
+      "shim_int": 62648,
+      "stream_offset": 4
+    }
+  ],
+  "room_hex": "0x28",
+  "room_id": 40,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$B2FA",
+  "stream_length": 9,
+  "stream_resource": "table.aux_script_stream_r28",
+  "terminator_hex": "0000"
+}

@@ -1,0 +1,13 @@
+{
+  "criteria": "End-to-end Room 0 interaction verified through genuine OS input",
+  "evidence": [
+    "evidence/real_window/real_window_result.json",
+    "evidence/real_window/input_log.ndjson",
+    "evidence/real_window/state_log.ndjson",
+    "evidence/real_window/*.png"
+  ],
+  "explanation": "Actual SDL desktop v0.15.0 window driven with genuine user32.keybd_event events via adaptive state-log scheduling: move, jump, key pickup, HUD key icon sequence (slot0 -> slot3), door use, door patch visual update, score 0->2->12, Room0->0x0E transition, restart (restart_count=1), clean Esc exit rc=0; all checks true, 11 milestone screenshots + client-area exit screenshot.",
+  "id": "QG-20-02",
+  "name": "Real-window interaction",
+  "status": "PASS"
+}

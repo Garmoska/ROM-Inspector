@@ -1,0 +1,164 @@
+{
+  "capture_stats": {
+    "controlled_chain_room0x13": {
+      "capture_id": "controlled_chain_room0x13",
+      "chr_checkpoints": 10,
+      "chr_unique_hashes": 5,
+      "event_counts": {
+        "96E5": 1,
+        "9754": 351,
+        "976C": 379,
+        "A845": 351,
+        "AA0B": 351,
+        "BBC8": 351,
+        "CFF9": 702,
+        "D0C8": 361,
+        "D522": 758,
+        "D63F": 358,
+        "D7BF": 379,
+        "D7DD": 55,
+        "D8D8": 4,
+        "DA5A": 391,
+        "DA92": 583,
+        "F50A": 351,
+        "F9F5": 351
+      },
+      "nametable_checkpoints": 10,
+      "oam_checkpoints": 10,
+      "oam_unique_hashes": 7,
+      "palette_checkpoints": 10
+    },
+    "controlled_room0x0B_h7_drag": {
+      "capture_id": "controlled_room0x0B_h7_drag",
+      "chr_checkpoints": 11,
+      "chr_unique_hashes": 1,
+      "event_counts": {
+        "985F": 552,
+        "D0C8": 26,
+        "D7BF": 4491,
+        "F2CD": 1,
+        "F328": 1,
+        "F48A": 5743,
+        "F81A": 1286
+      },
+      "nametable_checkpoints": 11,
+      "oam_checkpoints": 11,
+      "oam_unique_hashes": 11,
+      "palette_checkpoints": 11
+    },
+    "natural_route_n1_0_to_0x2F": {
+      "capture_id": "natural_route_n1_0_to_0x2F",
+      "chr_checkpoints": 13,
+      "chr_unique_hashes": 8,
+      "event_counts": {
+        "D0C8": 4112,
+        "D63F": 2882,
+        "DA5A": 1597,
+        "DA92": 8063,
+        "F328": 54
+      },
+      "nametable_checkpoints": 13,
+      "oam_checkpoints": 13,
+      "oam_unique_hashes": 13,
+      "palette_checkpoints": 13
+    }
+  },
+  "dynamic_chr_checks": [
+    {
+      "emulator_changed_bytes": 35,
+      "emulator_changed_tiles": [
+        "0x1b8",
+        "0x1b9",
+        "0x1ba",
+        "0x1bb"
+      ],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 90,
+      "to_tick": 180
+    },
+    {
+      "emulator_changed_bytes": 0,
+      "emulator_changed_tiles": [],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 180,
+      "to_tick": 260
+    },
+    {
+      "emulator_changed_bytes": 35,
+      "emulator_changed_tiles": [
+        "0x1b8",
+        "0x1b9",
+        "0x1ba",
+        "0x1bb"
+      ],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 260,
+      "to_tick": 360
+    }
+  ],
+  "mechanisms": [
+    {
+      "cpu": "fixed:$F9F5 / bank0:$BE6E?",
+      "id": "F9F5",
+      "model": "bank0 script kind ppu_chr_packet_animation; emits two 16-byte ppu.chr_write packets on frame phase ((frame<<3)&0x60)",
+      "role": "PPU CHR packet animation tiles B8-BB pattern table 1",
+      "validation": "MesenCE room 0x13 events F9F5=351, CFF9=702; CHR checkpoint diffs exact via engine presentation replay"
+    },
+    {
+      "cpu": "fixed:$CFF9, $DA5A, $DA92",
+      "id": "CFF9/DA5A/DA92",
+      "model": "engine events ppu.chr_write; presentation room_chr_image one-frame delayed replay",
+      "role": "16-byte CHR packet construction, staging queue, NMI drain",
+      "validation": "dynamic_chr_ppu_validation.json exact windows"
+    },
+    {
+      "cpu": "fixed/bank0",
+      "id": "9754/976C/96E5/F3BD",
+      "model": "engine ppu_queue drained by ppu_patch_queue_tick -> ppu.patch_applied; presentation dynamic_background.patches",
+      "role": "patch queue / dynamic background tiles",
+      "validation": "capture events room0x13 9754=351, 976C=379, 96E5=1; presentation patch config tested"
+    },
+    {
+      "cpu": "fixed:$F50A -> bank1:$BE6E",
+      "id": "F50A",
+      "model": "bank0 kind region_screen_shift with 5-byte params x_min,x_max,threshold",
+      "role": "region screen shift",
+      "validation": "engine controlled-entry test + MesenCE room 0x13 events F50A=351 + engine event script.region_screen_shift"
+    },
+    {
+      "cpu": "bank0:$BB7E",
+      "id": "BB7E",
+      "model": "bank0 kind special_warp_bb7e; scene.special_warp + room commit/special entry routing",
+      "role": "side-edge special warp table $FF2A",
+      "validation": "engine tests for left/right table records rooms 0x24-0x2C"
+    },
+    {
+      "cpu": "bank0",
+      "id": "8E75/8FEF",
+      "model": "bank0 kinds winch_8e75/portcullis_draw_8fef",
+      "role": "winch/portcullis state $0722 + CHR packets + patches + D7DD draw",
+      "validation": "engine controlled-entry tests; events"
+    },
+    {
+      "cpu": "bank0",
+      "id": "BBC8/A845/AA0B",
+      "model": "bank0 kinds overlay_bbc8, rug_launch_a845, screen_y_clamp_bottom",
+      "role": "overlay state $0517, rug launch, screen y clamp bottom",
+      "validation": "MesenCE room 0x13 event counts BBC8=351,A845=351,AA0B=351; engine deterministic tests"
+    },
+    {
+      "cpu": "fixed",
+      "id": "OAM D7DD/D7BF/D8D8/D931/D63F/D522",
+      "model": "T02/bank0 draw events + oam_composer_v15 exact cursor/guard/wrap record replay",
+      "role": "sprite draws and cursors",
+      "validation": "OAM shadows captured at checkpoints; handler7 trace and OAM cursor tests"
+    }
+  ],
+  "schema": "rom-inspector-phase32-35-dynamic-ppu-chr-inventory/1"
+}

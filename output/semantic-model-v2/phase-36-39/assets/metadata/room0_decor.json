@@ -1,0 +1,45 @@
+{
+  "decor_sprites": [
+    {
+      "attr": 0,
+      "completeness": "visual_decoration_only",
+      "confidence": "DERIVED",
+      "decor_id": "decor.room0.key",
+      "derivation": "T13 record field x=0x64, y=0x28, 4-tile source $8613; OAM layout (2x2, world X, screen Y) derived from the room object setup and validated against OAM records at checkpoints",
+      "evidence_refs": [
+        "phase7:room_descriptor_inventory.json#t13_object_graphics.records[9]",
+        "bank3:$8613",
+        "validation:OAM checkpoint records $84-$90"
+      ],
+      "layout": [
+        [
+          231,
+          232
+        ],
+        [
+          233,
+          234
+        ]
+      ],
+      "pattern_table": 0,
+      "screen_y": 40,
+      "source": {
+        "object_setup_code": "$888D/$8920/$C042",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "source_tiles_bank": 3,
+        "source_tiles_cpu": "$8613",
+        "t13_record_hex": "00640028138601f48000",
+        "t13_record_index": 9,
+        "t13_table_cpu": "$F5F3"
+      },
+      "tiles": {
+        "bottom_left": 233,
+        "bottom_right": 234,
+        "top_left": 231,
+        "top_right": 232
+      },
+      "type": "static_world_sprite",
+      "world_x": 100
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "table_id": "table.fc11_digit_masks",
+  "element_type": "u8",
+  "completeness": "complete",
+  "length": 30,
+  "values": [
+    31,
+    17,
+    31,
+    9,
+    31,
+    1,
+    19,
+    21,
+    25,
+    17,
+    21,
+    31,
+    30,
+    2,
+    7,
+    29,
+    21,
+    23,
+    31,
+    21,
+    23,
+    16,
+    16,
+    31,
+    31,
+    21,
+    31,
+    28,
+    20,
+    31
+  ],
+  "source": "ROM bank 3 $BA32 (10 digits x 3 row masks)",
+  "evidence_refs": [
+    "bank3:$BA32-$BA4F",
+    "bank3:$B9D8-$BA31 digit draw routine"
+  ],
+  "fields": [
+    "row0_mask",
+    "row1_mask",
+    "row2_mask"
+  ],
+  "record_count": 10,
+  "record_stride": 3
+}

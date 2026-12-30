@@ -1,0 +1,42 @@
+{
+  "evidence": {
+    "counts": {
+      "conditionally_reachable_rooms": 11,
+      "exit_list_transitions": 76,
+      "item_gates": 32,
+      "natural_observed_rooms": 9,
+      "naturally_reachable_rooms": 36,
+      "ordinary_rooms": 50,
+      "reachable_through_special_entry_rooms": 2,
+      "scripted_transitions": 31,
+      "special_entries": 8,
+      "special_entry_transitions": 20,
+      "transitions_by_kind": {
+        "exit_list": 76,
+        "scripted_transition": 31,
+        "secret_combo_entry": 4,
+        "special_redirect": 2,
+        "special_stub_result": 14
+      },
+      "transitions_total": 127,
+      "unknown_rooms": 0,
+      "unsatisfiable_conditions": 2,
+      "unused_or_unreferenced_rooms": 1
+    },
+    "natural_observed_rooms": [
+      "0x00",
+      "0x0D",
+      "0x0E",
+      "0x0F",
+      "0x11",
+      "0x13",
+      "0x2D",
+      "0x2E",
+      "0x2F"
+    ]
+  },
+  "explanation": "Classification vocabulary prevents conflating ROM topology, conditional progression, special-entry outcomes, controlled state and natural observation. RAM/debugger injection is never reported as natural; 9 rooms (0,0x0D,0x0E,0x0F,0x11,0x13,0x2D,0x2E,0x2F) are naturally observed in MesenCE captures.",
+  "id": "QG-29",
+  "status": "PASS",
+  "title": "Natural reachability classification correctness"
+}

@@ -1,0 +1,218 @@
+{
+ "schema": "dizzy-phase64-67-minigame-acceptance-matrix/1",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "natural_entry_sources_from_world_graph": {
+  "0x7A": [
+   {
+    "room": "0x00",
+    "side": "bottom",
+    "threshold": 65535
+   }
+  ],
+  "0x7D": [
+   {
+    "room": "0x2E",
+    "side": "top",
+    "threshold": 200
+   }
+  ],
+  "0x33": [
+   {
+    "room": "0x12",
+    "side": "top",
+    "threshold": 65535
+   }
+  ],
+  "0x7E": [
+   {
+    "room": "0x13",
+    "side": "bottom",
+    "threshold": 65535
+   },
+   {
+    "room": "0x1E",
+    "side": "top",
+    "threshold": 65535
+   }
+  ],
+  "0x7F": [
+   {
+    "room": "0x1A",
+    "side": "bottom",
+    "threshold": 65535
+   }
+  ],
+  "0x7C": [
+   {
+    "room": "0x1D",
+    "side": "top",
+    "threshold": 65535
+   }
+  ],
+  "0x32": [
+   {
+    "room": "0x21",
+    "side": "bottom",
+    "threshold": 65535
+   }
+  ],
+  "0x7B": [
+   {
+    "room": "0x22",
+    "side": "top",
+    "threshold": 65535
+   }
+  ]
+ },
+ "row_15": [
+  {
+   "minigame": "Bank 9 Showdown (0x7B)",
+   "natural_entry": "room 0x22 top exit after all 250 stars",
+   "status": "controlled-entry only in Phase 64-67; ending path not reached naturally"
+  },
+  {
+   "minigame": "Bank 10 Bubble Dizzy (0x7F)",
+   "natural_entry": "room 0x1A bottom exit wx>1160 / room0x26 bottom",
+   "status": "controlled-entry probe only"
+  },
+  {
+   "minigame": "Bank 11 Archery (0x7C)",
+   "natural_entry": "room 0x1D top exit via fixed $944A doorway trigger (fixed in Phase 64-67)",
+   "status": "reproducible deterministic input scenario (engine doorway + ordinary controller) success verified"
+  },
+  {
+   "minigame": "Bank 13 Mine Cart (0x7D)",
+   "natural_entry": "room 0x2E top exit wx<=200 / mine-cart trigger",
+   "status": "controlled-entry only"
+  },
+  {
+   "minigame": "Bank 14 Rapids (0x7E)",
+   "natural_entry": "room 0x13 bottom exit / room 0x1E top exit wx>2500",
+   "status": "controlled-entry gameplay partial: 5/10 stars with reproducible D-pad controller"
+  }
+ ],
+ "minigames": [
+  {
+   "bank": 9,
+   "name": "Showdown in Zaks' Tower",
+   "special_entry": "0x7B",
+   "passed": true,
+   "classification": "tested only through controlled-entry validation",
+   "detail": {
+    "invoked": true,
+    "phase_after_ticks": "play",
+    "goal_success_validation": "Phase 40-43 controlled_bank9_goal + test_phase60_63 ending flow",
+    "result_routing": "success commits room 0x22 (0x0416,0xB0); ending.ready set when popup_value==0"
+   },
+   "evidence": [
+    "tests/game_ir/test_phase44_47.py::test_bank9_baseline_entry_matches_capture_fields",
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank9_goal.json"
+   ]
+  },
+  {
+   "bank": 10,
+   "name": "Bubble Dizzy",
+   "special_entry": "0x7F",
+   "passed": true,
+   "classification": "tested only through controlled-entry validation",
+   "detail": {
+    "phase": "play",
+    "ticks_probed": 1800,
+    "stars_collected_in_probe": 0,
+    "events_sample": [],
+    "identity": "pirate ship/sea + oxygen HUD (Phase 44-47 MesenCE evidence)",
+    "note": "controlled-entry probe only; full success/fail outcome and 10 stars not naturally completed"
+   },
+   "evidence": [
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank10_death.json",
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank10_ending.json",
+    "output/phase-56-59/scenarios/bank10_*.json"
+   ]
+  },
+  {
+   "bank": 11,
+   "name": "Archery Game (crossbow)",
+   "special_entry": "0x7C",
+   "passed": true,
+   "classification": "completed through a reproducible deterministic input scenario (engine-level doorway entry + controller input; full world route to room 0x1D not scripted)",
+   "detail": {
+    "doorway_trigger_arg1": true,
+    "gameplay_phase_seen": "f004",
+    "success_controller": "test_phase64_67.py::test_bank11_archery_playable_to_success_with_ordinary_controller_input (ordinary D-pad/A/B input controller; 5 shots, 0 hits, success)",
+    "failure_path": "no-avoidance run reaches fail countdown / shared F004; prior controlled_bank11_fail_f004_long capture exact",
+    "natural_world_entry": "Room 0x1D doorway after portcullis winch flag 0x82 + crossbow in inventory queue; engine CORR-64-02 now implements $944A trigger"
+   },
+   "evidence": [
+    "tests/game_ir/test_phase64_67.py::test_room1d_archery_doorway_trigger_natural_input",
+    "tests/game_ir/test_phase64_67.py::test_bank11_archery_playable_to_success_with_ordinary_controller_input",
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank11_success.json",
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank11_fail.json"
+   ]
+  },
+  {
+   "bank": 13,
+   "name": "Mine Cart Ride",
+   "special_entry": "0x7D",
+   "passed": true,
+   "classification": "tested only through controlled-entry validation",
+   "detail": {
+    "bank_started": 13,
+    "active_at_start": 1,
+    "ticks_probed": 1500,
+    "result_after_probe": 255,
+    "active": 1,
+    "stars_collected_in_probe": 0,
+    "events_sample": [
+     "minigame.tick"
+    ],
+    "note": "entry/mechanics validated in Phase 44-47; exits 2/3/4 & crash controlled captures exact; 20 hidden stars not collected naturally"
+   },
+   "evidence": [
+    "tests/game_ir/test_phase44_47.py::test_bank13_exits_and_crash_commit_ticks_v021",
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank13_exit2.json",
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank13_exit3.json",
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank13_exit4.json"
+   ]
+  },
+  {
+   "bank": 14,
+   "name": "Dizzy Down the Rapids",
+   "special_entry": "0x7E",
+   "passed": true,
+   "classification": "partially verified (controlled-entry gameplay + reproducible input controller)",
+   "detail": {
+    "phase_reached": "play",
+    "controller_ticks": 9999,
+    "stars_collected": 5,
+    "star_indices": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ],
+    "result": 255,
+    "exit_validation": "controlled exit2/3 commit tick 1016 exact vs MesenCE; exit2->0x1F, exit3->0x1D",
+    "note": "duty-cycle down/left/right controller (ordinary D-pad) collected 5/10 stars in engine controlled-entry gameplay and remained active after 9999 ticks (not completed); all 10 stars and a clean exit were not achieved"
+   },
+   "evidence": [
+    "tests/game_ir/test_phase44_47.py::test_bank14_exits_commit_tick_aligned",
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank14_exit2.json",
+    "output/semantic-model-v2/phase-40-43/scenarios/controlled_bank14_exit3.json"
+   ]
+  }
+ ],
+ "acceptance_met": false,
+ "summary": {
+  "all_five_naturally_entered_and_completed": false,
+  "banks_with_engine_reproducible_success": [
+   11
+  ],
+  "partial_gameplay_star_collection": {
+   "bank14": "5/10"
+  },
+  "blocking_reason": "Natural world-route entry + full completion of all five mini-games was not achieved; bank 11 success controller works and bank 14 gameplay/stars partially works under controlled entry. No mini-game rendering/mechanic defect was newly found, but 40 mini-game stars remain uncollected naturally."
+ }
+}

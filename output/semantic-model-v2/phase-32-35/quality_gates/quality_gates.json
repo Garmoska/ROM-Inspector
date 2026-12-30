@@ -1,0 +1,277 @@
+{
+  "gates": [
+    {
+      "evidence": [
+        "evidence/preservation_check.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-01",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "All historical anchors, schema copies, and Phase 15--31 packages verified intact.",
+      "title": "Baseline Integrity"
+    },
+    {
+      "evidence": [
+        "evidence/t02_handler_validation.json",
+        "evidence/emulator/controlled_room0x0B_h7_drag/capture_manifest.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-02",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "Handlers 1/4/7/11 implemented for all 59 entries; 0 unmodeled remain.",
+      "title": "T02 Handler Completeness"
+    },
+    {
+      "evidence": [
+        "evidence/t02_handler_validation.json",
+        "evidence/differential_comparison.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-03",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PARTIAL",
+      "summary": "Engine controlled-entry determinism/tests for all four; h7 MesenCE differential exact 88/88; handlers 1/4/11 lack individual emulator differential captures (ROM disassembly + unit tests only).",
+      "title": "T02 Runtime Correctness"
+    },
+    {
+      "evidence": [
+        "evidence/bank0_mechanism_validation.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-04",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "All 49 bank-0 script kinds modeled (23 previously unmodeled shim kinds / 35 entries); 0 unmodeled stream entries; controlled-entry smoke errors none.",
+      "title": "Bank-0 Script Completeness"
+    },
+    {
+      "evidence": [
+        "evidence/bank0_mechanism_validation.json",
+        "evidence/t02_handler_validation.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-05",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "Special warp table $FF2A extracted and engine left/right entry tests validate room/world_x/screen_y and scene.special_warp; no emulator direct capture (classified residual coverage limitation).",
+      "title": "Special Warp Correctness"
+    },
+    {
+      "evidence": [
+        "evidence/bank0_mechanism_validation.json",
+        "evidence/emulator/controlled_chain_room0x13/capture_manifest.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-06",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "F50A 5-byte params decoded; engine trigger test validates B1/submode/meter/event; MesenCE room 0x13 capture shows F50A active 351 ticks.",
+      "title": "Region Screen-Shift Correctness"
+    },
+    {
+      "evidence": [
+        "evidence/dynamic_chr_ppu_validation.json",
+        "evidence/emulator/controlled_chain_room0x13/capture_manifest.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-07",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "F9F5 packet animation and CFF9/DA5A/DA92 queue modeled; MesenCE room 0x13 shows F9F5=351, CFF9=702 and CHR tile B8-BB changes reproduced exactly.",
+      "title": "PPU Packet Correctness"
+    },
+    {
+      "evidence": [
+        "evidence/dynamic_chr_ppu_validation.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-08",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "3/3 room0x13 checkpoint windows have 0 differing bytes between engine presentation replay and MesenCE CHR-RAM.",
+      "title": "Dynamic CHR Correctness"
+    },
+    {
+      "evidence": [
+        "evidence/emulator_capture_index.json",
+        "evidence/dynamic_chr_ppu_validation.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-09",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PARTIAL",
+      "summary": "Nametable and palette checkpoints captured (10 room0x13 + 13 natural) and patch queue events exercised; no full byte-level nametable comparison against engine presentation for new dynamic patches.",
+      "title": "Dynamic Nametable and Attribute Correctness"
+    },
+    {
+      "evidence": [
+        "evidence/oam_validation.json",
+        "evidence/t02_handler_validation.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-10",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PARTIAL",
+      "summary": "OAM shadows captured at every checkpoint; new draw/cursor logic tested in engine/composer; no full OAM-byte differential for every checkpoint.",
+      "title": "OAM and Sprite Behaviour"
+    },
+    {
+      "evidence": [
+        "audit/special_entry_analysis.json",
+        "evidence/special_entry_validation.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-11",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "All 0x7A--0x7F (plus 0x32/0x33) have evidence-backed classifications and supported dispatch; 0 unexplained placeholders.",
+      "title": "Special Entry Coverage"
+    },
+    {
+      "evidence": [
+        "audit/minigame_analysis.json",
+        "evidence/special_entry_validation.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-12",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "ROM-defined result paths implemented/validated for 0x7C--0x7F; bank9/10/11/13/14 internal bodies explicitly classified residual; default branch emits unresolved event.",
+      "title": "Mini-Game Behaviour"
+    },
+    {
+      "evidence": [
+        "evidence/playability_validation.json",
+        "evidence/coverage_report.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-13",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "All 29 previously partially playable rooms investigated; controlled-entry deterministic outcomes recorded and remaining limitations documented (room 0x10 excluded as anomaly, special-entry-dependent rooms flagged).",
+      "title": "Room Playability Expansion"
+    },
+    {
+      "evidence": [
+        "evidence/coverage_report.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-14",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "Categories kept separate; counts {\"controlled_entry_playable\": 49, \"extracted\": 50, \"fully_playable\": 40, \"naturally_reachable_validated\": 8, \"rooms_total\": 50, \"runtime_presentation_validated_emulator\": 10, \"static_presentation_validated\": 50}.",
+      "title": "Room Coverage Integrity"
+    },
+    {
+      "evidence": [
+        "evidence/emulator_capture_index.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-15",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PARTIAL",
+      "summary": "One new controller-input-only natural MesenCE capture (7420 ticks, 8 rooms) plus controlled-entry captures for 0x0B and 0x13; other new rooms have no natural/emulator captures with explicit reasons.",
+      "title": "Natural Emulator Evidence"
+    },
+    {
+      "evidence": [
+        "evidence/differential_comparison.json",
+        "evidence/state_comparison.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-16",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "All available comparisons classified; natural mandatory gameplay mismatch count 0; handler7 post-trigger exact; room0x13 CHR replay exact; remaining residuals classified.",
+      "title": "Differential Validation"
+    },
+    {
+      "evidence": [
+        "evidence/transition_validation.json",
+        "evidence/special_entry_validation.json",
+        "evidence/determinism_report.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-17",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "Exit lists including special-entry records modeled; special entry result paths load destinations; determinism/restart/re-entry checks pass; mini-game body residual noted.",
+      "title": "Transition and Persistence Correctness"
+    },
+    {
+      "evidence": [
+        "evidence/determinism_report.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-18",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "All determinism checks pass: True.",
+      "title": "Determinism"
+    },
+    {
+      "evidence": [
+        "evidence/preservation_check.json",
+        "evidence/tests/test_results.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-19",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "v0.13--v0.17 load unchanged; historical schemas/packages intact; v0.18 loads.",
+      "title": "Historical Compatibility"
+    },
+    {
+      "evidence": [
+        "evidence/tests/test_results.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-20",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "Safe full suite: 627 passed / 21 pre-existing failures / 2 deselected; failure IDs identical to baseline (21/21); new failures 0. Phase 32-35 focused tests: 35 passed / 0 failed.",
+      "title": "Regression Safety"
+    },
+    {
+      "evidence": [
+        "evidence/performance_report.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-21",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "Tick ratio v0.18/v0.17=1.168; render ratio=1.375; reasonable=True.",
+      "title": "Performance"
+    },
+    {
+      "evidence": [
+        "artifact_manifest.json",
+        "evidence/manifest_verification.json"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-22",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "Manifest generated and independently verified (see evidence/manifest_verification.json).",
+      "title": "Manifest Integrity"
+    },
+    {
+      "evidence": [
+        "audit/independent_holistic_audit.md"
+      ],
+      "evidence_exists": true,
+      "id": "QG-32-23",
+      "schema": "rom-inspector-phase32-35-quality-gate/1",
+      "status": "PASS",
+      "summary": "Independent review performed; overclaims corrected/qualified; findings recorded.",
+      "title": "Independent Holistic Audit"
+    }
+  ],
+  "schema": "rom-inspector-phase32-35-quality-gates/1",
+  "summary": {
+    "PARTIAL": 4,
+    "PASS": 19
+  }
+}

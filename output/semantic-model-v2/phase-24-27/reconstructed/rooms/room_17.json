@@ -1,0 +1,141 @@
+{
+  "room": {
+    "block_map_ref": "raw.room11_map",
+    "chr_animation": {
+      "affects_tiles": "0x1F (frame bit1=0), 0x20 (frame bit1=1) bytes 5..7 and 13..15",
+      "b2_base": 31,
+      "kind": "decor_chr_patch",
+      "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "rom_routine": "bank0:$A30D-$A3C5 + $A360-$A3C5 decor_animation (stream order 3)",
+      "rom_signature_verified": true,
+      "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+      "state_note": "B2=0x1F set every call; frame phase reads original $0048 (presentation frame_counter)",
+      "table_byte_length": 48,
+      "table_cpu": "$A3C6",
+      "table_hex": "fffffcfffc03ff8300837cffff3f0f3fcff0fff8c0f8c73fff8300837cfffffffcfffc03fff8c0f8c73fff3f0f3fcff0"
+    },
+    "dynamic_background": {
+      "initial_pending": [],
+      "kind": "deferred_patch_queue",
+      "note": "Emitted by item handler 6 ($96AA) via ppu.patch_applied when the axe (record 19) is used in room 0x11; natural D1/D2/D3 captures do not use the axe (bridge_state=0).",
+      "patches": {
+        "136": {
+          "attr_byte": 170,
+          "columns": [
+            [
+              29,
+              42,
+              29,
+              29
+            ],
+            [
+              49,
+              30,
+              48,
+              30
+            ],
+            [
+              45,
+              57,
+              43,
+              57
+            ],
+            [
+              0,
+              0,
+              32,
+              0
+            ]
+          ],
+          "patch_id": 136,
+          "rom_source": {
+            "bank": 5,
+            "base_pointer_ram": "$001E/$001F = $8001",
+            "cpu": "$8909",
+            "descriptor_bytes_hex": "1d312d002a1e39001d302b201d1e3900aa",
+            "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+            "pointer_offset": "0x0908",
+            "pointer_table_hi": "fixed:$C488=$09",
+            "pointer_table_lo": "fixed:$C388=$08",
+            "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+          },
+          "visible_effect": "Axe handler 6 bridge repair patch ($9754 second call): 4x4 block at world tile col 108 row 12; replaces bridge segment",
+          "world_tile_col": 108,
+          "world_tile_row": 12,
+          "x_arg": 27,
+          "y_arg": 3
+        },
+        "137": {
+          "attr_byte": 170,
+          "columns": [
+            [
+              52,
+              55,
+              29,
+              29
+            ],
+            [
+              53,
+              56,
+              30,
+              30
+            ],
+            [
+              39,
+              57,
+              45,
+              41
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "patch_id": 137,
+          "rom_source": {
+            "bank": 5,
+            "base_pointer_ram": "$001E/$001F = $8001",
+            "cpu": "$891A",
+            "descriptor_bytes_hex": "34352700373839001d1e2d001d1e2900aa",
+            "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+            "pointer_offset": "0x0919",
+            "pointer_table_hi": "fixed:$C489=$09",
+            "pointer_table_lo": "fixed:$C389=$19",
+            "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+          },
+          "visible_effect": "Axe handler 6 bridge repair patch ($9754 first call): 4x4 block at world tile col 104 row 12; replaces bridge segment",
+          "world_tile_col": 104,
+          "world_tile_row": 12,
+          "x_arg": 26,
+          "y_arg": 3
+        }
+      },
+      "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+    },
+    "evidence": [
+      "phase13-static:rooms/room_11.json, renders/room_11_full.png",
+      "D1 natural capture frames 4126-4400 (room 0x11 entry, wrench pickup)",
+      "D3 natural capture tick 3945 wrench pickup, tick 4825 room-0x11->0x2D",
+      "palette snapshot pal_4141 matches palette.room11_bg/sprites; RAM $DB=0x0D",
+      "ROM bank0:$A30D/$A360 decor animation table $A3C6; CHR diff tiles 0x11F/0x120",
+      "ROM handler 6 $96AA + patch descriptors $C300/$C400 ids 136/137"
+    ],
+    "hud_restore_palette_ref": "palette.room11_bg",
+    "notes": "Room 0x11 presentation also uses script stream OAM: bridge_animation ($95DA), bank8 scratch particles ($FC2B/$B9FA), T13 slot scan, bonus entity group ($B252), ambient bank14 RNG OAM fill ($F9D6/$BEFC); T02 h0/h2/h3/h6/h9.",
+    "playfield_backdrop_color": 13,
+    "playfield_palette_ref": "palette.room11_bg",
+    "room_id": 17,
+    "scene_id": "room_11",
+    "sprite_palette_ref": "palette.room11_sprites",
+    "tilemap_ref": "tilemap.room11",
+    "width_blocks": 56
+  },
+  "schema": "rom-inspector-phase24-27-room-presentation/1",
+  "shared": {
+    "base": "output/semantic-model-v2/phase-20-23/reconstructed/",
+    "meter_hud_ref": "reconstructed/meter_hud/meter_hud.json",
+    "raster_ref": "reconstructed/presentation/multi_room_presentation.json"
+  }
+}

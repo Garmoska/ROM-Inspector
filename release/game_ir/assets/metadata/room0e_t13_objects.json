@@ -1,0 +1,149 @@
+{
+  "evidence_refs": [
+    "bank0:$882D-$8965",
+    "bank0:$89CC-$8A62",
+    "bank0:$8A5A-$8B22",
+    "fixed:$F2B0-$F2CC"
+  ],
+  "objects": [
+    {
+      "compact_ram_address": "$05F0",
+      "compact_y_ram_address": "$05F3",
+      "evidence": [
+        "phase7:t13_object_graphics.records[7]",
+        "bank0:$882D-$8965 T13 copy + slot setup",
+        "bank0:$89CC-$8A62 T13 per-frame routine",
+        "fixed:$F2B0-$F2CC pickup/deactivate"
+      ],
+      "item_use_transition_selector": 0,
+      "object_index": 4,
+      "record_index": 7,
+      "rom_record_hex": "0e280568a78e04a68000",
+      "rom_table_cpu": "$F5DF",
+      "screen_y": 104,
+      "source_tiles_bank": 3,
+      "source_tiles_cpu": "$8EA7",
+      "tile_base": 231,
+      "tiles": {
+        "bottom_left": 233,
+        "bottom_right": 234,
+        "top_left": 231,
+        "top_right": 232
+      },
+      "world_x": 1320
+    },
+    {
+      "compact_ram_address": "$0604",
+      "compact_y_ram_address": "$0607",
+      "evidence": [
+        "phase7:t13_object_graphics.records[11]",
+        "bank0:$882D-$8965 T13 copy + slot setup",
+        "bank0:$89CC-$8A62 T13 per-frame routine",
+        "fixed:$F2B0-$F2CC pickup/deactivate"
+      ],
+      "item_use_transition_selector": 1,
+      "object_index": 5,
+      "record_index": 11,
+      "rom_record_hex": "0e2c0188428503ab8201",
+      "rom_table_cpu": "$F607",
+      "screen_y": 136,
+      "source_tiles_bank": 3,
+      "source_tiles_cpu": "$8542",
+      "tile_base": 235,
+      "tiles": {
+        "bottom_left": 237,
+        "bottom_right": 238,
+        "top_left": 235,
+        "top_right": 236
+      },
+      "world_x": 300
+    },
+    {
+      "compact_ram_address": "$064F",
+      "compact_y_ram_address": "$0652",
+      "evidence": [
+        "phase7:t13_object_graphics.records[26]",
+        "bank0:$882D-$8965 T13 copy + slot setup",
+        "bank0:$89CC-$8A62 T13 per-frame routine",
+        "fixed:$F2B0-$F2CC pickup/deactivate"
+      ],
+      "item_use_transition_selector": 0,
+      "object_index": 6,
+      "record_index": 26,
+      "rom_record_hex": "0e4409688390009c8000",
+      "rom_table_cpu": "$F69D",
+      "screen_y": 104,
+      "source_tiles_bank": 3,
+      "source_tiles_cpu": "$9083",
+      "tile_base": 239,
+      "tiles": {
+        "bottom_left": 241,
+        "bottom_right": 242,
+        "top_left": 239,
+        "top_right": 240
+      },
+      "world_x": 2372
+    },
+    {
+      "compact_ram_address": "$06D1",
+      "compact_y_ram_address": "$06D4",
+      "evidence": [
+        "phase7:t13_object_graphics.records[52]",
+        "bank0:$882D-$8965 T13 copy + slot setup",
+        "bank0:$89CC-$8A62 T13 per-frame routine",
+        "fixed:$F2B0-$F2CC pickup/deactivate"
+      ],
+      "item_use_transition_selector": 0,
+      "object_index": 7,
+      "record_index": 52,
+      "rom_record_hex": "0e4c09f05e9816bf8400",
+      "rom_table_cpu": "$F7A1",
+      "screen_y": 240,
+      "source_tiles_bank": 3,
+      "source_tiles_cpu": "$985E",
+      "tile_base": 243,
+      "tiles": {
+        "bottom_left": 245,
+        "bottom_right": 246,
+        "top_left": 243,
+        "top_right": 244
+      },
+      "world_x": 2380
+    },
+    {
+      "compact_ram_address": "$06F9",
+      "compact_y_ram_address": "$06FC",
+      "evidence": [
+        "phase7:t13_object_graphics.records[60]",
+        "bank0:$882D-$8965 T13 copy + slot setup",
+        "bank0:$89CC-$8A62 T13 per-frame routine",
+        "fixed:$F2B0-$F2CC pickup/deactivate"
+      ],
+      "item_use_transition_selector": 0,
+      "object_index": 8,
+      "record_index": 60,
+      "rom_record_hex": "0ef401a83aa71dc28300",
+      "rom_table_cpu": "$F7F1",
+      "screen_y": 168,
+      "source_tiles_bank": 3,
+      "source_tiles_cpu": "$A73A",
+      "tile_base": 247,
+      "tiles": {
+        "bottom_left": 249,
+        "bottom_right": 250,
+        "top_left": 247,
+        "top_right": 248
+      },
+      "world_x": 500
+    }
+  ],
+  "room_id": 14,
+  "schema": "rom-inspector-phase10-room0e-t13/1",
+  "slot_setup": {
+    "clear_range": "$059B-$05CC (10 slots x 5 bytes)",
+    "compact_table": "$05CD + 5*record: [room, x_lo, x_hi, y(active when !=0), object_index]",
+    "hud_slots": 4,
+    "room_objects_start_object_index": 4,
+    "tile_target_start": "$D7 + 4*object_index"
+  }
+}

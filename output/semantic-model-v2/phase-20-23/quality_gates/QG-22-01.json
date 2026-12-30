@@ -1,0 +1,12 @@
+{
+  "criteria": "Shared and room-specific data correctly separated",
+  "evidence": [
+    "docs/MULTI_ROOM_RUNTIME.md",
+    "src/game_ir/presentation/presentation_model_v15.py",
+    "game_ir.json#presentation.rooms"
+  ],
+  "explanation": "Shared MultiRoomPresentation/renderer_v15/oam_composer_v15/raster/HUD/meter infrastructure consumes declarative per-room data (tilemap/palette/backdrop/CHR/block map/priority pass/region effect/dynamic patches); no per-room hardcoded renderer sequence; loader validates config.",
+  "id": "QG-22-01",
+  "name": "Presentation architecture",
+  "status": "PASS"
+}

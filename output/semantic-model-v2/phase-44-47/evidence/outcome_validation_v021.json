@@ -1,0 +1,649 @@
+{
+  "ir_sha256": "6bcefd7225b2d23a706cb07ae846d9a24b03e2e9b3ad62395eb3fab0a4a880e9",
+  "ir_version": "0.21.0",
+  "normalized_end_state_machine": {
+    "destination_tick_delta_vs_emulator": 0,
+    "engine_destination": [
+      1802,
+      18
+    ],
+    "expected_destination": [
+      1802,
+      18
+    ],
+    "note": "Engine state at tick 1600 aligned to MesenCE capture pre-state (screen_y=111, fine=0, anim=0, frame=0) to isolate the literal $82BC-$8398 ending state machine; capture pre-entry state differs because bank10 intro/cutscene $8A82-$8C35 is only partially modeled.",
+    "scenario": "controlled_bank10_ending_normalized_prestate"
+  },
+  "notes": "Destination commit tick deltas with |delta| <= 1 reflect the literal $E142 restore sequence; bank10 death delta (-4) equals the engine $48 frame-counter offset inherited from pre-entry route/loader simulation (CAPTURE_PREHISTORY_FRAME_PHASE); bank10 ending unnormalized cannot complete from the divergent pre-state (A3=80 vs 111) and is validated normalized.",
+  "outcomes": [
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": 0,
+      "emulator_destination": [
+        237,
+        18
+      ],
+      "emulator_lives": 2,
+      "emulator_meter": 0,
+      "engine_destination": [
+        237,
+        18
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.bank13.exit",
+          "tick": 222,
+          "values": {
+            "result": 2
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 222,
+          "values": {
+            "bank": 13,
+            "entry": 125,
+            "result": 2,
+            "ticks": 106
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 237,
+          "values": {
+            "bank": 13,
+            "result": 2,
+            "room": 18
+          }
+        }
+      ],
+      "engine_lives": 2,
+      "engine_meter": 0,
+      "f004_events": [],
+      "injection_tick": 200,
+      "scenario": "controlled_bank13_exit2",
+      "ticks": 260
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": 0,
+      "emulator_destination": [
+        237,
+        24
+      ],
+      "emulator_lives": 2,
+      "emulator_meter": 0,
+      "engine_destination": [
+        237,
+        24
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.bank13.exit",
+          "tick": 222,
+          "values": {
+            "result": 3
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 222,
+          "values": {
+            "bank": 13,
+            "entry": 125,
+            "result": 3,
+            "ticks": 106
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 237,
+          "values": {
+            "bank": 13,
+            "result": 3,
+            "room": 24
+          }
+        }
+      ],
+      "engine_lives": 2,
+      "engine_meter": 0,
+      "f004_events": [],
+      "injection_tick": 200,
+      "scenario": "controlled_bank13_exit3",
+      "ticks": 260
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": 0,
+      "emulator_destination": [
+        237,
+        30
+      ],
+      "emulator_lives": 2,
+      "emulator_meter": 0,
+      "engine_destination": [
+        237,
+        30
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.bank13.exit",
+          "tick": 222,
+          "values": {
+            "result": 4
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 222,
+          "values": {
+            "bank": 13,
+            "entry": 125,
+            "result": 4,
+            "ticks": 106
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 237,
+          "values": {
+            "bank": 13,
+            "result": 4,
+            "room": 30
+          }
+        }
+      ],
+      "engine_lives": 2,
+      "engine_meter": 0,
+      "f004_events": [],
+      "injection_tick": 200,
+      "scenario": "controlled_bank13_exit4",
+      "ticks": 260
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": 0,
+      "emulator_destination": [
+        574,
+        46
+      ],
+      "emulator_lives": 1,
+      "emulator_meter": 0,
+      "engine_destination": [
+        574,
+        46
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.bank13.crash",
+          "tick": 559,
+          "values": {
+            "lives": 1
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 559,
+          "values": {
+            "bank": 13,
+            "entry": 125,
+            "result": 0,
+            "ticks": 184
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 574,
+          "values": {
+            "bank": 13,
+            "result": 0,
+            "room": 46
+          }
+        }
+      ],
+      "engine_lives": 1,
+      "engine_meter": 0,
+      "f004_events": [
+        {
+          "event": "f004.start",
+          "tick": 300,
+          "values": {
+            "caller": 13,
+            "lives": 2,
+            "mode": 1,
+            "src": "bank13_crash"
+          }
+        },
+        {
+          "event": "f004.exit",
+          "tick": 559,
+          "values": {
+            "caller": 13,
+            "ticks": 259
+          }
+        }
+      ],
+      "injection_tick": 200,
+      "scenario": "controlled_bank13_crash_f004_long",
+      "ticks": 900
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": 0,
+      "emulator_destination": [
+        1016,
+        31
+      ],
+      "emulator_lives": 2,
+      "emulator_meter": 32,
+      "engine_destination": [
+        1016,
+        31
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.bank14.exit2",
+          "tick": 1001,
+          "values": {
+            "meter": 32
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 1001,
+          "values": {
+            "bank": 14,
+            "entry": 126,
+            "result": 2,
+            "ticks": 923
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 1016,
+          "values": {
+            "bank": 14,
+            "result": 2,
+            "room": 31
+          }
+        }
+      ],
+      "engine_lives": 2,
+      "engine_meter": 32,
+      "f004_events": [],
+      "injection_tick": 1000,
+      "scenario": "controlled_bank14_exit2",
+      "ticks": 1350
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": 0,
+      "emulator_destination": [
+        1016,
+        29
+      ],
+      "emulator_lives": 2,
+      "emulator_meter": 32,
+      "engine_destination": [
+        1016,
+        29
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.bank14.exit3",
+          "tick": 1001,
+          "values": {
+            "meter": 32
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 1001,
+          "values": {
+            "bank": 14,
+            "entry": 126,
+            "result": 3,
+            "ticks": 923
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 1016,
+          "values": {
+            "bank": 14,
+            "result": 3,
+            "room": 29
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 1256,
+          "values": {
+            "bank": 11,
+            "entry": 124,
+            "result": 0,
+            "ticks": 225
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 1272,
+          "values": {
+            "bank": 11,
+            "result": 0,
+            "room": 29
+          }
+        }
+      ],
+      "engine_lives": 2,
+      "engine_meter": 32,
+      "f004_events": [],
+      "injection_tick": 1000,
+      "scenario": "controlled_bank14_exit3",
+      "ticks": 1350
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": 0,
+      "emulator_destination": [
+        1615,
+        34
+      ],
+      "emulator_lives": 2,
+      "emulator_meter": 32,
+      "engine_destination": [
+        1615,
+        34
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.bank9.goal",
+          "tick": 1600,
+          "values": {
+            "meter": 32
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 1600,
+          "values": {
+            "bank": 9,
+            "entry": 123,
+            "result": 32,
+            "ticks": 1388
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 1615,
+          "values": {
+            "bank": 9,
+            "result": 32,
+            "room": 34
+          }
+        }
+      ],
+      "engine_lives": 2,
+      "engine_meter": 32,
+      "f004_events": [],
+      "injection_tick": 1600,
+      "scenario": "controlled_bank9_goal",
+      "ticks": 1850
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": 0,
+      "emulator_destination": [
+        1615,
+        34
+      ],
+      "emulator_lives": 255,
+      "emulator_meter": 8,
+      "engine_destination": [
+        1615,
+        34
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.bank9.goal",
+          "tick": 1600,
+          "values": {
+            "meter": 24
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 1600,
+          "values": {
+            "bank": 9,
+            "entry": 123,
+            "result": 24,
+            "ticks": 1388
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 1615,
+          "values": {
+            "bank": 9,
+            "result": 24,
+            "room": 34
+          }
+        }
+      ],
+      "engine_lives": 255,
+      "engine_meter": 24,
+      "f004_events": [],
+      "injection_tick": 1600,
+      "scenario": "controlled_bank9_gameover",
+      "ticks": 1850
+    },
+    {
+      "classification": "FRAME_PHASE_OR_CAPTURE_PREHISTORY_OFFSET",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": -4,
+      "emulator_destination": [
+        2073,
+        26
+      ],
+      "emulator_lives": 1,
+      "emulator_meter": 0,
+      "engine_destination": [
+        2069,
+        26
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.bank10.death_start",
+          "tick": 1615,
+          "values": {}
+        },
+        {
+          "event": "minigame.bank10.death_end",
+          "tick": 2053,
+          "values": {
+            "lives": 1
+          }
+        },
+        {
+          "event": "minigame.result",
+          "tick": 2053,
+          "values": {
+            "bank": 10,
+            "entry": 127,
+            "result": 0,
+            "ticks": 1602
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 2069,
+          "values": {
+            "bank": 10,
+            "result": 0,
+            "room": 26
+          }
+        }
+      ],
+      "engine_lives": 1,
+      "engine_meter": 0,
+      "f004_events": [
+        {
+          "event": "f004.start",
+          "tick": 1794,
+          "values": {
+            "caller": 10,
+            "lives": 2,
+            "mode": 1,
+            "src": "bank10_death"
+          }
+        },
+        {
+          "event": "f004.exit",
+          "tick": 2053,
+          "values": {
+            "caller": 10,
+            "ticks": 259
+          }
+        }
+      ],
+      "injection_tick": 1600,
+      "scenario": "controlled_bank10_death",
+      "ticks": 2300
+    },
+    {
+      "classification": "NO_COMMIT_IN_WINDOW",
+      "destination_room_match": false,
+      "destination_tick_delta_engine_minus_emu": null,
+      "emulator_destination": [
+        1802,
+        18
+      ],
+      "emulator_lives": 2,
+      "emulator_meter": 0,
+      "engine_destination": null,
+      "engine_events": [
+        {
+          "event": "minigame.bank10.ending_start",
+          "tick": 1600,
+          "values": {}
+        }
+      ],
+      "engine_lives": 2,
+      "engine_meter": 0,
+      "f004_events": [],
+      "injection_tick": 1600,
+      "scenario": "controlled_bank10_ending",
+      "ticks": 2300
+    },
+    {
+      "classification": "FRAME_PHASE_OR_CAPTURE_PREHISTORY_OFFSET",
+      "destination_room_match": true,
+      "destination_tick_delta_engine_minus_emu": 3,
+      "emulator_destination": [
+        611,
+        29
+      ],
+      "emulator_lives": 1,
+      "emulator_meter": 0,
+      "engine_destination": [
+        614,
+        29
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.result",
+          "tick": 598,
+          "values": {
+            "bank": 11,
+            "entry": 124,
+            "result": 0,
+            "ticks": 242
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 614,
+          "values": {
+            "bank": 11,
+            "result": 0,
+            "room": 29
+          }
+        }
+      ],
+      "engine_lives": 1,
+      "engine_meter": 0,
+      "f004_events": [
+        {
+          "event": "f004.start",
+          "tick": 339,
+          "values": {
+            "caller": 11,
+            "lives": 2,
+            "mode": 1,
+            "src": "bank11_fail"
+          }
+        },
+        {
+          "event": "f004.exit",
+          "tick": 598,
+          "values": {
+            "caller": 11,
+            "ticks": 259
+          }
+        }
+      ],
+      "injection_tick": 200,
+      "scenario": "controlled_bank11_fail_f004_long",
+      "ticks": 820
+    },
+    {
+      "classification": "EMULATOR_OUTCOME_NOT_IN_WINDOW_OR_F004_STALL_RESOLVED",
+      "destination_room_match": false,
+      "destination_tick_delta_engine_minus_emu": null,
+      "emulator_destination": null,
+      "emulator_lives": 2,
+      "emulator_meter": 0,
+      "engine_destination": [
+        229,
+        44
+      ],
+      "engine_events": [
+        {
+          "event": "minigame.result",
+          "tick": 213,
+          "values": {
+            "bank": 11,
+            "entry": 124,
+            "result": 1,
+            "ticks": 116
+          }
+        },
+        {
+          "event": "minigame.destination_commit",
+          "tick": 229,
+          "values": {
+            "bank": 11,
+            "result": 1,
+            "room": 44
+          }
+        }
+      ],
+      "engine_lives": 2,
+      "engine_meter": 0,
+      "f004_events": [],
+      "injection_tick": 210,
+      "scenario": "controlled_bank11_success",
+      "ticks": 420
+    }
+  ],
+  "schema": "rom-inspector-phase44-47-outcomes/1"
+}

@@ -1,0 +1,93 @@
+{
+  "collision_aux_hex": "7f80007e7fffdfcbf3d0000000000000000000100202400507801205270d0616",
+  "dimensions_px": {
+    "height": 192,
+    "width": 1920
+  },
+  "evidence_refs": [
+    "phase7:room_descriptor_inventory.json",
+    "phase7:t02_script_table",
+    "phase7:t13_object_graphics",
+    "fixed:$C500-$C712",
+    "bank0:$83F2/$845E/$84EC-$852C"
+  ],
+  "header": {
+    "aux_pointer_1": "$BD92",
+    "aux_pointer_2": "$B793",
+    "description_text_pointer": "$B7E5",
+    "descriptor_table_bank": 3,
+    "descriptor_table_pointer": "$AADB",
+    "exit_list_pointer_1": "$C862",
+    "exit_list_pointer_2": "$C865",
+    "header_pointer": "$B77D",
+    "inline_chr_list_pointer": "$B7B6",
+    "map_pointer": "$AA2B",
+    "palette_block_pointer": "$BD68",
+    "raw_header_hex": "3c4088dbaa62c865c80392bd68bdb6b7e5b793b72baa",
+    "start_coord_word": 34880,
+    "start_coord_word_hex": "$8840",
+    "width_in_4tile_blocks": 60
+  },
+  "room_hex": "0x2F",
+  "room_id": 47,
+  "room_scripts_t02": [
+    {
+      "classification": "STATIC",
+      "cpu_address": "$8A7F",
+      "handler_index": 12,
+      "parameter": 6,
+      "parameter_hex": "0x06",
+      "raw_record_hex": "2f0c06",
+      "room_id": 47,
+      "room_id_hex": "0x2F",
+      "table_index": 315
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$8A82",
+      "handler_index": 12,
+      "parameter": 7,
+      "parameter_hex": "0x07",
+      "raw_record_hex": "2f0c07",
+      "room_id": 47,
+      "room_id_hex": "0x2F",
+      "table_index": 316
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$8A85",
+      "handler_index": 12,
+      "parameter": 8,
+      "parameter_hex": "0x08",
+      "raw_record_hex": "2f0c08",
+      "room_id": 47,
+      "room_id_hex": "0x2F",
+      "table_index": 317
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$8A88",
+      "handler_index": 0,
+      "parameter": 55,
+      "parameter_hex": "0x37",
+      "raw_record_hex": "2f0037",
+      "room_id": 47,
+      "room_id_hex": "0x2F",
+      "table_index": 318
+    },
+    {
+      "classification": "STATIC",
+      "cpu_address": "$8A8B",
+      "handler_index": 0,
+      "parameter": 56,
+      "parameter_hex": "0x38",
+      "raw_record_hex": "2f0038",
+      "room_id": 47,
+      "room_id_hex": "0x2F",
+      "table_index": 319
+    }
+  ],
+  "schema": "rom-inspector-phase13-room/1",
+  "t13_objects": [],
+  "width_in_4tile_blocks": 60
+}

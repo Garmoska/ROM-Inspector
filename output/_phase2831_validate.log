@@ -1,0 +1,24 @@
+static presentation validation...
+  rooms passed: 50 /50
+natural route regression v0.16 vs v0.17...
+  pass: True state mismatches: 0
+controlled-entry transitions...
+Traceback (most recent call last):
+  File "c:\Leonov\ROM-Inspector-git\tools\game_ir\phase28_31_validate.py", line 686, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "c:\Leonov\ROM-Inspector-git\tools\game_ir\phase28_31_validate.py", line 662, in main
+    trans = validate_transitions()
+  File "c:\Leonov\ROM-Inspector-git\tools\game_ir\phase28_31_validate.py", line 399, in validate_transitions
+    s = Room0Session(str(IR_PATH))
+  File "C:\Leonov\ROM-Inspector-git\src\game_ir\presentation\session.py", line 47, in __init__
+    self.resources = ResourceManager(self.ir_data, self.base_dir)
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Leonov\ROM-Inspector-git\src\game_ir\systems\resources.py", line 49, in __init__
+    self._load_all()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Leonov\ROM-Inspector-git\src\game_ir\systems\resources.py", line 75, in _load_all
+    p = self._resolve(r["path"])
+  File "C:\Leonov\ROM-Inspector-git\src\game_ir\systems\resources.py", line 59, in _resolve
+    raise GameIrResourceError(f"missing resource file: {rel} (resolved {p})")
+game_ir.errors.GameIrResourceError: missing resource file: assets/graphics/chr_r01.bin (resolved C:\Leonov\ROM-Inspector-git\output\semantic-model-v2\phase-28-31\assets\graphics\chr_r01.bin)

@@ -1,0 +1,760 @@
+{
+ "schema": "dizzy-phase68-item-interaction-matrix/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "total_records": 64,
+ "total_handlers": 32,
+ "ordinary_input_verified_records": [
+  2,
+  7,
+  9
+ ],
+ "records": [
+  {
+   "record_index": 0,
+   "name": "NOTHING",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 1,
+   "name": "NOTHING",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 2,
+   "name": "A SOLID METAL / WRENCH",
+   "handler_index": 31,
+   "handler_kind": "hitbox_room_action",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set elevator.room2d_lift_enabled=1",
+    "set elevator.room2e_lift_enabled=1",
+    "set elevator.room2f_lift_enabled=1",
+    "set elevator.room2f_far_lift_enabled=1"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "verified through ordinary gameplay input (route N1 pickup/use)"
+  },
+  {
+   "record_index": 3,
+   "name": "A FULL BOTTLE OF / MEDICINE",
+   "handler_index": 14,
+   "handler_kind": "slot_scan_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set item.flag_072E=1",
+    "slot_scan recs=[48] y=159",
+    "dialog=7",
+    "dialog=7 + compact slot y persisted"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 4,
+   "name": "AN EMPTY MEDICINE / BOTTLE",
+   "handler_index": 2,
+   "handler_kind": "room_animation_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "animation_vector=$8D3F bf=32 completion=None"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 5,
+   "name": "A RED AND / WHITE MUSHROOM",
+   "handler_index": 2,
+   "handler_kind": "room_animation_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "animation_vector=$8D3F bf=32 completion=None"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 6,
+   "name": "A MAGICAL STAR / PLANT",
+   "handler_index": 2,
+   "handler_kind": "room_animation_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "animation_vector=$8D3F bf=32 completion=None"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 7,
+   "name": "A LONG LENGTH OF / TOUGH ROPE",
+   "handler_index": 4,
+   "handler_kind": "dispatch_guard_stub",
+   "status": "rom_dead_stub",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "verified through ordinary gameplay input (route N1 pickup/use)"
+  },
+  {
+   "record_index": 8,
+   "name": "A ONE TON WEIGHT",
+   "handler_index": 5,
+   "handler_kind": "scripted_room_gate",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "inc item.flag_03C3",
+    "tile_updates=1"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 9,
+   "name": "DIZZY'S DOOR KEY",
+   "handler_index": 1,
+   "handler_kind": "door_transition_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "verified through ordinary gameplay input (route N1 pickup/use)"
+  },
+  {
+   "record_index": 10,
+   "name": "THE KEY FOR / DYLAN'S ELEVATOR",
+   "handler_index": 3,
+   "handler_kind": "lift_table_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 11,
+   "name": "THE KEY FOR / DENZIL'S ELEVATOR",
+   "handler_index": 3,
+   "handler_kind": "lift_table_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 12,
+   "name": "THE KEY FOR GRAND / DIZZY'S ELEVATOR",
+   "handler_index": 3,
+   "handler_kind": "lift_table_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 13,
+   "name": "DOZY'S DOOR KEY",
+   "handler_index": 1,
+   "handler_kind": "door_transition_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 14,
+   "name": "DORA'S DOOR KEY",
+   "handler_index": 1,
+   "handler_kind": "door_transition_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 15,
+   "name": "DYLAN'S DOOR KEY",
+   "handler_index": 1,
+   "handler_kind": "door_transition_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 16,
+   "name": "GRAND DIZZY'S / DOOR KEY",
+   "handler_index": 1,
+   "handler_kind": "door_transition_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 17,
+   "name": "DENZIL'S DOOR KEY",
+   "handler_index": 1,
+   "handler_kind": "door_transition_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 18,
+   "name": "DAISY'S DOOR KEY",
+   "handler_index": 1,
+   "handler_kind": "door_transition_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 19,
+   "name": "A BRIDGEBUILDER'S / SHARP AXE",
+   "handler_index": 6,
+   "handler_kind": "hitbox_room_action",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set mine.bridge_state=1",
+    "tile_updates=2"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 20,
+   "name": "AN AQUA LUNG FOR / UNDER WATER",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 21,
+   "name": "A PAIR OF FLIPPERS / FOR SWIMMING",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 22,
+   "name": "NOTHING",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "implemented_pickup_hook_checkpoint_warp",
+   "implementation": [],
+   "persistent_effect": true,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 23,
+   "name": "NOTHING",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "implemented_pickup_hook_checkpoint_warp",
+   "implementation": [],
+   "persistent_effect": true,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 24,
+   "name": "NOTHING",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "implemented_pickup_hook_checkpoint_warp",
+   "implementation": [],
+   "persistent_effect": true,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 25,
+   "name": "NOTHING",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "implemented_pickup_hook_checkpoint_warp",
+   "implementation": [],
+   "persistent_effect": true,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 26,
+   "name": "NOTHING",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "implemented_pickup_hook_checkpoint_warp",
+   "implementation": [],
+   "persistent_effect": true,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 27,
+   "name": "NOTHING",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "implemented_pickup_hook_checkpoint_warp",
+   "implementation": [],
+   "persistent_effect": true,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 28,
+   "name": "A HEAVY BAG OF / GOLD COINS",
+   "handler_index": 26,
+   "handler_kind": "room_animation_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "animation_vector=$ACCE bf=36 completion={'flip_var': 'script.handler_072C', 'add_to_var': 'script.handler_072B'}"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 29,
+   "name": "A MAGIC GREEN / BEAN",
+   "handler_index": 7,
+   "handler_kind": "sliding_tile_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "tile_updates=3"
+   ],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 30,
+   "name": "A LARGE BAG / OF SALT",
+   "handler_index": 8,
+   "handler_kind": "room_animation_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "animation_vector=$9B9B bf=72 completion=None"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 31,
+   "name": "AN EMPTY OLD / TIN BUCKET",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 32,
+   "name": "A BUCKET FULL OF / WATER",
+   "handler_index": 30,
+   "handler_kind": "room_animation_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "animation_vector=$B0A7 bf=35 completion={'clear_slot': True, 'set_vars': [{'var': 'script.handler_0749', 'value': 1}]}"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 33,
+   "name": "A TASTY LOOKING / COOKED CHICKEN",
+   "handler_index": 9,
+   "handler_kind": "world_x_flag_handler",
+   "status": "implemented_behavioral",
+   "implementation": [
+    "inc item.flag_00F9",
+    "animation_vector=$A7C8 bf=185 completion={'set_vars': [{'var': 'item.flag_00FC', 'value': 255}]}"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 34,
+   "name": "A KEY WITH A / SKULL MOTIF",
+   "handler_index": 3,
+   "handler_kind": "lift_table_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 35,
+   "name": "AN EMPTY TREASURE / CHEST",
+   "handler_index": 10,
+   "handler_kind": "hitbox_room_action",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set item.flag_0727=1",
+    "tile_updates=1"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 36,
+   "name": "DORA WHO HAS BEEN / TURNED INTO A FROG",
+   "handler_index": 11,
+   "handler_kind": "slot_scan_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set item.flag_0724=1",
+    "slot_scan recs=[37] y=160",
+    "dialog=2",
+    "dialog=2 + compact slot y persisted"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 37,
+   "name": "A CROSSBOW WITH / LOTS OF BOLTS",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 38,
+   "name": "A VERY STRONG / CROWBAR",
+   "handler_index": 12,
+   "handler_kind": "sliding_tile_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "tile_updates=3"
+   ],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 39,
+   "name": "A THICK PERSIAN / RUG",
+   "handler_index": 13,
+   "handler_kind": "flag_room_action",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set item.flag_073C=1"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 40,
+   "name": "A PORTCULLIS / WINCH WHEEL",
+   "handler_index": 15,
+   "handler_kind": "flag_room_action",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "inc item.flag_0722"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 41,
+   "name": "A COMPLETE D.I.Y. / ROPE BRIDGE KIT",
+   "handler_index": 16,
+   "handler_kind": "sliding_tile_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "tile_updates=3"
+   ],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 42,
+   "name": "A GRAVEDIGGERS / MUDDY SPADE",
+   "handler_index": 17,
+   "handler_kind": "sliding_tile_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "tile_updates=2"
+   ],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 43,
+   "name": "A PROTECTIVE / OLD UMBRELLA",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 44,
+   "name": "A GYMNASTS BOUNCY / TRAMPET",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 45,
+   "name": "A HEAVY DUTY / RUSTPROOF PICKAXE",
+   "handler_index": 18,
+   "handler_kind": "flag_room_action",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set item.flag_00F8=1",
+    "tile_updates=1"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 46,
+   "name": "AN INCREDIBLY / SMALL PIGMY COW",
+   "handler_index": 19,
+   "handler_kind": "slot_scan_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "inc item.flag_0725",
+    "slot_scan recs=[29] y=104",
+    "animation_vector=$91F5 bf=60 completion=None",
+    "handler19: bean29 slot y=0x68 + vector $91F5 -> compact29 writeback"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 47,
+   "name": "A LARGE GOLD COIN",
+   "handler_index": 19,
+   "handler_kind": "slot_scan_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "inc item.flag_0725",
+    "slot_scan recs=[29] y=104",
+    "animation_vector=$91F5 bf=60 completion=None",
+    "handler19: bean29 slot y=0x68 + vector $91F5 -> compact29 writeback"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 48,
+   "name": "A WARM GOLDEN / DRAGON EGG",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 49,
+   "name": "A WARM GOLDEN / DRAGON EGG",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 50,
+   "name": "A SMALL ANIMAL / CAGE",
+   "handler_index": 20,
+   "handler_kind": "slot_scan_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "slot_scan recs=[51, 52] y=0",
+    "handler20: ambient catch -> $0585=1, cage 51/52 placed at player x/y-0x10, compact writeback"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 51,
+   "name": "A CAGE CONTAINING / POGIE THE FLUFFLE",
+   "handler_index": 22,
+   "handler_kind": "slot_scan_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set item.flag_0745=1",
+    "slot_scan recs=[46] y=159",
+    "dialog=9",
+    "dialog=9 + compact slot y persisted"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 52,
+   "name": "A CAGE CONTAINING / POGIE THE FLUFFLE",
+   "handler_index": 22,
+   "handler_kind": "slot_scan_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set item.flag_0745=1",
+    "slot_scan recs=[46] y=159",
+    "dialog=9",
+    "dialog=9 + compact slot y persisted"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 53,
+   "name": "A DRY MATCH",
+   "handler_index": 21,
+   "handler_kind": "slot_scan_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "slot_scan recs=[54] y=0",
+    "animation_vector=$9274 bf=255 completion={'require_room': 7, 'require_compact_record': 54, 'require_y_min': 128, 'require_x_hi': 0, 'require_x_lo_min': 128, 'set_vars': [{'var': 'script.handler_0726', 'value': 1}], 'move_record_slot': {'record': 21, 'y': 144, 'compact_active_var': 't13.record_21_active'}, 'dialog': 4}",
+    "handler21: compact54 place check -> vector $9274 -> $0726=1, flippers21 y=0x90, dialog4"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 54,
+   "name": "A PILE OF / DRY STRAW",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 55,
+   "name": "AN OLD MEDICINE / RECIPE",
+   "handler_index": 0,
+   "handler_kind": "noop",
+   "status": "rom_noop_placeholder",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "not applicable (no-op placeholder)"
+  },
+  {
+   "record_index": 56,
+   "name": "A BOTTLE OF SNAPPY / WEED KILLER",
+   "handler_index": 28,
+   "handler_kind": "room_animation_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "animation_vector=$ADA7 bf=63 completion=None"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 57,
+   "name": "A SOLID GOLD / IRISH SHAMROCK",
+   "handler_index": 23,
+   "handler_kind": "room_animation_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "animation_vector=$AC19 bf=31 completion={'set_vars': [{'var': 'script.handler_0746', 'value': 1}]}"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 58,
+   "name": "A PAIR OF BRASS / CYMBALS",
+   "handler_index": 24,
+   "handler_kind": "cymbals_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set item.flag_0731=1",
+    "slot_scan recs=[39] y=127",
+    "dialog=12",
+    "dialog=12 + compact slot y persisted"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 59,
+   "name": "THE KEY FOR THE / GROUND ELEVATOR",
+   "handler_index": 3,
+   "handler_kind": "lift_table_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 60,
+   "name": "A LARGE STRONG / PLANK OF WOOD",
+   "handler_index": 29,
+   "handler_kind": "sliding_tile_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "tile_updates=4"
+   ],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 61,
+   "name": "SOME STICKS OF / DYNAMITE",
+   "handler_index": 25,
+   "handler_kind": "hitbox_room_action",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "set mine.dynamite_state=1"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 62,
+   "name": "ZAKS' PORTCULLIS / WINCH HANDLE",
+   "handler_index": 1,
+   "handler_kind": "door_transition_handler",
+   "status": "implemented_rom_verified",
+   "implementation": [],
+   "persistent_effect": false,
+   "evidence_level": "tested only through controlled-entry validation"
+  },
+  {
+   "record_index": 63,
+   "name": "A BARREL OF / PIRATES RUM",
+   "handler_index": 27,
+   "handler_kind": "room_animation_effect",
+   "status": "implemented_rom_verified",
+   "implementation": [
+    "animation_vector=$AFA7 bf=31 completion={'set_vars': [{'var': 'script.handler_0729', 'value': 1}]}"
+   ],
+   "persistent_effect": true,
+   "evidence_level": "tested only through controlled-entry validation"
+  }
+ ],
+ "summary": {
+  "records": 64,
+  "ordinary_input_verified": 3,
+  "controlled_entry_verified": 43,
+  "noop_placeholder": 18,
+  "note": "Natural route N1 picked up and used item records 9 (door key, room 0x00 door), 7 (room 0x11) and 2 (wrench, room 0x2D) through ordinary B-input. Remaining records rely on Phase 60-63 controlled-entry handler tests and ROM-derived dispatch coverage."
+ }
+}

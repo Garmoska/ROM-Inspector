@@ -1,0 +1,27 @@
+{
+  "evidence": {
+    "final_state": {
+      "flags": {
+        "script.flag_word5": 255,
+        "script.flag_word6": 255,
+        "script.flag_word7": 156,
+        "script.flag_word8": 255
+      },
+      "frame": 8319,
+      "player_screen_x": 128,
+      "player_screen_y": 104,
+      "player_world_x": 366,
+      "room_id": 47,
+      "score": 186,
+      "tick": 7420
+    },
+    "full_ram_checkpoints": 29,
+    "overlay_mandatory": 0,
+    "ram_mandatory": 0,
+    "state_overlay_ticks": 7421
+  },
+  "explanation": "Natural controller route exercises room entry/exit, key/wrench pickup and use (handler 31), lift progression flags $0738-$073B persistence across 0x2D->0x2E->0x2F, inventory queue/item-use, score, room transitions and restart determinism. Engine corrections from captured evidence (h8 visibility, NMI $09 load gate, bonus draw-time RNG attrs, room2f x_hi gate) verified against natural captures.",
+  "id": "QG-32",
+  "status": "PASS",
+  "title": "Gameplay integration for new rooms"
+}

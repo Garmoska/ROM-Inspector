@@ -1,0 +1,134 @@
+{
+  "all_checks_pass": true,
+  "check_count": 17,
+  "checks": [
+    {
+      "check": "Every referenced room ID resolves to a valid ordinary room or special entry",
+      "detail": "[]",
+      "id": "WG-C01",
+      "ok": true
+    },
+    {
+      "check": "Every transition source resolves to an existing room",
+      "detail": "[]",
+      "id": "WG-C02",
+      "ok": true
+    },
+    {
+      "check": "Every transition target resolves correctly",
+      "detail": "[]",
+      "id": "WG-C03",
+      "ok": true
+    },
+    {
+      "check": "Room IDs/headers/maps/banks consistent with ROM mapping",
+      "detail": "[]",
+      "id": "WG-C04",
+      "ok": true
+    },
+    {
+      "check": "Transition handlers and source exits are internally consistent",
+      "detail": "[]",
+      "id": "WG-C05",
+      "ok": true
+    },
+    {
+      "check": "Item prerequisites resolve to known T13 item records (0..63)",
+      "detail": "[]",
+      "id": "WG-C06",
+      "ok": true
+    },
+    {
+      "check": "State predicates resolve to documented IR state variables/RAM addresses",
+      "detail": "[]",
+      "id": "WG-C07",
+      "ok": true
+    },
+    {
+      "check": "No unexplained dangling edges",
+      "detail": "[]",
+      "id": "WG-C08",
+      "ok": true
+    },
+    {
+      "check": "No duplicate or contradictory transitions",
+      "detail": "[]",
+      "id": "WG-C09",
+      "ok": true
+    },
+    {
+      "check": "Impossible/unsatisfiable conditions are explicit (status + explanation)",
+      "detail": "",
+      "id": "WG-C10",
+      "ok": true
+    },
+    {
+      "check": "One-way transitions represented correctly (reverse-transition analysis)",
+      "detail": "",
+      "id": "WG-C11",
+      "ok": true
+    },
+    {
+      "check": "Special entries are not accidentally treated as ordinary rooms",
+      "detail": "[]",
+      "id": "WG-C12",
+      "ok": true
+    },
+    {
+      "check": "Every ordinary room and special entry has an explicit coverage classification",
+      "detail": "[]",
+      "id": "WG-C13",
+      "ok": true
+    },
+    {
+      "check": "Every unresolved/conditional transition has an explicit explanation",
+      "detail": "[]",
+      "id": "WG-C14",
+      "ok": true
+    },
+    {
+      "check": "Room inventory covers exactly the 50 ordinary rooms 0x00-0x31",
+      "detail": "count=50",
+      "id": "WG-C15",
+      "ok": true
+    },
+    {
+      "check": "Special entry 0x32 is explicitly accounted for",
+      "detail": "",
+      "id": "WG-C16",
+      "ok": true
+    },
+    {
+      "check": "Special-entry ROM dispatch/redirect signature checks pass",
+      "detail": "{}",
+      "id": "WG-C17",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "conditionally_reachable_rooms": 11,
+    "exit_list_transitions": 76,
+    "item_gates": 32,
+    "natural_observed_rooms": 9,
+    "naturally_reachable_rooms": 36,
+    "ordinary_rooms": 50,
+    "reachable_through_special_entry_rooms": 2,
+    "scripted_transitions": 31,
+    "special_entries": 8,
+    "special_entry_transitions": 20,
+    "transitions_by_kind": {
+      "exit_list": 76,
+      "scripted_transition": 31,
+      "secret_combo_entry": 4,
+      "special_redirect": 2,
+      "special_stub_result": 14
+    },
+    "transitions_total": 127,
+    "unknown_rooms": 0,
+    "unsatisfiable_conditions": 2,
+    "unused_or_unreferenced_rooms": 1
+  },
+  "errors": [],
+  "schema": "rom-inspector-phase24-27-world-graph-validation/1",
+  "world_graph_sha256": "60513bb63a8ccc4bd96a9d0b02245d91928b9777e7942e1865db8da30c098064"
+}

@@ -1,0 +1,295 @@
+{
+  "bank10_death_note": "preserved v0.21 residual: raw commit tick 2069 vs emulator 2073 (-4 frame-phase), classified CAPTURE_PREHISTORY/FRAME_COUNTER_PHASE",
+  "bank10_normalized_ending": "preserved v0.21 normalized pre-state ending state-machine exact tick 1802",
+  "bank11_controls": {
+    "A_equals_shoot": true,
+    "B_raises_screen_y_from_0xAC": 175,
+    "classification": "EXACT_REGRESSION_ANCHOR",
+    "projectile_spawn_events": 1,
+    "scenario": "controlled_bank11_controls_ab",
+    "trace": [
+      {
+        "input_raw": 0,
+        "screen_y": 172,
+        "tick": 200
+      },
+      {
+        "input_raw": 0,
+        "screen_y": 172,
+        "tick": 201
+      },
+      {
+        "input_raw": 0,
+        "screen_y": 172,
+        "tick": 203
+      },
+      {
+        "input_raw": 128,
+        "screen_y": 172,
+        "tick": 204
+      },
+      {
+        "input_raw": 128,
+        "screen_y": 172,
+        "tick": 205
+      },
+      {
+        "input_raw": 0,
+        "screen_y": 172,
+        "tick": 223
+      },
+      {
+        "input_raw": 64,
+        "screen_y": 175,
+        "tick": 224
+      },
+      {
+        "input_raw": 64,
+        "screen_y": 178,
+        "tick": 225
+      },
+      {
+        "input_raw": 64,
+        "screen_y": 196,
+        "tick": 231
+      },
+      {
+        "input_raw": 64,
+        "screen_y": 196,
+        "tick": 232
+      },
+      {
+        "input_raw": 0,
+        "screen_y": 195,
+        "tick": 233
+      }
+    ]
+  },
+  "bank11_success_aligned": {
+    "alignment": "diagnostic only: engine frame counter set to capture frame-1 before each tick >=127",
+    "classification": "EXACT_DESTINATION_TICK",
+    "destination_room_exact": true,
+    "destination_tick_delta": 0,
+    "destination_tick_exact": true,
+    "engine_destination": [
+      786,
+      44
+    ],
+    "expected_destination": [
+      786,
+      44
+    ],
+    "scenario": "controlled_bank11_success_forced__frame_parity_aligned"
+  },
+  "bank14_steering": {
+    "capture": "evidence/emulator/controlled_bank14_steering",
+    "movement_fields_exact": [
+      "player.screen_x",
+      "player.screen_y",
+      "mg.c60",
+      "mg.c63",
+      "scroll.pending",
+      "scroll.map_col",
+      "scroll.ring_col",
+      "mg.c0f"
+    ],
+    "residual": "player health $9B (mg.res_9b) differs from tick 634 when capture entity subsystem triggers heal +0x20 (UNMODELED_SUBSYSTEM)",
+    "scenario": "controlled_bank14_steering__rng_prestate_aligned",
+    "ticks": 700
+  },
+  "f004_timing_captures": [
+    {
+      "capture": "controlled_bank13_crash_f004_long",
+      "emulator_exit_life_dec_tick": 559,
+      "emulator_f004_init_tick": 301,
+      "emulator_loop_start_tick": 359,
+      "loop_ticks_exit_minus_loop": 200,
+      "setup_ticks_inclusive": 59,
+      "setup_ticks_loop_start_minus_init": 58
+    },
+    {
+      "capture": "controlled_bank11_fail_f004_long",
+      "emulator_exit_life_dec_tick": 596,
+      "emulator_f004_init_tick": 338,
+      "emulator_loop_start_tick": 396,
+      "loop_ticks_exit_minus_loop": 200,
+      "setup_ticks_inclusive": 59,
+      "setup_ticks_loop_start_minus_init": 58
+    }
+  ],
+  "ir_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+  "ir_version": "0.22.0",
+  "outcomes": [
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_exact": true,
+      "destination_tick_delta": 0,
+      "destination_tick_exact": true,
+      "engine_destination": [
+        1615,
+        34
+      ],
+      "expected_destination": [
+        1615,
+        34
+      ],
+      "f004_event_count": 0,
+      "lives_after": 2,
+      "scenario": "controlled_bank9_goal"
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_exact": true,
+      "destination_tick_delta": 0,
+      "destination_tick_exact": true,
+      "engine_destination": [
+        1615,
+        34
+      ],
+      "expected_destination": [
+        1615,
+        34
+      ],
+      "f004_event_count": 0,
+      "lives_after": 255,
+      "scenario": "controlled_bank9_gameover"
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_exact": true,
+      "destination_tick_delta": 0,
+      "destination_tick_exact": true,
+      "engine_destination": [
+        237,
+        18
+      ],
+      "expected_destination": [
+        237,
+        18
+      ],
+      "f004_event_count": 0,
+      "lives_after": 2,
+      "scenario": "controlled_bank13_exit2"
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_exact": true,
+      "destination_tick_delta": 0,
+      "destination_tick_exact": true,
+      "engine_destination": [
+        237,
+        24
+      ],
+      "expected_destination": [
+        237,
+        24
+      ],
+      "f004_event_count": 0,
+      "lives_after": 2,
+      "scenario": "controlled_bank13_exit3"
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_exact": true,
+      "destination_tick_delta": 0,
+      "destination_tick_exact": true,
+      "engine_destination": [
+        237,
+        30
+      ],
+      "expected_destination": [
+        237,
+        30
+      ],
+      "f004_event_count": 0,
+      "lives_after": 2,
+      "scenario": "controlled_bank13_exit4"
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_exact": true,
+      "destination_tick_delta": 0,
+      "destination_tick_exact": true,
+      "engine_destination": [
+        574,
+        46
+      ],
+      "expected_destination": [
+        574,
+        46
+      ],
+      "f004_event_count": 2,
+      "lives_after": 1,
+      "scenario": "controlled_bank13_crash_f004_long"
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_exact": true,
+      "destination_tick_delta": 0,
+      "destination_tick_exact": true,
+      "engine_destination": [
+        1016,
+        31
+      ],
+      "expected_destination": [
+        1016,
+        31
+      ],
+      "f004_event_count": 0,
+      "lives_after": 2,
+      "scenario": "controlled_bank14_exit2"
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_exact": true,
+      "destination_tick_delta": 0,
+      "destination_tick_exact": true,
+      "engine_destination": [
+        1016,
+        29
+      ],
+      "expected_destination": [
+        1016,
+        29
+      ],
+      "f004_event_count": 0,
+      "lives_after": 2,
+      "scenario": "controlled_bank14_exit3"
+    },
+    {
+      "classification": "EXACT_DESTINATION_TICK",
+      "destination_room_exact": true,
+      "destination_tick_delta": 0,
+      "destination_tick_exact": true,
+      "engine_destination": [
+        611,
+        29
+      ],
+      "expected_destination": [
+        611,
+        29
+      ],
+      "f004_event_count": 2,
+      "lives_after": 1,
+      "scenario": "controlled_bank11_fail_f004_long"
+    },
+    {
+      "classification": "FRAME_PHASE_OFFSET_ALIGNED_EXACT",
+      "destination_room_exact": true,
+      "destination_tick_delta": -1,
+      "destination_tick_exact": false,
+      "engine_destination": [
+        785,
+        44
+      ],
+      "expected_destination": [
+        786,
+        44
+      ],
+      "f004_event_count": 0,
+      "lives_after": 2,
+      "scenario": "controlled_bank11_success_forced"
+    }
+  ],
+  "schema": "rom-inspector-phase48-51-outcomes/1"
+}

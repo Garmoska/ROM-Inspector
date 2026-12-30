@@ -1,0 +1,299 @@
+{
+ "schema": "dizzy-phase60-63-quest-progression-graph/1",
+ "game_ir_version": "0.22.1",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "model": "ROM-derived item-use handlers, T13 placement records, world objects, flags, dialogue triggers and minigame/ending gates.",
+ "quests": [
+  {
+   "id": "Q01",
+   "name": "Grand Dizzy's medicine & golden egg",
+   "initial": "New game; full medicine bottle (rec 3), empty bottle (4), mushroom (5), star plant (6) exist in placed compact records; recipe (55) in room 0x05.",
+   "steps": [
+    {
+     "action": "use records 4,5,6 at cauldron room 0x05 handler 2",
+     "requires": [
+      "room 0x05",
+      "records 4/5/6"
+     ],
+     "rom": "bank0:$8CF2/$8D3F/$8DA9",
+     "state": "item.anim.counter_03c2 1->2->3; phase2 animation moves compact record 3"
+    },
+    {
+     "action": "use record 3 at Grand Dizzy room 0x05 handler 14",
+     "requires": [
+      "record 3",
+      "room 0x05"
+     ],
+     "rom": "bank0:$913F",
+     "state": "item.flag_072E=1; dialog 7; golden egg record 48 y=0x9F (compact + display)"
+    },
+    {
+     "action": "talk/use at Grand Dizzy again",
+     "requires": [
+      "item.flag_072E!=0"
+     ],
+     "rom": "room 0x05 medicine_use_9a7d",
+     "state": "dialog 14"
+    }
+   ],
+   "rewards": [
+    "golden egg record 48/49",
+    "score +10 per successful use"
+   ],
+   "repeatable": "handler 14 has no ROM guard; record 3 is consumed from inventory/display",
+   "persistence": [
+    "vars",
+    "compact_48 active/y",
+    "display slot"
+   ],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q02",
+   "name": "Pogie cage, Dylan and pygmy cow",
+   "steps": [
+    {
+     "action": "use empty cage record 50 near Pogie ambient position in rooms 0x0D/0x0E handler 20",
+     "requires": [
+      "record 50",
+      "ambient item position"
+     ],
+     "rom": "bank0:$93DD-$9449",
+     "state": "ambient.lock $0585=1; cage with Pogie (51/52) placed at player x,y-0x10 + compact writeback"
+    },
+    {
+     "action": "use cage with Pogie (51/52) at Dylan room 0x01 handler 22",
+     "requires": [
+      "records 51/52",
+      "room 0x01"
+     ],
+     "rom": "bank0:$AAA3",
+     "state": "item.flag_0745=1; dialog 9; cow record 46 y=0x9F persist"
+    },
+    {
+     "action": "NPC dialogue after flag",
+     "requires": [
+      "item.flag_0745!=0"
+     ],
+     "rom": "room 0x01 pogie_trigger_aa2b",
+     "state": "dialog 10"
+    }
+   ],
+   "rewards": [
+    "pygmy cow record 46"
+   ],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q03",
+   "name": "Dora's frog and Prince Clumsy's crossbow",
+   "steps": [
+    {
+     "action": "pick up frog record 36 room 0x04",
+     "rom": "bank0:$8B49-$8B6D",
+     "state": "item.flag_0591=1 once; dialog 1"
+    },
+    {
+     "action": "use frog record 36 at Prince room 0x0F handler 11",
+     "rom": "bank0:$90F0",
+     "state": "item.flag_0724=1; dialog 2; crossbow record 37 y=0xA0 persist"
+    }
+   ],
+   "rewards": [
+    "crossbow record 37"
+   ],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q04",
+   "name": "Denzil frozen in ice: straw + match -> flippers",
+   "steps": [
+    {
+     "action": "use dry straw record 54 in room 0x07 (handler 0 placement)",
+     "rom": "bank0:$8BC0 dispatch compact copy",
+     "state": "compact_54 room/x/y at thrown position (wx-8, sy-0x11)"
+    },
+    {
+     "action": "use dry match record 53 near placed straw in room 0x07 handler 21",
+     "requires": [
+      "compact_54 in room 7 y>=0x80 x_hi=0 x_lo>=0x80"
+     ],
+     "rom": "bank0:$921E/$9274/$92BE",
+     "state": "item.flag_0726=1; flippers record 21 y=0x90 compact+display; dialog 4"
+    },
+    {
+     "action": "interact at Denzil room 0x07 script",
+     "rom": "bank0:$9311",
+     "state": "dialog 3 before thaw / dialog 5 after thaw"
+    }
+   ],
+   "rewards": [
+    "flippers record 21"
+   ],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q05",
+   "name": "Dozy, cymbals and the Persian rug",
+   "steps": [
+    {
+     "action": "use cymbals record 58 room 0x06 handler 24",
+     "requires": [
+      "record 58",
+      "room 0x06",
+      "item.flag_0731==0"
+     ],
+     "rom": "bank0:$9C49",
+     "state": "item.flag_0731=1; dialog 12; rug record 39 y=0x7F persist; guard blocks repeat"
+    },
+    {
+     "action": "interact at Dozy room 0x06 script",
+     "rom": "bank0:$9C92",
+     "state": "dialog 11 asleep / dialog 13 awake"
+    }
+   ],
+   "rewards": [
+    "rug record 39"
+   ],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q06",
+   "name": "Pirate rum and dock launch",
+   "steps": [
+    {
+     "action": "use rum record 63 room 0x1F handler 27",
+     "rom": "bank0:$AF64/$AFA7/$AFDB",
+     "state": "animation completion sets script.handler_0729=1 (launch_9793 state)"
+    }
+   ],
+   "rewards": [
+    "launch trigger"
+   ],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q07",
+   "name": "Trolls, archery, bridge kit and spade",
+   "steps": [
+    {
+     "action": "archery 0x7C success -> room 0x2C -> room 0x30",
+     "rom": "fixed:$E2F6-$E34F",
+     "state": "room transition"
+    },
+    {
+     "action": "pick rope bridge kit record 41 / spade 42; use at room 0x17 handlers 16/17",
+     "rom": "bank0:$9011/$904D",
+     "state": "deferred tile updates (PPU patches only; ROM collision map unchanged)"
+    }
+   ],
+   "rewards": [
+    "skull key record 35 pickup"
+   ],
+   "status": "implemented_rom_verified_tile_updates_presentation_only"
+  },
+  {
+   "id": "Q08",
+   "name": "Dragon's lair and golden egg",
+   "steps": [
+    {
+     "action": "use dragon egg record 48/49 at room 0x2E handler 0 (passive) / dragon_egg_lair_effect",
+     "rom": "bank0:$B43F",
+     "state": "lair script state"
+    }
+   ],
+   "rewards": [],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q09",
+   "name": "Shamrock and river crossing",
+   "steps": [
+    {
+     "action": "use shamrock record 57 at room 0x18 handler 23",
+     "rom": "bank0:$ABC6/$AC19/$AC54",
+     "state": "item.flag_? animated compact write; completion sets script.handler_0746=1 (river state)"
+    }
+   ],
+   "rewards": [
+    "river crossing state $0746"
+   ],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q10",
+   "name": "Shopkeeper: cow/coin -> magic green bean",
+   "steps": [
+    {
+     "action": "use cow 46 or coin 47 at room 0x1D handler 19",
+     "rom": "bank0:$918F/$91F5/$9BE8",
+     "state": "item.flag_0725=1; bean record 29 moved y=0x68 + animation compact writeback"
+    }
+   ],
+   "rewards": [
+    "green bean record 29"
+   ],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q11",
+   "name": "Graveyard bucket, water and Zaks' fire",
+   "steps": [
+    {
+     "action": "pick empty tin bucket record 31 / water bucket record 32 (rooms 0x14/0x12)",
+     "rom": "T13 placement"
+    },
+    {
+     "action": "use water bucket record 32 at room 0x24 handler 30",
+     "rom": "bank0:$B064/$B0A7/$B0DB",
+     "state": "completion sets script.handler_0749=1; burn_b0f2 fire hazard/draw disabled persistently"
+    }
+   ],
+   "rewards": [
+    "fire cleared",
+    "no more burn damage in room 0x24"
+   ],
+   "status": "implemented_rom_verified"
+  },
+  {
+   "id": "Q12",
+   "name": "250 stars, stargate, Showdown and ending",
+   "steps": [
+    {
+     "action": "collect 210 world hidden stars via bank13 $B31F scan ($77B tables)",
+     "rom": "fixed:$EF97; bank13:$B31F-$B3CC",
+     "state": "secret.flag_byte* bits cleared, secret.popup_value--, +10 score, SFX20"
+    },
+    {
+     "action": "collect 40 minigame stars bank10/13/14 via scans",
+     "rom": "bank10:$8E54-$8F4C; bank13:$8C3F-$8D0E; bank14:$916F-$925F",
+     "state": "flags toggled, popup_value--"
+    },
+    {
+     "action": "last star when popup_value==1 -> dialog 16",
+     "rom": "bank13:$B393-$B39F",
+     "state": "dialog id 16"
+    },
+    {
+     "action": "pass room 0x22 stargate (popup_spin_aeee requires popup_value==0)",
+     "rom": "bank0:$AEEE-$AF61",
+     "state": "barrier inactive; top exit target 0x7B available"
+    },
+    {
+     "action": "complete Showdown bank 9 entry 0x7B",
+     "rom": "fixed:$E350-$E371; bank9:$8347-$835D",
+     "state": "ending.ready=1 when popup_value==0; room 0x22 (0x0416,0xB0)"
+    },
+    {
+     "action": "ending cast/credits presentation",
+     "rom": "bank11:$A15E-$A4F4 + $AD20 credits; song 1 ($EEDE)",
+     "state": "ending.completed=1; return to title; completion save"
+    }
+   ],
+   "rewards": [
+    "ending / credits"
+   ],
+   "status": "implemented_rom_verified_with_documented_integration_choice"
+  }
+ ]
+}

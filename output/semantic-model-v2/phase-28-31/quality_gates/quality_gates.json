@@ -1,0 +1,341 @@
+{
+  "gates": [
+    {
+      "evidence": {
+        "evidence": "audit/room_audit.json",
+        "required_fields": 22,
+        "rooms_audited": 50
+      },
+      "id": "QG-28-01",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Complete Room Audit"
+    },
+    {
+      "evidence": {
+        "categories_all_marked": true,
+        "evidence": "audit/room_audit.json, audit/extracted_coverage.json",
+        "unresolved_extraction_fields": [
+          "room 0x10 aux_pointer_2=$8001 not a stream"
+        ]
+      },
+      "id": "QG-28-02",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "ROM Data Inventory"
+    },
+    {
+      "evidence": {
+        "counts": {
+          "B": 2,
+          "C": 18,
+          "D": 30
+        },
+        "evidence": "audit/room_complexity.json",
+        "evidence_backed": true
+      },
+      "id": "QG-28-03",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Complexity Classification"
+    },
+    {
+      "evidence": {
+        "dependency_nodes": 98,
+        "evidence": "audit/dependency_graph.json, audit/room_grouping.json, audit/shared_mechanisms.json",
+        "groups": 5,
+        "shared_mechanisms": 48
+      },
+      "id": "QG-28-04",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Dependency Analysis"
+    },
+    {
+      "evidence": {
+        "evidence": "audit/shared_mechanisms.json, docs/ARCHITECTURE_V017.md",
+        "modeled_mechanisms_reused": true,
+        "new_modeled_mechanisms": [
+          "screen_y_clamp",
+          "screen_y_clamp_bottom",
+          "region_decor_b1 const profiles",
+          "6 decor CHR animation entry points",
+          "door dynamic background patches"
+        ],
+        "unmodeled_declared": true
+      },
+      "id": "QG-28-05",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Shared Mechanism Architecture"
+    },
+    {
+      "evidence": {
+        "backward_compatible_versions": [
+          "0.13.0",
+          "0.14.0",
+          "0.15.0",
+          "0.16.0"
+        ],
+        "deterministic_rebuild": true,
+        "evidence": "evidence/determinism_report.json, tests/game_ir/test_phase28_31_ir_schema.py",
+        "ir_version": "0.17.0",
+        "loader_valid": true,
+        "schema": "schema/game-ir-0.17.schema.json"
+      },
+      "id": "QG-28-06",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Game IR Integrity"
+    },
+    {
+      "evidence": {
+        "evidence": "evidence/static_presentation_validation.json",
+        "pixel_mismatches": 0,
+        "rooms_static_validated": 50,
+        "rooms_total": 50
+      },
+      "id": "QG-28-07",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Static Presentation"
+    },
+    {
+      "evidence": {
+        "evidence": "evidence/coverage_report.json, discrepancy_register.json",
+        "implemented": "priority pass, decor CHR animation (6 entry points), door dynamic background patches, T13 inventory CHR overlay, lifts/ambient/bonus groups where modeled",
+        "presentation_full": 20,
+        "presentation_partial": 30,
+        "unresolved": "29 rooms contain declared unmodeled T02/stream presentation-affecting handlers; room 0x0D door patches not added to preserved config (D2831-07)"
+      },
+      "id": "QG-28-08",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PARTIAL",
+      "title": "Dynamic Presentation"
+    },
+    {
+      "evidence": {
+        "data_only": 1,
+        "evidence": "evidence/playability_validation.json, evidence/coverage_report.json",
+        "fully_playable": 20,
+        "new_fully_playable_controlled_entry": 12,
+        "new_rooms_deterministic": 42,
+        "partially_playable": 29,
+        "unmodeled_handlers": "T02 h1/4/7/11 and bank0 room scripts declared per room"
+      },
+      "id": "QG-28-09",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PARTIAL",
+      "title": "Gameplay Behavior"
+    },
+    {
+      "evidence": {
+        "evidence": "evidence/transition_validation.json",
+        "exit_list_controlled_entry": "67/67",
+        "scripted_controlled_entry": "31/31",
+        "special_stub_targets_unmodeled": "documented D2831-03"
+      },
+      "id": "QG-28-10",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Transition Integration"
+    },
+    {
+      "evidence": {
+        "evidence": "tests/game_ir/test_phase28_31_runtime_validation.py, evidence/determinism_report.json",
+        "flags": "progress.visited_flag*/script.flag_word* preserved across transitions in v0.16 N1 and v0.17 controlled routes",
+        "inventory": "queue.b persistence across room transition verified (record 13 -> room 0x0D, t13.record_13_active stays 0)",
+        "reset": "restart restores tick-0 state exactly; room-change queue reset preserved",
+        "score": "preserved/changed per ROM reward"
+      },
+      "id": "QG-28-11",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "State Persistence"
+    },
+    {
+      "evidence": {
+        "evidence": "scenarios/*.json, evidence/natural_regression.json, tests/game_ir/test_phase28_31_runtime_validation.py",
+        "routes": [
+          "natural N1 0->0x2F (7420 ticks, v0.16 vs v0.17 identical)",
+          "controlled-entry exit chain 0x0A->0x0B->0x0C->0x0D->0x0E",
+          "controlled-entry item pickup/persistence route 0x02->0x0D",
+          "dynamic rooms controlled-entry smoke 0x0A/0x1C/0x31/0x20"
+        ]
+      },
+      "id": "QG-28-12",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Multi-room Integration"
+    },
+    {
+      "evidence": {
+        "evidence": "evidence/natural_regression.json, evidence/static_presentation_validation.json, discrepancy_register.json",
+        "existing_8_natural_regression": "PASS: 771 common vars x 7420 ticks 0 mismatches, events hash equal, presentation snapshots equal",
+        "new_42_rooms": "no emulator capture available; validated via ROM-only independent static parity 50/50 and engine controlled-entry, not emulator differential (D2831-04)",
+        "unclassified_mismatches": 0
+      },
+      "id": "QG-28-13",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PARTIAL",
+      "title": "Differential Validation"
+    },
+    {
+      "evidence": {
+        "events_hash_equal": true,
+        "evidence": "evidence/natural_regression.json",
+        "final_state": {
+          "player.screen_y": 104,
+          "player.world_x": 366,
+          "scene.room_id": 47,
+          "score": 186
+        },
+        "n1_common_vars_compared": 771,
+        "presentation_mismatch_ticks": [],
+        "state_mismatches": 0
+      },
+      "id": "QG-28-14",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Existing Room Regression"
+    },
+    {
+      "evidence": {
+        "evidence": "evidence/preservation_check.json, tests/game_ir/test_phase28_31_ir_schema.py",
+        "packages_intact": [
+          "phase15 183",
+          "phase16_19 557",
+          "phase20_23 2512",
+          "phase24_27 944"
+        ],
+        "versions_loadable": [
+          "0.13.0",
+          "0.14.0",
+          "0.15.0"
+        ]
+      },
+      "id": "QG-28-15",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Historical Compatibility"
+    },
+    {
+      "evidence": {
+        "data_only": 1,
+        "dimensions_separate": true,
+        "evidence": "evidence/coverage_report.json",
+        "extracted": "50/50",
+        "playable_full": 20,
+        "playable_partial": 29,
+        "presentation_full": 20,
+        "presentation_partial": 30
+      },
+      "id": "QG-28-16",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Coverage Metrics"
+    },
+    {
+      "evidence": {
+        "all_checks_true": true,
+        "checks": {
+          "chunking": true,
+          "controlled_repeat": true,
+          "identical_runs": true,
+          "ir_rebuild": true,
+          "restart": true
+        },
+        "controlled_entry_repeat_identical": true,
+        "evidence": "evidence/determinism_report.json"
+      },
+      "id": "QG-28-17",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Determinism"
+    },
+    {
+      "evidence": {
+        "baseline_failure_ids": 21,
+        "evidence": "evidence/tests/test_results.json, evidence/tests/pytest_full_safe.log, evidence/tests/pytest_baseline_safe.log",
+        "full_safe_explanation": "21 pre-existing baseline failure IDs identical (0 new historical failures); the single extra failure was the Phase 28-31 manifest test executed before artifact_manifest.json existed and passes after finalize",
+        "full_safe_failure_ids": 22,
+        "full_safe_suite_collected": 615,
+        "full_safe_suite_runs": 613,
+        "new_historical_failures": 0,
+        "phase28_31_tests": "24 passed / 0 failed after finalize (evidence/tests/phase28_31_tests.log)"
+      },
+      "id": "QG-28-18",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Test Suite"
+    },
+    {
+      "evidence": {
+        "delta_percent": 0.72,
+        "evidence": "evidence/determinism_report.json",
+        "notes": "static assets decoded/cached by ResourceManager; no new per-frame allocations or unbounded caches",
+        "v0_16_ms_per_tick": 0.3775,
+        "v0_17_ms_per_tick": 0.3802
+      },
+      "id": "QG-28-19",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Performance"
+    },
+    {
+      "evidence": {
+        "anchors_unchanged": true,
+        "evidence": "evidence/preservation_check.json",
+        "package_integrity": {
+          "phase15": true,
+          "phase16_19": true,
+          "phase20_23": true,
+          "phase24_27": true
+        },
+        "preservation_pass": true
+      },
+      "id": "QG-28-20",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Historical Preservation"
+    },
+    {
+      "evidence": {
+        "independent_rehash_pass": true,
+        "manifest": "artifact_manifest.json",
+        "mismatched_entries": 0,
+        "unlisted_package_files": 0,
+        "verification": "evidence/manifest_verification.json"
+      },
+      "id": "QG-28-21",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Package Integrity"
+    },
+    {
+      "evidence": {
+        "discrepancy_register": "discrepancy_register.json/.md (9 classified entries, 0 unexplained)",
+        "docs": [
+          "README.md",
+          "docs/ARCHITECTURE_V017.md",
+          "docs/COVERAGE_METRICS.md",
+          "docs/REPRODUCIBILITY.md",
+          "audit/independent_holistic_audit.md"
+        ],
+        "honesty": "partial/unmodeled/unresolved statuses explicitly documented per room",
+        "report": "PHASE_28_31_HOLISTIC_REPORT.md"
+      },
+      "id": "QG-28-22",
+      "schema": "rom-inspector-phase28-31-quality-gate/1",
+      "status": "PASS",
+      "title": "Documentation and Audit"
+    }
+  ],
+  "schema": "rom-inspector-phase28-31-quality-gates/1",
+  "status_counts": {
+    "BLOCKED": 0,
+    "FAIL": 0,
+    "PARTIAL": 3,
+    "PASS": 19
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "dizzy-phase68-gameplay-fixes/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "fixes": [
+  {
+   "id": "CORR-68-01",
+   "title": "Bank 10 Bubble Dizzy ending scroll sign inverted + alignment wait",
+   "status": "fixed",
+   "file": "src/game_ir/runtime/engine_mg_v22.py",
+   "function": "_b10_ending_tick",
+   "symptom": "After reaching the exit (map_col 7, screen_x >= 0xB4) the ending sequence drove fine scroll away from 0x30 to the left boundary and never completed \u2014 a player-facing softlock.",
+   "root_cause": "ROM $82EC-$82FD: fine < $30 -> pending $FF, fine > $30 -> pending $01. The port used the opposite signs. In addition, when the entry scroll phase leaves $2C==$FE with A3 < $60, the original 256-step wrap takes ~6144 frames before retrying; the reconstruction now restarts the short 3-step approach on a miss (capture-aligned entries still trigger at the first $2C==$FE).",
+   "change": "pending = 0xFF if fine < 0x30 else (1 if fine > 0x30 else 0); on a missed alignment at $2C==$FE with sy < $60 reset $2C to 3 instead of waiting for the 256-step wrap.",
+   "verification": [
+    "tests/game_ir/test_phase68.py::test_bank10_bubble_dizzy_completes_with_ordinary_input_and_ending_returns",
+    "tests/game_ir/test_phase68.py::test_bank10_ending_scroll_sign_matches_rom_and_retries_alignment",
+    "tests/game_ir/test_phase44_47.py::test_bank10_ending_state_machine_normalized_matches_capture_tick (unchanged pass)",
+    "packaged exe --playability-selftest bank10 ending_ticks=210 result=1 room=0x12"
+   ],
+   "game_ir_changed": false
+  }
+ ],
+ "game_ir_unchanged": true,
+ "preserved_hashes": {
+  "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "game_ir_v0_22_0": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+  "game_ir_v0_22_1": "8893c335624f0d94c1f717341015e1208f6287ac62449927270d23535f85892b",
+  "game_ir_v0_22_2": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde"
+ }
+}

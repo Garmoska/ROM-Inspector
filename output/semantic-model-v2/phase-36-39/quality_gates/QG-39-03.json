@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "evidence/engine_equivalence_v018_v019.json",
+    "tests/game_ir/test_phase36_39_performance_preservation.py"
+  ],
+  "id": "QG-39-03",
+  "rationale": "Optimizations preserve exact behavior: state_hash byte-equivalence test, pinned historical hashes, full regression suite, identical v0.18/v0.19 engine core/event stream.",
+  "status": "PASS",
+  "title": "Optimization Safety"
+}

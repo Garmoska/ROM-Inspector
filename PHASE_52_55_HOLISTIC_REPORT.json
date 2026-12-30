@@ -1,0 +1,564 @@
+{
+  "schema": "phase-52-55-holistic-report/1",
+  "phase": "52-55",
+  "title": "Player-Facing Runtime Foundation, Game Shell & Original Audio Playback",
+  "date": "2026-12-29",
+  "verdict": "COMPLETE — player-facing shell, audio playback and packaging delivered with classified limitations",
+  "baseline": {
+    "working_tree": "C:\\Leonov\\ROM-Inspector-git (branch develop; no git operations performed)",
+    "reference_directory": "C:\\Leonov\\rom-inspector (not modified)",
+    "game_ir_version": "0.22.0",
+    "game_ir_path": "output/semantic-model-v2/phase-48-51/game_ir.json",
+    "game_ir_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+    "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "default_launcher_before": {
+      "path": "game_ir/presentation/app.py (runtime/run_room0_prototype.py)",
+      "ir_version": "0.15.0",
+      "scenes": 8
+    },
+    "test_suite": {
+      "collected": 761,
+      "passed": 734,
+      "failed": 21,
+      "skipped": 6
+    },
+    "audit_reported_passing": 732,
+    "baseline_failure_ids": [
+      "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+      "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+      "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+      "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+      "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+      "tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+      "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+      "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+      "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+      "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+      "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+      "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+      "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+      "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+      "tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+      "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+    ],
+    "baseline_log": "output/_phase5255_baseline_pytest.log"
+  },
+  "quality_gates": {
+    "QG-52": {
+      "title": "Current Game IR startup",
+      "status": "PASS",
+      "checks": [
+        "Default launcher (runtime/run_game.py, runtime/run_room0_prototype.py, python -m game_ir.presentation) loads release/game_ir/game_ir.json v0.22.0 with 50 rooms; no --game-ir required",
+        "release/game_ir/game_ir.json is byte-identical to historical v0.22 source (SHA-256 c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a); 804 assets bundled under release/game_ir/assets",
+        "No silent fallback to v0.15: missing release IR or missing assets return exit code 2 with a user-facing error; default path never points to phase-20-23",
+        "Explicit historical IR remains available for diagnostics (--game-ir phase-20-23 -> v0.15.0, 8 rooms; --diagnostics prints loaded version/SHA/rooms)",
+        "Asset/release paths resolve independently of current working directory (source and packaged clean-directory tests); loaded version appears in diagnostics JSON, window caption, title screen and debug overlay"
+      ]
+    },
+    "QG-53": {
+      "title": "Application lifecycle and input",
+      "status": "PASS",
+      "checks": [
+        "New Game creates a fresh Game IR v0.22 Engine in room 0x00 with clean score/lives/inventory/flags/timers; second new game after natural-script play equals the fresh initial state hash (no state leak)",
+        "Title menu New Game / Continue (only when valid save exists) / Options / Exit navigates by keyboard and controller; corrupted save hides Continue and shows a message",
+        "All eight logical actions (left/right/up/down/a/b/start/select) bound on keyboard (arrows, Z/Space, X, Enter, Right Shift) and controller (D-pad/hat, axes, buttons); engine accepts select bit; pause UI action on Esc / controller Start",
+        "Pause freezes engine ticks, vars, state hash, player timers and audio queue; resume continues and audio restarts without backlog; Restart and Return to Title work from pause overlay",
+        "Game-over event (game.over) and $FF life_count fallback enter Game Over overlay with Restart / Return to Title; no invisible or unresponsive state",
+        "Versioned atomic JSON save/load round-trip at safe room-boundary state reproduces vars/state hash/tick and render RGB/indices; 120 further ticks stay deterministic; corrupt/missing/unsupported-version/hash-mismatch/malformed saves rejected gracefully; auto-save at room boundaries and paused manual save",
+        "Focus loss clears keyboard and controller held/pending state; controller disconnect releases only that controller; keyboard works without a controller",
+        "Core Engine remains headless and imports no pygame (subprocess test)"
+      ]
+    },
+    "QG-54": {
+      "title": "Audio playback",
+      "status": "PASS",
+      "checks": [
+        "Pure deterministic NES APU synthesizer implements Pulse 1, Pulse 2, Triangle and Noise (duty, timers, length, envelopes, sweep, triangle linear counter, noise period/mode, $4015 status, frame counter); unit tests cover each channel and feature",
+        "Music is audible: rendered room 0 song 11 3 s sample RMS 4281, peak 17915, 0 clipping; room 14 song 8 RMS 4554, peak 22686; room 0x0D song 16 RMS 4536",
+        "Room transitions switch music through existing deferred song logic: observed music.request song 8 at tick 792 and song 16 at tick 913 on the room 0 -> 0x0E -> 0x0D route; generic deferred song request (song 4) also verified for mini-game-style selection",
+        "SFX playback: gameplay SFX events 12/15/20 drive audible register writes; SFX 12 trigger stream synthesized non-silent; unsupported SFX ids fail safely in both engine and output layer",
+        "Music and SFX overlap through the single APU register stream; independent music/SFX volume via per-channel SFX-active gain classification and mute tests",
+        "Pause stops mixer channel and discards queued chunks; resume refills bounded queue; volume/mute API tested; chunk generation bounded per frame (<=2 chunks/tick, queue <=6 chunks) so audio does not stall the loop",
+        "Existing APU driver deterministic tests unchanged and passing in full suite"
+      ]
+    },
+    "QG-55": {
+      "title": "Performance and packaging",
+      "status": "PASS",
+      "checks": [
+        "Renderer measured before ~28.2 fps (120 step+render frames 4.256 s; audit 32 fps); after 924.2 fps steady step+render (1.082 ms), 435.0 fps moving with scroll (2.299 ms), 1226.1 fps render-only (0.816 ms), 284.1 fps full app update+render with audio on dummy backend (3.520 ms/frame)",
+        "Fixed-step 60 Hz scheduler unchanged; rendering remains read-only; pixel output byte-identical to captured references for v0.13, v0.14, v0.15, v0.16 natural route checkpoints, v0.17/v0.22 all 50 rooms and v0.22 gameplay checkpoints",
+        "Packaged one-folder Windows build (PyInstaller 6.22.3) launched from a clean copied directory outside the repo: diagnostics, title screen, gameplay smoke and audio-enabled smoke all exit 0",
+        "Bundle contains Python runtime, pygame, Game IR v0.22 (matching SHA), 804 assets, schemas and default configuration; no ROM/.nes files and no dependency on repository layout, historical phase dirs, Ghidra or emulator",
+        "Core simulation remains headless; packaged executable requires no separately installed Python"
+      ]
+    }
+  },
+  "launcher_changes": {
+    "new_player_entrypoint": "src/game_ir/presentation/game_app.py",
+    "runtime_scripts": [
+      "runtime/run_game.py (new)",
+      "runtime/run_room0_prototype.py (routes to player app)"
+    ],
+    "module_entrypoint": "python -m game_ir.presentation -> game_app.main",
+    "release_layout": {
+      "game_ir": "release/game_ir/game_ir.json (v0.22.0, 50 rooms)",
+      "assets": "release/game_ir/assets/ (804 files, 5.1 MB + IR 3.2 MB)",
+      "config": [
+        "release/config/default_settings.json",
+        "release/config/application.json"
+      ],
+      "runtime_dependencies": "declared pygame>=2.5, jsonschema>=4.18, Pillow>=10.0; bundled by PyInstaller"
+    },
+    "historical_selection": "--game-ir PATH explicit; --diagnostics prints loaded version/SHA/rooms; legacy prototype module retained for historical tests only",
+    "failure_behavior": "missing IR/assets raise clear error, exit code 2; no silent v0.15 fallback"
+  },
+  "runtime_architecture": {
+    "simulation": "Game IR v0.22.0 data + game_ir.runtime.engine.Engine + Frozen ApuDriverCore (unchanged)",
+    "application": "game_app.GameApplication state machine owns window, input adapter, controller manager, audio output, settings, saves, UI overlays",
+    "shared_runtime": "GameApplication validates resources once and shares ResourceManager/Renderer with Room0Session; each New Game creates a fresh Engine (and scheduler/audio stream reset)",
+    "event_index": "game_ir.systems.event_index.PresentationEventIndex incrementally indexes non-APU presentation events so per-frame rendering is O(new events) instead of O(total events)",
+    "audio_architecture": "game_ir.systems.apu_synth.ApuSynthesizer (pure Python, no pygame) consumes apu.register_write events; game_ir.presentation.audio_output.AudioOutput streams bounded 512-sample chunks through pygame.mixer Channel 0 (stereo duplicate of mono synth)",
+    "separation": "no pygame import in simulation/core modules; audio reads engine state read-only and feeds nothing back; renderer read-only; presentation state remains outside Game IR schema",
+    "new_modules": [
+      "src/game_ir/systems/apu_synth.py",
+      "src/game_ir/systems/event_index.py",
+      "src/game_ir/presentation/audio_output.py",
+      "src/game_ir/presentation/controller.py",
+      "src/game_ir/presentation/game_app.py",
+      "src/game_ir/presentation/savegame.py",
+      "src/game_ir/presentation/settings.py",
+      "src/game_ir/presentation/storage.py"
+    ]
+  },
+  "menu_and_lifecycle": {
+    "states": [
+      "title",
+      "options",
+      "playing",
+      "paused",
+      "game_over"
+    ],
+    "title_screen": "Room 0 rendered game background (existing game graphics) + typography; menu New Game, Continue (valid save only), Options, Exit; version/room count displayed",
+    "new_game": "Fresh Engine from IR initial state: room 0x00, score 0, 2 lives, empty inventory queues, initial flags/timers; scheduler/input/audio reset; verified no leak from prior session",
+    "pause": "Overlay with Resume, Restart, Save Game (safe states only), Return to Title; engine ticks/timers frozen; audio paused; Escape resumes; controller Start pauses",
+    "game_over": "Event game.over or life_count $FF shows GAME OVER overlay with Restart / Return to Title; simulation/audio suspended until choice",
+    "options": "Music Volume, SFX Volume, Mute, Fullscreen, Window Scale (1x-5x), Back; persisted atomically to settings.json separate from savegame.json; corrupt settings fall back to defaults",
+    "save_availability": "Continue appears only after validation of existing save; corrupt/incompatible save shows graceful title message"
+  },
+  "input_and_controller": {
+    "keyboard_defaults": {
+      "left": "Left arrow",
+      "right": "Right arrow",
+      "up": "Up arrow",
+      "down": "Down arrow",
+      "a": "Z / Space",
+      "b": "X",
+      "start": "Enter",
+      "select": "Right Shift",
+      "pause": "Escape"
+    },
+    "controller": {
+      "buttons": {
+        "0": "a",
+        "1": "b",
+        "6": "select",
+        "7": "start (+ pause UI edge)"
+      },
+      "directions": "D-pad/hat and axes 0/1 with 0.55 threshold",
+      "disconnect": "JOYDEVICEREMOVED releases that controller source prefix; focus loss clears all sources/keys/pending presses",
+      "missing_controller": "safe; keyboard unchanged"
+    },
+    "sampling": "InputAdapter retains held/pending semantics, selective consume_presses for UI edges vs gameplay pending; controller routes through same InputAdapter action sources; Engine accepts bit-only logical buttons (select)",
+    "rebinding": "not implemented (optional; fixed defaults)"
+  },
+  "save_load": {
+    "format": {
+      "format": "dizzy-save",
+      "version": 1,
+      "fields": [
+        "game_ir_version",
+        "game_ir_sha256",
+        "saved_at",
+        "tick",
+        "room_id",
+        "summary",
+        "vars (all 978 state variables)",
+        "events (non-APU presentation history)"
+      ]
+    },
+    "safe_state": "scene.loading == 0 and mg.active == 0; auto-save on scene.room_loaded event; manual save from pause when safe; unsafe save returns reason without writing",
+    "atomicity": "temp file in same directory, fsync, os.replace; no temp leftovers on success",
+    "validation": "format/version, Game IR version and SHA-256, exact variable-id set with integer/range checks, tick/room consistency; graceful SaveGameError for corrupt, missing, incompatible, malformed saves",
+    "determinism": "restored Engine reproduces exact vars/state hash/tick and byte-identical render; 120 continued ticks match uninterrupted session; non-APU events preserved for dynamic room patches/CHR packets",
+    "known_boundary": "safe states only; internal _mg_saved_world cache not serialized (mini-game saves rejected); audio register state reconstructed approximately on load via prime_audio_from_engine and refreshed next driver tick"
+  },
+  "performance": {
+    "schema": "phase-52-55-performance/1",
+    "target_fps": 60,
+    "before": {
+      "audit_reported_fps": 32,
+      "measured_120_frames": {
+        "timing_step_render_120": 4.255880000069737,
+        "timing_render_120": 4.062770300079137,
+        "timing_step_120": 0.05704680003691465,
+        "fps_step_render_120": 28.2,
+        "fps_render_120": 29.54
+      },
+      "note": "historical per-pixel renderer measured in this workspace on v0.22 room 0 gameplay"
+    },
+    "after": {
+      "steady_step_render": {
+        "frames": 300,
+        "seconds": 0.3246,
+        "fps": 924.21,
+        "ms_per_frame": 1.082
+      },
+      "render_only": {
+        "frames": 300,
+        "seconds": 0.2447,
+        "fps": 1226.1,
+        "ms_per_frame": 0.816
+      },
+      "step_only": {
+        "frames": 300,
+        "seconds": 0.101,
+        "ms_per_step": 0.3368
+      },
+      "moving_scroll_step_render": {
+        "frames": 120,
+        "seconds": 0.2759,
+        "fps": 434.96,
+        "ms_per_frame": 2.299
+      },
+      "app_update_render_with_audio_dummy": {
+        "frames": 120,
+        "seconds": 0.4224,
+        "fps": 284.09,
+        "ms_per_frame": 3.52,
+        "audio_chunks": 288,
+        "audio_writes": 1096,
+        "audio_available": true,
+        "backend_note": "SDL dummy audio driver; queue drains immediately so chunk generation is upper-bounded"
+      }
+    },
+    "achieved_60fps": true
+  },
+  "audio": {
+    "playback_implemented": true,
+    "backend": "pygame.mixer continuous stream; deterministic offline-capable synth",
+    "sample_rate": 44100,
+    "music_and_sfx_sources": "existing engine apu.register_write events (exact ApuDriverCore register stream) + music/sound event tracking",
+    "channels": {
+      "pulse1": true,
+      "pulse2": true,
+      "triangle": true,
+      "noise": true,
+      "dpcm": false
+    },
+    "dpcm_note": "reconstructed driver only writes $4011=0 and plays no DMC samples; DPCM omitted safely",
+    "register_semantics": [
+      "$4000-$4003 pulse1 control/sweep/timer/length",
+      "$4004-$4007 pulse2",
+      "$4008/$400A/$400B triangle linear/timer/length",
+      "$400C/$400E/$400F noise control/period/length",
+      "$4015 channel enable/status",
+      "$4017 frame-counter write"
+    ],
+    "implemented_behaviors": [
+      "duty cycles 12.5/25/50/75%",
+      "11-bit frequency timers",
+      "length counters/halt",
+      "volume envelopes (constant/decay/loop)",
+      "pulse sweep (including negate/mute)",
+      "triangle 32-step waveform + linear counter",
+      "noise 15-bit LFSR mode 0/1 + period table",
+      "$4015 channel enable/disable clears length",
+      "4-step/5-step frame counter clocks",
+      "nonlinear NES DAC mix, DC blocker, clipping clamp"
+    ],
+    "music_integration": {
+      "deferred_requests": "existing song_update_pending + audio_deferred_song_tick events",
+      "observed_events": [
+        {
+          "tick": 792,
+          "event": "music.request",
+          "music_id": 8
+        },
+        {
+          "tick": 913,
+          "event": "music.request",
+          "music_id": 16
+        }
+      ],
+      "single_stream": "one synth stream; no overlapping track copies; queue reset on pause/new game/load",
+      "generic_song_switch_verified": "song 4 deferred request test (mini-game-style selection)"
+    },
+    "sfx_integration": {
+      "events": [
+        "sound events 12/15/20 observed on natural room 0 route",
+        "SFX 12 trigger stream synthesized audible",
+        "unsupported SFX ids ignored safely in engine and output"
+      ],
+      "overlap": "driver channel override/restore already in ApuDriverCore; single register stream mixes music+SFX",
+      "volumes": "music/SFX volume + mute; independent per-channel gain across active SFX channels"
+    },
+    "samples": [
+      {
+        "samples": 132300,
+        "duration_seconds": 3.0,
+        "peak": 17915,
+        "rms": 4281.13,
+        "mean": 17.437,
+        "clipping_samples": 0,
+        "nonzero_fraction": 0.9833,
+        "name": "song11_room0",
+        "file": "output/phase-52-55/audio_samples/song11_room0.wav",
+        "sha256": "67b1e62afe6276322ae1eeb1310073f73803bdecfaefaabd3a632b3c567a1634"
+      },
+      {
+        "samples": 132300,
+        "duration_seconds": 3.0,
+        "peak": 22686,
+        "rms": 4553.54,
+        "mean": 0.071,
+        "clipping_samples": 0,
+        "nonzero_fraction": 0.9998,
+        "name": "song8_room14",
+        "file": "output/phase-52-55/audio_samples/song8_room14.wav",
+        "sha256": "7baeb8903a60966340a8bb3d910ec06a42bc439de551dae17b86d67b1dbf59a9"
+      },
+      {
+        "samples": 132300,
+        "duration_seconds": 3.0,
+        "peak": 22686,
+        "rms": 4536.22,
+        "mean": -7.473,
+        "clipping_samples": 0,
+        "nonzero_fraction": 0.9997,
+        "name": "song16_room0d",
+        "file": "output/phase-52-55/audio_samples/song16_room0d.wav",
+        "sha256": "97a13bcf932c09a0116eb173a1108f99ebcffd68722ba6e44fd80ee4ed4450fe"
+      },
+      {
+        "samples": 44835,
+        "duration_seconds": 1.017,
+        "peak": 13811,
+        "rms": 4332.23,
+        "mean": 18.456,
+        "clipping_samples": 0,
+        "nonzero_fraction": 0.9996,
+        "name": "sfx12_key_pickup_full_mix",
+        "file": "output/phase-52-55/audio_samples/sfx12_key_pickup_full_mix.wav",
+        "sha256": "037680ddfb724877bbed4479e0cfc8469f8c9a302557424cfcf589aea0e6d73c"
+      }
+    ],
+    "melodic_analysis": {
+      "sfx12_key_pickup_full_mix.wav": {
+        "duration_s": 1.017,
+        "window_s": 0.25,
+        "rms_window_min": 4126.6,
+        "rms_window_max": 4459.6,
+        "active_windows": 4,
+        "total_windows": 4,
+        "crossing_rate_min": 784.0,
+        "crossing_rate_max": 1602.0,
+        "distinct_crossing_rates": 4
+      },
+      "song11_room0.wav": {
+        "duration_s": 3.0,
+        "window_s": 0.25,
+        "rms_window_min": 4029.6,
+        "rms_window_max": 4489.1,
+        "active_windows": 12,
+        "total_windows": 12,
+        "crossing_rate_min": 388.0,
+        "crossing_rate_max": 1350.0,
+        "distinct_crossing_rates": 12
+      },
+      "song16_room0d.wav": {
+        "duration_s": 3.0,
+        "window_s": 0.25,
+        "rms_window_min": 4269.3,
+        "rms_window_max": 4762.1,
+        "active_windows": 12,
+        "total_windows": 12,
+        "crossing_rate_min": 1284.0,
+        "crossing_rate_max": 2730.0,
+        "distinct_crossing_rates": 11
+      },
+      "song8_room14.wav": {
+        "duration_s": 3.0,
+        "window_s": 0.25,
+        "rms_window_min": 4362.5,
+        "rms_window_max": 4760.9,
+        "active_windows": 12,
+        "total_windows": 12,
+        "crossing_rate_min": 1376.0,
+        "crossing_rate_max": 2812.0,
+        "distinct_crossing_rates": 12
+      }
+    },
+    "dev_artifact_dir": "output/phase-52-55/audio_samples/ (WAV + analysis.json; excluded from release package)"
+  },
+  "packaging": {
+    "status": "BUILT_AND_CLEAN_DIRECTORY_TESTED",
+    "tool": "PyInstaller 6.22.3 (installed in dev environment during this package)",
+    "mode": "Windows x64 one-folder",
+    "spec": "packaging/dizzy_reconstruction.spec",
+    "entry": "packaging/dizzy_entry.py",
+    "output": "dist/DizzyReconstruction/DizzyReconstruction.exe",
+    "dist_size_bytes": 59971606,
+    "bundled_game_ir_version": "0.22.0",
+    "bundled_game_ir_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+    "bundled_assets_files": 804,
+    "bundled_schema_present": true,
+    "nes_files_in_dist": [],
+    "clean_directory_test": {
+      "location": "output/phase-52-55/packaging_clean_test/result.json",
+      "clean_copy_used": true,
+      "repo_relative_paths_in_diagnostics": false,
+      "results": {
+        "diagnostics_rc": 0,
+        "title_smoke_rc": 0,
+        "gameplay_smoke_rc": 0,
+        "audio_smoke_rc": 0,
+        "gameplay_state": "playing",
+        "gameplay_ticks": 5,
+        "audio_available": true,
+        "music_events": 1
+      }
+    },
+    "dependencies_declared": {
+      "pyproject": "pygame>=2.5 runtime; jsonschema/Pillow; optional packaging pyinstaller>=6.0; console script dizzy",
+      "requirements": "pygame>=2.5 added",
+      "schemas_bundled": "src/game_ir/schema -> game_ir/schema in PyInstaller data"
+    }
+  },
+  "tests": {
+    "baseline": {
+      "collected": 761,
+      "passed": 734,
+      "failed": 21,
+      "skipped": 6
+    },
+    "final": {
+      "collected": 793,
+      "passed": 766,
+      "failed": 21,
+      "skipped": 6,
+      "new_tests": 32,
+      "new_tests_passed": 32
+    },
+    "historical_failure_identity_unchanged": true,
+    "historical_failure_ids": [
+      "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+      "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+      "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+      "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+      "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+      "tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+      "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+      "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+      "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+      "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+      "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+      "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+      "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+      "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+      "tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+      "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+    ],
+    "baseline_failure_ids": [
+      "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+      "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+      "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+      "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+      "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+      "tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+      "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+      "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+      "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+      "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+      "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+      "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+      "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+      "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+      "tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+      "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+    ],
+    "full_log": "output/_phase5255_full_pytest.log",
+    "new_test_files": [
+      "tests/game_ir/test_phase52_55_shell.py",
+      "tests/game_ir/test_phase52_55_audio.py",
+      "tests/game_ir/test_phase52_55_packaging.py"
+    ]
+  },
+  "preservation": {
+    "game_ir_v0_22_source_path": "output/semantic-model-v2/phase-48-51/game_ir.json",
+    "game_ir_v0_22_source_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+    "release_game_ir_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+    "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "historical_ir_sha256": {
+      "output/semantic-model-v2/phase-8/vertical_slice/game_ir.json": "3a26c61e2bfdfb578df347dd01cd09dfd11d093c65e220b9b14c04780325f72a",
+      "output/semantic-model-v2/phase-9/vertical_slice/game_ir.json": "72ba7408a3f7e482b35f94bb7f92796e4b3d50a53f504808804fbd1e24ceade3",
+      "output/semantic-model-v2/phase-10/vertical_slice/game_ir.json": "954a440d5a02da82fd7512b0bac219c66e6c6b71d68790ac57441eaf7868df57",
+      "output/semantic-model-v2/phase-11/vertical_slice/game_ir.json": "9eaa2d15372ffad9f97cc544bc739ee64f8ead5bb9f1df66ee9affd081a4d363",
+      "output/semantic-model-v2/phase-12/vertical_slice/game_ir.json": "2739015244b3c0df6a62e03babb9e5ae0afb49390a9ca8e3a62a43cc5d42f7f7",
+      "output/semantic-model-v2/phase-13/vertical_slice/game_ir.json": "ce87d341d74d77efd906b63ed345eaff5bc3b8651a57ce9c63d64b647b35e5f3",
+      "output/semantic-model-v2/phase-14/vertical_slice/game_ir.json": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+      "output/semantic-model-v2/phase-16-19/game_ir.json": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+      "output/semantic-model-v2/phase-20-23/game_ir.json": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9",
+      "output/semantic-model-v2/phase-24-27/game_ir.json": "e4b31edefbc30256189aef7743747e7f284a8ba61aece1c30ba3b0e3ee2ad15c",
+      "output/semantic-model-v2/phase-28-31/game_ir.json": "ba9c6a55238fb916ffb7e34768c1b89c188c520865354f27b14cc51766543609",
+      "output/semantic-model-v2/phase-32-35/game_ir.json": "43eb0dd4dc2338f5f8002f5dc59a1b1f0fd312e16315c06d820a28e67929e402",
+      "output/semantic-model-v2/phase-36-39/game_ir.json": "5207a81e17f6d6de03cf26d57e301e1bdbf94575f62042e518c21b6a7086bcaa",
+      "output/semantic-model-v2/phase-40-43/game_ir.json": "8dd53dbea4b3a98f01b385b30124686d39dda5d8a22d81c06365446b0a5fdf2d",
+      "output/semantic-model-v2/phase-44-47/game_ir.json": "6bcefd7225b2d23a706cb07ae846d9a24b03e2e9b3ad62395eb3fab0a4a880e9",
+      "output/semantic-model-v2/phase-48-51/game_ir.json": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a"
+    },
+    "historical_ir_unchanged": true,
+    "historical_reports_modified": false,
+    "reference_directory_modified": false,
+    "git_operations_performed": false,
+    "new_game_ir_version_created": false
+  },
+  "known_limitations": [
+    "Scope boundaries intentionally not implemented: dynamic rendering of all five mini-games, remaining Bank 10/14 mechanics, missing 30 mini-game stars and 250-star gate, missing quest/item effects, NPC dialogue/text extraction, final ending/credits, exact PPU/OAM/RAM parity, exact APU electrical waveform parity.",
+    "Audio is a functional NES APU approximation (recognizable original register stream), not cycle-perfect electrical emulation; DPCM omitted because driver only writes $4011=0; volume separation of music vs SFX is derived per channel from driver SFX-active state rather than per-sample source tagging; validation is automated PCM/WAV analysis, not a human listening test.",
+    "Saves are accepted only in safe normal-room states (not loading or mini-game active); mid-mini-game or arbitrary mid-tick save/load is not promised; engine internal _mg_saved_world cache is not serialized; loading primes approximate sustained-note audio registers until next driver tick.",
+    "Title screen uses existing Room 0 game graphics and typography; exact ROM title-screen PPU graphics were not extracted.",
+    "Key bindings are fixed defaults (keyboard + standard gamepad layout); no user rebinding UI/config.",
+    "Legacy module game_ir.presentation.app remains the historical v0.15 Room 0 prototype for existing Phase 15-20 tests/diagnostics; all player entry points route to the v0.22 game_app.",
+    "Engine.events / trace event history grows unbounded over very long sessions (APU register writes dominate); audio/presentation consume incrementally and stay fast, but memory growth should be addressed by a bounded/streaming event tap before long-session release validation (audit D9).",
+    "Performance optimization covers the v0.15+ multi-room renderer used by v0.22; legacy v0.13 Room0Renderer path and mini-game/F004 render paths were not re-benchmarked here.",
+    "Audio output queue targets ~6 x 512 samples (~70 ms) plus mixer buffer; pause discards queued chunks and resumes from current synth state (tiny skipped-not-repeated audio slice, no timing backlog).",
+    "Packaging validated on this Windows machine in one-folder mode with SDL dummy video/audio drivers from a clean copied directory; no separate manual playtest on another target machine and no code signing/installer was produced."
+  ],
+  "recommended_next_package": {
+    "name": "Phase 56-59 — Mini-game Dynamic Rendering, Input & Remaining Stars",
+    "rationale": "With the shell/input/save/audio foundation complete, the audit WP3 work is the largest player-facing gap: dynamic mini-game rendering, natural entry/exit/success/fail flow, remaining 30 stars and the 250-star gate.",
+    "recommended_items": [
+      "Implement per-frame mini-game/F004 rendering in the optimized renderer pipeline (reusing existing FA45/PPU/OAM data) and benchmark with the same method",
+      "Wire natural up/down/select inputs into mini-game gameplay paths and test full success/failure/return state preservation with saves",
+      "Add the missing 30 mini-game stars and verify the 250-star gate/stargate path",
+      "Add bounded/streaming engine event history (or app-level compaction) before long-session validation (audit D9)",
+      "Then proceed to WP4 world puzzles/dialogue (extract text and use save format for persistent puzzle flags) and WP5 ending/credits"
+    ]
+  }
+}

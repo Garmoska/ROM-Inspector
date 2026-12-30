@@ -1,0 +1,12 @@
+{
+  "criteria": "Static and dynamic checkpoints quantified",
+  "evidence": [
+    "evidence/comparison/summary.json",
+    "evidence/pixel_validation/",
+    "evidence/ppu_write_trace/raster_analysis.json"
+  ],
+  "explanation": "290 checkpoints: 155 exact, 135 with only classified non-mandatory/state-derived/emulator-phase differences, 0 unclassified pixels; regions playfield/transition/HUD & subregions; palette conversion method documented; dynamic checkpoints include key/door/popup/meter/room transitions/lifts.",
+  "id": "QG-23-02",
+  "name": "Pixel-level validation",
+  "status": "PASS"
+}

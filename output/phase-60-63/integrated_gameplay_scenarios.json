@@ -1,0 +1,122 @@
+{
+ "schema": "dizzy-phase60-63-integrated-gameplay-scenarios/1",
+ "game_ir_version": "0.22.1",
+ "scenarios": {
+  "A_world_puzzle_chain": {
+   "steps": [
+    "obtain items (records 54/53 from compact table placement)",
+    "room 0x07: place dry straw, use dry match near straw, vector $9274 animation",
+    "dialog 4 opens (modal), $0726=1, flippers record 21 moved to y=0x90",
+    "leave to room 0x0E and re-enter room 0x07 -> state persists",
+    "save/load roundtrip -> state persists"
+   ],
+   "dialog_id": 4,
+   "thaw_flag_0726": 1,
+   "reentry_flag": 1,
+   "reentry_flippers_slot_y": 144,
+   "save_load_flag": 1,
+   "save_load_flippers_active_y": 144,
+   "passed": true
+  },
+  "B_npc_reward_chain": {
+   "steps": [
+    "use full medicine record 3 at Grand Dizzy room 0x05 handler 14",
+    "dialog 7 displays; flag $072E=1; golden egg record 48 y=0x9F compact/display",
+    "NPC interaction with $072E set shows alternate dialog 14",
+    "cymbals handler 24 guard blocks repeated reward use"
+   ],
+   "handler_dialog_id": 7,
+   "flag_072E": 1,
+   "gold_egg_compact_active_y": 159,
+   "score_after_first_use": 10,
+   "npc_alternate_dialog_id": 14,
+   "passed": true
+  },
+  "C_multi_room_natural_input": {
+   "scenario": "output/semantic-model-v2/phase-32-35/scenarios/natural_route_n1_0_to_0x2F.json",
+   "input": "ordinary action stream fed through InputAdapter",
+   "ticks": 7420,
+   "rooms_visited": [
+    0,
+    13,
+    14,
+    15,
+    17,
+    45,
+    46,
+    47
+   ],
+   "pickups": [
+    9,
+    7,
+    2
+   ],
+   "item_uses": [
+    9,
+    7,
+    2
+   ],
+   "save_load_boundary_tick": 2600,
+   "final_room": 47,
+   "final_score": 186,
+   "passed": true
+  },
+  "D_star_progression": {
+   "total_collected": 250,
+   "popup_value_after": 0,
+   "dialog_16_last_star_triggered": true,
+   "gate_closed_run": {
+    "popup_value": 1,
+    "pushed_back": true,
+    "dialog_open": true,
+    "dialog_id": 15
+   },
+   "gate_open_run": {
+    "popup_value": 0,
+    "pushed_back": false,
+    "dialog_open": false,
+    "dialog_id": null
+   },
+   "save_load_persistence_ok": true,
+   "passed": true
+  },
+  "E_ending": {
+   "triggered_ending_ready": 1,
+   "room_after": 34,
+   "world_x_after": 1046,
+   "ending_pages": 8,
+   "application_validation": {
+    "prerequisite_failure_run": {
+     "popup_value": 5,
+     "invoked": true,
+     "reached_play_phase": true,
+     "ending_ready": 0,
+     "mg_result": 0,
+     "room_after": 34,
+     "world_x_after": 33814,
+     "screen_y_after": 176,
+     "ending_completed": 0
+    },
+    "prerequisite_success_run": {
+     "popup_value": 0,
+     "invoked": true,
+     "reached_play_phase": true,
+     "ending_ready": 1,
+     "mg_result": 0,
+     "room_after": 34,
+     "world_x_after": 33814,
+     "screen_y_after": 176,
+     "ending_completed": 0
+    },
+    "application_entered_ending": true,
+    "application_ending_pages": 8,
+    "application_rendered_frames": 8,
+    "application_final_state": "title",
+    "application_title_message": "Adventure Complete!",
+    "completion_save_ending_completed": 1
+   },
+   "passed": true
+  }
+ },
+ "all_passed": true
+}

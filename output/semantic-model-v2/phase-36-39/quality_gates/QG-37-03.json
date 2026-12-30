@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "evidence/emulator/*/capture_manifest.json",
+    "scenarios/*.json"
+  ],
+  "id": "QG-37-03",
+  "rationale": "Every capture manifest records ROM SHA-256, emulator path/hash/command, scenario hash, injection count, state field addresses, event addresses, checkpoints and artifact hashes; scenario JSON records injections/windows/ticks.",
+  "status": "PASS",
+  "title": "Capture Reproducibility"
+}

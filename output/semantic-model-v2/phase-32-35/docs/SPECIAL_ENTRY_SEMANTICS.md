@@ -1,0 +1,12 @@
+# Special Entry Semantics
+
+- **0x32** -- kind `special_32_rewrite`, stub `$8485-$84A3`, routine `None`, classification `implemented`. Room 0x32 special case: if screen_y<$32 and world_x hi=0 and lo<$C0 then lo=$C0; room becomes 0x18.
+- **0x33** -- kind `special_33`, stub `$84A5-$84AB / $81C2-$81F4`, routine `None`, classification `implemented`. Room 0x33 special case: $81C2 sets $03D7=0, world_x=$00A2, screen_y=$40, spawn adjust=1, room=0x2E.
+- **0x7A** -- kind `checkpoint_respawn`, stub `$E190-$E1AD`, routine `bank12:$8001 (arg A=$87)`, classification `implemented_with_classified_screen_residual`. Restores room from $88 / screen_y from $89 (checkpoint written by bank0 $8B89-$8B8F), requests animation state 0, sets spawn adjust flag, then normal room change; bank12 $8001 screen body is a ROM-defined transition screen whose visual/state body is classified unresolved.
+- **0x7B** -- kind `fixed_transition`, stub `$E350-$E371`, routine `bank9:$8001`, classification `implemented_dispatch_with_classified_minigame_body`. Stub calls bank9 $8001 (result ignored) then sets room 0x22, world_x 0x0416, screen_y 0xB0.
+- **0x7C** -- kind `result_transition`, stub `$E2F6-$E34F`, routine `bank11:$8001`, classification `implemented_dispatch_with_classified_minigame_body`. Stub passes computed A (0/1/2 from $03CA, screen_y==$FF gate and queue record $25 scan) to bank11 $8001; result 0 -> room 0x1D (0x06F8,0x90), nonzero -> room 0x2C (0x03E0,0xA0).
+- **0x7D** -- kind `result_transition`, stub `$E25D-$E2F5`, routine `bank13:$8013 (mine-cart ride)`, classification `implemented_stub_dispatch_with_classified_minigame_body`. Stub calls bank13 $8013 mine-cart mini-game; result 0/1/2/3/default map to rooms 0x2E/0x2E/0x12/0x18/0x1E with the documented positions/effects.
+- **0x7E** -- kind `result_transition`, stub `$E1E7-$E257`, routine `bank14:$8001`, classification `implemented_dispatch_with_classified_minigame_body`. Stub calls bank14 $8001; result 2 -> room 0x1F (0x0032,1) with $C5/$C6=0x0032; result 3 -> room 0x1D (0x0014,1) with $C5/$C6=0xFFE5; otherwise room 0x13 (0x0190,0x50). Bank14 $80DD and $8108 expose result 2/3 paths statically.
+- **0x7F** -- kind `result_transition`, stub `$E1AE-$E1E6`, routine `bank10:$8001`, classification `implemented_dispatch_with_classified_minigame_body`. Stub calls bank10 $8001; result 0 -> room 0x1A (0x0474,0x50), nonzero -> room 0x12 (0x0316,0x80).
+
+See `audit/minigame_analysis.json` for the explicit residual classification of bank9/10/11/13/14 mini-game bodies.

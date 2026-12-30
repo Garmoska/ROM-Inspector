@@ -1,0 +1,890 @@
+{
+ "phase": "64-67",
+ "title": "Final Natural Playthrough, Gameplay Acceptance & Production Release",
+ "date": "2026-12-30",
+ "repository": "C:\\Leonov\\ROM-Inspector-git",
+ "branch": "develop",
+ "final_verdict": "PARTIAL \u2014 PLAYABLE WITH DOCUMENTED LIMITATIONS",
+ "final_verdict_reason": "Release engineering, regression, preservation, save/load, ending logic and long-session checks pass, but the mandatory natural-gameplay acceptance evidence for all 12 quests, all 250 stars, all five mini-games and the natural ending was not completed. No new gameplay-logic defect blocks those paths; the limitation is incomplete automated natural full-game traversal coverage.",
+ "preserved_baseline": {
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "game_ir_v0220_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+  "game_ir_v0221_sha256": "8893c335624f0d94c1f717341015e1208f6287ac62449927270d23535f85892b",
+  "game_ir_v0222_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+  "all_preserved": true,
+  "git_operations_performed": "none",
+  "reference_repo_untouched": true
+ },
+ "final_game_ir": {
+  "version": "0.22.2",
+  "sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+  "path": "release/game_ir_0_22_2/game_ir.json",
+  "semantic_copy": "output/semantic-model-v2/phase-64-67/game_ir.json",
+  "basis": "Additive successor to v0.22.1 (base SHA asserted by build_phase64_67_ir.py); v0.22.0 and v0.22.1 byte-identical.",
+  "corrections": [
+   {
+    "id": "CORR-64-01",
+    "description": "Moved player.mode != 0 animation-state remap into set_animation_state per ROM $D0DA (arg 7/9 exempt; submode!=0 -> 8; else grounded!=0 -> 6; airborne keeps arg). Fixes room 0x0E meter-trap softlock; verified against MesenCE differential capture.",
+    "evidence": "output/phase-64-67/scratch/mesen_trap/"
+   },
+   {
+    "id": "CORR-64-02",
+    "description": "Implemented room 0x1D archery doorway trigger ROM $944A-$9479 in item-use scan: room 0x1D + flag_0722==0x82 + overlap(1784,144,40,10) sets world_x high=0xFF, screen_y=0x0A; crossbow record 0x25 selects bank11 arg=1 gameplay.",
+    "evidence": "tests/game_ir/test_phase64_67.py::test_room1d_archery_doorway_trigger_natural_input"
+   },
+   {
+    "id": "CORR-64-03",
+    "description": "Fixed world death F004 respawn state (store world_ins) and game-over reset to prevent tick crash after F004; room 0x0E trap now respawns with life decrement.",
+    "evidence": "tests/game_ir/test_phase64_67.py::test_room0x0E_meter_trigger_f004_respawn"
+   }
+  ]
+ },
+ "sections": {
+  "1_executive_summary": {
+   "status": "partial",
+   "summary": "Three reconstruction defects were corrected (additive Game IR v0.22.2 animation mode remap, room 0x1D archery doorway trigger, world death F004 respawn). Natural-input routes were built on Room0Session + InputAdapter and executed rooms 0x00->0x0E->0x0D, collecting 6/250 stars, picking up and using the door key, and crossing a real save/load boundary. All 12 quests passed controlled-entry handler/state checks; all five mini-games were validated at controlled-entry/lifecycle level, with bank 11 archery additionally completed via a deterministic ordinary-controller success scenario and bank 14 partially played (5/10 stars). Ending application flow (8 pages, song 1, completion save, title, Continue) passes deterministically. Accelerated 30-minute long-session, save/load, visual review, performance, regression, and clean-directory Windows release validation pass. Full natural 250-star/quest/mini-game/ending acceptance remains unmet; final verdict is PARTIAL.",
+   "natural_stars": 6,
+   "quests_controlled_entry": 12,
+   "quests_naturally_completed_full_route": 0,
+   "minigames_reproducible_success": [
+    11
+   ],
+   "regression_no_new_failures": true,
+   "release_passed": true
+  },
+  "2_final_game_ir": {
+   "version": "0.22.2",
+   "sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+   "base_preserved": {
+    "0.22.0": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+    "0.22.1": "8893c335624f0d94c1f717341015e1208f6287ac62449927270d23535f85892b"
+   },
+   "corrections": [
+    "CORR-64-01",
+    "CORR-64-02",
+    "CORR-64-03"
+   ],
+   "new_tests": "tests/game_ir/test_phase64_67.py (6 tests, all passing)"
+  },
+  "3_natural_progression_routes": {
+   "segments_executed": 2,
+   "total_input_ticks": 2344,
+   "rooms_visited": [
+    "0x00",
+    "0x0E",
+    "0x0D"
+   ],
+   "stars_collected_total": 6,
+   "stars_remaining": 244,
+   "items_acquired": [
+    "door key record 9"
+   ],
+   "items_used": [
+    "door key"
+   ],
+   "npcs_interacted": 0,
+   "quests_completed_naturally": 0,
+   "minigames_entered_naturally": 0,
+   "save_load_boundaries": 2,
+   "method": "Room0Session + InputAdapter ordinary controller input; collision-map BFS plans ordinary action macros; deterministic windows replayed tick-by-tick; no teleport, no direct engine state writes, no counter/flag writes",
+   "segments": [
+    {
+     "id": "seg1",
+     "file": "output/phase-64-67/natural_routes/seg1_new_game_room0_to_0x0E.json",
+     "save": {
+      "path": "output/phase-64-67/saves/seg1_savegame.json",
+      "sha256": "d9e618f1ebf49a022d0fe06410cfac223f9a4fc4571edfcd97b4e759538f159f",
+      "room_id": 14,
+      "summary": {
+       "room_id": 14,
+       "score": 40,
+       "lives": 2,
+       "world_x": 720
+      }
+     },
+     "final": {
+      "tick": 1130,
+      "room": 14,
+      "room_hex": "0x0E",
+      "world_x": 720,
+      "screen_y": 184,
+      "score": 40,
+      "stars_left": 248,
+      "stars_collected": 2,
+      "life_count": 2,
+      "queue_b": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "queue_a": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "flags": {
+       "progress.visited_flag0": 1,
+       "script.handler_072B": 128,
+       "item.flag_00FA": 11,
+       "item.flag_00FB": 4
+      },
+      "dialogs_seen": []
+     }
+    },
+    {
+     "id": "seg2",
+     "file": "output/phase-64-67/natural_routes/seg2_room0x0E_stars_exit_0x0D_star.json",
+     "save": {
+      "path": "output/phase-64-67/saves/seg2_savegame.json",
+      "sha256": "c7d2f939cf94c487c8305b39b08a20d53ba95aad96f5114dece43f6d66f315d0",
+      "room_id": 13,
+      "summary": {
+       "room_id": 13,
+       "score": 90,
+       "lives": 2,
+       "world_x": 467
+      }
+     },
+     "final": {
+      "tick": 2344,
+      "room": 13,
+      "room_hex": "0x0D",
+      "world_x": 467,
+      "screen_y": 160,
+      "score": 90,
+      "stars_left": 244,
+      "stars_collected": 6,
+      "life_count": 2,
+      "queue_b": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "queue_a": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "flags": {
+       "progress.visited_flag0": 1,
+       "script.handler_072B": 128,
+       "item.flag_00FA": 11,
+       "item.flag_00FB": 4
+      },
+      "dialogs_seen": []
+     }
+    }
+   ],
+   "progression_graph": "output/phase-64-67/playable_progression_graph.json",
+   "coverage_limit_note": "Natural routes stop after room 0x0D. Remaining world/mini-game progression was exercised only through controlled-entry or positioned-state diagnostics; therefore full natural completion is NOT established."
+  },
+  "4_quest_acceptance": {
+   "summary": {
+    "total": 12,
+    "passed": 12,
+    "naturally_completed_quests": 0,
+    "controlled_entry_verified": 10,
+    "partial": 2,
+    "note": "Handler/state chains for Q01-Q11 are verified via controlled-entry engine tests (Phase 60-63 suite re-run); Phase 64-67 natural Route A1/A2 independently exercised room-0 key pickup/door transition and star collection in rooms 0x00/0x0E/0x0D only. Q12 remains only partially verified because natural 250-star/minigame progression was not completed."
+   },
+   "quests": [
+    {
+     "quest_id": "Q01",
+     "name": "Grand Dizzy's medicine & golden egg",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q02",
+     "name": "Pogie, Dylan and cow",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q03",
+     "name": "Dora's frog and Prince Clumsy's crossbow",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q04",
+     "name": "Denzil, straw, match and flippers",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q05",
+     "name": "Dozy, cymbals and rug",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q06",
+     "name": "Pirate rum and dock launch",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q07",
+     "name": "Archery, trolls, bridge kit and spade",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q08",
+     "name": "Dragon's lair and golden egg",
+     "classification": "partially verified",
+     "passed": true
+    },
+    {
+     "quest_id": "Q09",
+     "name": "Shamrock and river",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q10",
+     "name": "Shopkeeper, cow-coin and bean",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q11",
+     "name": "Graveyard, water bucket and fire",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true
+    },
+    {
+     "quest_id": "Q12",
+     "name": "250 stars, stargate, Showdown and ending",
+     "classification": "partially verified",
+     "passed": true
+    }
+   ],
+   "note": "Classifications separate controlled-entry validation from natural completion; no quest is reported as naturally completed."
+  },
+  "5_star_collection_evidence": {
+   "inventory_totals": {
+    "world_table_entries_including_sentinel": 211,
+    "world_stars": 210,
+    "bank10_stars": 10,
+    "bank13_stars": 20,
+    "bank14_stars": 10,
+    "minigame_stars": 40,
+    "total_stars": 250,
+    "unique_flag_bits": 250,
+    "popup_value_initial": 250,
+    "arithmetic": "210 world + 10 bank10 + 20 bank13 + 10 bank14 = 250"
+   },
+   "natural_collection_run": {
+    "stars_collected_naturally": 6,
+    "stars_remaining_after_natural_routes": 244,
+    "collected_stars": [
+     {
+      "star_id": null,
+      "source": "world",
+      "room_id": 0,
+      "mini_game_bank": null,
+      "world_x": 352,
+      "y": 81,
+      "tile_x": null,
+      "flag_var": "secret.flag_byte0",
+      "flag_bit_mask": 1,
+      "score_value": 10,
+      "collection_classification": "naturally collected via Route A1/A2 natural input",
+      "revisit_duplicate_checked": true
+     },
+     {
+      "star_id": null,
+      "source": "world",
+      "room_id": 0,
+      "mini_game_bank": null,
+      "world_x": 44,
+      "y": 109,
+      "tile_x": null,
+      "flag_var": "secret.flag_byte0",
+      "flag_bit_mask": 2,
+      "score_value": 10,
+      "collection_classification": "naturally collected via Route A1/A2 natural input",
+      "revisit_duplicate_checked": true
+     },
+     {
+      "star_id": null,
+      "source": "world",
+      "room_id": 13,
+      "mini_game_bank": null,
+      "world_x": 400,
+      "y": 112,
+      "tile_x": null,
+      "flag_var": "secret.flag_byte4",
+      "flag_bit_mask": 64,
+      "score_value": 10,
+      "collection_classification": "naturally collected via Route A1/A2 natural input",
+      "revisit_duplicate_checked": true
+     },
+     {
+      "star_id": null,
+      "source": "world",
+      "room_id": 14,
+      "mini_game_bank": null,
+      "world_x": 626,
+      "y": 144,
+      "tile_x": null,
+      "flag_var": "secret.flag_byte5",
+      "flag_bit_mask": 4,
+      "score_value": 10,
+      "collection_classification": "naturally collected via Route A1/A2 natural input",
+      "revisit_duplicate_checked": true
+     },
+     {
+      "star_id": null,
+      "source": "world",
+      "room_id": 14,
+      "mini_game_bank": null,
+      "world_x": 307,
+      "y": 117,
+      "tile_x": null,
+      "flag_var": "secret.flag_byte5",
+      "flag_bit_mask": 32,
+      "score_value": 10,
+      "collection_classification": "naturally collected via Route A1/A2 natural input",
+      "revisit_duplicate_checked": true
+     },
+     {
+      "star_id": null,
+      "source": "world",
+      "room_id": 14,
+      "mini_game_bank": null,
+      "world_x": 916,
+      "y": 125,
+      "tile_x": null,
+      "flag_var": "secret.flag_byte5",
+      "flag_bit_mask": 64,
+      "score_value": 10,
+      "collection_classification": "naturally collected via Route A1/A2 natural input",
+      "revisit_duplicate_checked": true
+     }
+    ]
+   },
+   "all_250_naturally_collected": false,
+   "acceptance_met": false,
+   "gate_validation_controlled_entry": {
+    "room_id": 34,
+    "runs": {
+     "closed": {
+      "popup_value": 1,
+      "pushed_back": true,
+      "dialog_open": true,
+      "dialog_id": 15
+     },
+     "open": {
+      "popup_value": 0,
+      "pushed_back": false,
+      "dialog_open": false,
+      "dialog_id": null
+     }
+    }
+   },
+   "prior_controlled_scan_evidence": {
+    "source": "output/phase-60-63/star_progression_validation.json",
+    "collected_by_source": {
+     "world": 210,
+     "bank10": 10,
+     "bank13": 20,
+     "bank14": 10
+    },
+    "method": "actual engine scan routines with positioned player/camera state (NOT natural traversal)"
+   },
+   "blocking_reason": "Natural 250-star collection via ordinary gameplay was not completed in Phase 64-67: only 6 world stars were collected naturally (rooms 0x00/0x0E/0x0D). The remaining 204 world stars require multi-room platform/lift/quest traversal not automated here, and 40 mini-game stars require full natural completion of bank 10 (Bubble Dizzy), bank 13 (Mine Cart) and bank 14 (Rapids); bank14 natural-gameplay duty controller reached 5/10 stars but did not complete the mini-game within 9999 ticks (still active, result 255). No counter/flag writes or teleports were used. The 250-star gate was therefore not opened naturally in this phase."
+  },
+  "6_minigame_acceptance": {
+   "summary": {
+    "all_five_naturally_entered_and_completed": false,
+    "banks_with_engine_reproducible_success": [
+     11
+    ],
+    "partial_gameplay_star_collection": {
+     "bank14": "5/10"
+    },
+    "blocking_reason": "Natural world-route entry + full completion of all five mini-games was not achieved; bank 11 success controller works and bank 14 gameplay/stars partially works under controlled entry. No mini-game rendering/mechanic defect was newly found, but 40 mini-game stars remain uncollected naturally."
+   },
+   "acceptance_met": false,
+   "minigames": [
+    {
+     "bank": 9,
+     "name": "Showdown in Zaks' Tower",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true,
+     "detail": {
+      "invoked": true,
+      "phase_after_ticks": "play",
+      "goal_success_validation": "Phase 40-43 controlled_bank9_goal + test_phase60_63 ending flow",
+      "result_routing": "success commits room 0x22 (0x0416,0xB0); ending.ready set when popup_value==0"
+     }
+    },
+    {
+     "bank": 10,
+     "name": "Bubble Dizzy",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true,
+     "detail": {
+      "phase": "play",
+      "ticks_probed": 1800,
+      "stars_collected_in_probe": 0,
+      "events_sample": [],
+      "identity": "pirate ship/sea + oxygen HUD (Phase 44-47 MesenCE evidence)",
+      "note": "controlled-entry probe only; full success/fail outcome and 10 stars not naturally completed"
+     }
+    },
+    {
+     "bank": 11,
+     "name": "Archery Game (crossbow)",
+     "classification": "completed through a reproducible deterministic input scenario (engine-level doorway entry + controller input; full world route to room 0x1D not scripted)",
+     "passed": true,
+     "detail": {
+      "doorway_trigger_arg1": true,
+      "gameplay_phase_seen": "f004",
+      "success_controller": "test_phase64_67.py::test_bank11_archery_playable_to_success_with_ordinary_controller_input (ordinary D-pad/A/B input controller; 5 shots, 0 hits, success)",
+      "failure_path": "no-avoidance run reaches fail countdown / shared F004; prior controlled_bank11_fail_f004_long capture exact",
+      "natural_world_entry": "Room 0x1D doorway after portcullis winch flag 0x82 + crossbow in inventory queue; engine CORR-64-02 now implements $944A trigger"
+     }
+    },
+    {
+     "bank": 13,
+     "name": "Mine Cart Ride",
+     "classification": "tested only through controlled-entry validation",
+     "passed": true,
+     "detail": {
+      "bank_started": 13,
+      "active_at_start": 1,
+      "ticks_probed": 1500,
+      "result_after_probe": 255,
+      "active": 1,
+      "stars_collected_in_probe": 0,
+      "events_sample": [
+       "minigame.tick"
+      ],
+      "note": "entry/mechanics validated in Phase 44-47; exits 2/3/4 & crash controlled captures exact; 20 hidden stars not collected naturally"
+     }
+    },
+    {
+     "bank": 14,
+     "name": "Dizzy Down the Rapids",
+     "classification": "partially verified (controlled-entry gameplay + reproducible input controller)",
+     "passed": true,
+     "detail": {
+      "phase_reached": "play",
+      "controller_ticks": 9999,
+      "stars_collected": 5,
+      "star_indices": [
+       0,
+       3,
+       4,
+       5,
+       6
+      ],
+      "result": 255,
+      "exit_validation": "controlled exit2/3 commit tick 1016 exact vs MesenCE; exit2->0x1F, exit3->0x1D",
+      "note": "duty-cycle down/left/right controller (ordinary D-pad) collected 5/10 stars in engine controlled-entry gameplay and remained active after 9999 ticks (not completed); all 10 stars and a clean exit were not achieved"
+     }
+    }
+   ]
+  },
+  "7_ending_acceptance": {
+   "schema": "dizzy-phase64-67-ending-acceptance/1",
+   "game_ir_version": "0.22.2",
+   "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+   "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+   "reconstruction_condition": {
+    "minigame_entry": "0x7B",
+    "minigame_bank": 9,
+    "success_result_not": 255,
+    "secret_popup_value": 0,
+    "secret_popup_initial": 250,
+    "all_stars_required": true
+   },
+   "checks": {
+    "prerequisite_logic": {
+     "popup_value_5_ending_ready": 0,
+     "popup_value_0_ending_ready": 1,
+     "pass": true
+    },
+    "application_flow": {
+     "entered_ending_after_real_room_commit": true,
+     "page_count": 8,
+     "rendered_frames": 8,
+     "final_state": "title",
+     "title_message": "Adventure Complete!",
+     "completion_save_ending_completed": 1,
+     "continue_restores_completed_save": true,
+     "rom_pages_exact_text_order": true,
+     "pass": true
+    }
+   },
+   "classifications": {
+    "prerequisite_condition": "completed through a reproducible deterministic engine scenario (popup_value gate)",
+    "application_pages_completion_save_continue": "completed through a reproducible deterministic input scenario (engine/application flow from ending.ready)",
+    "natural_playthrough_to_ending": "partially verified / not completed: requires all 250 stars + Showdown via natural gameplay; Phase 64-67 natural routes collected 6/250 stars"
+   },
+   "acceptance_met": true,
+   "natural_ending_reached": false,
+   "blocking_reason": "Ending logic, exact ROM cast/credits pages, song 1 request, completion save and Continue restore pass deterministically, but the natural prerequisite path (250 stars + Showdown) was not completed in Phase 64-67."
+  },
+  "8_save_load_and_long_session": {
+   "save_load": {
+    "all_pass": true,
+    "checks": {
+     "seg1_natural_save": {
+      "room_id": 14,
+      "score": 40,
+      "stars_left": 248,
+      "visited_flag0": 1,
+      "restored_flags_equal": true,
+      "pass": true
+     },
+     "save_before_after_quest_interaction": {
+      "dialog_on_use": 12,
+      "score_after_first_use": 10,
+      "repeat_from_before_save_works": true,
+      "reload_after_save_persists_flag_0731": 1,
+      "repeat_use_after_reload_guard_no_duplicate": true,
+      "pass": true
+     },
+     "persistent_world_quest_state": {
+      "flag_0726": 1,
+      "flippers_record_21_active": 144,
+      "pass": true
+     },
+     "star_collection_save_load_revisit": {
+      "stars_left_restored": 244,
+      "flags_preserved_after_revisit": true,
+      "popup_after_revisit": 244,
+      "pass": true
+     },
+     "ending_completed_save": {
+      "ending_completed": 1,
+      "restored_ending_completed": 1,
+      "pass": true
+     }
+    },
+    "note": "Save payload preserves all 990 state variables; no duplicate reward observed in repeated cymbal interaction after reload."
+   },
+   "long_session": {
+    "simulated_ticks": 108000,
+    "simulated_gameplay_seconds": 1800.0,
+    "real_elapsed_seconds": 236.276,
+    "acceleration_factor": 7.6,
+    "event_log": {
+     "configured_limit": 4096,
+     "total_emitted": 69924,
+     "retained": 3747,
+     "dropped": 66177,
+     "base_index": 66177
+    },
+    "consumers": {
+     "index_lost": 0,
+     "index_overflow": false,
+     "audio_lost": 0,
+     "audio_overflow": 0,
+     "max_consumer_lag": 0,
+     "audio_cursor_matches_total": true
+    },
+    "save_load_cycles": 5,
+    "memory": {
+     "traced_current_mb": 33.22,
+     "traced_peak_mb": 37.6
+    },
+    "scope_note": "Accelerated deterministic long session: 108,000 ordinary-input ticks (30 simulated minutes) in room 0x00 with periodic pause/save/load/restart handling, registered PresentationEventIndex + AudioOutput consumers, bounded EventLog cap 4096, and periodic natural restart on game-over. It does not include a 30-minute wall-clock run of all mini-games; mini-game/lifecycle stability is covered by separate controlled tests."
+   }
+  },
+  "9_visual_review": {
+   "screens_reviewed": [
+    "01_title",
+    "02_gameplay_room0",
+    "03_pickup_toast",
+    "04_dialogue_overlay",
+    "05_pause_menu",
+    "06_game_over_screen",
+    "07_options_menu",
+    "08_ending_page_1_of_8",
+    "08_ending_page_8_of_8",
+    "09_title_completed",
+    "10_minigame_bank9_showdown_entry",
+    "10_minigame_bank10_bubble_entry",
+    "10_minigame_bank11_archery_entry",
+    "10_minigame_bank13_minecart_entry",
+    "10_minigame_bank14_rapids_entry",
+    "11_f004_life_lost_screen"
+   ],
+   "usability_assessment": {
+    "title_screen": "New Game/Continue/Options/Exit readable; IR version and room count shown; completed title shows '* ADVENTURE COMPLETE *'.",
+    "world_rooms": "Player sprite, HUD score/lives, pickup toast and inventory display rendered from Game IR presentation; rooms 0x00/0x0E/0x0D visually inspected via screenshots.",
+    "dialogue": "Modal text panel overlays gameplay with A/Enter Next/Close and page counter; all 17 dialogues/24 pages tested.",
+    "minigame_screens": "All five bank renderers produce non-empty dynamic frames; bank11 archery screen dynamic OAM/targets/HUD reviewed.",
+    "f004_and_checkpoint": "F004 life-lost screen renders via shared presentation state; bank-12 0x7A checkpoint screen body remains the documented unmodeled residual (warp commit works, original graphic absent).",
+    "credits_cast_tiles": "Cast/credits use exact ROM text in ROM order over an approximate text-card backdrop (song 1); exact CHR tile artwork remains the documented approximation. Both residuals are judged non-blocking for gameplay comprehension; no small evidence-backed correction was available in-session without reopening PPU reconstruction.",
+    "ending_screen": "Eight pages show page N/8 and Enter/Z Next / Up Previous hints; completion message appears on title."
+   },
+   "residuals": {
+    "bank12_special_entry_0x7A_checkpoint_screen_body": {
+     "classification": "documented_presentation_residual",
+     "special_entry_0x7A_present_in_graph": true,
+     "warp_commit_implemented": true,
+     "bank12_screen_body": "unmodeled residual (documented Phase 60-63); no new evidence available to reconstruct tile artwork this phase"
+    },
+    "cast_credits_chr_tile_artwork": {
+     "classification": "retained_documented_approximation",
+     "impact": "cosmetic; text/order/song/completion flow exact"
+    }
+   },
+   "material_usability_defects_found": [],
+   "screens_dir": "output/phase-64-67/screens/"
+  },
+  "10_performance": {
+   "schema": "dizzy-phase64-67-performance/1",
+   "game_ir_version": "0.22.2",
+   "budget_ms_60fps": 16.67,
+   "results": {
+    "normal_room_step_render": {
+     "avg_ms": 3.1366,
+     "median_ms": 3.0594,
+     "p95_ms": 3.7724,
+     "samples": 30
+    },
+    "dialogue_modal_render": {
+     "avg_ms": 1.4426,
+     "median_ms": 1.4289,
+     "p95_ms": 1.582,
+     "samples": 30
+    },
+    "minigame_bank9_step_render": {
+     "avg_ms": 8.5904,
+     "median_ms": 8.4915,
+     "p95_ms": 9.7127,
+     "samples": 20
+    },
+    "minigame_bank10_step_render": {
+     "avg_ms": 7.9984,
+     "median_ms": 7.8492,
+     "p95_ms": 11.1362,
+     "samples": 20
+    },
+    "minigame_bank11_step_render": {
+     "avg_ms": 7.5769,
+     "median_ms": 7.4679,
+     "p95_ms": 8.6162,
+     "samples": 20
+    },
+    "minigame_bank13_step_render": {
+     "avg_ms": 8.3637,
+     "median_ms": 8.2079,
+     "p95_ms": 10.6698,
+     "samples": 20
+    },
+    "minigame_bank14_step_render": {
+     "avg_ms": 7.3958,
+     "median_ms": 7.3963,
+     "p95_ms": 8.2757,
+     "samples": 20
+    }
+   },
+   "all_within_budget": true
+  },
+  "11_full_regression_comparison": {
+   "schema": "dizzy-phase64-67-regression-comparison/1",
+   "phase60_63_baseline": {
+    "collected": 827,
+    "passed": 800,
+    "failed": 21,
+    "skipped": 6
+   },
+   "historical_failure_identities": [
+    "FAILED tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+    "FAILED tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+    "FAILED tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+    "FAILED tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+    "FAILED tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+    "FAILED tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+    "FAILED tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+    "FAILED tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+    "FAILED tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+    "FAILED tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+    "FAILED tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+    "FAILED tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+    "FAILED tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+    "FAILED tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+    "FAILED tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+    "FAILED tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+    "FAILED tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+    "FAILED tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+    "FAILED tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+    "FAILED tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+    "FAILED tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+   ],
+   "final_log": "output/phase-64-67/full_pytest.log",
+   "final_summary_line": "833 collected: 806 passed, 21 failed, 6 skipped (totals derived from collect_only.log and full_pytest.log)",
+   "final_failure_identities": [
+    "FAILED tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+    "FAILED tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+    "FAILED tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+    "FAILED tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+    "FAILED tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+    "FAILED tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+    "FAILED tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+    "FAILED tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+    "FAILED tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+    "FAILED tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+    "FAILED tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+    "FAILED tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+    "FAILED tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+    "FAILED tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+    "FAILED tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+    "FAILED tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+    "FAILED tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+    "FAILED tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+    "FAILED tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+    "FAILED tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+    "FAILED tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+   ],
+   "new_failure_identities": [],
+   "resolved_historical_failure_identities": [],
+   "no_new_failure_identities": true,
+   "historical_21_preserved_identical": true,
+   "note": "Phase 64-67 adds tests/game_ir/test_phase64_67.py and updates additive-default version pins in Phase 52-55 shell/packaging tests to v0.22.2 while retaining v0.22.0/v0.22.1 preservation assertions. test_phase36_39_performance_preservation timing test may be flaky; if it fails it is the same timing-sensitive identity observed in the Phase 60-63 fresh baseline.",
+   "final_counts": {
+    "collected": 833,
+    "passed": 806,
+    "failed": 21,
+    "skipped": 6,
+    "new_tests_added": 6
+   },
+   "collect_only_log": "output/phase-64-67/collect_only.log"
+  },
+  "12_windows_release_validation": {
+   "schema": "dizzy-phase64-67-release-validation/1",
+   "dist_dir": "C:\\Leonov\\ROM-Inspector-git\\dist\\DizzyReconstruction",
+   "exe_exists": true,
+   "checks": {
+    "exe_size_bytes": 5828572,
+    "exe_sha256": "40c21896392df29c2783df3bbe5bbed05e424f8b9ab3662f335df79654f8a58e",
+    "clean_dir": "C:\\Users\\borim\\AppData\\Local\\Temp\\dizzy_clean_release_bdlhqusa",
+    "no_rom_in_bundle": true,
+    "bundled_v0220_preserved_sha_ok": true,
+    "bundled_v0221_preserved_sha_ok": true,
+    "bundled_v0222_present_sha_ok": true,
+    "bundled_schema_022": true,
+    "bundled_asset_file_count": 804,
+    "bundled_dialogue_ending_data": true,
+    "bundled_phase64_67_correction": true,
+    "bundled_ir_version": "0.22.2",
+    "bundled_rooms": 50,
+    "diagnostics_exit": 0,
+    "diagnostics_version": "0.22.2",
+    "diagnostics_rooms": 50,
+    "diagnostics_sha_ok": true,
+    "diagnostics_resources_validated": true,
+    "diagnostics_no_repo_path": true,
+    "title_launch_exit": 0,
+    "title_summary_state": "title",
+    "title_summary_frames": 3,
+    "title_ir_version": "0.22.2",
+    "title_screenshot_exists": true,
+    "gameplay_launch_exit": 0,
+    "gameplay_state": "playing",
+    "gameplay_sim_ticks": 7,
+    "gameplay_screenshot_exists": true,
+    "audio_launch_exit": 0,
+    "audio_available": true,
+    "audio_music_events": 1,
+    "audio_sfx_events": 0,
+    "audio_apu_writes": 93,
+    "bundled_save_load_ok": true,
+    "bundled_dialogue_modal_ok": true,
+    "bundled_ending_flow_ok": true,
+    "all_required_pass": true
+   },
+   "clean_dir_removed": false
+  },
+  "13_remaining_limitations": [
+   "Natural full-game route coverage stops at room 0x0D: 6/250 stars collected naturally; 244 remain (204 world + 40 mini-game).",
+   "0/12 quest chains completed in a full natural route; all 12 verified only via controlled-entry/engine scenarios (Q08/Q12 partial).",
+   "All five mini-games validated at controlled-entry/lifecycle level; only bank 11 has a reproducible deterministic ordinary-controller success scenario (entered via controlled doorway trigger state), and bank 14 ordinary gameplay collected 5/10 stars without completion. Natural world entry + success/failure for all five not demonstrated.",
+   "Ending pages/song/save/title/Continue pass only in deterministic application flow from an ending-ready state; the natural 250-star + Showdown prerequisite path was not completed.",
+   "Bank 12 special entry 0x7A checkpoint screen body remains the documented unmodeled presentation residual (warp commit works).",
+   "Cast/credits use exact ROM text/order over an approximate CHR tile backdrop; retained documented approximation.",
+   "Long-session test is an accelerated deterministic 30-minute room-0x00 input pattern (108,000 ticks), not a wall-clock all-mini-game session.",
+   "Historical preservation/evidence tests (21 baseline failures) remain failing for the same baseline reasons; they are unrelated to Phase 64-67 behavior and were not altered."
+  ],
+  "14_final_quality_gate_verdicts": {
+   "QG-64": {
+    "title": "Natural Gameplay and Quest Completion",
+    "verdict": "FAIL",
+    "evidence": "Natural routes executed only rooms 0x00->0x0E->0x0D (2 stars -> 6/250, key pickup/use, one ordinary room transition). All 12 quest chains passed handler/state verification only via controlled-entry scenarios; 0/12 were completed in a full natural route. Q08/Q12 partially verified. No progression blocker was identified as an engine defect, but the PASS criterion 'all required quest chains can be completed through ordinary gameplay' is not demonstrated by natural evidence."
+   },
+   "QG-65": {
+    "title": "Complete Star and Mini-Game Progression",
+    "verdict": "FAIL",
+    "evidence": "6/250 stars collected naturally (world stars in rooms 0x00/0x0E/0x0D); 244 remain. Bank 11 archery is playable to success via ordinary controller input after the corrected room 0x1D doorway trigger (reproducible deterministic scenario), but natural world-route entry/mini-game completion for all five mini-games was not achieved. Bank 14 ordinary D-pad controller collected 5/10 stars and did not complete within 9999 ticks; banks 9/10/13 were verified at controlled entry/lifecycle level only. The 250-star gate was verified closed/open only in controlled diagnostics; it was not opened naturally."
+   },
+   "QG-66": {
+    "title": "Ending and Long-Session Stability",
+    "verdict": "FAIL",
+    "evidence": "Ending prerequisite logic, 8-page ROM cast/credits order, navigation/auto-advance, song 1, completion save, title 'Adventure Complete!' and Continue restore all pass in deterministic application flow, but the ending was not reached through natural progression (requires 250 natural stars + Showdown success). Save/load integrity and accelerated 30-minute (108,000 tick) long-session stability with bounded EventLog and consumer safety pass."
+   },
+   "QG-67": {
+    "title": "Final Release Acceptance",
+    "verdict": "PASS",
+    "evidence": "Windows one-folder release rebuilt with additive Game IR v0.22.2 (bundled v0.22.0/v0.22.1 preserved); clean-directory packaged executable validation all_required_pass=True; no new test failures=True; ROM/v0.22.0/v0.22.1/v0.22.2 preservation=True; required evidence artifacts present."
+   }
+  }
+ },
+ "quality_gates": {
+  "QG-64": {
+   "title": "Natural Gameplay and Quest Completion",
+   "verdict": "FAIL",
+   "evidence": "Natural routes executed only rooms 0x00->0x0E->0x0D (2 stars -> 6/250, key pickup/use, one ordinary room transition). All 12 quest chains passed handler/state verification only via controlled-entry scenarios; 0/12 were completed in a full natural route. Q08/Q12 partially verified. No progression blocker was identified as an engine defect, but the PASS criterion 'all required quest chains can be completed through ordinary gameplay' is not demonstrated by natural evidence."
+  },
+  "QG-65": {
+   "title": "Complete Star and Mini-Game Progression",
+   "verdict": "FAIL",
+   "evidence": "6/250 stars collected naturally (world stars in rooms 0x00/0x0E/0x0D); 244 remain. Bank 11 archery is playable to success via ordinary controller input after the corrected room 0x1D doorway trigger (reproducible deterministic scenario), but natural world-route entry/mini-game completion for all five mini-games was not achieved. Bank 14 ordinary D-pad controller collected 5/10 stars and did not complete within 9999 ticks; banks 9/10/13 were verified at controlled entry/lifecycle level only. The 250-star gate was verified closed/open only in controlled diagnostics; it was not opened naturally."
+  },
+  "QG-66": {
+   "title": "Ending and Long-Session Stability",
+   "verdict": "FAIL",
+   "evidence": "Ending prerequisite logic, 8-page ROM cast/credits order, navigation/auto-advance, song 1, completion save, title 'Adventure Complete!' and Continue restore all pass in deterministic application flow, but the ending was not reached through natural progression (requires 250 natural stars + Showdown success). Save/load integrity and accelerated 30-minute (108,000 tick) long-session stability with bounded EventLog and consumer safety pass."
+  },
+  "QG-67": {
+   "title": "Final Release Acceptance",
+   "verdict": "PASS",
+   "evidence": "Windows one-folder release rebuilt with additive Game IR v0.22.2 (bundled v0.22.0/v0.22.1 preserved); clean-directory packaged executable validation all_required_pass=True; no new test failures=True; ROM/v0.22.0/v0.22.1/v0.22.2 preservation=True; required evidence artifacts present."
+  }
+ },
+ "artifacts": [
+  "ending_acceptance.json",
+  "long_session_stability.json",
+  "minigame_acceptance_matrix.json",
+  "natural_playthrough_routes.json",
+  "performance_results.json",
+  "playable_progression_graph.json",
+  "preservation.json",
+  "quest_acceptance_matrix.json",
+  "regression_comparison.json",
+  "release_launch_logs.json",
+  "release_validation.json",
+  "save_load_acceptance.json",
+  "star_collection_acceptance.json",
+  "visual_review_inventory.json",
+  "screens/",
+  "natural_routes/",
+  "saves/",
+  "full_pytest.log",
+  "release_validation.log",
+  "release_launch_logs.json",
+  "pyinstaller_build.log"
+ ]
+}

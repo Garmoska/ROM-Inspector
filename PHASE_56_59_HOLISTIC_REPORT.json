@@ -1,0 +1,329 @@
+{
+ "schema": "dizzy-phase56-59-holistic-report/1",
+ "phase": "56-59",
+ "date": "2026-12-29",
+ "ir_version": "0.22.0",
+ "hashes": {
+  "game_ir_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+  "release_game_ir_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+ },
+ "workstreams": {
+  "A_dynamic_rendering": {
+   "status": "implemented_with_documented_residuals",
+   "modules": [
+    "src/game_ir/presentation/minigame_dynamic.py",
+    "src/game_ir/runtime/mg_scroll.py",
+    "src/game_ir/presentation/minigame_presentation.py",
+    "src/game_ir/presentation/renderer.py",
+    "src/game_ir/presentation/renderer_v15.py",
+    "src/game_ir/presentation/session.py",
+    "src/game_ir/runtime/engine.py"
+   ],
+   "banks_covered": [
+    9,
+    10,
+    11,
+    13,
+    14,
+    "F004"
+   ],
+   "validation_matrix": "output/phase-56-59/validation_matrix.json",
+   "validation": [
+    {
+     "name": "bank9_controls_play",
+     "bank": 9,
+     "oam_active_slot_diffs": 0,
+     "raster_playfield_error_pct": 0.448,
+     "raster_hud_diffs": 143
+    },
+    {
+     "name": "bank11_controls_ab",
+     "bank": 11,
+     "oam_active_slot_diffs": 0,
+     "raster_playfield_error_pct": 0.851,
+     "raster_hud_diffs": 2655
+    },
+    {
+     "name": "bank14_entry_gameplay",
+     "bank": 14,
+     "oam_active_slot_diffs": 0,
+     "raster_playfield_error_pct": 2.639,
+     "raster_hud_diffs": 143
+    },
+    {
+     "name": "bank10_snap_gameplay",
+     "bank": 10,
+     "oam_active_slot_diffs": 0,
+     "raster_playfield_error_pct": 1.004,
+     "raster_hud_diffs": 234
+    },
+    {
+     "name": "bank13_crash_capture",
+     "bank": 13,
+     "oam_active_slot_diffs": 0,
+     "raster_playfield_error_pct": 0.0,
+     "raster_hud_diffs": 26
+    }
+   ],
+   "residuals": [
+    "MesenCE screenshot playfield uses the scroll value from two PPU scanlines earlier; bank10/bank14 rows apply scroll_lag=-2 to isolate raster/composition agreement.",
+    "Bank 11 capture HUD differs from the capture PPU NT/CHR snapshot at the checkpoint (HUD timing/overlay residual); playfield agreement is 0.85%.",
+    "Bank 13 has no preserved full-gameplay screenshot checkpoint; its composer is covered by engine/unit tests and the intro/crash capture only.",
+    "OAM capture files contain stale tail bytes beyond active sprites; dynamic comparison focuses on slots 18..63 per slot.",
+    "MesenCE RGB remapping is exact for colors present in the default 2C02 LUT; duplicate black entries (0x0D/0x0E/0x0F etc.) are all 0x0D in captures.",
+    "Bank 9 title/ready text sprites not fully ported; bank 13 full-gameplay capture absent; bank 14 entity/cutscene approximations."
+   ]
+  },
+  "B_complete_gameplay": {
+   "status": "complete_engine_paths_verified",
+   "banks": [
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "f004": true,
+   "notes": "All five banks drive authoritative engine gameplay; dynamic renderer animates from engine snapshot only. Existing mechanics suites + new Phase 56-59 tests pass."
+  },
+  "C_input_entry_save": {
+   "status": "verified",
+   "input_actions": [
+    "left",
+    "right",
+    "up",
+    "down",
+    "a",
+    "b",
+    "start",
+    "select"
+   ],
+   "pause_ui_only": true,
+   "focus_and_disconnect_clear": true,
+   "natural_special_entries": [
+    "0x7B",
+    "0x7C",
+    "0x7D",
+    "0x7E",
+    "0x7F"
+   ],
+   "save_rejected_in_minigame": true,
+   "safe_save_preserves_world_stars_popup": true
+  },
+  "D_stars_gate": {
+   "status": "verified_not_circular",
+   "totals": {
+    "world_table_entries_including_sentinel": 211,
+    "world_stars": 210,
+    "bank10_stars": 10,
+    "bank13_stars": 20,
+    "bank14_stars": 10,
+    "minigame_stars": 40,
+    "total_stars": 250,
+    "unique_flag_bits": 250,
+    "popup_value_initial": 250,
+    "arithmetic": "210 world + 10 bank10 + 20 bank13 + 10 bank14 = 250"
+   },
+   "sentinel_entries": [
+    {
+     "source": "world",
+     "table_index": 210,
+     "room_id": 255,
+     "world_x": 65535,
+     "y": 255,
+     "flag_byte_group": 26,
+     "flag_bit_mask": 4,
+     "flag_var": "secret.flag_byte26",
+     "score_value": 10,
+     "classification": "table_terminator_sentinel"
+    }
+   ],
+   "duplicate_flag_bits": [],
+   "room_0x22_hidden_secret_entries": 4,
+   "gate_handler": {
+    "center_world_x": 1040,
+    "half_width": 8,
+    "collision_world_x_range_open_left_right": [
+     1032,
+     1048
+    ],
+    "center_y": 176,
+    "half_height": 60,
+    "vertical_range": [
+     116,
+     236
+    ],
+    "open_condition": "secret.popup_value == 0 ($0770)",
+    "closed_behavior": "collision pushes player world_x back by 2 and forces bounce/dialog/anim",
+    "source": "bank0 $AEEE-$AF61 popup_spin_aeee handler; fixed $FC74 toggles flag bit and DEC $0770"
+   },
+   "stars_beyond_gate": [],
+   "gate_blocks_star_collection": false,
+   "circular_dependency_for_250_stars": false,
+   "artifacts": [
+    "output/phase-56-59/star_inventory.json",
+    "output/phase-56-59/250_star_gate_analysis.json"
+   ],
+   "no_hardcoded_counter_no_gate_lowering": true
+  },
+  "E_event_history": {
+   "status": "bounded_streaming_preserved_consumers",
+   "module": "src/game_ir/runtime/event_log.py",
+   "default_limit": 65536,
+   "configurable_env": "GAME_IR_EVENT_HISTORY_LIMIT",
+   "trace_snapshots_limit": 512,
+   "trace_state_hashes_limit": 4096,
+   "stress_artifact": "output/phase-56-59/long_session_stability.json",
+   "stress_summary": {
+    "ticks": 1200,
+    "configured_stress_limit": 4096,
+    "total_emitted": 12295,
+    "retained": 4087,
+    "dropped": 8208,
+    "bounded_ok": true,
+    "deterministic": true,
+    "stream_cursor_ok": true
+   }
+  },
+  "F_performance_release_regression": {
+   "status": "pass",
+   "performance_artifact": "output/phase-56-59/performance_results.json",
+   "performance": {
+    "target_fps": 60.0,
+    "budget_ms": 16.667,
+    "banks": [
+     {
+      "bank": 9,
+      "avg_ms": 7.148,
+      "p95_ms": 7.75,
+      "meets_60fps": true
+     },
+     {
+      "bank": 10,
+      "avg_ms": 7.204,
+      "p95_ms": 7.624,
+      "meets_60fps": true
+     },
+     {
+      "bank": 11,
+      "avg_ms": 7.15,
+      "p95_ms": 7.58,
+      "meets_60fps": true
+     },
+     {
+      "bank": 13,
+      "avg_ms": 7.369,
+      "p95_ms": 7.869,
+      "meets_60fps": true
+     },
+     {
+      "bank": 14,
+      "avg_ms": 7.152,
+      "p95_ms": 7.598,
+      "meets_60fps": true
+     }
+    ],
+    "f004": {
+     "avg_ms": 5.25,
+     "p95_ms": 5.805,
+     "meets_60fps": true
+    },
+    "transitions": {
+     "avg": 0.32,
+     "p95": 0.35,
+     "max": 0.47
+    }
+   },
+   "release_artifact": "output/phase-56-59/release_validation.json",
+   "release": {
+    "executable": "dist/DizzyReconstruction/DizzyReconstruction.exe",
+    "sha256": "9afc35a372956992530991ddb35058ce785fb692d5e1f8273a27b2df824e7326",
+    "bytes": 5802253,
+    "clean_launch_exit": 0,
+    "ir_version": "0.22.0",
+    "one_folder": true
+   },
+   "regression_artifact": "output/phase-56-59/regression_comparison.json",
+   "regression": {
+    "baseline": {
+     "collected": 793,
+     "passed": 766,
+     "failed": 21,
+     "skipped": 6
+    },
+    "current": {
+     "collected": 809,
+     "passed": 782,
+     "failed": 21,
+     "skipped": 6,
+     "new_tests_added": 16
+    },
+    "failure_identities_identical": true,
+    "added_failures": []
+   }
+  }
+ },
+ "quality_gates": {
+  "QG-56": {
+   "status": "PASS_WITH_DOCUMENTED_RESIDUALS",
+   "summary": "Dynamic rendering/PPU reconstruction validated on captures; active OAM exact at gameplay ticks; playfield raster <3%; HUD/cutscene residuals documented."
+  },
+  "QG-57": {
+   "status": "PASS",
+   "summary": "All five mini-games playable and visibly animated with natural input/entry/exit and save policy verified."
+  },
+  "QG-58": {
+   "status": "PASS",
+   "summary": "250 = 210 world + 10 bank10 + 20 bank13 + 10 bank14 unique star flags; sentinel excluded; room 0x22 gate literal popup_value==0 and not circular; no hardcoding/gate lowering."
+  },
+  "QG-59": {
+   "status": "PASS",
+   "summary": "Bounded EventLog + streaming cursors; all perf targets <16.67ms p95; Windows one-folder rebuilt and clean-launched; regression identical 21 historical failures."
+  }
+ },
+ "artifacts": [
+  "PHASE_56_59_HOLISTIC_REPORT.md",
+  "PHASE_56_59_HOLISTIC_REPORT.json",
+  "output/phase-56-59/star_inventory.json",
+  "output/phase-56-59/250_star_gate_analysis.json",
+  "output/phase-56-59/validation_matrix.json",
+  "output/phase-56-59/performance_results.json",
+  "output/phase-56-59/long_session_stability.json",
+  "output/phase-56-59/regression_comparison.json",
+  "output/phase-56-59/release_validation.json",
+  "output/phase-56-59/full_pytest.log",
+  "output/phase-56-59/pyinstaller_build.log",
+  "output/phase-56-59/clean_launch/launch.log",
+  "output/phase-56-59/clean_launch/states.ndjson",
+  "output/phase-56-59/clean_launch/shot.png"
+ ],
+ "tests": {
+  "new_test_file": "tests/game_ir/test_phase56_59.py",
+  "new_tests": 16,
+  "full_suite_collected": 809,
+  "full_suite_passed": 782,
+  "full_suite_failed_historical": 21,
+  "full_suite_skipped": 6
+ },
+ "constraints_preserved": {
+  "work_only_in_repo": true,
+  "reference_repo_read_only": true,
+  "rom_modified": false,
+  "game_ir_v0220_modified": false,
+  "historical_artifacts_preserved": true,
+  "no_git_history_operations": true,
+  "simulation_independent_of_pygame": true,
+  "rendering_read_only_engine_state": true,
+  "no_fake_minigame_simulation": true,
+  "no_hardcoded_250_counter_no_gate_lowering": true
+ },
+ "documented_limitations": [
+  "Bank 11 HUD capture timing residual (2655/8192 HUD pixels at one checkpoint; playfield 0.851%).",
+  "Bank 9 title/ready text sprites, bank 11 alternate intro, bank 14 entity/completion cutscene approximations; bank 13 has no preserved full-gameplay screenshot checkpoint.",
+  "Small scanline-192/HUD edge residual (143-234 pixels) in bank 10/14 capture raster checks.",
+  "MesenCE screenshot scroll lag -2 applied for bank 10/14 raster isolation.",
+  "Full hours-long 250-star end-to-end playthrough not executed; gate non-circularity established from table/ROM/engine evidence and targeted tests.",
+  "Cold first dynamic frame per bank ~9-25 ms; occasional GC max spikes >16.67 ms while steady p95 <8 ms."
+ ]
+}

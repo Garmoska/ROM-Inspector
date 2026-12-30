@@ -1,0 +1,26 @@
+{
+  "schema": "rom-inspector-phase20-23-scenario/1",
+  "scenario_id": "s1_move_right",
+  "description": "Hold Right for 60 ticks from initial Room 0 state.",
+  "ticks": 60,
+  "windows": [
+    {
+      "start_tick": 1,
+      "end_tick": 60,
+      "actions": [
+        "right"
+      ]
+    }
+  ],
+  "screenshot_ticks": [
+    0,
+    30,
+    60
+  ],
+  "snapshot_ticks": [
+    0,
+    30,
+    60
+  ],
+  "phase16_19_note": "Phase 16-19 expanded checkpoint scenario (same natural-input definition as Phase 15)."
+}

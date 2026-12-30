@@ -1,0 +1,1103 @@
+
+
+# Phase 32–35 — Complete Gameplay Mechanics, Dynamic World Behaviour & Full Room Interactivity
+
+## 1. Mission
+
+Continue the **ROM Inspector & Game IR Reconstruction** project for:
+
+**The Fantastic Adventures of Dizzy (USA), Aladdin Compact Cartridge, 1993, NES.**
+
+Your mission is to advance the reconstruction from the current Game IR v0.17.0 to an additive **Game IR v0.18.0**, with the primary objective of completing the missing gameplay mechanics and dynamic behaviour across the ROM-defined world.
+
+This is a combined autonomous engineering assignment covering the objectives originally associated with Phases 32, 33, 34 and 35.
+
+Do not treat these as four separate approval stages. Investigate, design, implement, validate, correct and document the work as one continuous task.
+
+The expected outcome is a substantial increase in genuinely playable and behaviourally reconstructed rooms, backed by ROM analysis and emulator evidence.
+
+The project is Dizzy-specific. Do not divert effort into generic NES engine development or broad ROM Inspector generalisation.
+
+---
+
+## 2. Working Environment and Immutable Inputs
+
+### 2.1 Directories
+
+Original project (READ-ONLY reference):
+
+`C:\Leonov\rom-inspector`
+
+Active Git working repository:
+
+`C:\Leonov\ROM-Inspector-git`
+
+**All implementation work must take place exclusively in:**
+
+`C:\Leonov\ROM-Inspector-git`
+
+Do not modify the original project directory.
+
+### 2.2 ROM identity
+
+Target ROM SHA-256:
+
+`6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05`
+
+ROM properties:
+
+- NES 2.0
+- Mapper 71, submapper 0
+- PRG ROM: 256 KiB
+- CHR RAM: 8 KiB
+- Vertical mirroring
+
+### 2.3 Runtime environment
+
+- Windows 11
+- Python 3.13
+- Java Temurin 21.0.13
+- Ghidra 12.1.4
+- FCEUX 2.8.1
+- MesenCE
+
+Use the existing project environment and dependencies. Do not introduce unnecessary infrastructure or replace working tools.
+
+### 2.4 Historical preservation
+
+The following Game IR versions are immutable historical baselines:
+
+- v0.13.0
+- v0.14.0
+- v0.15.0
+- v0.16.0
+- v0.17.0
+
+All completed phase packages from Phases 15–31 must remain intact.
+
+Do not rewrite historical reports, historical evidence, old Game IR files, old schemas or historical package manifests to make the new phase pass.
+
+All new functionality must be introduced additively.
+
+---
+
+## 3. Starting Point: Phase 28–31
+
+Read and inspect the complete Phase 28–31 package before modifying anything.
+
+Primary package:
+
+`output/semantic-model-v2/phase-28-31/`
+
+Primary report:
+
+`PHASE_28_31_HOLISTIC_REPORT.md`
+
+Pay particular attention to:
+
+- `audit/room_audit.json`
+- `audit/shared_mechanisms.json`
+- `audit/room_complexity.json`
+- `audit/dependency_graph.json`
+- `audit/room_grouping.json`
+- `evidence/coverage_report.json`
+- `evidence/static_presentation_validation.json`
+- `evidence/determinism_report.json`
+- `evidence/preservation_check.json`
+- `evidence/manifest_verification.json`
+- `discrepancy_register.json`
+- `quality_gates/`
+
+Use the existing audit and evidence as the starting point. Do not repeat completed extraction work without a specific reason.
+
+### 3.1 Current coverage
+
+Phase 28–31 established:
+
+| Metric | Current result |
+|---|---:|
+| Ordinary rooms audited | 50/50 |
+| Static room presentation extracted | 50/50 |
+| Static pixel validation | 50/50 exact |
+| Fully playable rooms | 20 |
+| Partially playable rooms | 29 |
+| Data-only/unused rooms | 1 |
+| Exit-list transitions validated | 67/67 |
+| Scripted transitions validated | 31/31 |
+| New rooms with emulator differential captures | 0 |
+| New rooms deterministic in controlled-entry tests | 42/42 |
+
+The 20 currently fully playable rooms consist of:
+
+- 8 previously reconstructed reference rooms;
+- 12 new rooms validated through controlled-entry engine tests only.
+
+Do not confuse controlled-entry validation with natural gameplay validation.
+
+The 29 partially playable rooms are:
+
+`0x01, 0x05, 0x06, 0x07, 0x0B, 0x12, 0x13, 0x14, 0x16, 0x17, 0x18, 0x1A, 0x1B, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C`.
+
+Room `0x10` is currently classified as data-only/unused because its header contains an anomalous pointer and there is no known incoming ROM reference.
+
+Do not force room `0x10` into the playable world unless new evidence establishes that it is genuinely used.
+
+### 3.2 Known unimplemented mechanics
+
+The most important outstanding work is:
+
+1. T02 handlers 1, 4, 7 and 11.
+2. Bank-0 room-specific script handlers.
+3. Dynamic PPU/CHR behaviour not yet reconstructed.
+4. Special entry stubs `0x7A–0x7F`.
+5. Mini-game logic and result paths associated with special entries.
+6. Missing natural emulator captures for newly reconstructed rooms.
+7. Remaining discrepancies and inherited unknowns.
+
+The Phase 28–31 report contains the room-by-room dependency information. Use it to determine the exact affected rooms and implementation order.
+
+---
+
+## 4. Core Engineering Requirements
+
+### 4.1 General reconstruction principles
+
+Every reconstructed mechanism must be based on evidence from the original ROM.
+
+Use a combination of:
+
+- Static ROM analysis.
+- Disassembly and control-flow analysis.
+- Existing Ghidra databases and project artefacts.
+- Existing decoded Game IR data.
+- FCEUX execution and memory inspection.
+- MesenCE execution, memory inspection and trace/capture facilities.
+- Controlled experiments using reproducible input sequences.
+- Existing engine and presentation instrumentation.
+
+Do not infer behaviour solely from room appearance or object names.
+
+Do not create arbitrary approximations of game mechanics where the ROM provides evidence that can be investigated.
+
+For each important mechanism, establish:
+
+1. Its ROM entry point or relevant data structures.
+2. Its calling conditions.
+3. Its input state.
+4. Its state mutations.
+5. Its timing and update behaviour.
+6. Its interaction with player/world state.
+7. Its presentation side effects.
+8. Its exit or completion conditions.
+9. Its dependencies on other mechanisms.
+10. Its observable emulator evidence.
+
+Where exact reconstruction is not possible, document what is known, what remains unknown, and why.
+
+### 4.2 Shared implementation
+
+Prefer reusable mechanisms over room-specific engine forks.
+
+Room-specific configuration in Game IR is acceptable where the ROM evidence indicates different parameters or compositions.
+
+The engine must remain authoritative for gameplay state.
+
+The presentation layer must remain a consumer of authoritative state/events and must not independently invent gameplay behaviour.
+
+Preserve the architecture and design principles established in previous phases.
+
+---
+
+## 5. Workstream A — Reconstruct All Remaining T02 Handlers
+
+Investigate and implement the four currently unmodeled T02 handlers:
+
+- Handler 1
+- Handler 4
+- Handler 7
+- Handler 11
+
+These handlers affect 17 rooms according to the existing audit.
+
+Do not implement them as generic placeholder behaviours.
+
+### Required investigation
+
+For each handler:
+
+- Identify the actual ROM code and dispatch path.
+- Determine the meaning of its T02 placement and parameter fields.
+- Identify any state allocation and RAM aliases.
+- Determine whether it represents an enemy, moving object, hazard, platform, trigger, environmental object or another mechanism.
+- Reconstruct initialization.
+- Reconstruct per-frame updates.
+- Reconstruct collision and interaction behaviour.
+- Reconstruct visibility and presentation state.
+- Determine reset and room-reentry behaviour.
+- Determine whether it interacts with inventory, flags, score or world progression.
+- Identify all rooms using the handler and their configuration differences.
+
+Investigate the relationship between the handlers and the existing T02 state buffer, including the extended area `$04E5–$0523`.
+
+Preserve true RAM aliasing. Do not allocate independent abstract state where the original game reuses memory.
+
+### Implementation
+
+Implement shared handler logic in the existing runtime architecture.
+
+Add the necessary Game IR v0.18.0 descriptors, configuration and evidence references.
+
+Remove the corresponding `unmodeled_t02_handler` declarations only when the handler is actually implemented and validated.
+
+### Acceptance
+
+Every T02 handler must have:
+
+- ROM-derived semantic documentation.
+- A complete implementation or an explicitly classified limitation.
+- Unit tests.
+- Determinism tests.
+- Room-specific integration tests.
+- Emulator comparison evidence wherever observable.
+
+---
+
+## 6. Workstream B — Reconstruct Bank-0 Room-Specific Scripts
+
+Investigate the bank-0 script handlers and state machines identified in Phase 28–31.
+
+The audit specifically identifies:
+
+- State ranges `$0722–$0770`.
+- Handler identifiers `$A9`, `$AB`, `$AC`, `$F8`, `$FC`.
+- Special warp handler `$BB7E`.
+- Region screen-shift handler `$F50A`.
+- PPU packet drawing handler `$F9F5`.
+
+These are priority targets, not an exhaustive list. Inspect the complete audit for additional unresolved bank-0 script behaviour.
+
+### 6.1 State-machine reconstruction
+
+For each relevant handler:
+
+- Identify all states and transitions.
+- Identify state initialization and termination.
+- Determine whether state is persistent across room transitions.
+- Determine update timing and frame dependencies.
+- Identify input conditions.
+- Identify player position and collision dependencies.
+- Identify object activation and deactivation.
+- Identify associated PPU/OAM updates.
+- Identify interactions with other room mechanisms.
+
+Do not collapse a multi-stage state machine into a single event if the original ROM performs observable intermediate updates.
+
+### 6.2 `$BB7E` — Special warp
+
+Reconstruct the special warp mechanism.
+
+Determine:
+
+- What triggers it.
+- Whether it is player-position-, item-, flag- or state-dependent.
+- Which destination records it uses.
+- Whether it has an intermediate animation or loading sequence.
+- How it changes world coordinates and room state.
+- Whether it has special entry or return semantics.
+
+Integrate it with the existing world graph and transition architecture.
+
+### 6.3 `$F50A` — Region screen shift
+
+Reconstruct the region screen-shift behaviour.
+
+Determine its exact relationship with:
+
+- Camera/world coordinates.
+- Player coordinates.
+- Screen vertical state.
+- Room boundaries.
+- Rendering and PPU state.
+- Any associated transition or environmental effects.
+
+Do not assume it is equivalent to the existing screen clamp mechanisms unless ROM evidence confirms that.
+
+### 6.4 `$F9F5` — PPU packet draw
+
+Investigate the PPU packet format and execution semantics.
+
+Reconstruct:
+
+- Packet structure.
+- Addressing.
+- Data length.
+- Tile and attribute updates.
+- Timing and queue behaviour.
+- Any relevant CHR-RAM interaction.
+- Any restrictions on when a packet may execute.
+
+Integrate the result into the existing dynamic presentation architecture without making the renderer responsible for gameplay logic.
+
+### Acceptance
+
+All relevant bank-0 handlers must be either:
+
+- Fully reconstructed and implemented, or
+- Explicitly documented as unresolved with precise evidence and a reason.
+
+A handler must not be marked complete merely because it no longer raises an exception.
+
+---
+
+## 7. Workstream C — Complete Dynamic PPU, CHR, OAM and Animation Behaviour
+
+Phase 28–31 achieved exact static presentation for all 50 rooms. This does not establish that all dynamic presentation is correct.
+
+The goal here is to reconstruct the missing runtime behaviour.
+
+Investigate the remaining dynamic presentation paths, especially those associated with unmodeled room handlers.
+
+### 7.1 CHR-RAM
+
+Investigate:
+
+- Runtime CHR-RAM uploads.
+- Pattern-table selection and switching.
+- Tile replacement.
+- Animated CHR sequences.
+- Sprite and background CHR updates.
+- Update timing and sequencing.
+- Stale or predecessor-path tile behaviour.
+
+Pay particular attention to the unresolved CHR pattern-table-0 stale path.
+
+Determine whether it is caused by:
+
+- Missing upload operations.
+- Incorrect update ordering.
+- Incomplete room initialization.
+- A conditional ROM path.
+- A state-dependent animation.
+- A capture or emulator alignment issue.
+
+Do not simply overwrite the stale data with the expected static image.
+
+### 7.2 Dynamic nametable and attributes
+
+Reconstruct all relevant dynamic background updates:
+
+- Door and gate changes.
+- Moving platforms and environmental objects.
+- Room-specific PPU packet updates.
+- Tile and attribute changes caused by state transitions.
+- Region and screen-shift effects.
+- Temporary and persistent background modifications.
+
+Preserve the existing deferred PPU patch queue where appropriate.
+
+### 7.3 OAM and sprite composition
+
+Investigate:
+
+- Dynamic sprite visibility.
+- Object activation/deactivation.
+- Animation frame selection.
+- Priority changes.
+- Sprite position and clipping.
+- Multi-sprite object composition.
+- Sprite updates associated with state machines.
+- Any special effects related to hazards, transitions or mini-games.
+
+### 7.4 Animation timing
+
+Reconstruct update cadence from ROM evidence.
+
+Do not substitute arbitrary animation periods for observed frame/state behaviour.
+
+### Acceptance
+
+For each implemented dynamic mechanism, demonstrate that:
+
+- It changes the correct presentation state.
+- It changes at the correct point in the simulation.
+- It is deterministic.
+- It does not modify authoritative gameplay state from the renderer.
+- It matches emulator observations or has a documented, classified residual.
+
+---
+
+## 8. Workstream D — Special Entries, Mini-Games and Special Transitions
+
+Investigate all currently unresolved special entry stubs:
+
+`0x7A–0x7F`
+
+The previous implementation contains stubs or incomplete semantics for these entries.
+
+The goal is to determine their actual ROM-defined behaviour and implement it where possible.
+
+### Required investigation
+
+For every special entry:
+
+- Locate its ROM data and dispatch path.
+- Identify its trigger conditions.
+- Determine whether it is a room, subroutine, mini-game, transition controller or another special execution path.
+- Identify input semantics.
+- Identify state initialization.
+- Identify its use of RAM and world flags.
+- Identify any special rendering or animation.
+- Identify its completion conditions.
+- Identify success/failure/abort outcomes.
+- Identify score, inventory and persistent-state effects.
+- Identify the destination or return path.
+
+### Mini-game mechanics
+
+Where the special entries implement mini-games, reconstruct the actual mechanics rather than treating them as generic success/failure transitions.
+
+Determine the relevant:
+
+- Game rules.
+- Player controls.
+- Timing.
+- Randomness.
+- State transitions.
+- Scoring.
+- Result distribution.
+- Failure and success conditions.
+- Exit behaviour.
+
+If the ROM uses a pseudo-random sequence, reproduce its state and update semantics rather than hardcoding one observed outcome.
+
+### Special transition integration
+
+Integrate special entries into the existing world graph and engine transition system.
+
+The engine must not fail simply because a valid ROM-defined special entry is selected.
+
+However, do not invent a destination for an entry whose semantics remain unknown.
+
+### Acceptance
+
+Every special entry must have a documented classification:
+
+- Implemented and validated.
+- Implemented with classified residuals.
+- ROM-defined but intentionally unsupported, with evidence and explanation.
+- Confirmed unused or unreachable, with evidence.
+
+No special entry may remain an unexplained placeholder.
+
+---
+
+## 9. Workstream E — Convert Partially Playable Rooms into Fully Playable Rooms
+
+The practical target is to eliminate as much of the current 29-room partial-playability gap as the ROM evidence permits.
+
+Use the Phase 28–31 room audit and dependency graph to determine the implementation order.
+
+Do not work room-by-room in arbitrary numerical order. Implement shared mechanisms first, then validate all dependent rooms.
+
+### Required room coverage
+
+At minimum, investigate and attempt to complete all 29 currently partially playable rooms:
+
+`0x01, 0x05, 0x06, 0x07, 0x0B, 0x12, 0x13, 0x14, 0x16, 0x17, 0x18, 0x1A, 0x1B, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C`.
+
+For each room, validate:
+
+- Room initialization.
+- Player spawn and collision.
+- Normal movement.
+- Jumping and falling.
+- Room-specific objects.
+- T02 objects and handlers.
+- Room scripts.
+- Hazards and moving objects.
+- Interactions and item use.
+- Dynamic background and CHR updates.
+- Sprite and animation behaviour.
+- Exit and transition behaviour.
+- Persistence of relevant state.
+- Restart and re-entry.
+
+A room is not fully playable merely because it loads, renders and permits the player to move.
+
+### Coverage classification
+
+Keep the following categories separate:
+
+1. **Extracted** — ROM data is extracted and represented.
+2. **Static presentation validated** — static rendering matches independent ROM-derived reference data.
+3. **Runtime presentation validated** — dynamic presentation has been exercised and checked.
+4. **Controlled-entry playable** — the room works when entered through an explicitly controlled test setup.
+5. **Naturally reachable and validated** — the room is reached through actual game progression and validated without artificial RAM state injection.
+6. **Fully playable** — all relevant gameplay mechanisms for the room are implemented and validated to the standard defined in this project.
+
+Do not inflate coverage by combining these categories.
+
+---
+
+## 10. Workstream F — Natural Gameplay and Emulator Differential Validation
+
+This workstream is essential.
+
+Phase 28–31 had no new emulator reference captures for the 42 new rooms. Static parity and controlled-entry tests are useful but do not replace runtime differential validation.
+
+### 10.1 Capture strategy
+
+Use FCEUX and/or MesenCE to produce new reproducible reference captures.
+
+Prioritise:
+
+- Natural routes through newly implemented rooms.
+- Rooms reached through the existing natural world graph.
+- Rooms whose mechanics require specific items or flags.
+- Dynamic object and hazard sequences.
+- Special transitions and mini-games.
+- State-machine progression.
+- Dynamic CHR and PPU behaviour.
+
+Where possible, create controller-input-only scenarios that reach the target rooms through genuine game progression.
+
+Use controlled-entry state injection only as a supplement for testing conditions that cannot reasonably be reached through a practical natural route.
+
+Clearly label every capture and scenario.
+
+### 10.2 Capture contents
+
+Where the emulator tooling permits, capture:
+
+- Player state.
+- Relevant RAM state.
+- Room identity and transition state.
+- Object state.
+- Relevant world flags.
+- Inventory and score.
+- PPU/nametable state.
+- Palette state.
+- CHR-RAM state.
+- OAM state.
+- Rendered frame checkpoints.
+- Input sequence.
+- Tick/frame index.
+
+Use the existing capture and differential infrastructure. Extend it only where necessary.
+
+### 10.3 Differential comparison
+
+Compare the Game IR runtime against emulator evidence.
+
+Classify discrepancies into:
+
+- Mandatory gameplay mismatch.
+- State mismatch.
+- Timing mismatch.
+- Presentation mismatch.
+- Emulator-specific phase/alignment difference.
+- Known approximation.
+- Unresolved discrepancy.
+
+Do not classify a mismatch as an emulator artefact without supporting evidence.
+
+Do not hide mismatches by excluding variables or checkpoints without documenting why.
+
+### 10.4 Natural versus controlled validation
+
+Every scenario must identify its validation type:
+
+- Natural controller-input execution.
+- Controlled-entry execution.
+- Direct state injection.
+- Static ROM-derived validation.
+
+These types must never be conflated in the coverage report.
+
+---
+
+## 11. Workstream G — Room 0x10 and Inherited Unknowns
+
+Investigate the unresolved room `0x10` anomaly.
+
+Current evidence:
+
+- `aux_pointer_2=$8001`.
+- No T02 records.
+- No T13 records.
+- No inline CHR.
+- Duplicates 0x2D map/palette data.
+- No incoming ROM reference identified.
+
+Determine whether it is:
+
+- An unused/dead room record.
+- A malformed or special-purpose record.
+- A data alias.
+- A valid but inaccessible scene.
+- Something else supported by evidence.
+
+Do not create artificial gameplay for it merely to reach 50/50 playable coverage.
+
+Also revisit inherited unresolved discrepancies from earlier phases where they intersect with the current work, especially:
+
+- Hidden-star cooldown residual.
+- CHR predecessor-path issues.
+- Capture alignment.
+- Dynamic presentation differences.
+- Special transition semantics.
+- Any previously accepted residual that can now be resolved by new evidence.
+
+Do not reopen unrelated historical work without a clear dependency or a realistic opportunity to resolve it.
+
+---
+
+## 12. Game IR v0.18.0 and Architecture
+
+Create an additive Game IR version:
+
+**v0.18.0**
+
+Preserve all previous versions.
+
+### Requirements
+
+- New schema file for v0.18.0.
+- Version-aware loader support.
+- Backward compatibility with v0.13–v0.17.
+- New ROM-derived handler descriptors.
+- New state and event descriptors where necessary.
+- New room-specific configurations.
+- Special entry definitions.
+- Dynamic presentation descriptors.
+- Evidence provenance for reconstructed mechanisms.
+- Explicit classification of unresolved mechanisms.
+
+Prefer a clean extension of the existing architecture.
+
+Do not create a second gameplay engine.
+
+Do not make the presentation layer authoritative.
+
+Do not duplicate shared mechanics across rooms.
+
+Do not change the semantics of historical Game IR versions.
+
+### Historical compatibility
+
+Verify that:
+
+- v0.13.0 loads and behaves as before.
+- v0.14.0 loads and behaves as before.
+- v0.15.0 loads and behaves as before.
+- v0.16.0 loads and behaves as before.
+- v0.17.0 loads and behaves as before.
+- v0.18.0 uses the new mechanisms.
+
+Where an additive engine change is shared by versions, prove that historical execution remains unchanged.
+
+---
+
+## 13. Testing and Validation Strategy
+
+Create a comprehensive automated test suite for all new functionality.
+
+### 13.1 Unit tests
+
+Cover:
+
+- All four T02 handlers.
+- Bank-0 script handlers.
+- State-machine transitions.
+- Special entries.
+- Mini-game rules and outcomes.
+- PPU packet processing.
+- CHR-RAM updates.
+- Dynamic nametable updates.
+- OAM and animation changes.
+- Special transitions.
+- Persistence and restart semantics.
+
+### 13.2 Integration tests
+
+Cover:
+
+- All 29 currently partially playable rooms.
+- Shared mechanisms across multiple rooms.
+- Item and flag dependencies.
+- Room transitions.
+- Dynamic presentation.
+- Object interactions.
+- State persistence.
+- Room re-entry.
+- Special entry and return paths.
+
+### 13.3 Determinism
+
+Verify deterministic execution for identical inputs and initial states.
+
+Test:
+
+- Identical repeated runs.
+- Scheduler chunking independence.
+- Restart behaviour.
+- Room re-entry.
+- Controlled-entry scenarios.
+- Random or pseudo-random mechanics where applicable.
+
+If the original ROM deliberately uses pseudo-random behaviour, determinism must be evaluated against the actual RNG state and input sequence.
+
+### 13.4 Performance
+
+Measure:
+
+- Engine tick performance.
+- Room loading time.
+- Rendering performance.
+- Memory usage where practical.
+- Any new per-frame allocations.
+
+Compare against the v0.17.0 baseline.
+
+Avoid unnecessary performance optimisation if correctness is not yet established.
+
+---
+
+## 14. Baseline Regression and Historical Failure Control
+
+The Phase 28–31 report records the effective final safe-suite baseline as:
+
+**592 passed / 21 pre-existing failures / 2 deselected.**
+
+The 21 historical failure identifiers are recorded in the previous phase evidence.
+
+Before making changes:
+
+1. Inspect the previous test logs and failure-ID set.
+2. Run the relevant safe baseline test command if practical.
+3. Record the exact current baseline.
+4. Distinguish historical failures from any environment-specific differences.
+
+After implementation:
+
+- Run the same safe suite.
+- Compare exact failure identifiers.
+- Confirm that no new unexplained failures have been introduced.
+- Investigate and fix any failures caused by this phase.
+- Do not silently update the baseline to accept new failures.
+
+The two historical artifact-rewriting tests must remain deselected from the safe full-suite run unless their behaviour is separately understood and safely controlled.
+
+All historical phase-specific test suites must remain intact.
+
+---
+
+## 15. Package and Evidence Organisation
+
+Create a new package:
+
+`output/semantic-model-v2/phase-32-35/`
+
+Use a clear structure consistent with previous phases.
+
+The package must contain, at minimum:
+
+### Root
+
+- `PHASE_32_35_HOLISTIC_REPORT.md`
+- `game_ir.json`
+- `discrepancy_register.json`
+- `discrepancy_register.md`
+- `artifact_manifest.json`
+
+### Schema
+
+- Game IR v0.18.0 schema.
+- Relevant package schema copies where required.
+
+### Audit
+
+- Updated handler audit.
+- T02 handler analysis.
+- Bank-0 script analysis.
+- Special-entry analysis.
+- Mini-game analysis.
+- Dynamic PPU/CHR mechanism inventory.
+- Room-by-room coverage audit.
+- Updated dependency graph.
+- Updated implementation status.
+
+### Evidence
+
+- ROM analysis evidence.
+- Emulator capture metadata.
+- Natural gameplay scenarios.
+- Controlled-entry scenarios.
+- Differential comparison results.
+- State comparison results.
+- Presentation comparison results.
+- Dynamic CHR/PPU validation.
+- OAM validation.
+- Transition validation.
+- Determinism report.
+- Performance report.
+- Historical preservation report.
+- Test logs and summaries.
+- Independent manifest verification.
+
+### Quality gates
+
+- Machine-readable gate definitions/results.
+- Individual gate evidence where useful.
+- Human-readable `QUALITY_GATE_REPORT.md`.
+
+### Documentation
+
+- Architecture changes.
+- New handler semantics.
+- Special entry semantics.
+- Room coverage.
+- Known limitations.
+- Reproduction instructions.
+
+Do not duplicate large existing assets unnecessarily. Use references or hashes where the previous package is the authoritative source.
+
+---
+
+## 16. Mandatory Quality Gates
+
+The following gates define acceptance.
+
+A gate may be marked PASS only when its required evidence exists.
+
+### QG-32-01 — Baseline Integrity
+
+The v0.17.0 package, historical Game IR versions and Phase 15–31 packages remain unchanged.
+
+### QG-32-02 — T02 Handler Completeness
+
+Handlers 1, 4, 7 and 11 have been investigated and either implemented or precisely classified as unresolved.
+
+### QG-32-03 — T02 Runtime Correctness
+
+Implemented handlers have correct state updates, timing, interactions, collision and presentation effects.
+
+### QG-32-04 — Bank-0 Script Completeness
+
+Relevant bank-0 room scripts and state machines have been reconstructed or explicitly classified.
+
+### QG-32-05 — Special Warp Correctness
+
+`$BB7E` semantics and its integration with the world graph are validated.
+
+### QG-32-06 — Region Screen-Shift Correctness
+
+`$F50A` behaviour is reconstructed and validated.
+
+### QG-32-07 — PPU Packet Correctness
+
+`$F9F5` packet semantics and dynamic update behaviour are reconstructed and validated.
+
+### QG-32-08 — Dynamic CHR Correctness
+
+Relevant runtime CHR-RAM updates and animation behaviour match ROM evidence.
+
+### QG-32-09 — Dynamic Nametable and Attribute Correctness
+
+Dynamic background changes are correctly represented and validated.
+
+### QG-32-10 — OAM and Sprite Behaviour
+
+Dynamic sprite visibility, animation and composition are correctly represented.
+
+### QG-32-11 — Special Entry Coverage
+
+All entries `0x7A–0x7F` have evidence-backed classifications and supported behaviour.
+
+### QG-32-12 — Mini-Game Behaviour
+
+Mini-game rules, state transitions and outcomes are implemented or precisely classified.
+
+### QG-32-13 — Room Playability Expansion
+
+All 29 previously partially playable rooms have been investigated and their remaining limitations are documented.
+
+### QG-32-14 — Room Coverage Integrity
+
+Extracted, static presentation, runtime presentation, controlled-entry, natural validation and full playability are reported separately.
+
+### QG-32-15 — Natural Emulator Evidence
+
+New emulator captures exist for all feasible natural routes and important dynamic mechanics. Any rooms without natural captures have explicit reasons.
+
+### QG-32-16 — Differential Validation
+
+All available emulator comparisons are classified. No mandatory unexplained gameplay discrepancy remains.
+
+### QG-32-17 — Transition and Persistence Correctness
+
+Room exits, special entries, return paths, inventory, flags, score and persistence behave correctly.
+
+### QG-32-18 — Determinism
+
+Identical initial states and inputs produce reproducible results, including special mechanics and room transitions.
+
+### QG-32-19 — Historical Compatibility
+
+Game IR v0.13–v0.17 and all preserved historical phase packages remain compatible and unchanged.
+
+### QG-32-20 — Regression Safety
+
+No new unexplained failures are introduced into the safe full test suite.
+
+### QG-32-21 — Performance
+
+Performance remains reasonable relative to v0.17.0, with any regression measured and explained.
+
+### QG-32-22 — Manifest Integrity
+
+All new package artefacts are included in the manifest and independently verified.
+
+### QG-32-23 — Independent Holistic Audit
+
+Perform an independent review of the final claims against actual evidence. Identify overclaims, missing proof and inconsistencies before final acceptance.
+
+---
+
+## 17. Execution Rules
+
+This is an autonomous implementation assignment.
+
+You are expected to:
+
+1. Inspect the current repository and Phase 28–31 artefacts.
+2. Establish the baseline.
+3. Investigate ROM mechanisms.
+4. Develop the implementation architecture.
+5. Implement the missing mechanisms.
+6. Integrate them into Game IR v0.18.0.
+7. Create emulator captures and reproducible scenarios.
+8. Run differential validation.
+9. Run all relevant tests.
+10. Fix issues discovered by the tests.
+11. Re-run affected quality gates.
+12. Verify historical preservation.
+13. Produce the final package and report.
+14. Perform an independent holistic audit.
+15. Correct any documentation or manifest inconsistencies.
+
+Do not stop after producing a plan.
+
+Do not request approval for ordinary technical decisions.
+
+Choose reasonable implementation details independently, following the established project architecture.
+
+### Stop and request owner input only if:
+
+- A genuinely irreversible operation is necessary.
+- A critical ambiguity cannot be resolved through available evidence and materially changes the architecture.
+- A required resource or tool is unavailable and there is no reasonable alternative.
+- Continuing would risk modifying immutable historical artefacts or the original project.
+
+Otherwise, continue autonomously.
+
+### Git restrictions
+
+Do not execute:
+
+- `git add`
+- `git commit`
+- `git push`
+
+Do not change branches or perform repository history rewriting.
+
+The owner handles Git staging, commits and pushes.
+
+---
+
+## 18. Honest Completion Criteria
+
+The objective is to complete as much of the original game's actual behaviour as the available evidence permits.
+
+Do not optimise for a superficially perfect coverage percentage.
+
+In particular:
+
+- Do not label controlled-entry-only rooms as naturally validated.
+- Do not label a room fully playable merely because it loads and renders.
+- Do not invent special-entry semantics.
+- Do not substitute static graphics parity for dynamic emulator validation.
+- Do not classify unexplained mismatches as harmless timing differences.
+- Do not silently remove unresolved handlers from the audit.
+- Do not claim that a mini-game is reconstructed if only its entry/exit path is implemented.
+- Do not force room `0x10` into playable coverage without evidence.
+
+If some mechanisms remain unresolved, deliver the maximum verified implementation and classify the remaining work precisely.
+
+A PARTIAL result with strong evidence is preferable to an unsupported PASS.
+
+---
+
+## 19. Final Holistic Report
+
+Create:
+
+`PHASE_32_35_HOLISTIC_REPORT.md`
+
+The report must be self-contained and include:
+
+1. Executive summary.
+2. Final verdict.
+3. Starting baseline.
+4. ROM analysis methodology.
+5. T02 handler findings and implementation.
+6. Bank-0 script findings and implementation.
+7. Dynamic PPU/CHR/OAM findings and implementation.
+8. Special entry and mini-game findings.
+9. Room-by-room playability results.
+10. Natural versus controlled-entry validation.
+11. Emulator capture inventory.
+12. Differential comparison results.
+13. Game IR v0.18.0 architecture and schema changes.
+14. Transition and persistence results.
+15. Determinism results.
+16. Performance results.
+17. Test results and exact historical failure comparison.
+18. Historical preservation evidence.
+19. Quality gate results.
+20. Discrepancy register.
+21. Unresolved issues and their evidence.
+22. Package manifest and integrity verification.
+23. Exact changed-file inventory.
+24. Independent holistic audit.
+25. Final acceptance assessment.
+
+Include quantitative metrics wherever possible.
+
+The report must clearly state:
+
+- How many rooms are fully playable.
+- How many are partially playable.
+- How many are data-only/unused.
+- How many have natural emulator validation.
+- How many have only controlled-entry validation.
+- Which handlers are fully implemented.
+- Which special entries are implemented.
+- Which dynamic presentation mechanisms are validated.
+- Which discrepancies remain.
+
+Every PASS or PARTIAL quality gate must be supported by concrete evidence references.
+
+---
+
+## 20. Final Objective
+
+The intended result is not merely another version of the static room database.
+
+It is a materially more complete reconstruction of the original game's executable behaviour.
+
+By the end of this assignment, Game IR v0.18.0 should represent a substantially larger portion of the original game's world as an interactive, deterministic and evidence-backed simulation.
+
+Prioritise correctness, reusable mechanisms, genuine gameplay behaviour and emulator-backed validation.
+
+**Begin execution. Continue through implementation, validation and correction until all feasible quality gates are satisfied. Produce the final holistic report and package without performing any Git staging, commit or push operations.**

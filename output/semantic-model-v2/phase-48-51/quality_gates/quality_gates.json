@@ -1,0 +1,49 @@
+{
+  "gates": [
+    {
+      "evidence": [
+        "evidence/outcome_validation_v022.json",
+        "evidence/differential_comparison_v022.json",
+        "evidence/presentation/presentation_comparison.json"
+      ],
+      "gate": "QG-48",
+      "rationale": "Bank 11 target/projectile/AI/hit/hazard/success/fail fully reconstructed and validated (controls, fail-F004, new success capture). Bank 14 barrel physics/collision/steering/current/scroll/intro/secret/heal/exit/F004 literal and validated on entry+steering captures; entity/crocodile motion ($86D6/$8990/$89ED/$8BBE), full $9528/$9692 finale remain residual. Bank 10 intro/cutscene/entities remain unported. Bank 9/13 anchors exact.",
+      "status": "PARTIAL",
+      "title": "Gameplay Mechanics"
+    },
+    {
+      "evidence": [
+        "evidence/fa45_decoder_validation.json",
+        "evidence/presentation/presentation_comparison.json"
+      ],
+      "gate": "QG-49",
+      "rationale": "$FA45/$FA94 reverse-engineered as T11 bitstream CHR-RAM loader (not nametable); reusable decoder with bounds/diagnostics/tests; all 18 streams decoded; five entry streams byte-exact vs MesenCE CHR; all five entry presentation datasets investigated; F004 text/glyph metasprite layout/OAM/CHR/palette reconstructed and byte-exact; no unsupported assumptions (Phase 44-47 wording corrected).",
+      "status": "PASS",
+      "title": "PPU Data and Graphics Decoding"
+    },
+    {
+      "evidence": [
+        "evidence/presentation/presentation_comparison.json",
+        "evidence/differential_comparison_v022.json"
+      ],
+      "gate": "QG-50",
+      "rationale": "F004 OAM 45 sprites, CHR 1792 bytes incl. bank7 continuation rows, palette 5/5 written bytes exact; entry CHR exact for banks 9/10/11/13 and all FA45 regions exact for 14; NT/palette written-region residuals quantified; per-frame dynamic OAM for non-F004 mini-game scenes and pixel/nametable prehistory remain residual (pixel diff 56680/57344 quantified, not claimed exact).",
+      "status": "PARTIAL",
+      "title": "Dynamic Presentation Fidelity"
+    },
+    {
+      "evidence": [
+        "evidence/preservation_check.json",
+        "evidence/determinism_report.json",
+        "evidence/performance_report.json",
+        "evidence/tests/test_results.json"
+      ],
+      "gate": "QG-51",
+      "rationale": "Game IR v0.22.0 additive; v0.13-v0.21 packages/schemas/reports/captures unchanged (preservation all_ok); frame alignment investigated without distorting mechanics; determinism all_pass; anchors exact; focused tests pass and full suite baseline compared; performance measured; docs/reproducibility complete.",
+      "status": "PASS",
+      "title": "Integration and Stability"
+    }
+  ],
+  "ir_version": "0.22.0",
+  "schema": "rom-inspector-phase48-51-quality-gates/1"
+}

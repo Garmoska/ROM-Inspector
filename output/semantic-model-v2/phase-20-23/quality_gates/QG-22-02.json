@@ -1,0 +1,13 @@
+{
+  "criteria": "Selected rooms render through the existing runtime",
+  "evidence": [
+    "src/game_ir/presentation/app.py",
+    "evidence/real_window/real_window_result.json",
+    "evidence/determinism_report.json",
+    "tests/game_ir/test_phase20_23_multiroom_presentation.py"
+  ],
+  "explanation": "Default active IR v0.15.0; existing InputAdapter/FixedStepScheduler/Room0Session/Engine path preserved; real-window test transitions Room0->0x0E and renders destination; m1/m2/m3 render 0x0E/0x0D/0x0F via Engine state.",
+  "id": "QG-22-02",
+  "name": "Runtime integration",
+  "status": "PASS"
+}

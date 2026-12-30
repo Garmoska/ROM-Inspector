@@ -1,0 +1,2085 @@
+{
+  "ir_path": "output/semantic-model-v2/phase-20-23/game_ir.json",
+  "ir_sha256": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9",
+  "meter_hud_config": {
+    "animation": {
+      "bottom_x_slots": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "display_var": "meter.display",
+      "flash_attr": 1,
+      "flash_display_min": 64,
+      "flash_frame_mask": 16,
+      "frame_var": "frame",
+      "note": "Per frame: $32 = display>>1; for slots 11..16: if $32 bit7 set keep, else $32 = ($32-8)&0xFF; x = ($32+$68)&0xFF; attr = 1 when display>=0x40 and (frame&0x10)!=0 else 0, also written to top-row attr slots 3..8 via $020E/$0212/.../$0222. Slots 10 and 17 keep their $F2CD values. FCEUX s6_meter_hud ticks 524..630 and scenario A ticks 1457..1601 match exactly.",
+      "routine": "fixed:$C13F-$C17A (called per frame from $C01A when $F5|$AA != 0)",
+      "step": 8,
+      "top_attr_slots": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "x_base": 104
+    },
+    "events": {
+      "note": "meter.hud_redraw is emitted by the v0.15 engine wherever the original calls $F2CD ($F328 end for every mode==0 meter_add including the negative clamp branch, and scene_load_ready when $F5 != 0 emulating bank0 $8515). hud.refresh is the existing v0.10+ event emitted by $F374/$F3AC when timer reaches 0 and mode==0.",
+      "redraw_event": "meter.hud_redraw",
+      "restore_event": "hud.refresh"
+    },
+    "evidence": [
+      "ROM fixed:$F328-$F373 meter add calls $F2CD before $F374",
+      "ROM fixed:$F2CD-$F326 OAM slots 2..17 + $D2F5/$D2FD packets",
+      "ROM fixed:$F374 meter_tick timer expiry calls $F3AC ($D305/$D30D + $C042)",
+      "ROM fixed:$C01A-$C13F($C042/$C13F) per-frame HUD OAM dispatch and meter animation",
+      "ROM bank0:$84E0-$8515 room load calls $C042 then $F2CD if $F5 != 0",
+      "FCEUX s6_meter_hud natural Room 0 jump-triggered meter +4 (ticks 524..626)",
+      "FCEUX m1_room0e_room0d natural scenario A meter +6/+12/+18 in Room 0x0D (ticks 1457..1572)",
+      "FCEUX m2_room0e_meter natural scenario A Room 0x0E meter +20/decay/refresh (ticks 2030..2731)"
+    ],
+    "oam": {
+      "bottom_row": {
+        "attr": 0,
+        "slots": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "source": "fixed:$F2CD-$F30C writes bottom row y=$D4 tile #$56 (slot 10 $0229 overwritten to $5D), x=$60; attr 0",
+        "tile_first": 93,
+        "tile_rest": 86,
+        "x": 96,
+        "y": 212
+      },
+      "top_row": {
+        "attr": 0,
+        "slots": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "source": "fixed:$F2CD-$F30A writes $0200+X/$0220+X top row y=$CC; tiles from $F320,Y; x=$32 from $5C step 8; attr 0",
+        "tiles": [
+          87,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          87
+        ],
+        "x_start": 92,
+        "x_step": 8,
+        "y": 204
+      }
+    },
+    "source": "fixed:$F328-$F373 ($F2CD call at $F370), fixed:$F2CD-$F326 (base OAM slots 2..17 + $DA5A queue packets $D2F5/$D2FD), fixed:$F3AC/$C042 (timer expiry restore packets $D305/$D30D + inventory OAM), fixed:$C01A-$C13F (HUD raster OAM dispatch to $C042 or $C13F), bank0:$84E0-$8515 (room load calls $C042 then $F2CD when $F5 != 0)",
+    "state_vars": {
+      "display_var": "meter.display",
+      "mode_var": "player.mode",
+      "timer_var": "meter.timer",
+      "value_var": "meter.value"
+    },
+    "vram_updates": {
+      "active": [
+        {
+          "bytes": "01a72e04e1dfdfe1",
+          "col": 14,
+          "rom_stream": "$D2F5",
+          "values": [
+            225,
+            223,
+            223,
+            225
+          ]
+        },
+        {
+          "bytes": "01a73104e1dfdff3",
+          "col": 17,
+          "rom_stream": "$D2FD",
+          "values": [
+            225,
+            223,
+            223,
+            243
+          ]
+        }
+      ],
+      "layout": "NMI $DA92 type-1 packets with PPUCTRL vertical increment (+32): PPU addresses $272E and $2731 = nametable 1 rows 25..28 columns 14 and 17 (mapped to shared HUD tilemap rows 1..4).",
+      "note": "Restore column values equal the default tilemap.hud_raster rows 25..28 columns 14/17; the model uses the default tilemap whenever !meter_active. Packet queued at tick t drains in the NMI at start of tick t+1 (nametable snapshot alignment t-1; screenshot alignment t).",
+      "restore": [
+        {
+          "bytes": "01a72e04edf1f1fe",
+          "col": 14,
+          "rom_stream": "$D305",
+          "values": [
+            237,
+            241,
+            241,
+            254
+          ]
+        },
+        {
+          "bytes": "01a73104edf1f1ff",
+          "col": 17,
+          "rom_stream": "$D30D",
+          "values": [
+            237,
+            241,
+            241,
+            255
+          ]
+        }
+      ]
+    }
+  },
+  "natural_room0_trigger": {
+    "description": "Room 0 room-script stream entries $F4E1 at world_x=408 and world_x=440, screen_y=88 (meter_bonus_object) are naturally reachable; scenario s6_meter_hud adds a natural jump near x=408 that overlaps the first object at tick 524 (value +2), followed by +2 increments and timer expiry/restore.",
+    "no_ram_injection": true,
+    "scenario": "s6_meter_hud.json"
+  },
+  "rom_evidence": {
+    "classification": "Combination: gameplay/combat state ($F3/$F4/$F5/$AA and collision-by-object trigger) owned by Engine; OAM slots 2-17 layout/animation, VRAM column streams, HUD restore and inventory suppression are presentation derived from authoritative state/events.",
+    "routines": [
+      "bank1?/$F2CD-$F374: $F2CD meter OAM base layout (OAM slots 2-17) + $D2F5/$D2FD vertical-increment VRAM packets; $F328 mode==0 sets meter value/timer and calls $F2CD; $F374 per-frame meter tick advances display toward value with SFX19, sets $B5=8 on increments, counts timer, and calls $F3AC on expiry when mode==0.",
+      "fixed:$C01A-$C0AE: per-frame HUD OAM routine dispatches to $C042 inventory icons when ($F5|$AA)==0, else $C13F animated meter bottom row (slots 11-16 x = x_base + (display>>1), display>=0x40 frame&0x10 attr flash slots 3-8).",
+      "fixed:$C100-$C126: clamps inventory HUD sprite slots 2-5 (x<0x54 -> 0x14) and 14-17 (x>=0xA0 -> 0x14).",
+      "bank0:$84E0/$8515 room-load HUD calls: $C042 then $F2CD when $F5 != 0."
+    ],
+    "state_vars": {
+      "meter.display": "$F4",
+      "meter.timer": "$F5",
+      "meter.value": "$F3",
+      "player.mode": "$AA"
+    }
+  },
+  "scenarios": {
+    "m1_room0e_room0d": {
+      "active_phases": [
+        {
+          "end_tick": 1571,
+          "hud_oam_active_sample": {
+            "0": [
+              191,
+              0,
+              0,
+              0
+            ],
+            "2": [
+              204,
+              87,
+              0,
+              92
+            ],
+            "3": [
+              204,
+              87,
+              0,
+              100
+            ],
+            "4": [
+              204,
+              88,
+              0,
+              108
+            ],
+            "5": [
+              204,
+              89,
+              0,
+              116
+            ],
+            "6": [
+              204,
+              90,
+              0,
+              124
+            ],
+            "7": [
+              204,
+              91,
+              0,
+              132
+            ],
+            "8": [
+              204,
+              92,
+              0,
+              140
+            ],
+            "9": [
+              204,
+              87,
+              0,
+              148
+            ],
+            "10": [
+              212,
+              93,
+              0,
+              96
+            ],
+            "11": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "12": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "13": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "14": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "15": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "16": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "17": [
+              212,
+              86,
+              0,
+              96
+            ]
+          },
+          "max_display": 18,
+          "max_value": 18,
+          "redraw_tick": 1457,
+          "start_meter": {
+            "meter.display": 1,
+            "meter.timer": 100,
+            "meter.value": 6
+          },
+          "start_tick": 1457
+        }
+      ],
+      "differential_report": "output/semantic-model-v2/phase-20-23/evidence/comparison/m1_room0e_room0d.json",
+      "meter_sfx19_ticks": [
+        1457,
+        1458,
+        1459,
+        1460,
+        1461,
+        1462,
+        1462,
+        1463,
+        1464,
+        1465,
+        1466,
+        1467,
+        1467,
+        1468,
+        1469,
+        1470,
+        1471,
+        1472
+      ],
+      "natural_reference_capture": "output/semantic-model-v2/phase-20-23/evidence/fceux_reference/m1_room0e_room0d",
+      "oam_slots2_17_diff_sample": {
+        "changed_slots": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "slots2_17_active": {
+          "10": [
+            212,
+            93,
+            0,
+            96
+          ],
+          "11": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "12": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "13": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "14": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "15": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "16": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "17": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "2": [
+            204,
+            87,
+            0,
+            92
+          ],
+          "3": [
+            204,
+            87,
+            0,
+            100
+          ],
+          "4": [
+            204,
+            88,
+            0,
+            108
+          ],
+          "5": [
+            204,
+            89,
+            0,
+            116
+          ],
+          "6": [
+            204,
+            90,
+            0,
+            124
+          ],
+          "7": [
+            204,
+            91,
+            0,
+            132
+          ],
+          "8": [
+            204,
+            92,
+            0,
+            140
+          ],
+          "9": [
+            204,
+            87,
+            0,
+            148
+          ]
+        },
+        "slots2_17_inventory": {
+          "10": [
+            204,
+            223,
+            32,
+            120
+          ],
+          "11": [
+            204,
+            224,
+            32,
+            128
+          ],
+          "12": [
+            212,
+            225,
+            32,
+            120
+          ],
+          "13": [
+            212,
+            226,
+            32,
+            128
+          ],
+          "14": [
+            204,
+            227,
+            32,
+            144
+          ],
+          "15": [
+            204,
+            228,
+            32,
+            152
+          ],
+          "16": [
+            212,
+            229,
+            32,
+            144
+          ],
+          "17": [
+            212,
+            230,
+            32,
+            152
+          ],
+          "2": [
+            204,
+            215,
+            32,
+            20
+          ],
+          "3": [
+            204,
+            216,
+            32,
+            20
+          ],
+          "4": [
+            212,
+            217,
+            32,
+            20
+          ],
+          "5": [
+            212,
+            218,
+            32,
+            20
+          ],
+          "6": [
+            204,
+            219,
+            32,
+            96
+          ],
+          "7": [
+            204,
+            220,
+            32,
+            104
+          ],
+          "8": [
+            212,
+            221,
+            32,
+            96
+          ],
+          "9": [
+            212,
+            222,
+            32,
+            104
+          ]
+        },
+        "tick": 1457
+      },
+      "redraw_events": [
+        {
+          "meter": {
+            "meter.display": 1,
+            "meter.timer": 100,
+            "meter.value": 6,
+            "player.mode": 0
+          },
+          "tick": 1457,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 6
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 7,
+            "meter.timer": 100,
+            "meter.value": 12,
+            "player.mode": 0
+          },
+          "tick": 1462,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 12
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 13,
+            "meter.timer": 100,
+            "meter.value": 18,
+            "player.mode": 0
+          },
+          "tick": 1467,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 18
+          }
+        }
+      ],
+      "restore_events": [
+        {
+          "meter": {
+            "meter.display": 18,
+            "meter.timer": 0,
+            "meter.value": 18,
+            "player.mode": 0
+          },
+          "tick": 1572,
+          "values": {}
+        }
+      ],
+      "scenario_path": "output/semantic-model-v2/phase-20-23/scenarios/m1_room0e_room0d.json",
+      "ticks": 1640,
+      "vram_column_tiles_active": [
+        {
+          "bytes": "01a72e04e1dfdfe1",
+          "col": 14,
+          "rom_stream": "$D2F5",
+          "values": [
+            225,
+            223,
+            223,
+            225
+          ]
+        },
+        {
+          "bytes": "01a73104e1dfdff3",
+          "col": 17,
+          "rom_stream": "$D2FD",
+          "values": [
+            225,
+            223,
+            223,
+            243
+          ]
+        }
+      ],
+      "vram_column_tiles_restore": [
+        {
+          "bytes": "01a72e04edf1f1fe",
+          "col": 14,
+          "rom_stream": "$D305",
+          "values": [
+            237,
+            241,
+            241,
+            254
+          ]
+        },
+        {
+          "bytes": "01a73104edf1f1ff",
+          "col": 17,
+          "rom_stream": "$D30D",
+          "values": [
+            237,
+            241,
+            241,
+            255
+          ]
+        }
+      ]
+    },
+    "m2_room0e_meter": {
+      "active_phases": [
+        {
+          "end_tick": 1571,
+          "hud_oam_active_sample": {
+            "0": [
+              191,
+              0,
+              0,
+              0
+            ],
+            "2": [
+              204,
+              87,
+              0,
+              92
+            ],
+            "3": [
+              204,
+              87,
+              0,
+              100
+            ],
+            "4": [
+              204,
+              88,
+              0,
+              108
+            ],
+            "5": [
+              204,
+              89,
+              0,
+              116
+            ],
+            "6": [
+              204,
+              90,
+              0,
+              124
+            ],
+            "7": [
+              204,
+              91,
+              0,
+              132
+            ],
+            "8": [
+              204,
+              92,
+              0,
+              140
+            ],
+            "9": [
+              204,
+              87,
+              0,
+              148
+            ],
+            "10": [
+              212,
+              93,
+              0,
+              96
+            ],
+            "11": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "12": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "13": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "14": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "15": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "16": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "17": [
+              212,
+              86,
+              0,
+              96
+            ]
+          },
+          "max_display": 18,
+          "max_value": 18,
+          "redraw_tick": 1457,
+          "start_meter": {
+            "meter.display": 1,
+            "meter.timer": 100,
+            "meter.value": 6
+          },
+          "start_tick": 1457
+        },
+        {
+          "end_tick": 2143,
+          "hud_oam_active_sample": {
+            "0": [
+              191,
+              0,
+              0,
+              0
+            ],
+            "2": [
+              204,
+              87,
+              0,
+              92
+            ],
+            "3": [
+              204,
+              87,
+              0,
+              100
+            ],
+            "4": [
+              204,
+              88,
+              0,
+              108
+            ],
+            "5": [
+              204,
+              89,
+              0,
+              116
+            ],
+            "6": [
+              204,
+              90,
+              0,
+              124
+            ],
+            "7": [
+              204,
+              91,
+              0,
+              132
+            ],
+            "8": [
+              204,
+              92,
+              0,
+              140
+            ],
+            "9": [
+              204,
+              87,
+              0,
+              148
+            ],
+            "10": [
+              212,
+              93,
+              0,
+              96
+            ],
+            "11": [
+              212,
+              86,
+              0,
+              104
+            ],
+            "12": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "13": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "14": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "15": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "16": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "17": [
+              212,
+              86,
+              0,
+              96
+            ]
+          },
+          "max_display": 17,
+          "max_value": 3,
+          "redraw_tick": 2030,
+          "start_meter": {
+            "meter.display": 17,
+            "meter.timer": 100,
+            "meter.value": 3
+          },
+          "start_tick": 2030
+        },
+        {
+          "end_tick": 2443,
+          "hud_oam_active_sample": {
+            "0": [
+              191,
+              0,
+              0,
+              0
+            ],
+            "2": [
+              204,
+              87,
+              0,
+              92
+            ],
+            "3": [
+              204,
+              87,
+              0,
+              100
+            ],
+            "4": [
+              204,
+              88,
+              0,
+              108
+            ],
+            "5": [
+              204,
+              89,
+              0,
+              116
+            ],
+            "6": [
+              204,
+              90,
+              0,
+              124
+            ],
+            "7": [
+              204,
+              91,
+              0,
+              132
+            ],
+            "8": [
+              204,
+              92,
+              0,
+              140
+            ],
+            "9": [
+              204,
+              87,
+              0,
+              148
+            ],
+            "10": [
+              212,
+              93,
+              0,
+              96
+            ],
+            "11": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "12": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "13": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "14": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "15": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "16": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "17": [
+              212,
+              86,
+              0,
+              96
+            ]
+          },
+          "max_display": 0,
+          "max_value": 0,
+          "redraw_tick": 2342,
+          "start_meter": {
+            "meter.display": 0,
+            "meter.timer": 99,
+            "meter.value": 0
+          },
+          "start_tick": 2342
+        },
+        {
+          "end_tick": 2730,
+          "hud_oam_active_sample": {
+            "0": [
+              191,
+              0,
+              0,
+              0
+            ],
+            "2": [
+              204,
+              87,
+              0,
+              92
+            ],
+            "3": [
+              204,
+              87,
+              0,
+              100
+            ],
+            "4": [
+              204,
+              88,
+              0,
+              108
+            ],
+            "5": [
+              204,
+              89,
+              0,
+              116
+            ],
+            "6": [
+              204,
+              90,
+              0,
+              124
+            ],
+            "7": [
+              204,
+              91,
+              0,
+              132
+            ],
+            "8": [
+              204,
+              92,
+              0,
+              140
+            ],
+            "9": [
+              204,
+              87,
+              0,
+              148
+            ],
+            "10": [
+              212,
+              93,
+              0,
+              96
+            ],
+            "11": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "12": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "13": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "14": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "15": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "16": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "17": [
+              212,
+              86,
+              0,
+              96
+            ]
+          },
+          "max_display": 20,
+          "max_value": 20,
+          "redraw_tick": 2612,
+          "start_meter": {
+            "meter.display": 1,
+            "meter.timer": 100,
+            "meter.value": 20
+          },
+          "start_tick": 2612
+        }
+      ],
+      "differential_report": "output/semantic-model-v2/phase-20-23/evidence/comparison/m2_room0e_meter.json",
+      "meter_sfx19_ticks": [
+        1457,
+        1458,
+        1459,
+        1460,
+        1461,
+        1462,
+        1462,
+        1463,
+        1464,
+        1465,
+        1466,
+        1467,
+        1467,
+        1468,
+        1469,
+        1470,
+        1471,
+        1472,
+        2612,
+        2613,
+        2614,
+        2615,
+        2616,
+        2617,
+        2618,
+        2619,
+        2620,
+        2621,
+        2622,
+        2623,
+        2624,
+        2625,
+        2626,
+        2627,
+        2628,
+        2629,
+        2630,
+        2631
+      ],
+      "natural_reference_capture": "output/semantic-model-v2/phase-20-23/evidence/fceux_reference/m2_room0e_meter",
+      "oam_slots2_17_diff_sample": {
+        "changed_slots": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "slots2_17_active": {
+          "10": [
+            212,
+            93,
+            0,
+            96
+          ],
+          "11": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "12": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "13": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "14": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "15": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "16": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "17": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "2": [
+            204,
+            87,
+            0,
+            92
+          ],
+          "3": [
+            204,
+            87,
+            0,
+            100
+          ],
+          "4": [
+            204,
+            88,
+            0,
+            108
+          ],
+          "5": [
+            204,
+            89,
+            0,
+            116
+          ],
+          "6": [
+            204,
+            90,
+            0,
+            124
+          ],
+          "7": [
+            204,
+            91,
+            0,
+            132
+          ],
+          "8": [
+            204,
+            92,
+            0,
+            140
+          ],
+          "9": [
+            204,
+            87,
+            0,
+            148
+          ]
+        },
+        "slots2_17_inventory": {
+          "10": [
+            204,
+            223,
+            32,
+            120
+          ],
+          "11": [
+            204,
+            224,
+            32,
+            128
+          ],
+          "12": [
+            212,
+            225,
+            32,
+            120
+          ],
+          "13": [
+            212,
+            226,
+            32,
+            128
+          ],
+          "14": [
+            204,
+            227,
+            32,
+            144
+          ],
+          "15": [
+            204,
+            228,
+            32,
+            152
+          ],
+          "16": [
+            212,
+            229,
+            32,
+            144
+          ],
+          "17": [
+            212,
+            230,
+            32,
+            152
+          ],
+          "2": [
+            204,
+            215,
+            32,
+            20
+          ],
+          "3": [
+            204,
+            216,
+            32,
+            20
+          ],
+          "4": [
+            212,
+            217,
+            32,
+            20
+          ],
+          "5": [
+            212,
+            218,
+            32,
+            20
+          ],
+          "6": [
+            204,
+            219,
+            32,
+            96
+          ],
+          "7": [
+            204,
+            220,
+            32,
+            104
+          ],
+          "8": [
+            212,
+            221,
+            32,
+            96
+          ],
+          "9": [
+            212,
+            222,
+            32,
+            104
+          ]
+        },
+        "tick": 1457
+      },
+      "redraw_events": [
+        {
+          "meter": {
+            "meter.display": 1,
+            "meter.timer": 100,
+            "meter.value": 6,
+            "player.mode": 0
+          },
+          "tick": 1457,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 6
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 7,
+            "meter.timer": 100,
+            "meter.value": 12,
+            "player.mode": 0
+          },
+          "tick": 1462,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 12
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 13,
+            "meter.timer": 100,
+            "meter.value": 18,
+            "player.mode": 0
+          },
+          "tick": 1467,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 18
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 17,
+            "meter.timer": 100,
+            "meter.value": 3,
+            "player.mode": 0
+          },
+          "tick": 2030,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 3
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 15,
+            "meter.timer": 100,
+            "meter.value": 0,
+            "player.mode": 0
+          },
+          "tick": 2031,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 0
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 13,
+            "meter.timer": 100,
+            "meter.value": 0,
+            "player.mode": 0
+          },
+          "tick": 2032,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 0
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 11,
+            "meter.timer": 100,
+            "meter.value": 0,
+            "player.mode": 0
+          },
+          "tick": 2033,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 0
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 0,
+            "meter.timer": 99,
+            "meter.value": 0,
+            "player.mode": 0
+          },
+          "tick": 2342,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 0
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 0,
+            "meter.timer": 99,
+            "meter.value": 0,
+            "player.mode": 0
+          },
+          "tick": 2343,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 0
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 0,
+            "meter.timer": 99,
+            "meter.value": 0,
+            "player.mode": 0
+          },
+          "tick": 2344,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 0
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 0,
+            "meter.timer": 99,
+            "meter.value": 0,
+            "player.mode": 0
+          },
+          "tick": 2345,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 0
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 1,
+            "meter.timer": 100,
+            "meter.value": 20,
+            "player.mode": 0
+          },
+          "tick": 2612,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 20
+          }
+        }
+      ],
+      "restore_events": [
+        {
+          "meter": {
+            "meter.display": 18,
+            "meter.timer": 0,
+            "meter.value": 18,
+            "player.mode": 0
+          },
+          "tick": 1572,
+          "values": {}
+        },
+        {
+          "meter": {
+            "meter.display": 0,
+            "meter.timer": 0,
+            "meter.value": 0,
+            "player.mode": 0
+          },
+          "tick": 2144,
+          "values": {}
+        },
+        {
+          "meter": {
+            "meter.display": 0,
+            "meter.timer": 0,
+            "meter.value": 0,
+            "player.mode": 0
+          },
+          "tick": 2444,
+          "values": {}
+        },
+        {
+          "meter": {
+            "meter.display": 20,
+            "meter.timer": 0,
+            "meter.value": 20,
+            "player.mode": 0
+          },
+          "tick": 2731,
+          "values": {}
+        }
+      ],
+      "scenario_path": "output/semantic-model-v2/phase-20-23/scenarios/m2_room0e_meter.json",
+      "ticks": 2800,
+      "vram_column_tiles_active": [
+        {
+          "bytes": "01a72e04e1dfdfe1",
+          "col": 14,
+          "rom_stream": "$D2F5",
+          "values": [
+            225,
+            223,
+            223,
+            225
+          ]
+        },
+        {
+          "bytes": "01a73104e1dfdff3",
+          "col": 17,
+          "rom_stream": "$D2FD",
+          "values": [
+            225,
+            223,
+            223,
+            243
+          ]
+        }
+      ],
+      "vram_column_tiles_restore": [
+        {
+          "bytes": "01a72e04edf1f1fe",
+          "col": 14,
+          "rom_stream": "$D305",
+          "values": [
+            237,
+            241,
+            241,
+            254
+          ]
+        },
+        {
+          "bytes": "01a73104edf1f1ff",
+          "col": 17,
+          "rom_stream": "$D30D",
+          "values": [
+            237,
+            241,
+            241,
+            255
+          ]
+        }
+      ]
+    },
+    "s6_meter_hud": {
+      "active_phases": [
+        {
+          "end_tick": 625,
+          "hud_oam_active_sample": {
+            "0": [
+              191,
+              0,
+              0,
+              0
+            ],
+            "2": [
+              204,
+              87,
+              0,
+              92
+            ],
+            "3": [
+              204,
+              87,
+              0,
+              100
+            ],
+            "4": [
+              204,
+              88,
+              0,
+              108
+            ],
+            "5": [
+              204,
+              89,
+              0,
+              116
+            ],
+            "6": [
+              204,
+              90,
+              0,
+              124
+            ],
+            "7": [
+              204,
+              91,
+              0,
+              132
+            ],
+            "8": [
+              204,
+              92,
+              0,
+              140
+            ],
+            "9": [
+              204,
+              87,
+              0,
+              148
+            ],
+            "10": [
+              212,
+              93,
+              0,
+              96
+            ],
+            "11": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "12": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "13": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "14": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "15": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "16": [
+              212,
+              86,
+              0,
+              96
+            ],
+            "17": [
+              212,
+              86,
+              0,
+              96
+            ]
+          },
+          "max_display": 4,
+          "max_value": 4,
+          "redraw_tick": 524,
+          "start_meter": {
+            "meter.display": 1,
+            "meter.timer": 100,
+            "meter.value": 2
+          },
+          "start_tick": 524
+        }
+      ],
+      "differential_report": "output/semantic-model-v2/phase-20-23/evidence/comparison/s6_meter_hud.json",
+      "meter_sfx19_ticks": [
+        524,
+        525,
+        525,
+        526
+      ],
+      "natural_reference_capture": "output/semantic-model-v2/phase-20-23/evidence/fceux_reference/s6_meter_hud",
+      "oam_slots2_17_diff_sample": {
+        "changed_slots": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "slots2_17_active": {
+          "10": [
+            212,
+            93,
+            0,
+            96
+          ],
+          "11": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "12": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "13": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "14": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "15": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "16": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "17": [
+            212,
+            86,
+            0,
+            96
+          ],
+          "2": [
+            204,
+            87,
+            0,
+            92
+          ],
+          "3": [
+            204,
+            87,
+            0,
+            100
+          ],
+          "4": [
+            204,
+            88,
+            0,
+            108
+          ],
+          "5": [
+            204,
+            89,
+            0,
+            116
+          ],
+          "6": [
+            204,
+            90,
+            0,
+            124
+          ],
+          "7": [
+            204,
+            91,
+            0,
+            132
+          ],
+          "8": [
+            204,
+            92,
+            0,
+            140
+          ],
+          "9": [
+            204,
+            87,
+            0,
+            148
+          ]
+        },
+        "slots2_17_inventory": {
+          "10": [
+            204,
+            215,
+            32,
+            120
+          ],
+          "11": [
+            204,
+            216,
+            32,
+            128
+          ],
+          "12": [
+            212,
+            217,
+            32,
+            120
+          ],
+          "13": [
+            212,
+            218,
+            32,
+            128
+          ],
+          "14": [
+            204,
+            231,
+            32,
+            144
+          ],
+          "15": [
+            204,
+            232,
+            32,
+            152
+          ],
+          "16": [
+            212,
+            233,
+            32,
+            144
+          ],
+          "17": [
+            212,
+            234,
+            32,
+            152
+          ],
+          "2": [
+            204,
+            215,
+            32,
+            20
+          ],
+          "3": [
+            204,
+            216,
+            32,
+            20
+          ],
+          "4": [
+            212,
+            217,
+            32,
+            20
+          ],
+          "5": [
+            212,
+            218,
+            32,
+            20
+          ],
+          "6": [
+            204,
+            215,
+            32,
+            96
+          ],
+          "7": [
+            204,
+            216,
+            32,
+            104
+          ],
+          "8": [
+            212,
+            217,
+            32,
+            96
+          ],
+          "9": [
+            212,
+            218,
+            32,
+            104
+          ]
+        },
+        "tick": 524
+      },
+      "redraw_events": [
+        {
+          "meter": {
+            "meter.display": 1,
+            "meter.timer": 100,
+            "meter.value": 2,
+            "player.mode": 0
+          },
+          "tick": 524,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 2
+          }
+        },
+        {
+          "meter": {
+            "meter.display": 3,
+            "meter.timer": 100,
+            "meter.value": 4,
+            "player.mode": 0
+          },
+          "tick": 525,
+          "values": {
+            "mode": 0,
+            "source": "meter_add",
+            "timer": 100,
+            "value": 4
+          }
+        }
+      ],
+      "restore_events": [
+        {
+          "meter": {
+            "meter.display": 4,
+            "meter.timer": 0,
+            "meter.value": 4,
+            "player.mode": 0
+          },
+          "tick": 626,
+          "values": {}
+        }
+      ],
+      "scenario_path": "output/semantic-model-v2/phase-20-23/scenarios/s6_meter_hud.json",
+      "ticks": 700,
+      "vram_column_tiles_active": [
+        {
+          "bytes": "01a72e04e1dfdfe1",
+          "col": 14,
+          "rom_stream": "$D2F5",
+          "values": [
+            225,
+            223,
+            223,
+            225
+          ]
+        },
+        {
+          "bytes": "01a73104e1dfdff3",
+          "col": 17,
+          "rom_stream": "$D2FD",
+          "values": [
+            225,
+            223,
+            223,
+            243
+          ]
+        }
+      ],
+      "vram_column_tiles_restore": [
+        {
+          "bytes": "01a72e04edf1f1fe",
+          "col": 14,
+          "rom_stream": "$D305",
+          "values": [
+            237,
+            241,
+            241,
+            254
+          ]
+        },
+        {
+          "bytes": "01a73104edf1f1ff",
+          "col": 17,
+          "rom_stream": "$D30D",
+          "values": [
+            237,
+            241,
+            241,
+            255
+          ]
+        }
+      ]
+    }
+  },
+  "schema": "rom-inspector-phase20-23-meter-hud-summary/1"
+}

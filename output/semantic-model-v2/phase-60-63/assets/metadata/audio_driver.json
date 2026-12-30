@@ -1,0 +1,85 @@
+{
+  "evidence_refs": [
+    "phase4:SEMANTIC_RECONSTRUCTION_REPORT",
+    "phase4:semantic_model.json",
+    "phase11:audio capture differential"
+  ],
+  "functions": [
+    {
+      "bank": 15,
+      "cpu": "$D4E9-$D518",
+      "name": "nmi_sound_dispatch",
+      "note": "bank save, $C012=8, deferred $EFF0, JSR $93A2, restore"
+    },
+    {
+      "bank": 8,
+      "cpu": "$93A2-$93CA",
+      "name": "driver_entry"
+    },
+    {
+      "bank": 8,
+      "cpu": "$93CB-$93E3",
+      "name": "channel_loop"
+    },
+    {
+      "bank": 8,
+      "cpu": "$93E4-$9848",
+      "name": "channel_tick"
+    },
+    {
+      "bank": 8,
+      "cpu": "$9849-$988E",
+      "name": "instrument_loader"
+    },
+    {
+      "bank": 8,
+      "cpu": "$988F-$993D",
+      "name": "sfx_play"
+    },
+    {
+      "bank": 8,
+      "cpu": "$993E-$9961",
+      "name": "sfx_restore"
+    },
+    {
+      "bank": 8,
+      "cpu": "$9962-$9979",
+      "name": "sfx_request_reader_unreferenced"
+    },
+    {
+      "bank": 15,
+      "cpu": "$EFF0-$F003",
+      "name": "song_request_api"
+    },
+    {
+      "bank": 15,
+      "cpu": "$F98D-$F9AD",
+      "name": "sfx_trigger_api"
+    }
+  ],
+  "schema": "rom-inspector-phase11-audio-driver/1",
+  "source_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "tables": [
+    "table.audio_song_ch0_lo",
+    "table.audio_song_ch0_hi",
+    "table.audio_song_ch1_lo",
+    "table.audio_song_ch1_hi",
+    "table.audio_song_ch2_lo",
+    "table.audio_song_ch2_hi",
+    "table.audio_song_ch3_lo",
+    "table.audio_song_ch3_hi",
+    "table.audio_pattern_ptr_lo",
+    "table.audio_pattern_ptr_hi",
+    "table.audio_tempo",
+    "table.audio_period_low",
+    "table.audio_period_high",
+    "table.audio_arp_pointers",
+    "table.audio_arp_sequences",
+    "table.audio_music_instruments",
+    "table.audio_sfx_instruments",
+    "table.audio_pattern_region",
+    "table.audio_sfx_fixed_table",
+    "table.audio_sfx_channel_fixed",
+    "table.audio_sfx_channel_by_song"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "evidence": {
+    "baseline_failure_ids": 21,
+    "evidence": "evidence/tests/test_results.json, evidence/tests/pytest_full_safe.log, evidence/tests/pytest_baseline_safe.log",
+    "full_safe_explanation": "21 pre-existing baseline failure IDs identical (0 new historical failures); the single extra failure was the Phase 28-31 manifest test executed before artifact_manifest.json existed and passes after finalize",
+    "full_safe_failure_ids": 22,
+    "full_safe_suite_collected": 615,
+    "full_safe_suite_runs": 613,
+    "new_historical_failures": 0,
+    "phase28_31_tests": "24 passed / 0 failed after finalize (evidence/tests/phase28_31_tests.log)"
+  },
+  "id": "QG-28-18",
+  "schema": "rom-inspector-phase28-31-quality-gate/1",
+  "status": "PASS",
+  "title": "Test Suite"
+}

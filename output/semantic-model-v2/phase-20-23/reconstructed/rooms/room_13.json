@@ -1,0 +1,30 @@
+{
+  "room": {
+    "block_map_ref": "raw.room13_map",
+    "evidence": [
+      "FCEUX m1_room0e_room0d Room 0x0D checkpoints (ticks 1081..1624) incl. meter +6/+12/+18",
+      "room_13 room_script_stream entry order 7 oam_priority_pass priority_threshold 208",
+      "palette.room13_bg / palette.room13_sprites match FCEUX ref snapshot palette"
+    ],
+    "hud_restore_palette_ref": "palette.room13_bg",
+    "playfield_backdrop_color": 44,
+    "playfield_palette_ref": "palette.room13_bg",
+    "priority_pass": {
+      "kind": "oam_priority_pass",
+      "note": "OAM priority bit5 set when table value < threshold and attr bit4 clear.",
+      "rom_handler": "bank8:$B8A3 (called $F4B8, stream entry order 7, parameter $D0=208)",
+      "stream_order": 7,
+      "threshold": 208
+    },
+    "room_id": 13,
+    "scene_id": "room_13",
+    "sprite_palette_ref": "palette.room13_sprites",
+    "tilemap_ref": "tilemap.room13",
+    "width_blocks": 69
+  },
+  "schema": "rom-inspector-phase20-23-room-presentation/1",
+  "shared": {
+    "meter_hud_ref": "reconstructed/meter_hud/meter_hud.json",
+    "raster_ref": "reconstructed/presentation/multi_room_presentation.json"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 0,
+      "parameter_bytes_hex": "a80834",
+      "parameters": {
+        "screen_y": 52,
+        "world_x": 2216
+      },
+      "shim_int": 62689,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 1,
+      "parameter_bytes_hex": "c80734",
+      "parameters": {
+        "screen_y": 52,
+        "world_x": 1992
+      },
+      "shim_int": 62689,
+      "stream_offset": 5
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 2,
+      "parameter_bytes_hex": "880434",
+      "parameters": {
+        "screen_y": 52,
+        "world_x": 1160
+      },
+      "shim_int": 62689,
+      "stream_offset": 10
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 3,
+      "parameter_bytes_hex": "880014",
+      "parameters": {
+        "screen_y": 20,
+        "world_x": 136
+      },
+      "shim_int": 62689,
+      "stream_offset": 15
+    },
+    {
+      "category": "presentation",
+      "handler_bank": 0,
+      "handler_cpu": "$A2DB",
+      "handler_shim_cpu": "$A2DB",
+      "kind": "decor_animation",
+      "note": "decor CHR animation B2=0x59 table $A426",
+      "order": 4,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 41691,
+      "stream_offset": 20
+    },
+    {
+      "category": "presentation",
+      "handler_bank": 0,
+      "handler_cpu": "$9AEB",
+      "handler_shim_cpu": "$9AEB",
+      "kind": "presentation_only",
+      "note": "$9AEB draw via $9B17 (presentation)",
+      "order": 5,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 39659,
+      "stream_offset": 22
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8E75",
+      "handler_shim_cpu": "$8E75",
+      "kind": "unmodeled_script_handler",
+      "note": "$8E75-$8F0? room-0x1D state $0722 sequence (SFX 4) not reconstructed",
+      "order": 6,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 36469,
+      "stream_offset": 24
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 1,
+      "handler_cpu": "$BE6E",
+      "handler_shim_cpu": "$F50A",
+      "kind": "unmodeled_script_handler",
+      "note": "$F50A reads 5 param bytes then bank1 $BE6E region screen/fall effect; not reconstructed",
+      "order": 7,
+      "parameter_bytes_hex": "0000800090",
+      "parameters": {},
+      "shim_int": 62730,
+      "stream_offset": 26
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8FEF",
+      "handler_shim_cpu": "$8FEF",
+      "kind": "unmodeled_script_handler",
+      "note": "$8FEF-$90?? room-0x1D state $0722 draw/sequence not reconstructed",
+      "order": 8,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 36847,
+      "stream_offset": 33
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 9,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 35
+    }
+  ],
+  "room_hex": "0x1D",
+  "room_id": 29,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$AE9D",
+  "stream_length": 39,
+  "stream_resource": "table.aux_script_stream_r1d",
+  "terminator_hex": "0000"
+}

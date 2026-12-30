@@ -1,0 +1,105 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 8,
+      "handler_cpu": "$B8A3",
+      "handler_shim_cpu": "$F4B8",
+      "kind": "oam_priority_pass",
+      "note": "$F4B8 1 param -> bank8 $B8A3 OAM priority pass",
+      "order": 1,
+      "parameter_bytes_hex": "0a",
+      "parameters": {
+        "priority_threshold": 10
+      },
+      "shim_int": 62648,
+      "stream_offset": 2
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 2,
+      "parameter_bytes_hex": "300018",
+      "parameters": {
+        "screen_y": 24,
+        "world_x": 48
+      },
+      "shim_int": 62689,
+      "stream_offset": 5
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 3,
+      "parameter_bytes_hex": "b00018",
+      "parameters": {
+        "screen_y": 24,
+        "world_x": 176
+      },
+      "shim_int": 62689,
+      "stream_offset": 10
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 4,
+      "parameter_bytes_hex": "700298",
+      "parameters": {
+        "screen_y": 152,
+        "world_x": 624
+      },
+      "shim_int": 62689,
+      "stream_offset": 15
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 5,
+      "parameter_bytes_hex": "700358",
+      "parameters": {
+        "screen_y": 88,
+        "world_x": 880
+      },
+      "shim_int": 62689,
+      "stream_offset": 20
+    }
+  ],
+  "room_hex": "0x30",
+  "room_id": 48,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$B84B",
+  "stream_length": 27,
+  "stream_resource": "table.aux_script_stream_r30",
+  "terminator_hex": "0000"
+}

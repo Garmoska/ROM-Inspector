@@ -1,0 +1,93 @@
+{
+  "items": [
+    {
+      "category": "known approximation",
+      "evidence": "evidence/state_comparison.json natural.classification_counts",
+      "id": "D32-01",
+      "impact": "Audio APU synthesis/state remains a known existing model approximation; not mandatory gameplay.",
+      "status": "classified_existing",
+      "summary": "Natural MesenCE comparison shows audio driver counter variables differing; core gameplay state has 0 mandatory mismatches."
+    },
+    {
+      "category": "unresolved discrepancy",
+      "evidence": "evidence/state_comparison.json; evidence/inherited_residuals.json#hidden_star_cooldown",
+      "id": "D32-02",
+      "impact": "Secret animation/cadence only; no core player/room/meter mismatches.",
+      "status": "inherited_classified_residual",
+      "summary": "Hidden-star secret.cooldown/secret.anim_tick mismatches remain in natural comparison."
+    },
+    {
+      "category": "presentation mismatch",
+      "evidence": "evidence/state_comparison.json natural.mismatch_variables; evidence/oam_validation.json",
+      "id": "D32-03",
+      "impact": "Presentation cursor ordering residual; not authoritative gameplay.",
+      "status": "classified_residual",
+      "summary": "Natural comparison shows oam.cursor mismatch on sampled ticks; OAM shadows are captured at checkpoints and new draw compositions are tested."
+    },
+    {
+      "category": "emulator-specific phase/alignment difference",
+      "evidence": "evidence/inherited_residuals.json#capture_alignment; docs/REPRODUCIBILITY.md",
+      "id": "D32-04",
+      "impact": "No gameplay divergence; alignment convention documented.",
+      "status": "resolved_documented",
+      "summary": "Initial probe comparisons were one tick off due to comparing after stepping tick0; engine initial state equals Mesen tick0 and engine step t matches Mesen tick t. FCEUX $48 offset +4 is historical presentation calibration."
+    },
+    {
+      "category": "presentation mismatch",
+      "evidence": "evidence/dynamic_chr_ppu_validation.json; evidence/differential_comparison.json room0x13_chr_checks",
+      "id": "D32-05",
+      "impact": "Predecessor-room stale CHR path remains a classified residual; dynamic F9F5 packets exact.",
+      "status": "classified_residual_partial",
+      "summary": "Room 0x13 CHR-RAM predecessor timeline versus static direct timeline differs outside F9F5 tiles; event replay exactly reproduces checkpoint-to-checkpoint CHR bytes."
+    },
+    {
+      "category": "known approximation",
+      "evidence": "audit/minigame_analysis.json; evidence/special_entry_validation.json",
+      "id": "D32-06",
+      "impact": "Default result used only when result unavailable; emits special_entry.unresolved_minigame.",
+      "status": "classified_residual",
+      "summary": "Bank9/10/11/13/14 mini-game bodies are not simulated; result-path dispatch is modeled and default branch is labelled."
+    },
+    {
+      "category": "state mismatch",
+      "evidence": "evidence/room0x10_analysis.json",
+      "id": "D32-07",
+      "impact": "Not promoted to playable; classified unreferenced data-only/anomalous record.",
+      "status": "classified_data_anomaly",
+      "summary": "Room 0x10 has aux_pointer_2=$8001 (not a stream), no T02/T13/stream/inline CHR and no incoming world-graph reference."
+    },
+    {
+      "category": "known approximation",
+      "evidence": "evidence/emulator_capture_index.json; evidence/coverage_report.json",
+      "id": "D32-08",
+      "impact": "Documented in coverage categories; not claimed as naturally validated.",
+      "status": "validation_coverage_limitation",
+      "summary": "Only rooms 0x0B and 0x13 have controlled-entry MesenCE dynamic captures; natural capture covers 8 rooms. Other new rooms have engine controlled-entry and static validation only."
+    },
+    {
+      "category": "emulator-specific phase/alignment difference",
+      "evidence": "evidence/emulator/controlled_room0x0B_h7_drag; evidence/differential_comparison.json h7",
+      "id": "D32-09",
+      "impact": "Direct scroll-ring injection invalid; corrected controlled-entry scenario used for validation.",
+      "status": "resolved_invalid_injection_artefact",
+      "summary": "Early MesenCE probe froze in a sprite-0 wait loop (bank8 $80E7) after directly overwriting camera/scroll ring variables without rebuilding nametable columns. Replacing with incremental +2px/tick drag that lets camera stream legitimately produced valid capture and exact handler-7 trajectory match."
+    },
+    {
+      "category": "state mismatch",
+      "evidence": "evidence/differential_comparison.json h7.classification_counts; evidence/state_comparison.json handler7_post_trigger",
+      "id": "D32-11",
+      "impact": "No handler-7 core gameplay mismatch; other-variable differences are explicitly listed and classified, not hidden.",
+      "status": "classified_control_prehistory",
+      "summary": "Controlled room 0x0B handler-7 capture has non-core state mismatches in RNG/ambient/other T02 handler state/audio/frame/anim_index/OAM cursor/hidden-star variables because the controlled-entry exit-trigger prehistory does not recreate every prior-room ambient/RNG trajectory; handler-7 post-trigger core trajectory matches exactly 88/88 ticks."
+    },
+    {
+      "category": "mandatory gameplay mismatch",
+      "evidence": "evidence/differential_comparison.json natural.mandatory_mismatch_count=0; h7 exact 88/88 post-trigger ticks",
+      "id": "D32-10",
+      "impact": "None.",
+      "status": "none_found",
+      "summary": "No mandatory gameplay mismatch remains in available emulator comparisons."
+    }
+  ],
+  "schema": "rom-inspector-phase32-35-discrepancy-register/1"
+}

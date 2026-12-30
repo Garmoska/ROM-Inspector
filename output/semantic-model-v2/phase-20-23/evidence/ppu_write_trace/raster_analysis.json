@@ -1,0 +1,390 @@
+{
+  "finding": {
+    "cause": "CPU polling-loop / PPU dot phase at the sprite-0 hit and mid-scanline $2001 blank write; the number of playfield background pixels drawn before blank on PPU scanline 192 varies 0..7 with boot/frame phase and differs by emulator boot phase (FCEUX vs MesenCE).",
+    "classification": "NON_MANDATORY_TIMING_DIFFERENCE/SPRITE0_DOT_PHASE",
+    "model_approximation": "Renderer draws the nominal deterministic 7-pixel pre-blank extent x=1..7 with the room playfield palette0 colour3 (Room 0 $06; Rooms 0x0E/0x0D/0x0F $0D), x=0 sprite-0 pixel color $0D, remainder of row = room backdrop (RAM $DB).",
+    "why_cycle_exact_not_implemented": "Exact extent requires cycle-level CPU-poll/PPU-dot alignment (sub-scanline pipeline phase) and would introduce cycle-accurate CPU/PPU emulation, explicitly out of scope unless necessary; the residual is non-mandatory (<=7 pixels on one scanline per frame, all other pixels and all gameplay/presentation state exact or state-classified), and current renderer stays deterministic."
+  },
+  "observed_fceux_spans": {
+    "room_0": {
+      "max": 6,
+      "min": 0,
+      "observation_count": 8,
+      "observed_pre_blank_pixel_extents": [
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_observations": [
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 49
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 101
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 49
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 5,
+          "prototype_pre_color": null,
+          "scenario": "s1_move_right",
+          "tick": 30
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 6,
+          "prototype_pre_color": null,
+          "scenario": "s1_move_right",
+          "tick": 60
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 0,
+          "prototype_pre_color": null,
+          "scenario": "s4_key_interaction",
+          "tick": 400
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 3,
+          "prototype_pre_color": null,
+          "scenario": "s4_key_interaction",
+          "tick": 403
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 0,
+          "prototype_pre_color": null,
+          "scenario": "s6_meter_hud",
+          "tick": 400
+        }
+      ]
+    },
+    "room_13": {
+      "max": 5,
+      "min": 1,
+      "observation_count": 20,
+      "observed_pre_blank_pixel_extents": [
+        1,
+        3,
+        5
+      ],
+      "sample_observations": [
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 3,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1093
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 3,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1094
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 1,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1100
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 5,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1150
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 3,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1393
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 3,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1394
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 1,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1400
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 5,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1450
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 1,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1456
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 5,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1458
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 1,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1472
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 3,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1475
+        }
+      ]
+    },
+    "room_14": {
+      "max": 6,
+      "min": 0,
+      "observation_count": 63,
+      "observed_pre_blank_pixel_extents": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_observations": [
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 0,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 690
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 3,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 700
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 701
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 6,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 750
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 2,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 800
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 801
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 6,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 850
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 2,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 900
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 901
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 950
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 0,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 961
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 5,
+          "prototype_pre_color": null,
+          "scenario": "m1_room0e_room0d",
+          "tick": 1000
+        }
+      ]
+    },
+    "room_15": {
+      "max": 6,
+      "min": 0,
+      "observation_count": 40,
+      "observed_pre_blank_pixel_extents": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "sample_observations": [
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 958
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 959
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 960
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 0,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 1001
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 0,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 1101
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 2,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 1201
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 1210
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 6,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 1211
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 0,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 1212
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 2,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 1241
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 6,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 1251
+        },
+        {
+          "backdrop_color": null,
+          "pre_blank_pixels": 4,
+          "prototype_pre_color": null,
+          "scenario": "m3_room0f_lift",
+          "tick": 1269
+        }
+      ]
+    }
+  },
+  "quantitative": {
+    "exact_checkpoints": 155,
+    "total_pixel_checkpoints": 290,
+    "transition_mismatch_pixels_surviving_in_total": 501,
+    "transition_only_classified_checkpoints": 105
+  },
+  "question": "Remaining sprite-0 scanline-192 transition difference (up to 7 pixels).",
+  "rom_and_trace_context": {
+    "handler": "bank8:$80E7-$82A7 waits for sprite-0 hit flag via BIT $2002/V then disables background mid-scanline at $80FF ($2001=0), writes HUD palette/nametable preset, builds HUD OAM calls, then restores rendering.",
+    "phase16_19_reference_analysis": "output/semantic-model-v2/phase-16-19/evidence/ppu_write_trace/raster_analysis.json",
+    "reference_ppu_trace": "output/semantic-model-v2/phase-16-19/evidence/ppu_write_trace/ppu_register_writes_frames895_910.txt",
+    "rom_path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+    "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "schema": "rom-inspector-phase20-23-raster-analysis/1"
+}

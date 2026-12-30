@@ -1,0 +1,35 @@
+{
+  "evidence": {
+    "new_tests": {
+      "errors": 0,
+      "failures": 0,
+      "log": "evidence/tests/pytest_phase24_27.log",
+      "passed": 25,
+      "skipped": 0,
+      "summary": "0 failed, 25 passed (derived from JUnit XML; redirected pytest log omitted summary line)",
+      "tests": 25,
+      "xml": "evidence/tests/pytest_phase24_27.xml"
+    },
+    "new_unexplained_failures": [],
+    "prefix_recheck": {
+      "errors": 0,
+      "failures": 0,
+      "log": "evidence/tests/pytest_historical_prefixes_recheck.log",
+      "passed": 91,
+      "skipped": 0,
+      "summary": "0 failed, 91 passed (derived from JUnit XML; redirected pytest log omitted summary line)",
+      "tests": 91,
+      "xml": "evidence/tests/pytest_historical_prefixes_recheck.xml"
+    },
+    "safe_full": {
+      "deselected": 2,
+      "failed": 21,
+      "passed": 568,
+      "same_failure_set_as_phase20_23_baseline": true
+    }
+  },
+  "explanation": "25 new Phase 24-27 tests pass, historical prefix recheck 91 pass, safe full suite 568 passed / 21 failed / 2 deselected with failure IDs identical to Phase 20-23 baseline and 0 new unexplained failures.",
+  "id": "QG-39",
+  "status": "PASS",
+  "title": "Test suite results"
+}

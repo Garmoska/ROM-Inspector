@@ -1,0 +1,42 @@
+{
+ "schema": "dizzy-phase64-67-save-load-acceptance/1",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "checks": {
+  "seg1_natural_save": {
+   "room_id": 14,
+   "score": 40,
+   "stars_left": 248,
+   "visited_flag0": 1,
+   "restored_flags_equal": true,
+   "pass": true
+  },
+  "save_before_after_quest_interaction": {
+   "dialog_on_use": 12,
+   "score_after_first_use": 10,
+   "repeat_from_before_save_works": true,
+   "reload_after_save_persists_flag_0731": 1,
+   "repeat_use_after_reload_guard_no_duplicate": true,
+   "pass": true
+  },
+  "persistent_world_quest_state": {
+   "flag_0726": 1,
+   "flippers_record_21_active": 144,
+   "pass": true
+  },
+  "star_collection_save_load_revisit": {
+   "stars_left_restored": 244,
+   "flags_preserved_after_revisit": true,
+   "popup_after_revisit": 244,
+   "pass": true
+  },
+  "ending_completed_save": {
+   "ending_completed": 1,
+   "restored_ending_completed": 1,
+   "pass": true
+  }
+ },
+ "natural_segment_save_load_boundary": "Route A1 -> SaveManager seg1 -> fresh Runner load -> Route A2 -> seg2 save; bytes/hashes recorded in natural_routes JSON",
+ "all_pass": true,
+ "note": "Save payload preserves all 990 state variables; no duplicate reward observed in repeated cymbal interaction after reload."
+}

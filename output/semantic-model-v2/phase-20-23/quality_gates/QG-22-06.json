@@ -1,0 +1,12 @@
+{
+  "criteria": "Existing Engine remains authoritative",
+  "evidence": [
+    "tests/game_ir/test_phase20_23_runtime_validation.py",
+    "src/game_ir/runtime/engine.py",
+    "src/game_ir/presentation/renderer_v15.py"
+  ],
+  "explanation": "Presentation consumes read-only vars/events/tick; events meter.hud_redraw/scene.room_loaded/from_map_col are v0.15-only presentation hooks; gameplay interaction/collection/transition/meter values owned by Engine; engine state hashes equal across versions; renderer purity test and real-window gameplay confirm.",
+  "id": "QG-22-06",
+  "name": "Architectural integrity",
+  "status": "PASS"
+}

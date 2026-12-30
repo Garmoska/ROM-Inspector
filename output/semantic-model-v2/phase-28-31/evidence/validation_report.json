@@ -1,0 +1,5116 @@
+{
+  "coverage": {
+    "extracted_coverage": {
+      "missing_data": [],
+      "rooms_extracted": 50,
+      "rooms_total": 50,
+      "unresolved_extraction_fields": [
+        {
+          "detail": "not a bank-1 script stream ($8001)",
+          "field": "aux_pointer_2",
+          "room_id": 16
+        }
+      ]
+    },
+    "playable_coverage": {
+      "data_extracted_not_playable": 1,
+      "fully_playable": 20,
+      "fully_playable_engine_controlled_entry_only": 12,
+      "fully_playable_naturally_validated": 8,
+      "partially_playable": 29,
+      "partially_playable_rooms": [
+        1,
+        5,
+        6,
+        7,
+        11,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    "presentation_coverage": {
+      "fully_reconstructed": 20,
+      "missing_or_unresolved": [
+        1,
+        5,
+        6,
+        7,
+        11,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "partially_reconstructed": 30,
+      "static_validated": 50
+    },
+    "rows": [
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[0]",
+          "playability_ref": "existing reference (Phase 15-27)",
+          "presentation_config": "0",
+          "scene_id": "room_0",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[0]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": true,
+        "play_status": "fully_playable_reference_naturally_validated",
+        "presentation_status": "fully_reconstructed_reference",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x00",
+        "room_id": 0,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$AA2B"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[1]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[1]",
+          "presentation_config": "1",
+          "scene_id": "r01",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[1]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x01",
+        "room_id": 1,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[2]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[2]",
+          "presentation_config": "2",
+          "scene_id": "r02",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[2]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x02",
+        "room_id": 2,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[3]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[3]",
+          "presentation_config": "3",
+          "scene_id": "r03",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[3]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x03",
+        "room_id": 3,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[4]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[4]",
+          "presentation_config": "4",
+          "scene_id": "r04",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[4]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x04",
+        "room_id": 4,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$9A7D"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[5]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[5]",
+          "presentation_config": "5",
+          "scene_id": "r05",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[5]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x05",
+        "room_id": 5,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$9C92"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[6]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[6]",
+          "presentation_config": "6",
+          "scene_id": "r06",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[6]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x06",
+        "room_id": 6,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$9311"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[7]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[7]",
+          "presentation_config": "7",
+          "scene_id": "r07",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[7]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x07",
+        "room_id": 7,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[8]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[8]",
+          "presentation_config": "8",
+          "scene_id": "r08",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[8]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x08",
+        "room_id": 8,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[9]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[9]",
+          "presentation_config": "9",
+          "scene_id": "r09",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[9]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x09",
+        "room_id": 9,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[10]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[10]",
+          "presentation_config": "10",
+          "scene_id": "r0a",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[10]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x0A",
+        "room_id": 10,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[11]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[11]",
+          "presentation_config": "11",
+          "scene_id": "r0b",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[11]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x0B",
+        "room_id": 11,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[12]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[12]",
+          "presentation_config": "12",
+          "scene_id": "r0c",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[12]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x0C",
+        "room_id": 12,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[13]",
+          "playability_ref": "existing reference (Phase 15-27)",
+          "presentation_config": "13",
+          "scene_id": "room_13",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[13]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": true,
+        "play_status": "fully_playable_reference_naturally_validated",
+        "presentation_status": "fully_reconstructed_reference",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x0D",
+        "room_id": 13,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[14]",
+          "playability_ref": "existing reference (Phase 15-27)",
+          "presentation_config": "14",
+          "scene_id": "room_0e",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[14]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": true,
+        "play_status": "fully_playable_reference_naturally_validated",
+        "presentation_status": "fully_reconstructed_reference",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x0E",
+        "room_id": 14,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[15]",
+          "playability_ref": "existing reference (Phase 15-27)",
+          "presentation_config": "15",
+          "scene_id": "room_15",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[15]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": true,
+        "play_status": "fully_playable_reference_naturally_validated",
+        "presentation_status": "fully_reconstructed_reference",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x0F",
+        "room_id": 15,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[16]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[16]",
+          "presentation_config": "16",
+          "scene_id": "r10",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[16]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [
+          "aux_pointer_2 $8001 is not a stream"
+        ],
+        "naturally_observed": false,
+        "play_status": "data_extracted_not_playable_unused_unreferenced_room",
+        "presentation_status": "partially_reconstructed_data_only_unused_room",
+        "reachability_classification": "unused_or_unreferenced",
+        "room_hex": "0x10",
+        "room_id": 16,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[17]",
+          "playability_ref": "existing reference (Phase 15-27)",
+          "presentation_config": "17",
+          "scene_id": "room_11",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[17]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": true,
+        "play_status": "fully_playable_reference_naturally_validated",
+        "presentation_status": "fully_reconstructed_reference",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x11",
+        "room_id": 17,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$949C"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[18]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[18]",
+          "presentation_config": "18",
+          "scene_id": "r12",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[18]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x12",
+        "room_id": 18,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$A845",
+          "$BBC8",
+          "$F50A",
+          "$F9F5"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[19]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[19]",
+          "presentation_config": "19",
+          "scene_id": "r13",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[19]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": true,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x13",
+        "room_id": 19,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$A996"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[20]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[20]",
+          "presentation_config": "20",
+          "scene_id": "r14",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[20]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x14",
+        "room_id": 20,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[21]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[21]",
+          "presentation_config": "21",
+          "scene_id": "r15",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[21]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x15",
+        "room_id": 21,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$952E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[22]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[22]",
+          "presentation_config": "22",
+          "scene_id": "r16",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[22]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x16",
+        "room_id": 22,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[23]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[23]",
+          "presentation_config": "23",
+          "scene_id": "r17",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[23]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x17",
+        "room_id": 23,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$9C0C",
+          "$AAF2",
+          "$F50A"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[24]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[24]",
+          "presentation_config": "24",
+          "scene_id": "r18",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[24]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x18",
+        "room_id": 24,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[25]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[25]",
+          "presentation_config": "25",
+          "scene_id": "r19",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[25]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x19",
+        "room_id": 25,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$9850"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[26]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[26]",
+          "presentation_config": "26",
+          "scene_id": "r1a",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[26]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x1A",
+        "room_id": 26,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[27]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[27]",
+          "presentation_config": "27",
+          "scene_id": "r1b",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[27]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x1B",
+        "room_id": 27,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[28]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[28]",
+          "presentation_config": "28",
+          "scene_id": "r1c",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[28]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x1C",
+        "room_id": 28,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$8E75",
+          "$8FEF",
+          "$F50A"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[29]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[29]",
+          "presentation_config": "29",
+          "scene_id": "r1d",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[29]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x1D",
+        "room_id": 29,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[30]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[30]",
+          "presentation_config": "30",
+          "scene_id": "r1e",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[30]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x1E",
+        "room_id": 30,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$9793",
+          "$F50A"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[31]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[31]",
+          "presentation_config": "31",
+          "scene_id": "r1f",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[31]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x1F",
+        "room_id": 31,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$9AFE"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[32]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[32]",
+          "presentation_config": "32",
+          "scene_id": "r20",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[32]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x20",
+        "room_id": 32,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$9AFE"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[33]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[33]",
+          "presentation_config": "33",
+          "scene_id": "r21",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[33]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x21",
+        "room_id": 33,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$AEEE"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[34]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[34]",
+          "presentation_config": "34",
+          "scene_id": "r22",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[34]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x22",
+        "room_id": 34,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$A4B6"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[35]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[35]",
+          "presentation_config": "35",
+          "scene_id": "r23",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[35]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x23",
+        "room_id": 35,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$B0F2",
+          "$BB7E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[36]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[36]",
+          "presentation_config": "36",
+          "scene_id": "r24",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[36]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x24",
+        "room_id": 36,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$BB7E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[37]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[37]",
+          "presentation_config": "37",
+          "scene_id": "r25",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[37]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x25",
+        "room_id": 37,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$BB7E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[38]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[38]",
+          "presentation_config": "38",
+          "scene_id": "r26",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[38]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x26",
+        "room_id": 38,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$BB7E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[39]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[39]",
+          "presentation_config": "39",
+          "scene_id": "r27",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[39]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x27",
+        "room_id": 39,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$BB7E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[40]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[40]",
+          "presentation_config": "40",
+          "scene_id": "r28",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[40]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x28",
+        "room_id": 40,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$BB7E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[41]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[41]",
+          "presentation_config": "41",
+          "scene_id": "r29",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[41]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x29",
+        "room_id": 41,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$BB7E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[42]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[42]",
+          "presentation_config": "42",
+          "scene_id": "r2a",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[42]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x2A",
+        "room_id": 42,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$9906",
+          "$BB7E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[43]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[43]",
+          "presentation_config": "43",
+          "scene_id": "r2b",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[43]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x2B",
+        "room_id": 43,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [
+          "$BB7E"
+        ],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[44]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[44]",
+          "presentation_config": "44",
+          "scene_id": "r2c",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[44]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "partially_playable_unmodeled_handlers",
+        "presentation_status": "partially_reconstructed_static_complete_dynamic_missing_handlers",
+        "reachability_classification": "reachable_through_special_entry",
+        "room_hex": "0x2C",
+        "room_id": 44,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": true
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[45]",
+          "playability_ref": "existing reference (Phase 15-27)",
+          "presentation_config": "45",
+          "scene_id": "room_2d",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[45]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": true,
+        "play_status": "fully_playable_reference_naturally_validated",
+        "presentation_status": "fully_reconstructed_reference",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x2D",
+        "room_id": 45,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[46]",
+          "playability_ref": "existing reference (Phase 15-27)",
+          "presentation_config": "46",
+          "scene_id": "room_2e",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[46]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": true,
+        "play_status": "fully_playable_reference_naturally_validated",
+        "presentation_status": "fully_reconstructed_reference",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x2E",
+        "room_id": 46,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[47]",
+          "playability_ref": "existing reference (Phase 15-27)",
+          "presentation_config": "47",
+          "scene_id": "room_2f",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[47]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": true,
+        "play_status": "fully_playable_reference_naturally_validated",
+        "presentation_status": "fully_reconstructed_reference",
+        "reachability_classification": "conditionally_reachable",
+        "room_hex": "0x2F",
+        "room_id": 47,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[48]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[48]",
+          "presentation_config": "48",
+          "scene_id": "r30",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[48]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "reachable_through_special_entry",
+        "room_hex": "0x30",
+        "room_id": 48,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      },
+      {
+        "dynamic_presentation_unresolved": [],
+        "evidence": {
+          "audit_ref": "audit/room_audit.json#rooms[49]",
+          "playability_ref": "evidence/validation_report.json#playability.rows[49]",
+          "presentation_config": "49",
+          "scene_id": "r31",
+          "static_validation_ref": "evidence/validation_report.json#static.rows[49]"
+        },
+        "extracted": true,
+        "extraction_unresolved": [],
+        "naturally_observed": false,
+        "play_status": "fully_playable_engine_validated_no_emulator_capture",
+        "presentation_status": "fully_reconstructed_static_and_dynamic",
+        "reachability_classification": "naturally_reachable",
+        "room_hex": "0x31",
+        "room_id": 49,
+        "static_presentation_validated": true,
+        "unmodeled_gameplay": false
+      }
+    ],
+    "schema": "rom-inspector-phase28-31-coverage/1"
+  },
+  "ir_sha256": "ba9c6a55238fb916ffb7e34768c1b89c188c520865354f27b14cc51766543609",
+  "natural_regression": {
+    "common_variables_compared": 771,
+    "elapsed_seconds": 14.77,
+    "event_count_mismatch_count": 0,
+    "event_count_mismatch_ticks": [],
+    "events_hash_equal": true,
+    "final_state": {
+      "player.screen_y": 104,
+      "player.world_x": 366,
+      "scene.room_id": 47,
+      "score": 186
+    },
+    "pass": true,
+    "presentation_mismatch_ticks": [],
+    "scenario": "n1_natural_route_0_to_0x2F",
+    "schema": "rom-inspector-phase28-31-natural-regression/1",
+    "state_mismatch_count": 0,
+    "state_mismatch_ticks": [],
+    "ticks": 7420
+  },
+  "playability": {
+    "classification": "controlled_entry_state_injection_engine_test_only_not_natural",
+    "deterministic_rooms": 42,
+    "partially_playable": 29,
+    "playable_controlled_entry": 13,
+    "rooms_total": 42,
+    "rows": [
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 632,
+          "music.request": 1,
+          "oam.fc11_draw": 37
+        },
+        "final_state": {
+          "player.screen_y": 176,
+          "player.world_x": 58,
+          "scene.room_id": 1,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x01",
+        "room_id": 1,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 36
+        },
+        "started_room": 1,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$AA2B"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 632,
+          "music.request": 1,
+          "oam.fc11_draw": 37
+        },
+        "final_state": {
+          "player.screen_y": 176,
+          "player.world_x": 58,
+          "scene.room_id": 2,
+          "score": 10
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x02",
+        "room_id": 2,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 36
+        },
+        "started_room": 2,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "t02.object_triggered": 1
+        },
+        "final_state": {
+          "player.screen_y": 80,
+          "player.world_x": 58,
+          "scene.room_id": 3,
+          "score": 0
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x03",
+        "room_id": 3,
+        "spawn": {
+          "screen_y": 104,
+          "world_x": 36
+        },
+        "started_room": 3,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 152,
+          "player.world_x": 58,
+          "scene.room_id": 4,
+          "score": 0
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x04",
+        "room_id": 4,
+        "spawn": {
+          "screen_y": 144,
+          "world_x": 36
+        },
+        "started_room": 4,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 633,
+          "music.request": 1,
+          "oam.fc11_draw": 79
+        },
+        "final_state": {
+          "player.screen_y": 176,
+          "player.world_x": 58,
+          "scene.room_id": 5,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x05",
+        "room_id": 5,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 36
+        },
+        "started_room": 5,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$9A7D"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 633,
+          "music.request": 1,
+          "oam.fc11_draw": 79
+        },
+        "final_state": {
+          "player.screen_y": 144,
+          "player.world_x": 138,
+          "scene.room_id": 6,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x06",
+        "room_id": 6,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 116
+        },
+        "started_room": 6,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$9C92"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 176,
+          "player.world_x": 138,
+          "scene.room_id": 7,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x07",
+        "room_id": 7,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 116
+        },
+        "started_room": 7,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$9311"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "scene.exit_transition": 1,
+          "scene.room_loaded": 1,
+          "scene.slot_init": 1
+        },
+        "final_state": {
+          "player.screen_y": 156,
+          "player.world_x": 32324,
+          "scene.room_id": 9,
+          "score": 10
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x08",
+        "room_id": 8,
+        "spawn": {
+          "screen_y": 144,
+          "world_x": 324
+        },
+        "started_room": 8,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "scene.exit_transition": 1,
+          "scene.room_loaded": 1,
+          "scene.slot_init": 1
+        },
+        "final_state": {
+          "player.screen_y": 100,
+          "player.world_x": 32932,
+          "scene.room_id": 10,
+          "score": 10
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x09",
+        "room_id": 9,
+        "spawn": {
+          "screen_y": 88,
+          "world_x": 804
+        },
+        "started_room": 9,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "scene.exit_transition": 1,
+          "scene.room_loaded": 1,
+          "scene.slot_init": 1
+        },
+        "final_state": {
+          "player.screen_y": 156,
+          "player.world_x": 32548,
+          "scene.room_id": 11,
+          "score": 10
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x0A",
+        "room_id": 10,
+        "spawn": {
+          "screen_y": 144,
+          "world_x": 292
+        },
+        "started_room": 10,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 120,
+          "player.world_x": 218,
+          "scene.room_id": 11,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x0B",
+        "room_id": 11,
+        "spawn": {
+          "screen_y": 112,
+          "world_x": 196
+        },
+        "started_room": 11,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": [
+          7
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 184,
+          "player.world_x": 518,
+          "scene.room_id": 12,
+          "score": 0
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x0C",
+        "room_id": 12,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 500
+        },
+        "started_room": 12,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 168,
+          "player.world_x": 58,
+          "scene.room_id": 16,
+          "score": 0
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x10",
+        "room_id": 16,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 36
+        },
+        "started_room": 16,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "scene.exit_transition": 1
+        },
+        "final_state": {
+          "player.screen_y": 179,
+          "player.world_x": 30505,
+          "scene.room_id": 17,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x12",
+        "room_id": 18,
+        "spawn": {
+          "screen_y": 88,
+          "world_x": 300
+        },
+        "started_room": 18,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$949C"
+        ],
+        "unmodeled_t02_handlers": [
+          7
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 112,
+          "player.world_x": 126,
+          "scene.room_id": 19,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x13",
+        "room_id": 19,
+        "spawn": {
+          "screen_y": 88,
+          "world_x": 100
+        },
+        "started_room": 19,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$A845",
+          "$BBC8",
+          "$F50A",
+          "$F9F5"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 144,
+          "player.world_x": 75,
+          "scene.room_id": 20,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x14",
+        "room_id": 20,
+        "spawn": {
+          "screen_y": 128,
+          "world_x": 44
+        },
+        "started_room": 20,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$A996"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 766,
+          "meter.hud_redraw": 9,
+          "unresolved_behavior": 64
+        },
+        "final_state": {
+          "player.screen_y": 168,
+          "player.world_x": 150,
+          "scene.room_id": 21,
+          "score": 0
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x15",
+        "room_id": 21,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 156
+        },
+        "started_room": 21,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "unresolved_behavior": 56
+        },
+        "final_state": {
+          "player.screen_y": 104,
+          "player.world_x": 288,
+          "scene.room_id": 22,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x16",
+        "room_id": 22,
+        "spawn": {
+          "screen_y": 96,
+          "world_x": 284
+        },
+        "started_room": 22,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$952E"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 633,
+          "music.request": 1,
+          "oam.fc11_draw": 39
+        },
+        "final_state": {
+          "player.screen_y": 176,
+          "player.world_x": 122,
+          "scene.room_id": 23,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x17",
+        "room_id": 23,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 100
+        },
+        "started_room": 23,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": [
+          7
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 631,
+          "music.request": 1,
+          "oam.fc11_draw": 39
+        },
+        "final_state": {
+          "player.screen_y": 176,
+          "player.world_x": 162,
+          "scene.room_id": 24,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x18",
+        "room_id": 24,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 140
+        },
+        "started_room": 24,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$9C0C",
+          "$AAF2",
+          "$F50A"
+        ],
+        "unmodeled_t02_handlers": [
+          7
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 695,
+          "meter.hud_redraw": 4,
+          "t02.object_triggered": 1
+        },
+        "final_state": {
+          "player.screen_y": 144,
+          "player.world_x": 172,
+          "scene.room_id": 25,
+          "score": 8
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x19",
+        "room_id": 25,
+        "spawn": {
+          "screen_y": 136,
+          "world_x": 172
+        },
+        "started_room": 25,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 168,
+          "player.world_x": 106,
+          "scene.room_id": 26,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x1A",
+        "room_id": 26,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 84
+        },
+        "started_room": 26,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$9850"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 633,
+          "music.request": 1,
+          "oam.fc11_draw": 39
+        },
+        "final_state": {
+          "player.screen_y": 112,
+          "player.world_x": 202,
+          "scene.room_id": 27,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x1B",
+        "room_id": 27,
+        "spawn": {
+          "screen_y": 104,
+          "world_x": 180
+        },
+        "started_room": 27,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": [
+          11
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "scene.exit_transition": 1,
+          "scene.room_loaded": 1,
+          "scene.slot_init": 1
+        },
+        "final_state": {
+          "player.screen_y": 112,
+          "player.world_x": 37540,
+          "scene.room_id": 29,
+          "score": 10
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x1C",
+        "room_id": 28,
+        "spawn": {
+          "screen_y": 104,
+          "world_x": 964
+        },
+        "started_room": 28,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 112,
+          "player.world_x": 154,
+          "scene.room_id": 29,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x1D",
+        "room_id": 29,
+        "spawn": {
+          "screen_y": 104,
+          "world_x": 132
+        },
+        "started_room": 29,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$8E75",
+          "$8FEF",
+          "$F50A"
+        ],
+        "unmodeled_t02_handlers": [
+          1,
+          11
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 96,
+          "player.world_x": 58,
+          "scene.room_id": 30,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x1E",
+        "room_id": 30,
+        "spawn": {
+          "screen_y": 88,
+          "world_x": 36
+        },
+        "started_room": 30,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": [
+          1,
+          11
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 144,
+          "player.world_x": 218,
+          "scene.room_id": 31,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x1F",
+        "room_id": 31,
+        "spawn": {
+          "screen_y": 136,
+          "world_x": 196
+        },
+        "started_room": 31,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$9793",
+          "$F50A"
+        ],
+        "unmodeled_t02_handlers": [
+          11
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 152,
+          "player.world_x": 130,
+          "scene.room_id": 32,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x20",
+        "room_id": 32,
+        "spawn": {
+          "screen_y": 152,
+          "world_x": 108
+        },
+        "started_room": 32,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$9AFE"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 633,
+          "music.request": 1,
+          "oam.fc11_draw": 39
+        },
+        "final_state": {
+          "player.screen_y": 88,
+          "player.world_x": 122,
+          "scene.room_id": 33,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x21",
+        "room_id": 33,
+        "spawn": {
+          "screen_y": 88,
+          "world_x": 100
+        },
+        "started_room": 33,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$9AFE"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 632,
+          "music.request": 1,
+          "oam.fc11_draw": 69
+        },
+        "final_state": {
+          "player.screen_y": 176,
+          "player.world_x": 122,
+          "scene.room_id": 34,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x22",
+        "room_id": 34,
+        "spawn": {
+          "screen_y": 168,
+          "world_x": 100
+        },
+        "started_room": 34,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$AEEE"
+        ],
+        "unmodeled_t02_handlers": [
+          11
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 633,
+          "music.request": 1,
+          "oam.fc11_draw": 79
+        },
+        "final_state": {
+          "player.screen_y": 112,
+          "player.world_x": 58,
+          "scene.room_id": 35,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x23",
+        "room_id": 35,
+        "spawn": {
+          "screen_y": 104,
+          "world_x": 36
+        },
+        "started_room": 35,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$A4B6"
+        ],
+        "unmodeled_t02_handlers": [
+          7,
+          11
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 633,
+          "music.request": 1,
+          "oam.fc11_draw": 79
+        },
+        "final_state": {
+          "player.screen_y": 160,
+          "player.world_x": 58,
+          "scene.room_id": 36,
+          "score": 10
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x24",
+        "room_id": 36,
+        "spawn": {
+          "screen_y": 152,
+          "world_x": 36
+        },
+        "started_room": 36,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$B0F2",
+          "$BB7E"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 128,
+          "player.world_x": 58,
+          "scene.room_id": 37,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x25",
+        "room_id": 37,
+        "spawn": {
+          "screen_y": 120,
+          "world_x": 36
+        },
+        "started_room": 37,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$BB7E"
+        ],
+        "unmodeled_t02_handlers": [
+          4
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 128,
+          "player.world_x": 58,
+          "scene.room_id": 38,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x26",
+        "room_id": 38,
+        "spawn": {
+          "screen_y": 120,
+          "world_x": 36
+        },
+        "started_room": 38,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$BB7E"
+        ],
+        "unmodeled_t02_handlers": [
+          4
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 128,
+          "player.world_x": 58,
+          "scene.room_id": 39,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x27",
+        "room_id": 39,
+        "spawn": {
+          "screen_y": 120,
+          "world_x": 36
+        },
+        "started_room": 39,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$BB7E"
+        ],
+        "unmodeled_t02_handlers": [
+          4
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 128,
+          "player.world_x": 58,
+          "scene.room_id": 40,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x28",
+        "room_id": 40,
+        "spawn": {
+          "screen_y": 120,
+          "world_x": 36
+        },
+        "started_room": 40,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$BB7E"
+        ],
+        "unmodeled_t02_handlers": [
+          4
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 128,
+          "player.world_x": 58,
+          "scene.room_id": 41,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x29",
+        "room_id": 41,
+        "spawn": {
+          "screen_y": 120,
+          "world_x": 36
+        },
+        "started_room": 41,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$BB7E"
+        ],
+        "unmodeled_t02_handlers": [
+          4
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625
+        },
+        "final_state": {
+          "player.screen_y": 128,
+          "player.world_x": 58,
+          "scene.room_id": 42,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x2A",
+        "room_id": 42,
+        "spawn": {
+          "screen_y": 120,
+          "world_x": 36
+        },
+        "started_room": 42,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$BB7E"
+        ],
+        "unmodeled_t02_handlers": [
+          4
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "t02.object_triggered": 1
+        },
+        "final_state": {
+          "player.screen_y": 128,
+          "player.world_x": 58,
+          "scene.room_id": 43,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x2B",
+        "room_id": 43,
+        "spawn": {
+          "screen_y": 120,
+          "world_x": 36
+        },
+        "started_room": 43,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$9906",
+          "$BB7E"
+        ],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "t02.object_triggered": 1
+        },
+        "final_state": {
+          "player.screen_y": 160,
+          "player.world_x": 58,
+          "scene.room_id": 44,
+          "score": 0
+        },
+        "playability_class": "partially_playable_unmodeled_handlers",
+        "renders": 4,
+        "room_hex": "0x2C",
+        "room_id": 44,
+        "spawn": {
+          "screen_y": 152,
+          "world_x": 36
+        },
+        "started_room": 44,
+        "unmodeled_gameplay": true,
+        "unmodeled_stream_shims": [
+          "$BB7E"
+        ],
+        "unmodeled_t02_handlers": [
+          11
+        ]
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 631,
+          "music.request": 1,
+          "oam.fc11_draw": 39
+        },
+        "final_state": {
+          "player.screen_y": 112,
+          "player.world_x": 58,
+          "scene.room_id": 48,
+          "score": 10
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x30",
+        "room_id": 48,
+        "spawn": {
+          "screen_y": 104,
+          "world_x": 36
+        },
+        "started_room": 48,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      },
+      {
+        "deterministic": true,
+        "error": null,
+        "events": {
+          "apu.register_write": 625,
+          "unresolved_behavior": 64
+        },
+        "final_state": {
+          "player.screen_y": 80,
+          "player.world_x": 111,
+          "scene.room_id": 49,
+          "score": 0
+        },
+        "playability_class": "playable_controlled_entry_validated",
+        "renders": 4,
+        "room_hex": "0x31",
+        "room_id": 49,
+        "spawn": {
+          "screen_y": 88,
+          "world_x": 124
+        },
+        "started_room": 49,
+        "unmodeled_gameplay": false,
+        "unmodeled_stream_shims": [],
+        "unmodeled_t02_handlers": []
+      }
+    ],
+    "schema": "rom-inspector-phase28-31-playability-validation/1"
+  },
+  "schema": "rom-inspector-phase28-31-validation-report/1",
+  "static": {
+    "all_passed": true,
+    "rooms_passed": 50,
+    "rooms_total": 50,
+    "rows": [
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x00",
+        "room_id": 0,
+        "scene_id": "room_0"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x01",
+        "room_id": 1,
+        "scene_id": "r01"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x02",
+        "room_id": 2,
+        "scene_id": "r02"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x03",
+        "room_id": 3,
+        "scene_id": "r03"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x04",
+        "room_id": 4,
+        "scene_id": "r04"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x05",
+        "room_id": 5,
+        "scene_id": "r05"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x06",
+        "room_id": 6,
+        "scene_id": "r06"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x07",
+        "room_id": 7,
+        "scene_id": "r07"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x08",
+        "room_id": 8,
+        "scene_id": "r08"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x09",
+        "room_id": 9,
+        "scene_id": "r09"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x0A",
+        "room_id": 10,
+        "scene_id": "r0a"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x0B",
+        "room_id": 11,
+        "scene_id": "r0b"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x0C",
+        "room_id": 12,
+        "scene_id": "r0c"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x0D",
+        "room_id": 13,
+        "scene_id": "room_13"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x0E",
+        "room_id": 14,
+        "scene_id": "room_0e"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x0F",
+        "room_id": 15,
+        "scene_id": "room_15"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true
+        ],
+        "room_hex": "0x10",
+        "room_id": 16,
+        "scene_id": "r10"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x11",
+        "room_id": 17,
+        "scene_id": "room_11"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x12",
+        "room_id": 18,
+        "scene_id": "r12"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x13",
+        "room_id": 19,
+        "scene_id": "r13"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x14",
+        "room_id": 20,
+        "scene_id": "r14"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x15",
+        "room_id": 21,
+        "scene_id": "r15"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x16",
+        "room_id": 22,
+        "scene_id": "r16"
+      },
+      {
+        "backdrop": 1,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x17",
+        "room_id": 23,
+        "scene_id": "r17"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x18",
+        "room_id": 24,
+        "scene_id": "r18"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x19",
+        "room_id": 25,
+        "scene_id": "r19"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x1A",
+        "room_id": 26,
+        "scene_id": "r1a"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x1B",
+        "room_id": 27,
+        "scene_id": "r1b"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x1C",
+        "room_id": 28,
+        "scene_id": "r1c"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x1D",
+        "room_id": 29,
+        "scene_id": "r1d"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x1E",
+        "room_id": 30,
+        "scene_id": "r1e"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x1F",
+        "room_id": 31,
+        "scene_id": "r1f"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x20",
+        "room_id": 32,
+        "scene_id": "r20"
+      },
+      {
+        "backdrop": 44,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x21",
+        "room_id": 33,
+        "scene_id": "r21"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x22",
+        "room_id": 34,
+        "scene_id": "r22"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x23",
+        "room_id": 35,
+        "scene_id": "r23"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x24",
+        "room_id": 36,
+        "scene_id": "r24"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x25",
+        "room_id": 37,
+        "scene_id": "r25"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true
+        ],
+        "room_hex": "0x26",
+        "room_id": 38,
+        "scene_id": "r26"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true
+        ],
+        "room_hex": "0x27",
+        "room_id": 39,
+        "scene_id": "r27"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x28",
+        "room_id": 40,
+        "scene_id": "r28"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true
+        ],
+        "room_hex": "0x29",
+        "room_id": 41,
+        "scene_id": "r29"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x2A",
+        "room_id": 42,
+        "scene_id": "r2a"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true
+        ],
+        "room_hex": "0x2B",
+        "room_id": 43,
+        "scene_id": "r2b"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x2C",
+        "room_id": 44,
+        "scene_id": "r2c"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x2D",
+        "room_id": 45,
+        "scene_id": "room_2d"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x2E",
+        "room_id": 46,
+        "scene_id": "room_2e"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x2F",
+        "room_id": 47,
+        "scene_id": "room_2f"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x30",
+        "room_id": 48,
+        "scene_id": "r30"
+      },
+      {
+        "backdrop": 13,
+        "data_checks": {
+          "attributes": true,
+          "bg_palette": true,
+          "chr": true,
+          "collision": true,
+          "map_raw": true,
+          "sprite_palette": true,
+          "tilemap_refs": true,
+          "tiles": true
+        },
+        "pass": true,
+        "pixel_mismatches": 0,
+        "playfield_window_checks": [
+          true,
+          true,
+          true
+        ],
+        "room_hex": "0x31",
+        "room_id": 49,
+        "scene_id": "r31"
+      }
+    ],
+    "schema": "rom-inspector-phase28-31-static-presentation-validation/1"
+  },
+  "transitions": {
+    "classification": "controlled_entry_state_injection_engine_test",
+    "exit_list_pass": 67,
+    "exit_list_total": 67,
+    "rows": [
+      {
+        "kind": "exit_list",
+        "room_id": 0,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 0,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 122
+      },
+      {
+        "arrived_room": 14,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 0,
+        "room_id": 0,
+        "status": "pass",
+        "target_room": 14,
+        "transition_id": "room0_to_room0e",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 1,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 1,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 10,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 11,
+        "room_id": 1,
+        "status": "pass",
+        "target_room": 10,
+        "transition_id": "room01_scripted_11",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 2,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 2,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 13,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 16,
+        "room_id": 2,
+        "status": "pass",
+        "target_room": 13,
+        "transition_id": "room02_scripted_16",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 3,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 3,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 13,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 15,
+        "room_id": 3,
+        "status": "pass",
+        "target_room": 13,
+        "transition_id": "room03_scripted_15",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 4,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 4,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 9,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 10,
+        "room_id": 4,
+        "status": "pass",
+        "target_room": 9,
+        "transition_id": "room04_scripted_10",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 5,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 5,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 11,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 12,
+        "room_id": 5,
+        "status": "pass",
+        "target_room": 11,
+        "transition_id": "room05_scripted_12",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 6,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 6,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 8,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 9,
+        "room_id": 6,
+        "status": "pass",
+        "target_room": 8,
+        "transition_id": "room06_scripted_9",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 7,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 7,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 12,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 13,
+        "room_id": 7,
+        "status": "pass",
+        "target_room": 12,
+        "transition_id": "room07_scripted_13",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 8,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 9,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 8,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 9,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 464
+      },
+      {
+        "arrived_room": 6,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 1,
+        "room_id": 8,
+        "status": "pass",
+        "target_room": 6,
+        "transition_id": "room08_scripted_1",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 8,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 9,
+        "side": "top",
+        "status": "pass",
+        "target_room": 8,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 592
+      },
+      {
+        "arrived_room": 10,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 9,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 10,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 592
+      },
+      {
+        "arrived_room": 4,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 2,
+        "room_id": 9,
+        "status": "pass",
+        "target_room": 4,
+        "transition_id": "room09_scripted_2",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 9,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 10,
+        "side": "top",
+        "status": "pass",
+        "target_room": 9,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 720
+      },
+      {
+        "arrived_room": 11,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 10,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 11,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 720
+      },
+      {
+        "arrived_room": 1,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 3,
+        "room_id": 10,
+        "status": "pass",
+        "target_room": 1,
+        "transition_id": "room0a_scripted_3",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 10,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 11,
+        "side": "top",
+        "status": "pass",
+        "target_room": 10,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 848
+      },
+      {
+        "arrived_room": 12,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 11,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 12,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 848
+      },
+      {
+        "arrived_room": 5,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 4,
+        "room_id": 11,
+        "status": "pass",
+        "target_room": 5,
+        "transition_id": "room0b_scripted_4",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 11,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 12,
+        "side": "top",
+        "status": "pass",
+        "target_room": 11,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 992
+      },
+      {
+        "arrived_room": 13,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 12,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 13,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 992
+      },
+      {
+        "arrived_room": 7,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 5,
+        "room_id": 12,
+        "status": "pass",
+        "target_room": 7,
+        "transition_id": "room0c_scripted_5",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 12,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 13,
+        "side": "top",
+        "status": "pass",
+        "target_room": 12,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1104
+      },
+      {
+        "arrived_room": 14,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 13,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 14,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1104
+      },
+      {
+        "arrived_room": 2,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 6,
+        "room_id": 13,
+        "status": "pass",
+        "target_room": 2,
+        "transition_id": "room0d_scripted_6",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 3,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 14,
+        "room_id": 13,
+        "status": "pass",
+        "target_room": 3,
+        "transition_id": "room0d_scripted_14",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 13,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 14,
+        "side": "top",
+        "status": "pass",
+        "target_room": 13,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1248
+      },
+      {
+        "arrived_room": 15,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 14,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 15,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1248
+      },
+      {
+        "arrived_room": 0,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 8,
+        "room_id": 14,
+        "status": "pass",
+        "target_room": 0,
+        "transition_id": "room0e_to_room0",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 14,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 15,
+        "side": "top",
+        "status": "pass",
+        "target_room": 14,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1360
+      },
+      {
+        "arrived_room": 19,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 15,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 19,
+        "threshold": 500,
+        "trigger_tick": 1,
+        "world_x": 500
+      },
+      {
+        "arrived_room": 17,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 15,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 17,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1360
+      },
+      {
+        "arrived_room": 17,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 16,
+        "side": "top",
+        "status": "pass",
+        "target_room": 17,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 128
+      },
+      {
+        "arrived_room": 46,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 16,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 46,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 128
+      },
+      {
+        "arrived_room": 15,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 17,
+        "side": "top",
+        "status": "pass",
+        "target_room": 15,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 896
+      },
+      {
+        "arrived_room": 45,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 17,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 45,
+        "threshold": 1000,
+        "trigger_tick": 1,
+        "world_x": 1000
+      },
+      {
+        "arrived_room": 18,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 17,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 18,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1001
+      },
+      {
+        "arrived_room": 17,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 18,
+        "side": "top",
+        "status": "pass",
+        "target_room": 17,
+        "threshold": 300,
+        "trigger_tick": 1,
+        "world_x": 300
+      },
+      {
+        "arrived_room": 24,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 18,
+        "side": "top",
+        "status": "pass",
+        "target_room": 24,
+        "threshold": 4900,
+        "trigger_tick": 1,
+        "world_x": 3071
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 18,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 51
+      },
+      {
+        "arrived_room": 21,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 18,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 21,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1536
+      },
+      {
+        "arrived_room": 29,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 19,
+        "side": "top",
+        "status": "pass",
+        "target_room": 29,
+        "threshold": 500,
+        "trigger_tick": 1,
+        "world_x": 500
+      },
+      {
+        "arrived_room": 15,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 19,
+        "side": "top",
+        "status": "pass",
+        "target_room": 15,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 768
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 19,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 126
+      },
+      {
+        "arrived_room": 23,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 20,
+        "side": "top",
+        "status": "pass",
+        "target_room": 23,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 320
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 20,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 18,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 21,
+        "side": "top",
+        "status": "pass",
+        "target_room": 18,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1024
+      },
+      {
+        "arrived_room": 22,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 21,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 22,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1024
+      },
+      {
+        "arrived_room": 21,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 22,
+        "side": "top",
+        "status": "pass",
+        "target_room": 21,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1024
+      },
+      {
+        "arrived_room": 49,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 22,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 49,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1024
+      },
+      {
+        "arrived_room": 21,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 23,
+        "side": "top",
+        "status": "pass",
+        "target_room": 21,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1024
+      },
+      {
+        "arrived_room": 24,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 23,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 24,
+        "threshold": 500,
+        "trigger_tick": 1,
+        "world_x": 500
+      },
+      {
+        "arrived_room": 20,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 23,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 20,
+        "threshold": 1300,
+        "trigger_tick": 1,
+        "world_x": 1300
+      },
+      {
+        "arrived_room": 30,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 23,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 30,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1301
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 24,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 33,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 24,
+        "side": "top",
+        "status": "pass",
+        "target_room": 33,
+        "threshold": 1500,
+        "trigger_tick": 1,
+        "world_x": 1500
+      },
+      {
+        "arrived_room": 23,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 24,
+        "side": "top",
+        "status": "pass",
+        "target_room": 23,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1501
+      },
+      {
+        "arrived_room": 18,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 24,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 18,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1024
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 25,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 26,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 25,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 26,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 640
+      },
+      {
+        "arrived_room": 25,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 26,
+        "side": "top",
+        "status": "pass",
+        "target_room": 25,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 640
+      },
+      {
+        "arrived_room": 31,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 26,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 31,
+        "threshold": 100,
+        "trigger_tick": 1,
+        "world_x": 100
+      },
+      {
+        "arrived_room": 27,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 26,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 27,
+        "threshold": 1160,
+        "trigger_tick": 1,
+        "world_x": 1160
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 26,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 127
+      },
+      {
+        "arrived_room": 26,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 27,
+        "side": "top",
+        "status": "pass",
+        "target_room": 26,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 640
+      },
+      {
+        "arrived_room": 28,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 27,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 28,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 640
+      },
+      {
+        "arrived_room": 27,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 28,
+        "side": "top",
+        "status": "pass",
+        "target_room": 27,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 640
+      },
+      {
+        "arrived_room": 29,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 28,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 29,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 640
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 29,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 29,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 124
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 29,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 19,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 29,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 19,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1280
+      },
+      {
+        "arrived_room": 42,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 18,
+        "room_id": 29,
+        "status": "pass",
+        "target_room": 42,
+        "transition_id": "room1d_scripted_18",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 43,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 19,
+        "room_id": 29,
+        "status": "pass",
+        "target_room": 43,
+        "transition_id": "room1d_scripted_19",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 40,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 24,
+        "room_id": 29,
+        "status": "pass",
+        "target_room": 40,
+        "transition_id": "room1d_scripted_24",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 39,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 25,
+        "room_id": 29,
+        "status": "pass",
+        "target_room": 39,
+        "transition_id": "room1d_scripted_25",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 38,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 27,
+        "room_id": 29,
+        "status": "pass",
+        "target_room": 38,
+        "transition_id": "room1d_scripted_27",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 37,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 29,
+        "room_id": 29,
+        "status": "pass",
+        "target_room": 37,
+        "transition_id": "room1d_scripted_29",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 23,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 30,
+        "side": "top",
+        "status": "pass",
+        "target_room": 23,
+        "threshold": 190,
+        "trigger_tick": 1,
+        "world_x": 190
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 30,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 30,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 126
+      },
+      {
+        "arrived_room": 31,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 30,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 31,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1280
+      },
+      {
+        "arrived_room": 43,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 20,
+        "room_id": 30,
+        "status": "pass",
+        "target_room": 43,
+        "transition_id": "room1e_scripted_20",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 41,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 21,
+        "room_id": 30,
+        "status": "pass",
+        "target_room": 41,
+        "transition_id": "room1e_scripted_21",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 39,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 26,
+        "room_id": 30,
+        "status": "pass",
+        "target_room": 39,
+        "transition_id": "room1e_scripted_26",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 38,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 28,
+        "room_id": 30,
+        "status": "pass",
+        "target_room": 38,
+        "transition_id": "room1e_scripted_28",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 31,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 26,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 31,
+        "side": "top",
+        "status": "pass",
+        "target_room": 26,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 2976
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 31,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 30,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 31,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 30,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 1536
+      },
+      {
+        "arrived_room": 42,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 17,
+        "room_id": 31,
+        "status": "pass",
+        "target_room": 42,
+        "transition_id": "room1f_scripted_17",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 41,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 22,
+        "room_id": 31,
+        "status": "pass",
+        "target_room": 41,
+        "transition_id": "room1f_scripted_22",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 40,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 23,
+        "room_id": 31,
+        "status": "pass",
+        "target_room": 40,
+        "transition_id": "room1f_scripted_23",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 37,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 30,
+        "room_id": 31,
+        "status": "pass",
+        "target_room": 37,
+        "transition_id": "room1f_scripted_30",
+        "trigger_tick": 1
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 32,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 33,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 32,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 33,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 512
+      },
+      {
+        "arrived_room": 36,
+        "kind": "scripted_transition",
+        "loaded": true,
+        "record_index": 7,
+        "room_id": 32,
+        "status": "pass",
+        "target_room": 36,
+        "transition_id": "room20_scripted_7",
+        "trigger_tick": 1
+      },
+      {
+        "arrived_room": 32,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 33,
+        "side": "top",
+        "status": "pass",
+        "target_room": 32,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 512
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 33,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 50
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 34,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 34,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 123
+      },
+      {
+        "arrived_room": 35,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 34,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 35,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 640
+      },
+      {
+        "arrived_room": 34,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 35,
+        "side": "top",
+        "status": "pass",
+        "target_room": 34,
+        "threshold": 330,
+        "trigger_tick": 1,
+        "world_x": 330
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 35,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 34,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 35,
+        "side": "top",
+        "status": "pass",
+        "target_room": 34,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 641
+      },
+      {
+        "arrived_room": 36,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 35,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 36,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 640
+      },
+      {
+        "arrived_room": 35,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 36,
+        "side": "top",
+        "status": "pass",
+        "target_room": 35,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 640
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 36,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 37,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 37,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 38,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 38,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 39,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 39,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 40,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 40,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 41,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 41,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 42,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 42,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 43,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 43,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 48,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 44,
+        "side": "top",
+        "status": "pass",
+        "target_room": 48,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 512
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 44,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 17,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 45,
+        "side": "top",
+        "status": "pass",
+        "target_room": 17,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 960
+      },
+      {
+        "arrived_room": 46,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 45,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 46,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 960
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 46,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 125
+      },
+      {
+        "arrived_room": 45,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 46,
+        "side": "top",
+        "status": "pass",
+        "target_room": 45,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 960
+      },
+      {
+        "arrived_room": 47,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 46,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 47,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 960
+      },
+      {
+        "arrived_room": 46,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 47,
+        "side": "top",
+        "status": "pass",
+        "target_room": 46,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 960
+      },
+      {
+        "arrived_room": 47,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 47,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 47,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 960
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 48,
+        "side": "top",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      },
+      {
+        "arrived_room": 44,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 48,
+        "side": "bottom",
+        "status": "pass",
+        "target_room": 44,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 512
+      },
+      {
+        "arrived_room": 22,
+        "kind": "exit_list",
+        "loaded": true,
+        "room_id": 49,
+        "side": "top",
+        "status": "pass",
+        "target_room": 22,
+        "threshold": 65535,
+        "trigger_tick": 1,
+        "world_x": 256
+      },
+      {
+        "kind": "exit_list",
+        "room_id": 49,
+        "side": "bottom",
+        "skipped": true,
+        "status": "unmodeled_special_or_block",
+        "target_room": 255
+      }
+    ],
+    "schema": "rom-inspector-phase28-31-transition-validation/1",
+    "scripted_pass": 31,
+    "scripted_total": 31
+  }
+}

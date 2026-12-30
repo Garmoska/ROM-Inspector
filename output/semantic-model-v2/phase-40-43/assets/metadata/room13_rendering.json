@@ -1,0 +1,57 @@
+{
+  "ambient_b8c5_draw": {
+    "attr": 3,
+    "quad": "D7DD 2x2",
+    "source_cpu": "$BA4B-$BAC9",
+    "tile_base_anim": "0xC0 + ((frame>>3)&1)*4",
+    "tile_base_star": 188,
+    "y_table_cpu": "$B86E+cooldown"
+  },
+  "bg_palette_ref": "palette.room13_bg",
+  "chr_resource": "chr.room13",
+  "evidence_refs": [
+    "bank1:$9734-$984E",
+    "bank1:$8E94",
+    "bank0:$87E4-$882C",
+    "bank0:$BA4B-$BAC9"
+  ],
+  "hidden_secret_draw": {
+    "attr": 16,
+    "source_cpu": "bank13 $B31F loop",
+    "sprites": 1,
+    "tile_cpu": "animation tile $50/$52 (frame-dependent)"
+  },
+  "room_id": 13,
+  "room_script_stream_ref": "table.aux_script_stream_room13",
+  "schema": "rom-inspector-phase12-room13-rendering/1",
+  "script_meter_objects_draw": {
+    "attr_cpu": "$87FA-$8802 (((frame<<2)&$40)|1)",
+    "meter_add": 2,
+    "source_cpu": "$87E4-$882C",
+    "sprites_per_object": 2,
+    "tile_base_cpu": "$8804-$880D ((frame>>2)&2)+$84",
+    "y_values": "param_y-8 and param_y"
+  },
+  "sprite_palette_ref": "palette.room13_sprites",
+  "t02_handler6_draw": {
+    "attr_cpu": "$9800-$980C (table byte 5; +$40 when direction == 1)",
+    "direction_table": "$8E99/$8E9A? $8E98+param*8+5 attr, +4 screen_y, +6 interval, +7 meter",
+    "draw_rules": "D931 when direction == 1 (tile base+1 at x, base at x+8, attr|=$40); D8D8 when direction == $FF (base at x, base+1 at x+8); in-range when ((screen_x_hi+1)&0xFF) < 3; 2 sprites (or wrap path)",
+    "entry_3": {
+      "meter_add": 6,
+      "move_interval": 2,
+      "screen_y": 144,
+      "sprite_attr": 2,
+      "table_bytes_hex": "c003b00490020206",
+      "table_entry_index": 3,
+      "x_max": 1200,
+      "x_min": 960
+    },
+    "source_cpu": "$9734-$984E",
+    "sprite_y_table_cpu": "$8E98+param*8",
+    "tile_base_cpu": "$9811-$9819 (+$9C, +2 on odd frame bit1)",
+    "tile_base_even": 156,
+    "tile_base_odd": 158
+  },
+  "tilemap_ref": "tilemap.room13"
+}

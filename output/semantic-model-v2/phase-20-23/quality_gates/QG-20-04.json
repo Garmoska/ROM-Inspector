@@ -1,0 +1,12 @@
+{
+  "criteria": "Remaining transition difference resolved or technically justified",
+  "evidence": [
+    "evidence/ppu_write_trace/raster_analysis.json",
+    "docs/SCANLINE_192_TIMING.md",
+    "evidence/comparison/summary.json"
+  ],
+  "explanation": "Difference traced to sprite-0 hit/CPU poll/PPU dot phase; observed extents 0..6 (Phase16-19 up to7); nominal 7-pixel deterministic approximation retained and justified (exactness would require cycle-accurate CPU/PPU emulation, out of scope). Classification non-mandatory; 0 unclassified pixels.",
+  "id": "QG-20-04",
+  "name": "Scanline transition",
+  "status": "PASS"
+}

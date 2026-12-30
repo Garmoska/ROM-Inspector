@@ -1,0 +1,39 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "presentation",
+      "handler_bank": 0,
+      "handler_cpu": "$A2EA",
+      "handler_shim_cpu": "$A2EA",
+      "kind": "decor_animation",
+      "note": "decor CHR animation B2=0x0C table $A3F6",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 41706,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 1,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 2
+    }
+  ],
+  "room_hex": "0x1C",
+  "room_id": 28,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$ADB7",
+  "stream_length": 6,
+  "stream_resource": "table.aux_script_stream_r1c",
+  "terminator_hex": "0000"
+}

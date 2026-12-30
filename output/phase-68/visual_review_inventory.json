@@ -1,0 +1,117 @@
+{
+ "schema": "dizzy-phase68-visual-review-inventory/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "screenshots": [
+  {
+   "file": "01_title.png",
+   "description": "Title screen: New Game / Options / Exit",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "02_gameplay_room0.png",
+   "description": "New game in room 0x00 with player, HUD score/lives and treehouse interior",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "03_dialogue_overlay.png",
+   "description": "Modal dialogue overlay (A/Enter advance)",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "04_pause_menu.png",
+   "description": "Pause menu: Resume / Restart / Save Game / Return to Title",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "05_ending_page1.png",
+   "description": "Ending credits page 1/8 (controlled ending-ready state)",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "06_bank9_showdown_play.png",
+   "description": "Bank 9 Showdown gameplay (controlled entry)",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "07_bank10_bubble_play.png",
+   "description": "Bank 10 Bubble Dizzy gameplay (controlled entry)",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "08_bank11_archery_play.png",
+   "description": "Bank 11 Archery gameplay (controlled entry doorway state)",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "09_bank13_minecart_play.png",
+   "description": "Bank 13 Mine Cart gameplay (controlled entry)",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "10_bank14_rapids_play.png",
+   "description": "Bank 14 Down the Rapids gameplay (controlled entry)",
+   "size": [
+    256,
+    224
+   ]
+  },
+  {
+   "file": "release_audio.png",
+   "description": "Packaged release screenshot from clean-directory validation"
+  },
+  {
+   "file": "release_play.png",
+   "description": "Packaged release screenshot from clean-directory validation"
+  },
+  {
+   "file": "release_title.png",
+   "description": "Packaged release screenshot from clean-directory validation"
+  }
+ ],
+ "observations": {
+  "title_gameplay_dialogue_pause_ending": "Readable title/menu, room 0 gameplay, dialogue overlay, pause menu and ending page rendered at 256x224.",
+  "minigames": "Bank 10 (OXYGEN HUD), Bank 11 archery, Bank 13 mine cart and Bank 14 rapids render recognizable sprites/HUDs; Bank 9 capture shows sprites (Dizzy) and DAMAGE label over a black backdrop (minimal background presentation; logic playable).",
+  "release_screenshots": [
+   "release_title.png",
+   "release_play.png",
+   "release_audio.png"
+  ]
+ },
+ "material_usability_blockers": [],
+ "residuals": [
+  "Bank 9 background tilemap presentation minimal in captured frames",
+  "Bank 12 checkpoint screen residual carried from Phase 64-67",
+  "Cast/credits backdrop approximation carried from Phase 64-67"
+ ]
+}

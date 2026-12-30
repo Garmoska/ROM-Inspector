@@ -1,0 +1,656 @@
+{
+  "environment": {
+    "methodology": "identical protocol across v0.18/v0.19/v0.20: 50-tick warm-up before tick benchmark; per metric S samples with median and min/max (dispersion) reported; durations as listed in each metric key; room loads construct Room0Session with cached loader validation then controlled entry; minigame init = _invoke_special_entry(entry), minigame tick = 120 engine steps after controlled entry with no input; render/end-to-end use Room0Session.render().",
+    "platform": "win32",
+    "python": "3.13.14",
+    "samples": 5
+  },
+  "notes": [
+    "v0.20 adds literal mini-game bank13 state machine and v0.20 bank9 ordering check; main-game code path unchanged.",
+    "Room0Session loads v0.20 IR (~50 KB larger due to ROM data window tables); expected small JSON load delta.",
+    "Minigame presentation remains main-game renderer only; render metrics are room 0."
+  ],
+  "ratios": {
+    "v0.20_over_v0.18": {
+      "end_to_end_10_median": 1.0027,
+      "render_10_median": 0.9935,
+      "room_load_median": {
+        "0x00": 0.9879,
+        "0x11": 1.0145,
+        "0x13": 1.0397,
+        "0x2F": 1.047
+      },
+      "state_hash_500_median": 1.0885,
+      "tick_300_median": 1.0541
+    },
+    "v0.20_over_v0.19": {
+      "end_to_end_10_median": 0.9886,
+      "minigame_tick_120_median": {
+        "10": 1.0324,
+        "11": 1.0333,
+        "13": 1.1068,
+        "14": 0.9639,
+        "9": 1.0014
+      },
+      "render_10_median": 1.0004,
+      "room_load_median": {
+        "0x00": 1.0314,
+        "0x11": 1.0334,
+        "0x13": 1.0387,
+        "0x2F": 1.0509
+      },
+      "state_hash_500_median": 1.0038,
+      "tick_300_median": 1.0182
+    }
+  },
+  "results": {
+    "v0.18.0": {
+      "differential_replay": {
+        "overhead_ratio_median": 1.4422,
+        "plain_replay_300_ticks": {
+          "max": 0.082547,
+          "median": 0.080038,
+          "min": 0.079344,
+          "samples": [
+            0.082547,
+            0.079344,
+            0.080038
+          ]
+        },
+        "replay_with_per_tick_state_hash_300_ticks": {
+          "max": 0.117794,
+          "median": 0.115432,
+          "min": 0.115369,
+          "samples": [
+            0.117794,
+            0.115369,
+            0.115432
+          ]
+        }
+      },
+      "end_to_end_10_frames_seconds": {
+        "max": 0.252647,
+        "median": 0.252492,
+        "min": 0.252344,
+        "samples": [
+          0.252647,
+          0.252344,
+          0.252492
+        ]
+      },
+      "ir_version": "0.18.0",
+      "label": "v0.18.0",
+      "minigame": {},
+      "presentation_state_10_seconds": {
+        "max": 0.002925,
+        "median": 0.002535,
+        "min": 0.002525,
+        "samples": [
+          0.002925,
+          0.002525,
+          0.002535
+        ]
+      },
+      "render_10_frames_seconds": {
+        "max": 0.251499,
+        "median": 0.250445,
+        "min": 0.247244,
+        "samples": [
+          0.250445,
+          0.251499,
+          0.247244
+        ]
+      },
+      "room_load_seconds": {
+        "0x00": {
+          "max": 0.127074,
+          "median": 0.124774,
+          "min": 0.122413,
+          "samples": [
+            0.127074,
+            0.124774,
+            0.122413
+          ]
+        },
+        "0x11": {
+          "max": 0.121742,
+          "median": 0.121564,
+          "min": 0.120822,
+          "samples": [
+            0.121564,
+            0.121742,
+            0.120822
+          ]
+        },
+        "0x13": {
+          "max": 0.118988,
+          "median": 0.118845,
+          "min": 0.118137,
+          "samples": [
+            0.118137,
+            0.118845,
+            0.118988
+          ]
+        },
+        "0x2F": {
+          "max": 0.123205,
+          "median": 0.118175,
+          "min": 0.116946,
+          "samples": [
+            0.123205,
+            0.116946,
+            0.118175
+          ]
+        }
+      },
+      "sha256": "43eb0dd4dc2338f5f8002f5dc59a1b1f0fd312e16315c06d820a28e67929e402",
+      "state_hash_500_seconds": {
+        "max": 0.056455,
+        "median": 0.056056,
+        "min": 0.055865,
+        "samples": [
+          0.056455,
+          0.055969,
+          0.056056,
+          0.055865,
+          0.056315
+        ]
+      },
+      "tick_300_seconds": {
+        "max": 0.087948,
+        "median": 0.084618,
+        "min": 0.081811,
+        "samples": [
+          0.081811,
+          0.08485,
+          0.084618,
+          0.08286,
+          0.087948
+        ]
+      }
+    },
+    "v0.19.0": {
+      "differential_replay": {
+        "overhead_ratio_median": 1.436,
+        "plain_replay_300_ticks": {
+          "max": 0.088548,
+          "median": 0.086268,
+          "min": 0.085723,
+          "samples": [
+            0.086268,
+            0.085723,
+            0.088548
+          ]
+        },
+        "replay_with_per_tick_state_hash_300_ticks": {
+          "max": 0.124556,
+          "median": 0.123884,
+          "min": 0.123718,
+          "samples": [
+            0.124556,
+            0.123884,
+            0.123718
+          ]
+        }
+      },
+      "end_to_end_10_frames_seconds": {
+        "max": 0.258228,
+        "median": 0.256092,
+        "min": 0.25359,
+        "samples": [
+          0.258228,
+          0.25359,
+          0.256092
+        ]
+      },
+      "ir_version": "0.19.0",
+      "label": "v0.19.0",
+      "minigame": {
+        "10": {
+          "entry": "0x7F",
+          "init_seconds": {
+            "max": 7.4e-05,
+            "median": 4.8e-05,
+            "min": 4.6e-05,
+            "samples": [
+              4.8e-05,
+              7.4e-05,
+              4.6e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.021459,
+            "median": 0.020931,
+            "min": 0.020818,
+            "samples": [
+              0.020818,
+              0.021459,
+              0.020931
+            ]
+          }
+        },
+        "11": {
+          "entry": "0x7C",
+          "init_seconds": {
+            "max": 5.6e-05,
+            "median": 5.2e-05,
+            "min": 5.1e-05,
+            "samples": [
+              5.2e-05,
+              5.6e-05,
+              5.1e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.020856,
+            "median": 0.020672,
+            "min": 0.020514,
+            "samples": [
+              0.020514,
+              0.020856,
+              0.020672
+            ]
+          }
+        },
+        "13": {
+          "entry": "0x7D",
+          "init_seconds": {
+            "max": 5e-05,
+            "median": 5e-05,
+            "min": 4.8e-05,
+            "samples": [
+              5e-05,
+              5e-05,
+              4.8e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.021591,
+            "median": 0.021058,
+            "min": 0.020969,
+            "samples": [
+              0.021591,
+              0.021058,
+              0.020969
+            ]
+          }
+        },
+        "14": {
+          "entry": "0x7E",
+          "init_seconds": {
+            "max": 5e-05,
+            "median": 4.8e-05,
+            "min": 4.8e-05,
+            "samples": [
+              4.8e-05,
+              5e-05,
+              4.8e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.022417,
+            "median": 0.022217,
+            "min": 0.020841,
+            "samples": [
+              0.022217,
+              0.020841,
+              0.022417
+            ]
+          }
+        },
+        "9": {
+          "entry": "0x7B",
+          "init_seconds": {
+            "max": 6.6e-05,
+            "median": 6e-05,
+            "min": 4.9e-05,
+            "samples": [
+              6.6e-05,
+              6e-05,
+              4.9e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.021903,
+            "median": 0.021259,
+            "min": 0.020856,
+            "samples": [
+              0.021903,
+              0.020856,
+              0.021259
+            ]
+          }
+        }
+      },
+      "presentation_state_10_seconds": {
+        "max": 0.003113,
+        "median": 0.002769,
+        "min": 0.002712,
+        "samples": [
+          0.003113,
+          0.002769,
+          0.002712
+        ]
+      },
+      "render_10_frames_seconds": {
+        "max": 0.251415,
+        "median": 0.248722,
+        "min": 0.247651,
+        "samples": [
+          0.247651,
+          0.248722,
+          0.251415
+        ]
+      },
+      "room_load_seconds": {
+        "0x00": {
+          "max": 0.120645,
+          "median": 0.119512,
+          "min": 0.117841,
+          "samples": [
+            0.120645,
+            0.119512,
+            0.117841
+          ]
+        },
+        "0x11": {
+          "max": 0.119505,
+          "median": 0.119336,
+          "min": 0.116851,
+          "samples": [
+            0.116851,
+            0.119336,
+            0.119505
+          ]
+        },
+        "0x13": {
+          "max": 0.120357,
+          "median": 0.118956,
+          "min": 0.117305,
+          "samples": [
+            0.117305,
+            0.120357,
+            0.118956
+          ]
+        },
+        "0x2F": {
+          "max": 0.118522,
+          "median": 0.117742,
+          "min": 0.117638,
+          "samples": [
+            0.117638,
+            0.118522,
+            0.117742
+          ]
+        }
+      },
+      "sha256": "5207a81e17f6d6de03cf26d57e301e1bdbf94575f62042e518c21b6a7086bcaa",
+      "state_hash_500_seconds": {
+        "max": 0.061007,
+        "median": 0.060789,
+        "min": 0.060575,
+        "samples": [
+          0.060676,
+          0.061007,
+          0.060575,
+          0.060789,
+          0.060983
+        ]
+      },
+      "tick_300_seconds": {
+        "max": 0.092519,
+        "median": 0.087606,
+        "min": 0.087261,
+        "samples": [
+          0.087261,
+          0.087606,
+          0.087295,
+          0.089329,
+          0.092519
+        ]
+      }
+    },
+    "v0.20.0": {
+      "differential_replay": {
+        "overhead_ratio_median": 1.448,
+        "plain_replay_300_ticks": {
+          "max": 0.088046,
+          "median": 0.087006,
+          "min": 0.086452,
+          "samples": [
+            0.088046,
+            0.086452,
+            0.087006
+          ]
+        },
+        "replay_with_per_tick_state_hash_300_ticks": {
+          "max": 0.129483,
+          "median": 0.125981,
+          "min": 0.125713,
+          "samples": [
+            0.125981,
+            0.129483,
+            0.125713
+          ]
+        }
+      },
+      "end_to_end_10_frames_seconds": {
+        "max": 0.254927,
+        "median": 0.253182,
+        "min": 0.252534,
+        "samples": [
+          0.253182,
+          0.254927,
+          0.252534
+        ]
+      },
+      "ir_version": "0.20.0",
+      "label": "v0.20.0",
+      "minigame": {
+        "10": {
+          "entry": "0x7F",
+          "init_seconds": {
+            "max": 4.8e-05,
+            "median": 4.7e-05,
+            "min": 4.6e-05,
+            "samples": [
+              4.7e-05,
+              4.6e-05,
+              4.8e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.022009,
+            "median": 0.021609,
+            "min": 0.021009,
+            "samples": [
+              0.022009,
+              0.021009,
+              0.021609
+            ]
+          }
+        },
+        "11": {
+          "entry": "0x7C",
+          "init_seconds": {
+            "max": 5.3e-05,
+            "median": 5.2e-05,
+            "min": 5.2e-05,
+            "samples": [
+              5.2e-05,
+              5.2e-05,
+              5.3e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.022059,
+            "median": 0.02136,
+            "min": 0.020796,
+            "samples": [
+              0.022059,
+              0.02136,
+              0.020796
+            ]
+          }
+        },
+        "13": {
+          "entry": "0x7D",
+          "init_seconds": {
+            "max": 9.9e-05,
+            "median": 8.7e-05,
+            "min": 8.7e-05,
+            "samples": [
+              9.9e-05,
+              8.7e-05,
+              8.7e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.023864,
+            "median": 0.023306,
+            "min": 0.023065,
+            "samples": [
+              0.023065,
+              0.023864,
+              0.023306
+            ]
+          }
+        },
+        "14": {
+          "entry": "0x7E",
+          "init_seconds": {
+            "max": 5.4e-05,
+            "median": 5.1e-05,
+            "min": 5e-05,
+            "samples": [
+              5.4e-05,
+              5e-05,
+              5.1e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.022636,
+            "median": 0.021414,
+            "min": 0.021175,
+            "samples": [
+              0.021175,
+              0.021414,
+              0.022636
+            ]
+          }
+        },
+        "9": {
+          "entry": "0x7B",
+          "init_seconds": {
+            "max": 6.6e-05,
+            "median": 6.2e-05,
+            "min": 5.3e-05,
+            "samples": [
+              5.3e-05,
+              6.6e-05,
+              6.2e-05
+            ]
+          },
+          "tick_120_seconds": {
+            "max": 0.023757,
+            "median": 0.021288,
+            "min": 0.021179,
+            "samples": [
+              0.023757,
+              0.021179,
+              0.021288
+            ]
+          }
+        }
+      },
+      "presentation_state_10_seconds": {
+        "max": 0.003055,
+        "median": 0.002754,
+        "min": 0.002734,
+        "samples": [
+          0.003055,
+          0.002754,
+          0.002734
+        ]
+      },
+      "render_10_frames_seconds": {
+        "max": 0.248942,
+        "median": 0.248815,
+        "min": 0.24664,
+        "samples": [
+          0.248815,
+          0.248942,
+          0.24664
+        ]
+      },
+      "room_load_seconds": {
+        "0x00": {
+          "max": 0.13043,
+          "median": 0.123269,
+          "min": 0.123109,
+          "samples": [
+            0.13043,
+            0.123109,
+            0.123269
+          ]
+        },
+        "0x11": {
+          "max": 0.126663,
+          "median": 0.123325,
+          "min": 0.122433,
+          "samples": [
+            0.122433,
+            0.126663,
+            0.123325
+          ]
+        },
+        "0x13": {
+          "max": 0.124461,
+          "median": 0.123564,
+          "min": 0.123182,
+          "samples": [
+            0.123182,
+            0.123564,
+            0.124461
+          ]
+        },
+        "0x2F": {
+          "max": 0.123965,
+          "median": 0.123731,
+          "min": 0.123044,
+          "samples": [
+            0.123731,
+            0.123044,
+            0.123965
+          ]
+        }
+      },
+      "sha256": "8dd53dbea4b3a98f01b385b30124686d39dda5d8a22d81c06365446b0a5fdf2d",
+      "state_hash_500_seconds": {
+        "max": 0.063861,
+        "median": 0.061019,
+        "min": 0.060715,
+        "samples": [
+          0.063861,
+          0.061019,
+          0.060738,
+          0.06134,
+          0.060715
+        ]
+      },
+      "tick_300_seconds": {
+        "max": 0.089301,
+        "median": 0.0892,
+        "min": 0.087897,
+        "samples": [
+          0.087897,
+          0.088629,
+          0.089301,
+          0.089251,
+          0.0892
+        ]
+      }
+    }
+  },
+  "schema": "rom-inspector-phase40-43-performance/1"
+}

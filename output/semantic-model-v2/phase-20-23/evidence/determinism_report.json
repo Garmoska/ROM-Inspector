@@ -1,0 +1,239 @@
+{
+  "all_pass": true,
+  "checks": {
+    "different_update_chunking_same_result": true,
+    "engine_gameplay_equivalent_v013_v014_v015": true,
+    "identical_input_sequences_same_engine_state_hash": true,
+    "identical_input_sequences_same_frame_hashes": true,
+    "identical_input_sequences_same_presentation_hash": true,
+    "presentation_state_resets_on_room_transitions": true,
+    "restart_restores_tick0_state_presentation_and_render": true,
+    "room_transitions_deterministic": true,
+    "v013_legacy_renderer_matches_phase15_reference": true,
+    "v014_v015_room0_render_equivalent": true
+  },
+  "chunking": {
+    "120": {
+      "frame_hash": "23e8a03cefe14fa4b8699f511e58b428813b0d12ed5c53f2c03ee68aa77ddc43",
+      "hz": 120,
+      "presentation_hash": "b492873868ea44a77982f88983db35b8dcd7a70cbb2c2ac957caac43f2ee2fba",
+      "room": 14,
+      "state_hash": "ab35a483402ec7563342f71aad6fee1d6877999a8c1045192ea2a79dae561432",
+      "ticks": 690
+    },
+    "240": {
+      "frame_hash": "23e8a03cefe14fa4b8699f511e58b428813b0d12ed5c53f2c03ee68aa77ddc43",
+      "hz": 240,
+      "presentation_hash": "b492873868ea44a77982f88983db35b8dcd7a70cbb2c2ac957caac43f2ee2fba",
+      "room": 14,
+      "state_hash": "ab35a483402ec7563342f71aad6fee1d6877999a8c1045192ea2a79dae561432",
+      "ticks": 690
+    },
+    "60": {
+      "frame_hash": "23e8a03cefe14fa4b8699f511e58b428813b0d12ed5c53f2c03ee68aa77ddc43",
+      "hz": 60,
+      "presentation_hash": "b492873868ea44a77982f88983db35b8dcd7a70cbb2c2ac957caac43f2ee2fba",
+      "room": 14,
+      "state_hash": "ab35a483402ec7563342f71aad6fee1d6877999a8c1045192ea2a79dae561432",
+      "ticks": 690
+    },
+    "600": {
+      "frame_hash": "23e8a03cefe14fa4b8699f511e58b428813b0d12ed5c53f2c03ee68aa77ddc43",
+      "hz": 600,
+      "presentation_hash": "b492873868ea44a77982f88983db35b8dcd7a70cbb2c2ac957caac43f2ee2fba",
+      "room": 14,
+      "state_hash": "ab35a483402ec7563342f71aad6fee1d6877999a8c1045192ea2a79dae561432",
+      "ticks": 690
+    }
+  },
+  "ir_path": "output/semantic-model-v2/phase-20-23/game_ir.json",
+  "ir_sha256": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9",
+  "m1_room_transitions": {
+    "identical_traces": true,
+    "presentation_state_resets_by_room": true,
+    "room_transition_ticks": [
+      672,
+      1080,
+      1195,
+      1380
+    ],
+    "ticks": 1400,
+    "transitions": [
+      {
+        "frame_hash": "2cbbeef1249170a43854962fa5b19fba628470c70beb9ce23e15a0f05cb891f2",
+        "presentation_hash": "bf24fb52faf8f8c1b55313cfa8c9da8b87ca377cccea6aac536842e5f2c6fcec",
+        "room": 14,
+        "state_hash": "2dc4d22886dd824d31dc23e2deadcf1919c6ef1cea57cb3d6ea3fe93cbb36dba",
+        "tick": 672
+      },
+      {
+        "frame_hash": "858a86d87589d8781f5c103036009cc62f33cec418c246feedc4cc4884064d79",
+        "presentation_hash": "6c6eab1ddb5d3ca973259b9988508306d792f349c31d39c617b1ac942d34e740",
+        "room": 14,
+        "state_hash": "4c47c43ffa3239428f4aa05ac7740e5c26ea60dbc4983a9b8ac279794374c073",
+        "tick": 686
+      },
+      {
+        "frame_hash": "23e8a03cefe14fa4b8699f511e58b428813b0d12ed5c53f2c03ee68aa77ddc43",
+        "presentation_hash": "b492873868ea44a77982f88983db35b8dcd7a70cbb2c2ac957caac43f2ee2fba",
+        "room": 14,
+        "state_hash": "ab35a483402ec7563342f71aad6fee1d6877999a8c1045192ea2a79dae561432",
+        "tick": 690
+      },
+      {
+        "frame_hash": "2cbbeef1249170a43854962fa5b19fba628470c70beb9ce23e15a0f05cb891f2",
+        "presentation_hash": "a634ac530864cf7caf73129d45bd76de1f9b74f0dd676c07841cf2d7eac7676e",
+        "room": 13,
+        "state_hash": "9dcfe3bd18759d8a388f86a2a452b3c15f75beda7c9944347111a3122dc8248c",
+        "tick": 1080
+      },
+      {
+        "frame_hash": "d62756a5e59fc853ccf30f67117fcffb87122c1bdb08be80618c47cdafb6191e",
+        "presentation_hash": "7d4b1b0ff6380b397ff2246dcd72480a4d6247d891bf18c1cb5aa4835989c9b1",
+        "room": 13,
+        "state_hash": "5cf034b18237024273dafea694a7fb6a3d8e701e5a58658d8e61ec3987830dca",
+        "tick": 1094
+      },
+      {
+        "frame_hash": "2cbbeef1249170a43854962fa5b19fba628470c70beb9ce23e15a0f05cb891f2",
+        "presentation_hash": "5151a8e1ad9e1cac71474fe61e6dc551c26905ddcd9bfe0ab326db8804244fd0",
+        "room": 14,
+        "state_hash": "7ae660df9a56719a65d43dc93e735efc84bdea950e8b40076fd9ff61e38b5fa8",
+        "tick": 1195
+      },
+      {
+        "frame_hash": "41c6ef682f54e4cdf666b06e46eb0b41b8d92556f9cc820c5f53d717f7079a22",
+        "presentation_hash": "e2bd29b4fc1a5e5791ceaead4e5fa612a5f99fd5bb54fe476b5d199b32c5b8fc",
+        "room": 14,
+        "state_hash": "2923dd825f55f5889092b60cd571393bc1be6a48e19ac93e7959d7520c8529f4",
+        "tick": 1210
+      },
+      {
+        "frame_hash": "2cbbeef1249170a43854962fa5b19fba628470c70beb9ce23e15a0f05cb891f2",
+        "presentation_hash": "525bd7b4e91955e2df0aefb917514e65721ada2458ab228680e6c0ab53b17991",
+        "room": 13,
+        "state_hash": "49756e78176b9bd20afadb058eb420c19417841a88479b5e97f60d83f78f6cc6",
+        "tick": 1380
+      },
+      {
+        "frame_hash": "831e9fcda6ddbdc9d6f768b2cb715df3720e45a8bca97dd7af902ffac6f12382",
+        "presentation_hash": "b26158431fea8c6c05909323e15fdc56c8ab516afc1fc2cf2a62093e0423bd82",
+        "room": 13,
+        "state_hash": "cfc0f464e8c465c4f794fd6702abfcb30223118236fa461a197a9c334f3a14eb",
+        "tick": 1394
+      },
+      {
+        "frame_hash": "723fa639cd0373a49fb71e8d5cce2a7453d4d054b03bb9da8b52dec5155a915e",
+        "presentation_hash": "747943ea17b053170f23f36587fd1fff07983aaa5f70ab74b03d630912626be0",
+        "room": 13,
+        "state_hash": "673070e00dfcd7cf8da4233283696189d54f6e59edd37afafdb31c699a5dc289",
+        "tick": 1400
+      }
+    ]
+  },
+  "restart": {
+    "frame_hash_after_restart": "3a8f53bbff83d665b14623ad135471994edfcfc01706ef877a48eb74ac1420fa",
+    "frame_hash_tick0": "3a8f53bbff83d665b14623ad135471994edfcfc01706ef877a48eb74ac1420fa",
+    "presentation_hash_after_restart": "d25d75ac82fcf845922367e00d4774bd5ac2bdefaa59c14744f476961c55f083",
+    "presentation_hash_tick0": "d25d75ac82fcf845922367e00d4774bd5ac2bdefaa59c14744f476961c55f083",
+    "state_hash_after_restart": "51a63e03824a11b2dc36ed67f05f273f44c08060e22df4228251bbc37c68c867",
+    "state_hash_tick0": "51a63e03824a11b2dc36ed67f05f273f44c08060e22df4228251bbc37c68c867",
+    "vars_restored": true
+  },
+  "s6_identical_runs": {
+    "distinct_frame_hashes": 20,
+    "distinct_presentation_hashes": 26,
+    "distinct_state_hashes": 700,
+    "final_frame_hash": "d7b6d6da40cfd2b4d3f38ec0ee8fe45d9fe8488d88898cb3e3d6cebc8fa369f2",
+    "final_presentation_hash": "865eb071e38a951e8512332106a4fb11ef178c95eb98fefe009c8efc42687488",
+    "final_state_hash": "95a92ba807a261bcb9c367bb6dfbdcc93565001745967c987c769e61906bc219",
+    "frame_hashes_identical": true,
+    "presentation_hash_check_ticks": [
+      0,
+      1,
+      48,
+      332,
+      400,
+      403,
+      496,
+      522,
+      523,
+      524,
+      525,
+      526,
+      530,
+      540,
+      576,
+      577,
+      600,
+      624,
+      625,
+      626,
+      627,
+      628,
+      630,
+      650,
+      660,
+      690,
+      700
+    ],
+    "presentation_hashes_identical": true,
+    "rendered_frame_checkpoint_count": 21,
+    "rendered_frame_checkpoints": [
+      0,
+      400,
+      522,
+      523,
+      524,
+      525,
+      526,
+      530,
+      540,
+      576,
+      577,
+      600,
+      624,
+      625,
+      626,
+      627,
+      628,
+      630,
+      650,
+      660,
+      690,
+      700
+    ],
+    "sample_frame_hashes": {
+      "400": "1560ae116d2dc68e2e5c46556efcbbb163479e0ccd105b56e6230a00937db796",
+      "522": "3be83b971be4718e2a606f0bff4a9da5126566182700f43fb41d9d06f981571a",
+      "523": "abb985eaca9e9c04ef31102b6c503500730e1323444a232900991ac46e83d09d",
+      "524": "976826f632b65d629a1f9eda1e4152218ccc92c532c1add8621af93a69e434c1",
+      "525": "178139cce26f04dd6f5ed240fb6a683959f31267ea8dc4aafb6f56402aa890c7",
+      "526": "7fa348c5e5925b5c7e68a0d31ec543cbb9dad20a311823b6c7dc8dc41194fff9",
+      "530": "1aee3ef1dbff07de24939e0411b415cbfbe605212339300119474accb3a6a7fe",
+      "540": "735f4d514e54ebe23b47f597d39534dd4d90b791752f06cc8bdefec591760b84",
+      "576": "dc87f14101ccec3cc81e704a209bf9e0eb2d9b0f6344d4d6ba4f33a48a1a6241",
+      "577": "e32a2eab4680c83743525ba6589ff7b92987e7e4940c6282edc0427aeac75bbc",
+      "600": "6617348b67bea1712c60435c90fde4346bcb315ae47df74a86285a89bf445161",
+      "624": "c52bd88d9e231bd7cfe61d5c7f63b3b2c8e56d31192e5f3a6d23967a33954d1d"
+    },
+    "state_hashes_identical": true,
+    "tick0_frame_hash": "3a8f53bbff83d665b14623ad135471994edfcfc01706ef877a48eb74ac1420fa",
+    "ticks": 700
+  },
+  "schema": "rom-inspector-phase20-23-determinism/1",
+  "version_equivalence": [
+    {
+      "equivalent": true,
+      "mismatch_ticks": [],
+      "scenario": "s6_meter_hud.json",
+      "ticks_compared": 700
+    },
+    {
+      "equivalent": true,
+      "mismatch_ticks": [],
+      "scenario": "m1_room0e_room0d.json",
+      "ticks_compared": 700
+    }
+  ]
+}

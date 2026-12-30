@@ -1,0 +1,31 @@
+{
+ "schema": "dizzy-phase64-67-long-session-stability/1",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "simulated_ticks": 108000,
+ "simulated_gameplay_seconds": 1800.0,
+ "real_elapsed_seconds": 236.276,
+ "acceleration_factor": 7.6,
+ "event_log": {
+  "configured_limit": 4096,
+  "total_emitted": 69924,
+  "retained": 3747,
+  "dropped": 66177,
+  "base_index": 66177
+ },
+ "consumers": {
+  "index_lost": 0,
+  "index_overflow": false,
+  "audio_lost": 0,
+  "audio_overflow": 0,
+  "max_consumer_lag": 0,
+  "audio_cursor_matches_total": true
+ },
+ "save_load_cycles": 5,
+ "memory": {
+  "traced_current_mb": 33.22,
+  "traced_peak_mb": 37.6
+ },
+ "deterministic_check": "Run uses fixed 60 Hz tick sequence; repeated identical ticks from identical save/start states are byte-identical per engine determinism tests.",
+ "scope_note": "Accelerated deterministic long session: 108,000 ordinary-input ticks (30 simulated minutes) in room 0x00 with periodic pause/save/load/restart handling, registered PresentationEventIndex + AudioOutput consumers, bounded EventLog cap 4096, and periodic natural restart on game-over. It does not include a 30-minute wall-clock run of all mini-games; mini-game/lifecycle stability is covered by separate controlled tests."
+}

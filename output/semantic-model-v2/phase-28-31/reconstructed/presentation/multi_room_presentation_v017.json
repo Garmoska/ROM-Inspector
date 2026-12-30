@@ -1,0 +1,1599 @@
+{
+  "added_rooms": {
+    "1": {
+      "block_map_ref": "raw.r01_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[1]",
+        "bank1:$B980 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r01_bg",
+      "notes": "Room 0x01 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r01_bg",
+      "room_id": 1,
+      "scene_id": "r01",
+      "sprite_palette_ref": "palette.r01_sprites",
+      "tilemap_ref": "tilemap.r01",
+      "width_blocks": 12
+    },
+    "10": {
+      "block_map_ref": "raw.r0a_map",
+      "dynamic_background": {
+        "initial_pending": [],
+        "kind": "deferred_patch_queue",
+        "note": "Emitted by generic door item-use handler 1 ($8C80) via ppu.tile_update_enqueued events for scripted transition record(s) [3].",
+        "patches": {
+          "243": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                29,
+                116,
+                38
+              ],
+              [
+                39,
+                39,
+                157,
+                41
+              ],
+              [
+                105,
+                103,
+                106,
+                91
+              ],
+              [
+                86,
+                107,
+                107,
+                149
+              ]
+            ],
+            "patch_id": 243,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9024",
+              "descriptor_bytes_hex": "262769561d27676b749d6a6b26295b95aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1023",
+              "pointer_table_hi": "fixed:$C4F3=$10",
+              "pointer_table_lo": "fixed:$C3F3=$23",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 243 (scripted transition 3): 4x4 block at world tile col 112 row 16",
+            "world_tile_col": 112,
+            "world_tile_row": 16,
+            "x_arg": 28,
+            "y_arg": 4
+          },
+          "244": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                35,
+                38,
+                116
+              ],
+              [
+                48,
+                30,
+                48,
+                117
+              ],
+              [
+                39,
+                39,
+                157,
+                39
+              ],
+              [
+                0,
+                90,
+                91,
+                0
+              ]
+            ],
+            "patch_id": 244,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9035",
+              "descriptor_bytes_hex": "26302700231e275a26309d5b74752700aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1034",
+              "pointer_table_hi": "fixed:$C4F4=$10",
+              "pointer_table_lo": "fixed:$C3F4=$34",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 244 (scripted transition 3): 4x4 block at world tile col 112 row 20",
+            "world_tile_col": 112,
+            "world_tile_row": 20,
+            "x_arg": 28,
+            "y_arg": 5
+          }
+        },
+        "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[10]",
+        "bank1:$B9C4 palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r0a_bg",
+      "notes": "Room 0x0A static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r0a_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x0A stream entry order 3 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 3,
+        "threshold": 208
+      },
+      "room_id": 10,
+      "scene_id": "r0a",
+      "sprite_palette_ref": "palette.r0a_sprites",
+      "tilemap_ref": "tilemap.r0a",
+      "width_blocks": 45
+    },
+    "11": {
+      "block_map_ref": "raw.r0b_map",
+      "dynamic_background": {
+        "initial_pending": [],
+        "kind": "deferred_patch_queue",
+        "note": "Emitted by generic door item-use handler 1 ($8C80) via ppu.tile_update_enqueued events for scripted transition record(s) [4].",
+        "patches": {
+          "243": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                29,
+                116,
+                38
+              ],
+              [
+                39,
+                39,
+                157,
+                41
+              ],
+              [
+                105,
+                103,
+                106,
+                91
+              ],
+              [
+                86,
+                107,
+                107,
+                149
+              ]
+            ],
+            "patch_id": 243,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9024",
+              "descriptor_bytes_hex": "262769561d27676b749d6a6b26295b95aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1023",
+              "pointer_table_hi": "fixed:$C4F3=$10",
+              "pointer_table_lo": "fixed:$C3F3=$23",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 243 (scripted transition 4): 4x4 block at world tile col 56 row 12",
+            "world_tile_col": 56,
+            "world_tile_row": 12,
+            "x_arg": 14,
+            "y_arg": 3
+          },
+          "244": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                35,
+                38,
+                116
+              ],
+              [
+                48,
+                30,
+                48,
+                117
+              ],
+              [
+                39,
+                39,
+                157,
+                39
+              ],
+              [
+                0,
+                90,
+                91,
+                0
+              ]
+            ],
+            "patch_id": 244,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9035",
+              "descriptor_bytes_hex": "26302700231e275a26309d5b74752700aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1034",
+              "pointer_table_hi": "fixed:$C4F4=$10",
+              "pointer_table_lo": "fixed:$C3F4=$34",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 244 (scripted transition 4): 4x4 block at world tile col 56 row 16",
+            "world_tile_col": 56,
+            "world_tile_row": 16,
+            "x_arg": 14,
+            "y_arg": 4
+          }
+        },
+        "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[11]",
+        "bank1:$B9C4 palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r0b_bg",
+      "notes": "Room 0x0B static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r0b_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x0B stream entry order 7 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 7,
+        "threshold": 208
+      },
+      "room_id": 11,
+      "scene_id": "r0b",
+      "sprite_palette_ref": "palette.r0b_sprites",
+      "tilemap_ref": "tilemap.r0b",
+      "width_blocks": 53
+    },
+    "12": {
+      "block_map_ref": "raw.r0c_map",
+      "dynamic_background": {
+        "initial_pending": [],
+        "kind": "deferred_patch_queue",
+        "note": "Emitted by generic door item-use handler 1 ($8C80) via ppu.tile_update_enqueued events for scripted transition record(s) [5].",
+        "patches": {
+          "243": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                29,
+                116,
+                38
+              ],
+              [
+                39,
+                39,
+                157,
+                41
+              ],
+              [
+                105,
+                103,
+                106,
+                91
+              ],
+              [
+                86,
+                107,
+                107,
+                149
+              ]
+            ],
+            "patch_id": 243,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9024",
+              "descriptor_bytes_hex": "262769561d27676b749d6a6b26295b95aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1023",
+              "pointer_table_hi": "fixed:$C4F3=$10",
+              "pointer_table_lo": "fixed:$C3F3=$23",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 243 (scripted transition 5): 4x4 block at world tile col 156 row 8",
+            "world_tile_col": 156,
+            "world_tile_row": 8,
+            "x_arg": 39,
+            "y_arg": 2
+          },
+          "244": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                35,
+                38,
+                116
+              ],
+              [
+                48,
+                30,
+                48,
+                117
+              ],
+              [
+                39,
+                39,
+                157,
+                39
+              ],
+              [
+                0,
+                90,
+                91,
+                0
+              ]
+            ],
+            "patch_id": 244,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9035",
+              "descriptor_bytes_hex": "26302700231e275a26309d5b74752700aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1034",
+              "pointer_table_hi": "fixed:$C4F4=$10",
+              "pointer_table_lo": "fixed:$C3F4=$34",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 244 (scripted transition 5): 4x4 block at world tile col 156 row 12",
+            "world_tile_col": 156,
+            "world_tile_row": 12,
+            "x_arg": 39,
+            "y_arg": 3
+          }
+        },
+        "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[12]",
+        "bank1:$B9C4 palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r0c_bg",
+      "notes": "Room 0x0C static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r0c_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x0C stream entry order 7 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 7,
+        "threshold": 208
+      },
+      "room_id": 12,
+      "scene_id": "r0c",
+      "sprite_palette_ref": "palette.r0c_sprites",
+      "tilemap_ref": "tilemap.r0c",
+      "width_blocks": 62
+    },
+    "16": {
+      "block_map_ref": "raw.r10_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[16]",
+        "bank1:$BDAC palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r10_bg",
+      "notes": "Room 0x10 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r10_bg",
+      "room_id": 16,
+      "scene_id": "r10",
+      "sprite_palette_ref": "palette.r10_sprites",
+      "tilemap_ref": "tilemap.r10",
+      "width_blocks": 8
+    },
+    "18": {
+      "block_map_ref": "raw.r12_map",
+      "chr_animation": {
+        "affects_tiles": "0xAA (frame bit1=0), 0xAB (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 170,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A308 -> $A319 decor_animation (stream order 0)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0xAA set every call; frame phase reads original $0048 (presentation frame_counter)",
+        "table_byte_length": 48,
+        "table_cpu": "$A3C6",
+        "table_hex": "fffffcfffc03ff8300837cffff3f0f3fcff0fff8c0f8c73fff8300837cfffffffcfffc03fff8c0f8c73fff3f0f3fcff0"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[18]",
+        "bank1:$BAA0 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r12_bg",
+      "notes": "Room 0x12 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r12_bg",
+      "room_id": 18,
+      "scene_id": "r12",
+      "sprite_palette_ref": "palette.r12_sprites",
+      "tilemap_ref": "tilemap.r12",
+      "width_blocks": 96
+    },
+    "19": {
+      "block_map_ref": "raw.r13_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[19]",
+        "bank1:$BA32 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r13_bg",
+      "notes": "Room 0x13 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r13_bg",
+      "room_id": 19,
+      "scene_id": "r13",
+      "sprite_palette_ref": "palette.r13_sprites",
+      "tilemap_ref": "tilemap.r13",
+      "width_blocks": 48
+    },
+    "2": {
+      "block_map_ref": "raw.r02_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[2]",
+        "bank1:$B980 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r02_bg",
+      "notes": "Room 0x02 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r02_bg",
+      "room_id": 2,
+      "scene_id": "r02",
+      "sprite_palette_ref": "palette.r02_sprites",
+      "tilemap_ref": "tilemap.r02",
+      "width_blocks": 10
+    },
+    "20": {
+      "block_map_ref": "raw.r14_map",
+      "chr_animation": {
+        "affects_tiles": "0x17 (frame bit1=0), 0x18 (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 23,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A2CC -> $A319 decor_animation (stream order 2)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0x17 set every call; frame phase reads original $0048 (presentation frame_counter)",
+        "table_byte_length": 48,
+        "table_cpu": "$A486",
+        "table_hex": "c0f8ffc0f8ff073fff073fff0083ff0083ff7cffff7cffff073fff073fffc0f8ffc0f8ff7cffff7cffff0083ff0083ff"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[20]",
+        "bank1:$BD3E palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r14_bg",
+      "notes": "Room 0x14 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r14_bg",
+      "room_id": 20,
+      "scene_id": "r14",
+      "sprite_palette_ref": "palette.r14_sprites",
+      "tilemap_ref": "tilemap.r14",
+      "width_blocks": 20
+    },
+    "21": {
+      "block_map_ref": "raw.r15_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[21]",
+        "bank1:$BAE4 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r15_bg",
+      "notes": "Room 0x15 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r15_bg",
+      "room_id": 21,
+      "scene_id": "r15",
+      "sprite_palette_ref": "palette.r15_sprites",
+      "tilemap_ref": "tilemap.r15",
+      "width_blocks": 64
+    },
+    "22": {
+      "block_map_ref": "raw.r16_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[22]",
+        "bank1:$BAE4 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r16_bg",
+      "notes": "Room 0x16 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r16_bg",
+      "room_id": 22,
+      "scene_id": "r16",
+      "sprite_palette_ref": "palette.r16_sprites",
+      "tilemap_ref": "tilemap.r16",
+      "width_blocks": 64
+    },
+    "23": {
+      "block_map_ref": "raw.r17_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[23]",
+        "bank1:$BB96 palette block; backdrop=1 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r17_bg",
+      "notes": "Room 0x17 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 1,
+      "playfield_palette_ref": "palette.r17_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x17 stream entry order 1 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 1,
+        "threshold": 86
+      },
+      "room_id": 23,
+      "scene_id": "r17",
+      "sprite_palette_ref": "palette.r17_sprites",
+      "tilemap_ref": "tilemap.r17",
+      "width_blocks": 64
+    },
+    "24": {
+      "block_map_ref": "raw.r18_map",
+      "chr_animation": {
+        "affects_tiles": "0x1F (frame bit1=0), 0x20 (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 31,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A30D -> $A319 decor_animation (stream order 0)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0x1F set every call; frame phase reads original $0048 (presentation frame_counter)",
+        "table_byte_length": 48,
+        "table_cpu": "$A3C6",
+        "table_hex": "fffffcfffc03ff8300837cffff3f0f3fcff0fff8c0f8c73fff8300837cfffffffcfffc03fff8c0f8c73fff3f0f3fcff0"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[24]",
+        "bank1:$BA5C palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r18_bg",
+      "notes": "Room 0x18 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r18_bg",
+      "room_id": 24,
+      "scene_id": "r18",
+      "sprite_palette_ref": "palette.r18_sprites",
+      "tilemap_ref": "tilemap.r18",
+      "width_blocks": 64
+    },
+    "25": {
+      "block_map_ref": "raw.r19_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[25]",
+        "bank1:$BBDA palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r19_bg",
+      "notes": "Room 0x19 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r19_bg",
+      "room_id": 25,
+      "scene_id": "r19",
+      "sprite_palette_ref": "palette.r19_sprites",
+      "tilemap_ref": "tilemap.r19",
+      "width_blocks": 40
+    },
+    "26": {
+      "block_map_ref": "raw.r1a_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[26]",
+        "bank1:$BBDA palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r1a_bg",
+      "notes": "Room 0x1A static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r1a_bg",
+      "room_id": 26,
+      "scene_id": "r1a",
+      "sprite_palette_ref": "palette.r1a_sprites",
+      "tilemap_ref": "tilemap.r1a",
+      "width_blocks": 40
+    },
+    "27": {
+      "block_map_ref": "raw.r1b_map",
+      "chr_animation": {
+        "affects_tiles": "0x0C (frame bit1=0), 0x0D (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 12,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A2EA -> $A319 decor_animation (stream order 0)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0x0C set every call; frame phase reads original $0048 (presentation frame_counter)",
+        "table_byte_length": 48,
+        "table_cpu": "$A3F6",
+        "table_hex": "1fe3fcff1f03f8e71ffff8e0817effff8100ff3ec1ffff3ef8e71ffff8e01fe3fcff1f03ff3ec1ffff3e817effff8100"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[27]",
+        "bank1:$BBDA palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r1b_bg",
+      "notes": "Room 0x1B static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r1b_bg",
+      "room_id": 27,
+      "scene_id": "r1b",
+      "sprite_palette_ref": "palette.r1b_sprites",
+      "tilemap_ref": "tilemap.r1b",
+      "width_blocks": 40
+    },
+    "28": {
+      "block_map_ref": "raw.r1c_map",
+      "chr_animation": {
+        "affects_tiles": "0x0C (frame bit1=0), 0x0D (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 12,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A2EA -> $A319 decor_animation (stream order 0)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0x0C set every call; frame phase reads original $0048 (presentation frame_counter)",
+        "table_byte_length": 48,
+        "table_cpu": "$A3F6",
+        "table_hex": "1fe3fcff1f03f8e71ffff8e0817effff8100ff3ec1ffff3ef8e71ffff8e01fe3fcff1f03ff3ec1ffff3e817effff8100"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[28]",
+        "bank1:$BBDA palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r1c_bg",
+      "notes": "Room 0x1C static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r1c_bg",
+      "room_id": 28,
+      "scene_id": "r1c",
+      "sprite_palette_ref": "palette.r1c_sprites",
+      "tilemap_ref": "tilemap.r1c",
+      "width_blocks": 40
+    },
+    "29": {
+      "block_map_ref": "raw.r1d_map",
+      "chr_animation": {
+        "affects_tiles": "0x59 (frame bit1=0), 0x5A (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 89,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A2DB -> $A319 decor_animation (stream order 4)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0x59 set every call; frame phase reads original $0048 (presentation frame_counter)",
+        "table_byte_length": 48,
+        "table_cpu": "$A426",
+        "table_hex": "031ce000031fe0180700e0f800817e0000813ec100003effe0180700e0f8031ce000031f3ec100003eff00817e000081"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[29]",
+        "bank1:$BB28 palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r1d_bg",
+      "notes": "Room 0x1D static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r1d_bg",
+      "room_id": 29,
+      "scene_id": "r1d",
+      "sprite_palette_ref": "palette.r1d_sprites",
+      "tilemap_ref": "tilemap.r1d",
+      "width_blocks": 80
+    },
+    "3": {
+      "block_map_ref": "raw.r03_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[3]",
+        "bank1:$B980 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r03_bg",
+      "notes": "Room 0x03 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r03_bg",
+      "room_id": 3,
+      "scene_id": "r03",
+      "sprite_palette_ref": "palette.r03_sprites",
+      "tilemap_ref": "tilemap.r03",
+      "width_blocks": 16
+    },
+    "30": {
+      "block_map_ref": "raw.r1e_map",
+      "chr_animation": {
+        "affects_tiles": "0x59 (frame bit1=0), 0x5A (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 89,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A2DB -> $A319 decor_animation (stream order 4)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0x59 set every call; frame phase reads original $0048 (presentation frame_counter)",
+        "table_byte_length": 48,
+        "table_cpu": "$A426",
+        "table_hex": "031ce000031fe0180700e0f800817e0000813ec100003effe0180700e0f8031ce000031f3ec100003eff00817e000081"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[30]",
+        "bank1:$BB28 palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r1e_bg",
+      "notes": "Room 0x1E static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r1e_bg",
+      "room_id": 30,
+      "scene_id": "r1e",
+      "sprite_palette_ref": "palette.r1e_sprites",
+      "tilemap_ref": "tilemap.r1e",
+      "width_blocks": 80
+    },
+    "31": {
+      "block_map_ref": "raw.r1f_map",
+      "chr_animation": {
+        "affects_tiles": "0x59 (frame bit1=0), 0x5A (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 89,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A2DB -> $A319 decor_animation (stream order 6)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0x59 set every call; frame phase reads original $0048 (presentation frame_counter)",
+        "table_byte_length": 48,
+        "table_cpu": "$A426",
+        "table_hex": "031ce000031fe0180700e0f800817e0000813ec100003effe0180700e0f8031ce000031f3ec100003eff00817e000081"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[31]",
+        "bank1:$BB52 palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r1f_bg",
+      "notes": "Room 0x1F static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r1f_bg",
+      "room_id": 31,
+      "scene_id": "r1f",
+      "sprite_palette_ref": "palette.r1f_sprites",
+      "tilemap_ref": "tilemap.r1f",
+      "width_blocks": 96
+    },
+    "32": {
+      "block_map_ref": "raw.r20_map",
+      "dynamic_background": {
+        "initial_pending": [],
+        "kind": "deferred_patch_queue",
+        "note": "Emitted by generic door item-use handler 1 ($8C80) via ppu.tile_update_enqueued events for scripted transition record(s) [7].",
+        "patches": {
+          "76": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                35,
+                35,
+                35,
+                38
+              ],
+              [
+                36,
+                36,
+                36,
+                39
+              ],
+              [
+                37,
+                37,
+                37,
+                40
+              ],
+              [
+                16,
+                16,
+                16,
+                16
+              ]
+            ],
+            "patch_id": 76,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$850D",
+              "descriptor_bytes_hex": "23242510232425102324251026272810aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x050C",
+              "pointer_table_hi": "fixed:$C44C=$05",
+              "pointer_table_lo": "fixed:$C34C=$0C",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 76 (scripted transition 7): 4x4 block at world tile col 28 row 20",
+            "world_tile_col": 28,
+            "world_tile_row": 20,
+            "x_arg": 7,
+            "y_arg": 5
+          },
+          "85": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                16,
+                16,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16,
+                177
+              ]
+            ],
+            "patch_id": 85,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$85A6",
+              "descriptor_bytes_hex": "101010101010101010101010101010b1aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x05A5",
+              "pointer_table_hi": "fixed:$C455=$05",
+              "pointer_table_lo": "fixed:$C355=$A5",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 85 (scripted transition 7): 4x4 block at world tile col 28 row 16",
+            "world_tile_col": 28,
+            "world_tile_row": 16,
+            "x_arg": 7,
+            "y_arg": 4
+          }
+        },
+        "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[32]",
+        "bank1:$BC1E palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r20_bg",
+      "notes": "Room 0x20 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r20_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x20 stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 46
+      },
+      "room_id": 32,
+      "scene_id": "r20",
+      "sprite_palette_ref": "palette.r20_sprites",
+      "tilemap_ref": "tilemap.r20",
+      "width_blocks": 32
+    },
+    "33": {
+      "block_map_ref": "raw.r21_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[33]",
+        "bank1:$BC1E palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r21_bg",
+      "notes": "Room 0x21 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r21_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x21 stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 46
+      },
+      "room_id": 33,
+      "scene_id": "r21",
+      "sprite_palette_ref": "palette.r21_sprites",
+      "tilemap_ref": "tilemap.r21",
+      "width_blocks": 32
+    },
+    "34": {
+      "block_map_ref": "raw.r22_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[34]",
+        "bank1:$BC62 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r22_bg",
+      "notes": "Room 0x22 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r22_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x22 stream entry order 1 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 1,
+        "threshold": 10
+      },
+      "room_id": 34,
+      "scene_id": "r22",
+      "sprite_palette_ref": "palette.r22_sprites",
+      "tilemap_ref": "tilemap.r22",
+      "width_blocks": 40
+    },
+    "35": {
+      "block_map_ref": "raw.r23_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[35]",
+        "bank1:$BC62 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r23_bg",
+      "notes": "Room 0x23 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r23_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x23 stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 10
+      },
+      "room_id": 35,
+      "scene_id": "r23",
+      "sprite_palette_ref": "palette.r23_sprites",
+      "tilemap_ref": "tilemap.r23",
+      "width_blocks": 40
+    },
+    "36": {
+      "block_map_ref": "raw.r24_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[36]",
+        "bank1:$BC62 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r24_bg",
+      "notes": "Room 0x24 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r24_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x24 stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 10
+      },
+      "room_id": 36,
+      "scene_id": "r24",
+      "sprite_palette_ref": "palette.r24_sprites",
+      "tilemap_ref": "tilemap.r24",
+      "width_blocks": 40
+    },
+    "37": {
+      "block_map_ref": "raw.r25_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[37]",
+        "bank1:$BCD0 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r25_bg",
+      "notes": "Room 0x25 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r25_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x25 stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 3
+      },
+      "room_id": 37,
+      "scene_id": "r25",
+      "sprite_palette_ref": "palette.r25_sprites",
+      "tilemap_ref": "tilemap.r25",
+      "width_blocks": 16
+    },
+    "38": {
+      "block_map_ref": "raw.r26_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[38]",
+        "bank1:$BCD0 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r26_bg",
+      "notes": "Room 0x26 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r26_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x26 stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 3
+      },
+      "room_id": 38,
+      "scene_id": "r26",
+      "sprite_palette_ref": "palette.r26_sprites",
+      "tilemap_ref": "tilemap.r26",
+      "width_blocks": 8
+    },
+    "39": {
+      "block_map_ref": "raw.r27_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[39]",
+        "bank1:$BCD0 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r27_bg",
+      "notes": "Room 0x27 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r27_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x27 stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 3
+      },
+      "room_id": 39,
+      "scene_id": "r27",
+      "sprite_palette_ref": "palette.r27_sprites",
+      "tilemap_ref": "tilemap.r27",
+      "width_blocks": 8
+    },
+    "4": {
+      "block_map_ref": "raw.r04_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[4]",
+        "bank1:$B980 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r04_bg",
+      "notes": "Room 0x04 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r04_bg",
+      "room_id": 4,
+      "scene_id": "r04",
+      "sprite_palette_ref": "palette.r04_sprites",
+      "tilemap_ref": "tilemap.r04",
+      "width_blocks": 14
+    },
+    "40": {
+      "block_map_ref": "raw.r28_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[40]",
+        "bank1:$BCD0 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r28_bg",
+      "notes": "Room 0x28 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r28_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x28 stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 3
+      },
+      "room_id": 40,
+      "scene_id": "r28",
+      "sprite_palette_ref": "palette.r28_sprites",
+      "tilemap_ref": "tilemap.r28",
+      "width_blocks": 16
+    },
+    "41": {
+      "block_map_ref": "raw.r29_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[41]",
+        "bank1:$BCD0 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r29_bg",
+      "notes": "Room 0x29 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r29_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x29 stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 3
+      },
+      "room_id": 41,
+      "scene_id": "r29",
+      "sprite_palette_ref": "palette.r29_sprites",
+      "tilemap_ref": "tilemap.r29",
+      "width_blocks": 8
+    },
+    "42": {
+      "block_map_ref": "raw.r2a_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[42]",
+        "bank1:$BCD0 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r2a_bg",
+      "notes": "Room 0x2A static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r2a_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x2A stream entry order 2 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 2,
+        "threshold": 3
+      },
+      "room_id": 42,
+      "scene_id": "r2a",
+      "sprite_palette_ref": "palette.r2a_sprites",
+      "tilemap_ref": "tilemap.r2a",
+      "width_blocks": 16
+    },
+    "43": {
+      "block_map_ref": "raw.r2b_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[43]",
+        "bank1:$BCFA palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r2b_bg",
+      "notes": "Room 0x2B static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r2b_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x2B stream entry order 3 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 3,
+        "threshold": 3
+      },
+      "room_id": 43,
+      "scene_id": "r2b",
+      "sprite_palette_ref": "palette.r2b_sprites",
+      "tilemap_ref": "tilemap.r2b",
+      "width_blocks": 8
+    },
+    "44": {
+      "block_map_ref": "raw.r2c_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[44]",
+        "bank1:$BC8C palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r2c_bg",
+      "notes": "Room 0x2C static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r2c_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x2C stream entry order 1 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 1,
+        "threshold": 10
+      },
+      "room_id": 44,
+      "scene_id": "r2c",
+      "sprite_palette_ref": "palette.r2c_sprites",
+      "tilemap_ref": "tilemap.r2c",
+      "width_blocks": 32
+    },
+    "48": {
+      "block_map_ref": "raw.r30_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[48]",
+        "bank1:$BC8C palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r30_bg",
+      "notes": "Room 0x30 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r30_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x30 stream entry order 1 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 1,
+        "threshold": 10
+      },
+      "room_id": 48,
+      "scene_id": "r30",
+      "sprite_palette_ref": "palette.r30_sprites",
+      "tilemap_ref": "tilemap.r30",
+      "width_blocks": 32
+    },
+    "49": {
+      "block_map_ref": "raw.r31_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[49]",
+        "bank1:$BAE4 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r31_bg",
+      "notes": "Room 0x31 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r31_bg",
+      "room_id": 49,
+      "scene_id": "r31",
+      "sprite_palette_ref": "palette.r31_sprites",
+      "tilemap_ref": "tilemap.r31",
+      "width_blocks": 16
+    },
+    "5": {
+      "block_map_ref": "raw.r05_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[5]",
+        "bank1:$B980 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r05_bg",
+      "notes": "Room 0x05 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r05_bg",
+      "room_id": 5,
+      "scene_id": "r05",
+      "sprite_palette_ref": "palette.r05_sprites",
+      "tilemap_ref": "tilemap.r05",
+      "width_blocks": 22
+    },
+    "6": {
+      "block_map_ref": "raw.r06_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[6]",
+        "bank1:$B980 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r06_bg",
+      "notes": "Room 0x06 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r06_bg",
+      "room_id": 6,
+      "scene_id": "r06",
+      "sprite_palette_ref": "palette.r06_sprites",
+      "tilemap_ref": "tilemap.r06",
+      "width_blocks": 18
+    },
+    "7": {
+      "block_map_ref": "raw.r07_map",
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[7]",
+        "bank1:$B980 palette block; backdrop=13 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r07_bg",
+      "notes": "Room 0x07 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.r07_bg",
+      "room_id": 7,
+      "scene_id": "r07",
+      "sprite_palette_ref": "palette.r07_sprites",
+      "tilemap_ref": "tilemap.r07",
+      "width_blocks": 14
+    },
+    "8": {
+      "block_map_ref": "raw.r08_map",
+      "dynamic_background": {
+        "initial_pending": [],
+        "kind": "deferred_patch_queue",
+        "note": "Emitted by generic door item-use handler 1 ($8C80) via ppu.tile_update_enqueued events for scripted transition record(s) [1].",
+        "patches": {
+          "243": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                29,
+                116,
+                38
+              ],
+              [
+                39,
+                39,
+                157,
+                41
+              ],
+              [
+                105,
+                103,
+                106,
+                91
+              ],
+              [
+                86,
+                107,
+                107,
+                149
+              ]
+            ],
+            "patch_id": 243,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9024",
+              "descriptor_bytes_hex": "262769561d27676b749d6a6b26295b95aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1023",
+              "pointer_table_hi": "fixed:$C4F3=$10",
+              "pointer_table_lo": "fixed:$C3F3=$23",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 243 (scripted transition 1): 4x4 block at world tile col 72 row 12",
+            "world_tile_col": 72,
+            "world_tile_row": 12,
+            "x_arg": 18,
+            "y_arg": 3
+          },
+          "244": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                35,
+                38,
+                116
+              ],
+              [
+                48,
+                30,
+                48,
+                117
+              ],
+              [
+                39,
+                39,
+                157,
+                39
+              ],
+              [
+                0,
+                90,
+                91,
+                0
+              ]
+            ],
+            "patch_id": 244,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9035",
+              "descriptor_bytes_hex": "26302700231e275a26309d5b74752700aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1034",
+              "pointer_table_hi": "fixed:$C4F4=$10",
+              "pointer_table_lo": "fixed:$C3F4=$34",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 244 (scripted transition 1): 4x4 block at world tile col 72 row 16",
+            "world_tile_col": 72,
+            "world_tile_row": 16,
+            "x_arg": 18,
+            "y_arg": 4
+          }
+        },
+        "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[8]",
+        "bank1:$B9C4 palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r08_bg",
+      "notes": "Room 0x08 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r08_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x08 stream entry order 3 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 3,
+        "threshold": 208
+      },
+      "room_id": 8,
+      "scene_id": "r08",
+      "sprite_palette_ref": "palette.r08_sprites",
+      "tilemap_ref": "tilemap.r08",
+      "width_blocks": 29
+    },
+    "9": {
+      "block_map_ref": "raw.r09_map",
+      "dynamic_background": {
+        "initial_pending": [],
+        "kind": "deferred_patch_queue",
+        "note": "Emitted by generic door item-use handler 1 ($8C80) via ppu.tile_update_enqueued events for scripted transition record(s) [2].",
+        "patches": {
+          "243": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                29,
+                116,
+                38
+              ],
+              [
+                39,
+                39,
+                157,
+                41
+              ],
+              [
+                105,
+                103,
+                106,
+                91
+              ],
+              [
+                86,
+                107,
+                107,
+                149
+              ]
+            ],
+            "patch_id": 243,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9024",
+              "descriptor_bytes_hex": "262769561d27676b749d6a6b26295b95aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1023",
+              "pointer_table_hi": "fixed:$C4F3=$10",
+              "pointer_table_lo": "fixed:$C3F3=$23",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 243 (scripted transition 2): 4x4 block at world tile col 44 row 16",
+            "world_tile_col": 44,
+            "world_tile_row": 16,
+            "x_arg": 11,
+            "y_arg": 4
+          },
+          "244": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                38,
+                35,
+                38,
+                116
+              ],
+              [
+                48,
+                30,
+                48,
+                117
+              ],
+              [
+                39,
+                39,
+                157,
+                39
+              ],
+              [
+                0,
+                90,
+                91,
+                0
+              ]
+            ],
+            "patch_id": 244,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$9035",
+              "descriptor_bytes_hex": "26302700231e275a26309d5b74752700aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x1034",
+              "pointer_table_hi": "fixed:$C4F4=$10",
+              "pointer_table_lo": "fixed:$C3F4=$34",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Door item-use handler 1 patch 244 (scripted transition 2): 4x4 block at world tile col 44 row 20",
+            "world_tile_col": 44,
+            "world_tile_row": 20,
+            "x_arg": 11,
+            "y_arg": 5
+          }
+        },
+        "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+      },
+      "evidence": [
+        "phase28-31:audit/room_audit.json rooms[9]",
+        "bank1:$B9C4 palette block; backdrop=44 (variant[0])",
+        "rom_inspector.room_extraction static tilemap/palette/collision"
+      ],
+      "hud_restore_palette_ref": "palette.r09_bg",
+      "notes": "Room 0x09 static presentation from ROM tilemap/palette/CHR (direct timeline); no emulator capture.",
+      "playfield_backdrop_color": 44,
+      "playfield_palette_ref": "palette.r09_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass",
+        "note": "Room 0x09 stream entry order 5 (shim $F4B8).",
+        "rom_handler": "$B8A3",
+        "stream_order": 5,
+        "threshold": 208
+      },
+      "room_id": 9,
+      "scene_id": "r09",
+      "sprite_palette_ref": "palette.r09_sprites",
+      "tilemap_ref": "tilemap.r09",
+      "width_blocks": 37
+    }
+  },
+  "base_presentation": "output/semantic-model-v2/phase-24-27/reconstructed/presentation/multi_room_presentation_v016.json",
+  "notes": [
+    {
+      "id": "N2831-01",
+      "text": "Phase 28-31 v0.17.0 extends the multi-room presentation to all 50 ordinary rooms. 42 new scenes/configs were generated from the ROM extraction audit; the 8 historical scenes/configs retain their v0.16.0 content (only exit-list modeled metadata for newly available target rooms and room_13 scripted transitions were added)."
+    },
+    {
+      "id": "N2831-02",
+      "text": "Backdrop $DB for new rooms is derived from palette block variant[0] byte0 (bank1 $BE00-$BE65 palette loader); it equals 0x2C for rooms 0x08/0x09/0x0A/0x0B/0x0C and 0x0D or 0x01 otherwise."
+    }
+  ],
+  "presentation_schema": "game-ir-presentation/0.17.0",
+  "schema": "rom-inspector-phase28-31-multi-room-presentation/1",
+  "t13_inventory_chr": {
+    "evidence": [
+      "bank0:$888D-$8965",
+      "bank0:$8920-$8965",
+      "fixed:$DEA2-$DF1D",
+      "phase-13-static extraction_manifest chr_timeline ops 82-87",
+      "d1_run1/chr_4141.bin vs static chr_room11.bin diff tiles 0xE3-0xE6"
+    ],
+    "resource_ref": "graphics.t13_tiles",
+    "rule": "$888D/$8920 object slot copies: slot0 always T13 record 0 (dummy zeros); slots 1..3 copy the T13 record in queue.b1/queue.b2/queue.b3 to CHR tiles 0xDB/0xDF/0xE3; room T13 records are copied sequentially to 0xE7+4*k (already present in static room CHR assets). Reference D1 frame 4141 shows record 7 (rope) copied to 0xE3-0xE6.",
+    "slot_dest_tiles": [
+      215,
+      219,
+      223,
+      227
+    ],
+    "slot_record_vars": [
+      null,
+      "queue.b1",
+      "queue.b2",
+      "queue.b3"
+    ],
+    "tile_record_stride": 64
+  }
+}

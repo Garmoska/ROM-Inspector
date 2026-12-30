@@ -1,0 +1,78 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "presentation",
+      "handler_bank": 0,
+      "handler_cpu": "$A30D",
+      "handler_shim_cpu": "$A30D",
+      "kind": "decor_animation",
+      "note": "decor CHR animation B2=0x1F table $A3C6",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 41741,
+      "stream_offset": 0
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 1,
+      "handler_cpu": "$BE6E",
+      "handler_shim_cpu": "$F50A",
+      "kind": "unmodeled_script_handler",
+      "note": "$F50A reads 5 param bytes then bank1 $BE6E region screen/fall effect; not reconstructed",
+      "order": 1,
+      "parameter_bytes_hex": "2403a00300",
+      "parameters": {},
+      "shim_int": 62730,
+      "stream_offset": 2
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$9C0C",
+      "handler_shim_cpu": "$9C0C",
+      "kind": "unmodeled_script_handler",
+      "note": "$9C0C-$9C4? state $072F sequence/draw not reconstructed",
+      "order": 2,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 39948,
+      "stream_offset": 9
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$AAF2",
+      "handler_shim_cpu": "$AAF2",
+      "kind": "unmodeled_script_handler",
+      "note": "$AAF2-$ABAB room-0x1D state $0746 sequence not reconstructed",
+      "order": 3,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 43762,
+      "stream_offset": 11
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 4,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 13
+    }
+  ],
+  "room_hex": "0x18",
+  "room_id": 24,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$ACA5",
+  "stream_length": 17,
+  "stream_resource": "table.aux_script_stream_r18",
+  "terminator_hex": "0000"
+}

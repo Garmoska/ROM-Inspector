@@ -1,0 +1,89 @@
+-- Phase 32-35 MesenCE reference capture template.
+-- Supports controller-input-only scenarios and explicitly classified direct-state-injection scenarios.
+local OUT = "__OUT__/"
+local MAX_FRAMES = __MAX_FRAMES__
+local SAMPLE_STRIDE = __SAMPLE_STRIDE__
+local frame = 1
+local mt = emu.memType
+local ct = emu.cpuType
+local rb = function(a) return emu.read(a, mt.nesInternalRam) end
+local WINDOWS = __WINDOWS__
+local INJECT = __INJECT__
+local FIELD_ADDRS = __FIELDS__
+local EVENT_ADDRS = __EVENTS__
+local function buttonsFor(n)
+  local t = { a=false,b=false,start=false,select=false,up=false,down=false,left=false,right=false }
+  for _,w in ipairs(WINDOWS) do
+    if n >= w[1] and n <= w[2] then for _,nm in ipairs(w[3]) do t[nm] = true end end
+  end
+  return t
+end
+emu.addEventCallback(function()
+  local tick = frame - 899
+  if INJECT[tick] then
+    for _,p in ipairs(INJECT[tick]) do
+      if p[1] == "u16" then
+        emu.write(p[2], p[3] % 256, mt.nesInternalRam)
+        emu.write(p[2] + 1, math.floor(p[3] / 256) % 256, mt.nesInternalRam)
+      else
+        emu.write(p[1], p[2], mt.nesInternalRam)
+      end
+    end
+  end
+  emu.setInput(buttonsFor(frame), 0)
+end, emu.eventType.inputPolled)
+local f = io.open(OUT.."states.ndjson","w")
+local fe = io.open(OUT.."events.ndjson","w")
+local function ev(kind, addr)
+  local tick = frame - 899
+  if tick < 0 then return end
+  local c = emu.getCpuState()
+  fe:write(string.format('{"tick":%d,"frame":%d,"pc":%d,"kind":"%s","addr":"%04X","room":%d,"wx":%d,"sy":%d,"a5":%d}\n',
+    tick, frame, c.pc or 0, kind, addr, rb(0x93), rb(0x9C) | (rb(0x9D) << 8), rb(0xA3), rb(0xA5)))
+end
+for _,a in ipairs(EVENT_ADDRS) do
+  local addr = tonumber(a, 16)
+  emu.addMemoryCallback(function(_a, _v) ev(a, addr) end, emu.callbackType.exec, addr, addr, ct.nes, mt.nesMemory)
+end
+local CHECKPOINT_FRAMES = __CHECKPOINTS__
+local CHECKPOINT_SET = {}
+for _,cf in ipairs(CHECKPOINT_FRAMES) do CHECKPOINT_SET[cf] = true end
+local function writeHex(name, getter, n)
+  local fh = io.open(OUT.."/"..name, "w"); local t = {}
+  for i=0,n-1 do t[#t+1] = string.format("%02X", getter(i) & 0xFF) end
+  fh:write(table.concat(t)); fh:close()
+end
+local function writeBin(name, getter, n)
+  local fh = io.open(OUT.."/"..name, "wb"); local buf = {}
+  for i=0,n-1 do
+    buf[#buf+1] = string.char(getter(i) & 0xFF)
+    if #buf >= 256 then fh:write(table.concat(buf)); buf = {} end
+  end
+  if #buf > 0 then fh:write(table.concat(buf)) end
+  fh:close()
+end
+local function snap(n)
+  local p = string.format("%05d", n)
+  local ok, png = pcall(emu.takeScreenshot)
+  if ok and png then
+    local fs = io.open(OUT.."/shot_"..p..".png", "wb")
+    if fs then fs:write(png); fs:close() end
+  end
+  writeHex("oam_"..p..".hex", function(i) return rb(0x0200+i) end, 256)
+  writeHex("pal_"..p..".hex", function(i) return emu.read(i, mt.nesPaletteRam) end, 32)
+  writeHex("ntphys_"..p..".hex", function(i) return emu.read(i, mt.nesNametableRam) end, 2048)
+  writeHex("ntppu_"..p..".hex", function(i) return emu.read(0x2000+i, mt.nesPpuDebug) end, 4096)
+  writeBin("ram_"..p..".bin", function(i) return rb(i) end, 2048)
+  writeBin("chr_"..p..".bin", function(i) return emu.read(i, mt.nesChrRam) end, 8192)
+end
+emu.addEventCallback(function()
+  local tick = frame - 899
+  if tick >= 0 and (tick % SAMPLE_STRIDE == 0 or CHECKPOINT_SET[frame] or tick == 0) then
+    local parts = {}
+    for _,a in ipairs(FIELD_ADDRS) do parts[#parts+1] = string.format('"%04X":%d', a, rb(a)) end
+    f:write(string.format('{"tick":%d,"frame":%d,%s}\n', tick, frame, table.concat(parts, ",")))
+  end
+  if CHECKPOINT_SET[frame] then snap(frame) end
+  if frame >= MAX_FRAMES then f:close(); fe:close(); emu.stop() end
+  frame = frame + 1
+end, emu.eventType.endFrame)

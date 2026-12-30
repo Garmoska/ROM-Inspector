@@ -1,0 +1,53 @@
+{
+  "all_pass": true,
+  "frame_size": [
+    256,
+    224
+  ],
+  "legacy_phase15_reference_note": "The Phase 15 reference PNG is the legacy v0.13 renderer output (byte-identical). v0.14/v0.15 use the newer presentation RGB palette/table and intentionally differ from that legacy PNG; backward compatibility is verified by v0.14==v0.15 Room 0 parity and Engine gameplay-state equivalence, not by legacy PNG equality for v0.14/v0.15.",
+  "phase15_reference_png": "output/semantic-model-v2/phase-15/evidence/prototype_renders/s0_initial/tick_0000.png",
+  "schema": "rom-inspector-phase20-23-legacy-renderer/1",
+  "v013_ir_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+  "v013_legacy_path_still_usable": true,
+  "v013_render_matches_phase15_prototype_tick0_png": true,
+  "v014_ir_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+  "v014_tick0_differs_from_phase15_legacy_png_pixels": 31722,
+  "v014_vs_v015_room0_checks": [
+    {
+      "checkpoints": 9,
+      "differing_checkpoints": [],
+      "differing_checkpoints_before_v015_meter_hud": [],
+      "equal_before_v015_meter_hud": true,
+      "intentional_v015_extension": null,
+      "scenario": "s4_key_interaction.json"
+    },
+    {
+      "checkpoints": 21,
+      "differing_checkpoints": [
+        522,
+        523,
+        524,
+        525,
+        526,
+        530,
+        540,
+        576,
+        577,
+        600,
+        624,
+        625,
+        626,
+        627,
+        628,
+        630
+      ],
+      "differing_checkpoints_before_v015_meter_hud": [],
+      "equal_before_v015_meter_hud": true,
+      "intentional_v015_extension": "Ticks >= 522 differ only because v0.15 adds the validated dynamic energy-meter HUD ($F2CD/$F328/$D2FD/$C13F) which historical v0.14 intentionally did not implement; v0.15 matches FCEUX exactly at those s6 checkpoints (see pixel validation report).",
+      "scenario": "s6_meter_hud.json"
+    }
+  ],
+  "v014_vs_v015_room0_render_equivalent": true,
+  "v015_ir_sha256": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9",
+  "v015_tick0_rgb_matches_v014_tick0_rgb": true
+}

@@ -1,0 +1,123 @@
+{
+  "mechanisms": {
+    "bank0.patch_queue": {
+      "depends_on": [
+        "$9754/$976C/$96E5/$F3BD",
+        "presentation dynamic_background"
+      ],
+      "rooms": [
+        19,
+        29
+      ]
+    },
+    "bank0.ppu_packet": {
+      "depends_on": [
+        "table.f9f5_chr_frames",
+        "$CFF9/$DA5A/$DA92",
+        "presentation CHR replay"
+      ],
+      "rooms": [
+        19
+      ]
+    },
+    "bank0.region_screen_shift": {
+      "depends_on": [
+        "$F50A",
+        "script.decor_state_b1",
+        "meter"
+      ],
+      "rooms": [
+        19,
+        24,
+        29,
+        31
+      ]
+    },
+    "bank0.special_warp": {
+      "depends_on": [
+        "table.special_warp_bb7e",
+        "room commit",
+        "special entries"
+      ],
+      "rooms": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    "special.entries": {
+      "depends_on": [
+        "$E190-$E382 stubs",
+        "bank9/10/11/13/14 bodies residual",
+        "room commit"
+      ],
+      "rooms": []
+    },
+    "t02.h1": {
+      "depends_on": [
+        "$F81A overlap",
+        "$F328 meter",
+        "$D7DD draw",
+        "RNG"
+      ],
+      "rooms": []
+    },
+    "t02.h11": {
+      "depends_on": [
+        "$908F table",
+        "$F328 meter",
+        "$F81A overlap",
+        "$D8D8/$D931 draw"
+      ],
+      "rooms": [
+        27,
+        29,
+        30,
+        31,
+        34,
+        35,
+        44
+      ]
+    },
+    "t02.h4": {
+      "depends_on": [
+        "$95B0 vectors",
+        "$95C0 room limits",
+        "$F328 meter",
+        "$D8D8 draw",
+        "RNG"
+      ],
+      "rooms": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    "t02.h7": {
+      "depends_on": [
+        "$8D23 table",
+        "$F81A overlap",
+        "$F328 meter",
+        "$D0C8 animation",
+        "$D7BF draw"
+      ],
+      "rooms": [
+        11,
+        18,
+        23,
+        24,
+        35
+      ]
+    }
+  },
+  "schema": "rom-inspector-phase32-35-dependency-graph/1"
+}

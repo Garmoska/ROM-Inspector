@@ -1,0 +1,110 @@
+{
+  "capture_stats": {
+    "controlled_chain_room0x13": {
+      "capture_id": "controlled_chain_room0x13",
+      "chr_checkpoints": 10,
+      "chr_unique_hashes": 5,
+      "event_counts": {
+        "96E5": 1,
+        "9754": 351,
+        "976C": 379,
+        "A845": 351,
+        "AA0B": 351,
+        "BBC8": 351,
+        "CFF9": 702,
+        "D0C8": 361,
+        "D522": 758,
+        "D63F": 358,
+        "D7BF": 379,
+        "D7DD": 55,
+        "D8D8": 4,
+        "DA5A": 391,
+        "DA92": 583,
+        "F50A": 351,
+        "F9F5": 351
+      },
+      "nametable_checkpoints": 10,
+      "oam_checkpoints": 10,
+      "oam_unique_hashes": 7,
+      "palette_checkpoints": 10
+    },
+    "controlled_room0x0B_h7_drag": {
+      "capture_id": "controlled_room0x0B_h7_drag",
+      "chr_checkpoints": 11,
+      "chr_unique_hashes": 1,
+      "event_counts": {
+        "985F": 552,
+        "D0C8": 26,
+        "D7BF": 4491,
+        "F2CD": 1,
+        "F328": 1,
+        "F48A": 5743,
+        "F81A": 1286
+      },
+      "nametable_checkpoints": 11,
+      "oam_checkpoints": 11,
+      "oam_unique_hashes": 11,
+      "palette_checkpoints": 11
+    },
+    "natural_route_n1_0_to_0x2F": {
+      "capture_id": "natural_route_n1_0_to_0x2F",
+      "chr_checkpoints": 13,
+      "chr_unique_hashes": 8,
+      "event_counts": {
+        "D0C8": 4112,
+        "D63F": 2882,
+        "DA5A": 1597,
+        "DA92": 8063,
+        "F328": 54
+      },
+      "nametable_checkpoints": 13,
+      "oam_checkpoints": 13,
+      "oam_unique_hashes": 13,
+      "palette_checkpoints": 13
+    }
+  },
+  "dynamic_chr_exact_windows": [
+    {
+      "emulator_changed_bytes": 35,
+      "emulator_changed_tiles": [
+        "0x1b8",
+        "0x1b9",
+        "0x1ba",
+        "0x1bb"
+      ],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 90,
+      "to_tick": 180
+    },
+    {
+      "emulator_changed_bytes": 0,
+      "emulator_changed_tiles": [],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 180,
+      "to_tick": 260
+    },
+    {
+      "emulator_changed_bytes": 35,
+      "emulator_changed_tiles": [
+        "0x1b8",
+        "0x1b9",
+        "0x1ba",
+        "0x1bb"
+      ],
+      "engine_presentation_vs_emulator_diff_bytes": 0,
+      "engine_presentation_vs_emulator_diff_tiles": [],
+      "exact": true,
+      "from_tick": 260,
+      "to_tick": 360
+    }
+  ],
+  "oam_note": "OAM shadows captured as hex at every checkpoint; engine cursor/state trace compared in state_comparison.json; OAM composition records validated by unit tests.",
+  "schema": "rom-inspector-phase32-35-presentation-comparison/1",
+  "static_all_passed": true,
+  "static_rooms_passed": 50,
+  "static_rooms_total": 50
+}

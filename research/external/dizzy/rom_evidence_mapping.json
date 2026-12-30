@@ -1,0 +1,137 @@
+{
+  "mappings": [
+    {
+      "claim": "C001/C002",
+      "emulator": "controlled_bank11_controls_ab states/events/png",
+      "engine": [
+        "_mg_tick_bank11 / v0.20 controls"
+      ],
+      "rom_routines": [
+        "bank11:$9227-$926E",
+        "bank11:$9189-$9227"
+      ],
+      "vars": [
+        "$0D input raw bits 0x40 B, 0x80 A",
+        "$A3",
+        "$63/$64",
+        "$78",
+        "$6C/$6D/$6E"
+      ]
+    },
+    {
+      "claim": "C003",
+      "emulator": "controlled_minigame_bank13_result1 + Phase40-43 exit2/exit3/exit4/crash",
+      "engine": [
+        "engine _mg20_bank13_outcome / phases 9,10,11,12,14 / _invoke_special_entry"
+      ],
+      "rom_routines": [
+        "bank13:$82A3-$8345",
+        "bank13:$8345-$83A5",
+        "bank13:$83AA-$83DF",
+        "fixed:$E25D-$E2F5"
+      ],
+      "vars": [
+        "$4E",
+        "$A2",
+        "$81",
+        "$87",
+        "$7F",
+        "$93",
+        "$94"
+      ]
+    },
+    {
+      "claim": "C004",
+      "emulator": "controlled_minigame_bank10_entry",
+      "engine": [
+        "_mg_init_bank10/_mg_tick_bank10",
+        "v0.20 evidence"
+      ],
+      "rom_routines": [
+        "bank10:$8001-$80D2",
+        "bank10:$822A-$8380",
+        "bank10:$839B-$83AB",
+        "bank10:$8A82-$8D4C"
+      ],
+      "vars": [
+        "$9B",
+        "$87",
+        "$B4",
+        "$9C/$9D/$A3/$93"
+      ]
+    },
+    {
+      "claim": "C005",
+      "emulator": "controlled_minigame_bank14_entry/result2 + Phase40-43 exit2/exit3",
+      "engine": [
+        "_mg_init_bank14/_mg_tick_bank14 + v0.20 collision helpers"
+      ],
+      "rom_routines": [
+        "bank14:$8001-$8087",
+        "bank14:$8E0C-$92FF",
+        "bank14:$80AD-$8108",
+        "bank14:$9504-$95E1",
+        "fixed:$E1E7-$E257"
+      ],
+      "vars": [
+        "$4E/$4F/$0F/$5B/$03B8",
+        "$A2/$A3",
+        "$63/$60/$46/$64",
+        "$8A",
+        "$9B",
+        "$45"
+      ]
+    },
+    {
+      "claim": "C006",
+      "emulator": "controlled_minigame_bank9_entry + Phase40-43 goal/gameover",
+      "engine": [
+        "_mg_init_bank9/_mg_tick_bank9 + v0.20 collision/hazard path"
+      ],
+      "rom_routines": [
+        "bank9:$8001-$80E6",
+        "bank9:$8C2B-$8C65",
+        "bank9:$8A7D-$8C65",
+        "bank9:$8CE0-$8D3A",
+        "bank9:$8347-$835D",
+        "bank9:$83A0-$841A",
+        "bank9:$860C-$896B"
+      ],
+      "vars": [
+        "$A2/$A3/$9C/$9D",
+        "$B6/$B7/$B8/$B9",
+        "$8C",
+        "$8CC6 bits",
+        "$69/$6A/$6B/$6D/$6E/$74/$75/$76",
+        "$65/$66/$9B/$AA"
+      ]
+    },
+    {
+      "claim": "C020",
+      "emulator": "MesenCE loader stdout (PRG CRC32 F732C8FD)",
+      "engine": [
+        "tools/game_ir/phase40_43_cartridge_check.py"
+      ],
+      "rom_routines": [
+        "header $0000-$000F",
+        "PRG region $0010-$3FFFF"
+      ],
+      "vars": []
+    },
+    {
+      "claim": "C021",
+      "emulator": "all controlled captures (MesenCE mapper 71 sub 0, PRG 256KB, CHR RAM 8KB, vertical)",
+      "engine": [
+        "rom_inspector/mappers.py",
+        "tools/game_ir/phase40_43_common.bank_bytes"
+      ],
+      "rom_routines": [
+        "stubs fixed:$E190-$E382 bank writes $C013-$C018",
+        "fixed bank 15 $C000-$FFFF"
+      ],
+      "vars": []
+    }
+  ],
+  "schema": "rom-inspector-rom-evidence-mapping/1",
+  "target_rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+}

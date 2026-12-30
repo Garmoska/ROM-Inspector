@@ -1,0 +1,140 @@
+{
+  "captures": [
+    {
+      "artifact_count": 73,
+      "checkpoint_ticks": [
+        55,
+        56,
+        57,
+        70,
+        90,
+        120,
+        180,
+        260,
+        360,
+        420
+      ],
+      "classification": "controlled_entry_direct_state_injection_NOT_natural",
+      "id": "controlled_chain_room0x13",
+      "manifest_sha256": "2ecf635104a049e2875266490d7db643282a021d394ea87af7da6586bedb6ac5",
+      "scenario_id": "controlled_chain_room0x13",
+      "scenario_sha256": "ec95c1d8564c707ce379cf571a8cabe46de979e0bb68d23c856a7a054d89b290",
+      "ticks": 420,
+      "validation_type": "controlled_entry_direct_state_injection"
+    },
+    {
+      "artifact_count": 80,
+      "checkpoint_ticks": [
+        92,
+        550,
+        552,
+        553,
+        554,
+        555,
+        556,
+        560,
+        570,
+        600,
+        640
+      ],
+      "classification": "controlled_entry_direct_state_injection_NOT_natural",
+      "id": "controlled_room0x0B_h7_drag",
+      "manifest_sha256": "b693eb4acd80b8fcf56a227af9c2af7d5abf1d20c1d8927c63eca339a32c3516",
+      "scenario_id": "controlled_room0x0B_h7_drag",
+      "scenario_sha256": "2dc19351b3fa6c7ed9d77b9ed8ce19efd824769684b9ec5dd64e39768638cb7c",
+      "ticks": 640,
+      "validation_type": "controlled_entry_direct_state_injection"
+    },
+    {
+      "artifact_count": 94,
+      "checkpoint_ticks": [
+        1,
+        500,
+        1000,
+        1790,
+        2100,
+        2790,
+        3227,
+        4000,
+        4825,
+        6116,
+        7000,
+        7227,
+        7420
+      ],
+      "classification": "natural_controller_input_only",
+      "id": "natural_route_n1_0_to_0x2F",
+      "manifest_sha256": "d7a2c701826e11eaff28976b573412aff185b9bd004fd18a397565d94b3d0681",
+      "scenario_id": "natural_route_n1_0_to_0x2F",
+      "scenario_sha256": "d9e448a9d16addf45cc759985b1df5f73d4b420a80001139ff5f1daa5f4f7aa0",
+      "ticks": 7420,
+      "validation_type": "natural_controller_input_only"
+    }
+  ],
+  "natural_vs_controlled": "Each capture manifest declares validation_type; natural capture has zero injection_count; controlled captures use direct RAM injection and are never labelled natural.",
+  "schema": "rom-inspector-phase32-35-capture-index/1",
+  "stats": {
+    "controlled_chain_room0x13": {
+      "capture_id": "controlled_chain_room0x13",
+      "chr_checkpoints": 10,
+      "chr_unique_hashes": 5,
+      "event_counts": {
+        "96E5": 1,
+        "9754": 351,
+        "976C": 379,
+        "A845": 351,
+        "AA0B": 351,
+        "BBC8": 351,
+        "CFF9": 702,
+        "D0C8": 361,
+        "D522": 758,
+        "D63F": 358,
+        "D7BF": 379,
+        "D7DD": 55,
+        "D8D8": 4,
+        "DA5A": 391,
+        "DA92": 583,
+        "F50A": 351,
+        "F9F5": 351
+      },
+      "nametable_checkpoints": 10,
+      "oam_checkpoints": 10,
+      "oam_unique_hashes": 7,
+      "palette_checkpoints": 10
+    },
+    "controlled_room0x0B_h7_drag": {
+      "capture_id": "controlled_room0x0B_h7_drag",
+      "chr_checkpoints": 11,
+      "chr_unique_hashes": 1,
+      "event_counts": {
+        "985F": 552,
+        "D0C8": 26,
+        "D7BF": 4491,
+        "F2CD": 1,
+        "F328": 1,
+        "F48A": 5743,
+        "F81A": 1286
+      },
+      "nametable_checkpoints": 11,
+      "oam_checkpoints": 11,
+      "oam_unique_hashes": 11,
+      "palette_checkpoints": 11
+    },
+    "natural_route_n1_0_to_0x2F": {
+      "capture_id": "natural_route_n1_0_to_0x2F",
+      "chr_checkpoints": 13,
+      "chr_unique_hashes": 8,
+      "event_counts": {
+        "D0C8": 4112,
+        "D63F": 2882,
+        "DA5A": 1597,
+        "DA92": 8063,
+        "F328": 54
+      },
+      "nametable_checkpoints": 13,
+      "oam_checkpoints": 13,
+      "oam_unique_hashes": 13,
+      "palette_checkpoints": 13
+    }
+  }
+}

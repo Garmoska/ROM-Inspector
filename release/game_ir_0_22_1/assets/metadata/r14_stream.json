@@ -1,0 +1,78 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8795",
+      "handler_shim_cpu": "$8795",
+      "kind": "region_decor_b1",
+      "note": "$8795 constant selector $B1=0x88",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 34709,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 8,
+      "handler_cpu": "$B9FA",
+      "handler_shim_cpu": "$FC2B",
+      "kind": "bank8_scratch_particles",
+      "note": "$FC2B -> bank8 $B9FA scratch particles",
+      "order": 1,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 64555,
+      "stream_offset": 2
+    },
+    {
+      "category": "presentation",
+      "handler_bank": 0,
+      "handler_cpu": "$A2CC",
+      "handler_shim_cpu": "$A2CC",
+      "kind": "decor_animation",
+      "note": "decor CHR animation B2=0x17 table $A486",
+      "order": 2,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 41676,
+      "stream_offset": 4
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$A996",
+      "handler_shim_cpu": "$A996",
+      "kind": "unmodeled_script_handler",
+      "note": "$A996-$AA1D player $AD/$AB queue-dependent sequence not reconstructed",
+      "order": 3,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 43414,
+      "stream_offset": 6
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 4,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 8
+    }
+  ],
+  "room_hex": "0x14",
+  "room_id": 20,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$AAC0",
+  "stream_length": 12,
+  "stream_resource": "table.aux_script_stream_r14",
+  "terminator_hex": "0000"
+}

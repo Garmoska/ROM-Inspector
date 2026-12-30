@@ -1,0 +1,380 @@
+{
+  "class_d_subgroups": [
+    {
+      "room_ids": [
+        7
+      ],
+      "unmodeled_stream_shims": [
+        "$9311"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        22
+      ],
+      "unmodeled_stream_shims": [
+        "$952E"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        26
+      ],
+      "unmodeled_stream_shims": [
+        "$9850"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        43
+      ],
+      "unmodeled_stream_shims": [
+        "$9906",
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        5
+      ],
+      "unmodeled_stream_shims": [
+        "$9A7D"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        32,
+        33
+      ],
+      "unmodeled_stream_shims": [
+        "$9AFE"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        6
+      ],
+      "unmodeled_stream_shims": [
+        "$9C92"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        19
+      ],
+      "unmodeled_stream_shims": [
+        "$A845",
+        "$BBC8",
+        "$F50A"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        20
+      ],
+      "unmodeled_stream_shims": [
+        "$A996"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        1
+      ],
+      "unmodeled_stream_shims": [
+        "$AA2B"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        36
+      ],
+      "unmodeled_stream_shims": [
+        "$B0F2",
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        16
+      ],
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": []
+    },
+    {
+      "room_ids": [
+        29
+      ],
+      "unmodeled_stream_shims": [
+        "$8E75",
+        "$8FEF",
+        "$F50A"
+      ],
+      "unmodeled_t02_handlers": [
+        1,
+        11
+      ]
+    },
+    {
+      "room_ids": [
+        30
+      ],
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": [
+        1,
+        11
+      ]
+    },
+    {
+      "room_ids": [
+        31
+      ],
+      "unmodeled_stream_shims": [
+        "$9793",
+        "$F50A"
+      ],
+      "unmodeled_t02_handlers": [
+        11
+      ]
+    },
+    {
+      "room_ids": [
+        34
+      ],
+      "unmodeled_stream_shims": [
+        "$AEEE"
+      ],
+      "unmodeled_t02_handlers": [
+        11
+      ]
+    },
+    {
+      "room_ids": [
+        44
+      ],
+      "unmodeled_stream_shims": [
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": [
+        11
+      ]
+    },
+    {
+      "room_ids": [
+        27
+      ],
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": [
+        11
+      ]
+    },
+    {
+      "room_ids": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "unmodeled_stream_shims": [
+        "$BB7E"
+      ],
+      "unmodeled_t02_handlers": [
+        4
+      ]
+    },
+    {
+      "room_ids": [
+        35
+      ],
+      "unmodeled_stream_shims": [
+        "$A4B6"
+      ],
+      "unmodeled_t02_handlers": [
+        7,
+        11
+      ]
+    },
+    {
+      "room_ids": [
+        24
+      ],
+      "unmodeled_stream_shims": [
+        "$9C0C",
+        "$AAF2",
+        "$F50A"
+      ],
+      "unmodeled_t02_handlers": [
+        7
+      ]
+    },
+    {
+      "room_ids": [
+        11,
+        18,
+        23
+      ],
+      "unmodeled_stream_shims": [],
+      "unmodeled_t02_handlers": [
+        7
+      ]
+    }
+  ],
+  "group_order": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "groups": [
+    {
+      "group_id": "G0",
+      "rationale": "Established Phase 15-27 scenes preserved unchanged in v0.17.0.",
+      "room_ids": [
+        0,
+        13,
+        14,
+        15,
+        17,
+        45,
+        46,
+        47
+      ],
+      "title": "Existing reference scenes (regression)"
+    },
+    {
+      "group_id": "G1",
+      "rationale": "Static background, exit lists and shared collision/transition mechanisms only.",
+      "room_ids": [],
+      "title": "Static/simple rooms (Class A)"
+    },
+    {
+      "group_id": "G2",
+      "rationale": "Shared T02 toggle objects, T13 pickup/item-use dispatch, meter bonus objects, priority pass.",
+      "room_ids": [
+        2,
+        4
+      ],
+      "title": "Standard interactive rooms (Class B)"
+    },
+    {
+      "group_id": "G3",
+      "rationale": "Modeled dynamic T02 handlers (h0/5/6/8/9/10/12), lifts, decor CHR animation, ambient/B8C5, screen clamps.",
+      "room_ids": [
+        3,
+        8,
+        9,
+        10,
+        12,
+        21,
+        25,
+        28,
+        48,
+        49
+      ],
+      "title": "Dynamic modeled rooms (Class C)"
+    },
+    {
+      "group_id": "G4",
+      "rationale": "Contains ROM-defined handlers (T02 h1/4/7/11 and/or bank0 room-specific stream scripts) not reconstructed; scenes are implemented with explicit unmodeled declarations.",
+      "room_ids": [
+        1,
+        5,
+        6,
+        7,
+        11,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "title": "Unresolved/unmodeled handler rooms (Class D)"
+    }
+  ],
+  "implementation_order": [
+    0,
+    13,
+    14,
+    15,
+    17,
+    45,
+    46,
+    47,
+    2,
+    4,
+    3,
+    8,
+    9,
+    10,
+    12,
+    21,
+    25,
+    28,
+    48,
+    49,
+    1,
+    5,
+    6,
+    7,
+    11,
+    16,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    26,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "schema": "rom-inspector-phase28-31-room-grouping/1"
+}

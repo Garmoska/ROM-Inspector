@@ -1,0 +1,202 @@
+{
+ "schema": "dizzy-phase56-59-performance/1",
+ "target_fps": 60.0,
+ "target_frame_budget_ms": 16.667,
+ "methodology": "Headless Python 3.13 time.perf_counter measurements on the repository host. Bank rows: 90 warm-up ticks then 120 measured ticks each with session.step + session.render + ApuSynthesizer register-write feed and 1024-sample render (two 512-frame mixer chunks). F004 row replays the preserved controlled_bank11_fail_f004_long scenario and measures only ticks with f004 active. Transition row measures normal room stepping + rendering. Cold first dynamic frame rendered earlier at ~9-25 ms depending on bank; warm p95 is the steady-state metric.",
+ "banks": [
+  {
+   "bank": 9,
+   "entry": "0x7B",
+   "samples": 120,
+   "phase_at_end": "title_transition",
+   "phases_seen": [
+    "title_transition",
+    "title_walk"
+   ],
+   "step_ms": {
+    "avg": 0.216,
+    "p95": 0.262,
+    "max": 0.363
+   },
+   "render_ms": {
+    "avg": 5.429,
+    "p95": 5.551,
+    "max": 16.554
+   },
+   "audio_synth_ms": {
+    "avg": 1.504,
+    "p95": 2.05,
+    "max": 2.068
+   },
+   "combined_frame_ms": {
+    "avg": 7.148,
+    "p95": 7.75,
+    "max": 18.181
+   },
+   "meets_60fps_target_avg_and_p95": true
+  },
+  {
+   "bank": 10,
+   "entry": "0x7F",
+   "samples": 120,
+   "phase_at_end": "ct_main",
+   "phases_seen": [
+    "ct_main"
+   ],
+   "step_ms": {
+    "avg": 0.203,
+    "p95": 0.224,
+    "max": 0.245
+   },
+   "render_ms": {
+    "avg": 5.498,
+    "p95": 5.437,
+    "max": 19.926
+   },
+   "audio_synth_ms": {
+    "avg": 1.503,
+    "p95": 2.039,
+    "max": 2.089
+   },
+   "combined_frame_ms": {
+    "avg": 7.204,
+    "p95": 7.624,
+    "max": 21.166
+   },
+   "meets_60fps_target_avg_and_p95": true
+  },
+  {
+   "bank": 11,
+   "entry": "0x7C",
+   "samples": 120,
+   "phase_at_end": "alt",
+   "phases_seen": [
+    "alt"
+   ],
+   "step_ms": {
+    "avg": 0.189,
+    "p95": 0.209,
+    "max": 0.282
+   },
+   "render_ms": {
+    "avg": 5.468,
+    "p95": 5.44,
+    "max": 19.292
+   },
+   "audio_synth_ms": {
+    "avg": 1.492,
+    "p95": 2.005,
+    "max": 2.028
+   },
+   "combined_frame_ms": {
+    "avg": 7.15,
+    "p95": 7.58,
+    "max": 20.52
+   },
+   "meets_60fps_target_avg_and_p95": true
+  },
+  {
+   "bank": 13,
+   "entry": "0x7D",
+   "samples": 120,
+   "phase_at_end": "?",
+   "phases_seen": [
+    "?"
+   ],
+   "step_ms": {
+    "avg": 0.249,
+    "p95": 0.279,
+    "max": 0.328
+   },
+   "render_ms": {
+    "avg": 5.617,
+    "p95": 5.641,
+    "max": 21.209
+   },
+   "audio_synth_ms": {
+    "avg": 1.503,
+    "p95": 2.021,
+    "max": 2.042
+   },
+   "combined_frame_ms": {
+    "avg": 7.369,
+    "p95": 7.869,
+    "max": 22.5
+   },
+   "meets_60fps_target_avg_and_p95": true
+  },
+  {
+   "bank": 14,
+   "entry": "0x7E",
+   "samples": 120,
+   "phase_at_end": "intro",
+   "phases_seen": [
+    "intro"
+   ],
+   "step_ms": {
+    "avg": 0.199,
+    "p95": 0.22,
+    "max": 0.247
+   },
+   "render_ms": {
+    "avg": 5.464,
+    "p95": 5.458,
+    "max": 13.033
+   },
+   "audio_synth_ms": {
+    "avg": 1.489,
+    "p95": 2.002,
+    "max": 2.03
+   },
+   "combined_frame_ms": {
+    "avg": 7.152,
+    "p95": 7.598,
+    "max": 14.276
+   },
+   "meets_60fps_target_avg_and_p95": true
+  }
+ ],
+ "f004": {
+  "name": "F004_shared_minigame_continue",
+  "samples": 258,
+  "step_ms": {
+   "avg": 0.201,
+   "p95": 0.231,
+   "max": 0.293
+  },
+  "render_ms": {
+   "avg": 4.028,
+   "p95": 4.153,
+   "max": 5.043
+  },
+  "audio_synth_ms": {
+   "avg": 1.021,
+   "p95": 1.505,
+   "max": 3.16
+  },
+  "combined_frame_ms": {
+   "avg": 5.25,
+   "p95": 5.805,
+   "max": 8.472
+  },
+  "meets_60fps_target_avg_and_p95": true
+ },
+ "transitions": {
+  "name": "normal_room_transition_and_step",
+  "samples": 80,
+  "room_at_end": 0,
+  "step_plus_render_ms": {
+   "avg": 0.32,
+   "p95": 0.35,
+   "max": 0.47
+  },
+  "render_ms": {
+   "avg": 1.688,
+   "p95": 1.741,
+   "max": 4.884
+  },
+  "meets_60fps_target_avg_p95": true
+ },
+ "cold_start_note": "First dynamic render per bank warms pattern/tile/sprite caches (measured ~9-25 ms in development); subsequent frames are warm-cached.",
+ "all_banks_meet_60fps_p95": true
+}

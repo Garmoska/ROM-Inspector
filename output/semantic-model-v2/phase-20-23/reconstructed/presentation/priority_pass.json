@@ -1,0 +1,31 @@
+{
+  "rom": {
+    "alt": "bank8:$B8D3-$B900 called by $F4DB: sets bit5 if table value >= threshold and attr bit4 clear",
+    "normal": "bank8:$B8A3-$B8D0 handler $F4B8/$F4BE: threshold $34 from stream byte; $33=$11&$1F; X=$48..$15; table index from (x+fine)&0xE0 | $C200[y] (y>>3) -> ROR/LSR; sets bit5 if table value < threshold and attr bit4 (BIT $B903=0x10) clear",
+    "table_builder": "fixed:$F515-$F558: 9 columns x 6 rows block map window at map_col-8..map_col (stride width_blocks), stored at $052F col*8+row; rows 6-7 zero"
+  },
+  "rooms": {
+    "13": {
+      "kind": "oam_priority_pass",
+      "note": "OAM priority bit5 set when table value < threshold and attr bit4 clear.",
+      "rom_handler": "bank8:$B8A3 (called $F4B8, stream entry order 7, parameter $D0=208)",
+      "stream_order": 7,
+      "threshold": 208
+    },
+    "14": {
+      "kind": "oam_priority_pass",
+      "note": "OAM priority bit5 set when table value < threshold and attr bit4 clear.",
+      "rom_handler": "bank8:$B8A3 (called $F4B8, stream entry order 8, parameter $D0=208)",
+      "stream_order": 8,
+      "threshold": 208
+    },
+    "15": {
+      "kind": "oam_priority_pass",
+      "note": "Runs before meter_bonus/lift stream entries, so those later sprites keep their original attrs.",
+      "rom_handler": "bank8:$B8A3 (called $F4B8, stream entry order 1, parameter $D6=214)",
+      "stream_order": 1,
+      "threshold": 214
+    }
+  },
+  "schema": "rom-inspector-phase20-23-oam-priority-pass/1"
+}

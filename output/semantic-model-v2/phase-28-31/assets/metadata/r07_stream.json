@@ -1,0 +1,55 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 0,
+      "parameter_bytes_hex": "880128",
+      "parameters": {
+        "screen_y": 40,
+        "world_x": 392
+      },
+      "shim_int": 62689,
+      "stream_offset": 0
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$9311",
+      "handler_shim_cpu": "$9311",
+      "kind": "unmodeled_script_handler",
+      "note": "$9311 room-0x07 overlap event (anim state 0x10) not reconstructed",
+      "order": 1,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 37649,
+      "stream_offset": 5
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 2,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 7
+    }
+  ],
+  "room_hex": "0x07",
+  "room_id": 7,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$A395",
+  "stream_length": 11,
+  "stream_resource": "table.aux_script_stream_r07",
+  "terminator_hex": "0000"
+}

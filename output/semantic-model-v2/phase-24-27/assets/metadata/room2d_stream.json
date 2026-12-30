@@ -1,0 +1,199 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$BAFC",
+      "handler_shim_cpu": "$BAFC",
+      "id": "stream00",
+      "kind": "control_machine_draw",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 0
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "id": "stream01",
+      "kind": "t13_slot_scan",
+      "order": 1,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 2
+    },
+    {
+      "handler_bank": 8,
+      "handler_cpu": "$B8D3",
+      "handler_shim_cpu": "$F4DB",
+      "id": "stream02",
+      "kind": "oam_priority_pass_alt",
+      "order": 2,
+      "parameter_bytes_hex": "73",
+      "parameters": {
+        "priority_threshold": 115
+      },
+      "stream_offset": 4
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "id": "stream03",
+      "kind": "meter_bonus_object",
+      "order": 3,
+      "parameter_bytes_hex": "ec0347",
+      "parameters": {
+        "screen_y": 71,
+        "world_x": 1004
+      },
+      "stream_offset": 7
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "id": "stream04",
+      "kind": "meter_bonus_object",
+      "order": 4,
+      "parameter_bytes_hex": "0c0347",
+      "parameters": {
+        "screen_y": 71,
+        "world_x": 780
+      },
+      "stream_offset": 12
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "id": "stream05",
+      "kind": "meter_bonus_object",
+      "order": 5,
+      "parameter_bytes_hex": "cc0237",
+      "parameters": {
+        "screen_y": 55,
+        "world_x": 716
+      },
+      "stream_offset": 17
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "id": "stream06",
+      "kind": "meter_bonus_object",
+      "order": 6,
+      "parameter_bytes_hex": "8c0227",
+      "parameters": {
+        "screen_y": 39,
+        "world_x": 652
+      },
+      "stream_offset": 22
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "id": "stream07",
+      "kind": "meter_bonus_object",
+      "order": 7,
+      "parameter_bytes_hex": "4c0217",
+      "parameters": {
+        "screen_y": 23,
+        "world_x": 588
+      },
+      "stream_offset": 27
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "id": "stream08",
+      "kind": "meter_bonus_object",
+      "order": 8,
+      "parameter_bytes_hex": "6c0117",
+      "parameters": {
+        "screen_y": 23,
+        "world_x": 364
+      },
+      "stream_offset": 32
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "id": "stream09",
+      "kind": "meter_bonus_object",
+      "order": 9,
+      "parameter_bytes_hex": "ec0017",
+      "parameters": {
+        "screen_y": 23,
+        "world_x": 236
+      },
+      "stream_offset": 37
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "id": "stream10",
+      "kind": "meter_bonus_object",
+      "order": 10,
+      "parameter_bytes_hex": "4c0177",
+      "parameters": {
+        "screen_y": 119,
+        "world_x": 332
+      },
+      "stream_offset": 42
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$9DDC",
+      "handler_shim_cpu": "$9DDC",
+      "id": "stream11",
+      "kind": "vertical_lift_object",
+      "order": 11,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 47
+    },
+    {
+      "handler_bank": 0,
+      "handler_cpu": "$87C7",
+      "handler_shim_cpu": "$87C7",
+      "id": "stream12",
+      "kind": "region_decor_b1_room2d",
+      "order": 12,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 49
+    },
+    {
+      "handler_bank": 8,
+      "handler_cpu": "$B9FA",
+      "handler_shim_cpu": "$FC2B",
+      "id": "stream13",
+      "kind": "bank8_presentation",
+      "order": 13,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "stream_offset": 51
+    }
+  ],
+  "evidence_refs": [
+    "fixed:$F482-$F4B7",
+    "fixed:$F4E1-$F507",
+    "fixed:$F4B8-$F4DA",
+    "fixed:$F4DB-$F4DE"
+  ],
+  "room_hex": "0x2D",
+  "room_id": 45,
+  "schema": "rom-inspector-phase13-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$B62D",
+  "stream_length": 55,
+  "stream_resource": "table.aux_script_stream_room2d",
+  "terminator_hex": "0000"
+}

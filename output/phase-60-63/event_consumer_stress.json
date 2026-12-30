@@ -1,0 +1,73 @@
+{
+ "schema": "dizzy-phase60-63-event-consumer-stress/1",
+ "consumer_policy": {
+  "retention": "EventLog protects all events at or after the minimum registered consumer cursor; compaction only drops acknowledged history (plus a 4x limit hard cap for stalled consumers).",
+  "cursor": "absolute monotonic index; EventLog.base_index/lost_before detect any compacted-before-cursor loss",
+  "presentation_index": "registers consumer, acks after sync; detects processed<base_index -> lost_events/overflow_detected, resyncs from base without crash/duplicates; bounded tick/timeline/room records.",
+  "audio_output": "registers consumer, checks start_index<base_index -> events_lost/overflow_events resync; no duplicates on repoll; pause/resume discards queued audio only.",
+  "save_load": "EventLog keeps bounded non-APU presentation archive (default 8192) used by save payloads so presentation reconstruction survives APU-heavy sessions."
+ },
+ "long_session_1200_ticks_cap4096": {
+  "ticks": 1200,
+  "total_emitted": 12285,
+  "retained": 4077,
+  "dropped": 8208,
+  "index_lost": 0,
+  "index_overflow": false,
+  "audio_lost": 0,
+  "audio_overflow": 0,
+  "audio_cursor": 12285,
+  "audio_apu_writes_seen": 9955,
+  "dropped_presentation_records": 0,
+  "deterministic_replay_hash_equal": true,
+  "replay_events_equal": true
+ },
+ "tight_cap_128_simultaneous_consumers": {
+  "ticks": 400,
+  "limit": 128,
+  "total_emitted": 3941,
+  "retained": 116,
+  "dropped": 3825,
+  "index_lost": 0,
+  "index_overflow": false,
+  "audio_lost": 0,
+  "audio_overflow": 0,
+  "audio_cursor_matches_total": true,
+  "max_audio_consumer_lag": 0,
+  "save_events_archived": 2,
+  "save_marker_preserved": true,
+  "restored_events": 2,
+  "forced_overflow": {
+   "base_index": 472,
+   "lost_before_0": 472,
+   "dropped_unacknowledged": 472,
+   "retained": 1028
+  },
+  "stale_consumer_recovery": {
+   "index_overflow": true,
+   "index_lost": 472,
+   "audio_lost": 472,
+   "audio_cursor": 1500,
+   "no_duplicate_on_repoll": true
+  },
+  "room_transition_consumers": {
+   "ticks": 719,
+   "rooms_seen": [
+    0,
+    14
+   ],
+   "index_lost": 0,
+   "index_overflow": false,
+   "audio_lost": 0,
+   "audio_overflow": 0,
+   "audio_cursor_matches_total": true,
+   "total_events": 5918,
+   "retained": 121
+  },
+  "pause_resume": {
+   "paused": true,
+   "resumed": true
+  }
+ },
+ "all_checks_pass": true
+}

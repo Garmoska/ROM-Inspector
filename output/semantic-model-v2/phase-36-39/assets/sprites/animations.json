@@ -1,0 +1,650 @@
+{
+  "confidence": "STATIC",
+  "evidence_refs": [
+    "fixed:$D151-$D18F pointers",
+    "fixed:$D191-$D24x scripts",
+    "fixed:$D12E-$D150"
+  ],
+  "flip_rule": "bit 6 of a frame byte sets render flip (bit6<<1); tile selector = byte & 0x3F",
+  "format": "animation_state_scripts",
+  "source": {
+    "bank": 15,
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "step_engine_cpu": "$D12E-$D150",
+    "table_cpu": "$D151"
+  },
+  "states": {
+    "0": {
+      "frames": [
+        0,
+        1
+      ],
+      "script": [
+        0,
+        1,
+        128
+      ],
+      "source_pointer": "$D191",
+      "state": 0
+    },
+    "1": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        85,
+        84,
+        83,
+        87
+      ],
+      "script": [
+        83,
+        84,
+        85,
+        86,
+        85,
+        84,
+        83,
+        87,
+        129
+      ],
+      "source_pointer": "$D194",
+      "state": 1
+    },
+    "10": {
+      "frames": [
+        0
+      ],
+      "script": [
+        0,
+        138
+      ],
+      "source_pointer": "$D1E6",
+      "state": 10
+    },
+    "11": {
+      "frames": [
+        76
+      ],
+      "script": [
+        76,
+        139
+      ],
+      "source_pointer": "$D1E8",
+      "state": 11
+    },
+    "12": {
+      "frames": [
+        12
+      ],
+      "script": [
+        12,
+        140
+      ],
+      "source_pointer": "$D1EA",
+      "state": 12
+    },
+    "13": {
+      "frames": [
+        83,
+        83,
+        41,
+        41,
+        42,
+        42
+      ],
+      "script": [
+        83,
+        83,
+        41,
+        41,
+        42,
+        42,
+        145
+      ],
+      "source_pointer": "$D1EC",
+      "state": 13
+    },
+    "14": {
+      "frames": [
+        83,
+        83,
+        41,
+        41,
+        42,
+        42
+      ],
+      "script": [
+        83,
+        83,
+        41,
+        41,
+        42,
+        42,
+        145
+      ],
+      "source_pointer": "$D1EC",
+      "state": 14
+    },
+    "15": {
+      "frames": [
+        83,
+        83,
+        41,
+        41,
+        42,
+        42
+      ],
+      "script": [
+        83,
+        83,
+        41,
+        41,
+        42,
+        42,
+        145
+      ],
+      "source_pointer": "$D1EC",
+      "state": 15
+    },
+    "16": {
+      "frames": [
+        83,
+        83,
+        41,
+        41,
+        42,
+        42
+      ],
+      "script": [
+        83,
+        83,
+        41,
+        41,
+        42,
+        42,
+        145
+      ],
+      "source_pointer": "$D1EC",
+      "state": 16
+    },
+    "17": {
+      "frames": [
+        42,
+        42,
+        41,
+        41,
+        83,
+        83,
+        0
+      ],
+      "script": [
+        42,
+        42,
+        41,
+        41,
+        83,
+        83,
+        0,
+        128
+      ],
+      "source_pointer": "$D1F3",
+      "state": 17
+    },
+    "18": {
+      "frames": [
+        0
+      ],
+      "script": [
+        0,
+        146
+      ],
+      "source_pointer": "$D1FB",
+      "state": 18
+    },
+    "19": {
+      "frames": [
+        114
+      ],
+      "script": [
+        114,
+        147
+      ],
+      "source_pointer": "$D1FD",
+      "state": 19
+    },
+    "2": {
+      "frames": [
+        19,
+        20,
+        21,
+        22,
+        21,
+        20,
+        19,
+        23
+      ],
+      "script": [
+        19,
+        20,
+        21,
+        22,
+        21,
+        20,
+        19,
+        23,
+        130
+      ],
+      "source_pointer": "$D19D",
+      "state": 2
+    },
+    "20": {
+      "frames": [
+        50
+      ],
+      "script": [
+        50,
+        148
+      ],
+      "source_pointer": "$D1FF",
+      "state": 20
+    },
+    "21": {
+      "frames": [
+        0,
+        83,
+        83,
+        41,
+        41,
+        105,
+        19,
+        19,
+        0,
+        0,
+        83,
+        83,
+        41,
+        41,
+        105,
+        19,
+        19,
+        0
+      ],
+      "script": [
+        0,
+        83,
+        83,
+        41,
+        41,
+        105,
+        19,
+        19,
+        0,
+        0,
+        83,
+        83,
+        41,
+        41,
+        105,
+        19,
+        19,
+        0,
+        150
+      ],
+      "source_pointer": "$D201",
+      "state": 21
+    },
+    "22": {
+      "frames": [
+        51
+      ],
+      "script": [
+        51,
+        150
+      ],
+      "source_pointer": "$D214",
+      "state": 22
+    },
+    "23": {
+      "frames": [
+        0,
+        0,
+        29,
+        29,
+        30,
+        30,
+        31,
+        31,
+        32,
+        32,
+        33,
+        33,
+        34,
+        34,
+        35,
+        35
+      ],
+      "script": [
+        0,
+        0,
+        29,
+        29,
+        30,
+        30,
+        31,
+        31,
+        32,
+        32,
+        33,
+        33,
+        34,
+        34,
+        35,
+        35,
+        151
+      ],
+      "source_pointer": "$D216",
+      "state": 23
+    },
+    "24": {
+      "frames": [
+        0,
+        0
+      ],
+      "script": [
+        0,
+        0,
+        138
+      ],
+      "source_pointer": "$D227",
+      "state": 24
+    },
+    "25": {
+      "frames": [
+        107,
+        107
+      ],
+      "script": [
+        107,
+        107,
+        139
+      ],
+      "source_pointer": "$D22A",
+      "state": 25
+    },
+    "26": {
+      "frames": [
+        43,
+        43
+      ],
+      "script": [
+        43,
+        43,
+        140
+      ],
+      "source_pointer": "$D22D",
+      "state": 26
+    },
+    "27": {
+      "frames": [
+        0
+      ],
+      "script": [
+        0,
+        155
+      ],
+      "source_pointer": "$D230",
+      "state": 27
+    },
+    "28": {
+      "frames": [
+        52,
+        52,
+        53,
+        53,
+        52,
+        53,
+        52,
+        53,
+        52,
+        52,
+        53,
+        53,
+        52,
+        52,
+        53,
+        53
+      ],
+      "script": [
+        52,
+        52,
+        53,
+        53,
+        52,
+        53,
+        52,
+        53,
+        52,
+        52,
+        53,
+        53,
+        52,
+        52,
+        53,
+        53,
+        128
+      ],
+      "source_pointer": "$D232",
+      "state": 28
+    },
+    "29": {
+      "frames": [
+        55
+      ],
+      "script": [
+        55,
+        157
+      ],
+      "source_pointer": "$D243",
+      "state": 29
+    },
+    "3": {
+      "frames": [
+        0,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        0,
+        0
+      ],
+      "script": [
+        0,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        0,
+        0,
+        131
+      ],
+      "source_pointer": "$D1A6",
+      "state": 3
+    },
+    "30": {
+      "frames": [],
+      "script": [
+        167
+      ],
+      "source_pointer": "$D245",
+      "state": 30
+    },
+    "31": {
+      "frames": [],
+      "script": [
+        167
+      ],
+      "source_pointer": "$D245",
+      "state": 31
+    },
+    "4": {
+      "frames": [
+        76,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        83
+      ],
+      "script": [
+        76,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        83,
+        132
+      ],
+      "source_pointer": "$D1B1",
+      "state": 4
+    },
+    "5": {
+      "frames": [
+        12,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        19
+      ],
+      "script": [
+        12,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        19,
+        133
+      ],
+      "source_pointer": "$D1BC",
+      "state": 5
+    },
+    "6": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        35,
+        35,
+        34,
+        34,
+        33,
+        33
+      ],
+      "script": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        35,
+        35,
+        34,
+        34,
+        33,
+        33,
+        135
+      ],
+      "source_pointer": "$D1C7",
+      "state": 6
+    },
+    "7": {
+      "frames": [
+        34
+      ],
+      "script": [
+        34,
+        135
+      ],
+      "source_pointer": "$D1D4",
+      "state": 7
+    },
+    "8": {
+      "frames": [
+        0,
+        0,
+        35,
+        35,
+        34,
+        34,
+        33,
+        33
+      ],
+      "script": [
+        0,
+        0,
+        35,
+        35,
+        34,
+        34,
+        33,
+        33,
+        137
+      ],
+      "source_pointer": "$D1D6",
+      "state": 8
+    },
+    "9": {
+      "frames": [
+        32,
+        32,
+        32,
+        31,
+        31,
+        31
+      ],
+      "script": [
+        32,
+        32,
+        32,
+        31,
+        31,
+        31,
+        137
+      ],
+      "source_pointer": "$D1DF",
+      "state": 9
+    }
+  },
+  "step_interval": 4,
+  "step_rule": "if (frame_counter & 3) == 0 then anim_index += 1",
+  "table": "player_animations",
+  "transition_rule": "byte >= 0x80 transitions to state byte-0x80 via set_animation_state (D0DA)"
+}

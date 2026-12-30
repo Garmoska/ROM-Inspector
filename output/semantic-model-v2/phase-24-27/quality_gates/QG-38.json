@@ -1,0 +1,21 @@
+{
+  "evidence": {
+    "chunking_identical": true,
+    "historical_documents_all_load": true,
+    "identical_runs_frame_hashes_identical": true,
+    "identical_runs_presentation_hashes_identical": true,
+    "identical_runs_state_hashes_identical": true,
+    "legacy_v013_render_matches_phase15_png": true,
+    "natural_capture_matches_preserved_d3": true,
+    "restart_restores_tick0": true,
+    "state_chain_digest": "d5b898cedab3e7e1f89f8a3cb65877bc8e14962b63364cf1e7e511e85b441e61",
+    "v014_v015_room0_render_identical": true,
+    "world_graph_deterministic": true,
+    "world_graph_sha256": "60513bb63a8ccc4bd96a9d0b02245d91928b9777e7942e1865db8da30c098064",
+    "world_graph_validation_all_pass": true
+  },
+  "explanation": "Two full 7420-tick runs produce identical per-tick state hashes, presentation hashes and frame hashes; restart, 60/120/240/600 Hz chunking, world graph rebuild (2 runs byte-identical + 17 checks) and preserved D3 7299/7299 frame prefix all deterministic.",
+  "id": "QG-38",
+  "status": "PASS",
+  "title": "Determinism and reproducibility"
+}

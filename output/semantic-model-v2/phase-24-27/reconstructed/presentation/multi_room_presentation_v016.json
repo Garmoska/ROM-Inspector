@@ -1,0 +1,501 @@
+{
+  "added_rooms": {
+    "17": {
+      "block_map_ref": "raw.room11_map",
+      "chr_animation": {
+        "affects_tiles": "0x1F (frame bit1=0), 0x20 (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 31,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A30D-$A3C5 + $A360-$A3C5 decor_animation (stream order 3)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0x1F set every call; frame phase reads original $0048 (presentation frame_counter)",
+        "table_byte_length": 48,
+        "table_cpu": "$A3C6",
+        "table_hex": "fffffcfffc03ff8300837cffff3f0f3fcff0fff8c0f8c73fff8300837cfffffffcfffc03fff8c0f8c73fff3f0f3fcff0"
+      },
+      "dynamic_background": {
+        "initial_pending": [],
+        "kind": "deferred_patch_queue",
+        "note": "Emitted by item handler 6 ($96AA) via ppu.patch_applied when the axe (record 19) is used in room 0x11; natural D1/D2/D3 captures do not use the axe (bridge_state=0).",
+        "patches": {
+          "136": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                29,
+                42,
+                29,
+                29
+              ],
+              [
+                49,
+                30,
+                48,
+                30
+              ],
+              [
+                45,
+                57,
+                43,
+                57
+              ],
+              [
+                0,
+                0,
+                32,
+                0
+              ]
+            ],
+            "patch_id": 136,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$8909",
+              "descriptor_bytes_hex": "1d312d002a1e39001d302b201d1e3900aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x0908",
+              "pointer_table_hi": "fixed:$C488=$09",
+              "pointer_table_lo": "fixed:$C388=$08",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Axe handler 6 bridge repair patch ($9754 second call): 4x4 block at world tile col 108 row 12; replaces bridge segment",
+            "world_tile_col": 108,
+            "world_tile_row": 12,
+            "x_arg": 27,
+            "y_arg": 3
+          },
+          "137": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                52,
+                55,
+                29,
+                29
+              ],
+              [
+                53,
+                56,
+                30,
+                30
+              ],
+              [
+                39,
+                57,
+                45,
+                41
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "patch_id": 137,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$891A",
+              "descriptor_bytes_hex": "34352700373839001d1e2d001d1e2900aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x0919",
+              "pointer_table_hi": "fixed:$C489=$09",
+              "pointer_table_lo": "fixed:$C389=$19",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Axe handler 6 bridge repair patch ($9754 first call): 4x4 block at world tile col 104 row 12; replaces bridge segment",
+            "world_tile_col": 104,
+            "world_tile_row": 12,
+            "x_arg": 26,
+            "y_arg": 3
+          }
+        },
+        "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+      },
+      "evidence": [
+        "phase13-static:rooms/room_11.json, renders/room_11_full.png",
+        "D1 natural capture frames 4126-4400 (room 0x11 entry, wrench pickup)",
+        "D3 natural capture tick 3945 wrench pickup, tick 4825 room-0x11->0x2D",
+        "palette snapshot pal_4141 matches palette.room11_bg/sprites; RAM $DB=0x0D",
+        "ROM bank0:$A30D/$A360 decor animation table $A3C6; CHR diff tiles 0x11F/0x120",
+        "ROM handler 6 $96AA + patch descriptors $C300/$C400 ids 136/137"
+      ],
+      "hud_restore_palette_ref": "palette.room11_bg",
+      "notes": "Room 0x11 presentation also uses script stream OAM: bridge_animation ($95DA), bank8 scratch particles ($FC2B/$B9FA), T13 slot scan, bonus entity group ($B252), ambient bank14 RNG OAM fill ($F9D6/$BEFC); T02 h0/h2/h3/h6/h9.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.room11_bg",
+      "room_id": 17,
+      "scene_id": "room_11",
+      "sprite_palette_ref": "palette.room11_sprites",
+      "tilemap_ref": "tilemap.room11",
+      "width_blocks": 56
+    },
+    "45": {
+      "block_map_ref": "raw.room2d_map",
+      "evidence": [
+        "phase13-static:rooms/room_2d.json, renders/room_2d_full.png",
+        "D3 natural capture frames 6159-7000 (control machine activation tick 5264, lift ride)",
+        "palette snapshots pal_6159..pal_7000 match palette.room2d_bg/sprites; RAM $DB=0x0D",
+        "ROM batch CHR e3-e6 dynamic inventory icon (record 12 key) observed in chr_6159"
+      ],
+      "hud_restore_palette_ref": "palette.room2d_bg",
+      "notes": "Script stream OAM: control_machine_draw ($BAFC), bank8 scratch particles ($FC2B), meter bonus objects, vertical lift ($9DDC), T02 h5/h10/h12; alt priority pass order 2.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.room2d_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass_alt",
+        "note": "Room 0x2D stream entry order 2; runs after control machine draw + T13 slot scan and before all later T02/meter/lift sprites.",
+        "rom_handler": "fixed:$F4DB -> bank8:$B8D3 (alt pass bit5 when table value >= threshold)",
+        "stream_order": 2,
+        "threshold": 115
+      },
+      "room_id": 45,
+      "scene_id": "room_2d",
+      "sprite_palette_ref": "palette.room2d_sprites",
+      "tilemap_ref": "tilemap.room2d",
+      "width_blocks": 60
+    },
+    "46": {
+      "block_map_ref": "raw.room2e_map",
+      "evidence": [
+        "phase13-static:rooms/room_2e.json, renders/room_2e_full.png",
+        "D3 natural capture frames 7100-7250 (room 0x2E entry after 0x2D bottom exit)",
+        "palette snapshots pal_7100..pal_7250 match palette.room2e_bg/sprites; CHR matches static asset"
+      ],
+      "hud_restore_palette_ref": "palette.room2e_bg",
+      "notes": "Script stream OAM: mine_cart_trigger ($99A2), meter bonus, vertical lift, dragon_egg_lair ($B43F active path requires world_x hi>=5; static-only in natural capture); T02 h5/h8/h12; alt priority pass order 2.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.room2e_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass_alt",
+        "note": "Room 0x2E stream entry order 2.",
+        "rom_handler": "fixed:$F4DB -> bank8:$B8D3",
+        "stream_order": 2,
+        "threshold": 115
+      },
+      "room_id": 46,
+      "scene_id": "room_2e",
+      "sprite_palette_ref": "palette.room2e_sprites",
+      "tilemap_ref": "tilemap.room2e",
+      "width_blocks": 60
+    },
+    "47": {
+      "block_map_ref": "raw.room2f_map",
+      "chr_animation": {
+        "affects_tiles": "0x17 (frame bit1=0), 0x18 (frame bit1=1) bytes 5..7 and 13..15",
+        "b2_base": 23,
+        "kind": "decor_chr_patch",
+        "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+        "rom_routine": "bank0:$A2F9-$A3C5 decor_animation (stream order 8)",
+        "rom_signature_verified": true,
+        "rule": "Each normal frame: if (frame & 1) != 0 no update. Otherwise idx = ((frame >> 1) & 3) * 12; when (frame & 2) == 0, write 3 bytes table[idx:idx+3] at CHR-RAM offset (b2_base<<4)+5 and 3 bytes table[idx+3:idx+6] at +13; when (frame & 2) != 0, use table[idx+6:idx+12] and b2_base+1 destinations. Offsets wrap within pattern table (PPU $2006 high byte $91/$92 masked to $11/$12 => CHR-RAM $11xx/$12xx).",
+        "state_note": "B2=0x17 set every call; frame phase reads original $0048",
+        "table_byte_length": 48,
+        "table_cpu": "$A456",
+        "table_hex": "0021270021270004af0004af0002300002300050f80050f820048f20048f0001770001770051f80051f8022070022070"
+      },
+      "dynamic_background": {
+        "initial_pending": [],
+        "kind": "deferred_patch_queue",
+        "note": "Emitted by dynamite_blast_sequence at state 0x16 ($9D65/$9D6E) via ppu.tile_update_enqueued events; not triggered in natural capture (no dynamite record 61).",
+        "patches": {
+          "72": {
+            "attr_byte": 169,
+            "columns": [
+              [
+                135,
+                137,
+                1,
+                3
+              ],
+              [
+                136,
+                138,
+                2,
+                81
+              ],
+              [
+                16,
+                16,
+                2,
+                81
+              ],
+              [
+                16,
+                16,
+                2,
+                81
+              ]
+            ],
+            "patch_id": 72,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$84C9",
+              "descriptor_bytes_hex": "87881010898a10100102020203515151a9",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x04C8",
+              "pointer_table_hi": "fixed:$C448=$04",
+              "pointer_table_lo": "fixed:$C348=$C8",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Dynamite blast sequence ($9D1B) patch 0x48: 4x4 block at world tile col 180 row 4",
+            "world_tile_col": 180,
+            "world_tile_row": 4,
+            "x_arg": 45,
+            "y_arg": 1
+          },
+          "83": {
+            "attr_byte": 170,
+            "columns": [
+              [
+                16,
+                16,
+                16,
+                16
+              ],
+              [
+                16,
+                161,
+                163,
+                16
+              ],
+              [
+                16,
+                162,
+                164,
+                16
+              ],
+              [
+                16,
+                16,
+                16,
+                16
+              ]
+            ],
+            "patch_id": 83,
+            "rom_source": {
+              "bank": 5,
+              "base_pointer_ram": "$001E/$001F = $8001",
+              "cpu": "$8584",
+              "descriptor_bytes_hex": "1010101010a1a21010a3a41010101010aa",
+              "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B",
+              "pointer_offset": "0x0583",
+              "pointer_table_hi": "fixed:$C453=$05",
+              "pointer_table_lo": "fixed:$C353=$83",
+              "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+            },
+            "visible_effect": "Dynamite blast sequence ($9D1B) patch 0x53: 4x4 block at world tile col 184 row 4",
+            "world_tile_col": 184,
+            "world_tile_row": 4,
+            "x_arg": 46,
+            "y_arg": 1
+          }
+        },
+        "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+      },
+      "evidence": [
+        "phase13-static:rooms/room_2f.json, renders/room_2f_full.png",
+        "ROM palettes palette.room2f_bg/sprites; room header $B77D; exit list $C862/$C865",
+        "ROM bank0:$A2F9 decor animation table $A456; bank0:$9D1B dynamite blast + patches 72/83",
+        "Phase 24-27 natural-input FCEUX/MesenCE capture to room 0x2F (evidence/natural_2f)"
+      ],
+      "hud_restore_palette_ref": "palette.room2f_bg",
+      "notes": "Script stream OAM: bonus_entity_group_room2f ($B129), meter bonus, vertical lift, decor_animation ($A2F9 CHR animation), dynamite_blast_sequence ($9D1B); T02 h0/h12; alt priority pass order 2.",
+      "playfield_backdrop_color": 13,
+      "playfield_palette_ref": "palette.room2f_bg",
+      "priority_pass": {
+        "kind": "oam_priority_pass_alt",
+        "note": "Room 0x2F stream entry order 2.",
+        "rom_handler": "fixed:$F4DB -> bank8:$B8D3",
+        "stream_order": 2,
+        "threshold": 115
+      },
+      "room_id": 47,
+      "scene_id": "room_2f",
+      "sprite_palette_ref": "palette.room2f_sprites",
+      "tilemap_ref": "tilemap.room2f",
+      "width_blocks": 60
+    }
+  },
+  "added_sprite_sources": [
+    {
+      "handler_id": "room11.h9.p1",
+      "id": "sprite.room11.h9_wandering",
+      "kind": "t02_wandering_hazard_group",
+      "note": "T02 handler 9 wandering hazard object $9ADA-$9C2A; single $D7DD/$D85A draw",
+      "palette_ref": "palette.room11_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_11",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "id": "sprite.room11.script_draw",
+      "kind": "script_stream_draw",
+      "note": "Room 0x11 script stream OAM: bridge animation, bank8 particles, bonus entities, ambient RNG fill",
+      "palette_ref": "palette.room11_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_11",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "id": "sprite.room2d.h5_oscillating_bonus",
+      "kind": "t02_oscillating_bonus_group",
+      "note": "T02 handler 5 oscillating bonus objects $95D5-$9697 (single $D7BF tile 0xA4+anim)",
+      "palette_ref": "palette.room2d_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2d",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "handler_id": "room2d.h10.p23",
+      "id": "sprite.room2d_h10_p23",
+      "kind": "t02_horizontal_moving_group",
+      "note": "T02 handler 10 horizontal moving platform $9C51-$9D59 ($D7DD/$D85A, tiles 0x68/0x6C)",
+      "palette_ref": "palette.room2d_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2d",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "handler_id": "room2d.h10.p24",
+      "id": "sprite.room2d_h10_p24",
+      "kind": "t02_horizontal_moving_group",
+      "note": "T02 handler 10 horizontal moving platform $9C51-$9D59 ($D7DD/$D85A, tiles 0x68/0x6C)",
+      "palette_ref": "palette.room2d_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2d",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "handler_id": "room2d.h10.p25",
+      "id": "sprite.room2d_h10_p25",
+      "kind": "t02_horizontal_moving_group",
+      "note": "T02 handler 10 horizontal moving platform $9C51-$9D59 ($D7DD/$D85A, tiles 0x68/0x6C)",
+      "palette_ref": "palette.room2d_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2d",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "id": "sprite.room2d.h12_visited_bonus",
+      "kind": "t02_visited_bonus_group",
+      "note": "T02 handler 12 visited bonus pickups $9F13-$9F89 ($D7DD tiles 0x88/0xA8)",
+      "palette_ref": "palette.room2d_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2d",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "id": "sprite.room2d.script_draw",
+      "kind": "script_stream_draw",
+      "note": "Room 0x2D script stream OAM: control machine draw $BAFC, bank8 scratch particles $B9FA",
+      "palette_ref": "palette.room2d_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2d",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "id": "sprite.room2e.h5_oscillating_bonus",
+      "kind": "t02_oscillating_bonus_group",
+      "note": "T02 handler 5 oscillating bonus objects in room 0x2E",
+      "palette_ref": "palette.room2e_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2e",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "id": "sprite.room2e.h12_visited_bonus",
+      "kind": "t02_visited_bonus_group",
+      "note": "T02 handler 12 visited bonus pickups in room 0x2E",
+      "palette_ref": "palette.room2e_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2e",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "id": "sprite.room2e.script_draw",
+      "kind": "script_stream_draw",
+      "note": "Room 0x2E script stream OAM: mine cart trigger $99A2 (D63F metasprite index 54), dragon egg lair $B43F",
+      "palette_ref": "palette.room2e_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2e",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "id": "sprite.room2f.h12_visited_bonus",
+      "kind": "t02_visited_bonus_group",
+      "note": "T02 handler 12 visited bonus pickups in room 0x2F",
+      "palette_ref": "palette.room2f_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2f",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    },
+    {
+      "id": "sprite.room2f.script_draw",
+      "kind": "script_stream_draw",
+      "note": "Room 0x2F script stream OAM: bonus entity group $B129, dynamite blast $9D1B",
+      "palette_ref": "palette.room2f_sprites",
+      "pattern_table": 0,
+      "scene_ref": "room_2f",
+      "scroll_left_hi_var": "scroll.left_x_hi",
+      "scroll_left_var": "scroll.left_x"
+    }
+  ],
+  "base_presentation": "output/semantic-model-v2/phase-20-23/reconstructed/presentation/multi_room_presentation.json",
+  "notes": [
+    {
+      "id": "N2427-01",
+      "text": "Phase 24-27 v0.16.0 extends the multi-room presentation to Rooms 0x11/0x2D/0x2E/0x2F (scene room_11/room_2d/room_2e/room_2f) using the same declarative architecture; all 8 Game IR scenes now have complete static+dynamic presentation configurations."
+    },
+    {
+      "id": "N2427-02",
+      "text": "Dynamic CHR-RAM modelling for the new rooms: $888D inventory icon copies (queue.b1..b3 -> tiles DB/DF/E3) from ROM-decoded T13 tile asset, and room-0x11/0x2F decor CHR animation tables ($A3C6/$A456) applied to tiles 0x11F/0x120 or 0x117/0x118 using the frame phase."
+    },
+    {
+      "id": "N2427-03",
+      "text": "Rooms 0x11/0x2D/0x2E/0x2F runtime transitions were already present in the v0.13 engine; v0.16.0 corrects the stale v0.12-v0.15 metadata flag on Room 0x0F bottom exit record $C76F -> target 0x11 (modeled=true, target_scene=room_11, load_ticks=13, matching engine default and observed capture)."
+    }
+  ],
+  "presentation_schema": "game-ir-presentation/0.16.0",
+  "schema": "rom-inspector-phase24-27-multi-room-presentation/1",
+  "t13_inventory_chr": {
+    "evidence": [
+      "bank0:$888D-$8965",
+      "bank0:$8920-$8965",
+      "fixed:$DEA2-$DF1D",
+      "phase-13-static extraction_manifest chr_timeline ops 82-87",
+      "d1_run1/chr_4141.bin vs static chr_room11.bin diff tiles 0xE3-0xE6"
+    ],
+    "resource_ref": "graphics.t13_tiles",
+    "rule": "$888D/$8920 object slot copies: slot0 always T13 record 0 (dummy zeros); slots 1..3 copy the T13 record in queue.b1/queue.b2/queue.b3 to CHR tiles 0xDB/0xDF/0xE3; room T13 records are copied sequentially to 0xE7+4*k (already present in static room CHR assets). Reference D1 frame 4141 shows record 7 (rope) copied to 0xE3-0xE6.",
+    "slot_dest_tiles": [
+      215,
+      219,
+      223,
+      227
+    ],
+    "slot_record_vars": [
+      null,
+      "queue.b1",
+      "queue.b2",
+      "queue.b3"
+    ],
+    "tile_record_stride": 64
+  }
+}

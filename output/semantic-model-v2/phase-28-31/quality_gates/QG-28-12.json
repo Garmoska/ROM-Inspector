@@ -1,0 +1,15 @@
+{
+  "evidence": {
+    "evidence": "scenarios/*.json, evidence/natural_regression.json, tests/game_ir/test_phase28_31_runtime_validation.py",
+    "routes": [
+      "natural N1 0->0x2F (7420 ticks, v0.16 vs v0.17 identical)",
+      "controlled-entry exit chain 0x0A->0x0B->0x0C->0x0D->0x0E",
+      "controlled-entry item pickup/persistence route 0x02->0x0D",
+      "dynamic rooms controlled-entry smoke 0x0A/0x1C/0x31/0x20"
+    ]
+  },
+  "id": "QG-28-12",
+  "schema": "rom-inspector-phase28-31-quality-gate/1",
+  "status": "PASS",
+  "title": "Multi-room Integration"
+}

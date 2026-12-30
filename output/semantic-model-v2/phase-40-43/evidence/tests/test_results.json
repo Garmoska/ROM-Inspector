@@ -1,0 +1,71 @@
+{
+  "baseline_phase36_39": {
+    "failed_ids": [
+      "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+      "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+      "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+      "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+      "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+      "tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+      "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+      "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+      "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+      "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+      "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+      "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+      "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+      "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+      "tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+      "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+    ],
+    "recorded": "627 passed / 21 pre-existing failures / 2 deselected"
+  },
+  "full_safe_suite": {
+    "baseline_failures": 21,
+    "counts": {
+      "deselected": 2,
+      "failed": 21,
+      "note": "counted from quiet-mode progress markers",
+      "passed": 701,
+      "skipped": 6
+    },
+    "current_failed_count": 21,
+    "current_failed_ids": [
+      "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+      "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+      "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+      "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+      "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+      "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+      "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+      "tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+      "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+      "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+      "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+      "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+      "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+      "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+      "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+      "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+      "tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+      "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+    ],
+    "deselected": [
+      "tests/game_ir/test_phase13a_knowledge.py::test_validator_tool_passes",
+      "tests/game_ir/test_phase13a_knowledge.py::test_deterministic_rebuild"
+    ],
+    "identical_failure_set": true,
+    "missing_baseline_failures": [],
+    "new_failures_vs_baseline": [],
+    "tail": "FAILED tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline\nFAILED tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged\nFAILED tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic\nFAILED tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts\nFAILED tests/test_chr_ram_timeline.py::test_cli_run_subcommand - AssertionErr...\nFAILED tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria\nFAILED tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records\nFAILED tests/test_phase7_evidence.py::test_reports_and_scenario_index - Asser..."
+  },
+  "schema": "rom-inspector-phase40-43-tests/1"
+}

@@ -1,0 +1,77 @@
+{
+  "evidence": {
+    "anchors": {
+      "game_ir_v0.13.0": true,
+      "game_ir_v0.14.0": true,
+      "game_ir_v0.15.0": true,
+      "rom": true
+    },
+    "legacy_renderer": {
+      "phase15_tick0_png": "output/semantic-model-v2/phase-15/evidence/prototype_renders/s0_initial/tick_0000.png",
+      "v013_legacy_path_enabled": true,
+      "v013_render_matches_phase15_png": true,
+      "v013_semantic_errors": 0,
+      "v014_semantic_errors": 0,
+      "v014_tick0_rgb_matches_v015_tick0_rgb": true
+    },
+    "schemas": {
+      "schemas": [
+        {
+          "bytes": 252598,
+          "matches_recorded": null,
+          "path": "src/game_ir/schema/game-ir.schema.json",
+          "present": true,
+          "recorded_in_phase_manifest": null,
+          "sha256": "59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf"
+        },
+        {
+          "bytes": 252598,
+          "matches_recorded": null,
+          "path": "docs/game-ir/game-ir.schema.json",
+          "present": true,
+          "recorded_in_phase_manifest": null,
+          "sha256": "59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf"
+        },
+        {
+          "bytes": 277057,
+          "matches_recorded": true,
+          "path": "src/game_ir/schema/game-ir-0.14.schema.json",
+          "present": true,
+          "recorded_in_phase_manifest": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189",
+          "sha256": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189"
+        },
+        {
+          "bytes": 277057,
+          "matches_recorded": null,
+          "path": "output/semantic-model-v2/phase-16-19/schema/game-ir-0.14.schema.json",
+          "present": true,
+          "recorded_in_phase_manifest": null,
+          "sha256": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189"
+        },
+        {
+          "bytes": 265117,
+          "matches_recorded": true,
+          "path": "src/game_ir/schema/game-ir-0.15.schema.json",
+          "present": true,
+          "recorded_in_phase_manifest": "16080fbd620ab9870da1f2bf12dd8af9a859e15ccb580666644fa2a58cad45a2",
+          "sha256": "16080fbd620ab9870da1f2bf12dd8af9a859e15ccb580666644fa2a58cad45a2"
+        },
+        {
+          "bytes": 265117,
+          "matches_recorded": null,
+          "path": "output/semantic-model-v2/phase-20-23/schema/game-ir-0.15.schema.json",
+          "present": true,
+          "recorded_in_phase_manifest": null,
+          "sha256": "16080fbd620ab9870da1f2bf12dd8af9a859e15ccb580666644fa2a58cad45a2"
+        }
+      ],
+      "v0_13_source_docs_equal": true,
+      "v0_14_source_package_equal_and_recorded": true,
+      "v0_15_source_package_equal_and_recorded": true
+    }
+  },
+  "explanation": "Historical IR documents/schemas are byte-identical and load with 0 schema/semantic errors; v0.13 legacy renderer matches Phase 15 tick-0 reference PNG; v0.14/v0.15 Room 0 render equal; additive v0.16 schema preserves all v0.15 shapes.",
+  "id": "QG-36",
+  "status": "PASS",
+  "title": "Historical compatibility of Game IR v0.13/v0.14/v0.15"
+}

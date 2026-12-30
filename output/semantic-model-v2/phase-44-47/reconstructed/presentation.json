@@ -1,0 +1,283 @@
+{
+  "ir_version": "0.21.0",
+  "presentation": {
+    "bank_recipes": {
+      "10": [
+        "D3BD",
+        "FA45:0F",
+        "DE1C:18",
+        "DE1C:1A",
+        "DE1C:19",
+        "DE1C:1B",
+        "D98B_FIXED:D315",
+        "DF2C:9DE1"
+      ],
+      "11": [
+        "D3BD",
+        "D98B_FIXED:D315",
+        "DE1C:1D",
+        "DE1C:1C",
+        "DE1C:1E",
+        "FA45:11",
+        "DF2C:A0BE",
+        "D98B_BANK:9AB6"
+      ],
+      "13": [
+        "D3BD",
+        "D98B_BANK:8001",
+        "FA45:0C",
+        "DE1C:24",
+        "FA45:0D",
+        "D98B_FIXED:D2E4",
+        "DF2C:8C1C"
+      ],
+      "14": [
+        "D3BD",
+        "DE1C:0C",
+        "D98B_FIXED:D315",
+        "DF2C:B0C3",
+        "DE1C:10",
+        "FA45:25",
+        "DE1C:25"
+      ],
+      "9": [
+        "D3BD",
+        "D98B_FIXED:D315",
+        "DE1C:1F",
+        "DE1C:20",
+        "DE1C:21",
+        "DE1C:22",
+        "DE1C:23",
+        "D98B_BANK:9C6C"
+      ]
+    },
+    "chr_blocks": [
+      {
+        "bank": 7,
+        "dst": 7456,
+        "id": 0,
+        "length": 736,
+        "offset": 0,
+        "source": 35931
+      },
+      {
+        "bank": 7,
+        "dst": 0,
+        "id": 1,
+        "length": 2032,
+        "offset": 736,
+        "source": 36566
+      },
+      {
+        "bank": 7,
+        "dst": 2080,
+        "id": 2,
+        "length": 624,
+        "offset": 2768,
+        "source": 38268
+      },
+      {
+        "bank": 7,
+        "dst": 3312,
+        "id": 3,
+        "length": 128,
+        "offset": 3392,
+        "source": 40151
+      },
+      {
+        "bank": 7,
+        "dst": 2048,
+        "id": 4,
+        "length": 32,
+        "offset": 3520,
+        "source": 38264
+      },
+      {
+        "bank": 14,
+        "dst": 4096,
+        "id": 12,
+        "length": 3360,
+        "offset": 3552,
+        "source": 41112
+      },
+      {
+        "bank": 12,
+        "dst": 5328,
+        "id": 13,
+        "length": 848,
+        "offset": 6912,
+        "source": 38085
+      },
+      {
+        "bank": 2,
+        "dst": 2080,
+        "id": 16,
+        "length": 160,
+        "offset": 7760,
+        "source": 48845
+      },
+      {
+        "bank": 10,
+        "dst": 1440,
+        "id": 24,
+        "length": 736,
+        "offset": 7920,
+        "source": 41304
+      },
+      {
+        "bank": 8,
+        "dst": 2432,
+        "id": 25,
+        "length": 192,
+        "offset": 8656,
+        "source": 47364
+      },
+      {
+        "bank": 11,
+        "dst": 2176,
+        "id": 26,
+        "length": 256,
+        "offset": 8848,
+        "source": 48666
+      },
+      {
+        "bank": 10,
+        "dst": 2624,
+        "id": 27,
+        "length": 704,
+        "offset": 9104,
+        "source": 41888
+      },
+      {
+        "bank": 13,
+        "dst": 1280,
+        "id": 28,
+        "length": 1888,
+        "offset": 9808,
+        "source": 47357
+      },
+      {
+        "bank": 13,
+        "dst": 1280,
+        "id": 29,
+        "length": 2800,
+        "offset": 11696,
+        "source": 47357
+      },
+      {
+        "bank": 11,
+        "dst": 3168,
+        "id": 30,
+        "length": 912,
+        "offset": 14496,
+        "source": 47334
+      },
+      {
+        "bank": 9,
+        "dst": 1440,
+        "id": 31,
+        "length": 112,
+        "offset": 15408,
+        "source": 40063
+      },
+      {
+        "bank": 9,
+        "dst": 2048,
+        "id": 32,
+        "length": 2048,
+        "offset": 15520,
+        "source": 38940
+      },
+      {
+        "bank": 9,
+        "dst": 3968,
+        "id": 33,
+        "length": 128,
+        "offset": 17568,
+        "source": 40243
+      },
+      {
+        "bank": 9,
+        "dst": 4096,
+        "id": 34,
+        "length": 3360,
+        "offset": 17696,
+        "source": 40379
+      },
+      {
+        "bank": 9,
+        "dst": 4368,
+        "id": 35,
+        "length": 128,
+        "offset": 21056,
+        "source": 40127
+      },
+      {
+        "bank": 7,
+        "dst": 3840,
+        "id": 36,
+        "length": 64,
+        "offset": 21184,
+        "source": 46815
+      },
+      {
+        "bank": 7,
+        "dst": 1264,
+        "id": 37,
+        "length": 64,
+        "offset": 21248,
+        "source": 46883
+      }
+    ],
+    "dynamic_updates": {
+      "CHR": "DE1C/DEBF bank blocks per mini-game entry; F004 rows via DA5A/DA92 into CHR $0A10/$0200; bank9 $8E17 ending streams",
+      "NT": "D98B streams ($D315 shared HUD strip, bank-specific $9C6C/$9DE1/$9E04/$9E27/$A0BE/$A0E1/$A104/$B0C3/$B0E6/$B109, bank13 $8010/$D2E4/$8C1C, bank9 $9C6C, bank11 $9AB6/$9A...); CDA4 columns",
+      "OAM": "F229/F272/D3E5/$8D33/$8032 bank OAM init tables ($9053 bank11, $9502 bank9, $A59F F004) plus engine state sprite composition",
+      "palette": "D3BD fill + D98B stream writes to $3F10-$3F1F and $3F00-$3F0F; capture retains predecessor background palette bytes (prehistory, not replayed as reconstruction input)"
+    },
+    "engine_state_bindings": {
+      "f004": [
+        "mg.c60",
+        "mg.c61",
+        "secret.anim_tick",
+        "player.life_count",
+        "audio.current_song",
+        "audio.desired_song"
+      ],
+      "minigame": [
+        "mg.active",
+        "mg.bank",
+        "mg.phase",
+        "mg.ticks",
+        "mg.res_9b"
+      ],
+      "player": [
+        "player.screen_x",
+        "player.screen_y",
+        "player.world_x",
+        "player.anim_state",
+        "player.anim_index",
+        "player.life_count"
+      ],
+      "scroll": [
+        "scroll.map_col",
+        "scroll.ring_col",
+        "mg.c0f",
+        "scroll.pending",
+        "scroll.boundary"
+      ]
+    },
+    "loader_replay": {
+      "D3BD": "fixed $D3BD-$D3E4 palette fill $0D / PPU disable",
+      "D98B": "fixed $D98B-$DA58 PPU stream writer (literal bytes <$80, $80-$EF address set, $FD repeat, $FE increment toggle, $FC/$FB repeat blocks, $FF call, $F0-$F7/$F9 tail jump, $FA +$20, $F8 +$8)",
+      "DE1C": "fixed $DE1C-$DE4B table $DD59 5-byte entries (bank, src, A, count, attr bit7 carry) -> $DEBF nibble-RLE 16-byte CHR block writer (table $DD59 entries 0x1F-0x23 etc)",
+      "DF2C": "fixed $DF2C-$DF45 header copy + D98B stream call",
+      "F229/F272/D3E5/D521/DA5A": "HUD/OAM/text/metasprite init routines (OAM $0200 shadow, $0100 flush buffer)",
+      "FA45": "fixed $FA45-$FA94 compressed nametable loader (table $F9FD) - parser declared, validation region-selective where not byte-exact"
+    },
+    "module": "game_ir.presentation.minigame_presentation",
+    "schema": "game-ir-presentation/0.21.0",
+    "validation_scope": "Written CHR regions for DE1C loads validated byte-exact against MesenCE checkpoints; palette/NT written-stream regions compared bytewise; dynamic per-frame pixel/NT replay beyond reconstructed snapshots quantified and classified."
+  },
+  "schema": "rom-inspector-phase44-47-presentation/1"
+}

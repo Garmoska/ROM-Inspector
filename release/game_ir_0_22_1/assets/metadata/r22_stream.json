@@ -1,0 +1,86 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 8,
+      "handler_cpu": "$B8A3",
+      "handler_shim_cpu": "$F4B8",
+      "kind": "oam_priority_pass",
+      "note": "$F4B8 1 param -> bank8 $B8A3 OAM priority pass",
+      "order": 1,
+      "parameter_bytes_hex": "0a",
+      "parameters": {
+        "priority_threshold": 10
+      },
+      "shim_int": 62648,
+      "stream_offset": 2
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 2,
+      "parameter_bytes_hex": "980144",
+      "parameters": {
+        "screen_y": 68,
+        "world_x": 408
+      },
+      "shim_int": 62689,
+      "stream_offset": 5
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$AEEE",
+      "handler_shim_cpu": "$AEEE",
+      "kind": "unmodeled_script_handler",
+      "note": "$AEEE-$AF63 room-0x22 popup/overlap sequence not reconstructed",
+      "order": 3,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 44782,
+      "stream_offset": 10
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$A970",
+      "handler_shim_cpu": "$A970",
+      "kind": "screen_y_clamp",
+      "note": "$A970: world_x_hi==4 && world_x>=0x041A -> screen_y=0x0A",
+      "order": 4,
+      "parameter_bytes_hex": "",
+      "parameters": {
+        "screen_y": 10,
+        "world_x": 1050
+      },
+      "shim_int": 43376,
+      "stream_offset": 12
+    }
+  ],
+  "room_hex": "0x22",
+  "room_id": 34,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$B181",
+  "stream_length": 16,
+  "stream_resource": "table.aux_script_stream_r22",
+  "terminator_hex": "0000"
+}

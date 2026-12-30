@@ -1,0 +1,65 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87A0",
+      "handler_shim_cpu": "$87A0",
+      "kind": "region_decor_b1",
+      "note": "$87A0 constant selector $B1=0x04",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 34720,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 8,
+      "handler_cpu": "$B9FA",
+      "handler_shim_cpu": "$FC2B",
+      "kind": "bank8_scratch_particles",
+      "note": "$FC2B -> bank8 $B9FA scratch particles",
+      "order": 1,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 64555,
+      "stream_offset": 2
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$952E",
+      "handler_shim_cpu": "$952E",
+      "kind": "unmodeled_script_handler",
+      "note": "$952E-$957? state $F8 effect/draw not reconstructed",
+      "order": 2,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 38190,
+      "stream_offset": 4
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 3,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 6
+    }
+  ],
+  "room_hex": "0x16",
+  "room_id": 22,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$ABAE",
+  "stream_length": 10,
+  "stream_resource": "table.aux_script_stream_r16",
+  "terminator_hex": "0000"
+}

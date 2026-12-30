@@ -1,0 +1,93 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "unmodeled_presentation",
+      "handler_bank": 14,
+      "handler_cpu": "$BD8E",
+      "handler_shim_cpu": "$F9F5",
+      "kind": "unmodeled_script_handler",
+      "note": "$F9F5 -> bank14 $BD8E frame-phase PPU packet draw ($CFF9) not reconstructed",
+      "order": 0,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 63989,
+      "stream_offset": 0
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 1,
+      "handler_cpu": "$BE6E",
+      "handler_shim_cpu": "$F50A",
+      "kind": "unmodeled_script_handler",
+      "note": "$F50A reads 5 param bytes then bank1 $BE6E region screen/fall effect; not reconstructed",
+      "order": 1,
+      "parameter_bytes_hex": "6400f401b0",
+      "parameters": {},
+      "shim_int": 62730,
+      "stream_offset": 2
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$A845",
+      "handler_shim_cpu": "$A845",
+      "kind": "unmodeled_script_handler",
+      "note": "$A845-$A8? state $FC sequence not reconstructed",
+      "order": 2,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 43077,
+      "stream_offset": 9
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$BBC8",
+      "handler_shim_cpu": "$BBC8",
+      "kind": "unmodeled_script_handler",
+      "note": "$BBC8-$BC8D room-0x24 overlay/state $0517 sequence not reconstructed",
+      "order": 3,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 48072,
+      "stream_offset": 11
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$AA0B",
+      "handler_shim_cpu": "$AA0B",
+      "kind": "screen_y_clamp_bottom",
+      "note": "$AA0B: screen_y>=0xB0 -> screen_y=screen_y_prev=0xBD, vel_y=0",
+      "order": 4,
+      "parameter_bytes_hex": "",
+      "parameters": {
+        "screen_y": 189
+      },
+      "shim_int": 43531,
+      "stream_offset": 13
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 5,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 15
+    }
+  ],
+  "room_hex": "0x13",
+  "room_id": 19,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$AA5E",
+  "stream_length": 19,
+  "stream_resource": "table.aux_script_stream_r13",
+  "terminator_hex": "0000"
+}

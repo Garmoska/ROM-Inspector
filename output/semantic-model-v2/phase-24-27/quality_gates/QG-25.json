@@ -1,0 +1,11 @@
+{
+  "evidence": {
+    "checks": "WG-C01..C17 pass",
+    "evidence_sources": "phase7/phase13a/phase13/ROM signatures + Phase 12/13/24-27 natural captures",
+    "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "explanation": "Every room record carries ROM pointer/header/map hashes and data addresses; transitions carry ROM bank/CPU/offset evidence; special entry signatures verified against ROM bytes; unresolved items explicitly separated from observed evidence.",
+  "id": "QG-25",
+  "status": "PASS",
+  "title": "ROM evidence coverage for room and transition data"
+}

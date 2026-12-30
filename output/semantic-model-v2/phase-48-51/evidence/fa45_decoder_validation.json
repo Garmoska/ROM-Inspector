@@ -1,0 +1,331 @@
+{
+  "checks": {
+    "bank10_index15": {
+      "addr_unit": 0,
+      "bank_region": 138,
+      "consumed_bytes": 1996,
+      "decoded_length": 3360,
+      "decoded_sha256": "3da8de93f736c609f9b11d7b2a04ffd21f372337622ead93434d59fe41d21e02",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_end": 7455,
+      "destination_ppu": 4096,
+      "destination_ppu_hex": "$1000",
+      "index": 15,
+      "output_is_chr_ram": true,
+      "source_bank": 10,
+      "source_cpu": "$8F6B",
+      "source_cpu_end": "$9736",
+      "stream_sha256": "c8e15539af74cb17c5ac0c4b6196c5d00dc91b6546a6b4c7d7822bf8c6fd554b",
+      "unit_count": 210
+    },
+    "deterministic_redecode_equal": true,
+    "out_of_range_index_rejected": true,
+    "output_bounds_checked": true
+  },
+  "decoder_version": "game_ir.presentation.fa45/1.0.0",
+  "finding": "FA45/$FA94 is a T11 bitstream CHR-RAM loader, not a nametable decoder; all 18 T11 destinations lie in CHR-RAM $0000-$1FFF.",
+  "ir_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+  "ir_version": "0.22.0",
+  "schema": "rom-inspector-phase48-51-fa45-validation/1",
+  "streams": [
+    {
+      "decoded_length": 2512,
+      "decoded_sha256": "3ce42778542dbe982dafb87546525edd791eaeeb9cf386118fe3508f69412cca",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$0000",
+      "destination_ppu_expected": "$0000",
+      "index": 0,
+      "source_bank": 12,
+      "source_cpu": "$B96B",
+      "stream_length": 1412,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 4000,
+      "decoded_sha256": "e2c98b8dfad6fc51bcf4ba960b55bf760a68bf56a013c6a3cc5526d7219a3baf",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 1,
+      "source_bank": 8,
+      "source_cpu": "$892F",
+      "stream_length": 1822,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 1280,
+      "decoded_sha256": "50b840e93d62e48fa78e3b7741518b93acb7b73173059c52a6cbef0bb074421a",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 2,
+      "source_bank": 14,
+      "source_cpu": "$BB3F",
+      "stream_length": 591,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 1760,
+      "decoded_sha256": "ae030cafae63ba0afbba2a4a3cb088ebbe036a68da2bd5eaf38fa42a21ee7de7",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1910",
+      "destination_ppu_expected": "$1910",
+      "index": 3,
+      "source_bank": 7,
+      "source_cpu": "$9939",
+      "stream_length": 926,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 1760,
+      "decoded_sha256": "ae030cafae63ba0afbba2a4a3cb088ebbe036a68da2bd5eaf38fa42a21ee7de7",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 4,
+      "source_bank": 7,
+      "source_cpu": "$9939",
+      "stream_length": 926,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 2112,
+      "decoded_sha256": "d44f4387b978f1e73e4c0f26d8f00c3475f205acdae3f4a5a7b1b3ae571ba9dc",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 5,
+      "source_bank": 10,
+      "source_cpu": "$B15C",
+      "stream_length": 1234,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 2112,
+      "decoded_sha256": "4ae225f457176994bf7cd709cab457adadd4e2e8b250b4a380e50590f7dd6f4b",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 6,
+      "source_bank": 7,
+      "source_cpu": "$B767",
+      "stream_length": 1412,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 1280,
+      "decoded_sha256": "a09b6965b51c1f52eaaa53a61eca7ed0269453bf1c1c52df48979fd919a912ac",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 7,
+      "source_bank": 8,
+      "source_cpu": "$B613",
+      "stream_length": 656,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 2112,
+      "decoded_sha256": "6932b97decf2867f35837eeb3c2f8ada49a0d8324427f7800e9ddde5b74ad112",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 8,
+      "source_bank": 10,
+      "source_cpu": "$B62E",
+      "stream_length": 1190,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 688,
+      "decoded_sha256": "8db250c10fdabb7d72d637acea549c36aa214d098c86e56cc070d8c779c5202c",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1500",
+      "destination_ppu_expected": "$1500",
+      "index": 9,
+      "source_bank": 13,
+      "source_cpu": "$B1B7",
+      "stream_length": 359,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 144,
+      "decoded_sha256": "ef9121eac2531cc74eaad711e84260925b26f5caf1b8916ea83acfe948189402",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$17B0",
+      "destination_ppu_expected": "$17B0",
+      "index": 10,
+      "source_bank": 4,
+      "source_cpu": "$BF98",
+      "stream_length": 88,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 2112,
+      "decoded_sha256": "23ab83e0baa516e48f9b13b4e3d83b323439a3f0133726681c2d227a222435aa",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 11,
+      "source_bank": 2,
+      "source_cpu": "$B9E5",
+      "stream_length": 1203,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 2176,
+      "decoded_sha256": "68a28630ae887cd7a11a0ce1373d02841794e8275c11b5d7a4f7889e51bef605",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$0000",
+      "destination_ppu_expected": "$0000",
+      "index": 12,
+      "source_bank": 13,
+      "source_cpu": "$A451",
+      "stream_length": 1117,
+      "usage": [
+        "13"
+      ],
+      "validation": {
+        "actual_destination": "$0000",
+        "bytes_compared": 2176,
+        "capture": "controlled_minigame_bank13_entry",
+        "capture_chr_sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+        "checkpoint_frame": 1059,
+        "differing_bytes": 0,
+        "exact": true,
+        "expected_destination": "$0000",
+        "explanation": "exact CHR-RAM match",
+        "first_differing_offset": null
+      }
+    },
+    {
+      "decoded_length": 3360,
+      "decoded_sha256": "cc810e3d3c4e9541391ac616606de19ad798e7a68e2595361731fb0e44e86b96",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 13,
+      "source_bank": 13,
+      "source_cpu": "$8D8C",
+      "stream_length": 2364,
+      "usage": [
+        "13"
+      ],
+      "validation": {
+        "actual_destination": "$1000",
+        "bytes_compared": 3360,
+        "capture": "controlled_minigame_bank13_entry",
+        "capture_chr_sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+        "checkpoint_frame": 1059,
+        "differing_bytes": 0,
+        "exact": true,
+        "expected_destination": "$1000",
+        "explanation": "exact CHR-RAM match",
+        "first_differing_offset": null
+      }
+    },
+    {
+      "decoded_length": 4096,
+      "decoded_sha256": "853f75da248cfa09b932077ac5be5a5c04ea3a0a0fe2910a9a9fce5057ac59c6",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 14,
+      "source_bank": 13,
+      "source_cpu": "$AA38",
+      "stream_length": 1919,
+      "usage": [],
+      "validation": null
+    },
+    {
+      "decoded_length": 3360,
+      "decoded_sha256": "3da8de93f736c609f9b11d7b2a04ffd21f372337622ead93434d59fe41d21e02",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 15,
+      "source_bank": 10,
+      "source_cpu": "$8F6B",
+      "stream_length": 1996,
+      "usage": [
+        "10"
+      ],
+      "validation": {
+        "actual_destination": "$1000",
+        "bytes_compared": 3360,
+        "capture": "controlled_minigame_bank10_entry",
+        "capture_chr_sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+        "checkpoint_frame": 1131,
+        "differing_bytes": 0,
+        "exact": true,
+        "expected_destination": "$1000",
+        "explanation": "exact CHR-RAM match",
+        "first_differing_offset": null
+      }
+    },
+    {
+      "decoded_length": 2640,
+      "decoded_sha256": "f2699e254e656899eabaeb8a9ceeb90bf7ef606656821ae42d9a61dc8903e523",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$05A0",
+      "destination_ppu_expected": "$05A0",
+      "index": 16,
+      "source_bank": 14,
+      "source_cpu": "$B16C",
+      "stream_length": 1879,
+      "usage": [
+        "14"
+      ],
+      "validation": {
+        "actual_destination": "$05A0",
+        "bytes_compared": 2640,
+        "capture": "controlled_minigame_bank14_entry",
+        "capture_chr_sha256": "023a7bcbde7bb8d3e8c98b7ef2fec6161cf0c681c7309f7dfc8122b879c6e7a5",
+        "checkpoint_frame": 1017,
+        "differing_bytes": 0,
+        "exact": true,
+        "expected_destination": "$05A0",
+        "explanation": "exact CHR-RAM match",
+        "first_differing_offset": null
+      }
+    },
+    {
+      "decoded_length": 3328,
+      "decoded_sha256": "7ae1faa67bdd43a09b88d2100ab60a8eb0fd79878721e9e547e064be9c434998",
+      "decoder_version": "game_ir.presentation.fa45/1.0.0",
+      "destination_ppu_actual": "$1000",
+      "destination_ppu_expected": "$1000",
+      "index": 17,
+      "source_bank": 11,
+      "source_cpu": "$93F8",
+      "stream_length": 1726,
+      "usage": [
+        "11"
+      ],
+      "validation": {
+        "actual_destination": "$1000",
+        "bytes_compared": 3328,
+        "capture": "controlled_minigame_bank11_entry",
+        "capture_chr_sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+        "checkpoint_frame": 1036,
+        "differing_bytes": 0,
+        "exact": true,
+        "expected_destination": "$1000",
+        "explanation": "exact CHR-RAM match",
+        "first_differing_offset": null
+      }
+    }
+  ]
+}

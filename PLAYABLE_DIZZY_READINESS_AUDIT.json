@@ -1,0 +1,3320 @@
+{
+  "schema": "playable-dizzy-readiness-audit/1",
+  "generated": "2026-12-29",
+  "target": "The Fantastic Adventures of Dizzy (USA), Aladdin Compact Cartridge, 1993",
+  "baseline": {
+    "game_ir_version": "0.22.0",
+    "game_ir_sha256": "c4591f534a076c3dea2a64f668f3281b4db6ce6d1afc39a336040d827607145a",
+    "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+    "ir_path": "output/semantic-model-v2/phase-48-51/game_ir.json",
+    "default_launcher_ir": "output/semantic-model-v2/phase-20-23/game_ir.json",
+    "default_launcher_ir_version": "0.15.0",
+    "default_launcher_scenes": 8,
+    "audit_scope": "current working tree; no historical artifacts modified; no git operations"
+  },
+  "verdict": {
+    "status": "NOT_YET_PLAYABLE_END_TO_END",
+    "simulation_foundation": "strong",
+    "player_facing_shell": "early prototype",
+    "summary": "Deep deterministic v0.22 mechanics/IR covering 50 scenes, but default launcher loads v0.15 (8 rooms); actual ending missing; 250-star gate unsatisfiable (220/250); all mini-games render black/static; no audio playback; title/menu/pause/save absent; many item/puzzle effects cosmetic; input missing up/down and controller; no standalone build.",
+    "playable_rooms_natural_input_validated": 9,
+    "engine_tested_only_rooms": 40,
+    "inaccessible_rooms": 1,
+    "rooms_total": 50,
+    "natural_route_reverified_on_v022": {
+      "ticks": 7420,
+      "rooms_visited": 8,
+      "picked_records": [
+        9,
+        7,
+        2
+      ],
+      "score": 186
+    },
+    "minigame_render_probe": {
+      "ticks": 180,
+      "changed_pixels_all_five": 0,
+      "black_banks": [
+        9,
+        10,
+        13
+      ],
+      "static_banks": [
+        11,
+        14
+      ]
+    }
+  },
+  "implementation_inventory": [
+    {
+      "component": "interactive_launcher",
+      "path": "runtime/run_room0_prototype.py -> src/game_ir/presentation/app.py",
+      "status": "operational_but_wrong_default_ir",
+      "player_usable": "partial"
+    },
+    {
+      "component": "alt_interactive_adapter",
+      "path": "src/game_ir/adapters/pygame_adapter.py",
+      "status": "legacy_room0_slice",
+      "player_usable": "no"
+    },
+    {
+      "component": "game_ir_v022",
+      "path": "output/semantic-model-v2/phase-48-51/game_ir.json",
+      "status": "loads_and_executes",
+      "player_usable": "via_session_or_cli_flag"
+    },
+    {
+      "component": "engine",
+      "path": "src/game_ir/runtime/engine.py",
+      "status": "operational_deterministic",
+      "player_usable": "yes_via_session"
+    },
+    {
+      "component": "loader_validator",
+      "path": "src/game_ir/loader/__init__.py",
+      "status": "operational_versions_0.8_0.22",
+      "player_usable": "yes"
+    },
+    {
+      "component": "multi_room_renderer",
+      "path": "src/game_ir/presentation/renderer.py, renderer_v15.py, oam_composer_v15.py, presentation_model_v15.py",
+      "status": "main_world_operational_static_50_of_50_dynamic_10_of_50",
+      "player_usable": "main_world_yes_minigames_no"
+    },
+    {
+      "component": "minigame_presentation",
+      "path": "src/game_ir/presentation/minigame_presentation.py, fa45.py, minigame_oam.py",
+      "status": "entry_snapshots_and_F004_only",
+      "player_usable": "no"
+    },
+    {
+      "component": "input",
+      "path": "src/game_ir/presentation/input_adapter.py",
+      "status": "keyboard_partial_missing_up_down_select_no_gamepad",
+      "player_usable": "partial"
+    },
+    {
+      "component": "audio_semantics",
+      "path": "src/game_ir/systems/audio_driver.py",
+      "status": "exact_apu_driver_state_and_register_writes",
+      "player_usable": "no"
+    },
+    {
+      "component": "audio_sink",
+      "path": "src/game_ir/systems/audio.py",
+      "status": "sfx9_square_blip_only",
+      "player_usable": "no"
+    },
+    {
+      "component": "session_scheduler",
+      "path": "src/game_ir/presentation/session.py, scheduler.py",
+      "status": "fixed_60hz_restart_minimal",
+      "player_usable": "yes_minimal"
+    },
+    {
+      "component": "headless_runner",
+      "path": "src/game_ir/adapters/headless.py, runtime/run_phase*.py",
+      "status": "developer_tool",
+      "player_usable": "no"
+    },
+    {
+      "component": "save_load",
+      "path": null,
+      "status": "missing",
+      "player_usable": "no"
+    },
+    {
+      "component": "title_menu_ending",
+      "path": null,
+      "status": "missing",
+      "player_usable": "no"
+    },
+    {
+      "component": "packaging",
+      "path": "pyproject.toml, requirements.txt",
+      "status": "no_game_entry_no_pygame_dependency_assets_gitignored",
+      "player_usable": "no"
+    },
+    {
+      "component": "tests_validation",
+      "path": "tests/game_ir, tests",
+      "status": "732_pass_21_preexisting_failures_6_skipped",
+      "player_usable": "developer_only"
+    }
+  ],
+  "ir_content_facts": {
+    "ordinary_rooms": 50,
+    "state_variables": 978,
+    "transitions_total": 127,
+    "transitions_by_kind": {
+      "exit_list": 76,
+      "scripted_transition": 31,
+      "secret_combo_entry": 4,
+      "special_redirect": 2,
+      "special_stub_result": 14
+    },
+    "resources": {
+      "tilemaps": 52,
+      "palettes": 103,
+      "tables": 156,
+      "files": 101,
+      "item_use_handlers": 32,
+      "item_use_handler_table": 1
+    },
+    "sprite_sources": 436,
+    "world_objects_total": 62,
+    "t02_handlers_total": 332,
+    "t02_handler_kinds": {
+      "overlap_toggle_object": 79,
+      "oscillating_meter_object": 53,
+      "moving_meter_platform": 29,
+      "bouncing_meter_object": 25,
+      "wandering_hazard_object": 21,
+      "visited_bonus_pickup": 9,
+      "oscillating_bonus_object": 30,
+      "horizontal_moving_platform": 27,
+      "falling_object_h7": 7,
+      "moving_object_h11": 27,
+      "oscillating_object_h1": 3,
+      "wandering_object_h4": 22
+    },
+    "room_script_entry_kinds": {
+      "room_ready_banner": 1,
+      "meter_bonus_object": 100,
+      "ambient_b8c5": 9,
+      "t13_slot_scan": 49,
+      "ambient_overlap_cooldown": 2,
+      "region_meter_effect": 1,
+      "oam_priority_pass": 23,
+      "vertical_lift_object": 8,
+      "ambient_bank14_effect": 2,
+      "secret_trigger_99fd": 1,
+      "region_damage_effect": 1,
+      "bridge_animation": 1,
+      "region_decor_b1": 7,
+      "bank8_scratch_particles": 7,
+      "decor_animation": 10,
+      "bonus_entity_group_room11": 1,
+      "ambient_bank14_effect_befc": 3,
+      "control_machine_draw": 1,
+      "oam_priority_pass_alt": 3,
+      "mine_cart_trigger": 1,
+      "dragon_egg_lair_effect": 1,
+      "bonus_entity_group_room2f": 1,
+      "dynamite_blast_sequence": 1,
+      "pogie_trigger_aa2b": 1,
+      "presentation_only": 5,
+      "medicine_use_9a7d": 1,
+      "cymbals_use_9c92": 1,
+      "rope_use_9311": 1,
+      "chest_draw_949c": 1,
+      "ppu_chr_packet_animation": 1,
+      "region_screen_shift": 4,
+      "rug_launch_a845": 1,
+      "overlay_bbc8": 1,
+      "screen_y_clamp_bottom": 1,
+      "spring_a996": 1,
+      "rising_platform_952e": 1,
+      "state_draw_9c0c": 1,
+      "river_aaf2": 1,
+      "ride_9850": 1,
+      "winch_8e75": 1,
+      "portcullis_draw_8fef": 1,
+      "screen_y_clamp": 2,
+      "launch_9793": 1,
+      "floor_drift_9afe": 2,
+      "popup_spin_aeee": 1,
+      "crumble_a4b6": 1,
+      "special_warp_bb7e": 9,
+      "burn_b0f2": 1,
+      "bounce_9906": 1
+    },
+    "reachability": {
+      "conditionally_reachable_rooms": 11,
+      "exit_list_transitions": 76,
+      "item_gates": 32,
+      "natural_observed_rooms": 9,
+      "naturally_reachable_rooms": 36,
+      "ordinary_rooms": 50,
+      "reachable_through_special_entry_rooms": 2,
+      "scripted_transitions": 31,
+      "special_entries": 8,
+      "special_entry_transitions": 20,
+      "transitions_by_kind": {
+        "exit_list": 76,
+        "scripted_transition": 31,
+        "secret_combo_entry": 4,
+        "special_redirect": 2,
+        "special_stub_result": 14
+      },
+      "transitions_total": 127,
+      "unknown_rooms": 0,
+      "unsatisfiable_conditions": 2,
+      "unused_or_unreferenced_rooms": 1
+    },
+    "hidden_secrets_main_world": 210,
+    "hidden_secrets_bank14": 10,
+    "hidden_secrets_missing": 30,
+    "star_counter_init": 250
+  },
+  "rooms": [
+    {
+      "room_id": 0,
+      "room_hex": "0x00",
+      "name": "Dizzy's house (starting room)",
+      "region": "Yolkfolk Treehouses: Interiors",
+      "classification": "PLAYABLE_WITH_LIMITATIONS",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 2,
+          "room_script_entries": 5,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "partial_special_minigame_or_ending_dependency",
+        "tested_with_actual_player_input": true
+      },
+      "explanation": "Key/door/pickup natural validated; bottom exit 0x7A bank-12 transition screen missing; no dialog/audio.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 1,
+      "room_hex": "0x01",
+      "name": "Room 0x01 (1)",
+      "region": "Yolkfolk Treehouses: Interiors",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 2,
+          "room_script_entries": 5,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Dylan's hut; Pogie trigger is an event only (no text/reward wiring); pygmy-cow pickup; door-key gated; untested input.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 2,
+      "room_hex": "0x02",
+      "name": "Room 0x02 (2)",
+      "region": "Yolkfolk Treehouses: Interiors",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 2,
+          "script_handlers": 1,
+          "room_script_entries": 5,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Daisy's hut; Dozy key + small animal cage pickups; simple scripts; untested input.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 3,
+      "room_hex": "0x03",
+      "name": "Room 0x03 (3)",
+      "region": "Yolkfolk Treehouses: Interiors",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 2,
+          "room_script_entries": 8,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Meeting hall; Grand Dizzy door key pickup; ambient objects; untested input.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 4,
+      "room_hex": "0x04",
+      "name": "Room 0x04 (4)",
+      "region": "Yolkfolk Treehouses: Interiors",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 3,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Dora's hut; frog quest-item pickup; exit script; untested input.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 5,
+      "room_hex": "0x05",
+      "name": "Room 0x05 (5)",
+      "region": "Yolkfolk Treehouses: Interiors",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 3,
+          "script_handlers": 2,
+          "room_script_entries": 4,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Grand Dizzy's hut; medicine/cauldron trigger is animation/score only; recipe/medicine/dragon-egg chain not enforced; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 6,
+      "room_hex": "0x06",
+      "name": "Room 0x06 (6)",
+      "region": "Yolkfolk Treehouses: Interiors",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 1,
+          "room_script_entries": 6,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Dozy's hut; rug pickup; cymbals handler sets cosmetic flag/dialog event only; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 7,
+      "room_hex": "0x07",
+      "name": "Room 0x07 (7)",
+      "region": "Yolkfolk Treehouses: Interiors",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 1,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Denzil's hut; flippers pickup; rope-use script reads $0726 which nothing writes -> rope repair nonfunctional; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 8,
+      "room_hex": "0x08",
+      "name": "Room 0x08 (8)",
+      "region": "Yolkfolk Treehouse Village",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 3,
+          "room_script_entries": 4,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Treehouse village; T02 platforms/toggles implemented in engine; untested input.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 9,
+      "room_hex": "0x09",
+      "name": "Room 0x09 (9)",
+      "region": "Yolkfolk Treehouse Village",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 6,
+          "room_script_entries": 6,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "partial_static_collision_item_terrain_not_applied",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Treehouse village; T02 handlers; one-ton-weight item use patches tiles only (flag 03C3 unused); untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 10,
+      "room_hex": "0x0A",
+      "name": "Room 0x0A (10)",
+      "region": "Yolkfolk Treehouse Village",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 2,
+          "script_handlers": 6,
+          "room_script_entries": 5,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Treehouse village; T02 objects; Dylan key + lift key pickups; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 11,
+      "room_hex": "0x0B",
+      "name": "Room 0x0B (11)",
+      "region": "Yolkfolk Treehouse Village",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 2,
+          "script_handlers": 6,
+          "room_script_entries": 9,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Treehouse village; T02 handler 11; vertical lift enabled by lift-key handler; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 12,
+      "room_hex": "0x0C",
+      "name": "Room 0x0C (12)",
+      "region": "Yolkfolk Treehouse Village",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 3,
+          "script_handlers": 9,
+          "room_script_entries": 9,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Treehouse village; T02 handlers; pickups; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 13,
+      "room_hex": "0x0D",
+      "name": "Room 0x0D: forest, top exit from Room 0x0E (visual reconstruction)",
+      "region": "Yolkfolk Treehouse Village",
+      "classification": "PLAYABLE_WITH_LIMITATIONS",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 2,
+          "script_handlers": 10,
+          "room_script_entries": 8,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": true
+      },
+      "explanation": "Natural input route validated; Daisy key/cage; cage interaction partial; no dialog/audio.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 14,
+      "room_hex": "0x0E",
+      "name": "Room 0x0E (house exit room)",
+      "region": "Yolkfolk Treehouse Village",
+      "classification": "PLAYABLE_WITH_LIMITATIONS",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 5,
+          "script_handlers": 9,
+          "room_script_entries": 9,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": true
+      },
+      "explanation": "Natural input route validated; hub doors/region meter/rope pickup; rope handler is stub; no dialog/audio.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 15,
+      "room_hex": "0x0F",
+      "name": "Room 0x0F: long hillside room reached from Room 0x0E bottom exit",
+      "region": "Yolkfolk Treehouse Village",
+      "classification": "PLAYABLE_WITH_LIMITATIONS",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 5,
+          "script_handlers": 8,
+          "room_script_entries": 9,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "partial_static_collision_item_terrain_not_applied",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": true
+      },
+      "explanation": "Natural input route validated; lift/damage/secret work; weed-killer/plank/crossbow/noop item effects are visual only.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 16,
+      "room_hex": "0x10",
+      "name": "Room 0x10 (16)",
+      "region": "Mine Area",
+      "classification": "INACCESSIBLE",
+      "criteria": {
+        "background_and_static_presentation": "available_data_only_unreachable",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 0,
+          "room_script_entries": 0,
+          "represented": false
+        },
+        "enter_through_real_gameplay_transition": "none",
+        "move_and_interact": "no_engine_room_unreferenced",
+        "collision_and_terrain": "no",
+        "room_specific_scripts_events": "none",
+        "items_collect_and_use": "none",
+        "enemies_hazards_dynamic_objects": "none",
+        "exits_and_transitions": "none",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Unreferenced duplicate header/map of 0x2D; no transitions, scripts or objects; renderable only by direct injection.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 17,
+      "room_hex": "0x11",
+      "name": "Room 0x11: countryside near the old wooden bridge over Silver Stream (wrench pickup, axe bridge)",
+      "region": "The Road",
+      "classification": "PLAYABLE_WITH_LIMITATIONS",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 2,
+          "script_handlers": 8,
+          "room_script_entries": 7,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "partial_static_collision_item_terrain_not_applied",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": true
+      },
+      "explanation": "Natural input route validated; axe use + bridge animation captured; bridge/terrain state is visual; no audio/dialog.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 18,
+      "room_hex": "0x12",
+      "name": "Room 0x12 (18)",
+      "region": "Beach Area",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 3,
+          "script_handlers": 8,
+          "room_script_entries": 7,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Beach; chest/pickaxe/salt/aqualung pickups; aqualung noop, salt animation-only; top 0x33 exit statically unreachable.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 19,
+      "room_hex": "0x13",
+      "name": "Room 0x13 (19)",
+      "region": "The Rapids",
+      "classification": "PLAYABLE_WITH_LIMITATIONS",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 3,
+          "script_handlers": 5,
+          "room_script_entries": 6,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "partial_special_minigame_or_ending_dependency",
+        "tested_with_actual_player_input": true
+      },
+      "explanation": "Natural observed; chicken/rug/hidden-star scripts; exit 0x7E to bank 14 rapids (incomplete visuals/entities).",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 20,
+      "room_hex": "0x14",
+      "name": "Room 0x14 (20)",
+      "region": "Graveyard Area",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 3,
+          "script_handlers": 9,
+          "room_script_entries": 5,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Graveyard cave; bucket/trampet pickups (noop handlers), spring script; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 21,
+      "room_hex": "0x15",
+      "name": "Room 0x15 (21)",
+      "region": "Beach Area",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 10,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Underwater area; T02 hazards; no swimming/drowning model (flippers/aqualung noop); untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 22,
+      "room_hex": "0x16",
+      "name": "Room 0x16 (22)",
+      "region": "Beach Area",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 10,
+          "room_script_entries": 4,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Wreck; pickaxe flag drives rising platform; chest/pickaxe visual patches only; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 23,
+      "room_hex": "0x17",
+      "name": "Room 0x17 (23)",
+      "region": "Graveyard Area",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 19,
+          "room_script_entries": 2,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "partial_static_collision_item_terrain_not_applied",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Graveyard; T02 handlers; rope-bridge kit and spade handlers enqueue tile patches only (no collision change); untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 24,
+      "room_hex": "0x18",
+      "name": "Room 0x18 (24)",
+      "region": "The Road",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 3,
+          "script_handlers": 8,
+          "room_script_entries": 5,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "partial_static_collision_item_terrain_not_applied",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Broken bridge/river; salt/green-bean effects are animation/tile-only; water-raise not wired; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 25,
+      "room_hex": "0x19",
+      "name": "Room 0x19 (25)",
+      "region": "Blackheart's Pirate Ship",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 5,
+          "room_script_entries": 2,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Pirate ship rigging; winch-handle pickup; presentation-only script; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 26,
+      "room_hex": "0x1A",
+      "name": "Room 0x1A (26)",
+      "region": "Blackheart's Pirate Ship",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 10,
+          "room_script_entries": 2,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "partial_special_minigame_or_ending_dependency",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Pirate ship deck; exit 0x7F to Bubble Dizzy (bank 10 partial, black rendering); untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 27,
+      "room_hex": "0x1B",
+      "name": "Room 0x1B (27)",
+      "region": "Blackheart's Pirate Ship",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 9,
+          "room_script_entries": 2,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "partial_static_collision_item_terrain_not_applied",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Pirate ship interior; Zaks handle pickup; crowbar handler patches tiles only; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 28,
+      "room_hex": "0x1C",
+      "name": "Room 0x1C (28)",
+      "region": "Blackheart's Pirate Ship",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 14,
+          "room_script_entries": 2,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Pirate ship hull; dynamite pickup; T02 objects; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 29,
+      "room_hex": "0x1D",
+      "name": "Room 0x1D (29)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 2,
+          "script_handlers": 12,
+          "room_script_entries": 10,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "partial_static_collision_item_terrain_not_applied",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "partial_special_minigame_or_ending_dependency",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Castle Street; winch/portcullis, bean, umbrella, coin pickups; coin/cow flag unused; exit 0x7C archery incomplete.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 30,
+      "room_hex": "0x1E",
+      "name": "Room 0x1E (30)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 2,
+          "script_handlers": 13,
+          "room_script_entries": 7,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "partial_special_minigame_or_ending_dependency",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Bridge Street; spade/crowbar pickups; exit 0x7E rapids incomplete; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 31,
+      "room_hex": "0x1F",
+      "name": "Room 0x1F (31)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 15,
+          "room_script_entries": 10,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Dock Street; launch script; rum handler animation-only (no Blackheart gate); untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 32,
+      "room_hex": "0x20",
+      "name": "Room 0x20 (32)",
+      "region": "Zaks' Castle",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 4,
+          "room_script_entries": 4,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Cloud approach; door to 0x24 requires record 62 (Zaks handle) via door handler; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 33,
+      "room_hex": "0x21",
+      "name": "Room 0x21 (33)",
+      "region": "Zaks' Castle",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 6,
+          "room_script_entries": 4,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Cloud castle; bottom 0x32 redirect to 0x18 implemented; T02 objects; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 34,
+      "room_hex": "0x22",
+      "name": "Room 0x22 (34)",
+      "region": "Zaks' Castle",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 8,
+          "room_script_entries": 5,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "partial_special_minigame_or_ending_dependency",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Zaks tower approach; stargate barrier requires popup_value==0 (all 250 stars; max 220 obtainable); exit 0x7B; ending missing.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 35,
+      "room_hex": "0x23",
+      "name": "Room 0x23 (35)",
+      "region": "Zaks' Castle",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 9,
+          "room_script_entries": 5,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Central castle; crumble script with rug flag 073C wired; conditional via door 7; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 36,
+      "room_hex": "0x24",
+      "name": "Room 0x24 (36)",
+      "region": "Zaks' Castle",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 5,
+          "room_script_entries": 9,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "partial_static_collision_item_terrain_not_applied",
+        "room_specific_scripts_events": "partial_event_cosmetic_or_incomplete",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Lower castle; fire hazard burn_b0f2; bucket item does not set $0749 so fire never clears; lift/warp; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 37,
+      "room_hex": "0x25",
+      "name": "Room 0x25 (37)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 5,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Keldor tunnel; side-edge warps via special_warp_bb7e; T02 handlers; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 38,
+      "room_hex": "0x26",
+      "name": "Room 0x26 (38)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 3,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Keldor tunnel; side-edge warps; T02 handlers; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 39,
+      "room_hex": "0x27",
+      "name": "Room 0x27 (39)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 4,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Keldor tunnel; side-edge warps; T02 handlers; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 40,
+      "room_hex": "0x28",
+      "name": "Room 0x28 (40)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 5,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Keldor tunnel; side-edge warps; T02 handlers; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 41,
+      "room_hex": "0x29",
+      "name": "Room 0x29 (41)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 7,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Keldor tunnel; side-edge warps; T02 handlers; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 42,
+      "room_hex": "0x2A",
+      "name": "Room 0x2A (42)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 5,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Keldor tunnel; side-edge warps; T02 handlers; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 43,
+      "room_hex": "0x2B",
+      "name": "Room 0x2B (43)",
+      "region": "Keldor Town",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 1,
+          "room_script_entries": 4,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Keldor tunnel; side-edge warp + bounce_9906; gold-coins handler animation-only; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 44,
+      "room_hex": "0x2C",
+      "name": "Room 0x2C (44)",
+      "region": "Keldor Castle Area",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 8,
+          "room_script_entries": 7,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "special_entry_only",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Trolls' castle reception; only via archery result 1 (bank 11 static/incomplete rendering); bridge-kit route; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 45,
+      "room_hex": "0x2D",
+      "name": "Room 0x2D: diamond mines near the elevator control machines (wrench controller, lifts)",
+      "region": "Mine Area",
+      "classification": "PLAYABLE_WITH_LIMITATIONS",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 2,
+          "script_handlers": 8,
+          "room_script_entries": 14,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": true
+      },
+      "explanation": "Natural input route validated: wrench control machine + mine lifts; cymbals record placement conflict residual; no audio/dialog.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 46,
+      "room_hex": "0x2E",
+      "name": "Room 0x2E: underground mines near the disused railway track (mine cart trigger, dragon egg)",
+      "region": "Mine Cart Ride",
+      "classification": "PLAYABLE_WITH_LIMITATIONS",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 3,
+          "script_handlers": 11,
+          "room_script_entries": 16,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "partial_special_minigame_or_ending_dependency",
+        "tested_with_actual_player_input": true
+      },
+      "explanation": "Natural input route validated; lifts/cart trigger/dragon-egg lair; top exit 0x7D mine cart has no dynamic visuals.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 47,
+      "room_hex": "0x2F",
+      "name": "Room 0x2F: deepest and least charted tunnels of the diamond mines (dynamite blast, lifts)",
+      "region": "Mine Area",
+      "classification": "PLAYABLE_WITH_LIMITATIONS",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 0,
+          "script_handlers": 5,
+          "room_script_entries": 10,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_conditional",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "partial_static_collision_item_terrain_not_applied",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "no_items_in_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": true
+      },
+      "explanation": "Natural input route validated; lift/dynamite/bonus group; dynamite tile-update path not collision-verified.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 48,
+      "room_hex": "0x30",
+      "name": "Room 0x30 (48)",
+      "region": "Keldor Castle Area",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 10,
+          "room_script_entries": 6,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "special_entry_only",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "collectible_items_present_effects_wired_or_cross_room",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Trolls' castle interior; only via 0x2C (archery); rope-bridge-kit pickup; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    },
+    {
+      "room_id": 49,
+      "room_hex": "0x31",
+      "name": "Room 0x31 (49)",
+      "region": "Beach Area",
+      "classification": "ENGINE_TESTED_ONLY",
+      "criteria": {
+        "background_and_static_presentation": "available_static_validated",
+        "objects_and_interactives": {
+          "world_objects": 1,
+          "script_handlers": 2,
+          "room_script_entries": 3,
+          "represented": true
+        },
+        "enter_through_real_gameplay_transition": "yes_natural",
+        "move_and_interact": "yes_engine",
+        "collision_and_terrain": "yes_static_collision_map",
+        "room_specific_scripts_events": "implemented_engine",
+        "items_collect_and_use": "partial_cosmetic_or_disconnected_effects",
+        "enemies_hazards_dynamic_objects": "implemented_engine",
+        "exits_and_transitions": "operational",
+        "tested_with_actual_player_input": false
+      },
+      "explanation": "Ocean-floor cave; large gold coin pickup (handler flag unused); T02; untested.",
+      "evidence": [
+        "output/semantic-model-v2/phase-48-51/game_ir.json",
+        "output/semantic-model-v2/phase-48-51/evidence/outcome_validation_v022.json",
+        "output/semantic-model-v2/phase-32-35/audit/room_coverage_audit.md",
+        "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+      ]
+    }
+  ],
+  "progression_graph": {
+    "start_room": "0x00",
+    "new_game_state": "IR initial variables (starts directly in room 0x00; no title/menu)",
+    "natural_closure_rooms": [
+      "0x00",
+      "0x03",
+      "0x08",
+      "0x09",
+      "0x0A",
+      "0x0B",
+      "0x0C",
+      "0x0D",
+      "0x0E",
+      "0x0F",
+      "0x11",
+      "0x12",
+      "0x13",
+      "0x14",
+      "0x15",
+      "0x16",
+      "0x17",
+      "0x18",
+      "0x19",
+      "0x1A",
+      "0x1B",
+      "0x1C",
+      "0x1D",
+      "0x1E",
+      "0x1F",
+      "0x20",
+      "0x21",
+      "0x25",
+      "0x26",
+      "0x27",
+      "0x28",
+      "0x29",
+      "0x2A",
+      "0x2B",
+      "0x2D",
+      "0x31"
+    ],
+    "conditional_rooms": [
+      "0x01",
+      "0x02",
+      "0x04",
+      "0x05",
+      "0x06",
+      "0x07",
+      "0x22",
+      "0x23",
+      "0x24",
+      "0x2E",
+      "0x2F"
+    ],
+    "special_entry_only_rooms": [
+      "0x2C",
+      "0x30"
+    ],
+    "unreachable_rooms": [
+      "0x10"
+    ],
+    "door_key_gates": [
+      {
+        "record": 9,
+        "item": "Dizzy door key",
+        "placement": "0x00",
+        "unlocks": "0x00 -> 0x0E"
+      },
+      {
+        "record": 15,
+        "item": "Dylan door key",
+        "placement": "0x0A",
+        "unlocks": "0x0A -> 0x01"
+      },
+      {
+        "record": 18,
+        "item": "Daisy door key",
+        "placement": "0x0D",
+        "unlocks": "0x0D -> 0x02"
+      },
+      {
+        "record": 16,
+        "item": "Grand Dizzy door key",
+        "placement": "0x03",
+        "unlocks": "0x0B -> 0x05"
+      },
+      {
+        "record": 14,
+        "item": "Dora door key",
+        "placement": "0x0C",
+        "unlocks": "0x09 -> 0x04"
+      },
+      {
+        "record": 13,
+        "item": "Dozy door key",
+        "placement": "0x02",
+        "unlocks": "0x08 -> 0x06"
+      },
+      {
+        "record": 17,
+        "item": "Denzil door key",
+        "placement": "0x0F",
+        "unlocks": "0x0C -> 0x07"
+      },
+      {
+        "record": 62,
+        "item": "Zaks portcullis winch handle",
+        "placement": "0x1B",
+        "unlocks": "0x20 -> 0x24"
+      }
+    ],
+    "lift_gates": {
+      "lift_key_records": [
+        10,
+        11,
+        12,
+        34,
+        59
+      ],
+      "wrench_record": 2,
+      "wrench_room": 45,
+      "natural_route_validated": "wrench use at 0x2D enables all four mine lifts; natural route enters 0x2E/0x2F"
+    },
+    "minigame_entries": [
+      {
+        "entry": "0x7B",
+        "bank": 9,
+        "trigger": "room 0x22 top exit world_x > 1000",
+        "results": "returns room 0x22 (1046,176); no ending"
+      },
+      {
+        "entry": "0x7C",
+        "bank": 11,
+        "trigger": "room 0x1D top exit world_x > 300",
+        "results": "0 -> 0x1D; nonzero -> 0x2C"
+      },
+      {
+        "entry": "0x7D",
+        "bank": 13,
+        "trigger": "room 0x2E top exit world_x > 200",
+        "results": "0/4 -> 0x1E; 1 -> 0x2E; 2 -> 0x12; 3 -> 0x18"
+      },
+      {
+        "entry": "0x7E",
+        "bank": 14,
+        "trigger": "room 0x13 bottom or room 0x1E top world_x > 2500",
+        "results": "2 -> 0x1F; 3 -> 0x1D; default -> 0x13"
+      },
+      {
+        "entry": "0x7F",
+        "bank": 10,
+        "trigger": "room 0x1A bottom world_x > 1160",
+        "results": "0 -> 0x1A; nonzero -> 0x12"
+      },
+      {
+        "entry": "0x7A",
+        "bank": 12,
+        "trigger": "room 0x00 bottom screen_y >= 0xBE",
+        "results": "checkpoint respawn to saved room; screen body unmodeled"
+      }
+    ],
+    "final_gate": {
+      "room": "0x22",
+      "mechanism": "popup_spin_aeee barrier when secret.popup_value != 0; passes when secret.popup_value == 0",
+      "stars_required": 250,
+      "stars_available_now": 220,
+      "missing_stars": 30,
+      "missing_star_sources": "hidden-star scans not implemented in banks 9/10/11/13 (only bank14 10-entry scan implemented; 210 main-world entries available)",
+      "ending_status": "missing; no ending/credits state machine or trigger; ROM WELL DONE/credits text near file offset 0x2EC00 not extracted/rendered"
+    },
+    "can_start_new_game_and_reach_final_objective_naturally": false,
+    "blocking_reasons": [
+      "no title/new-game flow (starts directly in room 0)",
+      "launcher defaults to v0.15 8-room IR",
+      "250-star gate unsatisfiable 220/250",
+      "mini-games black/static and not player-completable",
+      "ending missing",
+      "required quest/item effects incomplete"
+    ]
+  },
+  "gameplay_mechanics": {
+    "movement": {
+      "status": "implemented",
+      "validation": "natural route + bank9 1720-tick controller capture"
+    },
+    "acceleration_friction": {
+      "status": "implemented",
+      "validation": "engine procedures/literal"
+    },
+    "jumping_falling": {
+      "status": "implemented",
+      "validation": "natural route"
+    },
+    "collision": {
+      "status": "implemented_static_map",
+      "limitation": "item-driven terrain/tile patches do not update collision"
+    },
+    "terrain_interaction": {
+      "status": "partial",
+      "implemented": [
+        "vertical lifts",
+        "moving platforms",
+        "springs",
+        "falling/crumbling objects",
+        "winch/portcullis",
+        "special warps"
+      ],
+      "missing": [
+        "swimming/drowning",
+        "fire extinguish state $0749",
+        "persistent terrain changes from item patches"
+      ]
+    },
+    "damage_death": {
+      "status": "implemented_logic_unverified_end_to_end",
+      "note": "no emulator capture of main-world death; U48 runtime_verified=false"
+    },
+    "respawn": {
+      "status": "implemented",
+      "note": "F004 continue/game-over; checkpoint restore; no title/new-game restart UI"
+    },
+    "animation": {
+      "status": "implemented",
+      "validation": "main-world animated; 38 distinct rendered frames in 40 room-0 probe ticks"
+    },
+    "invulnerability_temporary_states": {
+      "status": "partial",
+      "note": "hit timers/F004/launch/stun modeled; U01/U02/U03 out of scope"
+    },
+    "input": {
+      "status": "partial",
+      "actions_declared": [
+        "left",
+        "right",
+        "up",
+        "down",
+        "a",
+        "b",
+        "start",
+        "select"
+      ],
+      "keyboard_bound": [
+        "left",
+        "right",
+        "a",
+        "b",
+        "start"
+      ],
+      "missing": [
+        "up",
+        "down",
+        "select",
+        "gamepad"
+      ],
+      "note": "up/down required by bank13/14 and vertical aim"
+    },
+    "faithfulness": "good for core platforming/physics; gaps in quest/NPC/terrain state, swimming and shell"
+  },
+  "items": {
+    "t13_records_total": 64,
+    "records_placed": 62,
+    "records_unused_placeholders": [
+      0,
+      1
+    ],
+    "placed_record_indices": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "inventory": {
+      "slots": 4,
+      "queue_vars": "queue.a0..a3 / queue.b0..b3",
+      "hud_groups": 4,
+      "ordering_shifting": "implemented",
+      "persistence_across_transitions": "verified in memory",
+      "disk_save": "missing"
+    },
+    "use_handlers_total": 32,
+    "handler_kind_counts": {
+      "noop": 1,
+      "door_transition_handler": 1,
+      "room_animation_effect": 7,
+      "lift_table_handler": 1,
+      "dispatch_guard_stub": 1,
+      "scripted_room_gate": 1,
+      "hitbox_room_action": 4,
+      "sliding_tile_effect": 5,
+      "world_x_flag_handler": 1,
+      "slot_scan_handler": 6,
+      "flag_room_action": 3,
+      "cymbals_handler": 1
+    },
+    "execution_counts": {
+      "full": 29,
+      "descriptive": 3
+    },
+    "noop_or_stub_records": [
+      0,
+      1,
+      7,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      31,
+      37,
+      43,
+      44,
+      48,
+      49,
+      54,
+      55
+    ],
+    "animation_only_records": [
+      4,
+      5,
+      6,
+      28,
+      30,
+      32,
+      56,
+      57,
+      63
+    ],
+    "tile_patch_only_records": [
+      8,
+      12,
+      16,
+      17,
+      29,
+      38,
+      41,
+      42,
+      60
+    ],
+    "descriptive_only_records": [
+      50,
+      53,
+      58
+    ],
+    "flags_written_not_used_for_gameplay": [
+      "item.flag_0724",
+      "item.flag_0725",
+      "item.flag_0727",
+      "item.flag_072E",
+      "item.flag_0745",
+      "item.flag_03C3"
+    ],
+    "flags_read_never_written": [
+      "script.handler_0749",
+      "script.handler_0726"
+    ],
+    "working_persistent_examples": [
+      "door keys handler 1",
+      "lift keys handler 3",
+      "wrench handler 31",
+      "axe bridge state handler 6",
+      "rug spike safety handler 13",
+      "winch handler 15",
+      "pickaxe rising-platform flag handler 18",
+      "dynamite state handler 25",
+      "chicken/rug flag handler 9"
+    ],
+    "missing": [
+      "pickup item-name/description display",
+      "inventory selection/scroll UX beyond fixed 4 groups",
+      "quest prerequisite enforcement",
+      "NPC reward exchanges",
+      "drop/rest-in-world semantics",
+      "persistent world/collision effects for animation/tile-only handlers"
+    ]
+  },
+  "puzzles_quests": [
+    {
+      "id": "Q01",
+      "name": "Grand Dizzy's medicine",
+      "status": "partial_cosmetic",
+      "notes": "medicine trigger/dialog event + slot scan; ingredients/full bottle directly collectible; no crafting enforcement/reward gate"
+    },
+    {
+      "id": "Q02",
+      "name": "Pogie -> Dylan",
+      "status": "event_only",
+      "notes": "Pogie dialog event; cage flag draw/dialog; no text/exchange; pygmy cow placed directly"
+    },
+    {
+      "id": "Q03",
+      "name": "Dora -> Prince Clumsy -> crossbow",
+      "status": "partial_event",
+      "notes": "frog sets unused 0724; crossbow directly collectible/noop"
+    },
+    {
+      "id": "Q04",
+      "name": "Denzil straw/match/flippers",
+      "status": "not_wired",
+      "notes": "match descriptive; $0726 unset; flippers noop"
+    },
+    {
+      "id": "Q05",
+      "name": "Dozy cymbals/rug",
+      "status": "partial",
+      "notes": "cymbals sets 0731 for dialog/draw/music; rug placed directly"
+    },
+    {
+      "id": "Q06",
+      "name": "Blackheart rum",
+      "status": "cosmetic",
+      "notes": "rum animation only; ship rooms already reachable"
+    },
+    {
+      "id": "Q07",
+      "name": "Troll castle bridge kit/skull key",
+      "status": "partial",
+      "notes": "archery result reaches 0x2C/0x30; kit/spade tile patches only; archery screen static"
+    },
+    {
+      "id": "Q08",
+      "name": "Mine dragon golden egg",
+      "status": "partial",
+      "notes": "B43F lair effect implemented/static-tested; egg placed directly; medicine reward not enforced"
+    },
+    {
+      "id": "Q09",
+      "name": "Shamrock/leprechaun",
+      "status": "cosmetic",
+      "notes": "shamrock animation only"
+    },
+    {
+      "id": "Q10",
+      "name": "Shopkeeper coin/bean",
+      "status": "cosmetic",
+      "notes": "coin flag 0725 unused; bean placed directly"
+    },
+    {
+      "id": "Q11",
+      "name": "Graveyard spade/bucket/trampet/water bucket",
+      "status": "partial_broken",
+      "notes": "spade tile patch; bucket/trampet noop; water bucket animation only; fire flag 0749 never set"
+    },
+    {
+      "id": "Q12",
+      "name": "Zaks' Castle final access/ending",
+      "status": "blocked_incomplete",
+      "notes": "220/250 stars; stargate barrier logic present; bank9 returns 0x22; no ending"
+    }
+  ],
+  "enemies_hazards": {
+    "t02_handler_kinds": {
+      "overlap_toggle_object": 79,
+      "oscillating_meter_object": 53,
+      "moving_meter_platform": 29,
+      "bouncing_meter_object": 25,
+      "wandering_hazard_object": 21,
+      "visited_bonus_pickup": 9,
+      "oscillating_bonus_object": 30,
+      "horizontal_moving_platform": 27,
+      "falling_object_h7": 7,
+      "moving_object_h11": 27,
+      "oscillating_object_h1": 3,
+      "wandering_object_h4": 22
+    },
+    "t02_kind_status": {
+      "overlap_toggle_object": "implemented_engine",
+      "oscillating_meter_object": "implemented_engine",
+      "moving_meter_platform": "implemented_engine",
+      "bouncing_meter_object": "implemented_engine",
+      "wandering_hazard_object": "implemented_engine",
+      "visited_bonus_pickup": "implemented_engine",
+      "oscillating_bonus_object": "implemented_engine",
+      "horizontal_moving_platform": "implemented_engine",
+      "falling_object_h7": "implemented_validated",
+      "moving_object_h11": "implemented_validated",
+      "oscillating_object_h1": "implemented_validated",
+      "wandering_object_h4": "implemented_validated"
+    },
+    "bank0_mechanisms": [
+      "burn_b0f2 (fire hazard; clear flag missing)",
+      "river_aaf2",
+      "crumble_a4b6",
+      "launch_9793",
+      "rug_launch_a845",
+      "overlay_bbc8",
+      "winch_8e75",
+      "portcullis_draw_8fef",
+      "mine_cart_trigger",
+      "dynamite_blast_sequence",
+      "dragon_egg_lair_effect",
+      "special_warp_bb7e",
+      "rising_platform_952e",
+      "spring_a996",
+      "floor_drift_9afe",
+      "popup_spin_aeee"
+    ],
+    "hidden_secret_stars": {
+      "main_world_entries": 210,
+      "bank14_entries": 10,
+      "total_available": 220,
+      "required_for_gate": 250,
+      "missing": 30
+    },
+    "minigame_hazards_status": {
+      "bank9": "enemy/hazards/death/respawn implemented; invisible",
+      "bank10": "arena entities missing; invisible",
+      "bank11": "targets/projectiles/hazards complete; invisible",
+      "bank13": "track/obstacles/crash implemented; hidden stars missing; invisible",
+      "bank14": "entity/crocodile partial; special completion partial; invisible"
+    },
+    "classification": {
+      "implemented_and_playable": "main-world T02 handlers and script mechanisms (engine); natural input validated only in 9 rooms",
+      "implemented_untested": "many rooms/scripts; dynamic presentation of 40 rooms",
+      "partially_implemented": "bank10 entities, bank14 entities/finale, fire clear state",
+      "missing": "30 minigame stars; bank12 0x7A screen; dialog/text",
+      "not_required_for_normal_progression": "exact OAM cursor/raster residuals"
+    }
+  },
+  "minigames": [
+    {
+      "bank": 9,
+      "entry": "0x7B",
+      "name": "Showdown in Zaks Tower",
+      "classification": "PARTIALLY_IMPLEMENTED",
+      "natural_entry_route": "room 0x22 top exit world_x > 1000",
+      "mechanics_status": "IMPLEMENTED_AND_VALIDATED_ANCHOR (full literal title/ready/play, enemy/hazards/death/respawn, goal; prelude CPU approximation)",
+      "intro_status": "implemented with CPU timing approximation",
+      "controls_status": "left/right/A jump bound in keyboard; functional",
+      "obstacles_hazards_status": "implemented in engine",
+      "success_fail_status": "goal returns room 0x22 (1046,176); game over through F004/lives path; no ending sequence",
+      "return_state_preservation": "verified (E129/E11F/E142 save/restore)",
+      "presentation_status": "BLACK static frame; 0 pixel change over 180 probe ticks; no dynamic sprites/scroll/HUD",
+      "smallest_effort": "dynamic bank-9 frame rendering + post-goal ending trigger; validate visible playthrough; bindings already present",
+      "estimate": "MEDIUM"
+    },
+    {
+      "bank": 10,
+      "entry": "0x7F",
+      "name": "Bubble Dizzy",
+      "classification": "PARTIALLY_IMPLEMENTED",
+      "natural_entry_route": "room 0x1A bottom exit world_x > 1160",
+      "mechanics_status": "PARTIAL_INHERITED_V021: health drain/scroll/input/score/death/ending state machines; intro/cutscene, arena entities and tile collision missing; ending exact only from normalized state",
+      "intro_status": "missing $8A82-$8D4C and $80D2-$8186",
+      "controls_status": "left/right/A acceleration bound",
+      "obstacles_hazards_status": "arena entities $8650-$8A7B missing; tile collision partial",
+      "success_fail_status": "death -> room 0x1A, ending -> room 0x12 (normalized ending tick 1802); natural ending path unverified",
+      "return_state_preservation": "wired via shared restore protocol",
+      "presentation_status": "BLACK static frame; 0 pixel change",
+      "smallest_effort": "port intro/cutscene + arena entities/tile collision + dynamic rendering; natural ending verification",
+      "estimate": "HIGH"
+    },
+    {
+      "bank": 11,
+      "entry": "0x7C",
+      "name": "Archery Game / Crossbow",
+      "classification": "PARTIALLY_IMPLEMENTED",
+      "natural_entry_route": "room 0x1D top exit world_x > 300",
+      "mechanics_status": "IMPLEMENTED_AND_VALIDATED (controls, targets, projectiles, hazards, timers, success/fail, alt mode)",
+      "intro_status": "implemented and validated in captures",
+      "controls_status": "A=shoot, B=rise/duck, left/right; up/down declared in IR but NOT bound in keyboard",
+      "obstacles_hazards_status": "complete in engine",
+      "success_fail_status": "success -> room 0x2C, fail -> F004 -> room 0x1D; commit ticks exact; return/restore verified",
+      "return_state_preservation": "verified",
+      "presentation_status": "STATIC entry frame (11606 non-black pixels), 0 pixel change over 180 probe ticks; targets/projectiles/player invisible",
+      "smallest_effort": "dynamic bank-11 rendering (player/targets/projectiles/HUD) + bind up/down; visual playtest",
+      "estimate": "MEDIUM"
+    },
+    {
+      "bank": 13,
+      "entry": "0x7D",
+      "name": "Mine Cart Ride",
+      "classification": "PARTIALLY_IMPLEMENTED",
+      "natural_entry_route": "room 0x2E top exit world_x > 200",
+      "mechanics_status": "full literal port validated 370 ticks; hidden-secret collection not modeled; crash tail enters F004",
+      "intro_status": "implemented prologue/timing validated",
+      "controls_status": "left/right/up; up NOT bound in keyboard",
+      "obstacles_hazards_status": "track/objects/obstacles/crash implemented and validated",
+      "success_fail_status": "exits 1-4 + crash mapped to rooms 0x2E/0x2E/0x12/0x18/0x1E; return tick exact (exit1 tick 217); exit commits exact tick 237 in captures",
+      "return_state_preservation": "verified",
+      "presentation_status": "BLACK static frame; 0 pixel change; hidden-star scan/render absent",
+      "smallest_effort": "dynamic bank-13 rendering + bind up + hidden-star collection + F004 visual fix",
+      "estimate": "MEDIUM_HIGH"
+    },
+    {
+      "bank": 14,
+      "entry": "0x7E",
+      "name": "Dizzy Down the Rapids",
+      "classification": "PARTIALLY_IMPLEMENTED",
+      "natural_entry_route": "room 0x13 bottom exit or room 0x1E top exit world_x > 2500",
+      "mechanics_status": "PARTIAL_IMPLEMENTED_VALIDATED_CORE: intro, steering/physics/collision/scroll/heal/exits validated; entity/crocodile partial; special completion simplified; 10 hidden secrets implemented",
+      "intro_status": "implemented and validated ticks 109-363",
+      "controls_status": "right/left/up/down steering; up/down NOT bound in keyboard",
+      "obstacles_hazards_status": "entity/crocodile subsystem partial ($86D6/$8990/$89ED/$8BBE)",
+      "success_fail_status": "exit2 -> room 0x1F, exit3 -> room 0x1D, default -> 0x13; commit exact tick 1016; special completion result phase simplified",
+      "return_state_preservation": "verified for exits 2/3",
+      "presentation_status": "STATIC entry frame (6272 non-black pixels), 0 pixel change over 180 probe ticks",
+      "smallest_effort": "bind up/down; complete entities/crocodile + special completion; dynamic rendering; playtest",
+      "estimate": "MEDIUM_HIGH"
+    }
+  ],
+  "presentation": {
+    "static_validation": {
+      "rooms_passed": 50,
+      "rooms_total": 50,
+      "evidence": "output/semantic-model-v2/phase-32-35/evidence/static_presentation_validation.json"
+    },
+    "dynamic_emulator_validation_rooms": [
+      "0x00",
+      "0x0B",
+      "0x0D",
+      "0x0E",
+      "0x0F",
+      "0x11",
+      "0x13",
+      "0x2D",
+      "0x2E",
+      "0x2F"
+    ],
+    "dynamic_validated_count": 10,
+    "assets": {
+      "chr_files": 51,
+      "raw_map_files": 50,
+      "tilemaps": 52,
+      "palettes": 103,
+      "sprite_sources": 436,
+      "metasprite_descriptors": 121,
+      "metasprite_bytes": 209966
+    },
+    "main_world_renderer": "operational: background+patches, HUD, inventory icons, meter, sprites/OAM, hidden star, popup, bank0 draw events, lifts, script draws; all 50 rooms render without error; room-0 animates (38 distinct frames/40 ticks)",
+    "minigame_renderer": "static entry snapshot CHR/NT/palette + F004 OAM only; probe: 0 pixel changes/180 ticks, banks 9/10/13 black, banks 11/14 static",
+    "missing_critical": [
+      "dynamic mini-game rendering (player/targets/hazards/obstacles/scroll/HUD/intro)",
+      "ending/credits screen",
+      "title/logo/menu screens",
+      "dialogue/item-name text rendering"
+    ],
+    "missing_important": [
+      "F004 life-lost background (pixel diff 56680/57344)",
+      "item pickup names",
+      "40-room dynamic visual validation",
+      "game-over prompt/screen"
+    ],
+    "missing_optional": [
+      "exact per-frame OAM cursor",
+      "PPU scanline phase",
+      "CHR predecessor/palette prehistory bytes",
+      "exact PPU nametable streaming pacing"
+    ],
+    "do_not_rebuild": [
+      "PPU emulator",
+      "exact OAM replay",
+      "byte-exact internal PPU timing"
+    ]
+  },
+  "audio": {
+    "music_tracks_identified": true,
+    "songs_count": 20,
+    "distinct_room_songs": [
+      0,
+      2,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      18
+    ],
+    "patterns_extracted": true,
+    "pattern_region_bytes": 4281,
+    "sfx_table_entries": 21,
+    "decoded_semantics": true,
+    "driver": "ApuDriverCore exact against 2002 frames / 24924 APU register writes (0 mismatches)",
+    "engine_emits_events": true,
+    "probe_apu_writes_120_ticks": 945,
+    "playback_implemented": false,
+    "playback_detail": "WaveApproxAudioSink plays only sfx_id==9 square blip; ignores music and all other SFX",
+    "integrated_into_gameplay": false,
+    "recommended_approach": "NES APU synthesizer (2 pulse, triangle, noise; envelopes/sweeps/length) consuming existing per-frame register-write stream, feeding pygame.mixer; optionally pre-render songs/SFX to WAV cache; handle pause/song transitions/SFX override state already modeled",
+    "effort": "MEDIUM",
+    "requires_new_rom_re": false,
+    "exact_waveform_equality_required": false
+  },
+  "runtime": {
+    "entry_points": [
+      "runtime/run_room0_prototype.py",
+      "python -m game_ir.presentation",
+      "runtime/run_vertical_slice.py (legacy)",
+      "runtime/run_phase9.py/phase10/phase11 (dev headless)"
+    ],
+    "startup": "starts in room 0 directly; no title/logo",
+    "main_menu_new_game": "missing",
+    "game_loop": "fixed 60 Hz scheduler; measured 120 step+render = 3.726 s (~32 fps) on audit machine at 256x224 no scaling",
+    "input": "keyboard left/right/a/b/start only; up/down/select missing; no gamepad/rebinding",
+    "rendering_performance": "below 60 fps; optimize/cache",
+    "audio_playback": "missing",
+    "pause_resume": "missing",
+    "restart": "prototype R key resets engine; no game-over/menu restart",
+    "save_load": "missing",
+    "error_handling": "CLI catches GameIrError; runtime exceptions otherwise",
+    "window_resize_scaling": "fixed integer --scale nearest-neighbour; DPI aware; no resize/fullscreen",
+    "asset_packaging": "assets in gitignored output/semantic-model-v2/phase-48-51; loader resolves relative to IR file; pygame undeclared in requirements/pyproject",
+    "standalone_executable": "missing",
+    "target_platform_decisions_pending": [
+      "packaging format",
+      "controller API",
+      "audio backend",
+      "save location",
+      "distribution/licensing"
+    ],
+    "recommended": "Python 3.13 + pygame + Game IR v0.22 engine + PyInstaller one-folder desktop build; bundle release IR/assets; deterministic headless engine for tests"
+  },
+  "limitations": [
+    {
+      "id": "A1",
+      "category": "A",
+      "title": "Default launcher loads v0.15 IR (8 rooms) instead of v0.22 (50 rooms)",
+      "impact": "42 rooms and latest mechanics absent on normal launch",
+      "action": "Point default launcher at v0.22 release IR; bundle assets",
+      "effort": "LOW",
+      "requires_new_re": false
+    },
+    {
+      "id": "A2",
+      "category": "A",
+      "title": "Actual ending/credits/Daisy rescue sequence missing",
+      "impact": "Game cannot be completed; special 0x7B only returns to room 0x22",
+      "action": "Identify and implement ending state machine + credits/ending UI/music",
+      "effort": "MEDIUM",
+      "requires_new_re": true
+    },
+    {
+      "id": "A3",
+      "category": "A",
+      "title": "250-star stargate unsatisfiable (220/250)",
+      "impact": "Room 0x22 barrier never clears; 30 stars from banks 9/10/11/13 unimplemented",
+      "action": "Implement hidden-star scan/collection in banks 9/10/11/13 and verify counter 0 gate",
+      "effort": "MEDIUM",
+      "requires_new_re": true
+    },
+    {
+      "id": "A4",
+      "category": "A",
+      "title": "Mini-games have no dynamic presentation (3 black, 2 static; 0 pixel change)",
+      "impact": "None of the five mini-games is playable by sight",
+      "action": "Implement per-frame mini-game rendering (sprites, scroll, hazards, HUD, intro)",
+      "effort": "HIGH",
+      "requires_new_re": false
+    },
+    {
+      "id": "A5",
+      "category": "A",
+      "title": "Bank 10 intro/cutscene/arena entities/tile collision missing",
+      "impact": "Bubble Dizzy incomplete and natural ending unverified",
+      "action": "Port missing bank 10 routines and verify playthrough",
+      "effort": "MEDIUM_HIGH",
+      "requires_new_re": true
+    },
+    {
+      "id": "A6",
+      "category": "A",
+      "title": "Bank 14 entity/crocodile and special completion partial",
+      "impact": "Rapids hazards/rewards/finale incomplete",
+      "action": "Complete entity subsystem and special completion; validate",
+      "effort": "MEDIUM",
+      "requires_new_re": true
+    },
+    {
+      "id": "A7",
+      "category": "A",
+      "title": "Audio playback absent (only SFX 9 blip)",
+      "impact": "No original music or sound effects audible",
+      "action": "Implement APU synthesizer/mixer from existing register stream",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "A8",
+      "category": "A",
+      "title": "Title/menu/new game/pause/game-over/restart shell missing",
+      "impact": "No proper game flow or restart handling; starts mid-session in room 0",
+      "action": "Implement title/menu/pause/game-over/restart using reset profiles",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "A9",
+      "category": "A",
+      "title": "Keyboard lacks up/down/select; no controller support",
+      "impact": "Bank 13/14 and vertical aim controls unusable; no gamepad",
+      "action": "Bind all actions + gamepad mapping/rebinding",
+      "effort": "LOW",
+      "requires_new_re": false
+    },
+    {
+      "id": "A10",
+      "category": "A",
+      "title": "Required item/puzzle world-state wiring incomplete",
+      "impact": "Fire never clears ($0749 unset), rope puzzle $0726 unset, animation slots ignored, noop/stub handlers for 19 records, tile patches do not change collision, quest chains unenforced",
+      "action": "Wire persistent item effects/collision/triggers & quest gates; verify route-critical puzzles",
+      "effort": "MEDIUM_HIGH",
+      "requires_new_re": true
+    },
+    {
+      "id": "A11",
+      "category": "A",
+      "title": "No standalone build / undeclared pygame / assets not bundled",
+      "impact": "User cannot launch an installed standalone game cleanly",
+      "action": "Bundle release IR/assets, declare dependencies, PyInstaller build + smoke test",
+      "effort": "LOW_MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "B1",
+      "category": "B",
+      "title": "No dialogue/text/item-name rendering",
+      "impact": "Story, hints, NPC feedback and pickup labels absent",
+      "action": "Extract ROM text and implement text box + pickup labels",
+      "effort": "MEDIUM",
+      "requires_new_re": true
+    },
+    {
+      "id": "B2",
+      "category": "B",
+      "title": "F004 life-lost screen background prehistory wrong (56,680/57,344 pixel diff)",
+      "impact": "Failure/game-over screen illegible or wrong-looking",
+      "action": "Render own life-lost background/overlay using existing CHR/OAM/palette",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "B3",
+      "category": "B",
+      "title": "Special 0x7A bank-12 transition screen missing",
+      "impact": "Missing visual on room-0 bottom special path",
+      "action": "Implement semantic bank-12 screen",
+      "effort": "LOW_MEDIUM",
+      "requires_new_re": true
+    },
+    {
+      "id": "B4",
+      "category": "B",
+      "title": "Dynamic presentation validated for only 10/50 rooms",
+      "impact": "Hidden visual defects in remaining rooms",
+      "action": "Automated/visual sweep of all rooms against captures/expected layout",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "B5",
+      "category": "B",
+      "title": "Save/load absent",
+      "impact": "No progress persistence",
+      "action": "Versioned JSON save/load at safe states",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "B6",
+      "category": "B",
+      "title": "Performance ~32 fps measured step+render",
+      "impact": "Below 60 Hz target",
+      "action": "Cache backgrounds/CHR/surfaces and optimize render loop; benchmark target",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "B7",
+      "category": "B",
+      "title": "No resize/fullscreen/controller/rebinding options",
+      "impact": "Usability gap",
+      "action": "Display modes + controller config",
+      "effort": "LOW",
+      "requires_new_re": false
+    },
+    {
+      "id": "B8",
+      "category": "B",
+      "title": "Optional quest flavor / exact item animation effects incomplete",
+      "impact": "Fidelity gap for optional content",
+      "action": "Complete after required puzzles",
+      "effort": "MEDIUM",
+      "requires_new_re": true
+    },
+    {
+      "id": "C1",
+      "category": "C",
+      "title": "Frame-phase/prehistory offsets (bank10 -4, bank11 +1, bank13 c74, bank14 RNG 3-step)",
+      "impact": "Diagnostic parity only",
+      "action": "None for initial playable release",
+      "effort": "NONE",
+      "requires_new_re": false
+    },
+    {
+      "id": "C2",
+      "category": "C",
+      "title": "Dynamic CHR/NT/palette byte residuals in mini-game entries",
+      "impact": "Internal fidelity only",
+      "action": "None; preserve semantic rendering",
+      "effort": "NONE",
+      "requires_new_re": false
+    },
+    {
+      "id": "C3",
+      "category": "C",
+      "title": "F004 nametable prehistory pixel exactness",
+      "impact": "Exact-pixel claim only; addressed functionally by B2",
+      "action": "None beyond B2",
+      "effort": "NONE",
+      "requires_new_re": false
+    },
+    {
+      "id": "C4",
+      "category": "C",
+      "title": "Hidden-star cooldown sprite-0 raster timing and OAM cursor residual",
+      "impact": "Presentation cadence only",
+      "action": "None",
+      "effort": "NONE",
+      "requires_new_re": false
+    },
+    {
+      "id": "C5",
+      "category": "C",
+      "title": "Scanline-192 phase, C500 streaming pacing, decompressor scratch $0719, raster details",
+      "impact": "Invisible/internal",
+      "action": "None",
+      "effort": "NONE",
+      "requires_new_re": false
+    },
+    {
+      "id": "C6",
+      "category": "C",
+      "title": "21 pre-existing historical test failures",
+      "impact": "Test-suite noise only",
+      "action": "Keep historical tests untouched; use release test target",
+      "effort": "NONE",
+      "requires_new_re": false
+    },
+    {
+      "id": "C7",
+      "category": "C",
+      "title": "Bank 9 prelude CPU timing approximation",
+      "impact": "Timing approximation only; mechanics validated",
+      "action": "None",
+      "effort": "NONE",
+      "requires_new_re": false
+    },
+    {
+      "id": "C8",
+      "category": "C",
+      "title": "Exact APU waveform/cpu-cycle equality",
+      "impact": "Not needed for recognizable audio",
+      "action": "Recognizable synth only (A7)",
+      "effort": "NONE",
+      "requires_new_re": false
+    },
+    {
+      "id": "C9",
+      "category": "C",
+      "title": "Unreachable 0x33 guard, unused 0x10 room, NOTHING placeholder records",
+      "impact": "No player impact",
+      "action": "None",
+      "effort": "NONE",
+      "requires_new_re": false
+    },
+    {
+      "id": "D1",
+      "category": "D",
+      "title": "Actual route-gating impact of tile-patch/animation-only item handlers (plank, salt, bean, crowbar, spade, bridge kit, weight, winch, dynamite)",
+      "impact": "Unknown whether some intended puzzles can be skipped or actually block",
+      "action": "Smallest test: attempt natural route through affected rooms with/without item use in engine and emulator; compare collision/PPU",
+      "effort": "LOW",
+      "requires_new_re": false
+    },
+    {
+      "id": "D2",
+      "category": "D",
+      "title": "Does room 0x24 fire block progress without $0749?",
+      "impact": "Potential progression blocker in Zaks castle",
+      "action": "Drive player across room 0x24 with right/jump inputs for 600 ticks; observe meter/lives/position; repeat in MesenCE",
+      "effort": "LOW",
+      "requires_new_re": false
+    },
+    {
+      "id": "D3",
+      "category": "D",
+      "title": "Can room 0x22 stargate barrier be bypassed while popup_value != 0?",
+      "impact": "Gate may be skipped or may block",
+      "action": "Input sweep around barrier in engine+emulator; check top exit reachability",
+      "effort": "LOW",
+      "requires_new_re": false
+    },
+    {
+      "id": "D4",
+      "category": "D",
+      "title": "Natural entry/completion of each mini-game by real input; bank 10 ending; bank 14 result2",
+      "impact": "Unverified playability and result branches",
+      "action": "After WP3/WP1: full interactive playthrough each mini-game success+failure paths with captures",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "D5",
+      "category": "D",
+      "title": "Dynamic visual correctness of 40 rooms without emulator dynamic capture",
+      "impact": "Possible presentation bugs",
+      "action": "Render checkpoint frames per room and compare against MesenCE captures",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "D6",
+      "category": "D",
+      "title": "All 250 stars obtainable and stargate + WELL DONE text behavior",
+      "impact": "Core progression gate not demonstrated",
+      "action": "After adding 30 stars: full collection run; verify counter 0, barrier, message, tower entry",
+      "effort": "MEDIUM",
+      "requires_new_re": true
+    },
+    {
+      "id": "D7",
+      "category": "D",
+      "title": "Natural 0x7A room-0 bottom trigger occurrence",
+      "impact": "Special transition screen may only be diagnostic",
+      "action": "Simulate room-0 fall/floor; verify checkpoint write and trigger; compare emulator",
+      "effort": "LOW",
+      "requires_new_re": false
+    },
+    {
+      "id": "D8",
+      "category": "D",
+      "title": "All 127 transitions / special warp edges operational via player input",
+      "impact": "Reachability gaps possible",
+      "action": "Automated route/coverage bot or manual sweep; diff visited edges vs world_graph.transitions",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "D9",
+      "category": "D",
+      "title": "Save/load and long-run stability across transitions/mini-games",
+      "impact": "Persistence/crash risk",
+      "action": "After B5: 30+ minute scripted playthrough, reload-equality hashes, no crash",
+      "effort": "MEDIUM",
+      "requires_new_re": false
+    },
+    {
+      "id": "D10",
+      "category": "D",
+      "title": "Performance on final target hardware",
+      "impact": "Unknown frame rate after audio/render fixes",
+      "action": "Benchmark 60 fps on owner target device; optimize if needed",
+      "effort": "LOW",
+      "requires_new_re": false
+    }
+  ],
+  "effort_estimate": {
+    "unit": "developer-days (one experienced developer; rough; ROM RE ±50%)",
+    "packages": [
+      {
+        "id": "WP1",
+        "name": "Runtime shell, launcher, input, title/menu/pause/restart, save/load, build",
+        "relative_cost": "LOW",
+        "days": [
+          4,
+          8
+        ],
+        "requires_new_re": "minimal"
+      },
+      {
+        "id": "WP2",
+        "name": "Audio playback (APU synth + mixer)",
+        "relative_cost": "MEDIUM",
+        "days": [
+          4,
+          7
+        ],
+        "requires_new_re": false
+      },
+      {
+        "id": "WP3",
+        "name": "Mini-game playability (dynamic rendering + bank10/14 logic + 30 stars + inputs)",
+        "relative_cost": "HIGH",
+        "days": [
+          15,
+          30
+        ],
+        "requires_new_re": true
+      },
+      {
+        "id": "WP4",
+        "name": "World puzzle/quest/dialogue completion",
+        "relative_cost": "MEDIUM_HIGH",
+        "days": [
+          8,
+          15
+        ],
+        "requires_new_re": true
+      },
+      {
+        "id": "WP5",
+        "name": "Ending and final sequence",
+        "relative_cost": "MEDIUM",
+        "days": [
+          4,
+          8
+        ],
+        "requires_new_re": true
+      },
+      {
+        "id": "WP6",
+        "name": "Full playthrough, visual sweep, performance, release polish",
+        "relative_cost": "MEDIUM",
+        "days": [
+          5,
+          10
+        ],
+        "requires_new_re": false
+      }
+    ],
+    "total_days_range": [
+      40,
+      78
+    ],
+    "total_calendar_estimate": "8-16 weeks solo",
+    "cost_conscious_cuts": [
+      "postpone optional quest flavor",
+      "exact mini-game frame/OAM fidelity",
+      "save/load if target release allows single-session play",
+      "all Category C residuals"
+    ]
+  },
+  "roadmap": [
+    {
+      "id": "WP1",
+      "title": "Runtime Shell, Input and Buildable Game",
+      "objective": "Launch the full 50-room game with correct input, menu flow and reproducible startup.",
+      "functionality": [
+        "default launcher uses v0.22 release IR",
+        "bundle release IR+assets",
+        "bind up/down/select and gamepad",
+        "title/logo/new-game/continue",
+        "pause/resume",
+        "game-over -> title/restart",
+        "JSON save/load at room boundaries",
+        "declare pygame dependency",
+        "PyInstaller standalone build + smoke test",
+        "resize/fullscreen scaling"
+      ],
+      "reuse": [
+        "src/game_ir/presentation/app.py",
+        "presentation/session.py",
+        "presentation/input_adapter.py",
+        "reset_profiles metadata",
+        "runtime/run_room0_prototype.py",
+        "pygame adapter"
+      ],
+      "missing": [
+        "UI screens/pause/save",
+        "packaging config",
+        "complete key bindings"
+      ],
+      "dependencies": [],
+      "acceptance": [
+        "standalone build launches",
+        "default IR reports v0.22 and 50 rooms",
+        "all 8 actions functional",
+        "new game starts at room 0x00",
+        "pause/restart/save/load work",
+        "title renders"
+      ],
+      "effort": "LOW_MEDIUM",
+      "relative_cost": "LOW",
+      "player_result": "Installable game you can launch, control, pause, save and restart."
+    },
+    {
+      "id": "WP2",
+      "title": "Audio Playback",
+      "objective": "Make original music and all sound effects audible and synchronized.",
+      "functionality": [
+        "NES APU synthesizer (2 pulse, triangle, noise; envelopes/sweeps/length)",
+        "consume exact ApuDriverCore register-write stream",
+        "pygame mixer output or pre-rendered WAV cache",
+        "room/minigame song switching via existing events",
+        "SFX routing",
+        "pause/mute/volume",
+        "non-blocking playback"
+      ],
+      "reuse": [
+        "src/game_ir/systems/audio_driver.py",
+        "table.audio_* data",
+        "engine audio_driver_tick and sound/music events",
+        "systems/audio.py sink hook"
+      ],
+      "missing": [
+        "waveform synthesis",
+        "mixer playback and event routing for music/all SFX"
+      ],
+      "dependencies": [],
+      "acceptance": [
+        "music plays in rooms and mini-games",
+        "room transitions switch songs per song_request_by_room",
+        "SFX audible and correctly timed",
+        "pause/mute works",
+        "no frame pacing regression"
+      ],
+      "effort": "MEDIUM",
+      "relative_cost": "MEDIUM",
+      "player_result": "Recognizable original music and sound effects."
+    },
+    {
+      "id": "WP3",
+      "title": "Mini-game Playability and Star Completion",
+      "objective": "Every mini-game is enterable, visible, controllable, winnable, losable and returns correctly.",
+      "functionality": [
+        "per-frame mini-game rendering for banks 9/10/11/13/14 (scroll/NT, player, targets, hazards, obstacles, projectiles, HUD, intro)",
+        "finish bank 10 intro/cutscene/arena entities/tile collision",
+        "finish bank 14 entities/crocodile and special completion",
+        "add 30 hidden stars in banks 9/10/11/13",
+        "bind up/down for mini-games",
+        "legible F004 failure screen"
+      ],
+      "reuse": [
+        "minigame_presentation.py PPUReplay/FA45/loader replay",
+        "minigame_oam.py",
+        "engine _mg19/20/21/22 state machines",
+        "table.mg_* ROM data",
+        "MesenCE captures and metasprite descriptors"
+      ],
+      "missing": [
+        "dynamic frame rendering",
+        "bank10/bank14 residual logic",
+        "30 minigame stars",
+        "up/down input bindings"
+      ],
+      "dependencies": [
+        "WP1"
+      ],
+      "acceptance": [
+        "each mini-game visibly playable and completable/failable via keyboard",
+        "natural entry/return rooms correct",
+        "lives/inventory/score/state preserved",
+        "all 250 stars obtainable",
+        "documented success and failure paths for each mini-game"
+      ],
+      "effort": "HIGH",
+      "relative_cost": "HIGH",
+      "player_result": "All five mini-games actually playable by sight and required branches reachable."
+    },
+    {
+      "id": "WP4",
+      "title": "World Puzzle, Quest and Dialogue Completion",
+      "objective": "Required items/puzzles react correctly and intended progression works with visible feedback.",
+      "functionality": [
+        "extract ROM text (items, rooms, dialogue/messages)",
+        "text box and pickup-name UI",
+        "map dialog_ids to visible messages",
+        "wire animation-slot/tile-only item handlers into persistent world state/collision/triggers for required puzzles (fire $0749, rope $0726, plank, salt/water, bean, crowbar, spade, bridge kit, weight, winch/portcullis, medicine/cauldron, rewards)",
+        "enforce/verify route-critical quest gates and NPC exchanges",
+        "stargate WELL DONE message/barrier behavior"
+      ],
+      "reuse": [
+        "item_use_handlers descriptors/notes",
+        "room script configs and flags",
+        "_bc_dialog event hook",
+        "T13/door/lift tables",
+        "MesenCE captures and disassembly"
+      ],
+      "missing": [
+        "text assets/UI",
+        "persistent state/collision updates for animation/tile-only handlers",
+        "quest gating/rewards"
+      ],
+      "dependencies": [
+        "WP1",
+        "WP3 (star gate overlap)"
+      ],
+      "acceptance": [
+        "route-critical quests solvable by intended interactions",
+        "item uses persist and affect terrain/collision/NPC state",
+        "dialogue/pickup text visible",
+        "reproducible tests for required interactions",
+        "no progression soft-lock"
+      ],
+      "effort": "MEDIUM_HIGH",
+      "relative_cost": "MEDIUM_HIGH",
+      "player_result": "Game behaves like Dizzy: items, puzzles, NPCs and feedback work."
+    },
+    {
+      "id": "WP5",
+      "title": "Ending and Final Sequence",
+      "objective": "Complete the real ending from Showdown/stargate to credits.",
+      "functionality": [
+        "identify and port ending trigger/state machine",
+        "credits/Daisy rescue sequence using ROM text/music",
+        "Showdown success + all-stars state advances to ending",
+        "render ending text/graphics and play ending music",
+        "transition to title/credits/restart",
+        "final score/save handling"
+      ],
+      "reuse": [
+        "ROM disassembly/analysis",
+        "MesenCE observation of original ending",
+        "renderer/audio/UI from WP1-WP4"
+      ],
+      "missing": [
+        "ending routine identification and implementation",
+        "ending UI/assets"
+      ],
+      "dependencies": [
+        "WP3",
+        "WP2",
+        "WP4 (partial)",
+        "WP1"
+      ],
+      "acceptance": [
+        "from a valid new game (or verified equivalent), all stars + stargate + Showdown reach real ending/credits",
+        "returns to title/new game",
+        "documented end-to-end playthrough"
+      ],
+      "effort": "MEDIUM",
+      "relative_cost": "MEDIUM",
+      "player_result": "The game can actually be finished."
+    },
+    {
+      "id": "WP6",
+      "title": "End-to-End Validation, Performance and Release Polish",
+      "objective": "Prove stability/completeness and produce the release package.",
+      "functionality": [
+        "automated/recorded full playthrough covering all 50 rooms, required items/puzzles, 5 mini-games success+failure, death/respawn/game-over, save/load",
+        "resolve Category D tests",
+        "render-check 40 unvalidated rooms",
+        "optimize rendering/audio to 60 fps target",
+        "final standalone build, help/controls screen, versioning/docs",
+        "documented Category B/C limitations"
+      ],
+      "reuse": [
+        "headless engine",
+        "existing scenarios/captures",
+        "test suite",
+        "new feature tests"
+      ],
+      "missing": [
+        "full-playthrough harness",
+        "performance optimization",
+        "final packaging/QA docs"
+      ],
+      "dependencies": [
+        "WP1",
+        "WP2",
+        "WP3",
+        "WP4",
+        "WP5"
+      ],
+      "acceptance": [
+        "all release acceptance criteria pass",
+        "no progression-blocking defects",
+        "standalone executable completes a playthrough",
+        "performance acceptable on target",
+        "known limitations documented"
+      ],
+      "effort": "MEDIUM",
+      "relative_cost": "MEDIUM",
+      "player_result": "Reliable, launchable, complete Dizzy reconstruction."
+    }
+  ],
+  "target_architecture": {
+    "recommended": "Keep deterministic Game IR v0.22 + Python Engine + pygame presentation; package for Windows desktop with PyInstaller one-folder; bundle release IR+assets; declare pygame.",
+    "runtime_layers": [
+      "Engine/Game IR (no pygame imports, deterministic, testable)",
+      "presentation layer (renderer/UI/input/audio)",
+      "release data bundle (game_ir.json + assets)",
+      "APU synth/audio cache",
+      "versioned JSON save"
+    ],
+    "avoid": [
+      "broad rewrite",
+      "PPU emulator reconstruction",
+      "new Game IR schema proliferation without practical need",
+      "runtime dependency on historical output/ folders or ROM/emulator"
+    ],
+    "platform_dependent_decisions": [
+      "exe packaging format",
+      "controller API",
+      "audio backend",
+      "save location",
+      "licensing/distribution of ROM-derived assets"
+    ],
+    "note": "ROM-derived assets are copyrighted; do not commit input ROM or output assets publicly."
+  },
+  "release_acceptance_criteria": {
+    "gameplay": [
+      "New game can be started from title/menu; continue works if save/load included",
+      "Player can explore all required ordinary rooms through normal transitions (or documented unreachable exclusions)",
+      "Essential rooms and transitions work; intentional gates (door keys, lifts, mini-games, star gate) behave correctly",
+      "Required items collectible and usable with correct world reactions; required puzzles solvable",
+      "Essential enemies and hazards behave correctly without making required routes impossible",
+      "All five mini-games enterable naturally, controls understandable, success/failure work, return correct, state preserved",
+      "Game can reach its real ending (Showdown -> rescue/credits) through natural play without developer state injection",
+      "Death, respawn, game over, restart/new game work and are visibly understandable"
+    ],
+    "presentation": [
+      "Visually recognizable as original: backgrounds, player, NPCs/enemies/objects, items/inventory icons, HUD/score, mini-games, transitions, death/completion screens",
+      "Dialogue/item/room text and pickup feedback readable where required",
+      "Music plays for rooms and mini-games and switches correctly; required SFX play; mute/volume works; audio synchronized and non-stalling",
+      "F004/game-over/life-lost screens readable"
+    ],
+    "reliability": [
+      "Complete playthrough runs without crashes or progression-blocking defects",
+      "Inventory/flags/score/lives/room preserved across room transitions, mini-games, death/respawn and save/load if included",
+      "Keyboard and target controller input reliable; no stuck keys on focus loss",
+      "Performance acceptable (target 60 fps or documented minimum) on chosen platform",
+      "Standalone build launches from a clean directory with bundled assets"
+    ],
+    "validation": [
+      "At least one complete end-to-end playthrough documented with inputs/log and checkpoints/video",
+      "Critical puzzle/item interactions and all mini-game success/failure paths have reproducible tests",
+      "No developer-only state injection required for normal progression",
+      "Known noncritical limitations documented"
+    ],
+    "explicitly_not_required": [
+      "Exact NES RAM variables/layout",
+      "Original RNG implementation",
+      "CPU instruction/cycle timing",
+      "PPU register behavior",
+      "Exact OAM or nametable memory",
+      "Original internal software architecture",
+      "Byte-for-byte emulator state equivalence",
+      "PPU emulator reconstruction",
+      "Exact hardware APU waveform equality"
+    ]
+  },
+  "risks": [
+    "Ending routine not yet located/implemented; some ROM RE needed (A2)",
+    "30 missing minigame stars require bank 9/10/11/13 table/scan decode (A3)",
+    "Mini-game dynamic rendering is largest cost; avoid pixel-exact PPU scope creep (A4)",
+    "Puzzle gating uncertainty: current static collision may bypass broken item effects or block intended routes (D1/D2/D3)",
+    "Bank 10/14 hidden additional unported subroutines (A5/A6)",
+    "Pure-Python audio synth may be CPU-heavy; prefer pre-render cache/vectorized synth if needed",
+    "Dialogue/text extraction may require decoding compression/format (B1)",
+    "Save/load mid-minigame/F004 state risky; save at safe states only",
+    "40-room visual validation and performance on unknown target hardware (D5/D10)",
+    "ROM-derived asset copyright/distribution",
+    "21 historical test failures may mask regressions; keep historical tests untouched and add release-focused test target"
+  ]
+}

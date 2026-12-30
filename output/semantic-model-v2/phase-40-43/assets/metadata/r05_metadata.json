@@ -1,0 +1,155 @@
+{
+  "collision_aux_hex": "60100000000000e0034218860000000c000020000000000001400d10232c1929",
+  "dimensions_px": {
+    "height": 192,
+    "width": 704
+  },
+  "evidence_refs": [
+    "phase7:room_descriptor_inventory.json",
+    "phase28-31:audit/room_audit.json"
+  ],
+  "header": {
+    "collision_aux_bank": 1,
+    "collision_aux_pointer": "$B9AA",
+    "description_pointer": "$A293",
+    "descriptor_bank": 5,
+    "descriptor_bytes": 1666,
+    "descriptor_table_pointer": "$8001",
+    "exit_list_pointer_bottom": "$C73C",
+    "exit_list_pointer_top": "$C73C",
+    "header_bank": 1,
+    "header_pointer": "$A257",
+    "header_raw_hex": "16000001803cc73cc705aab980b96da293a283a29381",
+    "inline_chr_bank": 1,
+    "inline_chr_list_pointer": "$A26D",
+    "map_bank": 2,
+    "map_bytes": 132,
+    "map_pointer": "$8193",
+    "palette_block_bank": 1,
+    "palette_block_pointer": "$B980",
+    "stream_bank": 1,
+    "stream_pointer": "$A283",
+    "t01_pointer": "$800D"
+  },
+  "room_hex": "0x05",
+  "room_id": 5,
+  "room_scripts_t02": [
+    {
+      "cpu_address": "$86EC",
+      "dispatch_index_03d2": 10,
+      "handler_cpu": "$9365",
+      "handler_index": 2,
+      "ir_kind": "overlap_toggle_object",
+      "kind_label": "visited_object_a",
+      "modeled": true,
+      "parameter": 16,
+      "placement": {
+        "fields": {
+          "screen_y": 102,
+          "world_x_hi": 2,
+          "world_x_lo": 8
+        },
+        "provenance": {
+          "bank": 1,
+          "cpu_address": "$8BD0",
+          "cpu_address_int": 35792,
+          "length": 3,
+          "prg_offset": 19408,
+          "prg_offset_hex": "0x04BD0",
+          "rom_file_offset": 19424,
+          "rom_file_offset_hex": "0x04BE0"
+        },
+        "raw_bytes_hex": "080266",
+        "screen_y": 102,
+        "table_cpu": "$8BA0",
+        "table_entry_cpu": "$8BD0",
+        "table_stride": 3,
+        "world_x": 520
+      },
+      "raw_record_hex": "050210",
+      "state_offset": 0,
+      "state_ram_start": null,
+      "stride": 0,
+      "table_index": 10,
+      "visited_flag_group": 1,
+      "visited_flag_ram": "$0775"
+    },
+    {
+      "cpu_address": "$86EF",
+      "dispatch_index_03d2": 11,
+      "handler_cpu": "$93CA",
+      "handler_index": 3,
+      "ir_kind": "overlap_toggle_object",
+      "kind_label": "visited_object_b",
+      "modeled": true,
+      "parameter": 16,
+      "placement": {
+        "fields": {
+          "screen_y": 142,
+          "world_x_hi": 1,
+          "world_x_lo": 139
+        },
+        "provenance": {
+          "bank": 1,
+          "cpu_address": "$8C48",
+          "cpu_address_int": 35912,
+          "length": 3,
+          "prg_offset": 19528,
+          "prg_offset_hex": "0x04C48",
+          "rom_file_offset": 19544,
+          "rom_file_offset_hex": "0x04C58"
+        },
+        "raw_bytes_hex": "8b018e",
+        "screen_y": 142,
+        "table_cpu": "$8C18",
+        "table_entry_cpu": "$8C48",
+        "table_stride": 3,
+        "world_x": 395
+      },
+      "raw_record_hex": "050310",
+      "state_offset": 0,
+      "state_ram_start": null,
+      "stride": 0,
+      "table_index": 11,
+      "visited_flag_group": 1,
+      "visited_flag_ram": "$0775"
+    }
+  ],
+  "schema": "rom-inspector-phase28-31-room/1",
+  "t13_objects": [
+    {
+      "item_text_pointer": "$821C",
+      "item_use_handler_index": 14,
+      "raw_record_hex": "054e02f0cf890e1c8200",
+      "record_index": 3,
+      "screen_y": 240,
+      "source_tiles_cpu": "$89CF",
+      "special_flag_index": 0,
+      "table_cpu_address": "$F5B7",
+      "world_x": 590
+    },
+    {
+      "item_text_pointer": "$8474",
+      "item_use_handler_index": 0,
+      "raw_record_hex": "059400f05c9600748400",
+      "record_index": 48,
+      "screen_y": 240,
+      "source_tiles_cpu": "$965C",
+      "special_flag_index": 0,
+      "table_cpu_address": "$F779",
+      "world_x": 148
+    },
+    {
+      "item_text_pointer": "$8312",
+      "item_use_handler_index": 0,
+      "raw_record_hex": "0536013ed08600128300",
+      "record_index": 55,
+      "screen_y": 62,
+      "source_tiles_cpu": "$86D0",
+      "special_flag_index": 0,
+      "table_cpu_address": "$F7BF",
+      "world_x": 310
+    }
+  ],
+  "width_in_4tile_blocks": 22
+}

@@ -1,0 +1,12 @@
+{
+  "evidence": {
+    "entity": "reconstructed/world_graph.json + room_inventory.json",
+    "ordinary_rooms": 50,
+    "room_inventory_fields": "room_id/rom/static_extraction/semantic_and_presentation/transitions/reachability/evidence/confidence",
+    "special_entries": 8
+  },
+  "explanation": "All 50 ordinary rooms 0x00-0x31 and special entries 0x32/0x33/0x7A-0x7F are inventoried with ROM header/map/descriptor/exit/script/tile evidence, IR presence flags, transitions and reachability. 0x32 is recorded as a special redirect entry (non-standard T01 pointer $8FD6).",
+  "id": "QG-24",
+  "status": "PASS",
+  "title": "Complete room inventory covering all 50 ordinary rooms plus 0x32"
+}

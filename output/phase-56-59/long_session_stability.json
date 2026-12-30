@@ -1,0 +1,32 @@
+{
+ "schema": "dizzy-phase56-59-long-session-stability/1",
+ "ticks": 1200,
+ "elapsed_seconds": 1.642,
+ "avg_ms_per_tick_including_occasional_render": 1.368,
+ "events": {
+  "class": "EventLog",
+  "configured_stress_limit": 4096,
+  "default_engine_limit": 65536,
+  "total_emitted_len": 12295,
+  "retained": 4087,
+  "dropped_count": 8208,
+  "base_index": 8208,
+  "cursor_after_step": 12285,
+  "since_cursor_count": 10,
+  "monotonic_ticks": true
+ },
+ "trace": {
+  "events_class": "EventLog",
+  "events_total": 12295,
+  "events_retained": 4087,
+  "snapshots_retained": 512,
+  "state_hashes_retained": 1202
+ },
+ "memory": {
+  "traced_current_bytes": 15475625,
+  "traced_peak_bytes": 16113337
+ },
+ "determinism_120_tick_hashes_equal": true,
+ "bounded_event_history_ok": true,
+ "stream_cursor_ok": true
+}

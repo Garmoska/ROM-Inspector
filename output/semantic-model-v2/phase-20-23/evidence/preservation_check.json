@@ -1,0 +1,91 @@
+{
+  "all_checks_pass": true,
+  "anchors": {
+    "game_ir_v0.13.0": {
+      "actual_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+      "expected_sha256": "5e175b29fcefe04f3ee19ebd41e9e54317c403f9d1b4813aec1af444b6c1960c",
+      "path": "output/semantic-model-v2/phase-14/vertical_slice/game_ir.json",
+      "unchanged": true
+    },
+    "game_ir_v0.14.0": {
+      "actual_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+      "expected_sha256": "1ffadce7071bcb8939e95dfeff05820c6397d88cc34c335aca21ed6b5b11c7c3",
+      "path": "output/semantic-model-v2/phase-16-19/game_ir.json",
+      "unchanged": true
+    },
+    "rom": {
+      "actual_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "expected_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+      "path": "input/Fantastic Adventures of Dizzy, The (USA) (Aladdin Compact Cartridge) (Unl).nes",
+      "unchanged": true
+    }
+  },
+  "current_shared_implementation_files_additively_modified": [
+    {
+      "path": "src/game_ir/loader/__init__.py",
+      "reason": "Additive 0.15.x schema selection/gates and phase20_23 presentation validation; v0.13/v0.14 paths preserved."
+    },
+    {
+      "path": "src/game_ir/runtime/engine.py",
+      "reason": "Additive v0.15-only presentation events (meter.hud_redraw, scene.room_loaded, from_map_col/from_scroll_fine) and ROM-exact FC11 x-position fix; v0.13/v0.14 gameplay state hashes unchanged (verified)."
+    },
+    {
+      "path": "src/game_ir/systems/render.py",
+      "reason": "Additive v0.15 OAM source kinds (celebration_popup, region_effect_metasprite); legacy path unchanged."
+    },
+    {
+      "path": "src/game_ir/presentation/renderer.py",
+      "reason": "Version-aware dispatch to MultiRoomPresentation/render_v15 for v0.15; v0.14 _render_v14 and legacy path unchanged."
+    },
+    {
+      "path": "src/game_ir/presentation/session.py",
+      "reason": "Adds PHASE20_23_GAME_IR_REL constant; historical constants and session behavior preserved."
+    },
+    {
+      "path": "src/game_ir/presentation/app.py",
+      "reason": "Active default resolves to v0.15.0; --state-log option; window caption v0.15.0; explicit v0.13/v0.14 --game-ir still usable."
+    }
+  ],
+  "historical_schema_checks": {
+    "schemas_present": [
+      {
+        "bytes": 252598,
+        "path": "docs/game-ir/game-ir.schema.json",
+        "present": true,
+        "sha256": "59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf"
+      },
+      {
+        "bytes": 252598,
+        "path": "src/game_ir/schema/game-ir.schema.json",
+        "present": true,
+        "sha256": "59480cea2bb86999784d899ec1f16da42340d0852d2df958c2e1d8b5542b3eaf"
+      },
+      {
+        "bytes": 277057,
+        "path": "src/game_ir/schema/game-ir-0.14.schema.json",
+        "present": true,
+        "sha256": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189"
+      },
+      {
+        "bytes": 277057,
+        "path": "output/semantic-model-v2/phase-16-19/schema/game-ir-0.14.schema.json",
+        "present": true,
+        "sha256": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189"
+      }
+    ],
+    "v014_schema_recorded_by_phase16_19_manifest": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189",
+    "v014_schema_sha256": "eb013346bc258a1581e31d48bf1646332ceb86093aa0a96247b0204da31a0189",
+    "v014_schema_unchanged": true
+  },
+  "new_files_scope": "output/semantic-model-v2/phase-20-23/**, src/game_ir/presentation/{presentation_model_v15,oam_composer_v15,renderer_v15}.py, src/game_ir/schema/game-ir-0.15.schema.json, tools/game_ir/{build_phase20_23_schema,build_phase20_23_ir,capture_phase20_23.lua.tmpl,phase20_23_fceux_capture,phase20_23_validate,phase20_23_validate_mesen_aligned,phase20_23_determinism,phase20_23_real_window_test,phase20_23_preservation_check,phase20_23_build_evidence}.py, tests/game_ir/test_phase20_23_*.py",
+  "original_source_project_note": "C:/Leonov/rom-inspector was treated as read-only; no writes were performed there.",
+  "phase15_extra_files_not_in_historical_manifest": [],
+  "phase15_manifest_entries_checked": 183,
+  "phase15_package_files_changed_or_missing": [],
+  "phase15_package_intact": true,
+  "phase16_19_extra_files_not_in_historical_manifest": [],
+  "phase16_19_manifest_entries_checked": 557,
+  "phase16_19_package_files_changed_or_missing": [],
+  "phase16_19_package_intact": true,
+  "schema": "rom-inspector-phase20-23-preservation-check/1"
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "dizzy-phase68-progression-integrity/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "star_inventory": {
+  "world": 210,
+  "bank10": 10,
+  "bank13": 20,
+  "bank14": 10
+ },
+ "star_total": 250,
+ "collected_in_separate_ordinary_input_scenarios": {
+  "natural_route_world": 6,
+  "bank10_success_controller": 5,
+  "bank14_route_controller": 10,
+  "bank13_controller": 0,
+  "note": "Stars were collected in separate scenarios; if played in one continuous save the flags are global and combine, but no single continuous natural playthrough collected all 250."
+ },
+ "combined_collected_across_scenarios_upper_bound": 21,
+ "stars_remaining_in_full_adventure": 229,
+ "gate_controlled_diagnostics_from_phase64_67": {
+  "room_id": 34,
+  "runs": {
+   "closed": {
+    "popup_value": 1,
+    "pushed_back": true,
+    "dialog_open": true,
+    "dialog_id": 15
+   },
+   "open": {
+    "popup_value": 0,
+    "pushed_back": false,
+    "dialog_open": false,
+    "dialog_id": null
+   }
+  }
+ },
+ "ending_ready_rule": {
+  "condition": "Showdown result != 0xFF and secret.popup_value == 0",
+  "verified": "tests/game_ir/test_phase60_63.py::test_showdown_ending_prerequisites_and_application_flow; tests/game_ir/test_phase68.py::test_bank9_showdown_completes_with_ordinary_input_and_ending_gate"
+ },
+ "natural_250_stars_achieved": false,
+ "natural_ending_reached": false,
+ "verdict": "PARTIAL: star flags/save persistence and the 250-star gate work; 21 stars were collected across separate ordinary-input scenarios (6 world, 5 bank10, 10 bank14) and 229 remain uncollected in a single natural run. See limitations."
+}

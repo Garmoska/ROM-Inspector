@@ -1,0 +1,44 @@
+{
+  "completeness": "complete",
+  "element_type": "u8",
+  "evidence_refs": [
+    "phase4:APU driver tables",
+    "bank8:$997A-$998F",
+    "revalidated Phase 11"
+  ],
+  "length": 22,
+  "record_count": 11,
+  "record_stride": 2,
+  "semantics": "11 x little-endian pointers to arpeggio offset sequences ($997A-$998F)",
+  "source": {
+    "bank": 8,
+    "cpu": "$997A",
+    "file_offset": 137610,
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  },
+  "table_id": "table.audio_arp_pointers",
+  "values": [
+    144,
+    153,
+    152,
+    153,
+    156,
+    153,
+    160,
+    153,
+    164,
+    153,
+    168,
+    153,
+    172,
+    153,
+    176,
+    153,
+    180,
+    153,
+    183,
+    153,
+    187,
+    153
+  ]
+}

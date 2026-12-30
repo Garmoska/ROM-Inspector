@@ -1,0 +1,437 @@
+{
+  "all_pass": true,
+  "documented_transient_fields": {
+    "oam.cursor": {
+      "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+      "explanation": "Presentation-only OAM draw cursor $15 differs during/after blocking room loads (and where Phase 12 MesenCE/T02 phase handling differs in scratch); no gameplay state uses it. Model matches FCEUX or MesenCE on all gameplay fields."
+    },
+    "room.script_start_index": {
+      "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_T02_SCRIPT_INDEX",
+      "explanation": "Blocking-load transient T02 dispatch scan index $03D1; gameplay/T02 state and initialization match after the load completes."
+    },
+    "scroll.map_col": {
+      "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+      "explanation": "Blocking-load transient map-column scratch ($4E) during the 13-14 load ticks; identical pre-existing v0.13.0 limitation and presentation-only (screen is blank)."
+    }
+  },
+  "ir_path": "output/semantic-model-v2/phase-20-23/game_ir.json",
+  "ir_sha256": "78a983735bcd4fbc4983dc96d66f28755303c2ebef335780c980a7af33dd95d9",
+  "purpose": "Supplementary aligned validation against preserved Phase 12 MesenCE natural reference captures (preservation baseline) for the long Scenario A/B prefixes where FCEUX natural captures diverge in RNG/ambient phase and load-resume frame timing.",
+  "results": [
+    {
+      "full_ram_checkpoints": {
+        "cell_comparisons": 51476,
+        "checkpoints_compared": 68,
+        "checkpoints_with_any_mismatch": [
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_a/ram_1575.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 140
+              }
+            ],
+            "ram_sha256": "38add998df01b64d7e6c1d0f2b3aece7938217486b4264e9cc3f242703e9d0e2",
+            "room_id": 14,
+            "tick": 676
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_a/ram_1980.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+                "field": "scroll.map_col",
+                "ir": 18,
+                "ref": 8
+              },
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "0a48eb9ba13a5609edad8ec2706e98337006e9af15a27eb5ffc12f7449189dfe",
+            "room_id": 13,
+            "tick": 1081
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_a/ram_2094.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_T02_SCRIPT_INDEX",
+                "field": "room.script_start_index",
+                "ir": 44,
+                "ref": 6
+              }
+            ],
+            "ram_sha256": "ece269f39c0221989ffbace8ffa556a4517ad7be28ba4de72d1de8641bfaa799",
+            "room_id": 14,
+            "tick": 1195
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_a/ram_2100.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "c033fb242d98f482e7b3fe3216ddb8b75b11056d679ac16d8bd31c73f2bf1eaa",
+            "room_id": 14,
+            "tick": 1201
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_a/ram_2279.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_T02_SCRIPT_INDEX",
+                "field": "room.script_start_index",
+                "ir": 54,
+                "ref": 6
+              }
+            ],
+            "ram_sha256": "0bbbbf355da24db608252bfa617b32a37c97b32f31432cfcdc36503d9f041992",
+            "room_id": 13,
+            "tick": 1380
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_a/ram_2280.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+                "field": "scroll.map_col",
+                "ir": 35,
+                "ref": 25
+              },
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "6fcbe2ef4c47d468f461859ea43b3c6c4dea271421be9484b234548944c5c72d",
+            "room_id": 13,
+            "tick": 1381
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_a/ram_2522.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_T02_SCRIPT_INDEX",
+                "field": "room.script_start_index",
+                "ir": 44,
+                "ref": 6
+              }
+            ],
+            "ram_sha256": "405afc92ccf3889ea35e222426f1ae001f96a0bf7a5c3e5bfaf1f3414d525d7f",
+            "room_id": 14,
+            "tick": 1623
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_a/ram_2523.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+                "field": "scroll.map_col",
+                "ir": 45,
+                "ref": 43
+              },
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "76660cac9a53451ac128212034e71e2fa88056752bb1e5e07901e3c07f730723",
+            "room_id": 14,
+            "tick": 1624
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_a/ram_3690.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+                "field": "scroll.map_col",
+                "ir": 61,
+                "ref": 59
+              },
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "4a584ce2b67a0ecea8c9bd676f8b69d216c4f4df5de86d0e045288423d16ef02",
+            "room_id": 15,
+            "tick": 2791
+          }
+        ],
+        "classified_mismatch_cells_total": 13,
+        "mandatory_mismatch_count": 0,
+        "mandatory_mismatches": [],
+        "mapped_variables_compared": 757,
+        "match_modulo_documented_transients": true,
+        "mismatched_fields": {
+          "oam.cursor": 6,
+          "room.script_start_index": 3,
+          "scroll.map_col": 4
+        }
+      },
+      "max_tick": 2800,
+      "reference_dir": "output/semantic-model-v2/phase-12/verification/reference_a",
+      "reference_states_sha256": "e58d23169f47068eec7ecef0e83cda537a4033b6cf52d1b7afe01455bf65fc4a",
+      "reference_tag": "a",
+      "scenario_id": "m2_room0e_meter.json",
+      "states_overlay": {
+        "cell_comparisons": 459364,
+        "classified_events": [
+          {
+            "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+            "count": 70,
+            "explanation": "Presentation-only OAM draw cursor $15 differs during/after blocking room loads (and where Phase 12 MesenCE/T02 phase handling differs in scratch); no gameplay state uses it. Model matches FCEUX or MesenCE on all gameplay fields.",
+            "field": "oam.cursor"
+          },
+          {
+            "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_T02_SCRIPT_INDEX",
+            "count": 3,
+            "explanation": "Blocking-load transient T02 dispatch scan index $03D1; gameplay/T02 state and initialization match after the load completes.",
+            "field": "room.script_start_index"
+          },
+          {
+            "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+            "count": 15,
+            "explanation": "Blocking-load transient map-column scratch ($4E) during the 13-14 load ticks; identical pre-existing v0.13.0 limitation and presentation-only (screen is blank).",
+            "field": "scroll.map_col"
+          }
+        ],
+        "classified_mismatch_cells_total": 88,
+        "keys_compared_per_tick": 164,
+        "mandatory_mismatch_count": 0,
+        "mandatory_mismatches": [],
+        "match_modulo_documented_transients": true,
+        "mismatched_fields": {
+          "oam.cursor": 70,
+          "room.script_start_index": 3,
+          "scroll.map_col": 15
+        },
+        "ticks_compared": 2801
+      },
+      "verdict": "PASS"
+    },
+    {
+      "full_ram_checkpoints": {
+        "cell_comparisons": 47691,
+        "checkpoints_compared": 63,
+        "checkpoints_with_any_mismatch": [
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_b/ram_1572.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+                "field": "scroll.map_col",
+                "ir": 15,
+                "ref": 20
+              },
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 140
+              }
+            ],
+            "ram_sha256": "e777bfc437993502aa2d269c7f067af95872b1ba871e6760e2976fccfa65f8a5",
+            "room_id": 14,
+            "tick": 673
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_b/ram_1844.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+                "field": "scroll.map_col",
+                "ir": 38,
+                "ref": 36
+              },
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "ceb60e695597910b0315dd265bfca26432fe8b1bc38400b66e984edcb5e89fd8",
+            "room_id": 15,
+            "tick": 945
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_b/ram_1845.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "edb14bc6f77f9a0c2b2d185af73c0b9bf60c1ccadd5a3cc0aaab56143e1b70ae",
+            "room_id": 15,
+            "tick": 946
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_b/ram_2756.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_T02_SCRIPT_INDEX",
+                "field": "room.script_start_index",
+                "ir": 63,
+                "ref": 5
+              }
+            ],
+            "ram_sha256": "d31d62ff5e55e937aa48e30175ea447a47fb5f71f71de20bdedc760610a4c295",
+            "room_id": 14,
+            "tick": 1857
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_b/ram_2757.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+                "field": "scroll.map_col",
+                "ir": 43,
+                "ref": 33
+              },
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "19f99c21ee59c52f99924c348235c18d2f706418c0f9da0d66092da48f983f91",
+            "room_id": 14,
+            "tick": 1858
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_b/ram_2768.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "8419844ebca56a5ba3c3cb1a9e28cebef939202354f11d587a4a1c383f787004",
+            "room_id": 14,
+            "tick": 1869
+          },
+          {
+            "classified_only": true,
+            "file": "output/semantic-model-v2/phase-12/verification/reference_b/ram_2769.bin",
+            "loading": 1,
+            "mismatches": [
+              {
+                "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+                "field": "oam.cursor",
+                "ir": 72,
+                "ref": 108
+              }
+            ],
+            "ram_sha256": "8419844ebca56a5ba3c3cb1a9e28cebef939202354f11d587a4a1c383f787004",
+            "room_id": 14,
+            "tick": 1870
+          }
+        ],
+        "classified_mismatch_cells_total": 10,
+        "mandatory_mismatch_count": 0,
+        "mandatory_mismatches": [],
+        "mapped_variables_compared": 757,
+        "match_modulo_documented_transients": true,
+        "mismatched_fields": {
+          "oam.cursor": 6,
+          "room.script_start_index": 1,
+          "scroll.map_col": 3
+        }
+      },
+      "max_tick": 1895,
+      "reference_dir": "output/semantic-model-v2/phase-12/verification/reference_b",
+      "reference_states_sha256": "47f0511ee42b38a8532ba106b60b88cc217427d880caadaef102a7999b51a5ee",
+      "reference_tag": "b",
+      "scenario_id": "m3_room0f_lift.json",
+      "states_overlay": {
+        "cell_comparisons": 310944,
+        "classified_events": [
+          {
+            "classification": "PRE_EXISTING_V013_LIMITATION/PRESENTATION_OAM_CURSOR",
+            "count": 38,
+            "explanation": "Presentation-only OAM draw cursor $15 differs during/after blocking room loads (and where Phase 12 MesenCE/T02 phase handling differs in scratch); no gameplay state uses it. Model matches FCEUX or MesenCE on all gameplay fields.",
+            "field": "oam.cursor"
+          },
+          {
+            "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_T02_SCRIPT_INDEX",
+            "count": 1,
+            "explanation": "Blocking-load transient T02 dispatch scan index $03D1; gameplay/T02 state and initialization match after the load completes.",
+            "field": "room.script_start_index"
+          },
+          {
+            "classification": "PRE_EXISTING_V013_LIMITATION/LOADING_SCROLL_TRANSIENT",
+            "count": 8,
+            "explanation": "Blocking-load transient map-column scratch ($4E) during the 13-14 load ticks; identical pre-existing v0.13.0 limitation and presentation-only (screen is blank).",
+            "field": "scroll.map_col"
+          }
+        ],
+        "classified_mismatch_cells_total": 47,
+        "keys_compared_per_tick": 164,
+        "mandatory_mismatch_count": 0,
+        "mandatory_mismatches": [],
+        "match_modulo_documented_transients": true,
+        "mismatched_fields": {
+          "oam.cursor": 38,
+          "room.script_start_index": 1,
+          "scroll.map_col": 8
+        },
+        "ticks_compared": 1896
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "schema": "rom-inspector-phase20-23-mesen-aligned-state-validation/1"
+}

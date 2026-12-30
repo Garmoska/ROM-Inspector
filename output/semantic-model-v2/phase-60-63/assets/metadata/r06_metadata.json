@@ -1,0 +1,93 @@
+{
+  "collision_aux_hex": "60100000000000e0034218860000000c000020000000000001400d10232c1929",
+  "dimensions_px": {
+    "height": 192,
+    "width": 576
+  },
+  "evidence_refs": [
+    "phase7:room_descriptor_inventory.json",
+    "phase28-31:audit/room_audit.json"
+  ],
+  "header": {
+    "collision_aux_bank": 1,
+    "collision_aux_pointer": "$B9AA",
+    "description_pointer": "$A31D",
+    "descriptor_bank": 5,
+    "descriptor_bytes": 1649,
+    "descriptor_table_pointer": "$8001",
+    "exit_list_pointer_bottom": "$C73C",
+    "exit_list_pointer_top": "$C73C",
+    "header_bank": 1,
+    "header_pointer": "$A2D5",
+    "header_raw_hex": "12000001803cc73cc705aab980b9eba21da306a31782",
+    "inline_chr_bank": 1,
+    "inline_chr_list_pointer": "$A2EB",
+    "map_bank": 2,
+    "map_bytes": 108,
+    "map_pointer": "$8217",
+    "palette_block_bank": 1,
+    "palette_block_pointer": "$B980",
+    "stream_bank": 1,
+    "stream_pointer": "$A306",
+    "t01_pointer": "$800F"
+  },
+  "room_hex": "0x06",
+  "room_id": 6,
+  "room_scripts_t02": [
+    {
+      "cpu_address": "$86F2",
+      "dispatch_index_03d2": 12,
+      "handler_cpu": "$9365",
+      "handler_index": 2,
+      "ir_kind": "overlap_toggle_object",
+      "kind_label": "visited_object_a",
+      "modeled": true,
+      "parameter": 17,
+      "placement": {
+        "fields": {
+          "screen_y": 134,
+          "world_x_hi": 1,
+          "world_x_lo": 224
+        },
+        "provenance": {
+          "bank": 1,
+          "cpu_address": "$8BD3",
+          "cpu_address_int": 35795,
+          "length": 3,
+          "prg_offset": 19411,
+          "prg_offset_hex": "0x04BD3",
+          "rom_file_offset": 19427,
+          "rom_file_offset_hex": "0x04BE3"
+        },
+        "raw_bytes_hex": "e00186",
+        "screen_y": 134,
+        "table_cpu": "$8BA0",
+        "table_entry_cpu": "$8BD3",
+        "table_stride": 3,
+        "world_x": 480
+      },
+      "raw_record_hex": "060211",
+      "state_offset": 0,
+      "state_ram_start": null,
+      "stride": 0,
+      "table_index": 12,
+      "visited_flag_group": 1,
+      "visited_flag_ram": "$0775"
+    }
+  ],
+  "schema": "rom-inspector-phase28-31-room/1",
+  "t13_objects": [
+    {
+      "item_text_pointer": "$8491",
+      "item_use_handler_index": 13,
+      "raw_record_hex": "06ad00f069970d918400",
+      "record_index": 39,
+      "screen_y": 240,
+      "source_tiles_cpu": "$9769",
+      "special_flag_index": 0,
+      "table_cpu_address": "$F71F",
+      "world_x": 173
+    }
+  ],
+  "width_in_4tile_blocks": 18
+}

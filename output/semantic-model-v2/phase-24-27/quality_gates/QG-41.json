@@ -1,0 +1,11 @@
+{
+  "evidence": {
+    "independent_verification": "all listed files re-hashed after manifest write with 0 mismatches",
+    "manifest": "artifact_manifest.json",
+    "verification": "evidence/manifest_verification.json"
+  },
+  "explanation": "Finalizer writes artifact_manifest.json covering every package file with size and SHA-256, then independently re-computes and verifies every entry (see evidence/manifest_verification.json).",
+  "id": "QG-41",
+  "status": "PASS",
+  "title": "Package integrity and manifest verification"
+}

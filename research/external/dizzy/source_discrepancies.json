@@ -1,0 +1,90 @@
+{
+  "discrepancies": [
+    {
+      "conflict": "Classic |tsr FAQ and fan mirror say A=shoot, B=duck; Speedrun/Vizzed summaries claim B=shoot, A=duck.",
+      "evidence": [
+        "C001",
+        "C002",
+        "controlled_bank11_controls_ab"
+      ],
+      "id": "D01",
+      "resolution": "Target ROM bank11 $9227-$926E / $9189-$9227 and MesenCE controlled_bank11_controls_ab confirm A=shoot (projectile timer $6C starts, latch $78=1), B=duck ($A3 steps +3/tick to $C4). Classic FAQ is correct for this ROM; modern claim classified CONTRADICTED_BY_ROM.",
+      "status": "RESOLVED",
+      "topic": "Archery/crossbow button mapping"
+    },
+    {
+      "conflict": "NesCartDB page text lists 'November 1992' for the profile while PCB mfg range 9315 / April 1993 (and assignment brief) say April 1993.",
+      "evidence": [
+        "C020"
+      ],
+      "id": "D02",
+      "resolution": "Both recorded; cartridge identity is anchored by PRG CRC32 F732C8FD + SHA256, not date. Date discrepancy unresolved in external source; hardware mfg date 1993-04 supported by PCB code 9315/April 1993.",
+      "status": "RECORDED",
+      "topic": "Release date of ALG-DZ"
+    },
+    {
+      "conflict": "Yolkfolk calls 1991 NES original '100 magic stars' and other versions 250; FAQ describes gold=100, Aladdin=250; target is 1993 Aladdin.",
+      "evidence": [
+        "C007",
+        "C009"
+      ],
+      "id": "D03",
+      "resolution": "Target identified as 1993 Aladdin ALG-DZ; use 250-star Aladdin description for target. Star total not independently re-enumerated in Phase 40-43.",
+      "status": "CLASSIFIED_PARTIAL",
+      "topic": "Star counts by edition"
+    },
+    {
+      "conflict": "Gold cartridge yields skull-motif key; Aladdin yields gravedigger's spade.",
+      "evidence": [
+        "C003",
+        "C007"
+      ],
+      "id": "D04",
+      "resolution": "Edition-specific external claim; target Aladdin uses spade narrative. ROM stub 0x7D result4 shares default room 0x1E path with crash; item context not rederived from stub alone.",
+      "status": "EDITION_DISTINCTION",
+      "topic": "Mine-cart Exit 4 reward"
+    },
+    {
+      "conflict": "Archive lists map categories but all NES map links resolve to placeholder SVG.",
+      "evidence": [
+        "C010"
+      ],
+      "id": "D05",
+      "resolution": "No external maps preserved; ROM internal maps used ($97E4/$9BBB/$9E88/$AC53 collision/panel data and D98B graphics descriptors).",
+      "status": "UNAVAILABLE",
+      "topic": "Yolkfolk NES maps unavailable"
+    },
+    {
+      "conflict": "Retro Replay listing credits only Berion and gives ROM checksums; Polish forum credits Chronix/Grimm/FFGriever/Dr00id88/Dizzy9/Berion and states 1991 NTSC/U base with MD5 rejection of later releases; Green Dizzy is often discussed near Aladdin material.",
+      "evidence": [
+        "C018",
+        "C019"
+      ],
+      "id": "D06",
+      "resolution": "Green Dizzy is a 1991 (gold/blue) base hack; hashes differ from target Aladdin; credits from forum. Not applicable to target implementation.",
+      "status": "EDITION_MISMATCH",
+      "topic": "Green Dizzy credits and base ROM"
+    },
+    {
+      "conflict": "Describes 100 stars and four mine elevator machines (gold rules) but is sometimes cited for NES generally.",
+      "evidence": [
+        "C016"
+      ],
+      "id": "D07",
+      "resolution": "Classified gold-edition comparative source only; not Aladdin authority.",
+      "status": "EDITION_MISMATCH",
+      "topic": "Vizzed rcarter2 walkthrough edition"
+    },
+    {
+      "conflict": "Described as engine-improvement project; searches for source/tools.",
+      "evidence": [
+        "C022"
+      ],
+      "id": "D08",
+      "resolution": "No public source code or tools found; IPS patch distribution only per retrieved news article. Recorded and not pursued further.",
+      "status": "UNAVAILABLE",
+      "topic": "Fantastic Dizzy Superior source availability"
+    }
+  ],
+  "schema": "rom-inspector-external-discrepancies/1"
+}

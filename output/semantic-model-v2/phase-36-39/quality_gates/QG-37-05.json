@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "evidence/ppu_checkpoint_hashes.json",
+    "evidence/dynamic_chr_ppu_validation.json"
+  ],
+  "id": "QG-37-05",
+  "rationale": "CHR-RAM bytewise replay exact for room 0x13 windows (3/3, 0 diff bytes) and events F9F5/CFF9 present in room 0x1D capture; OAM/palette/nametable/CHR checkpoint arrays captured and hashed for all 16 captures (995 artifacts). Full bytewise engine-vs-emulator nametable/attribute/OAM equality beyond validated CHR windows not established; classified limitation.",
+  "status": "PARTIAL",
+  "title": "PPU Differential"
+}

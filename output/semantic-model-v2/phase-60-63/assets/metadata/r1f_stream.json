@@ -1,0 +1,161 @@
+{
+  "dispatch_cpu": "$F48A",
+  "entries": [
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 0,
+      "parameter_bytes_hex": "c80914",
+      "parameters": {
+        "screen_y": 20,
+        "world_x": 2504
+      },
+      "shim_int": 62689,
+      "stream_offset": 0
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 1,
+      "parameter_bytes_hex": "080834",
+      "parameters": {
+        "screen_y": 52,
+        "world_x": 2056
+      },
+      "shim_int": 62689,
+      "stream_offset": 5
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 2,
+      "parameter_bytes_hex": "880654",
+      "parameters": {
+        "screen_y": 84,
+        "world_x": 1672
+      },
+      "shim_int": 62689,
+      "stream_offset": 10
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 3,
+      "parameter_bytes_hex": "480654",
+      "parameters": {
+        "screen_y": 84,
+        "world_x": 1608
+      },
+      "shim_int": 62689,
+      "stream_offset": 15
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 4,
+      "parameter_bytes_hex": "880254",
+      "parameters": {
+        "screen_y": 84,
+        "world_x": 648
+      },
+      "shim_int": 62689,
+      "stream_offset": 20
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$87E4",
+      "handler_shim_cpu": "$F4E1",
+      "kind": "meter_bonus_object",
+      "note": "$F4E1 reads 3 param bytes (world_x LE, screen_y); $87E4 meter bonus object",
+      "order": 5,
+      "parameter_bytes_hex": "480134",
+      "parameters": {
+        "screen_y": 52,
+        "world_x": 328
+      },
+      "shim_int": 62689,
+      "stream_offset": 25
+    },
+    {
+      "category": "presentation",
+      "handler_bank": 0,
+      "handler_cpu": "$A2DB",
+      "handler_shim_cpu": "$A2DB",
+      "kind": "decor_animation",
+      "note": "decor CHR animation B2=0x59 table $A426",
+      "order": 6,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 41691,
+      "stream_offset": 30
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 1,
+      "handler_cpu": "$BE6E",
+      "handler_shim_cpu": "$F50A",
+      "kind": "unmodeled_script_handler",
+      "note": "$F50A reads 5 param bytes then bank1 $BE6E region screen/fall effect; not reconstructed",
+      "order": 7,
+      "parameter_bytes_hex": "0000b800b0",
+      "parameters": {},
+      "shim_int": 62730,
+      "stream_offset": 32
+    },
+    {
+      "category": "unmodeled",
+      "handler_bank": 0,
+      "handler_cpu": "$9793",
+      "handler_shim_cpu": "$9793",
+      "kind": "unmodeled_script_handler",
+      "note": "$9793-$981E state $0729 sequence not reconstructed",
+      "order": 8,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 38803,
+      "stream_offset": 39
+    },
+    {
+      "category": "modeled",
+      "handler_bank": 0,
+      "handler_cpu": "$8966",
+      "handler_shim_cpu": "$8966",
+      "kind": "t13_slot_scan",
+      "note": "$8966 T13 slot setup/scan",
+      "order": 9,
+      "parameter_bytes_hex": "",
+      "parameters": {},
+      "shim_int": 35174,
+      "stream_offset": 41
+    }
+  ],
+  "room_hex": "0x1F",
+  "room_id": 31,
+  "schema": "rom-inspector-phase28-31-room-stream/1",
+  "stream_bank": 1,
+  "stream_cpu": "$AFE9",
+  "stream_length": 45,
+  "stream_resource": "table.aux_script_stream_r1f",
+  "terminator_hex": "0000"
+}

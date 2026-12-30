@@ -1,0 +1,35 @@
+{
+  "colors": [
+    13,
+    13,
+    16,
+    32,
+    13,
+    13,
+    21,
+    38,
+    13,
+    6,
+    22,
+    38,
+    13,
+    9,
+    25,
+    41
+  ],
+  "confidence": "STATIC",
+  "decoding_method": "fixed-bank $C1D2 sprite palette stream with room block bytes 0..2 override at palette indices 29..31",
+  "evidence_refs": [
+    "fixed:$C19F-$C1D0",
+    "fixed:$C1D2-$C1E1",
+    "bank1:$BD3E-$BD40"
+  ],
+  "format": "nes_2c02_color_indices",
+  "palette_id": "palette.room2e_sprites",
+  "source": {
+    "bank": "15,1",
+    "cpu": "$C1D2-$C1E1 base stream + bank1 $BD3E-$BD40 room override",
+    "prg_offset": 246226,
+    "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+  }
+}

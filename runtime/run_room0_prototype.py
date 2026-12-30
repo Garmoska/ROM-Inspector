@@ -1,19 +1,20 @@
 #!/usr/bin/env python
-"""Launch the Phase 15 interactive Room 0 prototype.
+"""Backwards-compatible launcher entry point.
 
-Examples:
-  python runtime/run_room0_prototype.py
-  python runtime/run_room0_prototype.py --debug --scale 3
-  python runtime/run_room0_prototype.py --max-frames 30 --screenshot out.png
+This used to launch the development Room 0 prototype on the historical v0.15
+Game IR.  Normal application startup now runs the full player-facing desktop
+application on the bundled Game IR v0.22 release (50 rooms, title screen,
+save/load, audio).  Historical Game IR documents remain selectable explicitly
+with ``--game-ir`` for developer diagnostics.
 
 Controls:
-  Left / Right arrows  move left / right
-  Z or Space           jump (NES A button)
-  X                    action / interact (NES B button)
-  Enter                start (NES Start, edge-press; unused in Room 0 IR)
-  R                    restart Room 0 scenario
+  Arrows               move / menu navigation
+  Z or Space           A (jump)
+  X                    B (action/interact)
+  Enter                Start / menu select
+  Right Shift          Select
+  Esc                  Pause / back / exit
   F3 or `              toggle debug overlay
-  Esc                  quit
 """
 from __future__ import annotations
 
@@ -25,7 +26,7 @@ SRC = REPO_ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from game_ir.presentation.app import main  # noqa: E402
+from game_ir.presentation.game_app import main  # noqa: E402
 
 
 if __name__ == "__main__":

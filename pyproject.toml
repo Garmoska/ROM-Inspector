@@ -11,21 +11,27 @@ requires-python = ">=3.10"
 dependencies = [
     "Pillow>=10.0",
     "jsonschema>=4.18",
+    "pygame>=2.5",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
 ]
+packaging = [
+    "pyinstaller>=6.0",
+]
 
 [project.scripts]
 rom-inspector = "rom_inspector.cli:main"
+dizzy = "game_ir.presentation.game_app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 rom_inspector = ["semantic_model_v2.schema.json"]
+game_ir = ["schema/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

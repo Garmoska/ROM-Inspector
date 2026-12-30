@@ -1,0 +1,60 @@
+{
+ "schema": "dizzy-phase60-63-star-progression-validation/1",
+ "game_ir_version": "0.22.1",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "inventory": {
+  "source": "output/phase-56-59/star_inventory.json",
+  "totals": {
+   "world_table_entries_including_sentinel": 211,
+   "world_stars": 210,
+   "bank10_stars": 10,
+   "bank13_stars": 20,
+   "bank14_stars": 10,
+   "minigame_stars": 40,
+   "total_stars": 250,
+   "unique_flag_bits": 250,
+   "popup_value_initial": 250,
+   "arithmetic": "210 world + 10 bank10 + 20 bank13 + 10 bank14 = 250"
+  },
+  "duplicate_flag_bits": []
+ },
+ "collection_run": {
+  "method": "actual engine scan routines ($B31F world scan, bank10/13/14 hidden-star scans) with player/camera state positioned at each ROM star record; no direct flag/counter writes used for collection",
+  "initial_popup_value": 250,
+  "collected_by_source": {
+   "bank10": 10,
+   "bank13": 20,
+   "bank14": 10,
+   "world": 210
+  },
+  "total_collected": 250,
+  "popup_value_after": 0,
+  "dialog_16_last_star_triggered": true,
+  "duplicate_rescan_popup_after": 0,
+  "save_load_persistence_ok": true
+ },
+ "gate_validation": {
+  "room_id": 34,
+  "handler": "popup_spin_aeee bank0 $AEEE-$AF61",
+  "runs": {
+   "closed": {
+    "popup_value": 1,
+    "pushed_back": true,
+    "dialog_open": true,
+    "dialog_id": 15
+   },
+   "open": {
+    "popup_value": 0,
+    "pushed_back": false,
+    "dialog_open": false,
+    "dialog_id": null
+   }
+  }
+ },
+ "progression_reachability": {
+  "all_250_stars_collectible_without_gate_circularity": true,
+  "gate_requires_popup_value_zero": true,
+  "stars_beyond_gate": 0,
+  "ending_path": "250 stars -> gate open -> room 0x22 top exit 0x7B -> bank 9 Showdown -> ending.ready"
+ }
+}

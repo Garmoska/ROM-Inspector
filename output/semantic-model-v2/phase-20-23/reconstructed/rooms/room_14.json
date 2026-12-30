@@ -1,0 +1,68 @@
+{
+  "room": {
+    "block_map_ref": "raw.room0e_map",
+    "evidence": [
+      "FCEUX m1_room0e_room0d / m2_room0e_meter / m3_room0f_lift reference captures",
+      "palette snapshot pal_1586: bg 0D 19 29 0D ... / sprites static room0e_sprites; RAM $DB=2C",
+      "room_0e room_script_stream entry order 8 oam_priority_pass priority_threshold 208",
+      "bank0:$AE0B-$AEEB region effect sprites validated against FCEUX OAM (m2 tick1900 records 175-177/174)"
+    ],
+    "hud_restore_palette_ref": "palette.room0e_bg",
+    "playfield_backdrop_color": 44,
+    "playfield_palette_ref": "palette.room0e_bg",
+    "priority_pass": {
+      "kind": "oam_priority_pass",
+      "note": "OAM priority bit5 set when table value < threshold and attr bit4 clear.",
+      "rom_handler": "bank8:$B8A3 (called $F4B8, stream entry order 8, parameter $D0=208)",
+      "stream_order": 8,
+      "threshold": 208
+    },
+    "region_effect": {
+      "chain_attr": 34,
+      "chain_tile": 174,
+      "chain_world_x": 1304,
+      "chain_y_delta": 236,
+      "chain_y_min": 119,
+      "chain_y_step": -8,
+      "descriptor_ref": "metasprite.descriptors_E383",
+      "evidence": [
+        "bank0:$AE0B-$AE2A index/timer selection ($0748, $48>>3&3 + $74)",
+        "bank0:$AE2B-$AE72 F84C overlap and dx<3/$60 meter hazard / $35 offset",
+        "bank0:$AE96-$AEA5 Y anchor $8F + ($0748? -4) + $35",
+        "bank0:$AEB6-$AEBA JSR $D63E metasprite draw index $34 at world x $051C",
+        "bank0:$AEBD-$AEE9 $D7BF vertical tile $AE attr $22 chain at world x $0518"
+      ],
+      "frame_index_base": 116,
+      "frame_mask": 3,
+      "frame_shift": 3,
+      "frame_var": "frame",
+      "hazard_dx_lt": 3,
+      "left_x_hi_var": "scroll.left_x_hi",
+      "left_x_var": "scroll.left_x",
+      "metasprite_index_idle": 116,
+      "metasprite_index_timer": 120,
+      "metasprite_world_x": 1308,
+      "meter_mode_var": "player.mode",
+      "offset_span": 30,
+      "overlap_center_x": 1300,
+      "overlap_center_y": 176,
+      "overlap_half_h": 40,
+      "overlap_half_w": 40,
+      "player_screen_y_var": "player.screen_y",
+      "player_world_x_var": "player.world_x",
+      "rom_routine": "bank0:$AE0B-$AEEB (room_0e room_script_stream order 6 region_meter_effect)",
+      "sprite_source": "sprite.room0e.region_effect",
+      "timer_var": "script.ae0b_timer"
+    },
+    "room_id": 14,
+    "scene_id": "room_0e",
+    "sprite_palette_ref": "palette.room0e_sprites",
+    "tilemap_ref": "tilemap.room0e",
+    "width_blocks": 78
+  },
+  "schema": "rom-inspector-phase20-23-room-presentation/1",
+  "shared": {
+    "meter_hud_ref": "reconstructed/meter_hud/meter_hud.json",
+    "raster_ref": "reconstructed/presentation/multi_room_presentation.json"
+  }
+}

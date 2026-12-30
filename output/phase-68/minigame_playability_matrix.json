@@ -1,0 +1,184 @@
+{
+ "schema": "dizzy-phase68-minigame-playability-matrix/1",
+ "phase": "68",
+ "date": "2026-12-30",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "entry_note": "All five scenarios use controlled mini-game entry (engine special-entry invocation) and then ordinary button inputs through Room0Session + InputAdapter; they are not claimed as natural world-route entries.",
+ "minigames": [
+  {
+   "bank": 9,
+   "name": "Showdown in Zaks' Tower",
+   "special_entry": "0x7B",
+   "ordinary_input_controller_verified": true,
+   "evidence_level": "completed through a reproducible deterministic input scenario (controlled entry)",
+   "result": {
+    "ok": true,
+    "ticks": 1159,
+    "result": 0,
+    "room": 34,
+    "ending_ready": 1
+   },
+   "natural_world_entry_path": "room 0x22 top exit (requires all 250 stars)",
+   "natural_world_entry_verified": false,
+   "controls": "D-pad left/right, A jump; hold left to reach Zaks at left end"
+  },
+  {
+   "bank": 10,
+   "name": "Bubble Dizzy",
+   "special_entry": "0x7F",
+   "ordinary_input_controller_verified": true,
+   "evidence_level": "completed through a reproducible deterministic input scenario (controlled entry)",
+   "result": {
+    "ok": true,
+    "ticks": 5187,
+    "ending_ticks": 210,
+    "result": 1,
+    "room": 18,
+    "stars_collected": 5,
+    "stars_total": 10,
+    "lives": 2
+   },
+   "natural_world_entry_path": "room 0x1A bottom exit wx>1160 or room 0x26 bottom",
+   "natural_world_entry_verified": false,
+   "controls": "D-pad left/right to ride bubbles (A boosts/steadies), then right at the left end to exit"
+  },
+  {
+   "bank": 11,
+   "name": "Archery Game",
+   "special_entry": "0x7C",
+   "ordinary_input_controller_verified": true,
+   "evidence_level": "completed through a reproducible deterministic input scenario (controlled entry)",
+   "result": {
+    "ok": true,
+    "entry_ok": true,
+    "success_phase": true,
+    "ticks": 5528,
+    "result": 1,
+    "room": 44,
+    "world_x": 992,
+    "screen_y": 160
+   },
+   "natural_world_entry_path": "room 0x1D doorway after portcullis winch flag 0x82 + crossbow in inventory",
+   "natural_world_entry_verified": false,
+   "controls": "D-pad move sight, A shoot, B duck"
+  },
+  {
+   "bank": 13,
+   "name": "Mine Cart Ride",
+   "special_entry": "0x7D",
+   "ordinary_input_controller_verified": true,
+   "evidence_level": "completed through a reproducible deterministic input scenario (controlled entry)",
+   "result": {
+    "ok": true,
+    "ticks": 1157,
+    "result": 1,
+    "room": 46,
+    "lives": 2,
+    "failure_result": 0,
+    "failure_lives": 1
+   },
+   "natural_world_entry_path": "room 0x2E top exit wx<=200",
+   "natural_world_entry_verified": false,
+   "controls": "D-pad left/right/up/down steer mine cart; timed inputs at junctions"
+  },
+  {
+   "bank": 14,
+   "name": "Dizzy Down the Rapids",
+   "special_entry": "0x7E",
+   "ordinary_input_controller_verified": true,
+   "evidence_level": "completed through a reproducible deterministic input scenario (controlled entry)",
+   "result": {
+    "ok": true,
+    "ticks": 5944,
+    "result": 1,
+    "room": 19,
+    "stars_collected": 10,
+    "stars_total": 10
+   },
+   "natural_world_entry_path": "room 0x13 bottom exit or room 0x1E top exit wx>2500",
+   "natural_world_entry_verified": false,
+   "controls": "D-pad six-direction steering (diagonals via two buttons) along river branches"
+  }
+ ],
+ "selftest": {
+  "game_ir": "C:\\Leonov\\ROM-Inspector-git\\release\\game_ir_0_22_2\\game_ir.json",
+  "minigames": {
+   "bank9": {
+    "ok": true,
+    "ticks": 1159,
+    "result": 0,
+    "room": 34,
+    "ending_ready": 1
+   },
+   "bank10": {
+    "ok": true,
+    "ticks": 5187,
+    "ending_ticks": 210,
+    "result": 1,
+    "room": 18,
+    "stars_collected": 5,
+    "stars_total": 10,
+    "lives": 2
+   },
+   "bank11": {
+    "ok": true,
+    "entry_ok": true,
+    "success_phase": true,
+    "ticks": 5528,
+    "result": 1,
+    "room": 44,
+    "world_x": 992,
+    "screen_y": 160
+   },
+   "bank13": {
+    "ok": true,
+    "ticks": 1157,
+    "result": 1,
+    "room": 46,
+    "lives": 2,
+    "failure_result": 0,
+    "failure_lives": 1
+   },
+   "bank14": {
+    "ok": true,
+    "ticks": 5944,
+    "result": 1,
+    "room": 19,
+    "stars_collected": 10,
+    "stars_total": 10
+   }
+  },
+  "all_five_ok": true,
+  "world_death_recovery": {
+   "ok": true,
+   "triggered_tick": 2,
+   "f004_started": true,
+   "respawn": {
+    "room_id": 14,
+    "checkpoint_x": 1296,
+    "checkpoint_y": 184,
+    "lives_after": 1
+   },
+   "room": 14,
+   "lives": 1
+  },
+  "all_ok": true
+ },
+ "summary": {
+  "all_five_completed_with_ordinary_input": true,
+  "world_death_recovery_ok": true,
+  "returns_to_world_verified": true,
+  "stars_collected_in_playthrough_scenarios": {
+   "bank10": 5,
+   "bank14": 10,
+   "bank9": "no hidden stars in this bank",
+   "bank11": "no hidden stars in this bank",
+   "bank13": 0
+  },
+  "fixes": [
+   "CORR-68-01 bank10 ending scroll sign corrected + alignment retry"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "criteria": "Meter behavior understood and reconstructed where evidence supports it",
+  "evidence": [
+    "evidence/comparison/meter_hud_summary.json",
+    "evidence/comparison/s6_meter_hud.json",
+    "reconstructed/meter_hud/meter_hud.json",
+    "docs/METER_HUD_INVESTIGATION.md"
+  ],
+  "explanation": "ROM routines $F2CD/$F328/$F374/$F3AC/$C13F/$C100 traced and declaratively modeled; natural Room 0 trigger at s6 tick 524 via jump near x=408 (no RAM injection); OAM slots 2-17 layout/animation, VRAM columns 14/17, inventory dispatch/clamp and restore validated against FCEUX: s6 PASS 0 mandatory, 20/21 exact + 1 sprite-0 row (7px), 0 unclassified; also validated in m1/m2. High-display flash/room-load redraw static/unit-tested (D23-01).",
+  "id": "QG-20-03",
+  "name": "Meter HUD investigation",
+  "status": "PASS"
+}

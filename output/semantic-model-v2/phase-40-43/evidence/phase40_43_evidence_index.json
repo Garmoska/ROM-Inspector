@@ -1,0 +1,3003 @@
+{
+  "counts": {
+    "baseline_emulator_captures": 16,
+    "discrepancies": 8,
+    "evidence_files": 597,
+    "external_claims": 23,
+    "new_emulator_captures": 13,
+    "presentation_artifact_files": 1512,
+    "presentation_checkpoint_sets": 216,
+    "research_sources": 16
+  },
+  "files": [
+    {
+      "path": "evidence/bank13_reconciliation.json",
+      "sha256": "9413c64b748aa892fa1eeb4974c6404a374d8892fc14b3625d6dcf55a1942e22",
+      "size": 3717
+    },
+    {
+      "path": "evidence/cartridge/crc32_verification.json",
+      "sha256": "ad1c9724388661e9a3016d9c3929b2ebd95b1bf7ae3e5eecf737061cf5726551",
+      "size": 2271
+    },
+    {
+      "path": "evidence/determinism_report.json",
+      "sha256": "a0e8bc9b2734074bd91353ec5c86de10bfda972b0b818729563cc800fd87fa32",
+      "size": 929
+    },
+    {
+      "path": "evidence/differential_comparison_v020.json",
+      "sha256": "87e9931de143f53c64e53ec521ca9898ae945972349dfe849a63e373ddaac311",
+      "size": 1009695
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/capture.lua",
+      "sha256": "ea429306ed342685be6695f8ec4cfdb9e85dfb5a611c1aac854691e2338f0eac",
+      "size": 9744
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/capture_manifest.json",
+      "sha256": "f9634d21dfc6eb02e7544d06029278a1935b4c3b01a9cb8c824d5dce34014f72",
+      "size": 18430
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/chr_02499.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/chr_02504.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/chr_02509.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/chr_02524.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/chr_02549.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/chr_02599.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/events.ndjson",
+      "sha256": "6aac76d60eca24278c6f7327b7cef4cb377e04ec926013eaac76a3bb08081e14",
+      "size": 1219497
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntphys_02499.hex",
+      "sha256": "bb18f9efa5e85aea29748ca4c03c145d86ae1c689d69277d818bd1541c56f73c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntphys_02504.hex",
+      "sha256": "bb18f9efa5e85aea29748ca4c03c145d86ae1c689d69277d818bd1541c56f73c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntphys_02509.hex",
+      "sha256": "bb18f9efa5e85aea29748ca4c03c145d86ae1c689d69277d818bd1541c56f73c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntphys_02524.hex",
+      "sha256": "6bef2fad7910768fd86c9e7e99e302f405063c178a51620c193097f4238da3e3",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntphys_02549.hex",
+      "sha256": "7282e1d312d735382dc2e0ec6123a93a747612a8cb0989625dad2e8fc730b8c9",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntphys_02599.hex",
+      "sha256": "58f4fed67d46db3f66cbde79643b89425dc4d42946823ab5944827a4811a7052",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntppu_02499.hex",
+      "sha256": "2e58ccf669f71d024675365751c9e2be6eb0aaf6f8d56dbcb0a1a3d851f809fb",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntppu_02504.hex",
+      "sha256": "2e58ccf669f71d024675365751c9e2be6eb0aaf6f8d56dbcb0a1a3d851f809fb",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntppu_02509.hex",
+      "sha256": "2e58ccf669f71d024675365751c9e2be6eb0aaf6f8d56dbcb0a1a3d851f809fb",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntppu_02524.hex",
+      "sha256": "5791f1d5326c984b1e796871a6b18abdb7cb2056fb72505e156b6ef12f06f49b",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntppu_02549.hex",
+      "sha256": "de1508420dd5b9471492454bd0f5995de355366b31e1b2e4494ac89c4b3ef063",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ntppu_02599.hex",
+      "sha256": "dd3f5af9c08bf091ff5e8023e36d51dbf849404277f68009e2cba647c197e1f1",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/oam_02499.hex",
+      "sha256": "d43401ddb6113de623389acd64752bf90720bed5de5da86d53bd569c3ffda969",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/oam_02504.hex",
+      "sha256": "de8e8d0af41ef934ff5fa4e030b6dc8888e24a5d7ad47fed6a1dd7aa3c0bfe5c",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/oam_02509.hex",
+      "sha256": "00d1ddeb1ce98d8c5beef24e901f5c9d624a9344301fb9aae61f7c099790362c",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/oam_02524.hex",
+      "sha256": "ebaa1da9fc401040a1df1ad6810cbb2af43fec9c224369e1031d4efd74d459c2",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/oam_02549.hex",
+      "sha256": "b256bb6b095336f8d81f21ca297775bfdfeabb4460835d8d0f878520dd9e7828",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/oam_02599.hex",
+      "sha256": "ab6f54245503302ac30cd6b631080102ec59a9fbac808ac6a9f4d361c212577e",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/pal_02499.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/pal_02504.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/pal_02509.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/pal_02524.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/pal_02549.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/pal_02599.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ram_02499.bin",
+      "sha256": "dae66186d6493cd3f95676f059272496cc8b8d152170de68ca7dbe8278fe21ae",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ram_02504.bin",
+      "sha256": "32d31317ddf779cb14d4cedc7f74577dafa57ab106d00f74ac18adda7606e92b",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ram_02509.bin",
+      "sha256": "0c377d2254d5e4a57d516b08b93d3e6691fd070795c7a800763433a6a09fcac6",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ram_02524.bin",
+      "sha256": "929582b510feabb436721f1b6116be7b9dc2222ac98260bf19d1c51cc19cd6c3",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ram_02549.bin",
+      "sha256": "44ef355b32dda6e8ba7ec6951f47347927916a57da0d114c9921e66eba5962a1",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/ram_02599.bin",
+      "sha256": "d4ae4b1409f87df39732784408f0a0425b81c9517ea5edf160955e3609855a0e",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/shot_02499.png",
+      "sha256": "ab95a932e6f5dcb9b8ee4605cd63256137546698f7a8034eb4a8085414177254",
+      "size": 7816
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/shot_02504.png",
+      "sha256": "7ba766cbd9d0a9595a24e6beead26ae461476fcf860a0893be1d8b40259aa2d1",
+      "size": 7837
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/shot_02509.png",
+      "sha256": "7a4676b37fceb10bd8d7968b60ae44680ea6b8e88b89c1d2526070804410f7da",
+      "size": 7855
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/shot_02524.png",
+      "sha256": "10e1fafbeaaedfc047b360875cb3a67f74e053e15d456ef462972e86c40f7231",
+      "size": 7919
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/shot_02549.png",
+      "sha256": "a4451fc7a486096cd1369d09f5bbf8d464bce28676d916752a2f2b0358a03742",
+      "size": 8030
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/shot_02599.png",
+      "sha256": "4b275555da4cb8103ab4a2fe599b39f2ff0508e090854700c86e0b6ee17b231f",
+      "size": 7054
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_death/states.ndjson",
+      "sha256": "605196368a5053c0e3e8717a3fa3629f48575d911414d9529f7eded17c6cf619",
+      "size": 20863498
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/capture.lua",
+      "sha256": "46954c6d5971b5a2e0d581fb1d4965d010750fab48bca1dc651371b8089b622b",
+      "size": 9749
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/capture_manifest.json",
+      "sha256": "4b12edc3e9be9e5daca7fbb2eafe85fe5698fde0b96e00eda455cdfbf48f71b5",
+      "size": 17397
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/chr_02499.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/chr_02501.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/chr_02559.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/chr_02619.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/chr_02649.bin",
+      "sha256": "25e7e7196fbac0a117f41f1ee4ace52cd256fa3374700d27844a1d173549b32a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/events.ndjson",
+      "sha256": "b345c5e10b9c75237865ed73277ec4527b6b7dcb85f4c486cbcf697e899062a6",
+      "size": 1153218
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntphys_02499.hex",
+      "sha256": "bb18f9efa5e85aea29748ca4c03c145d86ae1c689d69277d818bd1541c56f73c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntphys_02501.hex",
+      "sha256": "ed592ef880a7f71919fd90db678982561de0845f29cc1c85a4948ca64303bff4",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntphys_02559.hex",
+      "sha256": "4f61c1c220c69c35357e51391180abacaad592067f2f53bd88d95dcf0f92e03e",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntphys_02619.hex",
+      "sha256": "1c116e5f0bb155f8ef862e5b93f84de010ee67d4664daae2c6c4a8f15aab07f1",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntphys_02649.hex",
+      "sha256": "1c116e5f0bb155f8ef862e5b93f84de010ee67d4664daae2c6c4a8f15aab07f1",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntppu_02499.hex",
+      "sha256": "2e58ccf669f71d024675365751c9e2be6eb0aaf6f8d56dbcb0a1a3d851f809fb",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntppu_02501.hex",
+      "sha256": "b4ac3a4ed4afc2846dccc6aef8206d263d087f1e37ef8ebc4f18eb0e475b0439",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntppu_02559.hex",
+      "sha256": "32a3ef38303ce7a56b1e84c816fe54aa25e0e765d048083b4dc6ca92647357ba",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntppu_02619.hex",
+      "sha256": "8be9c93620ffd7bfc66dfc68b4e7c9030b8ae6b2d82216df24b25ed05493e764",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ntppu_02649.hex",
+      "sha256": "8be9c93620ffd7bfc66dfc68b4e7c9030b8ae6b2d82216df24b25ed05493e764",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/oam_02499.hex",
+      "sha256": "b2500cc85b8e8d752e13732f4a9174b06a0ba66f9ce903b3f3f2b9c0df166824",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/oam_02501.hex",
+      "sha256": "bf8ef3d668c1be880eae6c30fbf2c479dbc7d3869c24a7ab1bea92d4886d196b",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/oam_02559.hex",
+      "sha256": "cf5f77f72d90c5b294b0603f1786110d3531e83c25bb81526bceb6bb15b8a9aa",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/oam_02619.hex",
+      "sha256": "a400f0e86a5cef352d60471a19dd66c648b2fce4a43f0e9c57be55eb912cb184",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/oam_02649.hex",
+      "sha256": "ea982c3e6b1e8759a323cd74fa7ff7084c4b9e994ff6e62d1d5fbac00de30388",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/pal_02499.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/pal_02501.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/pal_02559.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/pal_02619.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/pal_02649.hex",
+      "sha256": "c479fc5139561b3752024911cc3fa02e6bca895a895a8f524b06f302e650ee73",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ram_02499.bin",
+      "sha256": "8b50408e5cae358e5cf6a4cd523b720eb6cd93ea7a9d107c9c6b24a9f3448635",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ram_02501.bin",
+      "sha256": "b1d2bfbab42f036c2516b1960d954c93fd196dbd2969129f141d131cf50f3322",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ram_02559.bin",
+      "sha256": "3e5cb0381346374e1b56e917cb20648e20736d369da5140acfd8ca2e0031e343",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ram_02619.bin",
+      "sha256": "5eebf38c9452340067425b4af2f2d2efe139fc97839b8c9cc8ee80eac530da91",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/ram_02649.bin",
+      "sha256": "f3d20d81c7f2e719619903f0e62def1e63d807c4c9afab0644d542ae44aa54f5",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/shot_02499.png",
+      "sha256": "ab95a932e6f5dcb9b8ee4605cd63256137546698f7a8034eb4a8085414177254",
+      "size": 7816
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/shot_02501.png",
+      "sha256": "083ed644cb58a889ac7fa93edcee03795aa15b0b8e9747b761cba72867ee8474",
+      "size": 7609
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/shot_02559.png",
+      "sha256": "a075530d8cc1456a56a5636b3f0c3b60f3cb1f85adf44d5dcc0f99264f1286ad",
+      "size": 7186
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/shot_02619.png",
+      "sha256": "0a276015ec8011e0f57d19c281e6d9218836e5822636a6b686c078926d5396d5",
+      "size": 7770
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/shot_02649.png",
+      "sha256": "0a276015ec8011e0f57d19c281e6d9218836e5822636a6b686c078926d5396d5",
+      "size": 7770
+    },
+    {
+      "path": "evidence/emulator/controlled_bank10_ending/states.ndjson",
+      "sha256": "b1b4d916deceb7306b0e800264fb7531907423d9c60333b3e1fa69e19b901b98",
+      "size": 20848864
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/capture.lua",
+      "sha256": "5ddf28dd84f1b095ad306176271c02580d95fb091ba981c0aaaded862a3d52ac",
+      "size": 9132
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/capture_manifest.json",
+      "sha256": "80e739a6881e9a2ae76f307cc6c58fc75c9e5ca032cbfb7994dee7a337965d73",
+      "size": 21460
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/chr_01103.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/chr_01105.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/chr_01107.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/chr_01123.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/chr_01125.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/chr_01127.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/chr_01129.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/chr_01131.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/chr_01133.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/events.ndjson",
+      "sha256": "4cf3aaf9257164b49f976c748634ec126aae17c38eea15b8c36454aa0645c0ed",
+      "size": 82690
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntphys_01103.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntphys_01105.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntphys_01107.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntphys_01123.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntphys_01125.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntphys_01127.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntphys_01129.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntphys_01131.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntphys_01133.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntppu_01103.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntppu_01105.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntppu_01107.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntppu_01123.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntppu_01125.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntppu_01127.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntppu_01129.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntppu_01131.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ntppu_01133.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/oam_01103.hex",
+      "sha256": "73d543b81fe8e7b5d8522ae26a52e95898ca8d0a83c8d96d7522715a94f74ddf",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/oam_01105.hex",
+      "sha256": "caa09c2bef9249d21bb40b860963392b1e4a21aeec609f7d462167f7150ea423",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/oam_01107.hex",
+      "sha256": "bbb79d16462b452bd1a5c103ef5bb763ae51c45641aae500d5c4bdf5b62fab57",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/oam_01123.hex",
+      "sha256": "3997b03aafb76ed5e2270ae7bb9b9d8b8c1c11b4c0c076e24403d198de3dc2e5",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/oam_01125.hex",
+      "sha256": "651b624bd89f8be0f5c49e0d07052ecb8d09d7702c955cf6fe29582c088ecae2",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/oam_01127.hex",
+      "sha256": "4ea3c5933ec8c2a1317c21be029ce1a7ef48d097e85e86aa95f61970736193de",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/oam_01129.hex",
+      "sha256": "381c633fd25ea7da4356fdc365232f21de2635aa2a5d6f846801b4a7da75415f",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/oam_01131.hex",
+      "sha256": "7a1f7e1200988f4e5fbb7bb01d47948c4106361921c40122a085c9c8dde398b0",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/oam_01133.hex",
+      "sha256": "cd07bbd96df7ef4ff536fe4f8895de04bb8c62d8818addcdb54cf0858c3c2c44",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/pal_01103.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/pal_01105.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/pal_01107.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/pal_01123.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/pal_01125.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/pal_01127.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/pal_01129.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/pal_01131.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/pal_01133.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ram_01103.bin",
+      "sha256": "2da67463719aab1a75b6fec81adacb35dc1d781d0e0dbdb8f38ebfaa8cd5a6cb",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ram_01105.bin",
+      "sha256": "740de685b38b89bcc50c2c6eec1b3d6ee20b193aded9349acc4ba31be75288b2",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ram_01107.bin",
+      "sha256": "980b79d0e6efea4762624607fccdb60cb7a03b08db9892dbbcf749c0390a226b",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ram_01123.bin",
+      "sha256": "e2be05df94e552fec44e527faf2e06b6b45f8af4c5ee5f515f3db301e16fd2dd",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ram_01125.bin",
+      "sha256": "7abf2686b64668ba56b06a60f44d5045626fd78659d07c866438d2c8359d866e",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ram_01127.bin",
+      "sha256": "4d576adf515768de66537b1b3dcb62b4b0a50120c5ae0e9e7c3de7786687c7d9",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ram_01129.bin",
+      "sha256": "63b58196a65da002c91a798aa699421e04851932e962d46123fc20f9461079f2",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ram_01131.bin",
+      "sha256": "23b48ce38844b82b99d2c596d322eb4d343971294d8522cd81c8d273ff8ed130",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/ram_01133.bin",
+      "sha256": "f5c93eebe9bb8e4e51c0cf5716e10a2dc71efb3eb833a65cd969276d6e5c0011",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/shot_01103.png",
+      "sha256": "d58207f1421a133776bd401a9cb8af874b78bc31e48b0200037e38a8f9272e11",
+      "size": 7154
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/shot_01105.png",
+      "sha256": "cf894096ce4e6ee4b67a4505e47f8d30d87f6b5cf6719ba92c9fb12b60291365",
+      "size": 7163
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/shot_01107.png",
+      "sha256": "c178da5c4506abaa25ff6829a7aa2733237691d4d613398886606de0dd56b9f6",
+      "size": 7156
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/shot_01123.png",
+      "sha256": "bf5645d33030eb250a8f4470e4f1e5a73ba70fc56b95e4e15231a7e9cda53ed0",
+      "size": 7168
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/shot_01125.png",
+      "sha256": "b022ba77945d470ab3bbc7021d0ee4aaac233e83d87572fc04becc87f8d94c7d",
+      "size": 7146
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/shot_01127.png",
+      "sha256": "df7991d02a7726456ff652227c8fd9d99ef29ebb7ddf15e2825112c8f99cac81",
+      "size": 7076
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/shot_01129.png",
+      "sha256": "6f81436ff8738a5bd3f19059c09605afea5ae110b67b107139b1ce865051c2fb",
+      "size": 7034
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/shot_01131.png",
+      "sha256": "0efa5f9753c29c4d9b5c607e3d96a89a773c0839a1f784fcac4db21b31e29dbc",
+      "size": 6980
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/shot_01133.png",
+      "sha256": "693d880f7331d968dbce72c2b4ab5eea71b06e378813b60261ae084ed42cc2f2",
+      "size": 6985
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_controls_ab/states.ndjson",
+      "sha256": "076be98840e1f133036241890ad2bc830c097bb3b7543c26c272bc4445b7c44b",
+      "size": 3828049
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/capture.lua",
+      "sha256": "a8532ba273848bd10ea3bc17942825c169074ad83c6d7e8561a599695dd25a3d",
+      "size": 9091
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/capture_manifest.json",
+      "sha256": "616fd278c2cff4f456d252e6dc191b1930bd4dded381fbd70e374118540fc463",
+      "size": 18398
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/chr_01099.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/chr_01109.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/chr_01139.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/chr_01199.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/chr_01239.bin",
+      "sha256": "bf0af1f713a7c45103824b7dd4815ec96d0e790ab992a980cbd8f766b444c410",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/chr_01279.bin",
+      "sha256": "fa84b4978f496b019d8c0ea93cea118a83e50489f3521eab4e809363fef93046",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/events.ndjson",
+      "sha256": "2266e1a6637a61841e62d0b63858cfdd1cc1e77e9577cf1d3c239d118b3221aa",
+      "size": 98706
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntphys_01099.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntphys_01109.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntphys_01139.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntphys_01199.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntphys_01239.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntphys_01279.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntppu_01099.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntppu_01109.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntppu_01139.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntppu_01199.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntppu_01239.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ntppu_01279.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/oam_01099.hex",
+      "sha256": "0b358d52042bd8cbd856c2fdd61bf83adb93b478211c4ca41eea1a66444fd26b",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/oam_01109.hex",
+      "sha256": "bc5f45a5ee92c4b2d6a10dbe961181d211cbc181a620ddc7edf393388495a553",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/oam_01139.hex",
+      "sha256": "044d8ef9da26022530dd0226ce40730ebb285ae70c9d7d197866a6bf18ed6080",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/oam_01199.hex",
+      "sha256": "6bbd87c5f558a0893144e572dc338af7b35146136b07c25c1bd1387c1b6e73d5",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/oam_01239.hex",
+      "sha256": "e4b51639d3bd4974a49bae6bf2d01bc1acc5f2802d8fa16402e0990a5ab700a8",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/oam_01279.hex",
+      "sha256": "e4b51639d3bd4974a49bae6bf2d01bc1acc5f2802d8fa16402e0990a5ab700a8",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/pal_01099.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/pal_01109.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/pal_01139.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/pal_01199.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/pal_01239.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/pal_01279.hex",
+      "sha256": "9a4aa0cb2dfae1fe7153487c841c9fbf570ce32941c6b45dd356c863cd4c2ab4",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ram_01099.bin",
+      "sha256": "286b41e9782efa97c67a98dc78b9d2a8cda3b3148a41378648fb708161e53409",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ram_01109.bin",
+      "sha256": "572a559dfe54714b8cefebe3b305015da77e81441b0a8fc031272d09fa6efc76",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ram_01139.bin",
+      "sha256": "9e2248fd2208360c26adf19fa652acdd60b61556c3162bc9cb52828fba8ba30b",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ram_01199.bin",
+      "sha256": "cb3da4c6d04d0d943065158546039bf0990d65dcc1eb27b903510ce8b29308c4",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ram_01239.bin",
+      "sha256": "fed1eb0941d0d67709371f4c070cfee7cc710c82529b83700dd1a1a1d262b0b0",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/ram_01279.bin",
+      "sha256": "ee7ab1e0e1c0e00d25c9d18c61677634c1964fe3d507e18e9e60cdf53be592fa",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/shot_01099.png",
+      "sha256": "1513c6d0d0429460c7c746154d68653ccb22320e836fffc14e9e74164e5df3c1",
+      "size": 7138
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/shot_01109.png",
+      "sha256": "28abadfd97043ff674652b8a57a097e15275090d3d1ca41dad98a7d2a904ab3c",
+      "size": 7100
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/shot_01139.png",
+      "sha256": "6f89c3cbc4074cf101d280f13d05459b64c931bf2692abd8708d0aec0dc93361",
+      "size": 7067
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/shot_01199.png",
+      "sha256": "9901415a598ece034bc913556e16cc46b343216a8e78aaa31ef843ec0e4bdaec",
+      "size": 6945
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/shot_01239.png",
+      "sha256": "ff474bb9cf734fec0c8df9e7ca1ed2ea3230204eeefbb121b7a645547685904e",
+      "size": 6927
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/shot_01279.png",
+      "sha256": "e52676814b13f1318266514a4e2454bc254ca1740e0b54d78f7eab923c5bf8d6",
+      "size": 6681
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_fail/states.ndjson",
+      "sha256": "8c2250afde57b2fd5a2c0f1e8a9eecd2358cd36b41349e40a02690fb6cd27957",
+      "size": 3827792
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/capture.lua",
+      "sha256": "67fb32511b5d8f0a4e66cfcd42827dd63e9c14600001eafe63408df544d9fac1",
+      "size": 9105
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/capture_manifest.json",
+      "sha256": "98746a32d4c6cec7ad2d464f753065c507e0d6e1e376e04e24685fcab2f6b0b6",
+      "size": 18417
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/chr_01099.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/chr_01109.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/chr_01139.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/chr_01199.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/chr_01239.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/chr_01279.bin",
+      "sha256": "d9231e0ce9fb714073f6acccb9f3d16529a492f26aab81302421f540b7579c89",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/events.ndjson",
+      "sha256": "b0f4776bd8469c800de70b7305351d5815989b8126d9728293e7165b4671dece",
+      "size": 82690
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntphys_01099.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntphys_01109.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntphys_01139.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntphys_01199.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntphys_01239.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntphys_01279.hex",
+      "sha256": "aaff891792b2e457f313668aa53ab32e89afdc2c165da6fb0b734c7e0e88399d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntppu_01099.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntppu_01109.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntppu_01139.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntppu_01199.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntppu_01239.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ntppu_01279.hex",
+      "sha256": "3d9effaf8bef951d4b92ca603997df2c7f51c205d792c34e4c31323d3140d606",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/oam_01099.hex",
+      "sha256": "82a068ad0d89b19218daa634661e9cbc2609c6f6519023117c9a0ececabb5cbb",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/oam_01109.hex",
+      "sha256": "90f97416383e4bbbb60004f5ce7b5f11d707ab7938132254289d09072c4479a3",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/oam_01139.hex",
+      "sha256": "7f61f0d668101da9f5153d45bbc8b9b95200d59a7df8a4c49ea6091f59efa699",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/oam_01199.hex",
+      "sha256": "48b62d5642ba6d5ccb64634d20eaf94892c8c7a85fbf04adbb2223ba13b05f21",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/oam_01239.hex",
+      "sha256": "e1175bfd358928695ee1d4bffe3213d0104d1999b742c1fe52b07953938634d2",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/oam_01279.hex",
+      "sha256": "2b865e87037d22713ecbe282985cb50ba9ca3eb5ac3bb865d35d336899a04cc1",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/pal_01099.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/pal_01109.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/pal_01139.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/pal_01199.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/pal_01239.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/pal_01279.hex",
+      "sha256": "4f20910c2322e20d5869689d7728cf1779214f04393d071fbf02a2ffb530e5a6",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ram_01099.bin",
+      "sha256": "e14a996c055c7ce1bce6f491381698f13bf9e1edccd0a60ba1cb08ea0c823b24",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ram_01109.bin",
+      "sha256": "ae85a680e8c4223a8696d51ab2c2555e750df9424120c8bbee139096745c0e4a",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ram_01139.bin",
+      "sha256": "0a72dec95786a16baa70fd8520d1df2d3615a70b48ffab66a9b559e7b7e3b2ba",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ram_01199.bin",
+      "sha256": "56d9120973b52ed07ea454cb44ef50ee98bd828bdb49f8fbbd34f4676bd8f09a",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ram_01239.bin",
+      "sha256": "2307e06cc136e760e96fb539f95bdc4c03e6a533ca8b2195a4c3fae798eb3251",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/ram_01279.bin",
+      "sha256": "86a31d3ed231bdf960746c95080ea018e6bfe9ff2bcc7f5d0c99090363d44926",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/shot_01099.png",
+      "sha256": "1513c6d0d0429460c7c746154d68653ccb22320e836fffc14e9e74164e5df3c1",
+      "size": 7138
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/shot_01109.png",
+      "sha256": "9de0687abd27d61475d98f8f95c78ea33ed03ad2fb93c5f820b8ff3cadcaa944",
+      "size": 7150
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/shot_01139.png",
+      "sha256": "aa52b0fb43074774a5b7784de5689574a018db5945b9926a8fd1cc71c6cf934e",
+      "size": 7180
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/shot_01199.png",
+      "sha256": "b5749dd9389c495fbd77540450a194eb10895d137626e008d1d3a2d2add9354f",
+      "size": 7181
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/shot_01239.png",
+      "sha256": "6d5a7414946cda20c7932ff52fb1e0a1a71a4c5c9253b652e098b15e095fcfac",
+      "size": 7305
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/shot_01279.png",
+      "sha256": "fc55b91c486e2e97e702bb5ab8ba68aee95ca9c217699601a801eaa4852b10b3",
+      "size": 7185
+    },
+    {
+      "path": "evidence/emulator/controlled_bank11_success/states.ndjson",
+      "sha256": "48d033f3d0c197cf0b203054748403ce957c1714b8d54d06835e2d71a8826527",
+      "size": 3826778
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/capture.lua",
+      "sha256": "51e1ed44d140e97071235b572ce1dfa00a68cd2e5425309d898a4678bdc68e66",
+      "size": 9234
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/capture_manifest.json",
+      "sha256": "b1c8df8f75817f0bd2640ea2370ebc8001b7235721e56cb6b44c302ed7e4168a",
+      "size": 17429
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/chr_01099.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/chr_01109.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/chr_01149.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/chr_01199.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/chr_01219.bin",
+      "sha256": "957b5feb10e49618642ce7b29b9827efc7c7b205469287f9025956e016833e7f",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/events.ndjson",
+      "sha256": "c8776e0523ac4168ac55018dabb5ab15a3783f96d4e024adb621c183c09cd1a5",
+      "size": 138561
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntphys_01099.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntphys_01109.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntphys_01149.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntphys_01199.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntphys_01219.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntppu_01099.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntppu_01109.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntppu_01149.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntppu_01199.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ntppu_01219.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/oam_01099.hex",
+      "sha256": "61b456b686022585f22e6615f2f9bf16d479d2f5eee0cf06c08eb23d7228c7e8",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/oam_01109.hex",
+      "sha256": "a557cb4e02d113a12b99501fae3ff3045a0234ab87e0c16469d2bc99da0b4019",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/oam_01149.hex",
+      "sha256": "ecea2fb2e8a0dbd4206bf42926d4c1628b7d743c95dfccbe4dc821253a5221b5",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/oam_01199.hex",
+      "sha256": "a557cb4e02d113a12b99501fae3ff3045a0234ab87e0c16469d2bc99da0b4019",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/oam_01219.hex",
+      "sha256": "ec5dca6d12ba73aa817bbb655bc49861a259f0deef751a25c966f707ea6c238f",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/pal_01099.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/pal_01109.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/pal_01149.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/pal_01199.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/pal_01219.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ram_01099.bin",
+      "sha256": "565b5d4b3566c494ca1d9ac745cc48cefbf92b6f8c12e09643f6cdfae838d6b9",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ram_01109.bin",
+      "sha256": "20cd5f56bcab183022974e1bb5037156d5dc65e840d0ecbb76f653baeb70df56",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ram_01149.bin",
+      "sha256": "9f5fc4694d8d41e92ee8a625df161f0933f73b41d51d89ba75ca3e9b5074c042",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ram_01199.bin",
+      "sha256": "e9a9cc0963a160d3a7991ee7319d75ef310aa27486cc2b0c407a41d00986d1b5",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/ram_01219.bin",
+      "sha256": "c486a57f370f7bd117e0c17a0da0105efa47b6e1bc2df571e811907a3da42660",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/shot_01099.png",
+      "sha256": "dd2e990d195499657cb659acce5766d21d9ce9777b27bf40bef99c073822aeb0",
+      "size": 9137
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/shot_01109.png",
+      "sha256": "e0355283df604318c0a5a7e199de2bb589c450d96cd228a9c34f995c2986c9f8",
+      "size": 9110
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/shot_01149.png",
+      "sha256": "4644ce8cce3fa871533af80fef5ac2a898549b2ddcca47f0ff66400f4369932a",
+      "size": 9114
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/shot_01199.png",
+      "sha256": "4644ce8cce3fa871533af80fef5ac2a898549b2ddcca47f0ff66400f4369932a",
+      "size": 9114
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/shot_01219.png",
+      "sha256": "7d668a82ad359d3342020f8aa94ed1d582256d678346713ebbf831a6b3f77513",
+      "size": 9090
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_crash/states.ndjson",
+      "sha256": "da76225fbe186de34dba3736962b384e39b3d66f11a9d704bbddc1755cc1a77c",
+      "size": 4010415
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/capture.lua",
+      "sha256": "29175565ac5d9892595cabf5ade5b19ece1b3549508c6bb86b2012987094f3d9",
+      "size": 9235
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/capture_manifest.json",
+      "sha256": "b5287e238b73f2fa25084d9aeec4bf7665ad5165675b1087c6d1ba4d2a530ad5",
+      "size": 17427
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/chr_01099.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/chr_01101.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/chr_01114.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/chr_01121.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/chr_01134.bin",
+      "sha256": "7d5309350e052de6dc16374634a08bf4bf42e5f7b2aa63abe2f76bc7ce515434",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/events.ndjson",
+      "sha256": "130b021995ae4fe2e6a1c5aca81036eadc686ff10a1c2bc616707d66862aa60a",
+      "size": 90788
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntphys_01099.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntphys_01101.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntphys_01114.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntphys_01121.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntphys_01134.hex",
+      "sha256": "2ad61157c5dca7fc368071300065e2bddb0707134089dec7eae3f1a0aa91a44f",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntppu_01099.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntppu_01101.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntppu_01114.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntppu_01121.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ntppu_01134.hex",
+      "sha256": "6084ae89ec9ada99140d703fc7f1c9a7295ccf61d8d0d5551a3e383b7eca370c",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/oam_01099.hex",
+      "sha256": "0ed34e631a6107cc96e02e09e2edff9bd47b07b6acadba3de09722e621f4bc96",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/oam_01101.hex",
+      "sha256": "327b34034af7c07110e3ee6f1298b444251d9768df67f6bcb169901e585b9c0a",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/oam_01114.hex",
+      "sha256": "c18fd13f145f49d487fa57ff0d52066ed8b9f72d447b64bab1e4670bf66406ed",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/oam_01121.hex",
+      "sha256": "c18fd13f145f49d487fa57ff0d52066ed8b9f72d447b64bab1e4670bf66406ed",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/oam_01134.hex",
+      "sha256": "3e43762d8a3c279687af3ec30327ac1c88c6f81de8c901c4cca4d2ed936b21fc",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/pal_01099.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/pal_01101.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/pal_01114.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/pal_01121.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/pal_01134.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ram_01099.bin",
+      "sha256": "968b2a6e76aa2f8f30059d7341d367a33d5414ecd8287f6d82db175310559b36",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ram_01101.bin",
+      "sha256": "bc8a30f8109635807ee83d24f972d5db3ee6edd585cfe420993dd9d16dc6edbe",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ram_01114.bin",
+      "sha256": "c60854abe895574b38e264a6f5d5ea5e32c5ad9b56f4cf8105a21075e4d99622",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ram_01121.bin",
+      "sha256": "57bd741bc43588a2246ca75895e88a4b05f71e57348fc7b0ce5e986c845a9731",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/ram_01134.bin",
+      "sha256": "21b2ec36799bb6654eb2e3be707d16157d290ac5aac83d1cf09c9442fdb0eb6a",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/shot_01099.png",
+      "sha256": "dd2e990d195499657cb659acce5766d21d9ce9777b27bf40bef99c073822aeb0",
+      "size": 9137
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/shot_01101.png",
+      "sha256": "6272c25b26ded3a2664820b384f8de71f2a273509349f29f5fa4c18c6115c66f",
+      "size": 9163
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/shot_01114.png",
+      "sha256": "7d668a82ad359d3342020f8aa94ed1d582256d678346713ebbf831a6b3f77513",
+      "size": 9090
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/shot_01121.png",
+      "sha256": "c20b6d491b9b43f0d9f92f671ae85440e1efb01eaac4f4a481b1d260acfb996b",
+      "size": 9094
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/shot_01134.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit2/states.ndjson",
+      "sha256": "51b56a1b0b36044f4e74ec526df896c4eae81c80399cf825878d6e6b3c400589",
+      "size": 2370085
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/capture.lua",
+      "sha256": "80b5345bb2d8f1229b67c20182052e86b5ef175b9c4113de8a4bd18448f9a692",
+      "size": 9234
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/capture_manifest.json",
+      "sha256": "fcc7f4fa93ec795a8faeb0042a02fc5aaaacac0c748f5a8fd8cf3a688f609f20",
+      "size": 17427
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/chr_01099.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/chr_01101.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/chr_01114.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/chr_01121.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/chr_01134.bin",
+      "sha256": "7d5309350e052de6dc16374634a08bf4bf42e5f7b2aa63abe2f76bc7ce515434",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/events.ndjson",
+      "sha256": "cba80cb268714a8d5ea4097a5150102b344de939bd87a681e211725ac7704dbe",
+      "size": 90803
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntphys_01099.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntphys_01101.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntphys_01114.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntphys_01121.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntphys_01134.hex",
+      "sha256": "2ad61157c5dca7fc368071300065e2bddb0707134089dec7eae3f1a0aa91a44f",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntppu_01099.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntppu_01101.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntppu_01114.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntppu_01121.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ntppu_01134.hex",
+      "sha256": "6084ae89ec9ada99140d703fc7f1c9a7295ccf61d8d0d5551a3e383b7eca370c",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/oam_01099.hex",
+      "sha256": "61b456b686022585f22e6615f2f9bf16d479d2f5eee0cf06c08eb23d7228c7e8",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/oam_01101.hex",
+      "sha256": "8024f4d85817ffd59310d7dd818de7425d8edf35140789656ce120808da71ddc",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/oam_01114.hex",
+      "sha256": "c18fd13f145f49d487fa57ff0d52066ed8b9f72d447b64bab1e4670bf66406ed",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/oam_01121.hex",
+      "sha256": "c18fd13f145f49d487fa57ff0d52066ed8b9f72d447b64bab1e4670bf66406ed",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/oam_01134.hex",
+      "sha256": "3e43762d8a3c279687af3ec30327ac1c88c6f81de8c901c4cca4d2ed936b21fc",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/pal_01099.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/pal_01101.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/pal_01114.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/pal_01121.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/pal_01134.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ram_01099.bin",
+      "sha256": "5361023ebf3ccddebf560a98e9fd8dbc9cbebc91402a60b314ff1d0681f4b5a1",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ram_01101.bin",
+      "sha256": "23b04e5c358ecd23933fe61515d99a12bf6d7af2634ded4fd2eaa21a0164af6d",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ram_01114.bin",
+      "sha256": "5ac931886297f5b9c0af3abb84e9d26526ac68b4bac0d1fcb20db8b3cb659f07",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ram_01121.bin",
+      "sha256": "d6e0c4853ab0de44bf2f314898785b589e0b6f7c3f2f8c65e8fbd7a581b54b6b",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/ram_01134.bin",
+      "sha256": "654dce37615e0b12ca1b7ff5e4d586f7326005666bca2234ae05eb899e6299c0",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/shot_01099.png",
+      "sha256": "dd2e990d195499657cb659acce5766d21d9ce9777b27bf40bef99c073822aeb0",
+      "size": 9137
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/shot_01101.png",
+      "sha256": "d186fe530f5fd7fc6119467ccbe10e2fc93162437ebc94fdb26699d0a4f6bf6a",
+      "size": 9110
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/shot_01114.png",
+      "sha256": "7d668a82ad359d3342020f8aa94ed1d582256d678346713ebbf831a6b3f77513",
+      "size": 9090
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/shot_01121.png",
+      "sha256": "c20b6d491b9b43f0d9f92f671ae85440e1efb01eaac4f4a481b1d260acfb996b",
+      "size": 9094
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/shot_01134.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit3/states.ndjson",
+      "sha256": "41c2e7e3f547088fa98f2e9374f0c58281860a42825b8598eff57e0127c727b0",
+      "size": 2370147
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/capture.lua",
+      "sha256": "4f84ce0e964c497d809ca41012c81cbde0cd2aa10bca43ce28da12b111835ef1",
+      "size": 9233
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/capture_manifest.json",
+      "sha256": "a1567c6f4d859ab6db5dba3cbb0fad7196f338791c679457980e8ff635504e1c",
+      "size": 17427
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/chr_01099.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/chr_01101.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/chr_01114.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/chr_01121.bin",
+      "sha256": "5d360f59bea95f0f6a3a898dc72b184236303d590011293fed1a5d8f582c3978",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/chr_01134.bin",
+      "sha256": "7d5309350e052de6dc16374634a08bf4bf42e5f7b2aa63abe2f76bc7ce515434",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/events.ndjson",
+      "sha256": "b156e6f4e2de67ec98938aea4492aa8b08d27b0affb09cf083a4b30edefcd931",
+      "size": 94117
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntphys_01099.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntphys_01101.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntphys_01114.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntphys_01121.hex",
+      "sha256": "2c90ef2d5c72e936efca6ebb0e6350f8c0bf549d8925337d33a16ce4f3de695c",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntphys_01134.hex",
+      "sha256": "2ad61157c5dca7fc368071300065e2bddb0707134089dec7eae3f1a0aa91a44f",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntppu_01099.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntppu_01101.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntppu_01114.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntppu_01121.hex",
+      "sha256": "ae297e0ff53fe77aec0e10f56dc9e1399daafca531dd83c2297818ddc19bb963",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ntppu_01134.hex",
+      "sha256": "6084ae89ec9ada99140d703fc7f1c9a7295ccf61d8d0d5551a3e383b7eca370c",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/oam_01099.hex",
+      "sha256": "61b456b686022585f22e6615f2f9bf16d479d2f5eee0cf06c08eb23d7228c7e8",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/oam_01101.hex",
+      "sha256": "8024f4d85817ffd59310d7dd818de7425d8edf35140789656ce120808da71ddc",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/oam_01114.hex",
+      "sha256": "c18fd13f145f49d487fa57ff0d52066ed8b9f72d447b64bab1e4670bf66406ed",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/oam_01121.hex",
+      "sha256": "c18fd13f145f49d487fa57ff0d52066ed8b9f72d447b64bab1e4670bf66406ed",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/oam_01134.hex",
+      "sha256": "3e43762d8a3c279687af3ec30327ac1c88c6f81de8c901c4cca4d2ed936b21fc",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/pal_01099.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/pal_01101.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/pal_01114.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/pal_01121.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/pal_01134.hex",
+      "sha256": "360e093f5dd175db4db46fa177c5da0ce050fab100d3ede213249e318ca04af8",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ram_01099.bin",
+      "sha256": "399a2eb88db6db29e3a2a5ece92d384930ea3343bcbaa3773eca2eea36fe0f39",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ram_01101.bin",
+      "sha256": "3776c2551229b46006a04854345b81e1420d49b6c9b98df9ca512cf74c0435f1",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ram_01114.bin",
+      "sha256": "8ab741c5993ee7bc6c3a45bb55e4fe26faf81a2fe0db0504f4206cbbc5f7408b",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ram_01121.bin",
+      "sha256": "3fc7dce29a26f6c48f221d22c1179442fbba5920291bb5c165e8a185d1564e35",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/ram_01134.bin",
+      "sha256": "92ceebacb6a9eced7ae17c6376b25f5f8902e944055c694c954ec82db40962bd",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/shot_01099.png",
+      "sha256": "dd2e990d195499657cb659acce5766d21d9ce9777b27bf40bef99c073822aeb0",
+      "size": 9137
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/shot_01101.png",
+      "sha256": "4ffa112de0ae4ed501350e1366868842f4d7906c7bcc8d559b4b3131060b9187",
+      "size": 9121
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/shot_01114.png",
+      "sha256": "7d668a82ad359d3342020f8aa94ed1d582256d678346713ebbf831a6b3f77513",
+      "size": 9090
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/shot_01121.png",
+      "sha256": "c20b6d491b9b43f0d9f92f671ae85440e1efb01eaac4f4a481b1d260acfb996b",
+      "size": 9094
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/shot_01134.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank13_exit4/states.ndjson",
+      "sha256": "b11c501df59cc6b2887f0ca605fbd6b25498ef15dc393bd70a4de381ee28f3b8",
+      "size": 2370426
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/capture.lua",
+      "sha256": "1dbf00c5a54aa1a133589e4bbbc527652c9905a1ee714b598ce9bfd0f33a8609",
+      "size": 9513
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/capture_manifest.json",
+      "sha256": "385a1a135c458824a8107f1505fa2abd51120c992fcdd196f4e328c145ae1c82",
+      "size": 18415
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/chr_01899.bin",
+      "sha256": "bbef2fc479d3b2d7b4cb41321ff92c1f665e0d9f5d1251690e0a8bcae27b08fe",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/chr_01901.bin",
+      "sha256": "40027a2a34d39a5013cf6322cf754c3827a7176a16ecd604217c690ae3437a10",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/chr_01909.bin",
+      "sha256": "b2280d66e7d9951b2200f976998bc34a98932fecb54e39d710bd78061f546a47",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/chr_01924.bin",
+      "sha256": "7db299a0a874f3a22fac472edfd9c93a543f2aa7eb1e207203005c64ce3c1431",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/chr_01949.bin",
+      "sha256": "38e228808909e961348fe626d162e295b69b4b606786e1f6885e5db082c142fa",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/chr_01999.bin",
+      "sha256": "f21873c96186bc852523015dc3942a655644549ff21f3a86dae10c66d72a853a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/events.ndjson",
+      "sha256": "72570e844b8f3e9692dffab3833ec1685c1c01eacefc2048e4d52480a8b657ea",
+      "size": 1001957
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntphys_01899.hex",
+      "sha256": "33eb96872e04d1ee3a281108ba41973dcda2b7ec0cef0ab473b5277bc1a29940",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntphys_01901.hex",
+      "sha256": "33eb96872e04d1ee3a281108ba41973dcda2b7ec0cef0ab473b5277bc1a29940",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntphys_01909.hex",
+      "sha256": "f2b7f339a3437d1d66e73618bedebcdfaddda22053ba659a73ca6756c88cf2ac",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntphys_01924.hex",
+      "sha256": "498e9fe7b2a992e2dd6ad2654ad07baf46e35fff0a022a5e050e14d746ae087b",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntphys_01949.hex",
+      "sha256": "b2328bd6094be1b29bda65c1abda070fa9561919e54a0eb1ae22454b0199cf3d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntphys_01999.hex",
+      "sha256": "b2328bd6094be1b29bda65c1abda070fa9561919e54a0eb1ae22454b0199cf3d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntppu_01899.hex",
+      "sha256": "0ec37d6bbd3f17f15b4328fdc445af3f41dc4a7b3cfb3d31fa0f9eda309442e1",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntppu_01901.hex",
+      "sha256": "0ec37d6bbd3f17f15b4328fdc445af3f41dc4a7b3cfb3d31fa0f9eda309442e1",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntppu_01909.hex",
+      "sha256": "5523c65b25a2cfe921453ac7a446e561037e2b17fde4ab91c8b185cab9848a6f",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntppu_01924.hex",
+      "sha256": "3ae79de0ac9a7be903d57e53954e514939485a9146d25b2b7453e98216f0c9a5",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntppu_01949.hex",
+      "sha256": "e59d617f0f21cc3130f5f9f8a8cfb28b30b074c23808473d1d070e62337f9b2a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ntppu_01999.hex",
+      "sha256": "e59d617f0f21cc3130f5f9f8a8cfb28b30b074c23808473d1d070e62337f9b2a",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/oam_01899.hex",
+      "sha256": "b1bfdb8d7cfc31c7290e5492deab422b853cedaf9fbf30797afdf0ad5d60ec1f",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/oam_01901.hex",
+      "sha256": "5831cf59a1815bd9c326ecb7a78b653c8426ece087bfef9f819e00dccc3f6416",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/oam_01909.hex",
+      "sha256": "0a225e0ea032ec06dc62a4c057900a8167b7a4267c14275151480471cbc218f4",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/oam_01924.hex",
+      "sha256": "ae7aa18b52afcd8faeefd5c5a511923eb6e960098afa5e110a51df9b4454c749",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/oam_01949.hex",
+      "sha256": "c848d6f78d9d3e2b6545321c20e4f306d1034ea33e0ed6074b240f1fd2a15a61",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/oam_01999.hex",
+      "sha256": "b10ed3e7f74367c948fd48b88c89cd965b479432ea4f58b859769eeae4c65322",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/pal_01899.hex",
+      "sha256": "1801d084aad080aa81ee32268443665bcebe809f3040e81969fc12e1638dfc69",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/pal_01901.hex",
+      "sha256": "1801d084aad080aa81ee32268443665bcebe809f3040e81969fc12e1638dfc69",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/pal_01909.hex",
+      "sha256": "1801d084aad080aa81ee32268443665bcebe809f3040e81969fc12e1638dfc69",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/pal_01924.hex",
+      "sha256": "ff8c27ab21941c3392eff8fab7af1abba43cffc8a7708136713e0f89e186ba69",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/pal_01949.hex",
+      "sha256": "40e82c25402f54f7268c8995b1908a908aad3bbc5b233a70a3267a09527bdc9f",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/pal_01999.hex",
+      "sha256": "40e82c25402f54f7268c8995b1908a908aad3bbc5b233a70a3267a09527bdc9f",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ram_01899.bin",
+      "sha256": "caf7afa48d2fc34ead69d4893d06a5bfb37c2c5979bff2f22f04f6f12f866f45",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ram_01901.bin",
+      "sha256": "ea9eaad0cfcc686eb73881ff16a11b0555e935454c93bcb0592714f438ce4e37",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ram_01909.bin",
+      "sha256": "b8362b97d9403f5dc0cb9c3a589b98c6bd34edc1f8b3316cb946751098ad81c9",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ram_01924.bin",
+      "sha256": "4fa883aa580d0d26f03fc08e4ed987d1b57591c1452616f1c22a32440718e8f9",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ram_01949.bin",
+      "sha256": "fcb87c501428ad8013cdf9bb382fc83769b1bbdf78ae3c0ea76742205031583d",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/ram_01999.bin",
+      "sha256": "a32983922d9ed9aefecf7290b610564411c24e78926cb99e3d1999ea6103437f",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/shot_01899.png",
+      "sha256": "c4004fd59ac5659c0cf625674799f1092d61246c6d750856eb04a0b4a0438555",
+      "size": 10234
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/shot_01901.png",
+      "sha256": "218789491928489848a280187e4d2ce76339f16b4693001b86c24add60e4b4b2",
+      "size": 1250
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/shot_01909.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/shot_01924.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/shot_01949.png",
+      "sha256": "6e363b60cafcdb4d25d0e5085c2da3b5bd08c2cf3e5a3c6b7643a2962deb0618",
+      "size": 4172
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/shot_01999.png",
+      "sha256": "5bb04acdc372ec7db4142464718449569ded94a7a79d838456db187f3b29890b",
+      "size": 4159
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit2/states.ndjson",
+      "sha256": "2b4e0eb24633d0feb9c887a955a5953870f26a690e5bf1c354e24421d48f3d77",
+      "size": 12269206
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/capture.lua",
+      "sha256": "c7a563adc611e3c886c7e1551d8fc11e8ca590bd5eca1d33746b82cb4c28f96a",
+      "size": 9525
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/capture_manifest.json",
+      "sha256": "81d15996a8017939dd30be6f1da5b7bac2c216fa678d3efe40bb532329d9874d",
+      "size": 18415
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/chr_01899.bin",
+      "sha256": "bbef2fc479d3b2d7b4cb41321ff92c1f665e0d9f5d1251690e0a8bcae27b08fe",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/chr_01901.bin",
+      "sha256": "40027a2a34d39a5013cf6322cf754c3827a7176a16ecd604217c690ae3437a10",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/chr_01909.bin",
+      "sha256": "b2280d66e7d9951b2200f976998bc34a98932fecb54e39d710bd78061f546a47",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/chr_01924.bin",
+      "sha256": "7a970074c8ce2ed3112468914501b066ff5410be7ab96f181b471a8a2cfd56b2",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/chr_01949.bin",
+      "sha256": "bfa709cbfa5c14a9fc6c13ae52f73469d96c350add90deeccacd30d8d7373ffd",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/chr_01999.bin",
+      "sha256": "1e28e67987bc72149943bde6a1c12bea8f5c84e1d59378eff33c887d77827a2e",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/events.ndjson",
+      "sha256": "650289da147d2abb1e9326c7730f39c1d90342ab3f79a4f7fd5e1995ae9d511d",
+      "size": 1021641
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntphys_01899.hex",
+      "sha256": "33eb96872e04d1ee3a281108ba41973dcda2b7ec0cef0ab473b5277bc1a29940",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntphys_01901.hex",
+      "sha256": "33eb96872e04d1ee3a281108ba41973dcda2b7ec0cef0ab473b5277bc1a29940",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntphys_01909.hex",
+      "sha256": "f2b7f339a3437d1d66e73618bedebcdfaddda22053ba659a73ca6756c88cf2ac",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntphys_01924.hex",
+      "sha256": "88eed95624ae53475190ca44525f8f50b29a9443db719239b0f390ef14094d62",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntphys_01949.hex",
+      "sha256": "df200d5517ab937a47a9d08e9369ee39f2ca82faef5641f409baf2b2e5d80286",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntphys_01999.hex",
+      "sha256": "df200d5517ab937a47a9d08e9369ee39f2ca82faef5641f409baf2b2e5d80286",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntppu_01899.hex",
+      "sha256": "0ec37d6bbd3f17f15b4328fdc445af3f41dc4a7b3cfb3d31fa0f9eda309442e1",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntppu_01901.hex",
+      "sha256": "0ec37d6bbd3f17f15b4328fdc445af3f41dc4a7b3cfb3d31fa0f9eda309442e1",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntppu_01909.hex",
+      "sha256": "5523c65b25a2cfe921453ac7a446e561037e2b17fde4ab91c8b185cab9848a6f",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntppu_01924.hex",
+      "sha256": "d719ce3ca92b2bb32df7e52e9322deb12a97424970ad9a598e3df617b47260df",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntppu_01949.hex",
+      "sha256": "3413ea75bb3ce3a91e90a1c5e4920db7b7c9aef3a0dc5a1ccadd38ef6ce0caab",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ntppu_01999.hex",
+      "sha256": "3413ea75bb3ce3a91e90a1c5e4920db7b7c9aef3a0dc5a1ccadd38ef6ce0caab",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/oam_01899.hex",
+      "sha256": "aebcd56b1cb241ea5085b9742a66bf00c82ba1385b7d2952d6171952e37ce822",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/oam_01901.hex",
+      "sha256": "ecc0b8ef14a53057993cb1bc94972722f44e64f54d89eaedc594ea98f81b08d3",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/oam_01909.hex",
+      "sha256": "e7c1191f515158a549f53072ad910587ef2674fbf753fb258d0f4f6bec54c4a4",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/oam_01924.hex",
+      "sha256": "0aa0a093a7ce508ef81f7877661f97de09cacf8370843fb5f7448b6e219fe2ca",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/oam_01949.hex",
+      "sha256": "9ce7b5b37d5cb838824cc78885bb41eef6301a31b03b12df2de0ffee9f112848",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/oam_01999.hex",
+      "sha256": "434aaf8db7f2b88e1fdf0190a6424c827cb411410f92f23e0a4a1215b6156fad",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/pal_01899.hex",
+      "sha256": "1801d084aad080aa81ee32268443665bcebe809f3040e81969fc12e1638dfc69",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/pal_01901.hex",
+      "sha256": "1801d084aad080aa81ee32268443665bcebe809f3040e81969fc12e1638dfc69",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/pal_01909.hex",
+      "sha256": "1801d084aad080aa81ee32268443665bcebe809f3040e81969fc12e1638dfc69",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/pal_01924.hex",
+      "sha256": "ff8c27ab21941c3392eff8fab7af1abba43cffc8a7708136713e0f89e186ba69",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/pal_01949.hex",
+      "sha256": "ca2442df57042fe21f8d2d9699000211ce16bf4163129831ac986d03c91e8d3a",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/pal_01999.hex",
+      "sha256": "ca2442df57042fe21f8d2d9699000211ce16bf4163129831ac986d03c91e8d3a",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ram_01899.bin",
+      "sha256": "7f6b7a95674aa1332f98553dbe2808b0b7049c46641f04f07ae4472ba3254653",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ram_01901.bin",
+      "sha256": "5728e86aaf4b7c3851a32a52305c0aa08af3feff9a6488c06af07a3c83137b8c",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ram_01909.bin",
+      "sha256": "27dc710f34e81517ee8010a4aaed0fcd7cec27b8d6e4736c34b8aa4cb47aa0bd",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ram_01924.bin",
+      "sha256": "7de716e45ea311cc06105187b1413452ebad3b1d60ca5695268331d94e645a40",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ram_01949.bin",
+      "sha256": "32f712eac8caaf8e3b80580bc196ce5fb1e440378b122cb8efdd805ac43a1f3f",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/ram_01999.bin",
+      "sha256": "72218f27fd0124705d778336721e22a93504ac24a94f2e241733f9c1788b4e5d",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/shot_01899.png",
+      "sha256": "c4004fd59ac5659c0cf625674799f1092d61246c6d750856eb04a0b4a0438555",
+      "size": 10234
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/shot_01901.png",
+      "sha256": "9bc8121b8d80ddac4c913f316430a1fdf2d3e30885b3131ae95c84e6398b308c",
+      "size": 1231
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/shot_01909.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/shot_01924.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/shot_01949.png",
+      "sha256": "ca8311b51896facca85325ba8c34dfd894812740aae48436be54de0da9fb2c12",
+      "size": 6648
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/shot_01999.png",
+      "sha256": "51835ffc96a9b00498aa612cc72a47ade7862e332a79014597228094f3decffd",
+      "size": 6622
+    },
+    {
+      "path": "evidence/emulator/controlled_bank14_exit3/states.ndjson",
+      "sha256": "db97a2c9f1d5ff6323adc9fb7650324307a985d8cf12a2c3d2aa5f61dcbe353d",
+      "size": 12269350
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/capture.lua",
+      "sha256": "d44e364482fc0a9b600a8255d5653510283a66a4beb3575a8ddc564dd0eef54b",
+      "size": 9934
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/capture_manifest.json",
+      "sha256": "dcc8410c986defe613dca31deb4bdc7bbcd5faa61b043cf8aabef53d3afcdb87",
+      "size": 17424
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/chr_02499.bin",
+      "sha256": "e310bbe1096d1c639722d20e49479a4f735153610dc2240b16ff337624b77cd6",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/chr_02501.bin",
+      "sha256": "e310bbe1096d1c639722d20e49479a4f735153610dc2240b16ff337624b77cd6",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/chr_02509.bin",
+      "sha256": "752cb7adb5af5692217641f6f89551e2228265793e49bf9646fe25361cbfef0d",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/chr_02524.bin",
+      "sha256": "d381f0b92f17fa14a64e8b12981717c480e1f0aa9c60a96c5a0c60679748a307",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/chr_02549.bin",
+      "sha256": "80495b624d780f7f3f079694978112937fdb011d5dc8e0bc61b8b33fd6103ba2",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/events.ndjson",
+      "sha256": "af550560c94d26f48e27140ed37309259a7d41d28461093775386b871b15306d",
+      "size": 506645
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntphys_02499.hex",
+      "sha256": "8e6761be8daabaabf66891640f23286f2adb24eacd1afe9f67fd6159dddd784e",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntphys_02501.hex",
+      "sha256": "8e6761be8daabaabf66891640f23286f2adb24eacd1afe9f67fd6159dddd784e",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntphys_02509.hex",
+      "sha256": "166f4daa886e9998ae346ec2cd4eb2d79650e565b2239ccd6eca8891c2902e7b",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntphys_02524.hex",
+      "sha256": "1d05a1711752d58cd7b1a0fc3b865510186533adc6b73b84fba762884acfa52d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntphys_02549.hex",
+      "sha256": "1d05a1711752d58cd7b1a0fc3b865510186533adc6b73b84fba762884acfa52d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntppu_02499.hex",
+      "sha256": "ae2fd64483e7efd275754be488c3ae4129dc4435de707edc8b9010472df84841",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntppu_02501.hex",
+      "sha256": "ae2fd64483e7efd275754be488c3ae4129dc4435de707edc8b9010472df84841",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntppu_02509.hex",
+      "sha256": "6eb196dc3636c6aecc3553c1ca77ffd0a34de11e05c4d6c6d8ee7e44ab989250",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntppu_02524.hex",
+      "sha256": "fc25464cfa116ccfe8bfcf9e8bc095b1e4cdcfc40e26ade2be58884bb6b648f2",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ntppu_02549.hex",
+      "sha256": "fc25464cfa116ccfe8bfcf9e8bc095b1e4cdcfc40e26ade2be58884bb6b648f2",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/oam_02499.hex",
+      "sha256": "e8c73cef6f6b9be4587b2e1f8884b20aef2fbfa77f767300f1be3344e1142dc5",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/oam_02501.hex",
+      "sha256": "e8c73cef6f6b9be4587b2e1f8884b20aef2fbfa77f767300f1be3344e1142dc5",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/oam_02509.hex",
+      "sha256": "eede67a56507db9be7fd40f6e43bd13c1fdbfe47c57af7c8b3dd240551bb01ab",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/oam_02524.hex",
+      "sha256": "3e355b36361fd52c731cb8d887ff2d2016fd915f66ba318b84cfb830f8b5d6de",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/oam_02549.hex",
+      "sha256": "9e3e9c1a1271a246167dd3cac24ce13a30502c8b40c848f6fc6aa58977b0fb10",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/pal_02499.hex",
+      "sha256": "ba29d78bbe08bde8f4a309e8a6897205680c4563ca29ac4e5108df77e78a102d",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/pal_02501.hex",
+      "sha256": "ba29d78bbe08bde8f4a309e8a6897205680c4563ca29ac4e5108df77e78a102d",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/pal_02509.hex",
+      "sha256": "ba29d78bbe08bde8f4a309e8a6897205680c4563ca29ac4e5108df77e78a102d",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/pal_02524.hex",
+      "sha256": "9a6038842ac2702358602429c4df47e5cbd50fa3e45f0ae165031ab0d801fbd2",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/pal_02549.hex",
+      "sha256": "f530e76622e1a683c97aebd64d81a62f3d805cf617f7dfc22fff1cd07852156c",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ram_02499.bin",
+      "sha256": "f9bb4198878be29c80b26c0847170fa23654ee7d98ab1f6df74e8e534c107671",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ram_02501.bin",
+      "sha256": "6c99c0532aa6141469b0989eb97c916395c64434670c42b792a95d9567890096",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ram_02509.bin",
+      "sha256": "8d4ab8abfd4d6953528991f6c99f1d560665ef87390fef3f2416d99bc19b9c0c",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ram_02524.bin",
+      "sha256": "278c2d2e075eb2e3e56334393e1154ae8ec1a5f15b4c733a868dbad3906c0079",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/ram_02549.bin",
+      "sha256": "6582491baa8943b0e9895b34fce317e0ceb56905557501478343c7fd87583800",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/shot_02499.png",
+      "sha256": "13491513071ef8ecffc95e5785329d25e06074ed8144a3b491ad9654f03655b6",
+      "size": 6071
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/shot_02501.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/shot_02509.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/shot_02524.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/shot_02549.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_gameover/states.ndjson",
+      "sha256": "64c2a53e762d8a2b9e71f81106df5132bd36cfb9dbbb1a4f948067d2a50ffecd",
+      "size": 16802717
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/capture.lua",
+      "sha256": "ac7abe359fbe60e71f7558332803e397ee898c1f79f0aeb6caff791da4cf4759",
+      "size": 9929
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/capture_manifest.json",
+      "sha256": "a6b0a5d4e36e7bb99034bbc97aeacfa63dd826b5477b5db2271f572e6275d051",
+      "size": 17415
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/capture_stdout.txt",
+      "sha256": "e502f729eac8b2ddb17f86ba2ca27162d3ec05b83c86f742d45d665784e61bc5",
+      "size": 661
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/chr_02499.bin",
+      "sha256": "e310bbe1096d1c639722d20e49479a4f735153610dc2240b16ff337624b77cd6",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/chr_02501.bin",
+      "sha256": "e310bbe1096d1c639722d20e49479a4f735153610dc2240b16ff337624b77cd6",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/chr_02509.bin",
+      "sha256": "752cb7adb5af5692217641f6f89551e2228265793e49bf9646fe25361cbfef0d",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/chr_02524.bin",
+      "sha256": "f12d70dd510bc6676ad3ab7ae65877a361734e74b0fd807cd03ceaec3cf98929",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/chr_02549.bin",
+      "sha256": "9903c7e6c7cb8ec44f9831205d41c144c1855297607769b8935d1cafe0d2dbac",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/events.ndjson",
+      "sha256": "98c3951a9e9fd4606f64fd4ff9ac605c14ae86d08a095023fd6deab30f1e2375",
+      "size": 512307
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntphys_02499.hex",
+      "sha256": "8e6761be8daabaabf66891640f23286f2adb24eacd1afe9f67fd6159dddd784e",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntphys_02501.hex",
+      "sha256": "8e6761be8daabaabf66891640f23286f2adb24eacd1afe9f67fd6159dddd784e",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntphys_02509.hex",
+      "sha256": "166f4daa886e9998ae346ec2cd4eb2d79650e565b2239ccd6eca8891c2902e7b",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntphys_02524.hex",
+      "sha256": "9c75adf471d0c31129fb16c1b5517d9ca12c4d00af3d3e5994c36087efca56ad",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntphys_02549.hex",
+      "sha256": "1d05a1711752d58cd7b1a0fc3b865510186533adc6b73b84fba762884acfa52d",
+      "size": 4096
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntppu_02499.hex",
+      "sha256": "ae2fd64483e7efd275754be488c3ae4129dc4435de707edc8b9010472df84841",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntppu_02501.hex",
+      "sha256": "ae2fd64483e7efd275754be488c3ae4129dc4435de707edc8b9010472df84841",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntppu_02509.hex",
+      "sha256": "6eb196dc3636c6aecc3553c1ca77ffd0a34de11e05c4d6c6d8ee7e44ab989250",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntppu_02524.hex",
+      "sha256": "528c19044b63a222146bb9db3c752b1fe05e2562dd67fee0db592d1439fac51c",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ntppu_02549.hex",
+      "sha256": "fc25464cfa116ccfe8bfcf9e8bc095b1e4cdcfc40e26ade2be58884bb6b648f2",
+      "size": 8192
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/oam_02499.hex",
+      "sha256": "e8c73cef6f6b9be4587b2e1f8884b20aef2fbfa77f767300f1be3344e1142dc5",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/oam_02501.hex",
+      "sha256": "e8c73cef6f6b9be4587b2e1f8884b20aef2fbfa77f767300f1be3344e1142dc5",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/oam_02509.hex",
+      "sha256": "eede67a56507db9be7fd40f6e43bd13c1fdbfe47c57af7c8b3dd240551bb01ab",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/oam_02524.hex",
+      "sha256": "402855b49e31f48c921fcf4cc92d0dce2cafa6a8c93f36a35280ab2aed1e2540",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/oam_02549.hex",
+      "sha256": "9e3e9c1a1271a246167dd3cac24ce13a30502c8b40c848f6fc6aa58977b0fb10",
+      "size": 512
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/pal_02499.hex",
+      "sha256": "ba29d78bbe08bde8f4a309e8a6897205680c4563ca29ac4e5108df77e78a102d",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/pal_02501.hex",
+      "sha256": "ba29d78bbe08bde8f4a309e8a6897205680c4563ca29ac4e5108df77e78a102d",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/pal_02509.hex",
+      "sha256": "ba29d78bbe08bde8f4a309e8a6897205680c4563ca29ac4e5108df77e78a102d",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/pal_02524.hex",
+      "sha256": "9a6038842ac2702358602429c4df47e5cbd50fa3e45f0ae165031ab0d801fbd2",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/pal_02549.hex",
+      "sha256": "41725e1f311f422efa51407495e0196ad9f047081f424bbfb99fc6c638bca6b9",
+      "size": 64
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ram_02499.bin",
+      "sha256": "466ff41e134f9b062dd2e0180428eed9efd163244fc31d88d3f6f0a52eacb249",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ram_02501.bin",
+      "sha256": "99c24e4ebc0a0b2b59cc7b3a923190be8c1829a76f75377cf00664812cbffee3",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ram_02509.bin",
+      "sha256": "9d1991e00f50252a3e6905a7913fb4a9c5602595141dc8947526a678e5a24d25",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ram_02524.bin",
+      "sha256": "ff49cec16d9f3c81c621be40ed0920202a4a2a29d483e20478ae0c9af838f084",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/ram_02549.bin",
+      "sha256": "de44592bb7a187f4fa64557799d47926d2efe09d4e5f5b1e6e8486afb6ac9b06",
+      "size": 2048
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/shot_02499.png",
+      "sha256": "13491513071ef8ecffc95e5785329d25e06074ed8144a3b491ad9654f03655b6",
+      "size": 6071
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/shot_02501.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/shot_02509.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/shot_02524.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/shot_02549.png",
+      "sha256": "788d6984576bb13490a00df106ec8ec4a1c2f966e544debd99f7ffce8d65c029",
+      "size": 258
+    },
+    {
+      "path": "evidence/emulator/controlled_bank9_goal/states.ndjson",
+      "sha256": "ca3e1522ed2182309af5327b5bef12c053a5770c8d6f3955b0aff87c1aea43a9",
+      "size": 16800060
+    },
+    {
+      "path": "evidence/manifest_verification.json",
+      "sha256": "0075ba546b701a5523a0dc3ff6a7459d94dd65c8850831a674d48c9de168e32e",
+      "size": 126
+    },
+    {
+      "path": "evidence/outcome_validation.json",
+      "sha256": "611f3d0f6d2e1210988b7b3f32b33a9e31501dfd93b08a9b735ca257d4eea48f",
+      "size": 8606
+    },
+    {
+      "path": "evidence/performance_report.json",
+      "sha256": "3032a546830b3790badaafe2d7d9ac0adb25f7943062cd6b16b56d3b6688bc7c",
+      "size": 16052
+    },
+    {
+      "path": "evidence/presentation/minigame_presentation_inventory.json",
+      "sha256": "2898fe79a1ab7f60c762c843e132d4a191557183daefe822af59f2c9e6496e90",
+      "size": 977019
+    },
+    {
+      "path": "evidence/presentation/minigame_presentation_inventory.md",
+      "sha256": "b1c1d421e97de45b3be3249311b102d42118dd3c0e94b419132eb32e12d881f3",
+      "size": 22379
+    },
+    {
+      "path": "evidence/preservation_check.json",
+      "sha256": "08fb400ad8ff3118db1296e0c69a4ba227f570c11dfd25b8d2f9349647e80cfc",
+      "size": 1673
+    },
+    {
+      "path": "evidence/tests/phase40_43_tests.log",
+      "sha256": "dda0df2a5159d1af76b6e0acce4b10db8872d11cd8f72f1ac9177341e2a17886",
+      "size": 81
+    },
+    {
+      "path": "evidence/tests/pytest_full_safe.log",
+      "sha256": "ffdc0b212046e373cbc28ea26517f70bff849ba07e8ea467c2ac0ee01c85a4c0",
+      "size": 26610
+    },
+    {
+      "path": "evidence/tests/test_results.json",
+      "sha256": "13387f90d33f2ea68a80755df6d566dcd55d3b3e2545cb0c4ccb25b8975451e8",
+      "size": 5309
+    },
+    {
+      "path": "evidence/validation_summary.json",
+      "sha256": "1a0dade699120bd12fbb8f769fd3ebb56d40ef4d56150918766062caadd33b5c",
+      "size": 455
+    }
+  ],
+  "ir_sha256": "8dd53dbea4b3a98f01b385b30124686d39dda5d8a22d81c06365446b0a5fdf2d",
+  "ir_version": "0.20.0",
+  "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+  "schema": "rom-inspector-phase40-43-evidence-index/1"
+}

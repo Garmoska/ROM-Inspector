@@ -1,0 +1,93 @@
+{
+  "capture": "controlled_minigame_bank13_entry",
+  "reconciled_v019_core_counts": {
+    "player.grounded": 372,
+    "player.screen_y": 140,
+    "player.world_x": 372
+  },
+  "reconciled_v019_core_prologue_counts": {
+    "player.grounded": 49,
+    "player.screen_y": 44,
+    "player.world_x": 49
+  },
+  "reconciled_v019_gameplay_total": 884,
+  "schema": "rom-inspector-bank13-reconciliation/1",
+  "v019_broad_gameplay_core_mismatches": {
+    "player.grounded": 372,
+    "player.screen_y": 140,
+    "player.world_x": 372
+  },
+  "v019_broad_total_884_explanation": "884 = sum of variable-tick mismatches for the three generic gameplay-core vars classified as gameplay (ticks 165-536, excluding prologue ticks 116-164 where mg.ticks<=48): player.grounded 372 + player.screen_y 140 + player.world_x 372 = 884. The narrower '12/12 tracked fields exact for 232 ticks' sampled only the 13 bank13-specific fields listed in gameplay_window_validation from the first main-loop tick (tick 164) and stopped at first divergence (tick 396), excluding world_x/grounded/anim_state and the prologue/exit windows.",
+  "v020_exact_window_start": 164,
+  "v020_exact_window_ticks": 3,
+  "v020_exact_window_ticks_excluding_frame_phase_c74": 370,
+  "v020_first_divergence_tick": 167,
+  "v020_note": "With the v0.20 literal track/object/obstacle state machine, 12 of 13 tracked bank13 fields (all except frame-phase-dependent obstacle y counter mg.c74) match the MesenCE capture tick-for-tick from tick 164 through tick 533 (exit/crash transition boundary); the v0.19 divergence at tick 396 caused by unmodeled $88BC/$8419 collision is eliminated. mg.c74 differs on ticks where engine $48 (offset +2 inherited from pre-entry loader sampling) has frame&3==0 but emulator $48 does not; state/exits/scroll are unaffected on this capture. world_x remains an inherited controlled-entry injection-order offset ($9C differs before minigame entry; bank13 does not write $9C/$9D during gameplay) and grounded is untouched by bank13.",
+  "v020_per_field": {
+    "mg.c03b8": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "mg.c0f": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "mg.c63": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "mg.c68": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "mg.c6c": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "mg.c6e": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "mg.c74": {
+      "first_mismatch_tick": 167,
+      "mismatch_ticks": 312,
+      "mismatch_ticks_164_395": 174
+    },
+    "mg.c7d": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "player.screen_x": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "player.screen_y": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "scroll.map_col": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "scroll.pending": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    },
+    "scroll.ring_col": {
+      "first_mismatch_tick": null,
+      "mismatch_ticks": 0,
+      "mismatch_ticks_164_395": 0
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "entries": [
+    {
+      "affected_rooms": {
+        "0x12": [
+          7
+        ],
+        "0x17": [
+          7
+        ],
+        "0x18": [
+          7
+        ],
+        "0x1b": [
+          11
+        ],
+        "0x1d": [
+          1,
+          11
+        ],
+        "0x1e": [
+          1,
+          11
+        ],
+        "0x1f": [
+          11
+        ],
+        "0x22": [
+          11
+        ],
+        "0x23": [
+          7,
+          11
+        ],
+        "0x25": [
+          4
+        ],
+        "0x26": [
+          4
+        ],
+        "0x27": [
+          4
+        ],
+        "0x28": [
+          4
+        ],
+        "0x29": [
+          4
+        ],
+        "0x2a": [
+          4
+        ],
+        "0x2c": [
+          11
+        ],
+        "0xb": [
+          7
+        ]
+      },
+      "classification": "UNRESOLVED_GAMEPLAY",
+      "evidence": "audit/room_audit.json t02.unmodeled_handlers; bank1 $9F8C frame table; handlers $929A/$9462/$985F/$9DF6 not reconstructed",
+      "gameplay_impact": "Rooms containing these handlers are partially playable: objects/hazards/sequences driven by handlers 1/4/7/11 are declared but do not update.",
+      "id": "D2831-01",
+      "resolution_status": "open_classified",
+      "severity": "medium",
+      "subsystem": "runtime T02 dispatch",
+      "title": "Unmodeled T02 handlers 1/4/7/11"
+    },
+    {
+      "affected_rooms": {
+        "0x1": [
+          "$AA2B"
+        ],
+        "0x12": [
+          "$949C"
+        ],
+        "0x13": [
+          "$A845",
+          "$BBC8",
+          "$F50A",
+          "$F9F5"
+        ],
+        "0x14": [
+          "$A996"
+        ],
+        "0x16": [
+          "$952E"
+        ],
+        "0x18": [
+          "$9C0C",
+          "$AAF2",
+          "$F50A"
+        ],
+        "0x1a": [
+          "$9850"
+        ],
+        "0x1d": [
+          "$8E75",
+          "$8FEF",
+          "$F50A"
+        ],
+        "0x1f": [
+          "$9793",
+          "$F50A"
+        ],
+        "0x20": [
+          "$9AFE"
+        ],
+        "0x21": [
+          "$9AFE"
+        ],
+        "0x22": [
+          "$AEEE"
+        ],
+        "0x23": [
+          "$A4B6"
+        ],
+        "0x24": [
+          "$B0F2",
+          "$BB7E"
+        ],
+        "0x25": [
+          "$BB7E"
+        ],
+        "0x26": [
+          "$BB7E"
+        ],
+        "0x27": [
+          "$BB7E"
+        ],
+        "0x28": [
+          "$BB7E"
+        ],
+        "0x29": [
+          "$BB7E"
+        ],
+        "0x2a": [
+          "$BB7E"
+        ],
+        "0x2b": [
+          "$9906",
+          "$BB7E"
+        ],
+        "0x2c": [
+          "$BB7E"
+        ],
+        "0x5": [
+          "$9A7D"
+        ],
+        "0x6": [
+          "$9C92"
+        ],
+        "0x7": [
+          "$9311"
+        ]
+      },
+      "classification": "UNRESOLVED_GAMEPLAY",
+      "evidence": "audit/room_audit.json script_stream entries category unmodeled/unmodeled_presentation; complete shim table in tools/game_ir/phase28_31_common.py with disassembly notes",
+      "gameplay_impact": "Room-specific events/sequence states ($0722-$0770,$A9,$AB,$AC,$F8,$FC,$BB7E warp,$F50A region shift etc.) are not simulated; rooms are partially playable.",
+      "id": "D2831-02",
+      "resolution_status": "open_classified",
+      "severity": "medium",
+      "subsystem": "room_script_stream dispatch",
+      "title": "Unmodeled room-specific bank-0 script handlers"
+    },
+    {
+      "affected_rooms": [
+        "0x00",
+        "0x0E",
+        "0x0F",
+        "0x17",
+        "0x1E",
+        "0x2E",
+        "0x20"
+      ],
+      "classification": "INHERITED_PHASE24_27_WG_U01",
+      "evidence": "world_graph special_entries; engine _op_exit_transition_check raises for targets without scenes (e.g. room 0x2E top record -> 0x7D, room 0x19 bottom -> 0x7F)",
+      "gameplay_impact": "Exit-list records targeting 0x7A-0x7F are declared unmodeled; reaching them is not supported. Controlled-entry smoke tests avoid them.",
+      "id": "D2831-03",
+      "resolution_status": "inherited_unresolved",
+      "severity": "medium",
+      "subsystem": "exit transition check / special entry dispatch",
+      "title": "Special-entry stubs 0x7A-0x7F remain unmodeled"
+    },
+    {
+      "affected_rooms": [
+        "0x01",
+        "0x02",
+        "0x03",
+        "0x04",
+        "0x05",
+        "0x06",
+        "0x07",
+        "0x08",
+        "0x09",
+        "0x0A",
+        "0x0B",
+        "0x0C",
+        "0x10",
+        "0x12",
+        "0x13",
+        "0x14",
+        "0x15",
+        "0x16",
+        "0x17",
+        "0x18",
+        "0x19",
+        "0x1A",
+        "0x1B",
+        "0x1C",
+        "0x1D",
+        "0x1E",
+        "0x1F",
+        "0x20",
+        "0x21",
+        "0x22",
+        "0x23",
+        "0x24",
+        "0x25",
+        "0x26",
+        "0x27",
+        "0x28",
+        "0x29",
+        "0x2A",
+        "0x2B",
+        "0x2C",
+        "0x30",
+        "0x31"
+      ],
+      "classification": "ACCEPTED_LIMITATION",
+      "evidence": "evidence/static_presentation_validation.json (ROM-only independent extraction parity 50/50), evidence/natural_regression.json (existing 8 rooms natural MesenCE N1 route regression)",
+      "gameplay_impact": "New-room validation is static ROM parity + engine controlled-entry, not emulator differential; dynamic behavior beyond static presentation is ROM-derived.",
+      "id": "D2831-04",
+      "resolution_status": "accepted_classified",
+      "severity": "low-medium",
+      "subsystem": "differential validation",
+      "title": "No emulator reference captures for 42 new rooms"
+    },
+    {
+      "affected_rooms": [
+        "0x01",
+        "0x02",
+        "0x03",
+        "0x04",
+        "0x05",
+        "0x06",
+        "0x07",
+        "0x08",
+        "0x09",
+        "0x0A",
+        "0x0B",
+        "0x0C",
+        "0x10",
+        "0x12",
+        "0x13",
+        "0x14",
+        "0x15",
+        "0x16",
+        "0x17",
+        "0x18",
+        "0x19",
+        "0x1A",
+        "0x1B",
+        "0x1C",
+        "0x1D",
+        "0x1E",
+        "0x1F",
+        "0x20",
+        "0x21",
+        "0x22",
+        "0x23",
+        "0x24",
+        "0x25",
+        "0x26",
+        "0x27",
+        "0x28",
+        "0x29",
+        "0x2A",
+        "0x2B",
+        "0x2C",
+        "0x30",
+        "0x31"
+      ],
+      "classification": "ACCEPTED_LIMITATION",
+      "evidence": "direct new-game+room_change timeline (0 unknown bytes); background pattern table 1 ($1000-$1FFF) exact; sprite table 0 tiles $AE-$FA can vary with predecessor path",
+      "gameplay_impact": "Sprite tile graphics may differ from an arbitrary natural entry path; backgrounds and static presentation are exact.",
+      "id": "D2831-05",
+      "resolution_status": "accepted_classified",
+      "severity": "low",
+      "subsystem": "CHR-RAM reconstruction",
+      "title": "CHR pattern table 0 stale-tile path for non-natural rooms"
+    },
+    {
+      "affected_rooms": [
+        "0x10"
+      ],
+      "classification": "UNRESOLVED_STATIC",
+      "evidence": "audit/room_audit.json rooms[16]; no incoming ROM reference; header duplicates 0x2D map/palette with empty CHR/T02/T13; aux_pointer_2=$8001 decodes as $0000 terminator",
+      "gameplay_impact": "Room 0x10 has static scene/config and data-only coverage; no script stream; classified data_extracted_not_playable/unused.",
+      "id": "D2831-06",
+      "resolution_status": "open_classified",
+      "severity": "low",
+      "subsystem": "scene/script stream extraction",
+      "title": "Room 0x10 unused duplicate with non-stream aux pointer $8001"
+    },
+    {
+      "affected_rooms": [
+        "0x0D"
+      ],
+      "classification": "ACCEPTED_LIMITATION",
+      "evidence": "existing presentation.rooms[\"13\"] preserved byte-identical to v0.16; door record 6 patches 243/244 are configured only for new rooms 0x08-0x0C,0x20",
+      "gameplay_impact": "Visual door patch in room 0x0D when using record 18 is not rendered by the reconstructed presentation; gameplay state unaffected.",
+      "id": "D2831-07",
+      "resolution_status": "accepted_classified",
+      "severity": "low",
+      "subsystem": "presentation dynamic_background",
+      "title": "Existing room 0x0D door background patches not added to preserved v0.16 config"
+    },
+    {
+      "affected_rooms": [
+        "0x00",
+        "0x0D",
+        "0x0E",
+        "0x0F",
+        "0x11",
+        "0x2D",
+        "0x2E",
+        "0x2F"
+      ],
+      "classification": "INHERITED_CLASSIFIED",
+      "evidence": "output/semantic-model-v2/phase-24-27/discrepancy_register.json",
+      "gameplay_impact": "Historical hidden-star cooldown / dot-phase / capture-alignment residuals remain classified as in Phase 24-27.",
+      "id": "D2831-08",
+      "resolution_status": "inherited_classified",
+      "severity": "low",
+      "subsystem": "historical presentation/differential",
+      "title": "Inherited Phase 24-27 classified residuals (D24-01..D24-10)"
+    },
+    {
+      "affected_rooms": [],
+      "classification": "INFORMATIONAL",
+      "evidence": "evidence/determinism_report.json performance: v0.16 vs v0.17 ms/tick on 2000-tick N1 prefix",
+      "gameplay_impact": "Small (<1%) per-tick increase from larger IR/variable set; no new per-frame allocations.",
+      "id": "D2831-09",
+      "resolution_status": "accepted",
+      "severity": "informational",
+      "subsystem": "performance",
+      "title": "Measured engine performance delta"
+    }
+  ],
+  "schema": "rom-inspector-phase28-31-discrepancy-register/1",
+  "unclassified_or_unexplained": 0
+}

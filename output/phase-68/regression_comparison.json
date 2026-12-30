@@ -1,0 +1,75 @@
+{
+ "schema": "dizzy-phase68-regression-comparison/1",
+ "phase64_67_baseline": {
+  "collected": 833,
+  "passed": 806,
+  "failed": 21,
+  "skipped": 6
+ },
+ "fresh_pre_change_baseline": {
+  "failures": [
+   "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+   "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+   "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+   "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+   "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+   "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+   "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+   "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+   "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+   "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+   "tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+   "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+   "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+   "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+   "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+   "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+   "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+   "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+   "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+   "tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+   "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+  ],
+  "passed_marks": 806,
+  "failed_marks": 21,
+  "skipped_marks": 6
+ },
+ "final": {
+  "failures": [
+   "tests/game_ir/test_phase10_preservation.py::test_phase10_preservation_baseline",
+   "tests/game_ir/test_phase11_preservation.py::test_stage0_preservation_baseline_unchanged",
+   "tests/game_ir/test_phase11_schema.py::test_v11_schema_copies_identical_and_new_defs_present",
+   "tests/game_ir/test_phase12_preservation.py::test_stage0_preservation_baseline_unchanged",
+   "tests/game_ir/test_phase12_schema.py::test_v12_schema_copies_identical_and_new_defs_present",
+   "tests/game_ir/test_phase13a_preservation.py::test_baseline_files_unchanged_and_present",
+   "tests/game_ir/test_phase13a_preservation.py::test_game_ir_and_schema_unmodified",
+   "tests/game_ir/test_phase13a_preservation.py::test_new_files_are_additive_only",
+   "tests/game_ir/test_phase13a_preservation.py::test_protected_artifacts_unchanged",
+   "tests/game_ir/test_phase14_preservation.py::test_no_new_files_outside_phase14_tools_tests",
+   "tests/game_ir/test_phase14_preservation.py::test_phase14_deliverables_present_and_manifest_matches",
+   "tests/game_ir/test_phase14_preservation.py::test_rom_phase12_ir_and_no_git",
+   "tests/game_ir/test_phase14_preservation.py::test_starting_state_manifest_only_approved_shared_changes",
+   "tests/game_ir/test_phase9_preservation.py::test_phase9_preservation_baseline",
+   "tests/game_ir/test_preservation.py::test_preservation_baseline_unchanged",
+   "tests/test_chr_ram_timeline.py::test_cli_run_subcommand",
+   "tests/test_chr_ram_timeline.py::test_end_to_end_run_writes_artifacts",
+   "tests/test_chr_ram_timeline.py::test_preservation_verification_real_and_synthetic",
+   "tests/test_phase7_evidence.py::test_pipeline_result_summary_and_criteria",
+   "tests/test_phase7_evidence.py::test_reports_and_scenario_index",
+   "tests/test_phase7_evidence.py::test_semantic_model_migration_preserves_phase6_records"
+  ],
+  "passed_marks": 812,
+  "failed_marks": 21,
+  "skipped_marks": 6,
+  "collected": 839
+ },
+ "new_tests_added": [
+  "tests/game_ir/test_phase68.py (6 tests)",
+  "diagnostic playability module/CLI exercised by release validation"
+ ],
+ "new_failure_identities": [],
+ "resolved_failure_identities": [],
+ "no_new_failures": true,
+ "historical_21_preserved": true,
+ "final_log": "output/phase-68/full_pytest.log"
+}

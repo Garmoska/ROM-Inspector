@@ -1,0 +1,13 @@
+{
+  "criteria": "Actual desktop application interaction tested",
+  "evidence": [
+    "evidence/real_window/real_window_result.json",
+    "evidence/real_window/*.png",
+    "evidence/real_window/input_log.ndjson",
+    "evidence/real_window/state_log.ndjson"
+  ],
+  "explanation": "Actual desktop SDL v0.15.0 window tested with genuine OS keyboard events and adaptive state-aware scheduling; full Room0 interaction + room transition + restart + clean exit all checks true; screenshots/hashes/window info/exit status captured.",
+  "id": "QG-23-06",
+  "name": "Real-window testing",
+  "status": "PASS"
+}

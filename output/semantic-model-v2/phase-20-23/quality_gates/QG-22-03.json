@@ -1,0 +1,13 @@
+{
+  "criteria": "Presentation state changes correctly with authoritative room transitions",
+  "evidence": [
+    "evidence/comparison/m1_room0e_room0d.json",
+    "evidence/comparison/m3_room0f_lift.json",
+    "evidence/comparison/m4_loading_transitions.json",
+    "evidence/determinism_report.json"
+  ],
+  "explanation": "Transitions 0->0x0E, 0x0E->0x0D, 0x0E->0x0F, 0x0F->0x0E validated incl loading phases per transition; room/loading/loaded event replay, stale priority table, palette/backdrop/tilemap/CHR switches; deterministic per-tick hashes; presentation state resets on room change.",
+  "id": "QG-22-03",
+  "name": "Room transitions",
+  "status": "PASS"
+}

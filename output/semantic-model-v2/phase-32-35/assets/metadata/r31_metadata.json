@@ -1,0 +1,145 @@
+{
+  "collision_aux_hex": "7fff7fffffff7ffdfd8439fffffffecd954cf6000080000004000d26202c1000",
+  "dimensions_px": {
+    "height": 192,
+    "width": 512
+  },
+  "evidence_refs": [
+    "phase7:room_descriptor_inventory.json",
+    "phase28-31:audit/room_audit.json"
+  ],
+  "header": {
+    "collision_aux_bank": 1,
+    "collision_aux_pointer": "$BB0E",
+    "description_pointer": "$B946",
+    "descriptor_bank": 4,
+    "descriptor_bytes": 765,
+    "descriptor_table_pointer": "$8001",
+    "exit_list_pointer_bottom": "$C877",
+    "exit_list_pointer_top": "$C874",
+    "header_bank": 1,
+    "header_pointer": "$B930",
+    "header_raw_hex": "100098018074c877c8040ebbe4bae2aa46b978b943ad",
+    "inline_chr_bank": 1,
+    "inline_chr_list_pointer": "$AAE2",
+    "map_bank": 2,
+    "map_bytes": 96,
+    "map_pointer": "$AD43",
+    "palette_block_bank": 1,
+    "palette_block_pointer": "$BAE4",
+    "stream_bank": 1,
+    "stream_pointer": "$B978",
+    "t01_pointer": "$8065"
+  },
+  "room_hex": "0x31",
+  "room_id": 49,
+  "room_scripts_t02": [
+    {
+      "cpu_address": "$8AAC",
+      "dispatch_index_03d2": 74,
+      "handler_cpu": "$9C51",
+      "handler_index": 10,
+      "ir_kind": "horizontal_moving_platform",
+      "kind_label": "horizontal_moving_platform",
+      "modeled": true,
+      "parameter": 26,
+      "placement": {
+        "fields": {
+          "attr_or_tile": 2,
+          "interval": 3,
+          "meter_add": 3,
+          "screen_y": 140,
+          "x_max_hi": 1,
+          "x_max_lo": 114,
+          "x_min_hi": 0,
+          "x_min_lo": 190
+        },
+        "provenance": {
+          "bank": 1,
+          "cpu_address": "$9064",
+          "cpu_address_int": 36964,
+          "length": 8,
+          "prg_offset": 20580,
+          "prg_offset_hex": "0x05064",
+          "rom_file_offset": 20596,
+          "rom_file_offset_hex": "0x05074"
+        },
+        "raw_bytes_hex": "be0072018c020303",
+        "screen_y": 140,
+        "table_cpu": "$8F94",
+        "table_entry_cpu": "$9064",
+        "table_stride": 8,
+        "x_max": 370,
+        "x_min": 190
+      },
+      "raw_record_hex": "310a1a",
+      "state_offset": 0,
+      "state_ram_start": "$04E5",
+      "stride": 4,
+      "table_index": 330,
+      "visited_flag_group": 9,
+      "visited_flag_ram": "$077D"
+    },
+    {
+      "cpu_address": "$8AAF",
+      "dispatch_index_03d2": 75,
+      "handler_cpu": "$9C51",
+      "handler_index": 10,
+      "ir_kind": "horizontal_moving_platform",
+      "kind_label": "horizontal_moving_platform",
+      "modeled": true,
+      "parameter": 27,
+      "placement": {
+        "fields": {
+          "attr_or_tile": 2,
+          "interval": 3,
+          "meter_add": 3,
+          "screen_y": 50,
+          "x_max_hi": 1,
+          "x_max_lo": 64,
+          "x_min_hi": 0,
+          "x_min_lo": 240
+        },
+        "provenance": {
+          "bank": 1,
+          "cpu_address": "$906C",
+          "cpu_address_int": 36972,
+          "length": 8,
+          "prg_offset": 20588,
+          "prg_offset_hex": "0x0506C",
+          "rom_file_offset": 20604,
+          "rom_file_offset_hex": "0x0507C"
+        },
+        "raw_bytes_hex": "f000400132020303",
+        "screen_y": 50,
+        "table_cpu": "$8F94",
+        "table_entry_cpu": "$906C",
+        "table_stride": 8,
+        "x_max": 320,
+        "x_min": 240
+      },
+      "raw_record_hex": "310a1b",
+      "state_offset": 4,
+      "state_ram_start": "$04E9",
+      "stride": 4,
+      "table_index": 331,
+      "visited_flag_group": 9,
+      "visited_flag_ram": "$077D"
+    }
+  ],
+  "schema": "rom-inspector-phase28-31-room/1",
+  "t13_objects": [
+    {
+      "item_text_pointer": "$8088",
+      "item_use_handler_index": 19,
+      "raw_record_hex": "31f0003c488c13888000",
+      "record_index": 47,
+      "screen_y": 60,
+      "source_tiles_cpu": "$8C48",
+      "special_flag_index": 0,
+      "table_cpu_address": "$F76F",
+      "world_x": 240
+    }
+  ],
+  "width_in_4tile_blocks": 16
+}

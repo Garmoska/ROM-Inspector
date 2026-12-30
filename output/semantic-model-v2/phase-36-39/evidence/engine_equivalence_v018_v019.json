@@ -1,0 +1,43 @@
+{
+  "core_state_identical": true,
+  "event_stream_identical": true,
+  "note": "v0.19.0 engine produces an identical gameplay core state and identical event stream (including ppu.chr_write/CFF9/patch events for room 0x13) to v0.18.0 on the controlled-chain dynamic CHR scenario.",
+  "scenario": "output/semantic-model-v2/phase-32-35/scenarios/controlled_chain_room0x13.json",
+  "schema": "rom-inspector-phase36-39-engine-equivalence/1",
+  "v0.18.0": {
+    "core_sha256": "f3ab4c85fbbac80172609a58dc3daec4517e7d814a1c53ded028d4b3ef33b00f",
+    "event_count": 4763,
+    "event_stream_sha256": "ba975be6ba8c79a2a24a126ee85f96637527c046235a97f65d5aa66066be741b",
+    "event_types": {
+      "apu.register_write": 3345,
+      "music.start": 1,
+      "oam.bank0_draw": 351,
+      "ppu.chr_write": 702,
+      "ppu.palette_write": 351,
+      "scene.exit_transition": 2,
+      "scene.room_loaded": 3,
+      "scene.slot_init": 3,
+      "scene.transition": 1,
+      "score": 3,
+      "sound": 1
+    }
+  },
+  "v0.19.0": {
+    "core_sha256": "f3ab4c85fbbac80172609a58dc3daec4517e7d814a1c53ded028d4b3ef33b00f",
+    "event_count": 4763,
+    "event_stream_sha256": "ba975be6ba8c79a2a24a126ee85f96637527c046235a97f65d5aa66066be741b",
+    "event_types": {
+      "apu.register_write": 3345,
+      "music.start": 1,
+      "oam.bank0_draw": 351,
+      "ppu.chr_write": 702,
+      "ppu.palette_write": 351,
+      "scene.exit_transition": 2,
+      "scene.room_loaded": 3,
+      "scene.slot_init": 3,
+      "scene.transition": 1,
+      "score": 3,
+      "sound": 1
+    }
+  }
+}

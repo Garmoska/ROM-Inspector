@@ -1,0 +1,1145 @@
+{
+  "controlled_entry_smoke": {
+    "falling_object_h7": {
+      "deterministic": true,
+      "events": {
+        "apu.register_write": 476,
+        "scene.exit_transition": 1,
+        "scene.room_loaded": 1,
+        "scene.slot_init": 1,
+        "score": 1
+      },
+      "pres_hash": "ea32bea8e679d08f66532c61854238f2e67d4527b78255c07c64cf1904382c44",
+      "renders": 256,
+      "room_id": 11
+    },
+    "moving_object_h11": {
+      "deterministic": true,
+      "events": {
+        "apu.register_write": 476,
+        "scene.exit_transition": 1,
+        "scene.room_loaded": 1,
+        "scene.slot_init": 1,
+        "score": 1
+      },
+      "pres_hash": "e5d044c847018a6954daf25ed3ad79fc6b89a539828bb298067443812fee48f0",
+      "renders": 256,
+      "room_id": 27
+    },
+    "oscillating_object_h1": {
+      "deterministic": true,
+      "events": {
+        "apu.register_write": 476
+      },
+      "pres_hash": "f3132574b7a0d4d3dacb657c8ee9508dc23813d39a967aae65f5263e52d7e0d6",
+      "renders": 256,
+      "room_id": 29
+    },
+    "wandering_object_h4": {
+      "deterministic": true,
+      "events": {
+        "apu.register_write": 476
+      },
+      "pres_hash": "4fd30c15e81cee2576726201d559d88f0b572262f8779276395aa521f3910539",
+      "renders": 256,
+      "room_id": 37
+    }
+  },
+  "counts": {
+    "falling_object_h7": 7,
+    "moving_object_h11": 27,
+    "oscillating_object_h1": 3,
+    "wandering_object_h4": 22
+  },
+  "entries": [
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=7,param=0]",
+        "fixed:$C200[34]=$04 -> $0778; fixed:$F918[2]=$04",
+        "bank1:$985F-$9921",
+        "bank1:$8D23+param*5",
+        "fixed:$F81A-$F84B",
+        "fixed:$D0C8-$D14E",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$985F",
+      "handler_index": 7,
+      "id": "r0b.h7.p0",
+      "kind": "falling_object_h7",
+      "parameter": 0,
+      "room_id": 11,
+      "table_resource": "table.t02_handler7_rope"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=7,param=2]",
+        "fixed:$C200[83]=$0A -> $077E; fixed:$F918[3]=$08",
+        "bank1:$985F-$9921",
+        "bank1:$8D23+param*5",
+        "fixed:$F81A-$F84B",
+        "fixed:$D0C8-$D14E",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$985F",
+      "handler_index": 7,
+      "id": "r12.h7.p2",
+      "kind": "falling_object_h7",
+      "parameter": 2,
+      "room_id": 18,
+      "table_resource": "table.t02_handler7_rope"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=7,param=3]",
+        "fixed:$C200[138]=$11 -> $0785; fixed:$F918[2]=$04",
+        "bank1:$985F-$9921",
+        "bank1:$8D23+param*5",
+        "fixed:$F81A-$F84B",
+        "fixed:$D0C8-$D14E",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$985F",
+      "handler_index": 7,
+      "id": "r17.h7.p3",
+      "kind": "falling_object_h7",
+      "parameter": 3,
+      "room_id": 23,
+      "table_resource": "table.t02_handler7_rope"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=7,param=4]",
+        "fixed:$C200[139]=$11 -> $0785; fixed:$F918[3]=$08",
+        "bank1:$985F-$9921",
+        "bank1:$8D23+param*5",
+        "fixed:$F81A-$F84B",
+        "fixed:$D0C8-$D14E",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$985F",
+      "handler_index": 7,
+      "id": "r17.h7.p4",
+      "kind": "falling_object_h7",
+      "parameter": 4,
+      "room_id": 23,
+      "table_resource": "table.t02_handler7_rope"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=7,param=5]",
+        "fixed:$C200[140]=$11 -> $0785; fixed:$F918[4]=$10",
+        "bank1:$985F-$9921",
+        "bank1:$8D23+param*5",
+        "fixed:$F81A-$F84B",
+        "fixed:$D0C8-$D14E",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$985F",
+      "handler_index": 7,
+      "id": "r18.h7.p5",
+      "kind": "falling_object_h7",
+      "parameter": 5,
+      "room_id": 24,
+      "table_resource": "table.t02_handler7_rope"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=0]",
+        "fixed:$C200[167]=$14 -> $0788; fixed:$F918[7]=$80",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1b.h11.p0",
+      "kind": "moving_object_h11",
+      "parameter": 0,
+      "room_id": 27,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=1]",
+        "fixed:$C200[168]=$15 -> $0789; fixed:$F918[0]=$01",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1b.h11.p1",
+      "kind": "moving_object_h11",
+      "parameter": 1,
+      "room_id": 27,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=2]",
+        "fixed:$C200[169]=$15 -> $0789; fixed:$F918[1]=$02",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1b.h11.p2",
+      "kind": "moving_object_h11",
+      "parameter": 2,
+      "room_id": 27,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=3]",
+        "fixed:$C200[170]=$15 -> $0789; fixed:$F918[2]=$04",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1b.h11.p3",
+      "kind": "moving_object_h11",
+      "parameter": 3,
+      "room_id": 27,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=4]",
+        "fixed:$C200[171]=$15 -> $0789; fixed:$F918[3]=$08",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1b.h11.p4",
+      "kind": "moving_object_h11",
+      "parameter": 4,
+      "room_id": 27,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=1,param=0]",
+        "fixed:$C200[186]=$17 -> $078B; fixed:$F918[2]=$04",
+        "bank1:$929A-$9362",
+        "bank1:$8B97+param*3",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$929A",
+      "handler_index": 1,
+      "id": "r1d.h1.p0",
+      "kind": "oscillating_object_h1",
+      "parameter": 0,
+      "room_id": 29,
+      "table_resource": "table.t02_handler1_oscillating"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=5]",
+        "fixed:$C200[193]=$18 -> $078C; fixed:$F918[1]=$02",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1d.h11.p5",
+      "kind": "moving_object_h11",
+      "parameter": 5,
+      "room_id": 29,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=6]",
+        "fixed:$C200[194]=$18 -> $078C; fixed:$F918[2]=$04",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1d.h11.p6",
+      "kind": "moving_object_h11",
+      "parameter": 6,
+      "room_id": 29,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=7]",
+        "fixed:$C200[195]=$18 -> $078C; fixed:$F918[3]=$08",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1d.h11.p7",
+      "kind": "moving_object_h11",
+      "parameter": 7,
+      "room_id": 29,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=1,param=1]",
+        "fixed:$C200[198]=$18 -> $078C; fixed:$F918[6]=$40",
+        "bank1:$929A-$9362",
+        "bank1:$8B97+param*3",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$929A",
+      "handler_index": 1,
+      "id": "r1e.h1.p1",
+      "kind": "oscillating_object_h1",
+      "parameter": 1,
+      "room_id": 30,
+      "table_resource": "table.t02_handler1_oscillating"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=1,param=2]",
+        "fixed:$C200[199]=$18 -> $078C; fixed:$F918[7]=$80",
+        "bank1:$929A-$9362",
+        "bank1:$8B97+param*3",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$929A",
+      "handler_index": 1,
+      "id": "r1e.h1.p2",
+      "kind": "oscillating_object_h1",
+      "parameter": 2,
+      "room_id": 30,
+      "table_resource": "table.t02_handler1_oscillating"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=8]",
+        "fixed:$C200[202]=$19 -> $078D; fixed:$F918[2]=$04",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1e.h11.p8",
+      "kind": "moving_object_h11",
+      "parameter": 8,
+      "room_id": 30,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=9]",
+        "fixed:$C200[203]=$19 -> $078D; fixed:$F918[3]=$08",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1e.h11.p9",
+      "kind": "moving_object_h11",
+      "parameter": 9,
+      "room_id": 30,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=10]",
+        "fixed:$C200[204]=$19 -> $078D; fixed:$F918[4]=$10",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1e.h11.p10",
+      "kind": "moving_object_h11",
+      "parameter": 10,
+      "room_id": 30,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=11]",
+        "fixed:$C200[205]=$19 -> $078D; fixed:$F918[5]=$20",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1e.h11.p11",
+      "kind": "moving_object_h11",
+      "parameter": 11,
+      "room_id": 30,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=12]",
+        "fixed:$C200[206]=$19 -> $078D; fixed:$F918[6]=$40",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1e.h11.p12",
+      "kind": "moving_object_h11",
+      "parameter": 12,
+      "room_id": 30,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=13]",
+        "fixed:$C200[207]=$19 -> $078D; fixed:$F918[7]=$80",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1e.h11.p13",
+      "kind": "moving_object_h11",
+      "parameter": 13,
+      "room_id": 30,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=14]",
+        "fixed:$C200[216]=$1B -> $078F; fixed:$F918[0]=$01",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1f.h11.p14",
+      "kind": "moving_object_h11",
+      "parameter": 14,
+      "room_id": 31,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=15]",
+        "fixed:$C200[217]=$1B -> $078F; fixed:$F918[1]=$02",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1f.h11.p15",
+      "kind": "moving_object_h11",
+      "parameter": 15,
+      "room_id": 31,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=16]",
+        "fixed:$C200[218]=$1B -> $078F; fixed:$F918[2]=$04",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1f.h11.p16",
+      "kind": "moving_object_h11",
+      "parameter": 16,
+      "room_id": 31,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=17]",
+        "fixed:$C200[219]=$1B -> $078F; fixed:$F918[3]=$08",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1f.h11.p17",
+      "kind": "moving_object_h11",
+      "parameter": 17,
+      "room_id": 31,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=18]",
+        "fixed:$C200[220]=$1B -> $078F; fixed:$F918[4]=$10",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1f.h11.p18",
+      "kind": "moving_object_h11",
+      "parameter": 18,
+      "room_id": 31,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=19]",
+        "fixed:$C200[221]=$1B -> $078F; fixed:$F918[5]=$20",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1f.h11.p19",
+      "kind": "moving_object_h11",
+      "parameter": 19,
+      "room_id": 31,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=20]",
+        "fixed:$C200[222]=$1B -> $078F; fixed:$F918[6]=$40",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r1f.h11.p20",
+      "kind": "moving_object_h11",
+      "parameter": 20,
+      "room_id": 31,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=21]",
+        "fixed:$C200[238]=$1D -> $0791; fixed:$F918[6]=$40",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r22.h11.p21",
+      "kind": "moving_object_h11",
+      "parameter": 21,
+      "room_id": 34,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=22]",
+        "fixed:$C200[239]=$1D -> $0791; fixed:$F918[7]=$80",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r22.h11.p22",
+      "kind": "moving_object_h11",
+      "parameter": 22,
+      "room_id": 34,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=23]",
+        "fixed:$C200[240]=$1E -> $0792; fixed:$F918[0]=$01",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r22.h11.p23",
+      "kind": "moving_object_h11",
+      "parameter": 23,
+      "room_id": 34,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=24]",
+        "fixed:$C200[244]=$1E -> $0792; fixed:$F918[4]=$10",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r23.h11.p24",
+      "kind": "moving_object_h11",
+      "parameter": 24,
+      "room_id": 35,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=7,param=6]",
+        "fixed:$C200[247]=$1E -> $0792; fixed:$F918[7]=$80",
+        "bank1:$985F-$9921",
+        "bank1:$8D23+param*5",
+        "fixed:$F81A-$F84B",
+        "fixed:$D0C8-$D14E",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$985F",
+      "handler_index": 7,
+      "id": "r23.h7.p6",
+      "kind": "falling_object_h7",
+      "parameter": 6,
+      "room_id": 35,
+      "table_resource": "table.t02_handler7_rope"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=7,param=7]",
+        "fixed:$C200[248]=$1F -> $0793; fixed:$F918[0]=$01",
+        "bank1:$985F-$9921",
+        "bank1:$8D23+param*5",
+        "fixed:$F81A-$F84B",
+        "fixed:$D0C8-$D14E",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$985F",
+      "handler_index": 7,
+      "id": "r23.h7.p7",
+      "kind": "falling_object_h7",
+      "parameter": 7,
+      "room_id": 35,
+      "table_resource": "table.t02_handler7_rope"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[3]=$00 -> $0774; fixed:$F918[3]=$08",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r25.h4.p0.e259",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 37,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[4]=$00 -> $0774; fixed:$F918[4]=$10",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r25.h4.p0.e260",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 37,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[5]=$00 -> $0774; fixed:$F918[5]=$20",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r25.h4.p0.e261",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 37,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[6]=$00 -> $0774; fixed:$F918[6]=$40",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r25.h4.p0.e262",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 37,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[7]=$00 -> $0774; fixed:$F918[7]=$80",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r26.h4.p0.e263",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 38,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[8]=$01 -> $0775; fixed:$F918[0]=$01",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r26.h4.p0.e264",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 38,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[9]=$01 -> $0775; fixed:$F918[1]=$02",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r26.h4.p0.e265",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 38,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[10]=$01 -> $0775; fixed:$F918[2]=$04",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r27.h4.p0.e266",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 39,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[11]=$01 -> $0775; fixed:$F918[3]=$08",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r27.h4.p0.e267",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 39,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[14]=$01 -> $0775; fixed:$F918[6]=$40",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r28.h4.p0.e270",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 40,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[15]=$01 -> $0775; fixed:$F918[7]=$80",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r28.h4.p0.e271",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 40,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[16]=$02 -> $0776; fixed:$F918[0]=$01",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r28.h4.p0.e272",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 40,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[17]=$02 -> $0776; fixed:$F918[1]=$02",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r28.h4.p0.e273",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 40,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[18]=$02 -> $0776; fixed:$F918[2]=$04",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r28.h4.p0.e274",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 40,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[19]=$02 -> $0776; fixed:$F918[3]=$08",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r29.h4.p0.e275",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 41,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[20]=$02 -> $0776; fixed:$F918[4]=$10",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r29.h4.p0.e276",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 41,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[21]=$02 -> $0776; fixed:$F918[5]=$20",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r29.h4.p0.e277",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 41,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[22]=$02 -> $0776; fixed:$F918[6]=$40",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r29.h4.p0.e278",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 41,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[26]=$03 -> $0777; fixed:$F918[2]=$04",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r2a.h4.p0.e282",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 42,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[27]=$03 -> $0777; fixed:$F918[3]=$08",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r2a.h4.p0.e283",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 42,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[28]=$03 -> $0777; fixed:$F918[4]=$10",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r2a.h4.p0.e284",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 42,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=4,param=0]",
+        "fixed:$C200[29]=$03 -> $0777; fixed:$F918[5]=$20",
+        "bank1:$942F-$9451 init",
+        "bank1:$9462-$95AD frame",
+        "bank1:$95B0-$95BF direction table",
+        "bank1:$95C0-$95C6 room limits",
+        "fixed:$F328-$F373",
+        "fixed:$FC9E-$FCB5"
+      ],
+      "handler_cpu": "$9462",
+      "handler_index": 4,
+      "id": "r2a.h4.p0.e285",
+      "kind": "wandering_object_h4",
+      "parameter": 0,
+      "room_id": 42,
+      "table_resource": null
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=26]",
+        "fixed:$C200[38]=$04 -> $0778; fixed:$F918[6]=$40",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r2c.h11.p26",
+      "kind": "moving_object_h11",
+      "parameter": 26,
+      "room_id": 44,
+      "table_resource": "table.t02_handler11_moving"
+    },
+    {
+      "evidence": [
+        "phase7:t02_script_table.entries[room_id,handler=11,param=25]",
+        "fixed:$C200[39]=$04 -> $0778; fixed:$F918[7]=$80",
+        "bank1:$9D5C-$9DE5 init",
+        "bank1:$9DF6-$9F10 frame",
+        "bank1:$908F+param*8",
+        "fixed:$F81A-$F84B",
+        "fixed:$F328-$F373"
+      ],
+      "handler_cpu": "$9DF6",
+      "handler_index": 11,
+      "id": "r2c.h11.p25",
+      "kind": "moving_object_h11",
+      "parameter": 25,
+      "room_id": 44,
+      "table_resource": "table.t02_handler11_moving"
+    }
+  ],
+  "notes": "Handlers 1 ($929A), 4 ($9462), 7 ($985F), 11 ($9DF6) reconstructed from bank1 disassembly; h7 additionally differential-validated against MesenCE (evidence/differential_comparison.json).",
+  "schema": "rom-inspector-phase32-35-t02-handlers/1",
+  "status": "implemented",
+  "total_entries": 59,
+  "unmodeled_t02_handlers_remaining": 0
+}

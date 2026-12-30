@@ -1,0 +1,65 @@
+{
+  "f004": {
+    "body_bank": 10,
+    "body_cpu": "$A5C2",
+    "call_sites": {
+      "bank10": "$8289 (death phase $87 timer completion, result 0)",
+      "bank11": "$8382 (failure countdown $0539==0x8C, result 0)",
+      "bank13": "$83D7 (crash 100-frame countdown completion, result 0)",
+      "bank14": "$826C (mode $8A life-lost at $8A==$C8 through $D365)",
+      "bank9": "$83B5 (death counter $AA==$80; respawn vs lives $FF early return)",
+      "main_world_bank0": "$8175 (mode 0x80 death respawn, $8162-$8189)"
+    },
+    "entry_fixed_cpu": "$F004",
+    "evidence_capture": "evidence/emulator/controlled_bank13_crash_f004_long (900 ticks; F004 entry tick 300, loop 359-558, life decrement 559, destination commit 574)",
+    "life_decrement": "$D365 called after F004 returns (lives 0 wraps to $FF; $FF early-return paths)",
+    "phases": {
+      "lives_gt_zero": {
+        "current_song": "$EFF0(0x0E) set at setup end ($A790-$A79A)",
+        "exit_song_request": "$03CF=$FF at $A828-$A82A",
+        "loop_breakdown": "$A7A7 - $A828: $61 200->0, $60 0xE8->0x60 (+4 clamp), $0773 wrap 0x1C, text/lives/star draw, $03CF=0xFF on exit",
+        "loop_ticks": 200,
+        "setup_breakdown": "35 rows A70E ($AAA4 rows $10/$0A..) + 19 rows A6E5 ($AEC4 rows + FC66 bank7) + 5 fixed vblank/flush waits",
+        "setup_ticks": 59
+      },
+      "lives_zero_gameover": {
+        "loop": "$A6B8-$A6D6 waits for any controller input ($0D != 0) to set $03CF=$FF and return; $A6E5/$A70E draw game-over screen; no auto-exit without input",
+        "setup_ticks": 38
+      }
+    },
+    "presentation_state": {
+      "entry_peek": "$94 (lives) selects lives>0 continue path vs lives==0 game-over path",
+      "shared_screen": true,
+      "vars": [
+        "mg.c60",
+        "mg.c61",
+        "mg.c73",
+        "mg.c74",
+        "mg.c75",
+        "mg.c76",
+        "mg.c77",
+        "secret.anim_tick",
+        "secret.popup_value",
+        "audio.current_song",
+        "audio.desired_song",
+        "player.life_count"
+      ]
+    },
+    "rom_data": {
+      "oam_init_gameover": "$A59F (36 bytes -> $0517)",
+      "oam_init_lives": "$A58F (16 bytes -> $0517)",
+      "rows_common": "$AEC4 (19 rows x 32 bytes, PPU $8200)",
+      "rows_gameover_a": "$A8E4 (14 rows x 32 bytes, PPU $80xx)",
+      "rows_lives": "$AAA4 (35 rows x 32 bytes, PPU $8A10+ dest via DA5A/DA92)",
+      "text_pointer_table": "$A8BA",
+      "text_strings": "$A8BA+; $D521 renderer"
+    },
+    "validation": {
+      "gameover_input_wait": "ROM_STATIC_VALIDATED; no dedicated emulator capture (blocked: needs natural lives=0 entry)",
+      "lives_gt_zero_timing": "VALIDATED against extended MesenCE capture",
+      "main_world_call_site": "state model shared; engine death_respawn_tick routes through F004 in v0.21"
+    }
+  },
+  "ir_version": "0.21.0",
+  "schema": "rom-inspector-phase44-47-f004/1"
+}

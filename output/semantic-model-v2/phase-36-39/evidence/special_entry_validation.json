@@ -1,0 +1,441 @@
+{
+  "all_eight_tested": true,
+  "entries": [
+    {
+      "bank_routine": null,
+      "capture_evidence": null,
+      "classification": "implemented",
+      "entry": "0x32",
+      "evidence": [
+        "bank0:$8485-$84A3"
+      ],
+      "kind": "special_32_rewrite",
+      "minigame_bank": null,
+      "stub_cpu": "$8485-$84A3",
+      "variants": [
+        {
+          "destination": {
+            "room_id": 24,
+            "screen_y": 32,
+            "world_x": 192
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "invoked": true,
+          "result": null,
+          "started_body": false
+        }
+      ]
+    },
+    {
+      "bank_routine": null,
+      "capture_evidence": null,
+      "classification": "implemented",
+      "entry": "0x33",
+      "evidence": [
+        "bank0:$84A5-$84AB",
+        "bank0:$81C2-$81F4"
+      ],
+      "kind": "special_33",
+      "minigame_bank": null,
+      "stub_cpu": "$84A5-$84AB / $81C2-$81F4",
+      "variants": [
+        {
+          "destination": {
+            "room_id": 46,
+            "screen_y": 64,
+            "world_x": 162
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "invoked": true,
+          "result": null,
+          "started_body": false
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank12:$8001 (arg A=$87)",
+      "capture_evidence": null,
+      "classification": "implemented_with_classified_screen_residual",
+      "entry": "0x7A",
+      "evidence": [
+        "fixed:$E190-$E1AD",
+        "fixed:$E129/$E11F/$E142",
+        "bank0:$8B89-$8B8F",
+        "bank12:$8001"
+      ],
+      "kind": "checkpoint_respawn",
+      "minigame_bank": null,
+      "stub_cpu": "$E190-$E1AD",
+      "variants": [
+        {
+          "destination": {
+            "room_id": 14,
+            "screen_y": 68,
+            "world_x": 160
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "invoked": true,
+          "result": null,
+          "started_body": false
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank9:$8001",
+      "capture_evidence": null,
+      "classification": "implemented_dispatch_with_classified_minigame_body",
+      "entry": "0x7B",
+      "evidence": [
+        "fixed:$E350-$E371",
+        "bank9:$8001"
+      ],
+      "kind": "fixed_transition",
+      "minigame_bank": "9",
+      "stub_cpu": "$E350-$E371",
+      "variants": [
+        {
+          "destination": {
+            "room_id": 34,
+            "screen_y": 176,
+            "world_x": 1046
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 0,
+          "resolved": true,
+          "result": 0,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 34,
+            "screen_y": 176,
+            "world_x": 1046
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": null,
+          "resolved": true,
+          "result": 1,
+          "started_body": true
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank11:$8001",
+      "capture_evidence": null,
+      "classification": "implemented_dispatch_with_classified_minigame_body",
+      "entry": "0x7C",
+      "evidence": [
+        "fixed:$E2F6-$E34F",
+        "bank11:$8001"
+      ],
+      "kind": "result_transition",
+      "minigame_bank": "11",
+      "stub_cpu": "$E2F6-$E34F",
+      "variants": [
+        {
+          "destination": {
+            "room_id": 29,
+            "screen_y": 144,
+            "world_x": 1784
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 0,
+          "resolved": true,
+          "result": 0,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 44,
+            "screen_y": 160,
+            "world_x": 992
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 1,
+          "resolved": true,
+          "result": 1,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 44,
+            "screen_y": 160,
+            "world_x": 992
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": null,
+          "resolved": true,
+          "result": 1,
+          "started_body": true
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank13:$8013 (mine-cart ride)",
+      "capture_evidence": "controlled_minigame_bank13_result1: result 1 branch executed dynamically; entry+176 -> destination room 0x2E at tick 217 (engine matches)",
+      "classification": "implemented_stub_dispatch_with_classified_minigame_body",
+      "entry": "0x7D",
+      "evidence": [
+        "fixed:$E25D-$E2F5",
+        "bank13:$8013",
+        "phase13:evidence/special_stubs.json"
+      ],
+      "kind": "result_transition",
+      "minigame_bank": "13",
+      "stub_cpu": "$E25D-$E2F5",
+      "variants": [
+        {
+          "destination": {
+            "room_id": 46,
+            "screen_y": 64,
+            "world_x": 162
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 0,
+          "resolved": true,
+          "result": 0,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 46,
+            "screen_y": 40,
+            "world_x": 1488
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 1,
+          "resolved": true,
+          "result": 1,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 18,
+            "screen_y": 96,
+            "world_x": 2832
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 2,
+          "resolved": true,
+          "result": 2,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 24,
+            "screen_y": 120,
+            "world_x": 2028
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 3,
+          "resolved": true,
+          "result": 3,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 30,
+            "screen_y": 29,
+            "world_x": 16
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 4,
+          "resolved": true,
+          "result": 4,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 46,
+            "screen_y": 40,
+            "world_x": 1488
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": null,
+          "resolved": true,
+          "result": 1,
+          "started_body": true
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank14:$8001",
+      "capture_evidence": null,
+      "classification": "implemented_dispatch_with_classified_minigame_body",
+      "entry": "0x7E",
+      "evidence": [
+        "fixed:$E1E7-$E257",
+        "bank14:$8001",
+        "bank14:$80DD",
+        "bank14:$8108"
+      ],
+      "kind": "result_transition",
+      "minigame_bank": "14",
+      "stub_cpu": "$E1E7-$E257",
+      "variants": [
+        {
+          "destination": {
+            "room_id": 31,
+            "screen_y": 1,
+            "world_x": 50
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 2,
+          "resolved": true,
+          "result": 2,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 29,
+            "screen_y": 1,
+            "world_x": 20
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 3,
+          "resolved": true,
+          "result": 3,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 19,
+            "screen_y": 80,
+            "world_x": 400
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 0,
+          "resolved": true,
+          "result": 0,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 19,
+            "screen_y": 80,
+            "world_x": 400
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": null,
+          "resolved": true,
+          "result": 1,
+          "started_body": true
+        }
+      ]
+    },
+    {
+      "bank_routine": "bank10:$8001",
+      "capture_evidence": null,
+      "classification": "implemented_dispatch_with_classified_minigame_body",
+      "entry": "0x7F",
+      "evidence": [
+        "fixed:$E1AE-$E1E6",
+        "bank10:$8001"
+      ],
+      "kind": "result_transition",
+      "minigame_bank": "10",
+      "stub_cpu": "$E1AE-$E1E6",
+      "variants": [
+        {
+          "destination": {
+            "room_id": 26,
+            "screen_y": 80,
+            "world_x": 1140
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 0,
+          "resolved": true,
+          "result": 0,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 18,
+            "screen_y": 128,
+            "world_x": 790
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": 1,
+          "resolved": true,
+          "result": 1,
+          "started_body": true
+        },
+        {
+          "destination": {
+            "room_id": 18,
+            "screen_y": 128,
+            "world_x": 790
+          },
+          "events": [
+            "scene.special_entry"
+          ],
+          "mg_active_before_finish": 1,
+          "requested": null,
+          "resolved": true,
+          "result": 1,
+          "started_body": true
+        }
+      ]
+    }
+  ],
+  "notes": "0x7B-0x7F now start the reconstructed mini-game body; result paths dispatch on the ROM-returned result. 0x7A screen body remains classified residual (bank12 screen). Default result is only used when an explicit result is unavailable.",
+  "schema": "rom-inspector-phase36-39-special-entry-validation/1",
+  "unexplained_placeholders": 0
+}

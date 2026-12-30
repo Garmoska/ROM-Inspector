@@ -1,0 +1,134 @@
+{
+  "room": {
+    "dynamic_background": {
+      "initial_pending": [
+        {
+          "patch": 44,
+          "x_arg": 13,
+          "y_arg": 4
+        },
+        {
+          "patch": 52,
+          "x_arg": 13,
+          "y_arg": 5
+        }
+      ],
+      "kind": "deferred_patch_queue",
+      "note": "Room 0 door item-use handler $8C80-$8CF1 reads door transition table entry 1 ($A5D4+13) bytes 9..12 = 0D 04 2C 34 and calls $9754 twice: (patch $2C, X=13, Y=4) and (patch $34, X=13, Y=5). The handler already emits the two ppu.tile_update_enqueued events in v0.13; v0.14 drains them one per tick through ppu_patch_queue_tick so patch 44 applies on the item-use tick and patch 52 on the following tick, matching FCEUX screenshots shot_1475 (tick 576) and shot_1476 (tick 577). FCEUX PPU nametable snapshots show the same updates one frame later (snap_1476 and snap_1477), the documented capture-latency convention.",
+      "patches": {
+        "44": {
+          "attr_byte": 136,
+          "columns": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              196,
+              197,
+              195,
+              197
+            ]
+          ],
+          "patch_id": 44,
+          "rom_source": {
+            "bank": 5,
+            "base_pointer_ram": "$001E/$001F = $8001 ($5E/$5F observed $8001)",
+            "cpu": "$82ED",
+            "descriptor_bytes_hex": "000000c4000000c5000000c3000000c588",
+            "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B deferred enqueue",
+            "file_offset": "0x142FD",
+            "pointer_offset": "0x02EC",
+            "pointer_table_hi": "fixed:$C400+44=$02",
+            "pointer_table_lo": "fixed:$C300+44=$EC",
+            "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+          },
+          "visible_effect": "Replaces the 4x4 tile block at world tile coordinates (52,16)..(55,19) and the corresponding 4x4 tile attribute byte. Applied one patch per tick by $976C draining the $9754 queue; VRAM packets are written by NMI $DA92 with vertical increment ($2000 bit2) for tiles and normal increment for the attribute byte.",
+          "world_tile_col": 52,
+          "world_tile_row": 16,
+          "x_arg": 13,
+          "y_arg": 4
+        },
+        "52": {
+          "attr_byte": 168,
+          "columns": [
+            [
+              0,
+              0,
+              93,
+              95
+            ],
+            [
+              0,
+              0,
+              94,
+              96
+            ],
+            [
+              0,
+              0,
+              94,
+              96
+            ],
+            [
+              195,
+              197,
+              94,
+              96
+            ]
+          ],
+          "patch_id": 52,
+          "rom_source": {
+            "bank": 5,
+            "base_pointer_ram": "$001E/$001F = $8001 ($5E/$5F observed $8001)",
+            "cpu": "$8375",
+            "descriptor_bytes_hex": "000000c3000000c55d5e5e5e5f606060a8",
+            "disassembly_evidence": "fixed:$F3BD-$F47A; bank0:$96E5-$9753; bank0:$9754-$976B deferred enqueue",
+            "file_offset": "0x14385",
+            "pointer_offset": "0x0374",
+            "pointer_table_hi": "fixed:$C400+52=$03",
+            "pointer_table_lo": "fixed:$C300+52=$74",
+            "rom": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05"
+          },
+          "visible_effect": "Replaces the 4x4 tile block at world tile coordinates (52,20)..(55,23) and the corresponding 4x4 tile attribute byte. Applied one patch per tick by $976C draining the $9754 queue; VRAM packets are written by NMI $DA92 with vertical increment ($2000 bit2) for tiles and normal increment for the attribute byte.",
+          "world_tile_col": 52,
+          "world_tile_row": 20,
+          "x_arg": 13,
+          "y_arg": 5
+        }
+      },
+      "queue_rule": "one queued entry per normal frame (fixed $976C-$9792); $14 queue byte budget $28"
+    },
+    "evidence": [
+      "FCEUX s0-s5 Room 0 reference captures + Phase 16-19 preserved evidence",
+      "FCEUX s6_meter_hud natural meter +4 validation"
+    ],
+    "hud_restore_palette_ref": "palette.room0_bg",
+    "notes": "Room 0 keeps the exact Phase 16-19 reconstruction (HUD raster, HUD OAM, door patches, $F4E1 auxiliary objects) and adds the shared meter HUD state machine.",
+    "playfield_backdrop_color": 13,
+    "playfield_palette_ref": "palette.room0_bg",
+    "room_id": 0,
+    "scene_id": "room_0",
+    "sprite_palette_ref": "palette.room0_sprites_nmi",
+    "tilemap_ref": "tilemap.room0"
+  },
+  "schema": "rom-inspector-phase20-23-room-presentation/1",
+  "shared": {
+    "meter_hud_ref": "reconstructed/meter_hud/meter_hud.json",
+    "raster_ref": "reconstructed/presentation/multi_room_presentation.json"
+  }
+}

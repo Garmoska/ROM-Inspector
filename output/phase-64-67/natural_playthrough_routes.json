@@ -1,0 +1,1099 @@
+{
+ "schema": "dizzy-phase64-67-natural-playthrough-routes/1",
+ "game_ir_version": "0.22.2",
+ "game_ir_sha256": "998c1b13b6dc355f16b937c5552a219c83ebccad1b87531f78ff7172237bacde",
+ "rom_sha256": "6bc07e1f1019226a710fcef83cf652aac1b0e94b64411facfb237f9f7c34aa05",
+ "method": "Room0Session + InputAdapter ordinary controller input; collision-map BFS plans ordinary action macros; deterministic windows replayed tick-by-tick; no teleport, no direct engine state writes, no counter/flag writes",
+ "coverage": {
+  "segments_executed": 2,
+  "total_input_ticks": 2344,
+  "rooms_visited": [
+   "0x00",
+   "0x0E",
+   "0x0D"
+  ],
+  "stars_collected_total": 6,
+  "stars_remaining": 244,
+  "items_acquired": [
+   "door key record 9"
+  ],
+  "items_used": [
+   "door key"
+  ],
+  "npcs_interacted": 0,
+  "quests_completed_naturally": 0,
+  "minigames_entered_naturally": 0,
+  "save_load_boundaries": 2
+ },
+ "segments": [
+  {
+   "id": "seg1",
+   "file": "output/phase-64-67/natural_routes/seg1_new_game_room0_to_0x0E.json",
+   "sha256": "577d755672112b045bffa736780631ea2b2dfece59626fa477848bf31b594b41",
+   "classification": "natural_controller_input_only",
+   "architecture": "Room0Session + InputAdapter action sources",
+   "initial_state": "fresh new game (Engine room 0x00)",
+   "input_policy": "deterministic ordered action windows (ordinary D-pad/A/B controller inputs delivered through Room0Session + InputAdapter; no state writes or teleports)",
+   "input_windows": [
+    {
+     "start_tick": 1,
+     "end_tick": 52,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 53,
+     "end_tick": 53,
+     "actions": [
+      "a",
+      "right"
+     ]
+    },
+    {
+     "start_tick": 54,
+     "end_tick": 56,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 57,
+     "end_tick": 88,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 89,
+     "end_tick": 100,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 101,
+     "end_tick": 101,
+     "actions": [
+      "a",
+      "right"
+     ]
+    },
+    {
+     "start_tick": 102,
+     "end_tick": 104,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 105,
+     "end_tick": 176,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 177,
+     "end_tick": 180,
+     "actions": []
+    },
+    {
+     "start_tick": 181,
+     "end_tick": 344,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 345,
+     "end_tick": 345,
+     "actions": [
+      "a",
+      "left"
+     ]
+    },
+    {
+     "start_tick": 346,
+     "end_tick": 452,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 453,
+     "end_tick": 453,
+     "actions": [
+      "a",
+      "left"
+     ]
+    },
+    {
+     "start_tick": 454,
+     "end_tick": 491,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 492,
+     "end_tick": 492,
+     "actions": []
+    },
+    {
+     "start_tick": 493,
+     "end_tick": 544,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 545,
+     "end_tick": 556,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 557,
+     "end_tick": 568,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 569,
+     "end_tick": 569,
+     "actions": [
+      "a",
+      "right"
+     ]
+    },
+    {
+     "start_tick": 570,
+     "end_tick": 572,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 573,
+     "end_tick": 604,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 605,
+     "end_tick": 608,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 609,
+     "end_tick": 609,
+     "actions": [
+      "a"
+     ]
+    },
+    {
+     "start_tick": 610,
+     "end_tick": 612,
+     "actions": []
+    },
+    {
+     "start_tick": 613,
+     "end_tick": 648,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 649,
+     "end_tick": 649,
+     "actions": [
+      "a",
+      "left"
+     ]
+    },
+    {
+     "start_tick": 650,
+     "end_tick": 684,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 685,
+     "end_tick": 688,
+     "actions": [
+      "a",
+      "left"
+     ]
+    },
+    {
+     "start_tick": 689,
+     "end_tick": 728,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 729,
+     "end_tick": 729,
+     "actions": []
+    },
+    {
+     "start_tick": 730,
+     "end_tick": 730,
+     "actions": [
+      "b"
+     ]
+    },
+    {
+     "start_tick": 731,
+     "end_tick": 823,
+     "actions": []
+    },
+    {
+     "start_tick": 824,
+     "end_tick": 887,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 888,
+     "end_tick": 899,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 900,
+     "end_tick": 915,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 916,
+     "end_tick": 939,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 940,
+     "end_tick": 979,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 980,
+     "end_tick": 998,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 999,
+     "end_tick": 999,
+     "actions": [
+      "b"
+     ]
+    },
+    {
+     "start_tick": 1000,
+     "end_tick": 1092,
+     "actions": []
+    },
+    {
+     "start_tick": 1093,
+     "end_tick": 1093,
+     "actions": [
+      "b"
+     ]
+    },
+    {
+     "start_tick": 1094,
+     "end_tick": 1130,
+     "actions": []
+    }
+   ],
+   "steps": [
+    {
+     "step": "star room0 (352,81)",
+     "ok": true,
+     "info": {
+      "label": "star r0 idx0",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 180,
+     "room": 0,
+     "pos": [
+      447,
+      176
+     ]
+    },
+    {
+     "step": "star room0 (44,109)",
+     "ok": true,
+     "info": {
+      "label": "star r0 idx1",
+      "reason": "end",
+      "attempt": 1
+     },
+     "tick": 492,
+     "room": 0,
+     "pos": [
+      32,
+      144
+     ]
+    },
+    {
+     "step": "pickup_key_record_9_room0",
+     "ok": true,
+     "info": {
+      "label": "pickup_ready_rec9",
+      "reason": "goal",
+      "attempt": 0,
+      "record": 9,
+      "picked": true
+     },
+     "tick": 823,
+     "room": 0,
+     "pos": [
+      106,
+      56
+     ]
+    },
+    {
+     "step": "walk_to_door_trigger",
+     "ok": true,
+     "info": {
+      "label": "door",
+      "reason": "goal",
+      "attempt": 0
+     },
+     "tick": 998,
+     "room": 0,
+     "pos": [
+      427,
+      176
+     ]
+    },
+    {
+     "step": "use_key_and_enter_room0x0E",
+     "ok": true,
+     "info": {
+      "label": "door_transition",
+      "reason": "ok",
+      "from_room": 0,
+      "to_room": 14
+     },
+     "tick": 1130,
+     "room": 14,
+     "pos": [
+      720,
+      184
+     ]
+    }
+   ],
+   "events": [
+    {
+     "tick": 108,
+     "event": "music",
+     "music_id": 16
+    },
+    {
+     "tick": 455,
+     "event": "music",
+     "music_id": 16
+    },
+    {
+     "tick": 752,
+     "event": "object.picked_up",
+     "values": {
+      "object_index": 4,
+      "record_index": 9
+     }
+    },
+    {
+     "tick": 1020,
+     "event": "item.used",
+     "values": {
+      "rule_room": 0,
+      "record_index": 9,
+      "handler_kind": "door_transition_handler"
+     }
+    },
+    {
+     "tick": 1116,
+     "event": "scene.transition",
+     "values": {
+      "room": 14,
+      "spawn_x": 720,
+      "transition_index": 0
+     }
+    },
+    {
+     "tick": 1130,
+     "event": "scene.room_loaded",
+     "values": {
+      "room": 14,
+      "inventory_queue_b": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "save_boundary": {
+    "path": "output/phase-64-67/saves/seg1_savegame.json",
+    "sha256": "d9e618f1ebf49a022d0fe06410cfac223f9a4fc4571edfcd97b4e759538f159f",
+    "room_id": 14,
+    "summary": {
+     "room_id": 14,
+     "score": 40,
+     "lives": 2,
+     "world_x": 720
+    }
+   },
+   "final_summary": {
+    "tick": 1130,
+    "room": 14,
+    "room_hex": "0x0E",
+    "world_x": 720,
+    "screen_y": 184,
+    "score": 40,
+    "stars_left": 248,
+    "stars_collected": 2,
+    "life_count": 2,
+    "queue_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "queue_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flags": {
+     "progress.visited_flag0": 1,
+     "script.handler_072B": 128,
+     "item.flag_00FA": 11,
+     "item.flag_00FB": 4
+    },
+    "dialogs_seen": []
+   },
+   "stars_collected": [
+    {
+     "room_id": 0,
+     "world_x": 352,
+     "y": 81,
+     "flag": "secret.flag_byte0",
+     "mask": 1,
+     "score_value": 10
+    },
+    {
+     "room_id": 0,
+     "world_x": 44,
+     "y": 109,
+     "flag": "secret.flag_byte0",
+     "mask": 2,
+     "score_value": 10
+    }
+   ]
+  },
+  {
+   "id": "seg2",
+   "file": "output/phase-64-67/natural_routes/seg2_room0x0E_stars_exit_0x0D_star.json",
+   "sha256": "c27d1ef1716d90333ddd041a4ec91e4dae4d581b4bfeaf4c31cf3ef0bfc17e43",
+   "classification": "natural_controller_input_only",
+   "architecture": "Room0Session + InputAdapter; loaded real SaveManager save from seg1",
+   "initial_state": {
+    "path": "output/phase-64-67/saves/seg1_savegame.json",
+    "sha256": "d9e618f1ebf49a022d0fe06410cfac223f9a4fc4571edfcd97b4e759538f159f",
+    "room_id": 14,
+    "summary": {
+     "room_id": 14,
+     "score": 40,
+     "lives": 2,
+     "world_x": 720
+    }
+   },
+   "input_policy": "deterministic ordered action windows (ordinary D-pad/A/B controller inputs delivered through Room0Session + InputAdapter; no state writes or teleports)",
+   "input_windows": [
+    {
+     "start_tick": 1,
+     "end_tick": 52,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 53,
+     "end_tick": 53,
+     "actions": [
+      "a",
+      "left"
+     ]
+    },
+    {
+     "start_tick": 54,
+     "end_tick": 91,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 92,
+     "end_tick": 92,
+     "actions": []
+    },
+    {
+     "start_tick": 93,
+     "end_tick": 212,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 213,
+     "end_tick": 213,
+     "actions": [
+      "a",
+      "left"
+     ]
+    },
+    {
+     "start_tick": 214,
+     "end_tick": 248,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 249,
+     "end_tick": 252,
+     "actions": []
+    },
+    {
+     "start_tick": 253,
+     "end_tick": 324,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 325,
+     "end_tick": 332,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 333,
+     "end_tick": 340,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 341,
+     "end_tick": 348,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 349,
+     "end_tick": 572,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 573,
+     "end_tick": 573,
+     "actions": [
+      "a",
+      "right"
+     ]
+    },
+    {
+     "start_tick": 574,
+     "end_tick": 576,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 577,
+     "end_tick": 611,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 612,
+     "end_tick": 612,
+     "actions": []
+    },
+    {
+     "start_tick": 613,
+     "end_tick": 920,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 921,
+     "end_tick": 921,
+     "actions": [
+      "a",
+      "left"
+     ]
+    },
+    {
+     "start_tick": 922,
+     "end_tick": 956,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 957,
+     "end_tick": 960,
+     "actions": []
+    },
+    {
+     "start_tick": 961,
+     "end_tick": 961,
+     "actions": [
+      "a",
+      "left"
+     ]
+    },
+    {
+     "start_tick": 962,
+     "end_tick": 996,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 997,
+     "end_tick": 1120,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 1121,
+     "end_tick": 1121,
+     "actions": [
+      "a",
+      "right"
+     ]
+    },
+    {
+     "start_tick": 1122,
+     "end_tick": 1124,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 1125,
+     "end_tick": 1174,
+     "actions": []
+    },
+    {
+     "start_tick": 1175,
+     "end_tick": 1175,
+     "actions": [
+      "a",
+      "right"
+     ]
+    },
+    {
+     "start_tick": 1176,
+     "end_tick": 1177,
+     "actions": [
+      "right"
+     ]
+    },
+    {
+     "start_tick": 1178,
+     "end_tick": 1213,
+     "actions": [
+      "left"
+     ]
+    },
+    {
+     "start_tick": 1214,
+     "end_tick": 1214,
+     "actions": []
+    }
+   ],
+   "steps": [
+    {
+     "step": "star room0x0E (626,144)",
+     "ok": true,
+     "info": {
+      "label": "star r14 idx42",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 92,
+     "room": 14,
+     "pos": [
+      565,
+      184
+     ]
+    },
+    {
+     "step": "star room0x0E (307,117)",
+     "ok": true,
+     "info": {
+      "label": "star r14 idx45",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 252,
+     "room": 14,
+     "pos": [
+      273,
+      152
+     ]
+    },
+    {
+     "step": "star room0x0E (916,125)",
+     "ok": true,
+     "info": {
+      "label": "star r14 idx46",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 612,
+     "room": 14,
+     "pos": [
+      964,
+      184
+     ]
+    },
+    {
+     "step": "exit_room0x0E_top_to_0x0D",
+     "ok": true,
+     "info": {
+      "label": "exit_top_0e",
+      "reason": "loading",
+      "from_room": 14,
+      "to_room": 13,
+      "wx": 395,
+      "sy": 152,
+      "tick": 2304
+     },
+     "tick": 1174,
+     "room": 13,
+     "pos": [
+      395,
+      152
+     ]
+    },
+    {
+     "step": "star room0x0D (400,112)",
+     "ok": true,
+     "info": {
+      "label": "star r13 idx38",
+      "reason": "end",
+      "attempt": 0
+     },
+     "tick": 1214,
+     "room": 13,
+     "pos": [
+      467,
+      160
+     ]
+    }
+   ],
+   "events": [
+    {
+     "tick": 1185,
+     "event": "music",
+     "music_id": 16
+    },
+    {
+     "tick": 1236,
+     "event": "music",
+     "music_id": 8
+    },
+    {
+     "tick": 1346,
+     "event": "music",
+     "music_id": 16
+    },
+    {
+     "tick": 1713,
+     "event": "music",
+     "music_id": 16
+    },
+    {
+     "tick": 2267,
+     "event": "scene.room_loaded",
+     "values": {
+      "room": 13,
+      "inventory_queue_b": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "tick": 2307,
+     "event": "music",
+     "music_id": 16
+    }
+   ],
+   "save_boundary": {
+    "path": "output/phase-64-67/saves/seg2_savegame.json",
+    "sha256": "c7d2f939cf94c487c8305b39b08a20d53ba95aad96f5114dece43f6d66f315d0",
+    "room_id": 13,
+    "summary": {
+     "room_id": 13,
+     "score": 90,
+     "lives": 2,
+     "world_x": 467
+    }
+   },
+   "final_summary": {
+    "tick": 2344,
+    "room": 13,
+    "room_hex": "0x0D",
+    "world_x": 467,
+    "screen_y": 160,
+    "score": 90,
+    "stars_left": 244,
+    "stars_collected": 6,
+    "life_count": 2,
+    "queue_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "queue_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flags": {
+     "progress.visited_flag0": 1,
+     "script.handler_072B": 128,
+     "item.flag_00FA": 11,
+     "item.flag_00FB": 4
+    },
+    "dialogs_seen": []
+   },
+   "stars_collected": [
+    {
+     "room_id": 13,
+     "world_x": 400,
+     "y": 112,
+     "flag": "secret.flag_byte4",
+     "mask": 64,
+     "score_value": 10
+    },
+    {
+     "room_id": 14,
+     "world_x": 626,
+     "y": 144,
+     "flag": "secret.flag_byte5",
+     "mask": 4,
+     "score_value": 10
+    },
+    {
+     "room_id": 14,
+     "world_x": 307,
+     "y": 117,
+     "flag": "secret.flag_byte5",
+     "mask": 32,
+     "score_value": 10
+    },
+    {
+     "room_id": 14,
+     "world_x": 916,
+     "y": 125,
+     "flag": "secret.flag_byte5",
+     "mask": 64,
+     "score_value": 10
+    }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "route_id": "A1",
+   "name": "New game room 0x00: two stars, door key pickup/use, enter room 0x0E",
+   "rooms_visited": [
+    "0x00",
+    "0x0E"
+   ],
+   "items_collected": [
+    "door key (world object record 9, room 0x00)"
+   ],
+   "items_used": [
+    "door key on room 0x00 door (use animation; consumed)"
+   ],
+   "npcs_interacted": [],
+   "quest_state_changes": [
+    "progress.visited_flag0=1 (room 0x00 visited)",
+    "script.handler_072B changed by key door unlock"
+   ],
+   "minigames_entered": [],
+   "stars_collected": [
+    {
+     "room_id": 0,
+     "world_x": 352,
+     "y": 81,
+     "flag": "secret.flag_byte0",
+     "mask": 1,
+     "score_value": 10
+    },
+    {
+     "room_id": 0,
+     "world_x": 44,
+     "y": 109,
+     "flag": "secret.flag_byte0",
+     "mask": 2,
+     "score_value": 10
+    }
+   ],
+   "save_load_boundary": "SaveManager save seg1_savegame.json at tick 1130, loaded by seg2",
+   "final_state": {
+    "tick": 1130,
+    "room": 14,
+    "room_hex": "0x0E",
+    "world_x": 720,
+    "screen_y": 184,
+    "score": 40,
+    "stars_left": 248,
+    "stars_collected": 2,
+    "life_count": 2,
+    "queue_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "queue_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flags": {
+     "progress.visited_flag0": 1,
+     "script.handler_072B": 128,
+     "item.flag_00FA": 11,
+     "item.flag_00FB": 4
+    },
+    "dialogs_seen": []
+   },
+   "source_segment": "seg1",
+   "reproducible": true
+  },
+  {
+   "route_id": "A2",
+   "name": "Resume seg1 save: room 0x0E three stars, top exit to 0x0D, one star",
+   "rooms_visited": [
+    "0x0E",
+    "0x0D"
+   ],
+   "items_collected": [],
+   "items_used": [],
+   "npcs_interacted": [],
+   "quest_state_changes": [],
+   "minigames_entered": [],
+   "stars_collected": [
+    {
+     "room_id": 13,
+     "world_x": 400,
+     "y": 112,
+     "flag": "secret.flag_byte4",
+     "mask": 64,
+     "score_value": 10
+    },
+    {
+     "room_id": 14,
+     "world_x": 626,
+     "y": 144,
+     "flag": "secret.flag_byte5",
+     "mask": 4,
+     "score_value": 10
+    },
+    {
+     "room_id": 14,
+     "world_x": 307,
+     "y": 117,
+     "flag": "secret.flag_byte5",
+     "mask": 32,
+     "score_value": 10
+    },
+    {
+     "room_id": 14,
+     "world_x": 916,
+     "y": 125,
+     "flag": "secret.flag_byte5",
+     "mask": 64,
+     "score_value": 10
+    }
+   ],
+   "save_load_boundary": "Loaded real SaveManager seg1 save; saved seg2_savegame.json at tick 2344",
+   "final_state": {
+    "tick": 2344,
+    "room": 13,
+    "room_hex": "0x0D",
+    "world_x": 467,
+    "screen_y": 160,
+    "score": 90,
+    "stars_left": 244,
+    "stars_collected": 6,
+    "life_count": 2,
+    "queue_b": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "queue_a": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flags": {
+     "progress.visited_flag0": 1,
+     "script.handler_072B": 128,
+     "item.flag_00FA": 11,
+     "item.flag_00FB": 4
+    },
+    "dialogs_seen": []
+   },
+   "source_segment": "seg2",
+   "reproducible": true
+  }
+ ],
+ "coverage_limit_note": "Natural routes stop after room 0x0D. Remaining world/mini-game progression was exercised only through controlled-entry or positioned-state diagnostics; therefore full natural completion is NOT established."
+}

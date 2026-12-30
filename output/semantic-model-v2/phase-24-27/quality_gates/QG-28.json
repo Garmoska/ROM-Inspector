@@ -1,0 +1,16 @@
+{
+  "evidence": {
+    "closure_counts": {
+      "conditional": 47,
+      "natural": 36,
+      "special": 49
+    },
+    "controlled_state_only_rooms": [
+      "0x10"
+    ]
+  },
+  "explanation": "Deterministic fixed-point closures separate natural no-item route (36 rooms), conditional route (11 rooms, 47 including natural), special-entry outcomes (2 additional rooms), and controlled-only 0x10; assumptions and item gates recorded machine-readably.",
+  "id": "QG-28",
+  "status": "PASS",
+  "title": "Conditional reachability analysis"
+}
